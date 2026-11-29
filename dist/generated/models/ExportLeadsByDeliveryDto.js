@@ -25,7 +25,11 @@ exports.ExportLeadsByDeliveryDtoToJSONTyped = ExportLeadsByDeliveryDtoToJSONType
 exports.ExportLeadsByDeliveryDtoResultEnum = {
     Sent: 'sent',
     Failed: 'failed',
-    NotSent: 'not_sent'
+    NotSent: 'not_sent',
+    Delivered: 'delivered',
+    PendingDelivery: 'pending_delivery',
+    Read: 'read',
+    ReadUnconfirmed: 'read_unconfirmed'
 };
 /**
  * @export

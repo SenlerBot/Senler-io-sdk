@@ -22,6 +22,7 @@ import type { AutomationAppStepFieldSnapshotDto } from './AutomationAppStepField
 import type { AutomationMessageButtonDto } from './AutomationMessageButtonDto';
 import type { AutomationTableResultFieldDto } from './AutomationTableResultFieldDto';
 import type { AutomationRandomBranchDto } from './AutomationRandomBranchDto';
+import type { AutomationVariableConversionDto } from './AutomationVariableConversionDto';
 import type { AutomationPaymentSourceDto } from './AutomationPaymentSourceDto';
 import type { AutomationPollOptionDto } from './AutomationPollOptionDto';
 import type { AutomationVariableDestinationDto } from './AutomationVariableDestinationDto';
@@ -231,7 +232,7 @@ export interface AutomationNodeConfigDto {
      */
     variableType?: AutomationNodeConfigDtoVariableTypeEnum;
     /**
-     * .
+     * . convert .
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
@@ -249,7 +250,7 @@ export interface AutomationNodeConfigDto {
      */
     variableValueType?: AutomationNodeConfigDtoVariableValueTypeEnum;
     /**
-     * . JSON scalar, object array. (mixed type)
+     * . convert , {{project.catalog}}. (mixed type)
      * @type {{ [key: string]: any; }}
      * @memberof AutomationNodeConfigDto
      */
@@ -257,17 +258,41 @@ export interface AutomationNodeConfigDto {
         [key: string]: any;
     } | null;
     /**
+     * convert. .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    variableItemLabelPath?: string;
+    /**
      * .
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     variableDurationUnit?: AutomationNodeConfigDtoVariableDurationUnitEnum;
     /**
+     * .
+     * @type {AutomationVariableConversionDto}
+     * @memberof AutomationNodeConfigDto
+     */
+    variableConversion?: AutomationVariableConversionDto;
+    /**
+     * . null .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    resultVariableName?: string | null;
+    /**
      * invoice amount.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     invoiceAmount?: string;
+    /**
+     * Telegram Stars 30 .
+     * @type {boolean}
+     * @memberof AutomationNodeConfigDto
+     */
+    invoiceSubscription?: boolean;
     /**
      * invoice order data.
      * @type {string}
@@ -1133,6 +1158,12 @@ export interface AutomationNodeConfigDto {
      */
     loopCollectionVariableName?: string;
     /**
+     * N . .
+     * @type {number}
+     * @memberof AutomationNodeConfigDto
+     */
+    loopItemLimit?: number;
+    /**
      * , .
      * @type {string}
      * @memberof AutomationNodeConfigDto
@@ -1378,6 +1409,7 @@ export declare const AutomationNodeConfigDtoVariableOperationEnum: {
     readonly MergeObject: "merge_object";
     readonly RemoveObjectKeys: "remove_object_keys";
     readonly Formula: "formula";
+    readonly Convert: "convert";
 };
 export type AutomationNodeConfigDtoVariableOperationEnum = typeof AutomationNodeConfigDtoVariableOperationEnum[keyof typeof AutomationNodeConfigDtoVariableOperationEnum];
 /**
@@ -1730,6 +1762,7 @@ export declare const AutomationNodeConfigDtoMessageTargetTypeEnum: {
     readonly Dialog: "dialog";
     readonly LeadVariable: "lead_variable";
     readonly DialogVariable: "dialog_variable";
+    readonly TelegramPost: "telegram_post";
 };
 export type AutomationNodeConfigDtoMessageTargetTypeEnum = typeof AutomationNodeConfigDtoMessageTargetTypeEnum[keyof typeof AutomationNodeConfigDtoMessageTargetTypeEnum];
 /**

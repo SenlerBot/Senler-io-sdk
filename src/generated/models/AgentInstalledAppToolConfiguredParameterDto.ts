@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime';
+import type { AgentInstalledAppToolConfiguredParameterDtoAllowedValuesInner } from './AgentInstalledAppToolConfiguredParameterDtoAllowedValuesInner';
+import {
+    AgentInstalledAppToolConfiguredParameterDtoAllowedValuesInnerFromJSON,
+    AgentInstalledAppToolConfiguredParameterDtoAllowedValuesInnerFromJSONTyped,
+    AgentInstalledAppToolConfiguredParameterDtoAllowedValuesInnerToJSON,
+    AgentInstalledAppToolConfiguredParameterDtoAllowedValuesInnerToJSONTyped,
+} from './AgentInstalledAppToolConfiguredParameterDtoAllowedValuesInner';
+
 /**
  * AgentInstalledAppToolConfiguredParameterDto.
  * @export
@@ -45,10 +53,10 @@ export interface AgentInstalledAppToolConfiguredParameterDto {
     required: boolean;
     /**
      * . .
-     * @type {Array<{ [key: string]: any; }>}
+     * @type {Array<AgentInstalledAppToolConfiguredParameterDtoAllowedValuesInner>}
      * @memberof AgentInstalledAppToolConfiguredParameterDto
      */
-    allowedValues: Array<{ [key: string]: any; }>;
+    allowedValues: Array<AgentInstalledAppToolConfiguredParameterDtoAllowedValuesInner>;
 }
 
 
@@ -88,7 +96,7 @@ export function AgentInstalledAppToolConfiguredParameterDtoFromJSONTyped(json: a
         'type': json['type'],
         'description': json['description'] == null ? undefined : json['description'],
         'required': json['required'],
-        'allowedValues': json['allowed_values'],
+        'allowedValues': ((json['allowed_values'] as Array<any>).map(AgentInstalledAppToolConfiguredParameterDtoAllowedValuesInnerFromJSON)),
     };
 }
 
@@ -107,6 +115,6 @@ export function AgentInstalledAppToolConfiguredParameterDtoToJSONTyped(value?: A
         'type': value['type'],
         'description': value['description'],
         'required': value['required'],
-        'allowed_values': value['allowedValues'],
+        'allowed_values': ((value['allowedValues'] as Array<any>).map(AgentInstalledAppToolConfiguredParameterDtoAllowedValuesInnerToJSON)),
     };
 }

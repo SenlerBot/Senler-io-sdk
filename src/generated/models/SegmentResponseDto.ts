@@ -52,6 +52,12 @@ export interface SegmentResponseDto {
      */
     name: string;
     /**
+     *
+     * @type {Array<string>}
+     * @memberof SegmentResponseDto
+     */
+    tags?: Array<string>;
+    /**
      * ID
      * @type {string}
      * @memberof SegmentResponseDto
@@ -134,6 +140,7 @@ export function SegmentResponseDtoFromJSONTyped(json: any, ignoreDiscriminator: 
         'id': json['id'],
         'projectId': json['project_id'],
         'name': json['name'],
+        'tags': json['tags'] == null ? undefined : json['tags'],
         'publicId': json['public_id'],
         'agentId': json['agent_id'],
         'isReadOnly': json['is_read_only'],
@@ -160,6 +167,7 @@ export function SegmentResponseDtoToJSONTyped(value?: SegmentResponseDto | null,
         'id': value['id'],
         'project_id': value['projectId'],
         'name': value['name'],
+        'tags': value['tags'],
         'public_id': value['publicId'],
         'agent_id': value['agentId'],
         'is_read_only': value['isReadOnly'],

@@ -13,7 +13,7 @@
  * Do not edit the class manually.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.CreateServerBodyDtoSenlerToolSearchLanguageEnum = exports.CreateServerBodyDtoAuthModeEnum = exports.CreateServerBodyDtoCustomAuthModeEnum = void 0;
+exports.CreateServerBodyDtoAuthModeEnum = exports.CreateServerBodyDtoCustomAuthModeEnum = void 0;
 exports.instanceOfCreateServerBodyDto = instanceOfCreateServerBodyDto;
 exports.CreateServerBodyDtoFromJSON = CreateServerBodyDtoFromJSON;
 exports.CreateServerBodyDtoFromJSONTyped = CreateServerBodyDtoFromJSONTyped;
@@ -37,13 +37,6 @@ exports.CreateServerBodyDtoCustomAuthModeEnum = {
 exports.CreateServerBodyDtoAuthModeEnum = {
     Project: 'project',
     Lead: 'lead'
-};
-/**
- * @export
- */
-exports.CreateServerBodyDtoSenlerToolSearchLanguageEnum = {
-    Ru: 'ru',
-    En: 'en'
 };
 /**
  * Check if a given object implements the CreateServerBodyDto interface.
@@ -72,8 +65,6 @@ function CreateServerBodyDtoFromJSONTyped(json, ignoreDiscriminator) {
         'mcpServerTemplateId': json['mcp_server_template_id'] == null ? undefined : json['mcp_server_template_id'],
         'customQueryParams': json['custom_query_params'] == null ? undefined : json['custom_query_params'],
         'authMode': json['auth_mode'] == null ? undefined : json['auth_mode'],
-        'senlerDynamicToolLoadingEnabled': json['senler_dynamic_tool_loading_enabled'] == null ? undefined : json['senler_dynamic_tool_loading_enabled'],
-        'senlerToolSearchLanguage': json['senler_tool_search_language'] == null ? undefined : json['senler_tool_search_language'],
         'meta': json['meta'] == null ? undefined : (0, CreateServerBodyDtoMeta_1.CreateServerBodyDtoMetaFromJSON)(json['meta']),
     };
 }
@@ -98,8 +89,6 @@ function CreateServerBodyDtoToJSONTyped(value, ignoreDiscriminator = false) {
         'mcp_server_template_id': value['mcpServerTemplateId'],
         'custom_query_params': value['customQueryParams'],
         'auth_mode': value['authMode'],
-        'senler_dynamic_tool_loading_enabled': value['senlerDynamicToolLoadingEnabled'],
-        'senler_tool_search_language': value['senlerToolSearchLanguage'],
         'meta': (0, CreateServerBodyDtoMeta_1.CreateServerBodyDtoMetaToJSON)(value['meta']),
     };
 }

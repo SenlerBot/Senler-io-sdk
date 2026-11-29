@@ -36,9 +36,9 @@ function UpdateCustomInstructionStepDtoFromJSONTyped(json, ignoreDiscriminator) 
     }
     return {
         'title': (0, LocalizedTextDto_1.LocalizedTextDtoFromJSON)(json['title']),
-        'description': json['description'] == null ? undefined : (0, LocalizedTextDto_1.LocalizedTextDtoFromJSON)(json['description']),
         'isRequired': json['is_required'] == null ? undefined : json['is_required'],
         'order': json['order'] == null ? undefined : json['order'],
+        'description': json['description'] == null ? undefined : (0, LocalizedTextDto_1.LocalizedTextDtoFromJSON)(json['description']),
     };
 }
 function UpdateCustomInstructionStepDtoToJSON(json) {
@@ -50,8 +50,8 @@ function UpdateCustomInstructionStepDtoToJSONTyped(value, ignoreDiscriminator = 
     }
     return {
         'title': (0, LocalizedTextDto_1.LocalizedTextDtoToJSON)(value['title']),
-        'description': (0, LocalizedTextDto_1.LocalizedTextDtoToJSON)(value['description']),
         'is_required': value['isRequired'],
         'order': value['order'],
+        'description': (0, LocalizedTextDto_1.LocalizedTextDtoToJSON)(value['description']),
     };
 }

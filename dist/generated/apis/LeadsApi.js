@@ -46,8 +46,8 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.GetByVariableSearchArrayNotEmptyOrderEnum = exports.GetByVariableSearchArrayLengthEqualsAcceptLanguageEnum = exports.GetByVariableSearchArrayLengthEqualsOrderEnum = exports.GetByVariableSearchArrayLengthAtMostAcceptLanguageEnum = exports.GetByVariableSearchArrayLengthAtMostOrderEnum = exports.GetByVariableSearchArrayLengthAtLeastAcceptLanguageEnum = exports.GetByVariableSearchArrayLengthAtLeastOrderEnum = exports.GetByVariableSearchArrayEmptyAcceptLanguageEnum = exports.GetByVariableSearchArrayEmptyOrderEnum = exports.GetByVariableCountExistsAcceptLanguageEnum = exports.GetByVariableCountEqualsStringAcceptLanguageEnum = exports.GetByVariableCountEqualsNumberAcceptLanguageEnum = exports.GetByVariableCountEqualsNullAcceptLanguageEnum = exports.GetByVariableCountEqualsBooleanAcceptLanguageEnum = exports.GetByVariableCountArrayNotEmptyAcceptLanguageEnum = exports.GetByVariableCountArrayLengthEqualsAcceptLanguageEnum = exports.GetByVariableCountArrayLengthAtMostAcceptLanguageEnum = exports.GetByVariableCountArrayLengthAtLeastAcceptLanguageEnum = exports.GetByVariableCountArrayEmptyAcceptLanguageEnum = exports.ExportByDeliveryAcceptLanguageEnum = exports.DeleteSegmentsAcceptLanguageEnum = exports.ByVariableSearchExistsAcceptLanguageEnum = exports.ByVariableSearchEqualsStringAcceptLanguageEnum = exports.ByVariableSearchEqualsNumberAcceptLanguageEnum = exports.ByVariableSearchEqualsNullAcceptLanguageEnum = exports.ByVariableSearchEqualsBooleanAcceptLanguageEnum = exports.ByVariableSearchArrayContainsAnyAcceptLanguageEnum = exports.ByVariableSearchArrayContainsAllAcceptLanguageEnum = exports.ByVariableSearchArrayContainsAcceptLanguageEnum = exports.ByVariableExportExistsAcceptLanguageEnum = exports.ByVariableExportEqualsStringAcceptLanguageEnum = exports.ByVariableExportEqualsNumberAcceptLanguageEnum = exports.ByVariableExportEqualsNullAcceptLanguageEnum = exports.ByVariableExportEqualsBooleanAcceptLanguageEnum = exports.ByVariableExportArrayNotEmptyAcceptLanguageEnum = exports.ByVariableExportArrayLengthEqualsAcceptLanguageEnum = exports.ByVariableExportArrayLengthAtMostAcceptLanguageEnum = exports.ByVariableExportArrayLengthAtLeastAcceptLanguageEnum = exports.ByVariableExportArrayEmptyAcceptLanguageEnum = exports.ByVariableExportArrayContainsAnyAcceptLanguageEnum = exports.ByVariableExportArrayContainsAllAcceptLanguageEnum = exports.ByVariableExportArrayContainsAcceptLanguageEnum = exports.ByVariableCountArrayContainsAnyAcceptLanguageEnum = exports.ByVariableCountArrayContainsAllAcceptLanguageEnum = exports.ByVariableCountArrayContainsAcceptLanguageEnum = exports.AutomationOperationAcceptLanguageEnum = exports.AgentOperationAcceptLanguageEnum = exports.ImportAcceptLanguageEnum = exports.ExportAcceptLanguageEnum = exports.LeadsApi = void 0;
-exports.VerifySubscriptionAcceptLanguageEnum = exports.UpdateSyncProfileAcceptLanguageEnum = exports.UpdateProjectOperatorAcceptLanguageEnum = exports.UpdateNotesAcceptLanguageEnum = exports.UpdateBlacklistAcceptLanguageEnum = exports.UpdateBirthdayAcceptLanguageEnum = exports.SegmentsAcceptLanguageEnum = exports.SegmentOperationAcceptLanguageEnum = exports.SearchByDeliveryAcceptLanguageEnum = exports.SearchByAutomationAcceptLanguageEnum = exports.SearchAcceptLanguageEnum = exports.RefreshAcceptLanguageEnum = exports.LeadsGetByIdAcceptLanguageEnum = exports.ImportTableSuggestAcceptLanguageEnum = exports.ImportTableStartAcceptLanguageEnum = exports.ImportTablePreviewAcceptLanguageEnum = exports.ImportTableParseAcceptLanguageEnum = exports.ImportFileUploadAcceptLanguageEnum = exports.ImportFileStartAcceptLanguageEnum = exports.ImportFileRetryAcceptLanguageEnum = exports.ImportFileResumeAcceptLanguageEnum = exports.ImportFilePreviewAcceptLanguageEnum = exports.ImportFileInspectAcceptLanguageEnum = exports.GetSubscriptionUtmTreeAcceptLanguageEnum = exports.GetSubscriptionUtmTreeChannelTypeEnum = exports.GetImportFileStatusAcceptLanguageEnum = exports.GetImportFileErrorsAcceptLanguageEnum = exports.GetConsentAcceptancesAcceptLanguageEnum = exports.GetByVariableSearchArrayNotEmptyAcceptLanguageEnum = void 0;
+exports.GetByVariableSearchArrayLengthAtMostAcceptLanguageEnum = exports.GetByVariableSearchArrayLengthAtMostOrderEnum = exports.GetByVariableSearchArrayLengthAtLeastAcceptLanguageEnum = exports.GetByVariableSearchArrayLengthAtLeastOrderEnum = exports.GetByVariableSearchArrayEmptyAcceptLanguageEnum = exports.GetByVariableSearchArrayEmptyOrderEnum = exports.GetByVariableCountExistsAcceptLanguageEnum = exports.GetByVariableCountEqualsStringAcceptLanguageEnum = exports.GetByVariableCountEqualsNumberAcceptLanguageEnum = exports.GetByVariableCountEqualsNullAcceptLanguageEnum = exports.GetByVariableCountEqualsBooleanAcceptLanguageEnum = exports.GetByVariableCountArrayNotEmptyAcceptLanguageEnum = exports.GetByVariableCountArrayLengthEqualsAcceptLanguageEnum = exports.GetByVariableCountArrayLengthAtMostAcceptLanguageEnum = exports.GetByVariableCountArrayLengthAtLeastAcceptLanguageEnum = exports.GetByVariableCountArrayEmptyAcceptLanguageEnum = exports.ExportByDeliveryAcceptLanguageEnum = exports.DeleteSegmentsAcceptLanguageEnum = exports.ByVariableSelectionSearchAcceptLanguageEnum = exports.ByVariableSelectionExportAcceptLanguageEnum = exports.ByVariableSelectionCountAcceptLanguageEnum = exports.ByVariableSearchExistsAcceptLanguageEnum = exports.ByVariableSearchEqualsStringAcceptLanguageEnum = exports.ByVariableSearchEqualsNumberAcceptLanguageEnum = exports.ByVariableSearchEqualsNullAcceptLanguageEnum = exports.ByVariableSearchEqualsBooleanAcceptLanguageEnum = exports.ByVariableSearchArrayContainsAnyAcceptLanguageEnum = exports.ByVariableSearchArrayContainsAllAcceptLanguageEnum = exports.ByVariableSearchArrayContainsAcceptLanguageEnum = exports.ByVariableExportExistsAcceptLanguageEnum = exports.ByVariableExportEqualsStringAcceptLanguageEnum = exports.ByVariableExportEqualsNumberAcceptLanguageEnum = exports.ByVariableExportEqualsNullAcceptLanguageEnum = exports.ByVariableExportEqualsBooleanAcceptLanguageEnum = exports.ByVariableExportArrayNotEmptyAcceptLanguageEnum = exports.ByVariableExportArrayLengthEqualsAcceptLanguageEnum = exports.ByVariableExportArrayLengthAtMostAcceptLanguageEnum = exports.ByVariableExportArrayLengthAtLeastAcceptLanguageEnum = exports.ByVariableExportArrayEmptyAcceptLanguageEnum = exports.ByVariableExportArrayContainsAnyAcceptLanguageEnum = exports.ByVariableExportArrayContainsAllAcceptLanguageEnum = exports.ByVariableExportArrayContainsAcceptLanguageEnum = exports.ByVariableCountArrayContainsAnyAcceptLanguageEnum = exports.ByVariableCountArrayContainsAllAcceptLanguageEnum = exports.ByVariableCountArrayContainsAcceptLanguageEnum = exports.AutomationOperationAcceptLanguageEnum = exports.AgentOperationAcceptLanguageEnum = exports.ImportAcceptLanguageEnum = exports.ExportAcceptLanguageEnum = exports.LeadsApi = void 0;
+exports.VerifySubscriptionAcceptLanguageEnum = exports.UpdateSyncProfileAcceptLanguageEnum = exports.UpdateProjectOperatorAcceptLanguageEnum = exports.UpdateNotesAcceptLanguageEnum = exports.UpdateLabelsAcceptLanguageEnum = exports.UpdateBlacklistAcceptLanguageEnum = exports.UpdateBirthdayAcceptLanguageEnum = exports.SegmentsAcceptLanguageEnum = exports.SegmentOperationAcceptLanguageEnum = exports.SearchByDeliveryAcceptLanguageEnum = exports.SearchByAutomationAcceptLanguageEnum = exports.SearchAcceptLanguageEnum = exports.RefreshAcceptLanguageEnum = exports.LeadsGetByIdAcceptLanguageEnum = exports.ImportTableSuggestAcceptLanguageEnum = exports.ImportTableStartAcceptLanguageEnum = exports.ImportTablePreviewAcceptLanguageEnum = exports.ImportTableParseAcceptLanguageEnum = exports.ImportFileUploadAcceptLanguageEnum = exports.ImportFileStartAcceptLanguageEnum = exports.ImportFileRetryAcceptLanguageEnum = exports.ImportFileResumeAcceptLanguageEnum = exports.ImportFilePreviewAcceptLanguageEnum = exports.ImportFileInspectAcceptLanguageEnum = exports.GetSubscriptionUtmTreeAcceptLanguageEnum = exports.GetSubscriptionUtmTreeChannelTypeEnum = exports.GetImportFileStatusAcceptLanguageEnum = exports.GetImportFileErrorsAcceptLanguageEnum = exports.GetConsentAcceptancesAcceptLanguageEnum = exports.GetByVariableSearchArrayNotEmptyAcceptLanguageEnum = exports.GetByVariableSearchArrayNotEmptyOrderEnum = exports.GetByVariableSearchArrayLengthEqualsAcceptLanguageEnum = exports.GetByVariableSearchArrayLengthEqualsOrderEnum = void 0;
 const runtime = __importStar(require("../runtime"));
 const index_1 = require("../models/index");
 /**
@@ -1340,6 +1340,140 @@ class LeadsApi extends runtime.BaseAPI {
      */
     async byVariableSearchExists(requestParameters, initOverrides) {
         const response = await this.byVariableSearchExistsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+    /**
+     *
+     */
+    async byVariableSelectionCountRaw(requestParameters, initOverrides) {
+        if (requestParameters['leadVariableLeadsSelectionDto'] == null) {
+            throw new runtime.RequiredError('leadVariableLeadsSelectionDto', 'Required parameter "leadVariableLeadsSelectionDto" was null or undefined when calling byVariableSelectionCount().');
+        }
+        const queryParameters = {};
+        const headerParameters = {};
+        headerParameters['Content-Type'] = 'application/json';
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
+        }
+        const response = await this.request({
+            path: `/api/leads/by-variable/selection/count`,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: (0, index_1.LeadVariableLeadsSelectionDtoToJSON)(requestParameters['leadVariableLeadsSelectionDto']),
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.CountLeadsByVariableResponseDtoFromJSON)(jsonValue));
+    }
+    /**
+     *
+     */
+    async byVariableSelectionCount(requestParameters, initOverrides) {
+        const response = await this.byVariableSelectionCountRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+    /**
+     * , , .
+     *
+     */
+    async byVariableSelectionExportRaw(requestParameters, initOverrides) {
+        if (requestParameters['exportLeadsByVariableDto'] == null) {
+            throw new runtime.RequiredError('exportLeadsByVariableDto', 'Required parameter "exportLeadsByVariableDto" was null or undefined when calling byVariableSelectionExport().');
+        }
+        const queryParameters = {};
+        const headerParameters = {};
+        headerParameters['Content-Type'] = 'application/json';
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_leads"]);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_leads"]);
+        }
+        const response = await this.request({
+            path: `/api/leads/by-variable/selection/export`,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: (0, index_1.ExportLeadsByVariableDtoToJSON)(requestParameters['exportLeadsByVariableDto']),
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ProcessResponseDtoFromJSON)(jsonValue));
+    }
+    /**
+     * , , .
+     *
+     */
+    async byVariableSelectionExport(requestParameters, initOverrides) {
+        const response = await this.byVariableSelectionExportRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+    /**
+     *
+     */
+    async byVariableSelectionSearchRaw(requestParameters, initOverrides) {
+        if (requestParameters['searchLeadsByVariableDto'] == null) {
+            throw new runtime.RequiredError('searchLeadsByVariableDto', 'Required parameter "searchLeadsByVariableDto" was null or undefined when calling byVariableSelectionSearch().');
+        }
+        const queryParameters = {};
+        const headerParameters = {};
+        headerParameters['Content-Type'] = 'application/json';
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
+        }
+        const response = await this.request({
+            path: `/api/leads/by-variable/selection/search`,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: (0, index_1.SearchLeadsByVariableDtoToJSON)(requestParameters['searchLeadsByVariableDto']),
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.SearchLeadsByVariableResponseDtoFromJSON)(jsonValue));
+    }
+    /**
+     *
+     */
+    async byVariableSelectionSearch(requestParameters, initOverrides) {
+        const response = await this.byVariableSelectionSearchRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
@@ -3562,6 +3696,55 @@ class LeadsApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
+     * . .
+     *
+     */
+    async updateLabelsRaw(requestParameters, initOverrides) {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError('id', 'Required parameter "id" was null or undefined when calling updateLabels().');
+        }
+        if (requestParameters['updateLeadLabelsDto'] == null) {
+            throw new runtime.RequiredError('updateLeadLabelsDto', 'Required parameter "updateLeadLabelsDto" was null or undefined when calling updateLabels().');
+        }
+        const queryParameters = {};
+        const headerParameters = {};
+        headerParameters['Content-Type'] = 'application/json';
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_leads"]);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_leads"]);
+        }
+        const response = await this.request({
+            path: `/api/leads/{id}/labels`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
+            method: 'PATCH',
+            headers: headerParameters,
+            query: queryParameters,
+            body: (0, index_1.UpdateLeadLabelsDtoToJSON)(requestParameters['updateLeadLabelsDto']),
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LeadResponseDtoFromJSON)(jsonValue));
+    }
+    /**
+     * . .
+     *
+     */
+    async updateLabels(requestParameters, initOverrides) {
+        const response = await this.updateLabelsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+    /**
      * . null .
      *
      */
@@ -3955,6 +4138,27 @@ exports.ByVariableSearchExistsAcceptLanguageEnum = {
 /**
  * @export
  */
+exports.ByVariableSelectionCountAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+};
+/**
+ * @export
+ */
+exports.ByVariableSelectionExportAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+};
+/**
+ * @export
+ */
+exports.ByVariableSelectionSearchAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+};
+/**
+ * @export
+ */
 exports.DeleteSegmentsAcceptLanguageEnum = {
     Ru: 'ru',
     En: 'en'
@@ -4285,6 +4489,13 @@ exports.UpdateBirthdayAcceptLanguageEnum = {
  * @export
  */
 exports.UpdateBlacklistAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+};
+/**
+ * @export
+ */
+exports.UpdateLabelsAcceptLanguageEnum = {
     Ru: 'ru',
     En: 'en'
 };

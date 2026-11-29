@@ -27,6 +27,12 @@ export interface EventTelegramInvoiceDto {
      * @memberof EventTelegramInvoiceDto
      */
     amount: number;
+    /**
+     * Telegram Stars.
+     * @type {boolean}
+     * @memberof EventTelegramInvoiceDto
+     */
+    subscription?: boolean;
 }
 /**
  * Check if a given object implements the EventTelegramInvoiceDto interface.

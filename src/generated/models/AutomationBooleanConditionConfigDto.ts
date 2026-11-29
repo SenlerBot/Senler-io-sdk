@@ -234,7 +234,7 @@ export interface AutomationBooleanConditionConfigDto {
      */
     variableType?: AutomationBooleanConditionConfigDtoVariableTypeEnum;
     /**
-     * .
+     * . convert .
      * @type {string}
      * @memberof AutomationBooleanConditionConfigDto
      */
@@ -252,11 +252,17 @@ export interface AutomationBooleanConditionConfigDto {
      */
     variableValueType?: AutomationBooleanConditionConfigDtoVariableValueTypeEnum;
     /**
-     * . JSON scalar, object array. (mixed type)
+     * . convert , {{project.catalog}}. (mixed type)
      * @type {{ [key: string]: any; }}
      * @memberof AutomationBooleanConditionConfigDto
      */
     variableValue?: { [key: string]: any; } | null;
+    /**
+     * convert. .
+     * @type {string}
+     * @memberof AutomationBooleanConditionConfigDto
+     */
+    variableItemLabelPath?: string;
     /**
      * .
      * @type {string}
@@ -400,7 +406,8 @@ export const AutomationBooleanConditionConfigDtoVariableOperationEnum = {
     RemoveItems: 'remove_items',
     MergeObject: 'merge_object',
     RemoveObjectKeys: 'remove_object_keys',
-    Formula: 'formula'
+    Formula: 'formula',
+    Convert: 'convert'
 } as const;
 export type AutomationBooleanConditionConfigDtoVariableOperationEnum = typeof AutomationBooleanConditionConfigDtoVariableOperationEnum[keyof typeof AutomationBooleanConditionConfigDtoVariableOperationEnum];
 
@@ -505,6 +512,7 @@ export function AutomationBooleanConditionConfigDtoFromJSONTyped(json: any, igno
         'variableOperator': json['variable_operator'] == null ? undefined : json['variable_operator'],
         'variableValueType': json['variable_value_type'] == null ? undefined : json['variable_value_type'],
         'variableValue': json['variable_value'] == null ? undefined : json['variable_value'],
+        'variableItemLabelPath': json['variable_item_label_path'] == null ? undefined : json['variable_item_label_path'],
         'variableDurationUnit': json['variable_duration_unit'] == null ? undefined : json['variable_duration_unit'],
     };
 }
@@ -556,6 +564,7 @@ export function AutomationBooleanConditionConfigDtoToJSONTyped(value?: Automatio
         'variable_operator': value['variableOperator'],
         'variable_value_type': value['variableValueType'],
         'variable_value': value['variableValue'],
+        'variable_item_label_path': value['variableItemLabelPath'],
         'variable_duration_unit': value['variableDurationUnit'],
     };
 }

@@ -18,6 +18,7 @@ exports.KnowledgeTableRowsResponseDtoFromJSON = KnowledgeTableRowsResponseDtoFro
 exports.KnowledgeTableRowsResponseDtoFromJSONTyped = KnowledgeTableRowsResponseDtoFromJSONTyped;
 exports.KnowledgeTableRowsResponseDtoToJSON = KnowledgeTableRowsResponseDtoToJSON;
 exports.KnowledgeTableRowsResponseDtoToJSONTyped = KnowledgeTableRowsResponseDtoToJSONTyped;
+const KnowledgeTableRowGroupDto_1 = require("./KnowledgeTableRowGroupDto");
 /**
  * Check if a given object implements the KnowledgeTableRowsResponseDto interface.
  */
@@ -44,6 +45,8 @@ function KnowledgeTableRowsResponseDtoFromJSONTyped(json, ignoreDiscriminator) {
         'sheetId': json['sheet_id'],
         'total': json['total'],
         'rows': json['rows'],
+        'totalGroups': json['total_groups'] == null ? undefined : json['total_groups'],
+        'groups': json['groups'] == null ? undefined : (json['groups'].map(KnowledgeTableRowGroupDto_1.KnowledgeTableRowGroupDtoFromJSON)),
     };
 }
 function KnowledgeTableRowsResponseDtoToJSON(json) {
@@ -58,5 +61,7 @@ function KnowledgeTableRowsResponseDtoToJSONTyped(value, ignoreDiscriminator = f
         'sheet_id': value['sheetId'],
         'total': value['total'],
         'rows': value['rows'],
+        'total_groups': value['totalGroups'],
+        'groups': value['groups'] == null ? undefined : (value['groups'].map(KnowledgeTableRowGroupDto_1.KnowledgeTableRowGroupDtoToJSON)),
     };
 }

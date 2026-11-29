@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime';
+import type { KnowledgeTableRowGroupDto } from './KnowledgeTableRowGroupDto';
+import {
+    KnowledgeTableRowGroupDtoFromJSON,
+    KnowledgeTableRowGroupDtoFromJSONTyped,
+    KnowledgeTableRowGroupDtoToJSON,
+    KnowledgeTableRowGroupDtoToJSONTyped,
+} from './KnowledgeTableRowGroupDto';
+
 /**
  * KnowledgeTableRowsResponseDto.
  * @export
@@ -32,17 +40,29 @@ export interface KnowledgeTableRowsResponseDto {
      */
     sheetId: string;
     /**
-     * total.
+     * , , .
      * @type {number}
      * @memberof KnowledgeTableRowsResponseDto
      */
     total: number;
     /**
-     * rows.
+     * ; group_by , groups.
      * @type {Array<{ [key: string]: any; }>}
      * @memberof KnowledgeTableRowsResponseDto
      */
     rows: Array<{ [key: string]: any; }>;
+    /**
+     * ; group_by.
+     * @type {number}
+     * @memberof KnowledgeTableRowsResponseDto
+     */
+    totalGroups?: number;
+    /**
+     * ; group_by. count total.
+     * @type {Array<KnowledgeTableRowGroupDto>}
+     * @memberof KnowledgeTableRowsResponseDto
+     */
+    groups?: Array<KnowledgeTableRowGroupDto>;
 }
 
 /**
@@ -70,6 +90,8 @@ export function KnowledgeTableRowsResponseDtoFromJSONTyped(json: any, ignoreDisc
         'sheetId': json['sheet_id'],
         'total': json['total'],
         'rows': json['rows'],
+        'totalGroups': json['total_groups'] == null ? undefined : json['total_groups'],
+        'groups': json['groups'] == null ? undefined : ((json['groups'] as Array<any>).map(KnowledgeTableRowGroupDtoFromJSON)),
     };
 }
 
@@ -88,5 +110,7 @@ export function KnowledgeTableRowsResponseDtoToJSONTyped(value?: KnowledgeTableR
         'sheet_id': value['sheetId'],
         'total': value['total'],
         'rows': value['rows'],
+        'total_groups': value['totalGroups'],
+        'groups': value['groups'] == null ? undefined : ((value['groups'] as Array<any>).map(KnowledgeTableRowGroupDtoToJSON)),
     };
 }

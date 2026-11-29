@@ -23,12 +23,6 @@ export interface UpdateRecipientStepDto {
      */
     title: LocalizedTextDto;
     /**
-     *
-     * @type {LocalizedTextDto}
-     * @memberof UpdateRecipientStepDto
-     */
-    description?: LocalizedTextDto;
-    /**
      * . custom_instruction .
      * @type {boolean}
      * @memberof UpdateRecipientStepDto
@@ -40,6 +34,18 @@ export interface UpdateRecipientStepDto {
      * @memberof UpdateRecipientStepDto
      */
     order?: number;
+    /**
+     * , , null, . .
+     * @type {LocalizedTextDto}
+     * @memberof UpdateRecipientStepDto
+     */
+    description?: LocalizedTextDto | null;
+    /**
+     * , .
+     * @type {boolean}
+     * @memberof UpdateRecipientStepDto
+     */
+    transferPreviousRecipient?: boolean;
     /**
      * ID
      * @type {string}

@@ -1945,7 +1945,7 @@ class KnowledgeBaseApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * , . equals/contains, , limit offset.
+     * , . equals/contains, columns group_by, , limit offset. total . group_by rows : groups values/count total_groups. , . ; .
      *
      */
     async tablesRowsQueryRaw(requestParameters, initOverrides) {
@@ -1986,7 +1986,7 @@ class KnowledgeBaseApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.KnowledgeTableRowsResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * , . equals/contains, , limit offset.
+     * , . equals/contains, columns group_by, , limit offset. total . group_by rows : groups values/count total_groups. , . ; .
      *
      */
     async tablesRowsQuery(requestParameters, initOverrides) {

@@ -18,6 +18,7 @@ exports.AppAutomationEventRoutingDtoFromJSON = AppAutomationEventRoutingDtoFromJ
 exports.AppAutomationEventRoutingDtoFromJSONTyped = AppAutomationEventRoutingDtoFromJSONTyped;
 exports.AppAutomationEventRoutingDtoToJSON = AppAutomationEventRoutingDtoToJSON;
 exports.AppAutomationEventRoutingDtoToJSONTyped = AppAutomationEventRoutingDtoToJSONTyped;
+const AppAutomationEventRoutingDtoLeadVariableValue_1 = require("./AppAutomationEventRoutingDtoLeadVariableValue");
 /**
  * Check if a given object implements the AppAutomationEventRoutingDto interface.
  */
@@ -41,7 +42,7 @@ function AppAutomationEventRoutingDtoFromJSONTyped(json, ignoreDiscriminator) {
         'dialogVariableName': json['dialog_variable_name'],
         'dialogVariableValue': json['dialog_variable_value'],
         'leadVariableName': json['lead_variable_name'] == null ? undefined : json['lead_variable_name'],
-        'leadVariableValue': json['lead_variable_value'] == null ? undefined : json['lead_variable_value'],
+        'leadVariableValue': json['lead_variable_value'] == null ? undefined : (0, AppAutomationEventRoutingDtoLeadVariableValue_1.AppAutomationEventRoutingDtoLeadVariableValueFromJSON)(json['lead_variable_value']),
         'createDialogIfMissing': json['create_dialog_if_missing'],
     };
 }
@@ -56,7 +57,7 @@ function AppAutomationEventRoutingDtoToJSONTyped(value, ignoreDiscriminator = fa
         'dialog_variable_name': value['dialogVariableName'],
         'dialog_variable_value': value['dialogVariableValue'],
         'lead_variable_name': value['leadVariableName'],
-        'lead_variable_value': value['leadVariableValue'],
+        'lead_variable_value': (0, AppAutomationEventRoutingDtoLeadVariableValue_1.AppAutomationEventRoutingDtoLeadVariableValueToJSON)(value['leadVariableValue']),
         'create_dialog_if_missing': value['createDialogIfMissing'],
     };
 }

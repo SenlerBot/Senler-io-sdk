@@ -46,7 +46,7 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.UpdateLeadCreditLimitsAcceptLanguageEnum = exports.LeadsCreditsAcceptLanguageEnum = exports.LeadsCreditLimitsResetAcceptLanguageEnum = exports.GetLeadsCreditStateAcceptLanguageEnum = exports.GetLeadsCreditOperationsAcceptLanguageEnum = exports.GetLeadCreditLimitsAcceptLanguageEnum = exports.ProjectsLeadCreditLimitsApi = void 0;
+exports.UpdateLeadsCreditLimitsAcceptLanguageEnum = exports.UpdateLeadCreditLimitsAcceptLanguageEnum = exports.LeadsCreditsAcceptLanguageEnum = exports.LeadsCreditLimitsResetAcceptLanguageEnum = exports.GetLeadsCreditStateAcceptLanguageEnum = exports.GetLeadsCreditOperationsAcceptLanguageEnum = exports.GetLeadCreditLimitsAcceptLanguageEnum = exports.ProjectsLeadCreditLimitsApi = void 0;
 const runtime = __importStar(require("../runtime"));
 const index_1 = require("../models/index");
 /**
@@ -190,7 +190,7 @@ class ProjectsLeadCreditLimitsApi extends runtime.BaseAPI {
             headers: headerParameters,
             query: queryParameters,
         }, initOverrides);
-        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LeadCreditStateDtoFromJSON)(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LeadCreditDetailDtoFromJSON)(jsonValue));
     }
     /**
      * .
@@ -353,6 +353,58 @@ class ProjectsLeadCreditLimitsApi extends runtime.BaseAPI {
         const response = await this.updateLeadCreditLimitsRaw(requestParameters, initOverrides);
         return await response.value();
     }
+    /**
+     * .
+     *
+     */
+    async updateLeadsCreditLimitsRaw(requestParameters, initOverrides) {
+        if (requestParameters['projectId'] == null) {
+            throw new runtime.RequiredError('projectId', 'Required parameter "projectId" was null or undefined when calling updateLeadsCreditLimits().');
+        }
+        if (requestParameters['leadId'] == null) {
+            throw new runtime.RequiredError('leadId', 'Required parameter "leadId" was null or undefined when calling updateLeadsCreditLimits().');
+        }
+        if (requestParameters['updateLeadCreditLimitsDto'] == null) {
+            throw new runtime.RequiredError('updateLeadCreditLimitsDto', 'Required parameter "updateLeadCreditLimitsDto" was null or undefined when calling updateLeadsCreditLimits().');
+        }
+        const queryParameters = {};
+        const headerParameters = {};
+        headerParameters['Content-Type'] = 'application/json';
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_leads"]);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_leads"]);
+        }
+        const response = await this.request({
+            path: `/api/projects/{projectId}/leads/{leadId}/credit-limits`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))).replace(`{${"leadId"}}`, encodeURIComponent(String(requestParameters['leadId']))),
+            method: 'PUT',
+            headers: headerParameters,
+            query: queryParameters,
+            body: (0, index_1.UpdateLeadCreditLimitsDtoToJSON)(requestParameters['updateLeadCreditLimitsDto']),
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LeadCreditDetailDtoFromJSON)(jsonValue));
+    }
+    /**
+     * .
+     *
+     */
+    async updateLeadsCreditLimits(requestParameters, initOverrides) {
+        const response = await this.updateLeadsCreditLimitsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
 }
 exports.ProjectsLeadCreditLimitsApi = ProjectsLeadCreditLimitsApi;
 /**
@@ -394,6 +446,13 @@ exports.LeadsCreditsAcceptLanguageEnum = {
  * @export
  */
 exports.UpdateLeadCreditLimitsAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+};
+/**
+ * @export
+ */
+exports.UpdateLeadsCreditLimitsAcceptLanguageEnum = {
     Ru: 'ru',
     En: 'en'
 };

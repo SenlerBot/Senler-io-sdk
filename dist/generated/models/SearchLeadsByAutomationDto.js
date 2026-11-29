@@ -13,12 +13,19 @@
  * Do not edit the class manually.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.SearchLeadsByAutomationDtoStatusEnum = void 0;
+exports.SearchLeadsByAutomationDtoStatusEnum = exports.SearchLeadsByAutomationDtoTaskScopeEnum = void 0;
 exports.instanceOfSearchLeadsByAutomationDto = instanceOfSearchLeadsByAutomationDto;
 exports.SearchLeadsByAutomationDtoFromJSON = SearchLeadsByAutomationDtoFromJSON;
 exports.SearchLeadsByAutomationDtoFromJSONTyped = SearchLeadsByAutomationDtoFromJSONTyped;
 exports.SearchLeadsByAutomationDtoToJSON = SearchLeadsByAutomationDtoToJSON;
 exports.SearchLeadsByAutomationDtoToJSONTyped = SearchLeadsByAutomationDtoToJSONTyped;
+/**
+ * @export
+ */
+exports.SearchLeadsByAutomationDtoTaskScopeEnum = {
+    History: 'history',
+    Latest: 'latest'
+};
 /**
  * @export
  */
@@ -50,6 +57,8 @@ function SearchLeadsByAutomationDtoFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
+        'taskScope': json['task_scope'] == null ? undefined : json['task_scope'],
+        'buttonId': json['button_id'] == null ? undefined : json['button_id'],
         'projectId': json['project_id'],
         'automationId': json['automation_id'],
         'channelIds': json['channel_ids'] == null ? undefined : json['channel_ids'],
@@ -68,6 +77,8 @@ function SearchLeadsByAutomationDtoToJSONTyped(value, ignoreDiscriminator = fals
         return value;
     }
     return {
+        'task_scope': value['taskScope'],
+        'button_id': value['buttonId'],
         'project_id': value['projectId'],
         'automation_id': value['automationId'],
         'channel_ids': value['channelIds'],

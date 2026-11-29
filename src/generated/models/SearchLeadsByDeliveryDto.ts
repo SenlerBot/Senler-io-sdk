@@ -76,7 +76,11 @@ export interface SearchLeadsByDeliveryDto {
 export const SearchLeadsByDeliveryDtoResultEnum = {
     Sent: 'sent',
     Failed: 'failed',
-    NotSent: 'not_sent'
+    NotSent: 'not_sent',
+    Delivered: 'delivered',
+    PendingDelivery: 'pending_delivery',
+    Read: 'read',
+    ReadUnconfirmed: 'read_unconfirmed'
 } as const;
 export type SearchLeadsByDeliveryDtoResultEnum = typeof SearchLeadsByDeliveryDtoResultEnum[keyof typeof SearchLeadsByDeliveryDtoResultEnum];
 

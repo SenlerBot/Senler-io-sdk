@@ -144,12 +144,12 @@ export declare class AgentsLandingApi extends runtime.BaseAPI {
      */
     getLandingShareLinks(requestParameters: GetLandingShareLinksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentLandingLinksResponseDto>;
     /**
-     * , . .
+     * , . . : UTM- . .
      * ,
      */
     getLandingStatisticsRaw(requestParameters: GetLandingStatisticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingStatisticsReportDto>>;
     /**
-     * , . .
+     * , . . : UTM- . .
      * ,
      */
     getLandingStatistics(requestParameters: GetLandingStatisticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingStatisticsReportDto>;

@@ -19,6 +19,7 @@ exports.AutomationFormulaPreviewResponseDtoFromJSONTyped = AutomationFormulaPrev
 exports.AutomationFormulaPreviewResponseDtoToJSON = AutomationFormulaPreviewResponseDtoToJSON;
 exports.AutomationFormulaPreviewResponseDtoToJSONTyped = AutomationFormulaPreviewResponseDtoToJSONTyped;
 const AutomationFormulaIssueDto_1 = require("./AutomationFormulaIssueDto");
+const AutomationFormulaPreviewResponseDtoResult_1 = require("./AutomationFormulaPreviewResponseDtoResult");
 /**
  * Check if a given object implements the AutomationFormulaPreviewResponseDto interface.
  */
@@ -48,7 +49,7 @@ function AutomationFormulaPreviewResponseDtoFromJSONTyped(json, ignoreDiscrimina
         'valid': json['valid'],
         'evaluated': json['evaluated'],
         'references': json['references'],
-        'result': json['result'],
+        'result': (0, AutomationFormulaPreviewResponseDtoResult_1.AutomationFormulaPreviewResponseDtoResultFromJSON)(json['result']),
         'resultType': json['result_type'],
         'error': (0, AutomationFormulaIssueDto_1.AutomationFormulaIssueDtoFromJSON)(json['error']),
     };
@@ -64,7 +65,7 @@ function AutomationFormulaPreviewResponseDtoToJSONTyped(value, ignoreDiscriminat
         'valid': value['valid'],
         'evaluated': value['evaluated'],
         'references': value['references'],
-        'result': value['result'],
+        'result': (0, AutomationFormulaPreviewResponseDtoResult_1.AutomationFormulaPreviewResponseDtoResultToJSON)(value['result']),
         'result_type': value['resultType'],
         'error': (0, AutomationFormulaIssueDto_1.AutomationFormulaIssueDtoToJSON)(value['error']),
     };

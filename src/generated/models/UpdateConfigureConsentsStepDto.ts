@@ -34,12 +34,6 @@ export interface UpdateConfigureConsentsStepDto {
      */
     title: LocalizedTextDto;
     /**
-     *
-     * @type {LocalizedTextDto}
-     * @memberof UpdateConfigureConsentsStepDto
-     */
-    description?: LocalizedTextDto;
-    /**
      * . custom_instruction .
      * @type {boolean}
      * @memberof UpdateConfigureConsentsStepDto
@@ -51,6 +45,12 @@ export interface UpdateConfigureConsentsStepDto {
      * @memberof UpdateConfigureConsentsStepDto
      */
     order?: number;
+    /**
+     * , , null, . .
+     * @type {LocalizedTextDto}
+     * @memberof UpdateConfigureConsentsStepDto
+     */
+    description?: LocalizedTextDto | null;
     /**
      * app_resource_id
      * @type {string}
@@ -79,9 +79,9 @@ export function UpdateConfigureConsentsStepDtoFromJSONTyped(json: any, ignoreDis
     return {
 
         'title': LocalizedTextDtoFromJSON(json['title']),
-        'description': json['description'] == null ? undefined : LocalizedTextDtoFromJSON(json['description']),
         'isRequired': json['is_required'] == null ? undefined : json['is_required'],
         'order': json['order'] == null ? undefined : json['order'],
+        'description': json['description'] == null ? undefined : LocalizedTextDtoFromJSON(json['description']),
         'segmentResourceId': json['segment_resource_id'],
     };
 }
@@ -98,9 +98,9 @@ export function UpdateConfigureConsentsStepDtoToJSONTyped(value?: UpdateConfigur
     return {
 
         'title': LocalizedTextDtoToJSON(value['title']),
-        'description': LocalizedTextDtoToJSON(value['description']),
         'is_required': value['isRequired'],
         'order': value['order'],
+        'description': LocalizedTextDtoToJSON(value['description']),
         'segment_resource_id': value['segmentResourceId'],
     };
 }

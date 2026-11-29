@@ -28,7 +28,7 @@ export interface LiveVoiceStatisticsDto {
      */
     durationSeconds: number;
     /**
-     * ; 1 = 10000 ;
+     * (1 = 10000 ). .
      * @type {number}
      * @memberof LiveVoiceStatisticsDto
      */

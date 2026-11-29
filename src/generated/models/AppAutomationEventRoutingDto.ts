@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime';
+import type { AppAutomationEventRoutingDtoLeadVariableValue } from './AppAutomationEventRoutingDtoLeadVariableValue';
+import {
+    AppAutomationEventRoutingDtoLeadVariableValueFromJSON,
+    AppAutomationEventRoutingDtoLeadVariableValueFromJSONTyped,
+    AppAutomationEventRoutingDtoLeadVariableValueToJSON,
+    AppAutomationEventRoutingDtoLeadVariableValueToJSONTyped,
+} from './AppAutomationEventRoutingDtoLeadVariableValue';
+
 /**
  * AppAutomationEventRoutingDto.
  * @export
@@ -38,11 +46,11 @@ export interface AppAutomationEventRoutingDto {
      */
     leadVariableName?: string;
     /**
-     * . (mixed type)
-     * @type {{ [key: string]: any; }}
+     *
+     * @type {AppAutomationEventRoutingDtoLeadVariableValue}
      * @memberof AppAutomationEventRoutingDto
      */
-    leadVariableValue?: { [key: string]: any; };
+    leadVariableValue?: AppAutomationEventRoutingDtoLeadVariableValue;
     /**
      * , .
      * @type {boolean}
@@ -74,7 +82,7 @@ export function AppAutomationEventRoutingDtoFromJSONTyped(json: any, ignoreDiscr
         'dialogVariableName': json['dialog_variable_name'],
         'dialogVariableValue': json['dialog_variable_value'],
         'leadVariableName': json['lead_variable_name'] == null ? undefined : json['lead_variable_name'],
-        'leadVariableValue': json['lead_variable_value'] == null ? undefined : json['lead_variable_value'],
+        'leadVariableValue': json['lead_variable_value'] == null ? undefined : AppAutomationEventRoutingDtoLeadVariableValueFromJSON(json['lead_variable_value']),
         'createDialogIfMissing': json['create_dialog_if_missing'],
     };
 }
@@ -93,7 +101,7 @@ export function AppAutomationEventRoutingDtoToJSONTyped(value?: AppAutomationEve
         'dialog_variable_name': value['dialogVariableName'],
         'dialog_variable_value': value['dialogVariableValue'],
         'lead_variable_name': value['leadVariableName'],
-        'lead_variable_value': value['leadVariableValue'],
+        'lead_variable_value': AppAutomationEventRoutingDtoLeadVariableValueToJSON(value['leadVariableValue']),
         'create_dialog_if_missing': value['createDialogIfMissing'],
     };
 }

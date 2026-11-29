@@ -34,12 +34,6 @@ export interface UpdateRecipientStepDto {
      */
     title: LocalizedTextDto;
     /**
-     *
-     * @type {LocalizedTextDto}
-     * @memberof UpdateRecipientStepDto
-     */
-    description?: LocalizedTextDto;
-    /**
      * . custom_instruction .
      * @type {boolean}
      * @memberof UpdateRecipientStepDto
@@ -51,6 +45,18 @@ export interface UpdateRecipientStepDto {
      * @memberof UpdateRecipientStepDto
      */
     order?: number;
+    /**
+     * , , null, . .
+     * @type {LocalizedTextDto}
+     * @memberof UpdateRecipientStepDto
+     */
+    description?: LocalizedTextDto | null;
+    /**
+     * , .
+     * @type {boolean}
+     * @memberof UpdateRecipientStepDto
+     */
+    transferPreviousRecipient?: boolean;
     /**
      * ID
      * @type {string}
@@ -79,9 +85,10 @@ export function UpdateRecipientStepDtoFromJSONTyped(json: any, ignoreDiscriminat
     return {
 
         'title': LocalizedTextDtoFromJSON(json['title']),
-        'description': json['description'] == null ? undefined : LocalizedTextDtoFromJSON(json['description']),
         'isRequired': json['is_required'] == null ? undefined : json['is_required'],
         'order': json['order'] == null ? undefined : json['order'],
+        'description': json['description'] == null ? undefined : LocalizedTextDtoFromJSON(json['description']),
+        'transferPreviousRecipient': json['transfer_previous_recipient'] == null ? undefined : json['transfer_previous_recipient'],
         'variableName': json['variable_name'],
     };
 }
@@ -98,9 +105,10 @@ export function UpdateRecipientStepDtoToJSONTyped(value?: UpdateRecipientStepDto
     return {
 
         'title': LocalizedTextDtoToJSON(value['title']),
-        'description': LocalizedTextDtoToJSON(value['description']),
         'is_required': value['isRequired'],
         'order': value['order'],
+        'description': LocalizedTextDtoToJSON(value['description']),
+        'transfer_previous_recipient': value['transferPreviousRecipient'],
         'variable_name': value['variableName'],
     };
 }

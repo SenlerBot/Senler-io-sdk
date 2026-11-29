@@ -20,6 +20,18 @@ import { mapValues } from '../runtime';
  */
 export interface SearchLeadsByAutomationDto {
     /**
+     *
+     * @type {string}
+     * @memberof SearchLeadsByAutomationDto
+     */
+    taskScope?: SearchLeadsByAutomationDtoTaskScopeEnum;
+    /**
+     * UUID
+     * @type {string}
+     * @memberof SearchLeadsByAutomationDto
+     */
+    buttonId?: string;
+    /**
      * UUID
      * @type {string}
      * @memberof SearchLeadsByAutomationDto
@@ -73,6 +85,15 @@ export interface SearchLeadsByAutomationDto {
 /**
  * @export
  */
+export const SearchLeadsByAutomationDtoTaskScopeEnum = {
+    History: 'history',
+    Latest: 'latest'
+} as const;
+export type SearchLeadsByAutomationDtoTaskScopeEnum = typeof SearchLeadsByAutomationDtoTaskScopeEnum[keyof typeof SearchLeadsByAutomationDtoTaskScopeEnum];
+
+/**
+ * @export
+ */
 export const SearchLeadsByAutomationDtoStatusEnum = {
     Queued: 'queued',
     Processing: 'processing',
@@ -105,6 +126,8 @@ export function SearchLeadsByAutomationDtoFromJSONTyped(json: any, ignoreDiscrim
     }
     return {
 
+        'taskScope': json['task_scope'] == null ? undefined : json['task_scope'],
+        'buttonId': json['button_id'] == null ? undefined : json['button_id'],
         'projectId': json['project_id'],
         'automationId': json['automation_id'],
         'channelIds': json['channel_ids'] == null ? undefined : json['channel_ids'],
@@ -127,6 +150,8 @@ export function SearchLeadsByAutomationDtoToJSONTyped(value?: SearchLeadsByAutom
 
     return {
 
+        'task_scope': value['taskScope'],
+        'button_id': value['buttonId'],
         'project_id': value['projectId'],
         'automation_id': value['automationId'],
         'channel_ids': value['channelIds'],

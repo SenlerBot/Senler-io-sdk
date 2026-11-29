@@ -9,6 +9,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import type { AgentInstalledAppToolConfiguredParameterDtoAllowedValuesInner } from './AgentInstalledAppToolConfiguredParameterDtoAllowedValuesInner';
 /**
  * AgentInstalledAppToolConfiguredParameterDto.
  * @export
@@ -41,12 +42,10 @@ export interface AgentInstalledAppToolConfiguredParameterDto {
     required: boolean;
     /**
      * . .
-     * @type {Array<{ [key: string]: any; }>}
+     * @type {Array<AgentInstalledAppToolConfiguredParameterDtoAllowedValuesInner>}
      * @memberof AgentInstalledAppToolConfiguredParameterDto
      */
-    allowedValues: Array<{
-        [key: string]: any;
-    }>;
+    allowedValues: Array<AgentInstalledAppToolConfiguredParameterDtoAllowedValuesInner>;
 }
 /**
  * @export

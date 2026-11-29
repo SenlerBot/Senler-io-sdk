@@ -53,6 +53,12 @@ export interface LeadResponseDto {
     city?: string | null;
     /**
      *
+     * @type {Array<string>}
+     * @memberof LeadResponseDto
+     */
+    labels?: Array<string>;
+    /**
+     *
      * @type {string}
      * @memberof LeadResponseDto
      */

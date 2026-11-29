@@ -10,7 +10,7 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import type { ActiveDialogTestsDto, AnalysisJobDto, AnalysisJobQueryDto, DiagnosticEntityOptionsDto, DiagnosticsEstimateDto, DiagnosticsHistoryDto, DiagnosticsResponseDto, DiagnosticsResultDto, DiagnosticsSnapshotQueryDto, DialogTestingResultDto, DrillDownByAgentResponseDto, DrillDownByMetricResponseDto, EstimateSummarizationResponseDto, GenerateDiagnosticsDto, GenerateSummarizationRequestDto, InsightHistoryDto, MetricsLogResponseDto, ResumeAnalysisJobDto, SummarizationHistoryResponseDto, SummarizationResponseDto, SummarizationSettingsResponseDto, TopAgentsResponseDto, TopMetricsResponseDto, UpdateSummarizationSettingsRequestDto } from '../models/index';
+import type { ActiveDialogTestsDto, AgentMetricsCoverageDto, AnalysisJobDto, AnalysisJobQueryDto, DiagnosticEntityOptionsDto, DiagnosticsEstimateDto, DiagnosticsHistoryDto, DiagnosticsResponseDto, DiagnosticsResultDto, DiagnosticsSnapshotQueryDto, DialogTestingResultDto, DrillDownByAgentResponseDto, DrillDownByMetricResponseDto, EstimateSummarizationResponseDto, GenerateDiagnosticsDto, GenerateSummarizationRequestDto, InsightHistoryDto, MetricsLogResponseDto, ResumeAnalysisJobDto, SummarizationHistoryResponseDto, SummarizationResponseDto, SummarizationSettingsResponseDto, TopAgentsResponseDto, TopMetricsResponseDto, UpdateSummarizationSettingsRequestDto } from '../models/index';
 export interface AnalysisJobsPauseRequest {
     analysisJobQueryDto: AnalysisJobQueryDto;
     acceptLanguage?: AnalysisJobsPauseAcceptLanguageEnum;
@@ -30,6 +30,10 @@ export interface DiagnosticsGenerateRequest {
 export interface DiagnosticsSaveRequest {
     diagnosticsSnapshotQueryDto: DiagnosticsSnapshotQueryDto;
     acceptLanguage?: DiagnosticsSaveAcceptLanguageEnum;
+}
+export interface GetAgentMetricsCoverageRequest {
+    projectId: string;
+    acceptLanguage?: GetAgentMetricsCoverageAcceptLanguageEnum;
 }
 export interface GetAgentsTopMetricsRequest {
     agentId: string;
@@ -245,6 +249,14 @@ export declare class AnalyticsApi extends runtime.BaseAPI {
      *
      */
     diagnosticsSave(requestParameters: DiagnosticsSaveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DiagnosticsResponseDto>;
+    /**
+     * ,
+     */
+    getAgentMetricsCoverageRaw(requestParameters: GetAgentMetricsCoverageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentMetricsCoverageDto>>;
+    /**
+     * ,
+     */
+    getAgentMetricsCoverage(requestParameters: GetAgentMetricsCoverageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentMetricsCoverageDto>;
     /**
      * . , .
      * L1:
@@ -506,6 +518,14 @@ export declare const DiagnosticsSaveAcceptLanguageEnum: {
     readonly En: "en";
 };
 export type DiagnosticsSaveAcceptLanguageEnum = typeof DiagnosticsSaveAcceptLanguageEnum[keyof typeof DiagnosticsSaveAcceptLanguageEnum];
+/**
+ * @export
+ */
+export declare const GetAgentMetricsCoverageAcceptLanguageEnum: {
+    readonly Ru: "ru";
+    readonly En: "en";
+};
+export type GetAgentMetricsCoverageAcceptLanguageEnum = typeof GetAgentMetricsCoverageAcceptLanguageEnum[keyof typeof GetAgentMetricsCoverageAcceptLanguageEnum];
 /**
  * @export
  */

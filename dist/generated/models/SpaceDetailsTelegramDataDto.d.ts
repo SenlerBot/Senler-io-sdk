@@ -34,11 +34,17 @@ export interface SpaceDetailsTelegramDataDto {
      */
     linkedChatId?: string;
     /**
-     * ID Telegram-.
+     * ID Telegram.
      * @type {number}
      * @memberof SpaceDetailsTelegramDataDto
      */
     postMessageId?: number;
+    /**
+     * ID Telegram-.
+     * @type {number}
+     * @memberof SpaceDetailsTelegramDataDto
+     */
+    originalPostMessageId?: number;
     /**
      * ID Telegram-.
      * @type {string}

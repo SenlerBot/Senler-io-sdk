@@ -115,6 +115,12 @@ export interface AppVersionStepResponseDto {
      */
     segmentResourceId?: string | null;
     /**
+     * .
+     * @type {boolean}
+     * @memberof AppVersionStepResponseDto
+     */
+    transferPreviousRecipient?: boolean;
+    /**
      * ,
      * @type {string}
      * @memberof AppVersionStepResponseDto
@@ -233,6 +239,7 @@ export function AppVersionStepResponseDtoFromJSONTyped(json: any, ignoreDiscrimi
         'isRequired': json['is_required'],
         'agentResourceId': json['agent_resource_id'] == null ? undefined : json['agent_resource_id'],
         'segmentResourceId': json['segment_resource_id'] == null ? undefined : json['segment_resource_id'],
+        'transferPreviousRecipient': json['transfer_previous_recipient'] == null ? undefined : json['transfer_previous_recipient'],
         'role': json['role'] == null ? undefined : json['role'],
         'variables': ((json['variables'] as Array<any>).map(AppVersionStepVariableResponseDtoFromJSON)),
         'defaultAssignment': json['default_assignment'] == null ? undefined : DefaultAssignmentResponseDtoFromJSON(json['default_assignment']),
@@ -265,6 +272,7 @@ export function AppVersionStepResponseDtoToJSONTyped(value?: AppVersionStepRespo
         'is_required': value['isRequired'],
         'agent_resource_id': value['agentResourceId'],
         'segment_resource_id': value['segmentResourceId'],
+        'transfer_previous_recipient': value['transferPreviousRecipient'],
         'role': value['role'],
         'variables': ((value['variables'] as Array<any>).map(AppVersionStepVariableResponseDtoToJSON)),
         'default_assignment': DefaultAssignmentResponseDtoToJSON(value['defaultAssignment']),

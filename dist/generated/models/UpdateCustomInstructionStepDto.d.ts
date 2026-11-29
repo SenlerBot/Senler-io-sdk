@@ -23,12 +23,6 @@ export interface UpdateCustomInstructionStepDto {
      */
     title: LocalizedTextDto;
     /**
-     *
-     * @type {LocalizedTextDto}
-     * @memberof UpdateCustomInstructionStepDto
-     */
-    description?: LocalizedTextDto;
-    /**
      * . custom_instruction .
      * @type {boolean}
      * @memberof UpdateCustomInstructionStepDto
@@ -40,6 +34,12 @@ export interface UpdateCustomInstructionStepDto {
      * @memberof UpdateCustomInstructionStepDto
      */
     order?: number;
+    /**
+     * , , null, . .
+     * @type {LocalizedTextDto}
+     * @memberof UpdateCustomInstructionStepDto
+     */
+    description?: LocalizedTextDto | null;
 }
 /**
  * Check if a given object implements the UpdateCustomInstructionStepDto interface.

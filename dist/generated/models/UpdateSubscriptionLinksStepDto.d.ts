@@ -24,12 +24,6 @@ export interface UpdateSubscriptionLinksStepDto {
      */
     title: LocalizedTextDto;
     /**
-     *
-     * @type {LocalizedTextDto}
-     * @memberof UpdateSubscriptionLinksStepDto
-     */
-    description?: LocalizedTextDto;
-    /**
      * . custom_instruction .
      * @type {boolean}
      * @memberof UpdateSubscriptionLinksStepDto
@@ -41,6 +35,12 @@ export interface UpdateSubscriptionLinksStepDto {
      * @memberof UpdateSubscriptionLinksStepDto
      */
     order?: number;
+    /**
+     * , , null, . .
+     * @type {LocalizedTextDto}
+     * @memberof UpdateSubscriptionLinksStepDto
+     */
+    description?: LocalizedTextDto | null;
     /**
      * subscription links.
      * @type {Array<AppVersionSubscriptionLinkDto>}

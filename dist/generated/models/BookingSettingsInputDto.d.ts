@@ -22,11 +22,11 @@ export interface BookingSettingsInputDto {
      */
     expectedRevision: number;
     /**
-     *
+     * . , . .
      * @type {string}
      * @memberof BookingSettingsInputDto
      */
-    currencyCode: string;
+    currencyCode?: string;
     /**
      *
      * @type {number}

@@ -18,7 +18,7 @@ exports.InstallationConsentSegmentResponseDtoFromJSON = InstallationConsentSegme
 exports.InstallationConsentSegmentResponseDtoFromJSONTyped = InstallationConsentSegmentResponseDtoFromJSONTyped;
 exports.InstallationConsentSegmentResponseDtoToJSON = InstallationConsentSegmentResponseDtoToJSON;
 exports.InstallationConsentSegmentResponseDtoToJSONTyped = InstallationConsentSegmentResponseDtoToJSONTyped;
-const SegmentRequiredConsentDto_1 = require("./SegmentRequiredConsentDto");
+const InstallationConsentSelectionResponseDto_1 = require("./InstallationConsentSelectionResponseDto");
 /**
  * Check if a given object implements the InstallationConsentSegmentResponseDto interface.
  */
@@ -41,7 +41,7 @@ function InstallationConsentSegmentResponseDtoFromJSONTyped(json, ignoreDiscrimi
     return {
         'id': json['id'],
         'name': json['name'],
-        'requiredConsents': (json['required_consents'].map(SegmentRequiredConsentDto_1.SegmentRequiredConsentDtoFromJSON)),
+        'requiredConsents': (json['required_consents'].map(InstallationConsentSelectionResponseDto_1.InstallationConsentSelectionResponseDtoFromJSON)),
     };
 }
 function InstallationConsentSegmentResponseDtoToJSON(json) {
@@ -54,6 +54,6 @@ function InstallationConsentSegmentResponseDtoToJSONTyped(value, ignoreDiscrimin
     return {
         'id': value['id'],
         'name': value['name'],
-        'required_consents': (value['requiredConsents'].map(SegmentRequiredConsentDto_1.SegmentRequiredConsentDtoToJSON)),
+        'required_consents': (value['requiredConsents'].map(InstallationConsentSelectionResponseDto_1.InstallationConsentSelectionResponseDtoToJSON)),
     };
 }

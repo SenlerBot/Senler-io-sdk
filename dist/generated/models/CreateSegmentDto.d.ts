@@ -17,6 +17,12 @@ import type { SegmentRequiredConsentDto } from './SegmentRequiredConsentDto';
  */
 export interface CreateSegmentDto {
     /**
+     *
+     * @type {Array<string>}
+     * @memberof CreateSegmentDto
+     */
+    tags?: Array<string>;
+    /**
      * . .
      * @type {boolean}
      * @memberof CreateSegmentDto

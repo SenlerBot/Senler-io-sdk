@@ -35,6 +35,7 @@ function CreateSegmentDtoFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
+        'tags': json['tags'] == null ? undefined : json['tags'],
         'suppressAgentResponseOnSubscription': json['suppress_agent_response_on_subscription'] == null ? undefined : json['suppress_agent_response_on_subscription'],
         'name': json['name'],
         'requiredConsents': json['required_consents'] == null ? undefined : (json['required_consents'].map(SegmentRequiredConsentDto_1.SegmentRequiredConsentDtoFromJSON)),
@@ -49,6 +50,7 @@ function CreateSegmentDtoToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
+        'tags': value['tags'],
         'suppress_agent_response_on_subscription': value['suppressAgentResponseOnSubscription'],
         'name': value['name'],
         'required_consents': value['requiredConsents'] == null ? undefined : (value['requiredConsents'].map(SegmentRequiredConsentDto_1.SegmentRequiredConsentDtoToJSON)),

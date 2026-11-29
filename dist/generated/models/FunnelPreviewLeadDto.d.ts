@@ -41,6 +41,12 @@ export interface FunnelPreviewLeadDto {
      */
     expectedRevision: number;
     /**
+     * preview-leads; null, . expected_revision
+     * @type {number}
+     * @memberof FunnelPreviewLeadDto
+     */
+    expectedParticipationRevision?: number | null;
+    /**
      *
      * @type {Array<string>}
      * @memberof FunnelPreviewLeadDto

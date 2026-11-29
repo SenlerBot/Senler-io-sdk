@@ -44,6 +44,7 @@ function FunnelPlacementDtoFromJSONTyped(json, ignoreDiscriminator) {
         'expectedStageId': json['expected_stage_id'],
         'expectedTransitionId': json['expected_transition_id'],
         'expectedRevision': json['expected_revision'],
+        'expectedParticipationRevision': json['expected_participation_revision'] == null ? undefined : json['expected_participation_revision'],
     };
 }
 function FunnelPlacementDtoToJSON(json) {
@@ -58,5 +59,6 @@ function FunnelPlacementDtoToJSONTyped(value, ignoreDiscriminator = false) {
         'expected_stage_id': value['expectedStageId'],
         'expected_transition_id': value['expectedTransitionId'],
         'expected_revision': value['expectedRevision'],
+        'expected_participation_revision': value['expectedParticipationRevision'],
     };
 }

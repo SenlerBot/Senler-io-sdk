@@ -18,6 +18,8 @@ exports.SimulateAutomationTriggerTestEventPayloadDtoFromJSON = SimulateAutomatio
 exports.SimulateAutomationTriggerTestEventPayloadDtoFromJSONTyped = SimulateAutomationTriggerTestEventPayloadDtoFromJSONTyped;
 exports.SimulateAutomationTriggerTestEventPayloadDtoToJSON = SimulateAutomationTriggerTestEventPayloadDtoToJSON;
 exports.SimulateAutomationTriggerTestEventPayloadDtoToJSONTyped = SimulateAutomationTriggerTestEventPayloadDtoToJSONTyped;
+const TelegramPostStarsTestSampleDto_1 = require("./TelegramPostStarsTestSampleDto");
+const AutomationPaymentTestSampleDto_1 = require("./AutomationPaymentTestSampleDto");
 /**
  * Check if a given object implements the SimulateAutomationTriggerTestEventPayloadDto interface.
  */
@@ -32,6 +34,9 @@ function SimulateAutomationTriggerTestEventPayloadDtoFromJSONTyped(json, ignoreD
         return json;
     }
     return {
+        'channelId': json['channel_id'] == null ? undefined : json['channel_id'],
+        'post': json['post'] == null ? undefined : (0, TelegramPostStarsTestSampleDto_1.TelegramPostStarsTestSampleDtoFromJSON)(json['post']),
+        'payment': json['payment'] == null ? undefined : (0, AutomationPaymentTestSampleDto_1.AutomationPaymentTestSampleDtoFromJSON)(json['payment']),
         'startPayload': json['start_payload'] == null ? undefined : json['start_payload'],
         'reactionValue': json['reaction_value'] == null ? undefined : json['reaction_value'],
         'segmentId': json['segment_id'] == null ? undefined : json['segment_id'],
@@ -46,6 +51,9 @@ function SimulateAutomationTriggerTestEventPayloadDtoToJSONTyped(value, ignoreDi
         return value;
     }
     return {
+        'channel_id': value['channelId'],
+        'post': (0, TelegramPostStarsTestSampleDto_1.TelegramPostStarsTestSampleDtoToJSON)(value['post']),
+        'payment': (0, AutomationPaymentTestSampleDto_1.AutomationPaymentTestSampleDtoToJSON)(value['payment']),
         'start_payload': value['startPayload'],
         'reaction_value': value['reactionValue'],
         'segment_id': value['segmentId'],

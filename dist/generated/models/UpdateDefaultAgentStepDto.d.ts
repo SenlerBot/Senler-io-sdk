@@ -24,12 +24,6 @@ export interface UpdateDefaultAgentStepDto {
      */
     title: LocalizedTextDto;
     /**
-     *
-     * @type {LocalizedTextDto}
-     * @memberof UpdateDefaultAgentStepDto
-     */
-    description?: LocalizedTextDto;
-    /**
      * . custom_instruction .
      * @type {boolean}
      * @memberof UpdateDefaultAgentStepDto
@@ -41,6 +35,12 @@ export interface UpdateDefaultAgentStepDto {
      * @memberof UpdateDefaultAgentStepDto
      */
     order?: number;
+    /**
+     * , , null, . .
+     * @type {LocalizedTextDto}
+     * @memberof UpdateDefaultAgentStepDto
+     */
+    description?: LocalizedTextDto | null;
     /**
      * app_resource_id
      * @type {string}

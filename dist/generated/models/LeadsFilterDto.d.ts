@@ -9,7 +9,9 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import type { LeadConsentFilterDto } from './LeadConsentFilterDto';
 import type { LeadSubscriptionUtmPathDto } from './LeadSubscriptionUtmPathDto';
+import type { LeadAudienceConditionDto } from './LeadAudienceConditionDto';
 import type { LeadFunnelFilterDto } from './LeadFunnelFilterDto';
 /**
  * LeadsFilterDto.
@@ -17,6 +19,138 @@ import type { LeadFunnelFilterDto } from './LeadFunnelFilterDto';
  * @interface LeadsFilterDto
  */
 export interface LeadsFilterDto {
+    /**
+     * , . .
+     * @type {Array<LeadAudienceConditionDto>}
+     * @memberof LeadsFilterDto
+     */
+    audienceConditions?: Array<LeadAudienceConditionDto>;
+    /**
+     * REF VK
+     * @type {string}
+     * @memberof LeadsFilterDto
+     */
+    ref?: string;
+    /**
+     * REF_SOURCE VK
+     * @type {string}
+     * @memberof LeadsFilterDto
+     */
+    refSource?: string;
+    /**
+     *
+     * @type {string}
+     * @memberof LeadsFilterDto
+     */
+    label?: string;
+    /**
+     *
+     * @type {string}
+     * @memberof LeadsFilterDto
+     */
+    excludeLabel?: string;
+    /**
+     *
+     * @type {string}
+     * @memberof LeadsFilterDto
+     */
+    segmentTag?: string;
+    /**
+     *
+     * @type {string}
+     * @memberof LeadsFilterDto
+     */
+    excludeSegmentTag?: string;
+    /**
+     *
+     * @type {string}
+     * @memberof LeadsFilterDto
+     */
+    sex?: LeadsFilterDtoSexEnum;
+    /**
+     *
+     * @type {LeadConsentFilterDto}
+     * @memberof LeadsFilterDto
+     */
+    consent?: LeadConsentFilterDto;
+    /**
+     * , UTC
+     * @type {Date}
+     * @memberof LeadsFilterDto
+     */
+    lastIncomingFrom?: Date;
+    /**
+     * , UTC
+     * @type {Date}
+     * @memberof LeadsFilterDto
+     */
+    lastIncomingTo?: Date;
+    /**
+     *
+     * @type {boolean}
+     * @memberof LeadsFilterDto
+     */
+    noIncoming?: boolean;
+    /**
+     * ,
+     * @type {string}
+     * @memberof LeadsFilterDto
+     */
+    city?: string;
+    /**
+     * ,
+     * @type {string}
+     * @memberof LeadsFilterDto
+     */
+    country?: string;
+    /**
+     * ,
+     * @type {string}
+     * @memberof LeadsFilterDto
+     */
+    languageCode?: string;
+    /**
+     *
+     * @type {number}
+     * @memberof LeadsFilterDto
+     */
+    ageMin?: number;
+    /**
+     *
+     * @type {number}
+     * @memberof LeadsFilterDto
+     */
+    ageMax?: number;
+    /**
+     * ,
+     * @type {number}
+     * @memberof LeadsFilterDto
+     */
+    birthMonth?: number;
+    /**
+     * ,
+     * @type {Array<string>}
+     * @memberof LeadsFilterDto
+     */
+    missingProfileFields?: Array<LeadsFilterDtoMissingProfileFieldsEnum>;
+    /**
+     *
+     * @type {Array<string>}
+     * @memberof LeadsFilterDto
+     */
+    excludeSegmentIds?: Array<string>;
+    /**
+     * ,
+     * @type {Date}
+     * @memberof LeadsFilterDto
+     */
+    subscribedAtFrom?: Date;
+    /**
+     *
+     * @type {Date}
+     * @memberof LeadsFilterDto
+     */
+    subscribedAtTo?: Date;
     /**
      * . ;
      * @type {Array<LeadFunnelFilterDto>}
@@ -144,6 +278,26 @@ export interface LeadsFilterDto {
      */
     utmPaths?: Array<LeadSubscriptionUtmPathDto>;
 }
+/**
+ * @export
+ */
+export declare const LeadsFilterDtoSexEnum: {
+    readonly Female: "female";
+    readonly Male: "male";
+};
+export type LeadsFilterDtoSexEnum = typeof LeadsFilterDtoSexEnum[keyof typeof LeadsFilterDtoSexEnum];
+/**
+ * @export
+ */
+export declare const LeadsFilterDtoMissingProfileFieldsEnum: {
+    readonly City: "city";
+    readonly Country: "country";
+    readonly LanguageCode: "language_code";
+    readonly Age: "age";
+    readonly Birthday: "birthday";
+    readonly Sex: "sex";
+};
+export type LeadsFilterDtoMissingProfileFieldsEnum = typeof LeadsFilterDtoMissingProfileFieldsEnum[keyof typeof LeadsFilterDtoMissingProfileFieldsEnum];
 /**
  * @export
  */

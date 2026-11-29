@@ -26,11 +26,11 @@ export interface BookingSettingsInputDto {
      */
     expectedRevision: number;
     /**
-     *
+     * . , . .
      * @type {string}
      * @memberof BookingSettingsInputDto
      */
-    currencyCode: string;
+    currencyCode?: string;
     /**
      *
      * @type {number}
@@ -68,7 +68,6 @@ export interface BookingSettingsInputDto {
  */
 export function instanceOfBookingSettingsInputDto(value: object): value is BookingSettingsInputDto {
     if (!('expectedRevision' in value) || value['expectedRevision'] === undefined) return false;
-    if (!('currencyCode' in value) || value['currencyCode'] === undefined) return false;
     if (!('slotStepMinutes' in value) || value['slotStepMinutes'] === undefined) return false;
     if (!('bookingHorizonDays' in value) || value['bookingHorizonDays'] === undefined) return false;
     if (!('minAdvanceMinutes' in value) || value['minAdvanceMinutes'] === undefined) return false;
@@ -88,7 +87,7 @@ export function BookingSettingsInputDtoFromJSONTyped(json: any, ignoreDiscrimina
     return {
 
         'expectedRevision': json['expected_revision'],
-        'currencyCode': json['currency_code'],
+        'currencyCode': json['currency_code'] == null ? undefined : json['currency_code'],
         'slotStepMinutes': json['slot_step_minutes'],
         'bookingHorizonDays': json['booking_horizon_days'],
         'minAdvanceMinutes': json['min_advance_minutes'],

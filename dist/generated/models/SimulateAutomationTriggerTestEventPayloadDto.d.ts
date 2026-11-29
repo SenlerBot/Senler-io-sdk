@@ -9,12 +9,32 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import type { TelegramPostStarsTestSampleDto } from './TelegramPostStarsTestSampleDto';
+import type { AutomationPaymentTestSampleDto } from './AutomationPaymentTestSampleDto';
 /**
  * SimulateAutomationTriggerTestEventPayloadDto.
  * @export
  * @interface SimulateAutomationTriggerTestEventPayloadDto
  */
 export interface SimulateAutomationTriggerTestEventPayloadDto {
+    /**
+     * telegram_post_stars UUID , .
+     * @type {string}
+     * @memberof SimulateAutomationTriggerTestEventPayloadDto
+     */
+    channelId?: string;
+    /**
+     * telegram_post_stars .
+     * @type {TelegramPostStarsTestSampleDto}
+     * @memberof SimulateAutomationTriggerTestEventPayloadDto
+     */
+    post?: TelegramPostStarsTestSampleDto;
+    /**
+     * payment_received . payment.channel_id.
+     * @type {AutomationPaymentTestSampleDto}
+     * @memberof SimulateAutomationTriggerTestEventPayloadDto
+     */
+    payment?: AutomationPaymentTestSampleDto;
     /**
      * . .
      * @type {string}

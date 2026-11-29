@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime';
+import type { AutomationFormulaSampleDtoValue } from './AutomationFormulaSampleDtoValue';
+import {
+    AutomationFormulaSampleDtoValueFromJSON,
+    AutomationFormulaSampleDtoValueFromJSONTyped,
+    AutomationFormulaSampleDtoValueToJSON,
+    AutomationFormulaSampleDtoValueToJSONTyped,
+} from './AutomationFormulaSampleDtoValue';
+
 /**
  * AutomationFormulaSampleDto.
  * @export
@@ -26,11 +34,11 @@ export interface AutomationFormulaSampleDto {
      */
     reference: string;
     /**
-     * . . null . (mixed type)
-     * @type {{ [key: string]: any; }}
+     *
+     * @type {AutomationFormulaSampleDtoValue}
      * @memberof AutomationFormulaSampleDto
      */
-    value: { [key: string]: any; } | null;
+    value: AutomationFormulaSampleDtoValue | null;
 }
 
 /**
@@ -53,7 +61,7 @@ export function AutomationFormulaSampleDtoFromJSONTyped(json: any, ignoreDiscrim
     return {
 
         'reference': json['reference'],
-        'value': json['value'],
+        'value': AutomationFormulaSampleDtoValueFromJSON(json['value']),
     };
 }
 
@@ -69,6 +77,6 @@ export function AutomationFormulaSampleDtoToJSONTyped(value?: AutomationFormulaS
     return {
 
         'reference': value['reference'],
-        'value': value['value'],
+        'value': AutomationFormulaSampleDtoValueToJSON(value['value']),
     };
 }

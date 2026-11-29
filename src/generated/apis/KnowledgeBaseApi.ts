@@ -3024,7 +3024,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . equals/contains, , limit offset.
+     * , . equals/contains, columns group_by, , limit offset. total . group_by rows : groups values/count total_groups. , . ; .
      *
      */
     async tablesRowsQueryRaw(requestParameters: TablesRowsQueryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableRowsResponseDto>> {
@@ -3082,7 +3082,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . equals/contains, , limit offset.
+     * , . equals/contains, columns group_by, , limit offset. total . group_by rows : groups values/count total_groups. , . ; .
      *
      */
     async tablesRowsQuery(requestParameters: TablesRowsQueryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableRowsResponseDto> {

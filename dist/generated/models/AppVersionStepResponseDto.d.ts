@@ -86,6 +86,12 @@ export interface AppVersionStepResponseDto {
      */
     segmentResourceId?: string | null;
     /**
+     * .
+     * @type {boolean}
+     * @memberof AppVersionStepResponseDto
+     */
+    transferPreviousRecipient?: boolean;
+    /**
      * ,
      * @type {string}
      * @memberof AppVersionStepResponseDto

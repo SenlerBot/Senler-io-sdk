@@ -41,12 +41,6 @@ export interface UpdateDefaultAgentStepDto {
      */
     title: LocalizedTextDto;
     /**
-     *
-     * @type {LocalizedTextDto}
-     * @memberof UpdateDefaultAgentStepDto
-     */
-    description?: LocalizedTextDto;
-    /**
      * . custom_instruction .
      * @type {boolean}
      * @memberof UpdateDefaultAgentStepDto
@@ -58,6 +52,12 @@ export interface UpdateDefaultAgentStepDto {
      * @memberof UpdateDefaultAgentStepDto
      */
     order?: number;
+    /**
+     * , , null, . .
+     * @type {LocalizedTextDto}
+     * @memberof UpdateDefaultAgentStepDto
+     */
+    description?: LocalizedTextDto | null;
     /**
      * app_resource_id
      * @type {string}
@@ -108,9 +108,9 @@ export function UpdateDefaultAgentStepDtoFromJSONTyped(json: any, ignoreDiscrimi
     return {
 
         'title': LocalizedTextDtoFromJSON(json['title']),
-        'description': json['description'] == null ? undefined : LocalizedTextDtoFromJSON(json['description']),
         'isRequired': json['is_required'] == null ? undefined : json['is_required'],
         'order': json['order'] == null ? undefined : json['order'],
+        'description': json['description'] == null ? undefined : LocalizedTextDtoFromJSON(json['description']),
         'agentResourceId': json['agent_resource_id'] == null ? undefined : json['agent_resource_id'],
         'role': json['role'] == null ? undefined : json['role'],
         'defaultAssignment': json['default_assignment'] == null ? undefined : DefaultAssignmentDtoFromJSON(json['default_assignment']),
@@ -129,9 +129,9 @@ export function UpdateDefaultAgentStepDtoToJSONTyped(value?: UpdateDefaultAgentS
     return {
 
         'title': LocalizedTextDtoToJSON(value['title']),
-        'description': LocalizedTextDtoToJSON(value['description']),
         'is_required': value['isRequired'],
         'order': value['order'],
+        'description': LocalizedTextDtoToJSON(value['description']),
         'agent_resource_id': value['agentResourceId'],
         'role': value['role'],
         'default_assignment': DefaultAssignmentDtoToJSON(value['defaultAssignment']),

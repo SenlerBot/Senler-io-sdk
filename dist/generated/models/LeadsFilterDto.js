@@ -13,14 +13,34 @@
  * Do not edit the class manually.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.LeadsFilterDtoLeadSourceEnum = exports.LeadsFilterDtoChannelTypeEnum = void 0;
+exports.LeadsFilterDtoLeadSourceEnum = exports.LeadsFilterDtoChannelTypeEnum = exports.LeadsFilterDtoMissingProfileFieldsEnum = exports.LeadsFilterDtoSexEnum = void 0;
 exports.instanceOfLeadsFilterDto = instanceOfLeadsFilterDto;
 exports.LeadsFilterDtoFromJSON = LeadsFilterDtoFromJSON;
 exports.LeadsFilterDtoFromJSONTyped = LeadsFilterDtoFromJSONTyped;
 exports.LeadsFilterDtoToJSON = LeadsFilterDtoToJSON;
 exports.LeadsFilterDtoToJSONTyped = LeadsFilterDtoToJSONTyped;
+const LeadConsentFilterDto_1 = require("./LeadConsentFilterDto");
 const LeadSubscriptionUtmPathDto_1 = require("./LeadSubscriptionUtmPathDto");
+const LeadAudienceConditionDto_1 = require("./LeadAudienceConditionDto");
 const LeadFunnelFilterDto_1 = require("./LeadFunnelFilterDto");
+/**
+ * @export
+ */
+exports.LeadsFilterDtoSexEnum = {
+    Female: 'female',
+    Male: 'male'
+};
+/**
+ * @export
+ */
+exports.LeadsFilterDtoMissingProfileFieldsEnum = {
+    City: 'city',
+    Country: 'country',
+    LanguageCode: 'language_code',
+    Age: 'age',
+    Birthday: 'birthday',
+    Sex: 'sex'
+};
 /**
  * @export
  */
@@ -67,6 +87,28 @@ function LeadsFilterDtoFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
+        'audienceConditions': json['audience_conditions'] == null ? undefined : (json['audience_conditions'].map(LeadAudienceConditionDto_1.LeadAudienceConditionDtoFromJSON)),
+        'ref': json['ref'] == null ? undefined : json['ref'],
+        'refSource': json['ref_source'] == null ? undefined : json['ref_source'],
+        'label': json['label'] == null ? undefined : json['label'],
+        'excludeLabel': json['exclude_label'] == null ? undefined : json['exclude_label'],
+        'segmentTag': json['segment_tag'] == null ? undefined : json['segment_tag'],
+        'excludeSegmentTag': json['exclude_segment_tag'] == null ? undefined : json['exclude_segment_tag'],
+        'sex': json['sex'] == null ? undefined : json['sex'],
+        'consent': json['consent'] == null ? undefined : (0, LeadConsentFilterDto_1.LeadConsentFilterDtoFromJSON)(json['consent']),
+        'lastIncomingFrom': json['last_incoming_from'] == null ? undefined : (new Date(json['last_incoming_from'])),
+        'lastIncomingTo': json['last_incoming_to'] == null ? undefined : (new Date(json['last_incoming_to'])),
+        'noIncoming': json['no_incoming'] == null ? undefined : json['no_incoming'],
+        'city': json['city'] == null ? undefined : json['city'],
+        'country': json['country'] == null ? undefined : json['country'],
+        'languageCode': json['language_code'] == null ? undefined : json['language_code'],
+        'ageMin': json['age_min'] == null ? undefined : json['age_min'],
+        'ageMax': json['age_max'] == null ? undefined : json['age_max'],
+        'birthMonth': json['birth_month'] == null ? undefined : json['birth_month'],
+        'missingProfileFields': json['missing_profile_fields'] == null ? undefined : json['missing_profile_fields'],
+        'excludeSegmentIds': json['exclude_segment_ids'] == null ? undefined : json['exclude_segment_ids'],
+        'subscribedAtFrom': json['subscribed_at_from'] == null ? undefined : (new Date(json['subscribed_at_from'])),
+        'subscribedAtTo': json['subscribed_at_to'] == null ? undefined : (new Date(json['subscribed_at_to'])),
         'funnels': json['funnels'] == null ? undefined : (json['funnels'].map(LeadFunnelFilterDto_1.LeadFunnelFilterDtoFromJSON)),
         'leadIds': json['lead_ids'] == null ? undefined : json['lead_ids'],
         'channelIds': json['channel_ids'] == null ? undefined : json['channel_ids'],
@@ -98,6 +140,28 @@ function LeadsFilterDtoToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
+        'audience_conditions': value['audienceConditions'] == null ? undefined : (value['audienceConditions'].map(LeadAudienceConditionDto_1.LeadAudienceConditionDtoToJSON)),
+        'ref': value['ref'],
+        'ref_source': value['refSource'],
+        'label': value['label'],
+        'exclude_label': value['excludeLabel'],
+        'segment_tag': value['segmentTag'],
+        'exclude_segment_tag': value['excludeSegmentTag'],
+        'sex': value['sex'],
+        'consent': (0, LeadConsentFilterDto_1.LeadConsentFilterDtoToJSON)(value['consent']),
+        'last_incoming_from': value['lastIncomingFrom'] == null ? undefined : ((value['lastIncomingFrom']).toISOString().substring(0, 10)),
+        'last_incoming_to': value['lastIncomingTo'] == null ? undefined : ((value['lastIncomingTo']).toISOString().substring(0, 10)),
+        'no_incoming': value['noIncoming'],
+        'city': value['city'],
+        'country': value['country'],
+        'language_code': value['languageCode'],
+        'age_min': value['ageMin'],
+        'age_max': value['ageMax'],
+        'birth_month': value['birthMonth'],
+        'missing_profile_fields': value['missingProfileFields'],
+        'exclude_segment_ids': value['excludeSegmentIds'],
+        'subscribed_at_from': value['subscribedAtFrom'] == null ? undefined : ((value['subscribedAtFrom']).toISOString()),
+        'subscribed_at_to': value['subscribedAtTo'] == null ? undefined : ((value['subscribedAtTo']).toISOString()),
         'funnels': value['funnels'] == null ? undefined : (value['funnels'].map(LeadFunnelFilterDto_1.LeadFunnelFilterDtoToJSON)),
         'lead_ids': value['leadIds'],
         'channel_ids': value['channelIds'],

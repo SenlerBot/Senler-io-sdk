@@ -19,12 +19,17 @@ exports.AutomationTableFilterDtoFromJSON = AutomationTableFilterDtoFromJSON;
 exports.AutomationTableFilterDtoFromJSONTyped = AutomationTableFilterDtoFromJSONTyped;
 exports.AutomationTableFilterDtoToJSON = AutomationTableFilterDtoToJSON;
 exports.AutomationTableFilterDtoToJSONTyped = AutomationTableFilterDtoToJSONTyped;
+const AutomationTableFilterDtoValue_1 = require("./AutomationTableFilterDtoValue");
 /**
  * @export
  */
 exports.AutomationTableFilterDtoOperatorEnum = {
     Equals: 'equals',
-    Contains: 'contains'
+    Contains: 'contains',
+    GreaterThan: 'greater_than',
+    GreaterThanOrEqual: 'greater_than_or_equal',
+    LessThan: 'less_than',
+    LessThanOrEqual: 'less_than_or_equal'
 };
 /**
  * @export
@@ -77,7 +82,7 @@ function AutomationTableFilterDtoFromJSONTyped(json, ignoreDiscriminator) {
         'columnHeader': json['column_header'] == null ? undefined : json['column_header'],
         'operator': json['operator'],
         'valueSource': json['value_source'] == null ? undefined : json['value_source'],
-        'value': json['value'] == null ? undefined : json['value'],
+        'value': json['value'] == null ? undefined : (0, AutomationTableFilterDtoValue_1.AutomationTableFilterDtoValueFromJSON)(json['value']),
         'variableScope': json['variable_scope'] == null ? undefined : json['variable_scope'],
         'variableName': json['variable_name'] == null ? undefined : json['variable_name'],
         'variableType': json['variable_type'] == null ? undefined : json['variable_type'],
@@ -95,7 +100,7 @@ function AutomationTableFilterDtoToJSONTyped(value, ignoreDiscriminator = false)
         'column_header': value['columnHeader'],
         'operator': value['operator'],
         'value_source': value['valueSource'],
-        'value': value['value'],
+        'value': (0, AutomationTableFilterDtoValue_1.AutomationTableFilterDtoValueToJSON)(value['value']),
         'variable_scope': value['variableScope'],
         'variable_name': value['variableName'],
         'variable_type': value['variableType'],

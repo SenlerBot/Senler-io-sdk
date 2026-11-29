@@ -38,11 +38,17 @@ export interface SpaceDetailsTelegramDataDto {
      */
     linkedChatId?: string;
     /**
-     * ID Telegram-.
+     * ID Telegram.
      * @type {number}
      * @memberof SpaceDetailsTelegramDataDto
      */
     postMessageId?: number;
+    /**
+     * ID Telegram-.
+     * @type {number}
+     * @memberof SpaceDetailsTelegramDataDto
+     */
+    originalPostMessageId?: number;
     /**
      * ID Telegram-.
      * @type {string}
@@ -108,6 +114,7 @@ export function SpaceDetailsTelegramDataDtoFromJSONTyped(json: any, ignoreDiscri
         'threadId': json['thread_id'] == null ? undefined : json['thread_id'],
         'linkedChatId': json['linked_chat_id'] == null ? undefined : json['linked_chat_id'],
         'postMessageId': json['post_message_id'] == null ? undefined : json['post_message_id'],
+        'originalPostMessageId': json['original_post_message_id'] == null ? undefined : json['original_post_message_id'],
         'postAuthorChatId': json['post_author_chat_id'] == null ? undefined : json['post_author_chat_id'],
         'postAuthorUsername': json['post_author_username'] == null ? undefined : json['post_author_username'],
         'chatType': json['chat_type'] == null ? undefined : json['chat_type'],
@@ -133,6 +140,7 @@ export function SpaceDetailsTelegramDataDtoToJSONTyped(value?: SpaceDetailsTeleg
         'thread_id': value['threadId'],
         'linked_chat_id': value['linkedChatId'],
         'post_message_id': value['postMessageId'],
+        'original_post_message_id': value['originalPostMessageId'],
         'post_author_chat_id': value['postAuthorChatId'],
         'post_author_username': value['postAuthorUsername'],
         'chat_type': value['chatType'],

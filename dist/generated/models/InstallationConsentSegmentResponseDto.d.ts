@@ -9,7 +9,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { SegmentRequiredConsentDto } from './SegmentRequiredConsentDto';
+import type { InstallationConsentSelectionResponseDto } from './InstallationConsentSelectionResponseDto';
 /**
  * InstallationConsentSegmentResponseDto.
  * @export
@@ -30,10 +30,10 @@ export interface InstallationConsentSegmentResponseDto {
     name: string;
     /**
      *
-     * @type {Array<SegmentRequiredConsentDto>}
+     * @type {Array<InstallationConsentSelectionResponseDto>}
      * @memberof InstallationConsentSegmentResponseDto
      */
-    requiredConsents: Array<SegmentRequiredConsentDto>;
+    requiredConsents: Array<InstallationConsentSelectionResponseDto>;
 }
 /**
  * Check if a given object implements the InstallationConsentSegmentResponseDto interface.

@@ -20,7 +20,7 @@ import { mapValues } from '../runtime';
  */
 export interface ReferralVisitResponseDto {
     /**
-     *
+     * ,
      * @type {string}
      * @memberof ReferralVisitResponseDto
      */

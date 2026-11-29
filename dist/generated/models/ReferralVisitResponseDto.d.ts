@@ -16,7 +16,7 @@
  */
 export interface ReferralVisitResponseDto {
     /**
-     *
+     * ,
      * @type {string}
      * @memberof ReferralVisitResponseDto
      */

@@ -211,7 +211,7 @@ export interface AutomationBooleanConditionConfigDto {
      */
     variableType?: AutomationBooleanConditionConfigDtoVariableTypeEnum;
     /**
-     * .
+     * . convert .
      * @type {string}
      * @memberof AutomationBooleanConditionConfigDto
      */
@@ -229,13 +229,19 @@ export interface AutomationBooleanConditionConfigDto {
      */
     variableValueType?: AutomationBooleanConditionConfigDtoVariableValueTypeEnum;
     /**
-     * . JSON scalar, object array. (mixed type)
+     * . convert , {{project.catalog}}. (mixed type)
      * @type {{ [key: string]: any; }}
      * @memberof AutomationBooleanConditionConfigDto
      */
     variableValue?: {
         [key: string]: any;
     } | null;
+    /**
+     * convert. .
+     * @type {string}
+     * @memberof AutomationBooleanConditionConfigDto
+     */
+    variableItemLabelPath?: string;
     /**
      * .
      * @type {string}
@@ -368,6 +374,7 @@ export declare const AutomationBooleanConditionConfigDtoVariableOperationEnum: {
     readonly MergeObject: "merge_object";
     readonly RemoveObjectKeys: "remove_object_keys";
     readonly Formula: "formula";
+    readonly Convert: "convert";
 };
 export type AutomationBooleanConditionConfigDtoVariableOperationEnum = typeof AutomationBooleanConditionConfigDtoVariableOperationEnum[keyof typeof AutomationBooleanConditionConfigDtoVariableOperationEnum];
 /**

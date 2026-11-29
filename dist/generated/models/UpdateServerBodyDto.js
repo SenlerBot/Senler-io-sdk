@@ -13,7 +13,7 @@
  * Do not edit the class manually.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.UpdateServerBodyDtoSenlerToolSearchLanguageEnum = exports.UpdateServerBodyDtoAuthModeEnum = exports.UpdateServerBodyDtoCustomAuthModeEnum = void 0;
+exports.UpdateServerBodyDtoAuthModeEnum = exports.UpdateServerBodyDtoCustomAuthModeEnum = void 0;
 exports.instanceOfUpdateServerBodyDto = instanceOfUpdateServerBodyDto;
 exports.UpdateServerBodyDtoFromJSON = UpdateServerBodyDtoFromJSON;
 exports.UpdateServerBodyDtoFromJSONTyped = UpdateServerBodyDtoFromJSONTyped;
@@ -37,13 +37,6 @@ exports.UpdateServerBodyDtoCustomAuthModeEnum = {
 exports.UpdateServerBodyDtoAuthModeEnum = {
     Project: 'project',
     Lead: 'lead'
-};
-/**
- * @export
- */
-exports.UpdateServerBodyDtoSenlerToolSearchLanguageEnum = {
-    Ru: 'ru',
-    En: 'en'
 };
 /**
  * Check if a given object implements the UpdateServerBodyDto interface.
@@ -71,8 +64,6 @@ function UpdateServerBodyDtoFromJSONTyped(json, ignoreDiscriminator) {
         'isActive': json['is_active'] == null ? undefined : json['is_active'],
         'customQueryParams': json['custom_query_params'] == null ? undefined : json['custom_query_params'],
         'authMode': json['auth_mode'] == null ? undefined : json['auth_mode'],
-        'senlerDynamicToolLoadingEnabled': json['senler_dynamic_tool_loading_enabled'] == null ? undefined : json['senler_dynamic_tool_loading_enabled'],
-        'senlerToolSearchLanguage': json['senler_tool_search_language'] == null ? undefined : json['senler_tool_search_language'],
         'meta': json['meta'] == null ? undefined : (0, CreateServerBodyDtoMeta_1.CreateServerBodyDtoMetaFromJSON)(json['meta']),
     };
 }
@@ -96,8 +87,6 @@ function UpdateServerBodyDtoToJSONTyped(value, ignoreDiscriminator = false) {
         'is_active': value['isActive'],
         'custom_query_params': value['customQueryParams'],
         'auth_mode': value['authMode'],
-        'senler_dynamic_tool_loading_enabled': value['senlerDynamicToolLoadingEnabled'],
-        'senler_tool_search_language': value['senlerToolSearchLanguage'],
         'meta': (0, CreateServerBodyDtoMeta_1.CreateServerBodyDtoMetaToJSON)(value['meta']),
     };
 }

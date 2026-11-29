@@ -18,6 +18,18 @@ import type { KnowledgeTableRowsSortDto } from './KnowledgeTableRowsSortDto';
  */
 export interface QueryKnowledgeTableRowsDto {
     /**
+     * . . group_by.
+     * @type {Array<string>}
+     * @memberof QueryKnowledgeTableRowsDto
+     */
+    columns?: Array<string>;
+    /**
+     * groups count. : ", " . 1 "1" . null. columns; sort.column group_by. sort .
+     * @type {Array<string>}
+     * @memberof QueryKnowledgeTableRowsDto
+     */
+    groupBy?: Array<string>;
+    /**
      * . , .
      * @type {string}
      * @memberof QueryKnowledgeTableRowsDto
@@ -36,13 +48,13 @@ export interface QueryKnowledgeTableRowsDto {
      */
     sort?: KnowledgeTableRowsSortDto;
     /**
-     * .
+     * , group_by . .
      * @type {number}
      * @memberof QueryKnowledgeTableRowsDto
      */
     limit?: number;
     /**
-     * .
+     * , group_by . offset limit, .
      * @type {number}
      * @memberof QueryKnowledgeTableRowsDto
      */

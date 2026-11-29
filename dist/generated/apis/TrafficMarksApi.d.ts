@@ -89,12 +89,12 @@ export declare class TrafficMarksApi extends runtime.BaseAPI {
      */
     trafficMarksDeactivate(requestParameters: TrafficMarksDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TrafficMarkResponseDto>;
     /**
-     * . , , .
+     * . , , , . , : . . ; UTM .
      *
      */
     trafficMarksGetStatisticsRaw(requestParameters: TrafficMarksGetStatisticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TrafficMarkStatisticsResponseDto>>;
     /**
-     * . , , .
+     * . , , , . , : . . ; UTM .
      *
      */
     trafficMarksGetStatistics(requestParameters: TrafficMarksGetStatisticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TrafficMarkStatisticsResponseDto>;

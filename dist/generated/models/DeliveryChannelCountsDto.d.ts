@@ -44,6 +44,18 @@ export interface DeliveryChannelCountsDto {
      * @type {number}
      * @memberof DeliveryChannelCountsDto
      */
+    read: number;
+    /**
+     * ,
+     * @type {number}
+     * @memberof DeliveryChannelCountsDto
+     */
+    readUnconfirmed: number;
+    /**
+     *
+     * @type {number}
+     * @memberof DeliveryChannelCountsDto
+     */
     failed: number;
     /**
      *

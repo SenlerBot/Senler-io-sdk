@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime';
+import type { AutomationTableWriteDtoValue } from './AutomationTableWriteDtoValue';
+import {
+    AutomationTableWriteDtoValueFromJSON,
+    AutomationTableWriteDtoValueFromJSONTyped,
+    AutomationTableWriteDtoValueToJSON,
+    AutomationTableWriteDtoValueToJSONTyped,
+} from './AutomationTableWriteDtoValue';
+
 /**
  * AutomationTableWriteDto.
  * @export
@@ -38,11 +46,11 @@ export interface AutomationTableWriteDto {
      */
     valueSource?: AutomationTableWriteDtoValueSourceEnum;
     /**
-     * literal. (mixed type)
-     * @type {{ [key: string]: any; }}
+     *
+     * @type {AutomationTableWriteDtoValue}
      * @memberof AutomationTableWriteDto
      */
-    value?: { [key: string]: any; } | null;
+    value?: AutomationTableWriteDtoValue | null;
     /**
      * variable.
      * @type {string}
@@ -100,7 +108,7 @@ export function AutomationTableWriteDtoFromJSONTyped(json: any, ignoreDiscrimina
         'columnIndex': json['column_index'],
         'columnHeader': json['column_header'] == null ? undefined : json['column_header'],
         'valueSource': json['value_source'] == null ? undefined : json['value_source'],
-        'value': json['value'] == null ? undefined : json['value'],
+        'value': json['value'] == null ? undefined : AutomationTableWriteDtoValueFromJSON(json['value']),
         'variableScope': json['variable_scope'] == null ? undefined : json['variable_scope'],
         'variableName': json['variable_name'] == null ? undefined : json['variable_name'],
     };
@@ -120,7 +128,7 @@ export function AutomationTableWriteDtoToJSONTyped(value?: AutomationTableWriteD
         'column_index': value['columnIndex'],
         'column_header': value['columnHeader'],
         'value_source': value['valueSource'],
-        'value': value['value'],
+        'value': AutomationTableWriteDtoValueToJSON(value['value']),
         'variable_scope': value['variableScope'],
         'variable_name': value['variableName'],
     };

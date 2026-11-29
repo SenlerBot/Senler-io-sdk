@@ -23,12 +23,6 @@ export interface UpdateDialogAssignmentStepDto {
      */
     title: LocalizedTextDto;
     /**
-     *
-     * @type {LocalizedTextDto}
-     * @memberof UpdateDialogAssignmentStepDto
-     */
-    description?: LocalizedTextDto;
-    /**
      * . custom_instruction .
      * @type {boolean}
      * @memberof UpdateDialogAssignmentStepDto
@@ -40,6 +34,12 @@ export interface UpdateDialogAssignmentStepDto {
      * @memberof UpdateDialogAssignmentStepDto
      */
     order?: number;
+    /**
+     * , , null, . .
+     * @type {LocalizedTextDto}
+     * @memberof UpdateDialogAssignmentStepDto
+     */
+    description?: LocalizedTextDto | null;
     /**
      * app_resource_id
      * @type {string}

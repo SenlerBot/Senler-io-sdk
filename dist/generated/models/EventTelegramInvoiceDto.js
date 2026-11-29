@@ -38,6 +38,7 @@ function EventTelegramInvoiceDtoFromJSONTyped(json, ignoreDiscriminator) {
     return {
         'invoiceId': json['invoice_id'],
         'amount': json['amount'],
+        'subscription': json['subscription'] == null ? undefined : json['subscription'],
     };
 }
 function EventTelegramInvoiceDtoToJSON(json) {
@@ -50,5 +51,6 @@ function EventTelegramInvoiceDtoToJSONTyped(value, ignoreDiscriminator = false) 
     return {
         'invoice_id': value['invoiceId'],
         'amount': value['amount'],
+        'subscription': value['subscription'],
     };
 }

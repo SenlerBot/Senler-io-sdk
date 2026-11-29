@@ -43,6 +43,12 @@ export interface FunnelPlacementDto {
      * @memberof FunnelPlacementDto
      */
     expectedRevision: number;
+    /**
+     * preview-leads; null, . expected_revision
+     * @type {number}
+     * @memberof FunnelPlacementDto
+     */
+    expectedParticipationRevision?: number | null;
 }
 
 /**
@@ -70,6 +76,7 @@ export function FunnelPlacementDtoFromJSONTyped(json: any, ignoreDiscriminator: 
         'expectedStageId': json['expected_stage_id'],
         'expectedTransitionId': json['expected_transition_id'],
         'expectedRevision': json['expected_revision'],
+        'expectedParticipationRevision': json['expected_participation_revision'] == null ? undefined : json['expected_participation_revision'],
     };
 }
 
@@ -88,5 +95,6 @@ export function FunnelPlacementDtoToJSONTyped(value?: FunnelPlacementDto | null,
         'expected_stage_id': value['expectedStageId'],
         'expected_transition_id': value['expectedTransitionId'],
         'expected_revision': value['expectedRevision'],
+        'expected_participation_revision': value['expectedParticipationRevision'],
     };
 }

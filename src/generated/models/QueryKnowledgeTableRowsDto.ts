@@ -35,6 +35,18 @@ import {
  */
 export interface QueryKnowledgeTableRowsDto {
     /**
+     * . . group_by.
+     * @type {Array<string>}
+     * @memberof QueryKnowledgeTableRowsDto
+     */
+    columns?: Array<string>;
+    /**
+     * groups count. : ", " . 1 "1" . null. columns; sort.column group_by. sort .
+     * @type {Array<string>}
+     * @memberof QueryKnowledgeTableRowsDto
+     */
+    groupBy?: Array<string>;
+    /**
      * . , .
      * @type {string}
      * @memberof QueryKnowledgeTableRowsDto
@@ -53,13 +65,13 @@ export interface QueryKnowledgeTableRowsDto {
      */
     sort?: KnowledgeTableRowsSortDto;
     /**
-     * .
+     * , group_by . .
      * @type {number}
      * @memberof QueryKnowledgeTableRowsDto
      */
     limit?: number;
     /**
-     * .
+     * , group_by . offset limit, .
      * @type {number}
      * @memberof QueryKnowledgeTableRowsDto
      */
@@ -83,6 +95,8 @@ export function QueryKnowledgeTableRowsDtoFromJSONTyped(json: any, ignoreDiscrim
     }
     return {
 
+        'columns': json['columns'] == null ? undefined : json['columns'],
+        'groupBy': json['group_by'] == null ? undefined : json['group_by'],
         'sheetId': json['sheet_id'] == null ? undefined : json['sheet_id'],
         'filters': json['filters'] == null ? undefined : ((json['filters'] as Array<any>).map(KnowledgeTableRowsFilterDtoFromJSON)),
         'sort': json['sort'] == null ? undefined : KnowledgeTableRowsSortDtoFromJSON(json['sort']),
@@ -102,6 +116,8 @@ export function QueryKnowledgeTableRowsDtoToJSONTyped(value?: QueryKnowledgeTabl
 
     return {
 
+        'columns': value['columns'],
+        'group_by': value['groupBy'],
         'sheet_id': value['sheetId'],
         'filters': value['filters'] == null ? undefined : ((value['filters'] as Array<any>).map(KnowledgeTableRowsFilterDtoToJSON)),
         'sort': KnowledgeTableRowsSortDtoToJSON(value['sort']),

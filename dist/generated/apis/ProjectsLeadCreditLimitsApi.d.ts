@@ -10,7 +10,7 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import type { GrantLeadCreditsDto, LeadCreditOperationsDto, LeadCreditStateDto, ProjectLeadCreditLimitsDto, ResetLeadCreditLimitsDto, UpdateProjectLeadCreditLimitsDto } from '../models/index';
+import type { GrantLeadCreditsDto, LeadCreditDetailDto, LeadCreditOperationsDto, LeadCreditStateDto, ProjectLeadCreditLimitsDto, ResetLeadCreditLimitsDto, UpdateLeadCreditLimitsDto, UpdateProjectLeadCreditLimitsDto } from '../models/index';
 export interface GetLeadCreditLimitsRequest {
     projectId: string;
     acceptLanguage?: GetLeadCreditLimitsAcceptLanguageEnum;
@@ -45,6 +45,12 @@ export interface UpdateLeadCreditLimitsRequest {
     updateProjectLeadCreditLimitsDto: UpdateProjectLeadCreditLimitsDto;
     acceptLanguage?: UpdateLeadCreditLimitsAcceptLanguageEnum;
 }
+export interface UpdateLeadsCreditLimitsRequest {
+    projectId: string;
+    leadId: string;
+    updateLeadCreditLimitsDto: UpdateLeadCreditLimitsDto;
+    acceptLanguage?: UpdateLeadsCreditLimitsAcceptLanguageEnum;
+}
 /**
  *
  */
@@ -73,12 +79,12 @@ export declare class ProjectsLeadCreditLimitsApi extends runtime.BaseAPI {
      * .
      * ,
      */
-    getLeadsCreditStateRaw(requestParameters: GetLeadsCreditStateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LeadCreditStateDto>>;
+    getLeadsCreditStateRaw(requestParameters: GetLeadsCreditStateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LeadCreditDetailDto>>;
     /**
      * .
      * ,
      */
-    getLeadsCreditState(requestParameters: GetLeadsCreditStateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LeadCreditStateDto>;
+    getLeadsCreditState(requestParameters: GetLeadsCreditStateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LeadCreditDetailDto>;
     /**
      * , .
      *
@@ -109,6 +115,16 @@ export declare class ProjectsLeadCreditLimitsApi extends runtime.BaseAPI {
      *
      */
     updateLeadCreditLimits(requestParameters: UpdateLeadCreditLimitsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectLeadCreditLimitsDto>;
+    /**
+     * .
+     *
+     */
+    updateLeadsCreditLimitsRaw(requestParameters: UpdateLeadsCreditLimitsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LeadCreditDetailDto>>;
+    /**
+     * .
+     *
+     */
+    updateLeadsCreditLimits(requestParameters: UpdateLeadsCreditLimitsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LeadCreditDetailDto>;
 }
 /**
  * @export
@@ -158,3 +174,11 @@ export declare const UpdateLeadCreditLimitsAcceptLanguageEnum: {
     readonly En: "en";
 };
 export type UpdateLeadCreditLimitsAcceptLanguageEnum = typeof UpdateLeadCreditLimitsAcceptLanguageEnum[keyof typeof UpdateLeadCreditLimitsAcceptLanguageEnum];
+/**
+ * @export
+ */
+export declare const UpdateLeadsCreditLimitsAcceptLanguageEnum: {
+    readonly Ru: "ru";
+    readonly En: "en";
+};
+export type UpdateLeadsCreditLimitsAcceptLanguageEnum = typeof UpdateLeadsCreditLimitsAcceptLanguageEnum[keyof typeof UpdateLeadsCreditLimitsAcceptLanguageEnum];

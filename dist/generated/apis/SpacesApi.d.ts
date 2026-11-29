@@ -10,7 +10,7 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import type { ChannelSpaceSectionsResponseDto, CreateChannelSpacesRefreshProcessDto, CreateChannelsTreeRefreshProcessDto, ProcessResponseDto, RefreshSpaceResponseDto, SpaceDetailsResponseDto, SpacesTreeNodesResponseDto, SpacesTreeRootResponseDto, UpdateSpaceProjectOperatorDto } from '../models/index';
+import type { ChannelSpaceSectionsResponseDto, CheckTelegramPostChannelResponseDto, CreateChannelSpacesRefreshProcessDto, CreateChannelsTreeRefreshProcessDto, ProcessResponseDto, RefreshSpaceResponseDto, SpaceDetailsResponseDto, SpacesTreeNodesResponseDto, SpacesTreeRootResponseDto, UpdateSpaceProjectOperatorDto } from '../models/index';
 export interface ChannelRefreshRequest {
     createChannelSpacesRefreshProcessDto: CreateChannelSpacesRefreshProcessDto;
     acceptLanguage?: ChannelRefreshAcceptLanguageEnum;
@@ -19,6 +19,12 @@ export interface GetSectionsRequest {
     channelId: string;
     channelType: GetSectionsChannelTypeEnum;
     acceptLanguage?: GetSectionsAcceptLanguageEnum;
+}
+export interface GetTelegramPostLinkChannelRequest {
+    channelId: string;
+    chatId: string;
+    username: string;
+    acceptLanguage?: GetTelegramPostLinkChannelAcceptLanguageEnum;
 }
 export interface GetTreeNodesRequest {
     channelId: string;
@@ -94,6 +100,14 @@ export declare class SpacesApi extends runtime.BaseAPI {
      * spaces
      */
     getSections(requestParameters: GetSectionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ChannelSpaceSectionsResponseDto>;
+    /**
+     * Telegram-
+     */
+    getTelegramPostLinkChannelRaw(requestParameters: GetTelegramPostLinkChannelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CheckTelegramPostChannelResponseDto>>;
+    /**
+     * Telegram-
+     */
+    getTelegramPostLinkChannel(requestParameters: GetTelegramPostLinkChannelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CheckTelegramPostChannelResponseDto>;
     /**
      * spaces cursor- . query channel_id. parent_space_id spaces . q tree- prunes , ancestors drill-down.
      * spaces
@@ -182,6 +196,14 @@ export declare const GetSectionsAcceptLanguageEnum: {
     readonly En: "en";
 };
 export type GetSectionsAcceptLanguageEnum = typeof GetSectionsAcceptLanguageEnum[keyof typeof GetSectionsAcceptLanguageEnum];
+/**
+ * @export
+ */
+export declare const GetTelegramPostLinkChannelAcceptLanguageEnum: {
+    readonly Ru: "ru";
+    readonly En: "en";
+};
+export type GetTelegramPostLinkChannelAcceptLanguageEnum = typeof GetTelegramPostLinkChannelAcceptLanguageEnum[keyof typeof GetTelegramPostLinkChannelAcceptLanguageEnum];
 /**
  * @export
  */

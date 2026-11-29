@@ -9,6 +9,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import type { AutomationTableWriteDtoValue } from './AutomationTableWriteDtoValue';
 /**
  * AutomationTableWriteDto.
  * @export
@@ -34,13 +35,11 @@ export interface AutomationTableWriteDto {
      */
     valueSource?: AutomationTableWriteDtoValueSourceEnum;
     /**
-     * literal. (mixed type)
-     * @type {{ [key: string]: any; }}
+     *
+     * @type {AutomationTableWriteDtoValue}
      * @memberof AutomationTableWriteDto
      */
-    value?: {
-        [key: string]: any;
-    } | null;
+    value?: AutomationTableWriteDtoValue | null;
     /**
      * variable.
      * @type {string}

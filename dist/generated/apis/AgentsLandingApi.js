@@ -285,7 +285,7 @@ class AgentsLandingApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * , . .
+     * , . . : UTM- . .
      * ,
      */
     async getLandingStatisticsRaw(requestParameters, initOverrides) {
@@ -324,7 +324,7 @@ class AgentsLandingApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingStatisticsReportDtoFromJSON)(jsonValue));
     }
     /**
-     * , . .
+     * , . . : UTM- . .
      * ,
      */
     async getLandingStatistics(requestParameters, initOverrides) {

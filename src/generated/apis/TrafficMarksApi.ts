@@ -366,7 +366,7 @@ export class TrafficMarksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , , .
+     * . , , , . , : . . ; UTM .
      *
      */
     async trafficMarksGetStatisticsRaw(requestParameters: TrafficMarksGetStatisticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TrafficMarkStatisticsResponseDto>> {
@@ -433,7 +433,7 @@ export class TrafficMarksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , , .
+     * . , , , . , : . . ; UTM .
      *
      */
     async trafficMarksGetStatistics(requestParameters: TrafficMarksGetStatisticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TrafficMarkStatisticsResponseDto> {

@@ -10,7 +10,7 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import type { ApplyAutomationBatchDto, AutomationAttachmentsResponseDto, AutomationAttentionSummaryDto, AutomationAvatarUploadUrlResponseDto, AutomationCodePreviewDto, AutomationCodePreviewResponseDto, AutomationEdgeResponseDto, AutomationFormulaCatalogDto, AutomationFormulaPreviewDto, AutomationFormulaPreviewResponseDto, AutomationGraphResponseDto, AutomationHttpPreviewDto, AutomationHttpPreviewResponseDto, AutomationHttpResponseSampleDto, AutomationListResponseDto, AutomationNodeCatalogResponseDto, AutomationNodeConfigValidationResponseDto, AutomationNodeResponseDto, AutomationNodeSearchResponseDto, AutomationNodesResponseDto, AutomationOperationsResponseDto, AutomationOperatorOptionsDto, AutomationOptionsResponseDto, AutomationResponseDto, AutomationRunDetailResponseDto, AutomationRunsResponseDto, AutomationStatusResponseDto, AutomationTriggerTestSessionResponseDto, AutomationValidationResponseDto, AutomationVersionHistoryResponseDto, AutomationVersionInfoDto, AutomationWaitingClientsResponseDto, CancelAutomationRunResponseDto, ChannelDeliveryRecoveryPageDto, ConfirmAutomationAvatarUploadDto, ConfirmAutomationAvatarUploadResponseDto, ConfirmUploadDto, ConfirmUploadResponseDto, CreateAutomationDto, CreateAutomationEdgeDto, CreateAutomationNodeDto, CreateAutomationTriggerTestSessionDto, CurrentAutomationTestDialogDataDto, DeleteAutomationEdgeDto, DeleteAutomationNodeDto, DialogAutomationRunsResponseDto, FunnelOptionsResponseDto, GetAutomationAvatarUploadUrlDto, GetUploadUrlDto, GetUploadUrlResponseDto, ImportAttachmentDto, ImportImageDto, LayoutAutomationDto, PauseAutomationRunDto, PauseAutomationRunResponseDto, PublishAutomationDto, RestoreAutomationVersionDto, RetryAutomationTaskResponseDto, SendFirstTestMessageDto, SendFirstTestMessageResponseDto, SimulateAutomationTriggerTestEventDto, StartAutomationRunDto, StartAutomationRunResponseDto, TestAutomationRunDto, TestAutomationRunResponseDto, UpdateAutomationDto, UpdateAutomationHttpResponseSampleDto, UpdateAutomationNodeDto, ValidateAutomationNodeConfigDto } from '../models/index';
+import type { ApplyAutomationBatchDto, AutomationAttachmentsResponseDto, AutomationAttentionSummaryDto, AutomationAvatarUploadUrlResponseDto, AutomationCodePreviewDto, AutomationCodePreviewResponseDto, AutomationEdgeResponseDto, AutomationFormulaCatalogDto, AutomationFormulaPreviewDto, AutomationFormulaPreviewResponseDto, AutomationGraphResponseDto, AutomationHttpPreviewDto, AutomationHttpPreviewResponseDto, AutomationHttpResponseSampleDto, AutomationListResponseDto, AutomationNodeCatalogResponseDto, AutomationNodeConfigValidationResponseDto, AutomationNodeResponseDto, AutomationNodeSearchResponseDto, AutomationNodesResponseDto, AutomationOperationsResponseDto, AutomationOperatorOptionsDto, AutomationOptionsResponseDto, AutomationResponseDto, AutomationRunDetailResponseDto, AutomationRunsResponseDto, AutomationStatusResponseDto, AutomationTriggerTestSessionResponseDto, AutomationValidationResponseDto, AutomationVariableConversionPreviewDto, AutomationVariableConversionPreviewResponseDto, AutomationVersionHistoryResponseDto, AutomationVersionInfoDto, AutomationWaitingClientsResponseDto, CancelAutomationRunResponseDto, ChannelDeliveryRecoveryPageDto, ConfirmAutomationAvatarUploadDto, ConfirmAutomationAvatarUploadResponseDto, ConfirmUploadDto, ConfirmUploadResponseDto, CreateAutomationDto, CreateAutomationEdgeDto, CreateAutomationNodeDto, CreateAutomationTriggerTestSessionDto, CurrentAutomationTestDialogDataDto, DeleteAutomationEdgeDto, DeleteAutomationNodeDto, DialogAutomationRunsResponseDto, FunnelOptionsResponseDto, GetAutomationAvatarUploadUrlDto, GetUploadUrlDto, GetUploadUrlResponseDto, ImportAttachmentDto, ImportImageDto, LayoutAutomationDto, PauseAutomationRunDto, PauseAutomationRunResponseDto, PublishAutomationDto, RestoreAutomationVersionDto, RetryAutomationTaskResponseDto, SendFirstTestMessageDto, SendFirstTestMessageResponseDto, SimulateAutomationTriggerTestEventDto, StartAutomationRunDto, StartAutomationRunResponseDto, TestAutomationRunDto, TestAutomationRunResponseDto, UpdateAutomationDto, UpdateAutomationHttpResponseSampleDto, UpdateAutomationNodeDto, ValidateAutomationNodeConfigDto } from '../models/index';
 export interface AttachmentsConfirmRequest {
     automationId: string;
     confirmUploadDto: ConfirmUploadDto;
@@ -237,6 +237,7 @@ export interface GetOptionsRequest {
 export interface GetRunsRequest {
     automationId: string;
     requiresAttention?: boolean;
+    incidentNodeId?: string;
     runId?: string;
     leadId?: string;
     dialogId?: string;
@@ -367,6 +368,11 @@ export interface UpdateNodesHttpResponseSampleRequest {
 export interface ValidateRequest {
     automationId: string;
     acceptLanguage?: ValidateAcceptLanguageEnum;
+}
+export interface VariableConversionPreviewRequest {
+    projectId: string;
+    automationVariableConversionPreviewDto: AutomationVariableConversionPreviewDto;
+    acceptLanguage?: VariableConversionPreviewAcceptLanguageEnum;
 }
 export interface VersionsRestoreRequest {
     automationId: string;
@@ -969,6 +975,16 @@ export declare class AutomationsApi extends runtime.BaseAPI {
      *
      */
     validate(requestParameters: ValidateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationValidationResponseDto>;
+    /**
+     * . .
+     *
+     */
+    variableConversionPreviewRaw(requestParameters: VariableConversionPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationVariableConversionPreviewResponseDto>>;
+    /**
+     * . .
+     *
+     */
+    variableConversionPreview(requestParameters: VariableConversionPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationVariableConversionPreviewResponseDto>;
     /**
      * . .
      *
@@ -1634,6 +1650,14 @@ export declare const ValidateAcceptLanguageEnum: {
     readonly En: "en";
 };
 export type ValidateAcceptLanguageEnum = typeof ValidateAcceptLanguageEnum[keyof typeof ValidateAcceptLanguageEnum];
+/**
+ * @export
+ */
+export declare const VariableConversionPreviewAcceptLanguageEnum: {
+    readonly Ru: "ru";
+    readonly En: "en";
+};
+export type VariableConversionPreviewAcceptLanguageEnum = typeof VariableConversionPreviewAcceptLanguageEnum[keyof typeof VariableConversionPreviewAcceptLanguageEnum];
 /**
  * @export
  */

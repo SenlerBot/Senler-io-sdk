@@ -41,12 +41,6 @@ export interface UpdateSubscriptionLinksStepDto {
      */
     title: LocalizedTextDto;
     /**
-     *
-     * @type {LocalizedTextDto}
-     * @memberof UpdateSubscriptionLinksStepDto
-     */
-    description?: LocalizedTextDto;
-    /**
      * . custom_instruction .
      * @type {boolean}
      * @memberof UpdateSubscriptionLinksStepDto
@@ -58,6 +52,12 @@ export interface UpdateSubscriptionLinksStepDto {
      * @memberof UpdateSubscriptionLinksStepDto
      */
     order?: number;
+    /**
+     * , , null, . .
+     * @type {LocalizedTextDto}
+     * @memberof UpdateSubscriptionLinksStepDto
+     */
+    description?: LocalizedTextDto | null;
     /**
      * subscription links.
      * @type {Array<AppVersionSubscriptionLinkDto>}
@@ -85,9 +85,9 @@ export function UpdateSubscriptionLinksStepDtoFromJSONTyped(json: any, ignoreDis
     return {
 
         'title': LocalizedTextDtoFromJSON(json['title']),
-        'description': json['description'] == null ? undefined : LocalizedTextDtoFromJSON(json['description']),
         'isRequired': json['is_required'] == null ? undefined : json['is_required'],
         'order': json['order'] == null ? undefined : json['order'],
+        'description': json['description'] == null ? undefined : LocalizedTextDtoFromJSON(json['description']),
         'subscriptionLinks': json['subscription_links'] == null ? undefined : ((json['subscription_links'] as Array<any>).map(AppVersionSubscriptionLinkDtoFromJSON)),
     };
 }
@@ -104,9 +104,9 @@ export function UpdateSubscriptionLinksStepDtoToJSONTyped(value?: UpdateSubscrip
     return {
 
         'title': LocalizedTextDtoToJSON(value['title']),
-        'description': LocalizedTextDtoToJSON(value['description']),
         'is_required': value['isRequired'],
         'order': value['order'],
+        'description': LocalizedTextDtoToJSON(value['description']),
         'subscription_links': value['subscriptionLinks'] == null ? undefined : ((value['subscriptionLinks'] as Array<any>).map(AppVersionSubscriptionLinkDtoToJSON)),
     };
 }

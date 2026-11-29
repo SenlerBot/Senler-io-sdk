@@ -113,18 +113,6 @@ export interface CreateServerDto {
      */
     authMode?: CreateServerDtoAuthModeEnum;
     /**
-     * Senler
-     * @type {boolean}
-     * @memberof CreateServerDto
-     */
-    senlerDynamicToolLoadingEnabled?: boolean;
-    /**
-     * Senler
-     * @type {string}
-     * @memberof CreateServerDto
-     */
-    senlerToolSearchLanguage?: CreateServerDtoSenlerToolSearchLanguageEnum;
-    /**
      * UUID . .
      * @type {string}
      * @memberof CreateServerDto
@@ -160,15 +148,6 @@ export const CreateServerDtoAuthModeEnum = {
 } as const;
 export type CreateServerDtoAuthModeEnum = typeof CreateServerDtoAuthModeEnum[keyof typeof CreateServerDtoAuthModeEnum];
 
-/**
- * @export
- */
-export const CreateServerDtoSenlerToolSearchLanguageEnum = {
-    Ru: 'ru',
-    En: 'en'
-} as const;
-export type CreateServerDtoSenlerToolSearchLanguageEnum = typeof CreateServerDtoSenlerToolSearchLanguageEnum[keyof typeof CreateServerDtoSenlerToolSearchLanguageEnum];
-
 
 /**
  * Check if a given object implements the CreateServerDto interface.
@@ -201,8 +180,6 @@ export function CreateServerDtoFromJSONTyped(json: any, ignoreDiscriminator: boo
         'mcpServerTemplateId': json['mcp_server_template_id'] == null ? undefined : json['mcp_server_template_id'],
         'customQueryParams': json['custom_query_params'] == null ? undefined : json['custom_query_params'],
         'authMode': json['auth_mode'] == null ? undefined : json['auth_mode'],
-        'senlerDynamicToolLoadingEnabled': json['senler_dynamic_tool_loading_enabled'] == null ? undefined : json['senler_dynamic_tool_loading_enabled'],
-        'senlerToolSearchLanguage': json['senler_tool_search_language'] == null ? undefined : json['senler_tool_search_language'],
         'projectId': json['project_id'],
         'meta': json['meta'] == null ? undefined : CreateServerBodyDtoMetaFromJSON(json['meta']),
     };
@@ -232,8 +209,6 @@ export function CreateServerDtoToJSONTyped(value?: CreateServerDto | null, ignor
         'mcp_server_template_id': value['mcpServerTemplateId'],
         'custom_query_params': value['customQueryParams'],
         'auth_mode': value['authMode'],
-        'senler_dynamic_tool_loading_enabled': value['senlerDynamicToolLoadingEnabled'],
-        'senler_tool_search_language': value['senlerToolSearchLanguage'],
         'project_id': value['projectId'],
         'meta': CreateServerBodyDtoMetaToJSON(value['meta']),
     };

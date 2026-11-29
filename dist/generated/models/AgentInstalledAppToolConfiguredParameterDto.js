@@ -19,6 +19,7 @@ exports.AgentInstalledAppToolConfiguredParameterDtoFromJSON = AgentInstalledAppT
 exports.AgentInstalledAppToolConfiguredParameterDtoFromJSONTyped = AgentInstalledAppToolConfiguredParameterDtoFromJSONTyped;
 exports.AgentInstalledAppToolConfiguredParameterDtoToJSON = AgentInstalledAppToolConfiguredParameterDtoToJSON;
 exports.AgentInstalledAppToolConfiguredParameterDtoToJSONTyped = AgentInstalledAppToolConfiguredParameterDtoToJSONTyped;
+const AgentInstalledAppToolConfiguredParameterDtoAllowedValuesInner_1 = require("./AgentInstalledAppToolConfiguredParameterDtoAllowedValuesInner");
 /**
  * @export
  */
@@ -53,7 +54,7 @@ function AgentInstalledAppToolConfiguredParameterDtoFromJSONTyped(json, ignoreDi
         'type': json['type'],
         'description': json['description'] == null ? undefined : json['description'],
         'required': json['required'],
-        'allowedValues': json['allowed_values'],
+        'allowedValues': (json['allowed_values'].map(AgentInstalledAppToolConfiguredParameterDtoAllowedValuesInner_1.AgentInstalledAppToolConfiguredParameterDtoAllowedValuesInnerFromJSON)),
     };
 }
 function AgentInstalledAppToolConfiguredParameterDtoToJSON(json) {
@@ -68,6 +69,6 @@ function AgentInstalledAppToolConfiguredParameterDtoToJSONTyped(value, ignoreDis
         'type': value['type'],
         'description': value['description'],
         'required': value['required'],
-        'allowed_values': value['allowedValues'],
+        'allowed_values': (value['allowedValues'].map(AgentInstalledAppToolConfiguredParameterDtoAllowedValuesInner_1.AgentInstalledAppToolConfiguredParameterDtoAllowedValuesInnerToJSON)),
     };
 }

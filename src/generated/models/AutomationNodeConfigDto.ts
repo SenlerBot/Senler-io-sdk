@@ -104,6 +104,13 @@ import {
     AutomationRandomBranchDtoToJSON,
     AutomationRandomBranchDtoToJSONTyped,
 } from './AutomationRandomBranchDto';
+import type { AutomationVariableConversionDto } from './AutomationVariableConversionDto';
+import {
+    AutomationVariableConversionDtoFromJSON,
+    AutomationVariableConversionDtoFromJSONTyped,
+    AutomationVariableConversionDtoToJSON,
+    AutomationVariableConversionDtoToJSONTyped,
+} from './AutomationVariableConversionDto';
 import type { AutomationPaymentSourceDto } from './AutomationPaymentSourceDto';
 import {
     AutomationPaymentSourceDtoFromJSON,
@@ -374,7 +381,7 @@ export interface AutomationNodeConfigDto {
      */
     variableType?: AutomationNodeConfigDtoVariableTypeEnum;
     /**
-     * .
+     * . convert .
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
@@ -392,11 +399,17 @@ export interface AutomationNodeConfigDto {
      */
     variableValueType?: AutomationNodeConfigDtoVariableValueTypeEnum;
     /**
-     * . JSON scalar, object array. (mixed type)
+     * . convert , {{project.catalog}}. (mixed type)
      * @type {{ [key: string]: any; }}
      * @memberof AutomationNodeConfigDto
      */
     variableValue?: { [key: string]: any; } | null;
+    /**
+     * convert. .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    variableItemLabelPath?: string;
     /**
      * .
      * @type {string}
@@ -404,11 +417,29 @@ export interface AutomationNodeConfigDto {
      */
     variableDurationUnit?: AutomationNodeConfigDtoVariableDurationUnitEnum;
     /**
+     * .
+     * @type {AutomationVariableConversionDto}
+     * @memberof AutomationNodeConfigDto
+     */
+    variableConversion?: AutomationVariableConversionDto;
+    /**
+     * . null .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    resultVariableName?: string | null;
+    /**
      * invoice amount.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     invoiceAmount?: string;
+    /**
+     * Telegram Stars 30 .
+     * @type {boolean}
+     * @memberof AutomationNodeConfigDto
+     */
+    invoiceSubscription?: boolean;
     /**
      * invoice order data.
      * @type {string}
@@ -1274,6 +1305,12 @@ export interface AutomationNodeConfigDto {
      */
     loopCollectionVariableName?: string;
     /**
+     * N . .
+     * @type {number}
+     * @memberof AutomationNodeConfigDto
+     */
+    loopItemLimit?: number;
+    /**
      * , .
      * @type {string}
      * @memberof AutomationNodeConfigDto
@@ -1524,7 +1561,8 @@ export const AutomationNodeConfigDtoVariableOperationEnum = {
     RemoveItems: 'remove_items',
     MergeObject: 'merge_object',
     RemoveObjectKeys: 'remove_object_keys',
-    Formula: 'formula'
+    Formula: 'formula',
+    Convert: 'convert'
 } as const;
 export type AutomationNodeConfigDtoVariableOperationEnum = typeof AutomationNodeConfigDtoVariableOperationEnum[keyof typeof AutomationNodeConfigDtoVariableOperationEnum];
 
@@ -1908,7 +1946,8 @@ export const AutomationNodeConfigDtoMessageTargetTypeEnum = {
     Lead: 'lead',
     Dialog: 'dialog',
     LeadVariable: 'lead_variable',
-    DialogVariable: 'dialog_variable'
+    DialogVariable: 'dialog_variable',
+    TelegramPost: 'telegram_post'
 } as const;
 export type AutomationNodeConfigDtoMessageTargetTypeEnum = typeof AutomationNodeConfigDtoMessageTargetTypeEnum[keyof typeof AutomationNodeConfigDtoMessageTargetTypeEnum];
 
@@ -2105,8 +2144,12 @@ export function AutomationNodeConfigDtoFromJSONTyped(json: any, ignoreDiscrimina
         'variableOperator': json['variable_operator'] == null ? undefined : json['variable_operator'],
         'variableValueType': json['variable_value_type'] == null ? undefined : json['variable_value_type'],
         'variableValue': json['variable_value'] == null ? undefined : json['variable_value'],
+        'variableItemLabelPath': json['variable_item_label_path'] == null ? undefined : json['variable_item_label_path'],
         'variableDurationUnit': json['variable_duration_unit'] == null ? undefined : json['variable_duration_unit'],
+        'variableConversion': json['variable_conversion'] == null ? undefined : AutomationVariableConversionDtoFromJSON(json['variable_conversion']),
+        'resultVariableName': json['result_variable_name'],
         'invoiceAmount': json['invoice_amount'] == null ? undefined : json['invoice_amount'],
+        'invoiceSubscription': json['invoice_subscription'] == null ? undefined : json['invoice_subscription'],
         'invoiceOrderData': json['invoice_order_data'] == null ? undefined : json['invoice_order_data'],
         'paymentChannelId': json['payment_channel_id'] == null ? undefined : json['payment_channel_id'],
         'onlyExternalInvoices': json['only_external_invoices'] == null ? undefined : json['only_external_invoices'],
@@ -2251,6 +2294,7 @@ export function AutomationNodeConfigDtoFromJSONTyped(json: any, ignoreDiscrimina
         'loopMode': json['loop_mode'] == null ? undefined : json['loop_mode'],
         'loopCollectionVariableScope': json['loop_collection_variable_scope'] == null ? undefined : json['loop_collection_variable_scope'],
         'loopCollectionVariableName': json['loop_collection_variable_name'] == null ? undefined : json['loop_collection_variable_name'],
+        'loopItemLimit': json['loop_item_limit'] == null ? undefined : json['loop_item_limit'],
         'loopItemVariableName': json['loop_item_variable_name'] == null ? undefined : json['loop_item_variable_name'],
         'loopIndexVariableName': json['loop_index_variable_name'] == null ? undefined : json['loop_index_variable_name'],
         'appId': json['app_id'] == null ? undefined : json['app_id'],
@@ -2320,8 +2364,12 @@ export function AutomationNodeConfigDtoToJSONTyped(value?: AutomationNodeConfigD
         'variable_operator': value['variableOperator'],
         'variable_value_type': value['variableValueType'],
         'variable_value': value['variableValue'],
+        'variable_item_label_path': value['variableItemLabelPath'],
         'variable_duration_unit': value['variableDurationUnit'],
+        'variable_conversion': AutomationVariableConversionDtoToJSON(value['variableConversion']),
+        'result_variable_name': value['resultVariableName'],
         'invoice_amount': value['invoiceAmount'],
+        'invoice_subscription': value['invoiceSubscription'],
         'invoice_order_data': value['invoiceOrderData'],
         'payment_channel_id': value['paymentChannelId'],
         'only_external_invoices': value['onlyExternalInvoices'],
@@ -2466,6 +2514,7 @@ export function AutomationNodeConfigDtoToJSONTyped(value?: AutomationNodeConfigD
         'loop_mode': value['loopMode'],
         'loop_collection_variable_scope': value['loopCollectionVariableScope'],
         'loop_collection_variable_name': value['loopCollectionVariableName'],
+        'loop_item_limit': value['loopItemLimit'],
         'loop_item_variable_name': value['loopItemVariableName'],
         'loop_index_variable_name': value['loopIndexVariableName'],
         'app_id': value['appId'],

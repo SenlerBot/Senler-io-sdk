@@ -27,6 +27,7 @@ import type {
   CreateLeadsSegmentOperationProcessDto,
   ErrorResponse,
   ExportLeadsByDeliveryDto,
+  ExportLeadsByVariableDto,
   ExportVariableLeadsByArrayItemDto,
   ExportVariableLeadsByArrayItemsDto,
   ExportVariableLeadsByArrayLengthDto,
@@ -42,6 +43,7 @@ import type {
   LeadResponseDto,
   LeadSubscriptionUtmTreeResponseDto,
   LeadTablePreviewDto,
+  LeadVariableLeadsSelectionDto,
   LeadsListResponseDto,
   ParseLeadTableDto,
   ParsedLeadTableDto,
@@ -52,6 +54,7 @@ import type {
   SearchLeadsByAutomationResponseDto,
   SearchLeadsByDeliveryDto,
   SearchLeadsByDeliveryResponseDto,
+  SearchLeadsByVariableDto,
   SearchLeadsByVariableResponseDto,
   SearchLeadsDto,
   SearchVariableLeadsByArrayItemDto,
@@ -69,6 +72,7 @@ import type {
   SyncLeadProfileResponseDto,
   UpdateBlacklistDto,
   UpdateLeadBirthdayDto,
+  UpdateLeadLabelsDto,
   UpdateLeadNotesDto,
   UpdateLeadProjectOperatorDto,
   VerifySubscriptionAndAddDto,
@@ -99,6 +103,8 @@ import {
     ErrorResponseToJSON,
     ExportLeadsByDeliveryDtoFromJSON,
     ExportLeadsByDeliveryDtoToJSON,
+    ExportLeadsByVariableDtoFromJSON,
+    ExportLeadsByVariableDtoToJSON,
     ExportVariableLeadsByArrayItemDtoFromJSON,
     ExportVariableLeadsByArrayItemDtoToJSON,
     ExportVariableLeadsByArrayItemsDtoFromJSON,
@@ -129,6 +135,8 @@ import {
     LeadSubscriptionUtmTreeResponseDtoToJSON,
     LeadTablePreviewDtoFromJSON,
     LeadTablePreviewDtoToJSON,
+    LeadVariableLeadsSelectionDtoFromJSON,
+    LeadVariableLeadsSelectionDtoToJSON,
     LeadsListResponseDtoFromJSON,
     LeadsListResponseDtoToJSON,
     ParseLeadTableDtoFromJSON,
@@ -149,6 +157,8 @@ import {
     SearchLeadsByDeliveryDtoToJSON,
     SearchLeadsByDeliveryResponseDtoFromJSON,
     SearchLeadsByDeliveryResponseDtoToJSON,
+    SearchLeadsByVariableDtoFromJSON,
+    SearchLeadsByVariableDtoToJSON,
     SearchLeadsByVariableResponseDtoFromJSON,
     SearchLeadsByVariableResponseDtoToJSON,
     SearchLeadsDtoFromJSON,
@@ -183,6 +193,8 @@ import {
     UpdateBlacklistDtoToJSON,
     UpdateLeadBirthdayDtoFromJSON,
     UpdateLeadBirthdayDtoToJSON,
+    UpdateLeadLabelsDtoFromJSON,
+    UpdateLeadLabelsDtoToJSON,
     UpdateLeadNotesDtoFromJSON,
     UpdateLeadNotesDtoToJSON,
     UpdateLeadProjectOperatorDtoFromJSON,
@@ -331,6 +343,21 @@ export interface ByVariableSearchEqualsStringRequest {
 export interface ByVariableSearchExistsRequest {
     searchVariableLeadsDto: SearchVariableLeadsDto;
     acceptLanguage?: ByVariableSearchExistsAcceptLanguageEnum;
+}
+
+export interface ByVariableSelectionCountRequest {
+    leadVariableLeadsSelectionDto: LeadVariableLeadsSelectionDto;
+    acceptLanguage?: ByVariableSelectionCountAcceptLanguageEnum;
+}
+
+export interface ByVariableSelectionExportRequest {
+    exportLeadsByVariableDto: ExportLeadsByVariableDto;
+    acceptLanguage?: ByVariableSelectionExportAcceptLanguageEnum;
+}
+
+export interface ByVariableSelectionSearchRequest {
+    searchLeadsByVariableDto: SearchLeadsByVariableDto;
+    acceptLanguage?: ByVariableSelectionSearchAcceptLanguageEnum;
 }
 
 export interface DeleteSegmentsRequest {
@@ -626,6 +653,12 @@ export interface UpdateBlacklistRequest {
     id: string;
     updateBlacklistDto: UpdateBlacklistDto;
     acceptLanguage?: UpdateBlacklistAcceptLanguageEnum;
+}
+
+export interface UpdateLabelsRequest {
+    id: string;
+    updateLeadLabelsDto: UpdateLeadLabelsDto;
+    acceptLanguage?: UpdateLabelsAcceptLanguageEnum;
 }
 
 export interface UpdateNotesRequest {
@@ -2333,6 +2366,182 @@ export class LeadsApi extends runtime.BaseAPI {
      */
     async byVariableSearchExists(requestParameters: ByVariableSearchExistsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SearchLeadsByVariableResponseDto> {
         const response = await this.byVariableSearchExistsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     *
+     */
+    async byVariableSelectionCountRaw(requestParameters: ByVariableSelectionCountRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CountLeadsByVariableResponseDto>> {
+        if (requestParameters['leadVariableLeadsSelectionDto'] == null) {
+            throw new runtime.RequiredError(
+                'leadVariableLeadsSelectionDto',
+                'Required parameter "leadVariableLeadsSelectionDto" was null or undefined when calling byVariableSelectionCount().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
+        }
+
+        const response = await this.request({
+            path: `/api/leads/by-variable/selection/count`,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: LeadVariableLeadsSelectionDtoToJSON(requestParameters['leadVariableLeadsSelectionDto']),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => CountLeadsByVariableResponseDtoFromJSON(jsonValue));
+    }
+
+    /**
+     *
+     */
+    async byVariableSelectionCount(requestParameters: ByVariableSelectionCountRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CountLeadsByVariableResponseDto> {
+        const response = await this.byVariableSelectionCountRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * , , .
+     *
+     */
+    async byVariableSelectionExportRaw(requestParameters: ByVariableSelectionExportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>> {
+        if (requestParameters['exportLeadsByVariableDto'] == null) {
+            throw new runtime.RequiredError(
+                'exportLeadsByVariableDto',
+                'Required parameter "exportLeadsByVariableDto" was null or undefined when calling byVariableSelectionExport().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_leads"]);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_leads"]);
+        }
+
+        const response = await this.request({
+            path: `/api/leads/by-variable/selection/export`,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: ExportLeadsByVariableDtoToJSON(requestParameters['exportLeadsByVariableDto']),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ProcessResponseDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * , , .
+     *
+     */
+    async byVariableSelectionExport(requestParameters: ByVariableSelectionExportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto> {
+        const response = await this.byVariableSelectionExportRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     *
+     */
+    async byVariableSelectionSearchRaw(requestParameters: ByVariableSelectionSearchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SearchLeadsByVariableResponseDto>> {
+        if (requestParameters['searchLeadsByVariableDto'] == null) {
+            throw new runtime.RequiredError(
+                'searchLeadsByVariableDto',
+                'Required parameter "searchLeadsByVariableDto" was null or undefined when calling byVariableSelectionSearch().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
+        }
+
+        const response = await this.request({
+            path: `/api/leads/by-variable/selection/search`,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SearchLeadsByVariableDtoToJSON(requestParameters['searchLeadsByVariableDto']),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SearchLeadsByVariableResponseDtoFromJSON(jsonValue));
+    }
+
+    /**
+     *
+     */
+    async byVariableSelectionSearch(requestParameters: ByVariableSelectionSearchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SearchLeadsByVariableResponseDto> {
+        const response = await this.byVariableSelectionSearchRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -5331,6 +5540,73 @@ export class LeadsApi extends runtime.BaseAPI {
     }
 
     /**
+     * . .
+     *
+     */
+    async updateLabelsRaw(requestParameters: UpdateLabelsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LeadResponseDto>> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling updateLabels().'
+            );
+        }
+
+        if (requestParameters['updateLeadLabelsDto'] == null) {
+            throw new runtime.RequiredError(
+                'updateLeadLabelsDto',
+                'Required parameter "updateLeadLabelsDto" was null or undefined when calling updateLabels().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_leads"]);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_leads"]);
+        }
+
+        const response = await this.request({
+            path: `/api/leads/{id}/labels`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
+            method: 'PATCH',
+            headers: headerParameters,
+            query: queryParameters,
+            body: UpdateLeadLabelsDtoToJSON(requestParameters['updateLeadLabelsDto']),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => LeadResponseDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * . .
+     *
+     */
+    async updateLabels(requestParameters: UpdateLabelsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LeadResponseDto> {
+        const response = await this.updateLabelsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * . null .
      *
      */
@@ -5820,6 +6096,30 @@ export type ByVariableSearchExistsAcceptLanguageEnum = typeof ByVariableSearchEx
 /**
  * @export
  */
+export const ByVariableSelectionCountAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+} as const;
+export type ByVariableSelectionCountAcceptLanguageEnum = typeof ByVariableSelectionCountAcceptLanguageEnum[keyof typeof ByVariableSelectionCountAcceptLanguageEnum];
+/**
+ * @export
+ */
+export const ByVariableSelectionExportAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+} as const;
+export type ByVariableSelectionExportAcceptLanguageEnum = typeof ByVariableSelectionExportAcceptLanguageEnum[keyof typeof ByVariableSelectionExportAcceptLanguageEnum];
+/**
+ * @export
+ */
+export const ByVariableSelectionSearchAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+} as const;
+export type ByVariableSelectionSearchAcceptLanguageEnum = typeof ByVariableSelectionSearchAcceptLanguageEnum[keyof typeof ByVariableSelectionSearchAcceptLanguageEnum];
+/**
+ * @export
+ */
 export const DeleteSegmentsAcceptLanguageEnum = {
     Ru: 'ru',
     En: 'en'
@@ -6199,6 +6499,14 @@ export const UpdateBlacklistAcceptLanguageEnum = {
     En: 'en'
 } as const;
 export type UpdateBlacklistAcceptLanguageEnum = typeof UpdateBlacklistAcceptLanguageEnum[keyof typeof UpdateBlacklistAcceptLanguageEnum];
+/**
+ * @export
+ */
+export const UpdateLabelsAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+} as const;
+export type UpdateLabelsAcceptLanguageEnum = typeof UpdateLabelsAcceptLanguageEnum[keyof typeof UpdateLabelsAcceptLanguageEnum];
 /**
  * @export
  */

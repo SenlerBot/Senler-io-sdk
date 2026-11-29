@@ -496,7 +496,7 @@ export class AgentsLandingApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . .
+     * , . . : UTM- . .
      * ,
      */
     async getLandingStatisticsRaw(requestParameters: GetLandingStatisticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingStatisticsReportDto>> {
@@ -548,7 +548,7 @@ export class AgentsLandingApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . .
+     * , . . : UTM- . .
      * ,
      */
     async getLandingStatistics(requestParameters: GetLandingStatisticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingStatisticsReportDto> {

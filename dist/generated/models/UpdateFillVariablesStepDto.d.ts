@@ -25,12 +25,6 @@ export interface UpdateFillVariablesStepDto {
      */
     title: LocalizedTextDto;
     /**
-     *
-     * @type {LocalizedTextDto}
-     * @memberof UpdateFillVariablesStepDto
-     */
-    description?: LocalizedTextDto;
-    /**
      * . custom_instruction .
      * @type {boolean}
      * @memberof UpdateFillVariablesStepDto
@@ -42,6 +36,12 @@ export interface UpdateFillVariablesStepDto {
      * @memberof UpdateFillVariablesStepDto
      */
     order?: number;
+    /**
+     * , , null, . .
+     * @type {LocalizedTextDto}
+     * @memberof UpdateFillVariablesStepDto
+     */
+    description?: LocalizedTextDto | null;
     /**
      * variables.
      * @type {Array<StepVariableBindingWithoutExampleDto>}

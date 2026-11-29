@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime';
+import type { AutomationTableFilterDtoValue } from './AutomationTableFilterDtoValue';
+import {
+    AutomationTableFilterDtoValueFromJSON,
+    AutomationTableFilterDtoValueFromJSONTyped,
+    AutomationTableFilterDtoValueToJSON,
+    AutomationTableFilterDtoValueToJSONTyped,
+} from './AutomationTableFilterDtoValue';
+
 /**
  * AutomationTableFilterDto.
  * @export
@@ -32,7 +40,7 @@ export interface AutomationTableFilterDto {
      */
     columnHeader?: string;
     /**
-     * .
+     * . .
      * @type {string}
      * @memberof AutomationTableFilterDto
      */
@@ -44,11 +52,11 @@ export interface AutomationTableFilterDto {
      */
     valueSource?: AutomationTableFilterDtoValueSourceEnum;
     /**
-     * literal. (mixed type)
-     * @type {{ [key: string]: any; }}
+     *
+     * @type {AutomationTableFilterDtoValue}
      * @memberof AutomationTableFilterDto
      */
-    value?: { [key: string]: any; } | null;
+    value?: AutomationTableFilterDtoValue | null;
     /**
      * variable.
      * @type {string}
@@ -75,7 +83,11 @@ export interface AutomationTableFilterDto {
  */
 export const AutomationTableFilterDtoOperatorEnum = {
     Equals: 'equals',
-    Contains: 'contains'
+    Contains: 'contains',
+    GreaterThan: 'greater_than',
+    GreaterThanOrEqual: 'greater_than_or_equal',
+    LessThan: 'less_than',
+    LessThanOrEqual: 'less_than_or_equal'
 } as const;
 export type AutomationTableFilterDtoOperatorEnum = typeof AutomationTableFilterDtoOperatorEnum[keyof typeof AutomationTableFilterDtoOperatorEnum];
 
@@ -138,7 +150,7 @@ export function AutomationTableFilterDtoFromJSONTyped(json: any, ignoreDiscrimin
         'columnHeader': json['column_header'] == null ? undefined : json['column_header'],
         'operator': json['operator'],
         'valueSource': json['value_source'] == null ? undefined : json['value_source'],
-        'value': json['value'] == null ? undefined : json['value'],
+        'value': json['value'] == null ? undefined : AutomationTableFilterDtoValueFromJSON(json['value']),
         'variableScope': json['variable_scope'] == null ? undefined : json['variable_scope'],
         'variableName': json['variable_name'] == null ? undefined : json['variable_name'],
         'variableType': json['variable_type'] == null ? undefined : json['variable_type'],
@@ -160,7 +172,7 @@ export function AutomationTableFilterDtoToJSONTyped(value?: AutomationTableFilte
         'column_header': value['columnHeader'],
         'operator': value['operator'],
         'value_source': value['valueSource'],
-        'value': value['value'],
+        'value': AutomationTableFilterDtoValueToJSON(value['value']),
         'variable_scope': value['variableScope'],
         'variable_name': value['variableName'],
         'variable_type': value['variableType'],

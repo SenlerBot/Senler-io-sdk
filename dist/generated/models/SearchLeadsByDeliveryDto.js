@@ -25,7 +25,11 @@ exports.SearchLeadsByDeliveryDtoToJSONTyped = SearchLeadsByDeliveryDtoToJSONType
 exports.SearchLeadsByDeliveryDtoResultEnum = {
     Sent: 'sent',
     Failed: 'failed',
-    NotSent: 'not_sent'
+    NotSent: 'not_sent',
+    Delivered: 'delivered',
+    PendingDelivery: 'pending_delivery',
+    Read: 'read',
+    ReadUnconfirmed: 'read_unconfirmed'
 };
 /**
  * Check if a given object implements the SearchLeadsByDeliveryDto interface.

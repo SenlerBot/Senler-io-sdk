@@ -28,6 +28,12 @@ import {
  */
 export interface UpdateSegmentDto {
     /**
+     *
+     * @type {Array<string>}
+     * @memberof UpdateSegmentDto
+     */
+    tags?: Array<string>;
+    /**
      * . .
      * @type {boolean}
      * @memberof UpdateSegmentDto
@@ -70,6 +76,7 @@ export function UpdateSegmentDtoFromJSONTyped(json: any, ignoreDiscriminator: bo
     }
     return {
 
+        'tags': json['tags'] == null ? undefined : json['tags'],
         'suppressAgentResponseOnSubscription': json['suppress_agent_response_on_subscription'] == null ? undefined : json['suppress_agent_response_on_subscription'],
         'name': json['name'] == null ? undefined : json['name'],
         'requiredConsents': json['required_consents'] == null ? undefined : ((json['required_consents'] as Array<any>).map(SegmentRequiredConsentDtoFromJSON)),
@@ -88,6 +95,7 @@ export function UpdateSegmentDtoToJSONTyped(value?: UpdateSegmentDto | null, ign
 
     return {
 
+        'tags': value['tags'],
         'suppress_agent_response_on_subscription': value['suppressAgentResponseOnSubscription'],
         'name': value['name'],
         'required_consents': value['requiredConsents'] == null ? undefined : ((value['requiredConsents'] as Array<any>).map(SegmentRequiredConsentDtoToJSON)),

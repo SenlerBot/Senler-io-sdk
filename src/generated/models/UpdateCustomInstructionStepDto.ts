@@ -34,12 +34,6 @@ export interface UpdateCustomInstructionStepDto {
      */
     title: LocalizedTextDto;
     /**
-     *
-     * @type {LocalizedTextDto}
-     * @memberof UpdateCustomInstructionStepDto
-     */
-    description?: LocalizedTextDto;
-    /**
      * . custom_instruction .
      * @type {boolean}
      * @memberof UpdateCustomInstructionStepDto
@@ -51,6 +45,12 @@ export interface UpdateCustomInstructionStepDto {
      * @memberof UpdateCustomInstructionStepDto
      */
     order?: number;
+    /**
+     * , , null, . .
+     * @type {LocalizedTextDto}
+     * @memberof UpdateCustomInstructionStepDto
+     */
+    description?: LocalizedTextDto | null;
 }
 
 /**
@@ -72,9 +72,9 @@ export function UpdateCustomInstructionStepDtoFromJSONTyped(json: any, ignoreDis
     return {
 
         'title': LocalizedTextDtoFromJSON(json['title']),
-        'description': json['description'] == null ? undefined : LocalizedTextDtoFromJSON(json['description']),
         'isRequired': json['is_required'] == null ? undefined : json['is_required'],
         'order': json['order'] == null ? undefined : json['order'],
+        'description': json['description'] == null ? undefined : LocalizedTextDtoFromJSON(json['description']),
     };
 }
 
@@ -90,8 +90,8 @@ export function UpdateCustomInstructionStepDtoToJSONTyped(value?: UpdateCustomIn
     return {
 
         'title': LocalizedTextDtoToJSON(value['title']),
-        'description': LocalizedTextDtoToJSON(value['description']),
         'is_required': value['isRequired'],
         'order': value['order'],
+        'description': LocalizedTextDtoToJSON(value['description']),
     };
 }

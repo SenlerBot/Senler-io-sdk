@@ -632,7 +632,7 @@ class LandingsApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * , , . , . . .
+     * , . , , . , . . . UTM- ; . .
      * ,
      */
     async landingsGetStatisticsRaw(requestParameters, initOverrides) {
@@ -671,7 +671,7 @@ class LandingsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingStatisticsReportDtoFromJSON)(jsonValue));
     }
     /**
-     * , , . , . . .
+     * , . , , . , . . . UTM- ; . .
      * ,
      */
     async landingsGetStatistics(requestParameters, initOverrides) {

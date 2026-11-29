@@ -23,12 +23,6 @@ export interface UpdateConfigureConsentsStepDto {
      */
     title: LocalizedTextDto;
     /**
-     *
-     * @type {LocalizedTextDto}
-     * @memberof UpdateConfigureConsentsStepDto
-     */
-    description?: LocalizedTextDto;
-    /**
      * . custom_instruction .
      * @type {boolean}
      * @memberof UpdateConfigureConsentsStepDto
@@ -40,6 +34,12 @@ export interface UpdateConfigureConsentsStepDto {
      * @memberof UpdateConfigureConsentsStepDto
      */
     order?: number;
+    /**
+     * , , null, . .
+     * @type {LocalizedTextDto}
+     * @memberof UpdateConfigureConsentsStepDto
+     */
+    description?: LocalizedTextDto | null;
     /**
      * app_resource_id
      * @type {string}

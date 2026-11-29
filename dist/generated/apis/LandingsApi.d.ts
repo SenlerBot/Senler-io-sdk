@@ -254,12 +254,12 @@ export declare class LandingsApi extends runtime.BaseAPI {
      */
     landingsGetById(requestParameters: LandingsGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingResponseDto>;
     /**
-     * , , . , . . .
+     * , . , , . , . . . UTM- ; . .
      * ,
      */
     landingsGetStatisticsRaw(requestParameters: LandingsGetStatisticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingStatisticsReportDto>>;
     /**
-     * , , . , . . .
+     * , . , , . , . . . UTM- ; . .
      * ,
      */
     landingsGetStatistics(requestParameters: LandingsGetStatisticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingStatisticsReportDto>;

@@ -9,6 +9,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import type { KnowledgeTableRowGroupDto } from './KnowledgeTableRowGroupDto';
 /**
  * KnowledgeTableRowsResponseDto.
  * @export
@@ -28,19 +29,31 @@ export interface KnowledgeTableRowsResponseDto {
      */
     sheetId: string;
     /**
-     * total.
+     * , , .
      * @type {number}
      * @memberof KnowledgeTableRowsResponseDto
      */
     total: number;
     /**
-     * rows.
+     * ; group_by , groups.
      * @type {Array<{ [key: string]: any; }>}
      * @memberof KnowledgeTableRowsResponseDto
      */
     rows: Array<{
         [key: string]: any;
     }>;
+    /**
+     * ; group_by.
+     * @type {number}
+     * @memberof KnowledgeTableRowsResponseDto
+     */
+    totalGroups?: number;
+    /**
+     * ; group_by. count total.
+     * @type {Array<KnowledgeTableRowGroupDto>}
+     * @memberof KnowledgeTableRowsResponseDto
+     */
+    groups?: Array<KnowledgeTableRowGroupDto>;
 }
 /**
  * Check if a given object implements the KnowledgeTableRowsResponseDto interface.

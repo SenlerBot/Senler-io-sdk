@@ -13,12 +13,45 @@
  */
 
 import { mapValues } from '../runtime';
+import type { TelegramPostStarsTestSampleDto } from './TelegramPostStarsTestSampleDto';
+import {
+    TelegramPostStarsTestSampleDtoFromJSON,
+    TelegramPostStarsTestSampleDtoFromJSONTyped,
+    TelegramPostStarsTestSampleDtoToJSON,
+    TelegramPostStarsTestSampleDtoToJSONTyped,
+} from './TelegramPostStarsTestSampleDto';
+import type { AutomationPaymentTestSampleDto } from './AutomationPaymentTestSampleDto';
+import {
+    AutomationPaymentTestSampleDtoFromJSON,
+    AutomationPaymentTestSampleDtoFromJSONTyped,
+    AutomationPaymentTestSampleDtoToJSON,
+    AutomationPaymentTestSampleDtoToJSONTyped,
+} from './AutomationPaymentTestSampleDto';
+
 /**
  * SimulateAutomationTriggerTestEventPayloadDto.
  * @export
  * @interface SimulateAutomationTriggerTestEventPayloadDto
  */
 export interface SimulateAutomationTriggerTestEventPayloadDto {
+    /**
+     * telegram_post_stars UUID , .
+     * @type {string}
+     * @memberof SimulateAutomationTriggerTestEventPayloadDto
+     */
+    channelId?: string;
+    /**
+     * telegram_post_stars .
+     * @type {TelegramPostStarsTestSampleDto}
+     * @memberof SimulateAutomationTriggerTestEventPayloadDto
+     */
+    post?: TelegramPostStarsTestSampleDto;
+    /**
+     * payment_received . payment.channel_id.
+     * @type {AutomationPaymentTestSampleDto}
+     * @memberof SimulateAutomationTriggerTestEventPayloadDto
+     */
+    payment?: AutomationPaymentTestSampleDto;
     /**
      * . .
      * @type {string}
@@ -62,6 +95,9 @@ export function SimulateAutomationTriggerTestEventPayloadDtoFromJSONTyped(json: 
     }
     return {
 
+        'channelId': json['channel_id'] == null ? undefined : json['channel_id'],
+        'post': json['post'] == null ? undefined : TelegramPostStarsTestSampleDtoFromJSON(json['post']),
+        'payment': json['payment'] == null ? undefined : AutomationPaymentTestSampleDtoFromJSON(json['payment']),
         'startPayload': json['start_payload'] == null ? undefined : json['start_payload'],
         'reactionValue': json['reaction_value'] == null ? undefined : json['reaction_value'],
         'segmentId': json['segment_id'] == null ? undefined : json['segment_id'],
@@ -80,6 +116,9 @@ export function SimulateAutomationTriggerTestEventPayloadDtoToJSONTyped(value?: 
 
     return {
 
+        'channel_id': value['channelId'],
+        'post': TelegramPostStarsTestSampleDtoToJSON(value['post']),
+        'payment': AutomationPaymentTestSampleDtoToJSON(value['payment']),
         'start_payload': value['startPayload'],
         'reaction_value': value['reactionValue'],
         'segment_id': value['segmentId'],

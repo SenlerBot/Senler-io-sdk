@@ -38,9 +38,10 @@ function UpdateRecipientStepDtoFromJSONTyped(json, ignoreDiscriminator) {
     }
     return {
         'title': (0, LocalizedTextDto_1.LocalizedTextDtoFromJSON)(json['title']),
-        'description': json['description'] == null ? undefined : (0, LocalizedTextDto_1.LocalizedTextDtoFromJSON)(json['description']),
         'isRequired': json['is_required'] == null ? undefined : json['is_required'],
         'order': json['order'] == null ? undefined : json['order'],
+        'description': json['description'] == null ? undefined : (0, LocalizedTextDto_1.LocalizedTextDtoFromJSON)(json['description']),
+        'transferPreviousRecipient': json['transfer_previous_recipient'] == null ? undefined : json['transfer_previous_recipient'],
         'variableName': json['variable_name'],
     };
 }
@@ -53,9 +54,10 @@ function UpdateRecipientStepDtoToJSONTyped(value, ignoreDiscriminator = false) {
     }
     return {
         'title': (0, LocalizedTextDto_1.LocalizedTextDtoToJSON)(value['title']),
-        'description': (0, LocalizedTextDto_1.LocalizedTextDtoToJSON)(value['description']),
         'is_required': value['isRequired'],
         'order': value['order'],
+        'description': (0, LocalizedTextDto_1.LocalizedTextDtoToJSON)(value['description']),
+        'transfer_previous_recipient': value['transferPreviousRecipient'],
         'variable_name': value['variableName'],
     };
 }

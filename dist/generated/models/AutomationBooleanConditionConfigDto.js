@@ -136,7 +136,8 @@ exports.AutomationBooleanConditionConfigDtoVariableOperationEnum = {
     RemoveItems: 'remove_items',
     MergeObject: 'merge_object',
     RemoveObjectKeys: 'remove_object_keys',
-    Formula: 'formula'
+    Formula: 'formula',
+    Convert: 'convert'
 };
 /**
  * @export
@@ -229,6 +230,7 @@ function AutomationBooleanConditionConfigDtoFromJSONTyped(json, ignoreDiscrimina
         'variableOperator': json['variable_operator'] == null ? undefined : json['variable_operator'],
         'variableValueType': json['variable_value_type'] == null ? undefined : json['variable_value_type'],
         'variableValue': json['variable_value'] == null ? undefined : json['variable_value'],
+        'variableItemLabelPath': json['variable_item_label_path'] == null ? undefined : json['variable_item_label_path'],
         'variableDurationUnit': json['variable_duration_unit'] == null ? undefined : json['variable_duration_unit'],
     };
 }
@@ -276,6 +278,7 @@ function AutomationBooleanConditionConfigDtoToJSONTyped(value, ignoreDiscriminat
         'variable_operator': value['variableOperator'],
         'variable_value_type': value['variableValueType'],
         'variable_value': value['variableValue'],
+        'variable_item_label_path': value['variableItemLabelPath'],
         'variable_duration_unit': value['variableDurationUnit'],
     };
 }

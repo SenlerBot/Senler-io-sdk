@@ -48,6 +48,18 @@ export interface DeliveryLeadCountsDto {
      * @type {number}
      * @memberof DeliveryLeadCountsDto
      */
+    read: number;
+    /**
+     * ,
+     * @type {number}
+     * @memberof DeliveryLeadCountsDto
+     */
+    readUnconfirmed: number;
+    /**
+     *
+     * @type {number}
+     * @memberof DeliveryLeadCountsDto
+     */
     failed: number;
     /**
      *
@@ -65,6 +77,8 @@ export function instanceOfDeliveryLeadCountsDto(value: object): value is Deliver
     if (!('sent' in value) || value['sent'] === undefined) return false;
     if (!('delivered' in value) || value['delivered'] === undefined) return false;
     if (!('pendingDelivery' in value) || value['pendingDelivery'] === undefined) return false;
+    if (!('read' in value) || value['read'] === undefined) return false;
+    if (!('readUnconfirmed' in value) || value['readUnconfirmed'] === undefined) return false;
     if (!('failed' in value) || value['failed'] === undefined) return false;
     if (!('notSent' in value) || value['notSent'] === undefined) return false;
     return true;
@@ -84,6 +98,8 @@ export function DeliveryLeadCountsDtoFromJSONTyped(json: any, ignoreDiscriminato
         'sent': json['sent'],
         'delivered': json['delivered'],
         'pendingDelivery': json['pending_delivery'],
+        'read': json['read'],
+        'readUnconfirmed': json['read_unconfirmed'],
         'failed': json['failed'],
         'notSent': json['not_sent'],
     };
@@ -104,6 +120,8 @@ export function DeliveryLeadCountsDtoToJSONTyped(value?: DeliveryLeadCountsDto |
         'sent': value['sent'],
         'delivered': value['delivered'],
         'pending_delivery': value['pendingDelivery'],
+        'read': value['read'],
+        'read_unconfirmed': value['readUnconfirmed'],
         'failed': value['failed'],
         'not_sent': value['notSent'],
     };

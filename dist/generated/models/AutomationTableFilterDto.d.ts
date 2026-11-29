@@ -9,6 +9,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import type { AutomationTableFilterDtoValue } from './AutomationTableFilterDtoValue';
 /**
  * AutomationTableFilterDto.
  * @export
@@ -28,7 +29,7 @@ export interface AutomationTableFilterDto {
      */
     columnHeader?: string;
     /**
-     * .
+     * . .
      * @type {string}
      * @memberof AutomationTableFilterDto
      */
@@ -40,13 +41,11 @@ export interface AutomationTableFilterDto {
      */
     valueSource?: AutomationTableFilterDtoValueSourceEnum;
     /**
-     * literal. (mixed type)
-     * @type {{ [key: string]: any; }}
+     *
+     * @type {AutomationTableFilterDtoValue}
      * @memberof AutomationTableFilterDto
      */
-    value?: {
-        [key: string]: any;
-    } | null;
+    value?: AutomationTableFilterDtoValue | null;
     /**
      * variable.
      * @type {string}
@@ -72,6 +71,10 @@ export interface AutomationTableFilterDto {
 export declare const AutomationTableFilterDtoOperatorEnum: {
     readonly Equals: "equals";
     readonly Contains: "contains";
+    readonly GreaterThan: "greater_than";
+    readonly GreaterThanOrEqual: "greater_than_or_equal";
+    readonly LessThan: "less_than";
+    readonly LessThanOrEqual: "less_than_or_equal";
 };
 export type AutomationTableFilterDtoOperatorEnum = typeof AutomationTableFilterDtoOperatorEnum[keyof typeof AutomationTableFilterDtoOperatorEnum];
 /**

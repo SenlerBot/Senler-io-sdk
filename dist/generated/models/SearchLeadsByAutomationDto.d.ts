@@ -16,6 +16,18 @@
  */
 export interface SearchLeadsByAutomationDto {
     /**
+     *
+     * @type {string}
+     * @memberof SearchLeadsByAutomationDto
+     */
+    taskScope?: SearchLeadsByAutomationDtoTaskScopeEnum;
+    /**
+     * UUID
+     * @type {string}
+     * @memberof SearchLeadsByAutomationDto
+     */
+    buttonId?: string;
+    /**
      * UUID
      * @type {string}
      * @memberof SearchLeadsByAutomationDto
@@ -64,6 +76,14 @@ export interface SearchLeadsByAutomationDto {
      */
     limit?: number;
 }
+/**
+ * @export
+ */
+export declare const SearchLeadsByAutomationDtoTaskScopeEnum: {
+    readonly History: "history";
+    readonly Latest: "latest";
+};
+export type SearchLeadsByAutomationDtoTaskScopeEnum = typeof SearchLeadsByAutomationDtoTaskScopeEnum[keyof typeof SearchLeadsByAutomationDtoTaskScopeEnum];
 /**
  * @export
  */

@@ -17,10 +17,12 @@ import * as runtime from '../runtime';
 import type {
   ErrorResponse,
   GrantLeadCreditsDto,
+  LeadCreditDetailDto,
   LeadCreditOperationsDto,
   LeadCreditStateDto,
   ProjectLeadCreditLimitsDto,
   ResetLeadCreditLimitsDto,
+  UpdateLeadCreditLimitsDto,
   UpdateProjectLeadCreditLimitsDto,
 } from '../models/index';
 import {
@@ -28,6 +30,8 @@ import {
     ErrorResponseToJSON,
     GrantLeadCreditsDtoFromJSON,
     GrantLeadCreditsDtoToJSON,
+    LeadCreditDetailDtoFromJSON,
+    LeadCreditDetailDtoToJSON,
     LeadCreditOperationsDtoFromJSON,
     LeadCreditOperationsDtoToJSON,
     LeadCreditStateDtoFromJSON,
@@ -36,6 +40,8 @@ import {
     ProjectLeadCreditLimitsDtoToJSON,
     ResetLeadCreditLimitsDtoFromJSON,
     ResetLeadCreditLimitsDtoToJSON,
+    UpdateLeadCreditLimitsDtoFromJSON,
+    UpdateLeadCreditLimitsDtoToJSON,
     UpdateProjectLeadCreditLimitsDtoFromJSON,
     UpdateProjectLeadCreditLimitsDtoToJSON,
 } from '../models/index';
@@ -78,6 +84,13 @@ export interface UpdateLeadCreditLimitsRequest {
     projectId: string;
     updateProjectLeadCreditLimitsDto: UpdateProjectLeadCreditLimitsDto;
     acceptLanguage?: UpdateLeadCreditLimitsAcceptLanguageEnum;
+}
+
+export interface UpdateLeadsCreditLimitsRequest {
+    projectId: string;
+    leadId: string;
+    updateLeadCreditLimitsDto: UpdateLeadCreditLimitsDto;
+    acceptLanguage?: UpdateLeadsCreditLimitsAcceptLanguageEnum;
 }
 
 /**
@@ -222,7 +235,7 @@ export class ProjectsLeadCreditLimitsApi extends runtime.BaseAPI {
      * .
      * ,
      */
-    async getLeadsCreditStateRaw(requestParameters: GetLeadsCreditStateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LeadCreditStateDto>> {
+    async getLeadsCreditStateRaw(requestParameters: GetLeadsCreditStateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LeadCreditDetailDto>> {
         if (requestParameters['projectId'] == null) {
             throw new runtime.RequiredError(
                 'projectId',
@@ -270,14 +283,14 @@ export class ProjectsLeadCreditLimitsApi extends runtime.BaseAPI {
             query: queryParameters,
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => LeadCreditStateDtoFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => LeadCreditDetailDtoFromJSON(jsonValue));
     }
 
     /**
      * .
      * ,
      */
-    async getLeadsCreditState(requestParameters: GetLeadsCreditStateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LeadCreditStateDto> {
+    async getLeadsCreditState(requestParameters: GetLeadsCreditStateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LeadCreditDetailDto> {
         const response = await this.getLeadsCreditStateRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -497,6 +510,80 @@ export class ProjectsLeadCreditLimitsApi extends runtime.BaseAPI {
         return await response.value();
     }
 
+    /**
+     * .
+     *
+     */
+    async updateLeadsCreditLimitsRaw(requestParameters: UpdateLeadsCreditLimitsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LeadCreditDetailDto>> {
+        if (requestParameters['projectId'] == null) {
+            throw new runtime.RequiredError(
+                'projectId',
+                'Required parameter "projectId" was null or undefined when calling updateLeadsCreditLimits().'
+            );
+        }
+
+        if (requestParameters['leadId'] == null) {
+            throw new runtime.RequiredError(
+                'leadId',
+                'Required parameter "leadId" was null or undefined when calling updateLeadsCreditLimits().'
+            );
+        }
+
+        if (requestParameters['updateLeadCreditLimitsDto'] == null) {
+            throw new runtime.RequiredError(
+                'updateLeadCreditLimitsDto',
+                'Required parameter "updateLeadCreditLimitsDto" was null or undefined when calling updateLeadsCreditLimits().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_leads"]);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_leads"]);
+        }
+
+        const response = await this.request({
+            path: `/api/projects/{projectId}/leads/{leadId}/credit-limits`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))).replace(`{${"leadId"}}`, encodeURIComponent(String(requestParameters['leadId']))),
+            method: 'PUT',
+            headers: headerParameters,
+            query: queryParameters,
+            body: UpdateLeadCreditLimitsDtoToJSON(requestParameters['updateLeadCreditLimitsDto']),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => LeadCreditDetailDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * .
+     *
+     */
+    async updateLeadsCreditLimits(requestParameters: UpdateLeadsCreditLimitsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LeadCreditDetailDto> {
+        const response = await this.updateLeadsCreditLimitsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
 }
 
 /**
@@ -547,3 +634,11 @@ export const UpdateLeadCreditLimitsAcceptLanguageEnum = {
     En: 'en'
 } as const;
 export type UpdateLeadCreditLimitsAcceptLanguageEnum = typeof UpdateLeadCreditLimitsAcceptLanguageEnum[keyof typeof UpdateLeadCreditLimitsAcceptLanguageEnum];
+/**
+ * @export
+ */
+export const UpdateLeadsCreditLimitsAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+} as const;
+export type UpdateLeadsCreditLimitsAcceptLanguageEnum = typeof UpdateLeadsCreditLimitsAcceptLanguageEnum[keyof typeof UpdateLeadsCreditLimitsAcceptLanguageEnum];

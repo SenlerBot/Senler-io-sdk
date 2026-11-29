@@ -19,6 +19,20 @@ import type { McpServerTemplateManualAuthHeaderDto } from './McpServerTemplateMa
  */
 export interface McpServerResponseDto {
     /**
+     * . API false.
+     * @type {boolean}
+     * @memberof McpServerResponseDto
+     * @deprecated
+     */
+    readonly senlerDynamicToolLoadingEnabled?: boolean;
+    /**
+     * . API null.
+     * @type {string}
+     * @memberof McpServerResponseDto
+     * @deprecated
+     */
+    readonly senlerToolSearchLanguage?: McpServerResponseDtoSenlerToolSearchLanguageEnum | null;
+    /**
      *
      * @type {string}
      * @memberof McpServerResponseDto
@@ -114,18 +128,6 @@ export interface McpServerResponseDto {
      * @memberof McpServerResponseDto
      */
     authMode: McpServerResponseDtoAuthModeEnum;
-    /**
-     * , Senler
-     * @type {boolean}
-     * @memberof McpServerResponseDto
-     */
-    senlerDynamicToolLoadingEnabled: boolean;
-    /**
-     * Senler
-     * @type {string}
-     * @memberof McpServerResponseDto
-     */
-    senlerToolSearchLanguage?: McpServerResponseDtoSenlerToolSearchLanguageEnum | null;
     /**
      * MCP
      * @type {string}
@@ -238,6 +240,14 @@ export interface McpServerResponseDto {
 /**
  * @export
  */
+export declare const McpServerResponseDtoSenlerToolSearchLanguageEnum: {
+    readonly Ru: "ru";
+    readonly En: "en";
+};
+export type McpServerResponseDtoSenlerToolSearchLanguageEnum = typeof McpServerResponseDtoSenlerToolSearchLanguageEnum[keyof typeof McpServerResponseDtoSenlerToolSearchLanguageEnum];
+/**
+ * @export
+ */
 export declare const McpServerResponseDtoCustomAuthModeEnum: {
     readonly None: "none";
     readonly AccessToken: "access_token";
@@ -254,14 +264,6 @@ export declare const McpServerResponseDtoAuthModeEnum: {
     readonly Lead: "lead";
 };
 export type McpServerResponseDtoAuthModeEnum = typeof McpServerResponseDtoAuthModeEnum[keyof typeof McpServerResponseDtoAuthModeEnum];
-/**
- * @export
- */
-export declare const McpServerResponseDtoSenlerToolSearchLanguageEnum: {
-    readonly Ru: "ru";
-    readonly En: "en";
-};
-export type McpServerResponseDtoSenlerToolSearchLanguageEnum = typeof McpServerResponseDtoSenlerToolSearchLanguageEnum[keyof typeof McpServerResponseDtoSenlerToolSearchLanguageEnum];
 /**
  * @export
  */
@@ -286,4 +288,4 @@ export declare function instanceOfMcpServerResponseDto(value: object): value is 
 export declare function McpServerResponseDtoFromJSON(json: any): McpServerResponseDto;
 export declare function McpServerResponseDtoFromJSONTyped(json: any, ignoreDiscriminator: boolean): McpServerResponseDto;
 export declare function McpServerResponseDtoToJSON(json: any): McpServerResponseDto;
-export declare function McpServerResponseDtoToJSONTyped(value?: McpServerResponseDto | null, ignoreDiscriminator?: boolean): any;
+export declare function McpServerResponseDtoToJSONTyped(value?: Omit<McpServerResponseDto, 'senler_dynamic_tool_loading_enabled' | 'senler_tool_search_language'> | null, ignoreDiscriminator?: boolean): any;

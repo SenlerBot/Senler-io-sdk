@@ -71,6 +71,10 @@ export declare const SearchLeadsByDeliveryDtoResultEnum: {
     readonly Sent: "sent";
     readonly Failed: "failed";
     readonly NotSent: "not_sent";
+    readonly Delivered: "delivered";
+    readonly PendingDelivery: "pending_delivery";
+    readonly Read: "read";
+    readonly ReadUnconfirmed: "read_unconfirmed";
 };
 export type SearchLeadsByDeliveryDtoResultEnum = typeof SearchLeadsByDeliveryDtoResultEnum[keyof typeof SearchLeadsByDeliveryDtoResultEnum];
 /**

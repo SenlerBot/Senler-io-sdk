@@ -10,6 +10,7 @@
  * Do not edit the class manually.
  */
 import type { AutomationFormulaIssueDto } from './AutomationFormulaIssueDto';
+import type { AutomationFormulaPreviewResponseDtoResult } from './AutomationFormulaPreviewResponseDtoResult';
 /**
  * AutomationFormulaPreviewResponseDto.
  * @export
@@ -35,13 +36,11 @@ export interface AutomationFormulaPreviewResponseDto {
      */
     references: Array<string>;
     /**
-     * . (mixed type)
-     * @type {{ [key: string]: any; }}
+     *
+     * @type {AutomationFormulaPreviewResponseDtoResult}
      * @memberof AutomationFormulaPreviewResponseDto
      */
-    result: {
-        [key: string]: any;
-    } | null;
+    result: AutomationFormulaPreviewResponseDtoResult | null;
     /**
      * result type.
      * @type {string}

@@ -46,8 +46,8 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.GetTopMetricsEvaluationModeEnum = exports.GetTopMetricsPeriodEnum = exports.GetTopAgentsAcceptLanguageEnum = exports.GetTopAgentsTopEnum = exports.GetTopAgentsMetricTypeEnum = exports.GetTopAgentsAgentTypeEnum = exports.GetTopAgentsEvaluationModeEnum = exports.GetTopAgentsPeriodEnum = exports.GetSummarizeSettingsAcceptLanguageEnum = exports.GetSummarizeLatestAcceptLanguageEnum = exports.GetSummarizeHistoryAcceptLanguageEnum = exports.GetSummarizeEstimateAcceptLanguageEnum = exports.GetSummarizeEstimatePeriodEnum = exports.GetSummarizeAcceptLanguageEnum = exports.GetMetricsTopAgentsAcceptLanguageEnum = exports.GetMetricsTopAgentsMetricTypeEnum = exports.GetMetricsTopAgentsAgentTypeEnum = exports.GetMetricsTopAgentsEvaluationModeEnum = exports.GetMetricsTopAgentsPeriodEnum = exports.GetMetricsLogAcceptLanguageEnum = exports.GetMetricsLogSortOrderEnum = exports.GetMetricsLogSortByEnum = exports.GetDiagnosticsHistoryAcceptLanguageEnum = exports.GetDiagnosticsHistorySectionEnum = exports.GetDiagnosticsHistoryCheckModeEnum = exports.GetDiagnosticsEstimateAcceptLanguageEnum = exports.GetDiagnosticsEstimateCheckModeEnum = exports.GetDiagnosticsEntitiesAcceptLanguageEnum = exports.GetDiagnosticsEntitiesEntityTypeEnum = exports.GetDiagnosticsDialogTestsAcceptLanguageEnum = exports.GetDiagnosticsCheckAcceptLanguageEnum = exports.GetDiagnosticsAcceptLanguageEnum = exports.GetDiagnosticsEntityTypeEnum = exports.GetDiagnosticsPeriodDaysEnum = exports.GetAnalysisJobsLatestAcceptLanguageEnum = exports.GetAnalysisJobsLatestKindEnum = exports.GetAnalysisJobsInsightHistoryAcceptLanguageEnum = exports.GetAnalysisJobsActiveDialogTestsAcceptLanguageEnum = exports.GetAnalysisJobsAcceptLanguageEnum = exports.GetAgentsTopMetricsAcceptLanguageEnum = exports.GetAgentsTopMetricsMetricTypeEnum = exports.GetAgentsTopMetricsAgentTypeEnum = exports.GetAgentsTopMetricsEvaluationModeEnum = exports.GetAgentsTopMetricsPeriodEnum = exports.DiagnosticsSaveAcceptLanguageEnum = exports.DiagnosticsGenerateAcceptLanguageEnum = exports.AnalysisJobsStopAcceptLanguageEnum = exports.AnalysisJobsResumeAcceptLanguageEnum = exports.AnalysisJobsPauseAcceptLanguageEnum = exports.AnalyticsApi = void 0;
-exports.UpdateSummarizeSettingsAcceptLanguageEnum = exports.SummarizeAcceptLanguageEnum = exports.GetTopMetricsAcceptLanguageEnum = exports.GetTopMetricsTopEnum = exports.GetTopMetricsMetricTypeEnum = exports.GetTopMetricsAgentTypeEnum = void 0;
+exports.GetTopMetricsPeriodEnum = exports.GetTopAgentsAcceptLanguageEnum = exports.GetTopAgentsTopEnum = exports.GetTopAgentsMetricTypeEnum = exports.GetTopAgentsAgentTypeEnum = exports.GetTopAgentsEvaluationModeEnum = exports.GetTopAgentsPeriodEnum = exports.GetSummarizeSettingsAcceptLanguageEnum = exports.GetSummarizeLatestAcceptLanguageEnum = exports.GetSummarizeHistoryAcceptLanguageEnum = exports.GetSummarizeEstimateAcceptLanguageEnum = exports.GetSummarizeEstimatePeriodEnum = exports.GetSummarizeAcceptLanguageEnum = exports.GetMetricsTopAgentsAcceptLanguageEnum = exports.GetMetricsTopAgentsMetricTypeEnum = exports.GetMetricsTopAgentsAgentTypeEnum = exports.GetMetricsTopAgentsEvaluationModeEnum = exports.GetMetricsTopAgentsPeriodEnum = exports.GetMetricsLogAcceptLanguageEnum = exports.GetMetricsLogSortOrderEnum = exports.GetMetricsLogSortByEnum = exports.GetDiagnosticsHistoryAcceptLanguageEnum = exports.GetDiagnosticsHistorySectionEnum = exports.GetDiagnosticsHistoryCheckModeEnum = exports.GetDiagnosticsEstimateAcceptLanguageEnum = exports.GetDiagnosticsEstimateCheckModeEnum = exports.GetDiagnosticsEntitiesAcceptLanguageEnum = exports.GetDiagnosticsEntitiesEntityTypeEnum = exports.GetDiagnosticsDialogTestsAcceptLanguageEnum = exports.GetDiagnosticsCheckAcceptLanguageEnum = exports.GetDiagnosticsAcceptLanguageEnum = exports.GetDiagnosticsEntityTypeEnum = exports.GetDiagnosticsPeriodDaysEnum = exports.GetAnalysisJobsLatestAcceptLanguageEnum = exports.GetAnalysisJobsLatestKindEnum = exports.GetAnalysisJobsInsightHistoryAcceptLanguageEnum = exports.GetAnalysisJobsActiveDialogTestsAcceptLanguageEnum = exports.GetAnalysisJobsAcceptLanguageEnum = exports.GetAgentsTopMetricsAcceptLanguageEnum = exports.GetAgentsTopMetricsMetricTypeEnum = exports.GetAgentsTopMetricsAgentTypeEnum = exports.GetAgentsTopMetricsEvaluationModeEnum = exports.GetAgentsTopMetricsPeriodEnum = exports.GetAgentMetricsCoverageAcceptLanguageEnum = exports.DiagnosticsSaveAcceptLanguageEnum = exports.DiagnosticsGenerateAcceptLanguageEnum = exports.AnalysisJobsStopAcceptLanguageEnum = exports.AnalysisJobsResumeAcceptLanguageEnum = exports.AnalysisJobsPauseAcceptLanguageEnum = exports.AnalyticsApi = void 0;
+exports.UpdateSummarizeSettingsAcceptLanguageEnum = exports.SummarizeAcceptLanguageEnum = exports.GetTopMetricsAcceptLanguageEnum = exports.GetTopMetricsTopEnum = exports.GetTopMetricsMetricTypeEnum = exports.GetTopMetricsAgentTypeEnum = exports.GetTopMetricsEvaluationModeEnum = void 0;
 const runtime = __importStar(require("../runtime"));
 const index_1 = require("../models/index");
 /**
@@ -282,6 +282,51 @@ class AnalyticsApi extends runtime.BaseAPI {
      */
     async diagnosticsSave(requestParameters, initOverrides) {
         const response = await this.diagnosticsSaveRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+    /**
+     * ,
+     */
+    async getAgentMetricsCoverageRaw(requestParameters, initOverrides) {
+        if (requestParameters['projectId'] == null) {
+            throw new runtime.RequiredError('projectId', 'Required parameter "projectId" was null or undefined when calling getAgentMetricsCoverage().');
+        }
+        const queryParameters = {};
+        if (requestParameters['projectId'] != null) {
+            queryParameters['project_id'] = requestParameters['projectId'];
+        }
+        const headerParameters = {};
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
+        }
+        const response = await this.request({
+            path: `/api/analytics/agent-metrics-coverage`,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AgentMetricsCoverageDtoFromJSON)(jsonValue));
+    }
+    /**
+     * ,
+     */
+    async getAgentMetricsCoverage(requestParameters, initOverrides) {
+        const response = await this.getAgentMetricsCoverageRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
@@ -1587,6 +1632,13 @@ exports.DiagnosticsGenerateAcceptLanguageEnum = {
  * @export
  */
 exports.DiagnosticsSaveAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+};
+/**
+ * @export
+ */
+exports.GetAgentMetricsCoverageAcceptLanguageEnum = {
     Ru: 'ru',
     En: 'en'
 };

@@ -38,9 +38,9 @@ function UpdateFillVariablesStepDtoFromJSONTyped(json, ignoreDiscriminator) {
     }
     return {
         'title': (0, LocalizedTextDto_1.LocalizedTextDtoFromJSON)(json['title']),
-        'description': json['description'] == null ? undefined : (0, LocalizedTextDto_1.LocalizedTextDtoFromJSON)(json['description']),
         'isRequired': json['is_required'] == null ? undefined : json['is_required'],
         'order': json['order'] == null ? undefined : json['order'],
+        'description': json['description'] == null ? undefined : (0, LocalizedTextDto_1.LocalizedTextDtoFromJSON)(json['description']),
         'variables': json['variables'] == null ? undefined : (json['variables'].map(StepVariableBindingWithoutExampleDto_1.StepVariableBindingWithoutExampleDtoFromJSON)),
         'examples': json['examples'] == null ? undefined : (0, FillVariablesExamplesDto_1.FillVariablesExamplesDtoFromJSON)(json['examples']),
     };
@@ -54,9 +54,9 @@ function UpdateFillVariablesStepDtoToJSONTyped(value, ignoreDiscriminator = fals
     }
     return {
         'title': (0, LocalizedTextDto_1.LocalizedTextDtoToJSON)(value['title']),
-        'description': (0, LocalizedTextDto_1.LocalizedTextDtoToJSON)(value['description']),
         'is_required': value['isRequired'],
         'order': value['order'],
+        'description': (0, LocalizedTextDto_1.LocalizedTextDtoToJSON)(value['description']),
         'variables': value['variables'] == null ? undefined : (value['variables'].map(StepVariableBindingWithoutExampleDto_1.StepVariableBindingWithoutExampleDtoToJSON)),
         'examples': (0, FillVariablesExamplesDto_1.FillVariablesExamplesDtoToJSON)(value['examples']),
     };

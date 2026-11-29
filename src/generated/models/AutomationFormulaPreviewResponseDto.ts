@@ -20,6 +20,13 @@ import {
     AutomationFormulaIssueDtoToJSON,
     AutomationFormulaIssueDtoToJSONTyped,
 } from './AutomationFormulaIssueDto';
+import type { AutomationFormulaPreviewResponseDtoResult } from './AutomationFormulaPreviewResponseDtoResult';
+import {
+    AutomationFormulaPreviewResponseDtoResultFromJSON,
+    AutomationFormulaPreviewResponseDtoResultFromJSONTyped,
+    AutomationFormulaPreviewResponseDtoResultToJSON,
+    AutomationFormulaPreviewResponseDtoResultToJSONTyped,
+} from './AutomationFormulaPreviewResponseDtoResult';
 
 /**
  * AutomationFormulaPreviewResponseDto.
@@ -46,11 +53,11 @@ export interface AutomationFormulaPreviewResponseDto {
      */
     references: Array<string>;
     /**
-     * . (mixed type)
-     * @type {{ [key: string]: any; }}
+     *
+     * @type {AutomationFormulaPreviewResponseDtoResult}
      * @memberof AutomationFormulaPreviewResponseDto
      */
-    result: { [key: string]: any; } | null;
+    result: AutomationFormulaPreviewResponseDtoResult | null;
     /**
      * result type.
      * @type {string}
@@ -91,7 +98,7 @@ export function AutomationFormulaPreviewResponseDtoFromJSONTyped(json: any, igno
         'valid': json['valid'],
         'evaluated': json['evaluated'],
         'references': json['references'],
-        'result': json['result'],
+        'result': AutomationFormulaPreviewResponseDtoResultFromJSON(json['result']),
         'resultType': json['result_type'],
         'error': AutomationFormulaIssueDtoFromJSON(json['error']),
     };
@@ -111,7 +118,7 @@ export function AutomationFormulaPreviewResponseDtoToJSONTyped(value?: Automatio
         'valid': value['valid'],
         'evaluated': value['evaluated'],
         'references': value['references'],
-        'result': value['result'],
+        'result': AutomationFormulaPreviewResponseDtoResultToJSON(value['result']),
         'result_type': value['resultType'],
         'error': AutomationFormulaIssueDtoToJSON(value['error']),
     };

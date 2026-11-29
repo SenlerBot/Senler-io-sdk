@@ -16,6 +16,7 @@
 import * as runtime from '../runtime';
 import type {
   ChannelSpaceSectionsResponseDto,
+  CheckTelegramPostChannelResponseDto,
   CreateChannelSpacesRefreshProcessDto,
   CreateChannelsTreeRefreshProcessDto,
   ErrorResponse,
@@ -29,6 +30,8 @@ import type {
 import {
     ChannelSpaceSectionsResponseDtoFromJSON,
     ChannelSpaceSectionsResponseDtoToJSON,
+    CheckTelegramPostChannelResponseDtoFromJSON,
+    CheckTelegramPostChannelResponseDtoToJSON,
     CreateChannelSpacesRefreshProcessDtoFromJSON,
     CreateChannelSpacesRefreshProcessDtoToJSON,
     CreateChannelsTreeRefreshProcessDtoFromJSON,
@@ -58,6 +61,13 @@ export interface GetSectionsRequest {
     channelId: string;
     channelType: GetSectionsChannelTypeEnum;
     acceptLanguage?: GetSectionsAcceptLanguageEnum;
+}
+
+export interface GetTelegramPostLinkChannelRequest {
+    channelId: string;
+    chatId: string;
+    username: string;
+    acceptLanguage?: GetTelegramPostLinkChannelAcceptLanguageEnum;
 }
 
 export interface GetTreeNodesRequest {
@@ -250,6 +260,87 @@ export class SpacesApi extends runtime.BaseAPI {
      */
     async getSections(requestParameters: GetSectionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ChannelSpaceSectionsResponseDto> {
         const response = await this.getSectionsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Telegram-
+     */
+    async getTelegramPostLinkChannelRaw(requestParameters: GetTelegramPostLinkChannelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CheckTelegramPostChannelResponseDto>> {
+        if (requestParameters['channelId'] == null) {
+            throw new runtime.RequiredError(
+                'channelId',
+                'Required parameter "channelId" was null or undefined when calling getTelegramPostLinkChannel().'
+            );
+        }
+
+        if (requestParameters['chatId'] == null) {
+            throw new runtime.RequiredError(
+                'chatId',
+                'Required parameter "chatId" was null or undefined when calling getTelegramPostLinkChannel().'
+            );
+        }
+
+        if (requestParameters['username'] == null) {
+            throw new runtime.RequiredError(
+                'username',
+                'Required parameter "username" was null or undefined when calling getTelegramPostLinkChannel().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['channelId'] != null) {
+            queryParameters['channel_id'] = requestParameters['channelId'];
+        }
+
+        if (requestParameters['chatId'] != null) {
+            queryParameters['chat_id'] = requestParameters['chatId'];
+        }
+
+        if (requestParameters['username'] != null) {
+            queryParameters['username'] = requestParameters['username'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
+        }
+
+        const response = await this.request({
+            path: `/api/spaces/telegram/post-link-channel`,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => CheckTelegramPostChannelResponseDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * Telegram-
+     */
+    async getTelegramPostLinkChannel(requestParameters: GetTelegramPostLinkChannelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CheckTelegramPostChannelResponseDto> {
+        const response = await this.getTelegramPostLinkChannelRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -745,6 +836,14 @@ export const GetSectionsAcceptLanguageEnum = {
     En: 'en'
 } as const;
 export type GetSectionsAcceptLanguageEnum = typeof GetSectionsAcceptLanguageEnum[keyof typeof GetSectionsAcceptLanguageEnum];
+/**
+ * @export
+ */
+export const GetTelegramPostLinkChannelAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+} as const;
+export type GetTelegramPostLinkChannelAcceptLanguageEnum = typeof GetTelegramPostLinkChannelAcceptLanguageEnum[keyof typeof GetTelegramPostLinkChannelAcceptLanguageEnum];
 /**
  * @export
  */

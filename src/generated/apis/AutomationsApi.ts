@@ -44,6 +44,8 @@ import type {
   AutomationStatusResponseDto,
   AutomationTriggerTestSessionResponseDto,
   AutomationValidationResponseDto,
+  AutomationVariableConversionPreviewDto,
+  AutomationVariableConversionPreviewResponseDto,
   AutomationVersionHistoryResponseDto,
   AutomationVersionInfoDto,
   AutomationWaitingClientsResponseDto,
@@ -145,6 +147,10 @@ import {
     AutomationTriggerTestSessionResponseDtoToJSON,
     AutomationValidationResponseDtoFromJSON,
     AutomationValidationResponseDtoToJSON,
+    AutomationVariableConversionPreviewDtoFromJSON,
+    AutomationVariableConversionPreviewDtoToJSON,
+    AutomationVariableConversionPreviewResponseDtoFromJSON,
+    AutomationVariableConversionPreviewResponseDtoToJSON,
     AutomationVersionHistoryResponseDtoFromJSON,
     AutomationVersionHistoryResponseDtoToJSON,
     AutomationVersionInfoDtoFromJSON,
@@ -491,6 +497,7 @@ export interface GetOptionsRequest {
 export interface GetRunsRequest {
     automationId: string;
     requiresAttention?: boolean;
+    incidentNodeId?: string;
     runId?: string;
     leadId?: string;
     dialogId?: string;
@@ -643,6 +650,12 @@ export interface UpdateNodesHttpResponseSampleRequest {
 export interface ValidateRequest {
     automationId: string;
     acceptLanguage?: ValidateAcceptLanguageEnum;
+}
+
+export interface VariableConversionPreviewRequest {
+    projectId: string;
+    automationVariableConversionPreviewDto: AutomationVariableConversionPreviewDto;
+    acceptLanguage?: VariableConversionPreviewAcceptLanguageEnum;
 }
 
 export interface VersionsRestoreRequest {
@@ -3186,6 +3199,10 @@ export class AutomationsApi extends runtime.BaseAPI {
             queryParameters['requires_attention'] = requestParameters['requiresAttention'];
         }
 
+        if (requestParameters['incidentNodeId'] != null) {
+            queryParameters['incident_node_id'] = requestParameters['incidentNodeId'];
+        }
+
         if (requestParameters['runId'] != null) {
             queryParameters['run_id'] = requestParameters['runId'];
         }
@@ -4774,6 +4791,77 @@ export class AutomationsApi extends runtime.BaseAPI {
      * . .
      *
      */
+    async variableConversionPreviewRaw(requestParameters: VariableConversionPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationVariableConversionPreviewResponseDto>> {
+        if (requestParameters['projectId'] == null) {
+            throw new runtime.RequiredError(
+                'projectId',
+                'Required parameter "projectId" was null or undefined when calling variableConversionPreview().'
+            );
+        }
+
+        if (requestParameters['automationVariableConversionPreviewDto'] == null) {
+            throw new runtime.RequiredError(
+                'automationVariableConversionPreviewDto',
+                'Required parameter "automationVariableConversionPreviewDto" was null or undefined when calling variableConversionPreview().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['projectId'] != null) {
+            queryParameters['project_id'] = requestParameters['projectId'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_automations"]);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_automations"]);
+        }
+
+        const response = await this.request({
+            path: `/api/automations/variable-conversion-preview`,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: AutomationVariableConversionPreviewDtoToJSON(requestParameters['automationVariableConversionPreviewDto']),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => AutomationVariableConversionPreviewResponseDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * . .
+     *
+     */
+    async variableConversionPreview(requestParameters: VariableConversionPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationVariableConversionPreviewResponseDto> {
+        const response = await this.variableConversionPreviewRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * . .
+     *
+     */
     async versionsRestoreRaw(requestParameters: VersionsRestoreRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationGraphResponseDto>> {
         if (requestParameters['automationId'] == null) {
             throw new runtime.RequiredError(
@@ -5504,6 +5592,14 @@ export const ValidateAcceptLanguageEnum = {
     En: 'en'
 } as const;
 export type ValidateAcceptLanguageEnum = typeof ValidateAcceptLanguageEnum[keyof typeof ValidateAcceptLanguageEnum];
+/**
+ * @export
+ */
+export const VariableConversionPreviewAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+} as const;
+export type VariableConversionPreviewAcceptLanguageEnum = typeof VariableConversionPreviewAcceptLanguageEnum[keyof typeof VariableConversionPreviewAcceptLanguageEnum];
 /**
  * @export
  */

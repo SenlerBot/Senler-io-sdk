@@ -9,6 +9,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import type { AppAutomationEventRoutingDtoLeadVariableValue } from './AppAutomationEventRoutingDtoLeadVariableValue';
 /**
  * AppAutomationEventRoutingDto.
  * @export
@@ -34,13 +35,11 @@ export interface AppAutomationEventRoutingDto {
      */
     leadVariableName?: string;
     /**
-     * . (mixed type)
-     * @type {{ [key: string]: any; }}
+     *
+     * @type {AppAutomationEventRoutingDtoLeadVariableValue}
      * @memberof AppAutomationEventRoutingDto
      */
-    leadVariableValue?: {
-        [key: string]: any;
-    };
+    leadVariableValue?: AppAutomationEventRoutingDtoLeadVariableValue;
     /**
      * , .
      * @type {boolean}

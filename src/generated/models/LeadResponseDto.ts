@@ -94,6 +94,12 @@ export interface LeadResponseDto {
     city?: string | null;
     /**
      *
+     * @type {Array<string>}
+     * @memberof LeadResponseDto
+     */
+    labels?: Array<string>;
+    /**
+     *
      * @type {string}
      * @memberof LeadResponseDto
      */
@@ -402,6 +408,7 @@ export function LeadResponseDtoFromJSONTyped(json: any, ignoreDiscriminator: boo
         'birthdayMode': json['birthday_mode'],
         'birthdaySource': json['birthday_source'] == null ? undefined : json['birthday_source'],
         'city': json['city'] == null ? undefined : json['city'],
+        'labels': json['labels'] == null ? undefined : json['labels'],
         'country': json['country'] == null ? undefined : json['country'],
         'birthdayChannel': LeadBirthdayDateDtoFromJSON(json['birthday_channel']),
         'birthdayUpdatedAt': json['birthday_updated_at'] == null ? undefined : (new Date(json['birthday_updated_at'])),
@@ -453,6 +460,7 @@ export function LeadResponseDtoToJSONTyped(value?: Omit<LeadResponseDto, 'analyt
         'birthday_mode': value['birthdayMode'],
         'birthday_source': value['birthdaySource'],
         'city': value['city'],
+        'labels': value['labels'],
         'country': value['country'],
         'birthday_channel': LeadBirthdayDateDtoToJSON(value['birthdayChannel']),
         'birthday_updated_at': value['birthdayUpdatedAt'] == null ? undefined : ((value['birthdayUpdatedAt'] as any).toISOString()),

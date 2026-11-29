@@ -34,6 +34,8 @@ function QueryKnowledgeTableRowsDtoFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
+        'columns': json['columns'] == null ? undefined : json['columns'],
+        'groupBy': json['group_by'] == null ? undefined : json['group_by'],
         'sheetId': json['sheet_id'] == null ? undefined : json['sheet_id'],
         'filters': json['filters'] == null ? undefined : (json['filters'].map(KnowledgeTableRowsFilterDto_1.KnowledgeTableRowsFilterDtoFromJSON)),
         'sort': json['sort'] == null ? undefined : (0, KnowledgeTableRowsSortDto_1.KnowledgeTableRowsSortDtoFromJSON)(json['sort']),
@@ -49,6 +51,8 @@ function QueryKnowledgeTableRowsDtoToJSONTyped(value, ignoreDiscriminator = fals
         return value;
     }
     return {
+        'columns': value['columns'],
+        'group_by': value['groupBy'],
         'sheet_id': value['sheetId'],
         'filters': value['filters'] == null ? undefined : (value['filters'].map(KnowledgeTableRowsFilterDto_1.KnowledgeTableRowsFilterDtoToJSON)),
         'sort': (0, KnowledgeTableRowsSortDto_1.KnowledgeTableRowsSortDtoToJSON)(value['sort']),

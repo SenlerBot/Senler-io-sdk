@@ -10,7 +10,7 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import type { CountLeadsByVariableResponseDto, CountVariableLeadsByArrayItemDto, CountVariableLeadsByArrayItemsDto, CreateExportProcessDto, CreateImportProcessDto, CreateLeadFileDto, CreateLeadsAgentOperationProcessDto, CreateLeadsAutomationOperationProcessDto, CreateLeadsRefreshProcessDto, CreateLeadsSegmentOperationProcessDto, ExportLeadsByDeliveryDto, ExportVariableLeadsByArrayItemDto, ExportVariableLeadsByArrayItemsDto, ExportVariableLeadsByArrayLengthDto, ExportVariableLeadsByBooleanDto, ExportVariableLeadsByNumberDto, ExportVariableLeadsByStringDto, ExportVariableLeadsDto, InspectLeadFileDto, LeadFileErrorsPageDto, LeadFileJobReferenceDto, LeadFilePreviewStateDto, LeadFileUploadDto, LeadResponseDto, LeadSubscriptionUtmTreeResponseDto, LeadTablePreviewDto, LeadsListResponseDto, ParseLeadTableDto, ParsedLeadTableDto, PrepareLeadFileDto, PreviewLeadTableDto, ProcessResponseDto, SearchLeadsByAutomationDto, SearchLeadsByAutomationResponseDto, SearchLeadsByDeliveryDto, SearchLeadsByDeliveryResponseDto, SearchLeadsByVariableResponseDto, SearchLeadsDto, SearchVariableLeadsByArrayItemDto, SearchVariableLeadsByArrayItemsDto, SearchVariableLeadsByBooleanDto, SearchVariableLeadsByNumberDto, SearchVariableLeadsByStringDto, SearchVariableLeadsDto, SegmentLeadConsentAcceptancesResponseDto, StartLeadFileDto, StartLeadTableDto, SuggestLeadTableDto, SuggestedLeadTableDto, SyncLeadProfileDto, SyncLeadProfileResponseDto, UpdateBlacklistDto, UpdateLeadBirthdayDto, UpdateLeadNotesDto, UpdateLeadProjectOperatorDto, VerifySubscriptionAndAddDto, VerifySubscriptionAndAddResponseDto } from '../models/index';
+import type { CountLeadsByVariableResponseDto, CountVariableLeadsByArrayItemDto, CountVariableLeadsByArrayItemsDto, CreateExportProcessDto, CreateImportProcessDto, CreateLeadFileDto, CreateLeadsAgentOperationProcessDto, CreateLeadsAutomationOperationProcessDto, CreateLeadsRefreshProcessDto, CreateLeadsSegmentOperationProcessDto, ExportLeadsByDeliveryDto, ExportLeadsByVariableDto, ExportVariableLeadsByArrayItemDto, ExportVariableLeadsByArrayItemsDto, ExportVariableLeadsByArrayLengthDto, ExportVariableLeadsByBooleanDto, ExportVariableLeadsByNumberDto, ExportVariableLeadsByStringDto, ExportVariableLeadsDto, InspectLeadFileDto, LeadFileErrorsPageDto, LeadFileJobReferenceDto, LeadFilePreviewStateDto, LeadFileUploadDto, LeadResponseDto, LeadSubscriptionUtmTreeResponseDto, LeadTablePreviewDto, LeadVariableLeadsSelectionDto, LeadsListResponseDto, ParseLeadTableDto, ParsedLeadTableDto, PrepareLeadFileDto, PreviewLeadTableDto, ProcessResponseDto, SearchLeadsByAutomationDto, SearchLeadsByAutomationResponseDto, SearchLeadsByDeliveryDto, SearchLeadsByDeliveryResponseDto, SearchLeadsByVariableDto, SearchLeadsByVariableResponseDto, SearchLeadsDto, SearchVariableLeadsByArrayItemDto, SearchVariableLeadsByArrayItemsDto, SearchVariableLeadsByBooleanDto, SearchVariableLeadsByNumberDto, SearchVariableLeadsByStringDto, SearchVariableLeadsDto, SegmentLeadConsentAcceptancesResponseDto, StartLeadFileDto, StartLeadTableDto, SuggestLeadTableDto, SuggestedLeadTableDto, SyncLeadProfileDto, SyncLeadProfileResponseDto, UpdateBlacklistDto, UpdateLeadBirthdayDto, UpdateLeadLabelsDto, UpdateLeadNotesDto, UpdateLeadProjectOperatorDto, VerifySubscriptionAndAddDto, VerifySubscriptionAndAddResponseDto } from '../models/index';
 export interface ExportRequest {
     createExportProcessDto: CreateExportProcessDto;
     acceptLanguage?: ExportAcceptLanguageEnum;
@@ -122,6 +122,18 @@ export interface ByVariableSearchEqualsStringRequest {
 export interface ByVariableSearchExistsRequest {
     searchVariableLeadsDto: SearchVariableLeadsDto;
     acceptLanguage?: ByVariableSearchExistsAcceptLanguageEnum;
+}
+export interface ByVariableSelectionCountRequest {
+    leadVariableLeadsSelectionDto: LeadVariableLeadsSelectionDto;
+    acceptLanguage?: ByVariableSelectionCountAcceptLanguageEnum;
+}
+export interface ByVariableSelectionExportRequest {
+    exportLeadsByVariableDto: ExportLeadsByVariableDto;
+    acceptLanguage?: ByVariableSelectionExportAcceptLanguageEnum;
+}
+export interface ByVariableSelectionSearchRequest {
+    searchLeadsByVariableDto: SearchLeadsByVariableDto;
+    acceptLanguage?: ByVariableSelectionSearchAcceptLanguageEnum;
 }
 export interface DeleteSegmentsRequest {
     leadId: string;
@@ -377,6 +389,11 @@ export interface UpdateBlacklistRequest {
     id: string;
     updateBlacklistDto: UpdateBlacklistDto;
     acceptLanguage?: UpdateBlacklistAcceptLanguageEnum;
+}
+export interface UpdateLabelsRequest {
+    id: string;
+    updateLeadLabelsDto: UpdateLeadLabelsDto;
+    acceptLanguage?: UpdateLabelsAcceptLanguageEnum;
 }
 export interface UpdateNotesRequest {
     id: string;
@@ -681,6 +698,32 @@ export declare class LeadsApi extends runtime.BaseAPI {
      * ,
      */
     byVariableSearchExists(requestParameters: ByVariableSearchExistsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SearchLeadsByVariableResponseDto>;
+    /**
+     *
+     */
+    byVariableSelectionCountRaw(requestParameters: ByVariableSelectionCountRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CountLeadsByVariableResponseDto>>;
+    /**
+     *
+     */
+    byVariableSelectionCount(requestParameters: ByVariableSelectionCountRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CountLeadsByVariableResponseDto>;
+    /**
+     * , , .
+     *
+     */
+    byVariableSelectionExportRaw(requestParameters: ByVariableSelectionExportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>>;
+    /**
+     * , , .
+     *
+     */
+    byVariableSelectionExport(requestParameters: ByVariableSelectionExportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto>;
+    /**
+     *
+     */
+    byVariableSelectionSearchRaw(requestParameters: ByVariableSelectionSearchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SearchLeadsByVariableResponseDto>>;
+    /**
+     *
+     */
+    byVariableSelectionSearch(requestParameters: ByVariableSelectionSearchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SearchLeadsByVariableResponseDto>;
     /**
      * . .
      *
@@ -1082,6 +1125,16 @@ export declare class LeadsApi extends runtime.BaseAPI {
      */
     updateBlacklist(requestParameters: UpdateBlacklistRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LeadResponseDto>;
     /**
+     * . .
+     *
+     */
+    updateLabelsRaw(requestParameters: UpdateLabelsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LeadResponseDto>>;
+    /**
+     * . .
+     *
+     */
+    updateLabels(requestParameters: UpdateLabelsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LeadResponseDto>;
+    /**
      * . null .
      *
      */
@@ -1346,6 +1399,30 @@ export declare const ByVariableSearchExistsAcceptLanguageEnum: {
     readonly En: "en";
 };
 export type ByVariableSearchExistsAcceptLanguageEnum = typeof ByVariableSearchExistsAcceptLanguageEnum[keyof typeof ByVariableSearchExistsAcceptLanguageEnum];
+/**
+ * @export
+ */
+export declare const ByVariableSelectionCountAcceptLanguageEnum: {
+    readonly Ru: "ru";
+    readonly En: "en";
+};
+export type ByVariableSelectionCountAcceptLanguageEnum = typeof ByVariableSelectionCountAcceptLanguageEnum[keyof typeof ByVariableSelectionCountAcceptLanguageEnum];
+/**
+ * @export
+ */
+export declare const ByVariableSelectionExportAcceptLanguageEnum: {
+    readonly Ru: "ru";
+    readonly En: "en";
+};
+export type ByVariableSelectionExportAcceptLanguageEnum = typeof ByVariableSelectionExportAcceptLanguageEnum[keyof typeof ByVariableSelectionExportAcceptLanguageEnum];
+/**
+ * @export
+ */
+export declare const ByVariableSelectionSearchAcceptLanguageEnum: {
+    readonly Ru: "ru";
+    readonly En: "en";
+};
+export type ByVariableSelectionSearchAcceptLanguageEnum = typeof ByVariableSelectionSearchAcceptLanguageEnum[keyof typeof ByVariableSelectionSearchAcceptLanguageEnum];
 /**
  * @export
  */
@@ -1728,6 +1805,14 @@ export declare const UpdateBlacklistAcceptLanguageEnum: {
     readonly En: "en";
 };
 export type UpdateBlacklistAcceptLanguageEnum = typeof UpdateBlacklistAcceptLanguageEnum[keyof typeof UpdateBlacklistAcceptLanguageEnum];
+/**
+ * @export
+ */
+export declare const UpdateLabelsAcceptLanguageEnum: {
+    readonly Ru: "ru";
+    readonly En: "en";
+};
+export type UpdateLabelsAcceptLanguageEnum = typeof UpdateLabelsAcceptLanguageEnum[keyof typeof UpdateLabelsAcceptLanguageEnum];
 /**
  * @export
  */

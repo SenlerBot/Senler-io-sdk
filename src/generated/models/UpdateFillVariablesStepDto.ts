@@ -48,12 +48,6 @@ export interface UpdateFillVariablesStepDto {
      */
     title: LocalizedTextDto;
     /**
-     *
-     * @type {LocalizedTextDto}
-     * @memberof UpdateFillVariablesStepDto
-     */
-    description?: LocalizedTextDto;
-    /**
      * . custom_instruction .
      * @type {boolean}
      * @memberof UpdateFillVariablesStepDto
@@ -65,6 +59,12 @@ export interface UpdateFillVariablesStepDto {
      * @memberof UpdateFillVariablesStepDto
      */
     order?: number;
+    /**
+     * , , null, . .
+     * @type {LocalizedTextDto}
+     * @memberof UpdateFillVariablesStepDto
+     */
+    description?: LocalizedTextDto | null;
     /**
      * variables.
      * @type {Array<StepVariableBindingWithoutExampleDto>}
@@ -98,9 +98,9 @@ export function UpdateFillVariablesStepDtoFromJSONTyped(json: any, ignoreDiscrim
     return {
 
         'title': LocalizedTextDtoFromJSON(json['title']),
-        'description': json['description'] == null ? undefined : LocalizedTextDtoFromJSON(json['description']),
         'isRequired': json['is_required'] == null ? undefined : json['is_required'],
         'order': json['order'] == null ? undefined : json['order'],
+        'description': json['description'] == null ? undefined : LocalizedTextDtoFromJSON(json['description']),
         'variables': json['variables'] == null ? undefined : ((json['variables'] as Array<any>).map(StepVariableBindingWithoutExampleDtoFromJSON)),
         'examples': json['examples'] == null ? undefined : FillVariablesExamplesDtoFromJSON(json['examples']),
     };
@@ -118,9 +118,9 @@ export function UpdateFillVariablesStepDtoToJSONTyped(value?: UpdateFillVariable
     return {
 
         'title': LocalizedTextDtoToJSON(value['title']),
-        'description': LocalizedTextDtoToJSON(value['description']),
         'is_required': value['isRequired'],
         'order': value['order'],
+        'description': LocalizedTextDtoToJSON(value['description']),
         'variables': value['variables'] == null ? undefined : ((value['variables'] as Array<any>).map(StepVariableBindingWithoutExampleDtoToJSON)),
         'examples': FillVariablesExamplesDtoToJSON(value['examples']),
     };

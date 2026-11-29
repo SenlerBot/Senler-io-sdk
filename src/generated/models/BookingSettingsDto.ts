@@ -62,11 +62,11 @@ export interface BookingSettingsDto {
      */
     revision: number;
     /**
-     * ; null
+     * . .
      * @type {string}
      * @memberof BookingSettingsDto
      */
-    currencyCode: string | null;
+    currencyCode: string;
 }
 
 /**

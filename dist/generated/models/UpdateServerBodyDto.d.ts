@@ -92,18 +92,6 @@ export interface UpdateServerBodyDto {
      */
     authMode?: UpdateServerBodyDtoAuthModeEnum;
     /**
-     * Senler
-     * @type {boolean}
-     * @memberof UpdateServerBodyDto
-     */
-    senlerDynamicToolLoadingEnabled?: boolean;
-    /**
-     * Senler
-     * @type {string}
-     * @memberof UpdateServerBodyDto
-     */
-    senlerToolSearchLanguage?: UpdateServerBodyDtoSenlerToolSearchLanguageEnum;
-    /**
      *
      * @type {CreateServerBodyDtoMeta}
      * @memberof UpdateServerBodyDto
@@ -129,14 +117,6 @@ export declare const UpdateServerBodyDtoAuthModeEnum: {
     readonly Lead: "lead";
 };
 export type UpdateServerBodyDtoAuthModeEnum = typeof UpdateServerBodyDtoAuthModeEnum[keyof typeof UpdateServerBodyDtoAuthModeEnum];
-/**
- * @export
- */
-export declare const UpdateServerBodyDtoSenlerToolSearchLanguageEnum: {
-    readonly Ru: "ru";
-    readonly En: "en";
-};
-export type UpdateServerBodyDtoSenlerToolSearchLanguageEnum = typeof UpdateServerBodyDtoSenlerToolSearchLanguageEnum[keyof typeof UpdateServerBodyDtoSenlerToolSearchLanguageEnum];
 /**
  * Check if a given object implements the UpdateServerBodyDto interface.
  */

@@ -18,6 +18,7 @@ exports.AutomationFormulaSampleDtoFromJSON = AutomationFormulaSampleDtoFromJSON;
 exports.AutomationFormulaSampleDtoFromJSONTyped = AutomationFormulaSampleDtoFromJSONTyped;
 exports.AutomationFormulaSampleDtoToJSON = AutomationFormulaSampleDtoToJSON;
 exports.AutomationFormulaSampleDtoToJSONTyped = AutomationFormulaSampleDtoToJSONTyped;
+const AutomationFormulaSampleDtoValue_1 = require("./AutomationFormulaSampleDtoValue");
 /**
  * Check if a given object implements the AutomationFormulaSampleDto interface.
  */
@@ -37,7 +38,7 @@ function AutomationFormulaSampleDtoFromJSONTyped(json, ignoreDiscriminator) {
     }
     return {
         'reference': json['reference'],
-        'value': json['value'],
+        'value': (0, AutomationFormulaSampleDtoValue_1.AutomationFormulaSampleDtoValueFromJSON)(json['value']),
     };
 }
 function AutomationFormulaSampleDtoToJSON(json) {
@@ -49,6 +50,6 @@ function AutomationFormulaSampleDtoToJSONTyped(value, ignoreDiscriminator = fals
     }
     return {
         'reference': value['reference'],
-        'value': value['value'],
+        'value': (0, AutomationFormulaSampleDtoValue_1.AutomationFormulaSampleDtoValueToJSON)(value['value']),
     };
 }

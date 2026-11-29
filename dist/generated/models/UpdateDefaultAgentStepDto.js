@@ -45,9 +45,9 @@ function UpdateDefaultAgentStepDtoFromJSONTyped(json, ignoreDiscriminator) {
     }
     return {
         'title': (0, LocalizedTextDto_1.LocalizedTextDtoFromJSON)(json['title']),
-        'description': json['description'] == null ? undefined : (0, LocalizedTextDto_1.LocalizedTextDtoFromJSON)(json['description']),
         'isRequired': json['is_required'] == null ? undefined : json['is_required'],
         'order': json['order'] == null ? undefined : json['order'],
+        'description': json['description'] == null ? undefined : (0, LocalizedTextDto_1.LocalizedTextDtoFromJSON)(json['description']),
         'agentResourceId': json['agent_resource_id'] == null ? undefined : json['agent_resource_id'],
         'role': json['role'] == null ? undefined : json['role'],
         'defaultAssignment': json['default_assignment'] == null ? undefined : (0, DefaultAssignmentDto_1.DefaultAssignmentDtoFromJSON)(json['default_assignment']),
@@ -62,9 +62,9 @@ function UpdateDefaultAgentStepDtoToJSONTyped(value, ignoreDiscriminator = false
     }
     return {
         'title': (0, LocalizedTextDto_1.LocalizedTextDtoToJSON)(value['title']),
-        'description': (0, LocalizedTextDto_1.LocalizedTextDtoToJSON)(value['description']),
         'is_required': value['isRequired'],
         'order': value['order'],
+        'description': (0, LocalizedTextDto_1.LocalizedTextDtoToJSON)(value['description']),
         'agent_resource_id': value['agentResourceId'],
         'role': value['role'],
         'default_assignment': (0, DefaultAssignmentDto_1.DefaultAssignmentDtoToJSON)(value['defaultAssignment']),

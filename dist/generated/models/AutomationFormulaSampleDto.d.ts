@@ -9,6 +9,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import type { AutomationFormulaSampleDtoValue } from './AutomationFormulaSampleDtoValue';
 /**
  * AutomationFormulaSampleDto.
  * @export
@@ -22,13 +23,11 @@ export interface AutomationFormulaSampleDto {
      */
     reference: string;
     /**
-     * . . null . (mixed type)
-     * @type {{ [key: string]: any; }}
+     *
+     * @type {AutomationFormulaSampleDtoValue}
      * @memberof AutomationFormulaSampleDto
      */
-    value: {
-        [key: string]: any;
-    } | null;
+    value: AutomationFormulaSampleDtoValue | null;
 }
 /**
  * Check if a given object implements the AutomationFormulaSampleDto interface.

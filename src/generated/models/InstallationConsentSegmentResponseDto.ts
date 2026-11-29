@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { SegmentRequiredConsentDto } from './SegmentRequiredConsentDto';
+import type { InstallationConsentSelectionResponseDto } from './InstallationConsentSelectionResponseDto';
 import {
-    SegmentRequiredConsentDtoFromJSON,
-    SegmentRequiredConsentDtoFromJSONTyped,
-    SegmentRequiredConsentDtoToJSON,
-    SegmentRequiredConsentDtoToJSONTyped,
-} from './SegmentRequiredConsentDto';
+    InstallationConsentSelectionResponseDtoFromJSON,
+    InstallationConsentSelectionResponseDtoFromJSONTyped,
+    InstallationConsentSelectionResponseDtoToJSON,
+    InstallationConsentSelectionResponseDtoToJSONTyped,
+} from './InstallationConsentSelectionResponseDto';
 
 /**
  * InstallationConsentSegmentResponseDto.
@@ -41,10 +41,10 @@ export interface InstallationConsentSegmentResponseDto {
     name: string;
     /**
      *
-     * @type {Array<SegmentRequiredConsentDto>}
+     * @type {Array<InstallationConsentSelectionResponseDto>}
      * @memberof InstallationConsentSegmentResponseDto
      */
-    requiredConsents: Array<SegmentRequiredConsentDto>;
+    requiredConsents: Array<InstallationConsentSelectionResponseDto>;
 }
 
 /**
@@ -69,7 +69,7 @@ export function InstallationConsentSegmentResponseDtoFromJSONTyped(json: any, ig
 
         'id': json['id'],
         'name': json['name'],
-        'requiredConsents': ((json['required_consents'] as Array<any>).map(SegmentRequiredConsentDtoFromJSON)),
+        'requiredConsents': ((json['required_consents'] as Array<any>).map(InstallationConsentSelectionResponseDtoFromJSON)),
     };
 }
 
@@ -86,6 +86,6 @@ export function InstallationConsentSegmentResponseDtoToJSONTyped(value?: Install
 
         'id': value['id'],
         'name': value['name'],
-        'required_consents': ((value['requiredConsents'] as Array<any>).map(SegmentRequiredConsentDtoToJSON)),
+        'required_consents': ((value['requiredConsents'] as Array<any>).map(InstallationConsentSelectionResponseDtoToJSON)),
     };
 }

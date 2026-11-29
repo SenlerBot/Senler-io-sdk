@@ -41,6 +41,12 @@ export interface SegmentResponseDto {
      */
     name: string;
     /**
+     *
+     * @type {Array<string>}
+     * @memberof SegmentResponseDto
+     */
+    tags?: Array<string>;
+    /**
      * ID
      * @type {string}
      * @memberof SegmentResponseDto

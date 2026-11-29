@@ -58,11 +58,11 @@ export interface BookingSettingsDto {
      */
     revision: number;
     /**
-     * ; null
+     * . .
      * @type {string}
      * @memberof BookingSettingsDto
      */
-    currencyCode: string | null;
+    currencyCode: string;
 }
 /**
  * Check if a given object implements the BookingSettingsDto interface.

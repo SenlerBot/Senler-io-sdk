@@ -265,7 +265,7 @@ class TrafficMarksApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * . , , .
+     * . , , , . , : . . ; UTM .
      *
      */
     async trafficMarksGetStatisticsRaw(requestParameters, initOverrides) {
@@ -313,7 +313,7 @@ class TrafficMarksApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.TrafficMarkStatisticsResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * . , , .
+     * . , , , . , : . . ; UTM .
      *
      */
     async trafficMarksGetStatistics(requestParameters, initOverrides) {

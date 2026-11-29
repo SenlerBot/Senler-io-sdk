@@ -16,6 +16,7 @@
 import * as runtime from '../runtime';
 import type {
   ActiveDialogTestsDto,
+  AgentMetricsCoverageDto,
   AnalysisJobDto,
   AnalysisJobQueryDto,
   DiagnosticEntityOptionsDto,
@@ -44,6 +45,8 @@ import type {
 import {
     ActiveDialogTestsDtoFromJSON,
     ActiveDialogTestsDtoToJSON,
+    AgentMetricsCoverageDtoFromJSON,
+    AgentMetricsCoverageDtoToJSON,
     AnalysisJobDtoFromJSON,
     AnalysisJobDtoToJSON,
     AnalysisJobQueryDtoFromJSON,
@@ -117,6 +120,11 @@ export interface DiagnosticsGenerateRequest {
 export interface DiagnosticsSaveRequest {
     diagnosticsSnapshotQueryDto: DiagnosticsSnapshotQueryDto;
     acceptLanguage?: DiagnosticsSaveAcceptLanguageEnum;
+}
+
+export interface GetAgentMetricsCoverageRequest {
+    projectId: string;
+    acceptLanguage?: GetAgentMetricsCoverageAcceptLanguageEnum;
 }
 
 export interface GetAgentsTopMetricsRequest {
@@ -603,6 +611,65 @@ export class AnalyticsApi extends runtime.BaseAPI {
      */
     async diagnosticsSave(requestParameters: DiagnosticsSaveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DiagnosticsResponseDto> {
         const response = await this.diagnosticsSaveRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * ,
+     */
+    async getAgentMetricsCoverageRaw(requestParameters: GetAgentMetricsCoverageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentMetricsCoverageDto>> {
+        if (requestParameters['projectId'] == null) {
+            throw new runtime.RequiredError(
+                'projectId',
+                'Required parameter "projectId" was null or undefined when calling getAgentMetricsCoverage().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['projectId'] != null) {
+            queryParameters['project_id'] = requestParameters['projectId'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
+        }
+
+        const response = await this.request({
+            path: `/api/analytics/agent-metrics-coverage`,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => AgentMetricsCoverageDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * ,
+     */
+    async getAgentMetricsCoverage(requestParameters: GetAgentMetricsCoverageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentMetricsCoverageDto> {
+        const response = await this.getAgentMetricsCoverageRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -2334,6 +2401,14 @@ export const DiagnosticsSaveAcceptLanguageEnum = {
     En: 'en'
 } as const;
 export type DiagnosticsSaveAcceptLanguageEnum = typeof DiagnosticsSaveAcceptLanguageEnum[keyof typeof DiagnosticsSaveAcceptLanguageEnum];
+/**
+ * @export
+ */
+export const GetAgentMetricsCoverageAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+} as const;
+export type GetAgentMetricsCoverageAcceptLanguageEnum = typeof GetAgentMetricsCoverageAcceptLanguageEnum[keyof typeof GetAgentMetricsCoverageAcceptLanguageEnum];
 /**
  * @export
  */

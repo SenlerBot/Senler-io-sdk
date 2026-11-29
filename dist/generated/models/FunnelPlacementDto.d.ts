@@ -39,6 +39,12 @@ export interface FunnelPlacementDto {
      * @memberof FunnelPlacementDto
      */
     expectedRevision: number;
+    /**
+     * preview-leads; null, . expected_revision
+     * @type {number}
+     * @memberof FunnelPlacementDto
+     */
+    expectedParticipationRevision?: number | null;
 }
 /**
  * Check if a given object implements the FunnelPlacementDto interface.

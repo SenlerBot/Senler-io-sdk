@@ -31,6 +31,12 @@ export interface EventTelegramInvoiceDto {
      * @memberof EventTelegramInvoiceDto
      */
     amount: number;
+    /**
+     * Telegram Stars.
+     * @type {boolean}
+     * @memberof EventTelegramInvoiceDto
+     */
+    subscription?: boolean;
 }
 
 /**
@@ -54,6 +60,7 @@ export function EventTelegramInvoiceDtoFromJSONTyped(json: any, ignoreDiscrimina
 
         'invoiceId': json['invoice_id'],
         'amount': json['amount'],
+        'subscription': json['subscription'] == null ? undefined : json['subscription'],
     };
 }
 
@@ -70,5 +77,6 @@ export function EventTelegramInvoiceDtoToJSONTyped(value?: EventTelegramInvoiceD
 
         'invoice_id': value['invoiceId'],
         'amount': value['amount'],
+        'subscription': value['subscription'],
     };
 }
