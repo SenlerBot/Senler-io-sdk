@@ -25,6 +25,7 @@ const ImportantDiscussionAnalysisDto_1 = require("./ImportantDiscussionAnalysisD
 const AgentRecommendationDto_1 = require("./AgentRecommendationDto");
 const ImportantDiscussionDto_1 = require("./ImportantDiscussionDto");
 const GenerationCostDto_1 = require("./GenerationCostDto");
+const AdvertisingRecommendationDto_1 = require("./AdvertisingRecommendationDto");
 const PeriodInfoDto_1 = require("./PeriodInfoDto");
 /**
  * @export
@@ -84,6 +85,7 @@ function SummarizationResponseDtoFromJSONTyped(json, ignoreDiscriminator) {
         'importantDiscussions': (json['important_discussions'].map(ImportantDiscussionDto_1.ImportantDiscussionDtoFromJSON)),
         'agentRecommendations': (json['agent_recommendations'].map(AgentRecommendationDto_1.AgentRecommendationDtoFromJSON)),
         'automationRecommendations': (json['automation_recommendations'].map(AutomationRecommendationDto_1.AutomationRecommendationDtoFromJSON)),
+        'adRecommendations': json['ad_recommendations'] == null ? undefined : (json['ad_recommendations'].map(AdvertisingRecommendationDto_1.AdvertisingRecommendationDtoFromJSON)),
         'automationAnalysis': (0, AutomationAnalysisDto_1.AutomationAnalysisDtoFromJSON)(json['automation_analysis']),
         'businessRecommendations': json['business_recommendations'],
         'generation': (0, GenerationCostDto_1.GenerationCostDtoFromJSON)(json['generation']),
@@ -109,6 +111,7 @@ function SummarizationResponseDtoToJSONTyped(value, ignoreDiscriminator = false)
         'important_discussions': (value['importantDiscussions'].map(ImportantDiscussionDto_1.ImportantDiscussionDtoToJSON)),
         'agent_recommendations': (value['agentRecommendations'].map(AgentRecommendationDto_1.AgentRecommendationDtoToJSON)),
         'automation_recommendations': (value['automationRecommendations'].map(AutomationRecommendationDto_1.AutomationRecommendationDtoToJSON)),
+        'ad_recommendations': value['adRecommendations'] == null ? undefined : (value['adRecommendations'].map(AdvertisingRecommendationDto_1.AdvertisingRecommendationDtoToJSON)),
         'automation_analysis': (0, AutomationAnalysisDto_1.AutomationAnalysisDtoToJSON)(value['automationAnalysis']),
         'business_recommendations': value['businessRecommendations'],
         'generation': (0, GenerationCostDto_1.GenerationCostDtoToJSON)(value['generation']),

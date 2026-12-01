@@ -1,6 +1,6 @@
 {
   "name": "@senlerio/api",
-  "version": "0.10.7",
+  "version": "0.10.8",
   "description": "Senler.io API SDK (fetch)",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",

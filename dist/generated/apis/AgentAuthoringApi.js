@@ -46,13 +46,59 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.UpdateDraftWizardAcceptLanguageEnum = exports.UpdateDraftVariablesBindingsAcceptLanguageEnum = exports.UpdateDraftVariablesAccessModeAcceptLanguageEnum = exports.UpdateDraftTrainingAcceptLanguageEnum = exports.UpdateDraftServersAcceptLanguageEnum = exports.UpdateDraftSegmentsSelectedAcceptLanguageEnum = exports.UpdateDraftSegmentsNoneAcceptLanguageEnum = exports.UpdateDraftSegmentsAllAcceptLanguageEnum = exports.UpdateDraftProfileAcceptLanguageEnum = exports.UpdateDraftPreparationStageAcceptLanguageEnum = exports.UpdateDraftPreparationStageStageEnum = exports.UpdateDraftModelAcceptLanguageEnum = exports.UpdateDraftMetricsAcceptLanguageEnum = exports.UpdateDraftKnowledgeBaseAcceptLanguageEnum = exports.UpdateDraftFunnelsAcceptLanguageEnum = exports.UpdateDraftCreationAcceptLanguageEnum = exports.UpdateDraftContextAcceptLanguageEnum = exports.UpdateDraftCapabilitiesAcceptLanguageEnum = exports.UpdateDraftBookingAcceptLanguageEnum = exports.UpdateDraftAssignmentAcceptLanguageEnum = exports.GetInstructionReferenceAcceptLanguageEnum = exports.GetInstructionReferenceLocaleEnum = exports.GetInstructionReferenceResourceTypeEnum = exports.DraftsAcceptLanguageEnum = exports.DraftSnapshotAcceptLanguageEnum = exports.DraftPublishAcceptLanguageEnum = exports.AgentAuthoringApi = void 0;
+exports.UpdateDraftWizardAcceptLanguageEnum = exports.UpdateDraftVariablesBindingsAcceptLanguageEnum = exports.UpdateDraftVariablesAccessModeAcceptLanguageEnum = exports.UpdateDraftTrainingAcceptLanguageEnum = exports.UpdateDraftServersAcceptLanguageEnum = exports.UpdateDraftSegmentsSelectedAcceptLanguageEnum = exports.UpdateDraftSegmentsNoneAcceptLanguageEnum = exports.UpdateDraftSegmentsAllAcceptLanguageEnum = exports.UpdateDraftProfileAcceptLanguageEnum = exports.UpdateDraftPreparationStageAcceptLanguageEnum = exports.UpdateDraftPreparationStageStageEnum = exports.UpdateDraftModelAcceptLanguageEnum = exports.UpdateDraftMetricsAcceptLanguageEnum = exports.UpdateDraftKnowledgeBaseAcceptLanguageEnum = exports.UpdateDraftFunnelsAcceptLanguageEnum = exports.UpdateDraftCreationAcceptLanguageEnum = exports.UpdateDraftContextAcceptLanguageEnum = exports.UpdateDraftCapabilitiesAcceptLanguageEnum = exports.UpdateDraftBookingAcceptLanguageEnum = exports.UpdateDraftAssignmentAcceptLanguageEnum = exports.GetInstructionReferenceAcceptLanguageEnum = exports.GetInstructionReferenceLocaleEnum = exports.GetInstructionReferenceResourceTypeEnum = exports.DraftSnapshotAcceptLanguageEnum = exports.DraftPublishAcceptLanguageEnum = exports.AgentAuthoringDraftsAcceptLanguageEnum = exports.AgentAuthoringApi = void 0;
 const runtime = __importStar(require("../runtime"));
 const index_1 = require("../models/index");
 /**
  *
  */
 class AgentAuthoringApi extends runtime.BaseAPI {
+    /**
+     * . ; publishDraft. . , instruction, , markdown AgentInstructionReferences_resolve .
+     *
+     */
+    async agentAuthoringDraftsRaw(requestParameters, initOverrides) {
+        if (requestParameters['createAgentAuthoringDraftDto'] == null) {
+            throw new runtime.RequiredError('createAgentAuthoringDraftDto', 'Required parameter "createAgentAuthoringDraftDto" was null or undefined when calling agentAuthoringDrafts().');
+        }
+        const queryParameters = {};
+        const headerParameters = {};
+        headerParameters['Content-Type'] = 'application/json';
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
+        }
+        const response = await this.request({
+            path: `/api/agents/drafts`,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: (0, index_1.CreateAgentAuthoringDraftDtoToJSON)(requestParameters['createAgentAuthoringDraftDto']),
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AgentSettingsResponseDtoFromJSON)(jsonValue));
+    }
+    /**
+     * . ; publishDraft. . , instruction, , markdown AgentInstructionReferences_resolve .
+     *
+     */
+    async agentAuthoringDrafts(requestParameters, initOverrides) {
+        const response = await this.agentAuthoringDraftsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
     /**
      * . : . . conflict_fields , ; agents.draft_conflict . . ; . .
      *
@@ -144,52 +190,6 @@ class AgentAuthoringApi extends runtime.BaseAPI {
      */
     async draftSnapshot(requestParameters, initOverrides) {
         const response = await this.draftSnapshotRaw(requestParameters, initOverrides);
-        return await response.value();
-    }
-    /**
-     * . ; publishDraft. . , instruction, , markdown AgentInstructionReferences_resolve .
-     *
-     */
-    async draftsRaw(requestParameters, initOverrides) {
-        if (requestParameters['createAgentAuthoringDraftDto'] == null) {
-            throw new runtime.RequiredError('createAgentAuthoringDraftDto', 'Required parameter "createAgentAuthoringDraftDto" was null or undefined when calling drafts().');
-        }
-        const queryParameters = {};
-        const headerParameters = {};
-        headerParameters['Content-Type'] = 'application/json';
-        if (requestParameters['acceptLanguage'] != null) {
-            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-        const response = await this.request({
-            path: `/api/agents/drafts`,
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-            body: (0, index_1.CreateAgentAuthoringDraftDtoToJSON)(requestParameters['createAgentAuthoringDraftDto']),
-        }, initOverrides);
-        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AgentSettingsResponseDtoFromJSON)(jsonValue));
-    }
-    /**
-     * . ; publishDraft. . , instruction, , markdown AgentInstructionReferences_resolve .
-     *
-     */
-    async drafts(requestParameters, initOverrides) {
-        const response = await this.draftsRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
@@ -1180,6 +1180,13 @@ exports.AgentAuthoringApi = AgentAuthoringApi;
 /**
  * @export
  */
+exports.AgentAuthoringDraftsAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+};
+/**
+ * @export
+ */
 exports.DraftPublishAcceptLanguageEnum = {
     Ru: 'ru',
     En: 'en'
@@ -1188,13 +1195,6 @@ exports.DraftPublishAcceptLanguageEnum = {
  * @export
  */
 exports.DraftSnapshotAcceptLanguageEnum = {
-    Ru: 'ru',
-    En: 'en'
-};
-/**
- * @export
- */
-exports.DraftsAcceptLanguageEnum = {
     Ru: 'ru',
     En: 'en'
 };

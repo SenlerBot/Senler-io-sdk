@@ -15,6 +15,7 @@ import type { ImportantDiscussionAnalysisDto } from './ImportantDiscussionAnalys
 import type { AgentRecommendationDto } from './AgentRecommendationDto';
 import type { ImportantDiscussionDto } from './ImportantDiscussionDto';
 import type { GenerationCostDto } from './GenerationCostDto';
+import type { AdvertisingRecommendationDto } from './AdvertisingRecommendationDto';
 import type { PeriodInfoDto } from './PeriodInfoDto';
 /**
  * SummarizationResponseDto.
@@ -76,6 +77,12 @@ export interface SummarizationResponseDto {
      * @memberof SummarizationResponseDto
      */
     automationRecommendations: Array<AutomationRecommendationDto>;
+    /**
+     *
+     * @type {Array<AdvertisingRecommendationDto>}
+     * @memberof SummarizationResponseDto
+     */
+    adRecommendations?: Array<AdvertisingRecommendationDto>;
     /**
      * ,
      * @type {AutomationAnalysisDto}

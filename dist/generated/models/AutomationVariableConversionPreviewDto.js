@@ -56,6 +56,7 @@ function AutomationVariableConversionPreviewDtoFromJSONTyped(json, ignoreDiscrim
         'sourceType': json['source_type'],
         'conversion': (0, AutomationVariableConversionDto_1.AutomationVariableConversionDtoFromJSON)(json['conversion']),
         'sample': json['sample'],
+        'sampleItemNumber': json['sample_item_number'] == null ? undefined : json['sample_item_number'],
         'variableItemLabelPath': json['variable_item_label_path'] == null ? undefined : json['variable_item_label_path'],
     };
 }
@@ -70,6 +71,7 @@ function AutomationVariableConversionPreviewDtoToJSONTyped(value, ignoreDiscrimi
         'source_type': value['sourceType'],
         'conversion': (0, AutomationVariableConversionDto_1.AutomationVariableConversionDtoToJSON)(value['conversion']),
         'sample': value['sample'],
+        'sample_item_number': value['sampleItemNumber'],
         'variable_item_label_path': value['variableItemLabelPath'],
     };
 }

@@ -254,6 +254,18 @@ export interface RolePermissionsDto {
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
+    canViewAdvertising: boolean;
+    /**
+     *
+     * @type {boolean}
+     * @memberof RolePermissionsDto
+     */
+    canManageAdvertising: boolean;
+    /**
+     *
+     * @type {boolean}
+     * @memberof RolePermissionsDto
+     */
     canViewAnalytics: boolean;
     /**
      * (, )

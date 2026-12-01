@@ -100,6 +100,10 @@ function instanceOfRolePermissionsDto(value) {
         return false;
     if (!('canManageProjectApps' in value) || value['canManageProjectApps'] === undefined)
         return false;
+    if (!('canViewAdvertising' in value) || value['canViewAdvertising'] === undefined)
+        return false;
+    if (!('canManageAdvertising' in value) || value['canManageAdvertising'] === undefined)
+        return false;
     if (!('canViewAnalytics' in value) || value['canViewAnalytics'] === undefined)
         return false;
     if (!('canManageAnalytics' in value) || value['canManageAnalytics'] === undefined)
@@ -183,6 +187,8 @@ function RolePermissionsDtoFromJSONTyped(json, ignoreDiscriminator) {
         'canViewProjectApps': json['can_view_project_apps'],
         'canUseProjectApps': json['can_use_project_apps'],
         'canManageProjectApps': json['can_manage_project_apps'],
+        'canViewAdvertising': json['can_view_advertising'],
+        'canManageAdvertising': json['can_manage_advertising'],
         'canViewAnalytics': json['can_view_analytics'],
         'canManageAnalytics': json['can_manage_analytics'],
         'canViewMetrics': json['can_view_metrics'],
@@ -249,6 +255,8 @@ function RolePermissionsDtoToJSONTyped(value, ignoreDiscriminator = false) {
         'can_view_project_apps': value['canViewProjectApps'],
         'can_use_project_apps': value['canUseProjectApps'],
         'can_manage_project_apps': value['canManageProjectApps'],
+        'can_view_advertising': value['canViewAdvertising'],
+        'can_manage_advertising': value['canManageAdvertising'],
         'can_view_analytics': value['canViewAnalytics'],
         'can_manage_analytics': value['canManageAnalytics'],
         'can_view_metrics': value['canViewMetrics'],

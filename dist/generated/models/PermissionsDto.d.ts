@@ -224,6 +224,18 @@ export interface PermissionsDto {
      * @type {boolean}
      * @memberof PermissionsDto
      */
+    canViewAdvertising: boolean;
+    /**
+     *
+     * @type {boolean}
+     * @memberof PermissionsDto
+     */
+    canManageAdvertising: boolean;
+    /**
+     *
+     * @type {boolean}
+     * @memberof PermissionsDto
+     */
     canViewAnalytics: boolean;
     /**
      *

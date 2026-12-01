@@ -90,6 +90,10 @@ function instanceOfPermissionsDto(value) {
         return false;
     if (!('canManageMcpServers' in value) || value['canManageMcpServers'] === undefined)
         return false;
+    if (!('canViewAdvertising' in value) || value['canViewAdvertising'] === undefined)
+        return false;
+    if (!('canManageAdvertising' in value) || value['canManageAdvertising'] === undefined)
+        return false;
     if (!('canViewAnalytics' in value) || value['canViewAnalytics'] === undefined)
         return false;
     if (!('canManageAnalytics' in value) || value['canManageAnalytics'] === undefined)
@@ -184,6 +188,8 @@ function PermissionsDtoFromJSONTyped(json, ignoreDiscriminator) {
         'canManageAutomations': json['can_manage_automations'],
         'canViewMcpServers': json['can_view_mcp_servers'],
         'canManageMcpServers': json['can_manage_mcp_servers'],
+        'canViewAdvertising': json['can_view_advertising'],
+        'canManageAdvertising': json['can_manage_advertising'],
         'canViewAnalytics': json['can_view_analytics'],
         'canManageAnalytics': json['can_manage_analytics'],
         'canViewBilling': json['can_view_billing'],
@@ -253,6 +259,8 @@ function PermissionsDtoToJSONTyped(value, ignoreDiscriminator = false) {
         'can_manage_automations': value['canManageAutomations'],
         'can_view_mcp_servers': value['canViewMcpServers'],
         'can_manage_mcp_servers': value['canManageMcpServers'],
+        'can_view_advertising': value['canViewAdvertising'],
+        'can_manage_advertising': value['canManageAdvertising'],
         'can_view_analytics': value['canViewAnalytics'],
         'can_manage_analytics': value['canManageAnalytics'],
         'can_view_billing': value['canViewBilling'],

@@ -24,6 +24,8 @@ exports.OrderPaySystemResponseDtoToJSONTyped = OrderPaySystemResponseDtoToJSONTy
  */
 exports.OrderPaySystemResponseDtoProviderEnum = {
     Tbank: 'tbank',
+    Yookassa: 'yookassa',
+    Robokassa: 'robokassa',
     Payoneer: 'payoneer',
     Walletconnect: 'walletconnect',
     Tonconnect: 'tonconnect',

@@ -66,6 +66,8 @@ exports.ProjectAppOAuthAccessPolicyDtoAllowedPermissionsEnum = {
     CanManageAutomations: 'can_manage_automations',
     CanViewMcpServers: 'can_view_mcp_servers',
     CanManageMcpServers: 'can_manage_mcp_servers',
+    CanViewAdvertising: 'can_view_advertising',
+    CanManageAdvertising: 'can_manage_advertising',
     CanViewAnalytics: 'can_view_analytics',
     CanManageAnalytics: 'can_manage_analytics',
     CanViewBilling: 'can_view_billing',

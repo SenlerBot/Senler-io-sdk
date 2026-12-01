@@ -2,6 +2,7 @@ import type { FetchAPI } from './generated/runtime';
 import type { AiSenlerClientConfig } from './types';
 import { AccessApi } from './generated/apis/AccessApi';
 import { AccessInvitationsApi } from './generated/apis/AccessInvitationsApi';
+import { AdvertisingApi } from './generated/apis/AdvertisingApi';
 import { AgentAssignmentRulesApi } from './generated/apis/AgentAssignmentRulesApi';
 import { AgentAuthoringApi } from './generated/apis/AgentAuthoringApi';
 import { AgentInstalledAppToolsApi } from './generated/apis/AgentInstalledAppToolsApi';
@@ -102,6 +103,7 @@ export declare class AiSenlerClient {
     private readonly tokenState;
     readonly access: AccessApi;
     readonly accessInvitations: AccessInvitationsApi;
+    readonly advertising: AdvertisingApi;
     readonly agentAssignmentRules: AgentAssignmentRulesApi;
     readonly agentAuthoring: AgentAuthoringApi;
     readonly agentInstalledAppTools: AgentInstalledAppToolsApi;

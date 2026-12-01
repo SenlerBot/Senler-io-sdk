@@ -82,12 +82,6 @@ export interface FunnelAppElementResponseDto {
      * @type {string}
      * @memberof FunnelAppElementResponseDto
      */
-    installationId: string;
-    /**
-     *
-     * @type {string}
-     * @memberof FunnelAppElementResponseDto
-     */
     definitionId: string;
     /**
      *
@@ -108,11 +102,23 @@ export interface FunnelAppElementResponseDto {
      */
     id: string;
     /**
-     * ID
+     *
      * @type {string}
      * @memberof FunnelAppElementResponseDto
      */
-    appId: string;
+    sourceKind?: FunnelAppElementResponseDtoSourceKindEnum;
+    /**
+     *
+     * @type {string}
+     * @memberof FunnelAppElementResponseDto
+     */
+    installationId: string | null;
+    /**
+     *
+     * @type {string}
+     * @memberof FunnelAppElementResponseDto
+     */
+    appId: string | null;
     /**
      *
      * @type {number}
@@ -127,6 +133,17 @@ export interface FunnelAppElementResponseDto {
     definition: AppFunnelElementResponseDto;
 }
 
+
+/**
+ * @export
+ */
+export const FunnelAppElementResponseDtoSourceKindEnum = {
+    App: 'app',
+    Advertising: 'advertising'
+} as const;
+export type FunnelAppElementResponseDtoSourceKindEnum = typeof FunnelAppElementResponseDtoSourceKindEnum[keyof typeof FunnelAppElementResponseDtoSourceKindEnum];
+
+
 /**
  * Check if a given object implements the FunnelAppElementResponseDto interface.
  */
@@ -136,11 +153,11 @@ export function instanceOfFunnelAppElementResponseDto(value: object): value is F
     if (!('position' in value) || value['position'] === undefined) return false;
     if (!('_configuration' in value) || value['_configuration'] === undefined) return false;
     if (!('identityBinding' in value) || value['identityBinding'] === undefined) return false;
-    if (!('installationId' in value) || value['installationId'] === undefined) return false;
     if (!('definitionId' in value) || value['definitionId'] === undefined) return false;
     if (!('metricKey' in value) || value['metricKey'] === undefined) return false;
     if (!('dataSourceKey' in value) || value['dataSourceKey'] === undefined) return false;
     if (!('id' in value) || value['id'] === undefined) return false;
+    if (!('installationId' in value) || value['installationId'] === undefined) return false;
     if (!('appId' in value) || value['appId'] === undefined) return false;
     if (!('revision' in value) || value['revision'] === undefined) return false;
     if (!('definition' in value) || value['definition'] === undefined) return false;
@@ -163,11 +180,12 @@ export function FunnelAppElementResponseDtoFromJSONTyped(json: any, ignoreDiscri
         'analyticsBinding': json['analytics_binding'] == null ? undefined : FunnelAnalyticsBindingDtoFromJSON(json['analytics_binding']),
         '_configuration': json['configuration'],
         'identityBinding': FunnelIdentityBindingDtoFromJSON(json['identity_binding']),
-        'installationId': json['installation_id'],
         'definitionId': json['definition_id'],
         'metricKey': json['metric_key'],
         'dataSourceKey': json['data_source_key'],
         'id': json['id'],
+        'sourceKind': json['source_kind'] == null ? undefined : json['source_kind'],
+        'installationId': json['installation_id'],
         'appId': json['app_id'],
         'revision': json['revision'],
         'definition': AppFunnelElementResponseDtoFromJSON(json['definition']),
@@ -191,11 +209,12 @@ export function FunnelAppElementResponseDtoToJSONTyped(value?: FunnelAppElementR
         'analytics_binding': FunnelAnalyticsBindingDtoToJSON(value['analyticsBinding']),
         'configuration': value['_configuration'],
         'identity_binding': FunnelIdentityBindingDtoToJSON(value['identityBinding']),
-        'installation_id': value['installationId'],
         'definition_id': value['definitionId'],
         'metric_key': value['metricKey'],
         'data_source_key': value['dataSourceKey'],
         'id': value['id'],
+        'source_kind': value['sourceKind'],
+        'installation_id': value['installationId'],
         'app_id': value['appId'],
         'revision': value['revision'],
         'definition': AppFunnelElementResponseDtoToJSON(value['definition']),

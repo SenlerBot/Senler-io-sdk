@@ -45,6 +45,8 @@ export interface OrderPaySystemResponseDto {
  */
 export const OrderPaySystemResponseDtoProviderEnum = {
     Tbank: 'tbank',
+    Yookassa: 'yookassa',
+    Robokassa: 'robokassa',
     Payoneer: 'payoneer',
     Walletconnect: 'walletconnect',
     Tonconnect: 'tonconnect',

@@ -34,6 +34,7 @@ import type {
   FunnelsListResponseDto,
   LeadSubscriptionUtmTreeResponseDto,
   PlaceFunnelLeadsDto,
+  SaveAdvertisingFunnelSourceDto,
   SaveFunnelAppElementDto,
   SaveFunnelDto,
   UpdateFunnelAppElementDto,
@@ -78,6 +79,8 @@ import {
     LeadSubscriptionUtmTreeResponseDtoToJSON,
     PlaceFunnelLeadsDtoFromJSON,
     PlaceFunnelLeadsDtoToJSON,
+    SaveAdvertisingFunnelSourceDtoFromJSON,
+    SaveAdvertisingFunnelSourceDtoToJSON,
     SaveFunnelAppElementDtoFromJSON,
     SaveFunnelAppElementDtoToJSON,
     SaveFunnelDtoFromJSON,
@@ -115,6 +118,13 @@ export interface FunnelAppElementsRequest {
     projectId: string;
     saveFunnelAppElementDto: SaveFunnelAppElementDto;
     acceptLanguage?: FunnelAppElementsAcceptLanguageEnum;
+}
+
+export interface FunnelAppElementsAdvertisingRequest {
+    funnelId: string;
+    projectId: string;
+    saveAdvertisingFunnelSourceDto: SaveAdvertisingFunnelSourceDto;
+    acceptLanguage?: FunnelAppElementsAdvertisingAcceptLanguageEnum;
 }
 
 export interface FunnelAppElementsImportRequest {
@@ -586,6 +596,84 @@ export class FunnelsApi extends runtime.BaseAPI {
      */
     async funnelAppElements(requestParameters: FunnelAppElementsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FunnelAppElementResponseDto> {
         const response = await this.funnelAppElementsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * .
+     *
+     */
+    async funnelAppElementsAdvertisingRaw(requestParameters: FunnelAppElementsAdvertisingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FunnelAppElementResponseDto>> {
+        if (requestParameters['funnelId'] == null) {
+            throw new runtime.RequiredError(
+                'funnelId',
+                'Required parameter "funnelId" was null or undefined when calling funnelAppElementsAdvertising().'
+            );
+        }
+
+        if (requestParameters['projectId'] == null) {
+            throw new runtime.RequiredError(
+                'projectId',
+                'Required parameter "projectId" was null or undefined when calling funnelAppElementsAdvertising().'
+            );
+        }
+
+        if (requestParameters['saveAdvertisingFunnelSourceDto'] == null) {
+            throw new runtime.RequiredError(
+                'saveAdvertisingFunnelSourceDto',
+                'Required parameter "saveAdvertisingFunnelSourceDto" was null or undefined when calling funnelAppElementsAdvertising().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['projectId'] != null) {
+            queryParameters['project_id'] = requestParameters['projectId'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_analytics"]);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_analytics"]);
+        }
+
+        const response = await this.request({
+            path: `/api/funnel-app-elements/{funnelId}/advertising`.replace(`{${"funnelId"}}`, encodeURIComponent(String(requestParameters['funnelId']))),
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SaveAdvertisingFunnelSourceDtoToJSON(requestParameters['saveAdvertisingFunnelSourceDto']),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => FunnelAppElementResponseDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * .
+     *
+     */
+    async funnelAppElementsAdvertising(requestParameters: FunnelAppElementsAdvertisingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FunnelAppElementResponseDto> {
+        const response = await this.funnelAppElementsAdvertisingRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -2174,6 +2262,14 @@ export const FunnelAppElementsAcceptLanguageEnum = {
     En: 'en'
 } as const;
 export type FunnelAppElementsAcceptLanguageEnum = typeof FunnelAppElementsAcceptLanguageEnum[keyof typeof FunnelAppElementsAcceptLanguageEnum];
+/**
+ * @export
+ */
+export const FunnelAppElementsAdvertisingAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+} as const;
+export type FunnelAppElementsAdvertisingAcceptLanguageEnum = typeof FunnelAppElementsAdvertisingAcceptLanguageEnum[keyof typeof FunnelAppElementsAdvertisingAcceptLanguageEnum];
 /**
  * @export
  */

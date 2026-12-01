@@ -24,6 +24,8 @@ exports.PaySystemResponseDtoToJSONTyped = PaySystemResponseDtoToJSONTyped;
  */
 exports.PaySystemResponseDtoProviderEnum = {
     Tbank: 'tbank',
+    Yookassa: 'yookassa',
+    Robokassa: 'robokassa',
     Payoneer: 'payoneer',
     Walletconnect: 'walletconnect',
     Tonconnect: 'tonconnect',

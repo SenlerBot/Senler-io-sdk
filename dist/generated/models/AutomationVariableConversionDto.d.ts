@@ -16,7 +16,7 @@
  */
 export interface AutomationVariableConversionDto {
     /**
-     * : array_to_buttons, array_count, array_to_text, text_to_number, text_to_array, text_to_date, text_to_object, text_to_json, json_to_object, json_to_array, json_to_text, number_to_text, date_to_text, boolean_to_text, reaction_to_text.
+     * : array_to_buttons, array_count, array_item_at, array_to_text, text_to_number, text_to_array, text_to_date, text_to_object, text_to_json, json_to_object, json_to_array, json_to_text, number_to_text, date_to_text, boolean_to_text, reaction_to_text.
      * @type {string}
      * @memberof AutomationVariableConversionDto
      */
@@ -39,6 +39,18 @@ export interface AutomationVariableConversionDto {
      * @memberof AutomationVariableConversionDto
      */
     numbered?: boolean;
+    /**
+     * One-based array item number. Use either item_number or item_number_from.
+     * @type {number}
+     * @memberof AutomationVariableConversionDto
+     */
+    itemNumber?: number;
+    /**
+     * Variable reference providing a one-based item number as a number or text.
+     * @type {string}
+     * @memberof AutomationVariableConversionDto
+     */
+    itemNumberFrom?: string;
     /**
      * fraction digits.
      * @type {number}
@@ -82,6 +94,7 @@ export interface AutomationVariableConversionDto {
 export declare const AutomationVariableConversionDtoKindEnum: {
     readonly ArrayToButtons: "array_to_buttons";
     readonly ArrayCount: "array_count";
+    readonly ArrayItemAt: "array_item_at";
     readonly ArrayToText: "array_to_text";
     readonly TextToNumber: "text_to_number";
     readonly TextToArray: "text_to_array";

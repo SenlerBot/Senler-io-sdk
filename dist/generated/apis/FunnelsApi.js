@@ -46,7 +46,7 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.UpdateFunnelsAcceptLanguageEnum = exports.UpdateFunnelAppElementsConfigurationAcceptLanguageEnum = exports.UpdateFunnelAppElementsAcceptLanguageEnum = exports.GetFunnelsUtmTreeAcceptLanguageEnum = exports.GetFunnelsStagesHistoryAcceptLanguageEnum = exports.GetFunnelsOptionsAcceptLanguageEnum = exports.GetFunnelsConditionOptionsAcceptLanguageEnum = exports.GetFunnelsConditionOptionsKindEnum = exports.GetFunnels2AcceptLanguageEnum = exports.GetFunnelsAcceptLanguageEnum = exports.GetFunnelAppElementsSummaryAcceptLanguageEnum = exports.GetFunnelAppElementsSummaryModeEnum = exports.GetFunnelAppElementsReportAcceptLanguageEnum = exports.GetFunnelAppElementsReportModeEnum = exports.GetFunnelAppElementsAvailableAcceptLanguageEnum = exports.GetFunnelAppElements2AcceptLanguageEnum = exports.GetFunnelAppElementsAcceptLanguageEnum = exports.FunnelsStatisticsAcceptLanguageEnum = exports.FunnelsPreviewLeadsAcceptLanguageEnum = exports.FunnelsPlaceLeadsAcceptLanguageEnum = exports.FunnelsAcceptLanguageEnum = exports.FunnelAppElementsImportAcceptLanguageEnum = exports.FunnelAppElementsImportModeEnum = exports.FunnelAppElementsAcceptLanguageEnum = exports.DeleteFunnelsStagesAcceptLanguageEnum = exports.DeleteFunnelsAcceptLanguageEnum = exports.DeleteFunnelAppElementsAcceptLanguageEnum = exports.FunnelsApi = void 0;
+exports.UpdateFunnelsAcceptLanguageEnum = exports.UpdateFunnelAppElementsConfigurationAcceptLanguageEnum = exports.UpdateFunnelAppElementsAcceptLanguageEnum = exports.GetFunnelsUtmTreeAcceptLanguageEnum = exports.GetFunnelsStagesHistoryAcceptLanguageEnum = exports.GetFunnelsOptionsAcceptLanguageEnum = exports.GetFunnelsConditionOptionsAcceptLanguageEnum = exports.GetFunnelsConditionOptionsKindEnum = exports.GetFunnels2AcceptLanguageEnum = exports.GetFunnelsAcceptLanguageEnum = exports.GetFunnelAppElementsSummaryAcceptLanguageEnum = exports.GetFunnelAppElementsSummaryModeEnum = exports.GetFunnelAppElementsReportAcceptLanguageEnum = exports.GetFunnelAppElementsReportModeEnum = exports.GetFunnelAppElementsAvailableAcceptLanguageEnum = exports.GetFunnelAppElements2AcceptLanguageEnum = exports.GetFunnelAppElementsAcceptLanguageEnum = exports.FunnelsStatisticsAcceptLanguageEnum = exports.FunnelsPreviewLeadsAcceptLanguageEnum = exports.FunnelsPlaceLeadsAcceptLanguageEnum = exports.FunnelsAcceptLanguageEnum = exports.FunnelAppElementsImportAcceptLanguageEnum = exports.FunnelAppElementsImportModeEnum = exports.FunnelAppElementsAdvertisingAcceptLanguageEnum = exports.FunnelAppElementsAcceptLanguageEnum = exports.DeleteFunnelsStagesAcceptLanguageEnum = exports.DeleteFunnelsAcceptLanguageEnum = exports.DeleteFunnelAppElementsAcceptLanguageEnum = exports.FunnelsApi = void 0;
 const runtime = __importStar(require("../runtime"));
 const index_1 = require("../models/index");
 /**
@@ -272,6 +272,61 @@ class FunnelsApi extends runtime.BaseAPI {
      */
     async funnelAppElements(requestParameters, initOverrides) {
         const response = await this.funnelAppElementsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+    /**
+     * .
+     *
+     */
+    async funnelAppElementsAdvertisingRaw(requestParameters, initOverrides) {
+        if (requestParameters['funnelId'] == null) {
+            throw new runtime.RequiredError('funnelId', 'Required parameter "funnelId" was null or undefined when calling funnelAppElementsAdvertising().');
+        }
+        if (requestParameters['projectId'] == null) {
+            throw new runtime.RequiredError('projectId', 'Required parameter "projectId" was null or undefined when calling funnelAppElementsAdvertising().');
+        }
+        if (requestParameters['saveAdvertisingFunnelSourceDto'] == null) {
+            throw new runtime.RequiredError('saveAdvertisingFunnelSourceDto', 'Required parameter "saveAdvertisingFunnelSourceDto" was null or undefined when calling funnelAppElementsAdvertising().');
+        }
+        const queryParameters = {};
+        if (requestParameters['projectId'] != null) {
+            queryParameters['project_id'] = requestParameters['projectId'];
+        }
+        const headerParameters = {};
+        headerParameters['Content-Type'] = 'application/json';
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_analytics"]);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_analytics"]);
+        }
+        const response = await this.request({
+            path: `/api/funnel-app-elements/{funnelId}/advertising`.replace(`{${"funnelId"}}`, encodeURIComponent(String(requestParameters['funnelId']))),
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: (0, index_1.SaveAdvertisingFunnelSourceDtoToJSON)(requestParameters['saveAdvertisingFunnelSourceDto']),
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.FunnelAppElementResponseDtoFromJSON)(jsonValue));
+    }
+    /**
+     * .
+     *
+     */
+    async funnelAppElementsAdvertising(requestParameters, initOverrides) {
+        const response = await this.funnelAppElementsAdvertisingRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
@@ -1403,6 +1458,13 @@ exports.DeleteFunnelsStagesAcceptLanguageEnum = {
  * @export
  */
 exports.FunnelAppElementsAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+};
+/**
+ * @export
+ */
+exports.FunnelAppElementsAdvertisingAcceptLanguageEnum = {
     Ru: 'ru',
     En: 'en'
 };

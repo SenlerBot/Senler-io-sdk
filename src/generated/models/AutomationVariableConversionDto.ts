@@ -20,7 +20,7 @@ import { mapValues } from '../runtime';
  */
 export interface AutomationVariableConversionDto {
     /**
-     * : array_to_buttons, array_count, array_to_text, text_to_number, text_to_array, text_to_date, text_to_object, text_to_json, json_to_object, json_to_array, json_to_text, number_to_text, date_to_text, boolean_to_text, reaction_to_text.
+     * : array_to_buttons, array_count, array_item_at, array_to_text, text_to_number, text_to_array, text_to_date, text_to_object, text_to_json, json_to_object, json_to_array, json_to_text, number_to_text, date_to_text, boolean_to_text, reaction_to_text.
      * @type {string}
      * @memberof AutomationVariableConversionDto
      */
@@ -43,6 +43,18 @@ export interface AutomationVariableConversionDto {
      * @memberof AutomationVariableConversionDto
      */
     numbered?: boolean;
+    /**
+     * One-based array item number. Use either item_number or item_number_from.
+     * @type {number}
+     * @memberof AutomationVariableConversionDto
+     */
+    itemNumber?: number;
+    /**
+     * Variable reference providing a one-based item number as a number or text.
+     * @type {string}
+     * @memberof AutomationVariableConversionDto
+     */
+    itemNumberFrom?: string;
     /**
      * fraction digits.
      * @type {number}
@@ -88,6 +100,7 @@ export interface AutomationVariableConversionDto {
 export const AutomationVariableConversionDtoKindEnum = {
     ArrayToButtons: 'array_to_buttons',
     ArrayCount: 'array_count',
+    ArrayItemAt: 'array_item_at',
     ArrayToText: 'array_to_text',
     TextToNumber: 'text_to_number',
     TextToArray: 'text_to_array',
@@ -156,6 +169,8 @@ export function AutomationVariableConversionDtoFromJSONTyped(json: any, ignoreDi
         'separator': json['separator'] == null ? undefined : json['separator'],
         'template': json['template'] == null ? undefined : json['template'],
         'numbered': json['numbered'] == null ? undefined : json['numbered'],
+        'itemNumber': json['item_number'] == null ? undefined : json['item_number'],
+        'itemNumberFrom': json['item_number_from'] == null ? undefined : json['item_number_from'],
         'fractionDigits': json['fraction_digits'] == null ? undefined : json['fraction_digits'],
         'dateFormat': json['date_format'] == null ? undefined : json['date_format'],
         'timeZone': json['time_zone'] == null ? undefined : json['time_zone'],
@@ -180,6 +195,8 @@ export function AutomationVariableConversionDtoToJSONTyped(value?: AutomationVar
         'separator': value['separator'],
         'template': value['template'],
         'numbered': value['numbered'],
+        'item_number': value['itemNumber'],
+        'item_number_from': value['itemNumberFrom'],
         'fraction_digits': value['fractionDigits'],
         'date_format': value['dateFormat'],
         'time_zone': value['timeZone'],

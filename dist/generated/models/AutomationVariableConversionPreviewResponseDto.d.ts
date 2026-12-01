@@ -22,6 +22,12 @@ export interface AutomationVariableConversionPreviewResponseDto {
      */
     valid: boolean;
     /**
+     * Whether the array item was found, including a null item.
+     * @type {boolean}
+     * @memberof AutomationVariableConversionPreviewResponseDto
+     */
+    found?: boolean;
+    /**
      * . (mixed type)
      * @type {{ [key: string]: any; }}
      * @memberof AutomationVariableConversionPreviewResponseDto

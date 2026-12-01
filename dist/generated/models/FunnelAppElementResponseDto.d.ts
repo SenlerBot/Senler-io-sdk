@@ -59,12 +59,6 @@ export interface FunnelAppElementResponseDto {
      * @type {string}
      * @memberof FunnelAppElementResponseDto
      */
-    installationId: string;
-    /**
-     *
-     * @type {string}
-     * @memberof FunnelAppElementResponseDto
-     */
     definitionId: string;
     /**
      *
@@ -85,11 +79,23 @@ export interface FunnelAppElementResponseDto {
      */
     id: string;
     /**
-     * ID
+     *
      * @type {string}
      * @memberof FunnelAppElementResponseDto
      */
-    appId: string;
+    sourceKind?: FunnelAppElementResponseDtoSourceKindEnum;
+    /**
+     *
+     * @type {string}
+     * @memberof FunnelAppElementResponseDto
+     */
+    installationId: string | null;
+    /**
+     *
+     * @type {string}
+     * @memberof FunnelAppElementResponseDto
+     */
+    appId: string | null;
     /**
      *
      * @type {number}
@@ -103,6 +109,14 @@ export interface FunnelAppElementResponseDto {
      */
     definition: AppFunnelElementResponseDto;
 }
+/**
+ * @export
+ */
+export declare const FunnelAppElementResponseDtoSourceKindEnum: {
+    readonly App: "app";
+    readonly Advertising: "advertising";
+};
+export type FunnelAppElementResponseDtoSourceKindEnum = typeof FunnelAppElementResponseDtoSourceKindEnum[keyof typeof FunnelAppElementResponseDtoSourceKindEnum];
 /**
  * Check if a given object implements the FunnelAppElementResponseDto interface.
  */

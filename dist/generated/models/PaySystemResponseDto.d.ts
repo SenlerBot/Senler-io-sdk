@@ -87,6 +87,8 @@ export interface PaySystemResponseDto {
  */
 export declare const PaySystemResponseDtoProviderEnum: {
     readonly Tbank: "tbank";
+    readonly Yookassa: "yookassa";
+    readonly Robokassa: "robokassa";
     readonly Payoneer: "payoneer";
     readonly Walletconnect: "walletconnect";
     readonly Tonconnect: "tonconnect";

@@ -11,6 +11,10 @@
  */
 import * as runtime from '../runtime';
 import type { AgentDraftSettingsResponseDto, AgentInstructionReferenceResponseDto, AgentSettingsResponseDto, CreateAgentAuthoringDraftDto, PublishAgentAuthoringDraftDto, UpdateAgentAssignmentDto, UpdateAgentBookingDto, UpdateAgentCapabilitiesDto, UpdateAgentContextDto, UpdateAgentDraftCreationDto, UpdateAgentDraftMetricsDto, UpdateAgentDraftTrainingDto, UpdateAgentDraftWizardDto, UpdateAgentFunnelsDto, UpdateAgentKnowledgeBaseDto, UpdateAgentModelDto, UpdateAgentProfileDto, UpdateAgentSegmentPermissionsDto, UpdateAgentSelectedSegmentsDto, UpdateAgentServersDto, UpdateAgentVariableAccessModeDto, UpdateAgentVariableBindingsDto } from '../models/index';
+export interface AgentAuthoringDraftsRequest {
+    createAgentAuthoringDraftDto: CreateAgentAuthoringDraftDto;
+    acceptLanguage?: AgentAuthoringDraftsAcceptLanguageEnum;
+}
 export interface DraftPublishRequest {
     id: string;
     publishAgentAuthoringDraftDto: PublishAgentAuthoringDraftDto;
@@ -19,10 +23,6 @@ export interface DraftPublishRequest {
 export interface DraftSnapshotRequest {
     id: string;
     acceptLanguage?: DraftSnapshotAcceptLanguageEnum;
-}
-export interface DraftsRequest {
-    createAgentAuthoringDraftDto: CreateAgentAuthoringDraftDto;
-    acceptLanguage?: DraftsAcceptLanguageEnum;
 }
 export interface GetInstructionReferenceRequest {
     id: string;
@@ -130,6 +130,16 @@ export interface UpdateDraftWizardRequest {
  */
 export declare class AgentAuthoringApi extends runtime.BaseAPI {
     /**
+     * . ; publishDraft. . , instruction, , markdown AgentInstructionReferences_resolve .
+     *
+     */
+    agentAuthoringDraftsRaw(requestParameters: AgentAuthoringDraftsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentSettingsResponseDto>>;
+    /**
+     * . ; publishDraft. . , instruction, , markdown AgentInstructionReferences_resolve .
+     *
+     */
+    agentAuthoringDrafts(requestParameters: AgentAuthoringDraftsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentSettingsResponseDto>;
+    /**
      * . : . . conflict_fields , ; agents.draft_conflict . . ; . .
      *
      */
@@ -149,16 +159,6 @@ export declare class AgentAuthoringApi extends runtime.BaseAPI {
      *
      */
     draftSnapshot(requestParameters: DraftSnapshotRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDraftSettingsResponseDto>;
-    /**
-     * . ; publishDraft. . , instruction, , markdown AgentInstructionReferences_resolve .
-     *
-     */
-    draftsRaw(requestParameters: DraftsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentSettingsResponseDto>>;
-    /**
-     * . ; publishDraft. . , instruction, , markdown AgentInstructionReferences_resolve .
-     *
-     */
-    drafts(requestParameters: DraftsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentSettingsResponseDto>;
     /**
      * . , , Markdown- . markdown . . patchDraftInstruction .
      * @-
@@ -363,6 +363,14 @@ export declare class AgentAuthoringApi extends runtime.BaseAPI {
 /**
  * @export
  */
+export declare const AgentAuthoringDraftsAcceptLanguageEnum: {
+    readonly Ru: "ru";
+    readonly En: "en";
+};
+export type AgentAuthoringDraftsAcceptLanguageEnum = typeof AgentAuthoringDraftsAcceptLanguageEnum[keyof typeof AgentAuthoringDraftsAcceptLanguageEnum];
+/**
+ * @export
+ */
 export declare const DraftPublishAcceptLanguageEnum: {
     readonly Ru: "ru";
     readonly En: "en";
@@ -376,14 +384,6 @@ export declare const DraftSnapshotAcceptLanguageEnum: {
     readonly En: "en";
 };
 export type DraftSnapshotAcceptLanguageEnum = typeof DraftSnapshotAcceptLanguageEnum[keyof typeof DraftSnapshotAcceptLanguageEnum];
-/**
- * @export
- */
-export declare const DraftsAcceptLanguageEnum: {
-    readonly Ru: "ru";
-    readonly En: "en";
-};
-export type DraftsAcceptLanguageEnum = typeof DraftsAcceptLanguageEnum[keyof typeof DraftsAcceptLanguageEnum];
 /**
  * @export
  */

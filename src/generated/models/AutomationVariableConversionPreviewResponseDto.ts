@@ -26,6 +26,12 @@ export interface AutomationVariableConversionPreviewResponseDto {
      */
     valid: boolean;
     /**
+     * Whether the array item was found, including a null item.
+     * @type {boolean}
+     * @memberof AutomationVariableConversionPreviewResponseDto
+     */
+    found?: boolean;
+    /**
      * . (mixed type)
      * @type {{ [key: string]: any; }}
      * @memberof AutomationVariableConversionPreviewResponseDto
@@ -84,6 +90,7 @@ export function AutomationVariableConversionPreviewResponseDtoFromJSONTyped(json
     return {
 
         'valid': json['valid'],
+        'found': json['found'] == null ? undefined : json['found'],
         'result': json['result'],
         'resultType': json['result_type'],
         'error': json['error'],
@@ -102,6 +109,7 @@ export function AutomationVariableConversionPreviewResponseDtoToJSONTyped(value?
     return {
 
         'valid': value['valid'],
+        'found': value['found'],
         'result': value['result'],
         'result_type': value['resultType'],
         'error': value['error'],

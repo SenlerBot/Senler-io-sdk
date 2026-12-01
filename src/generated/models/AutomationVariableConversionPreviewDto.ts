@@ -46,6 +46,12 @@ export interface AutomationVariableConversionPreviewDto {
      */
     sample: string;
     /**
+     * Example item number for the array item lookup preview.
+     * @type {string}
+     * @memberof AutomationVariableConversionPreviewDto
+     */
+    sampleItemNumber?: string;
+    /**
      * variable item label path.
      * @type {string}
      * @memberof AutomationVariableConversionPreviewDto
@@ -93,6 +99,7 @@ export function AutomationVariableConversionPreviewDtoFromJSONTyped(json: any, i
         'sourceType': json['source_type'],
         'conversion': AutomationVariableConversionDtoFromJSON(json['conversion']),
         'sample': json['sample'],
+        'sampleItemNumber': json['sample_item_number'] == null ? undefined : json['sample_item_number'],
         'variableItemLabelPath': json['variable_item_label_path'] == null ? undefined : json['variable_item_label_path'],
     };
 }
@@ -111,6 +118,7 @@ export function AutomationVariableConversionPreviewDtoToJSONTyped(value?: Automa
         'source_type': value['sourceType'],
         'conversion': AutomationVariableConversionDtoToJSON(value['conversion']),
         'sample': value['sample'],
+        'sample_item_number': value['sampleItemNumber'],
         'variable_item_label_path': value['variableItemLabelPath'],
     };
 }

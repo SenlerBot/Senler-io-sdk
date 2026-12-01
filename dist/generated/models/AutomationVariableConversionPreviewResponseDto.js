@@ -55,6 +55,7 @@ function AutomationVariableConversionPreviewResponseDtoFromJSONTyped(json, ignor
     }
     return {
         'valid': json['valid'],
+        'found': json['found'] == null ? undefined : json['found'],
         'result': json['result'],
         'resultType': json['result_type'],
         'error': json['error'],
@@ -69,6 +70,7 @@ function AutomationVariableConversionPreviewResponseDtoToJSONTyped(value, ignore
     }
     return {
         'valid': value['valid'],
+        'found': value['found'],
         'result': value['result'],
         'result_type': value['resultType'],
         'error': value['error'],

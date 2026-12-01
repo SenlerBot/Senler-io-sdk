@@ -1,5 +1,6 @@
 export { AccessApi } from './AccessApi';
 export { AccessInvitationsApi } from './AccessInvitationsApi';
+export { AdvertisingApi } from './AdvertisingApi';
 export { AgentAssignmentRulesApi } from './AgentAssignmentRulesApi';
 export { AgentAuthoringApi } from './AgentAuthoringApi';
 export { AgentInstalledAppToolsApi } from './AgentInstalledAppToolsApi';

@@ -258,6 +258,18 @@ export interface RolePermissionsDto {
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
+    canViewAdvertising: boolean;
+    /**
+     *
+     * @type {boolean}
+     * @memberof RolePermissionsDto
+     */
+    canManageAdvertising: boolean;
+    /**
+     *
+     * @type {boolean}
+     * @memberof RolePermissionsDto
+     */
     canViewAnalytics: boolean;
     /**
      * (, )
@@ -400,6 +412,8 @@ export function instanceOfRolePermissionsDto(value: object): value is RolePermis
     if (!('canViewProjectApps' in value) || value['canViewProjectApps'] === undefined) return false;
     if (!('canUseProjectApps' in value) || value['canUseProjectApps'] === undefined) return false;
     if (!('canManageProjectApps' in value) || value['canManageProjectApps'] === undefined) return false;
+    if (!('canViewAdvertising' in value) || value['canViewAdvertising'] === undefined) return false;
+    if (!('canManageAdvertising' in value) || value['canManageAdvertising'] === undefined) return false;
     if (!('canViewAnalytics' in value) || value['canViewAnalytics'] === undefined) return false;
     if (!('canManageAnalytics' in value) || value['canManageAnalytics'] === undefined) return false;
     if (!('canViewMetrics' in value) || value['canViewMetrics'] === undefined) return false;
@@ -469,6 +483,8 @@ export function RolePermissionsDtoFromJSONTyped(json: any, ignoreDiscriminator: 
         'canViewProjectApps': json['can_view_project_apps'],
         'canUseProjectApps': json['can_use_project_apps'],
         'canManageProjectApps': json['can_manage_project_apps'],
+        'canViewAdvertising': json['can_view_advertising'],
+        'canManageAdvertising': json['can_manage_advertising'],
         'canViewAnalytics': json['can_view_analytics'],
         'canManageAnalytics': json['can_manage_analytics'],
         'canViewMetrics': json['can_view_metrics'],
@@ -539,6 +555,8 @@ export function RolePermissionsDtoToJSONTyped(value?: RolePermissionsDto | null,
         'can_view_project_apps': value['canViewProjectApps'],
         'can_use_project_apps': value['canUseProjectApps'],
         'can_manage_project_apps': value['canManageProjectApps'],
+        'can_view_advertising': value['canViewAdvertising'],
+        'can_manage_advertising': value['canManageAdvertising'],
         'can_view_analytics': value['canViewAnalytics'],
         'can_manage_analytics': value['canManageAnalytics'],
         'can_view_metrics': value['canViewMetrics'],

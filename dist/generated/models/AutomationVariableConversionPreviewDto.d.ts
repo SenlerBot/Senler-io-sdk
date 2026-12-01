@@ -35,6 +35,12 @@ export interface AutomationVariableConversionPreviewDto {
      */
     sample: string;
     /**
+     * Example item number for the array item lookup preview.
+     * @type {string}
+     * @memberof AutomationVariableConversionPreviewDto
+     */
+    sampleItemNumber?: string;
+    /**
      * variable item label path.
      * @type {string}
      * @memberof AutomationVariableConversionPreviewDto

@@ -93,6 +93,8 @@ export declare const UserAppOAuthAccessPolicyDtoAllowedPermissionsEnum: {
     readonly CanManageAutomations: "can_manage_automations";
     readonly CanViewMcpServers: "can_view_mcp_servers";
     readonly CanManageMcpServers: "can_manage_mcp_servers";
+    readonly CanViewAdvertising: "can_view_advertising";
+    readonly CanManageAdvertising: "can_manage_advertising";
     readonly CanViewAnalytics: "can_view_analytics";
     readonly CanManageAnalytics: "can_manage_analytics";
     readonly CanViewBilling: "can_view_billing";

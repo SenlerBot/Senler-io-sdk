@@ -5,6 +5,7 @@ const runtime_1 = require("./generated/runtime");
 const auth_1 = require("./auth");
 const AccessApi_1 = require("./generated/apis/AccessApi");
 const AccessInvitationsApi_1 = require("./generated/apis/AccessInvitationsApi");
+const AdvertisingApi_1 = require("./generated/apis/AdvertisingApi");
 const AgentAssignmentRulesApi_1 = require("./generated/apis/AgentAssignmentRulesApi");
 const AgentAuthoringApi_1 = require("./generated/apis/AgentAuthoringApi");
 const AgentInstalledAppToolsApi_1 = require("./generated/apis/AgentInstalledAppToolsApi");
@@ -125,6 +126,7 @@ class AiSenlerClient {
         });
         this.access = new AccessApi_1.AccessApi(configuration);
         this.accessInvitations = new AccessInvitationsApi_1.AccessInvitationsApi(configuration);
+        this.advertising = new AdvertisingApi_1.AdvertisingApi(configuration);
         this.agentAssignmentRules = new AgentAssignmentRulesApi_1.AgentAssignmentRulesApi(configuration);
         this.agentAuthoring = new AgentAuthoringApi_1.AgentAuthoringApi(configuration);
         this.agentInstalledAppTools = new AgentInstalledAppToolsApi_1.AgentInstalledAppToolsApi(configuration);

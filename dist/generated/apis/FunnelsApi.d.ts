@@ -10,7 +10,7 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import type { AvailableFunnelAppsResponseDto, ConfigureFunnelAppElementDto, FunnelAppElementResponseDto, FunnelAppElementsResponseDto, FunnelAppImportResponseDto, FunnelAppReportResponseDto, FunnelConditionOptionsResponseDto, FunnelHistoryResponseDto, FunnelOptionsResponseDto, FunnelPlacementResponseDto, FunnelPreviewQueryDto, FunnelPreviewResponseDto, FunnelResponseDto, FunnelStatisticsQueryDto, FunnelStatisticsResponseDto, FunnelsListResponseDto, LeadSubscriptionUtmTreeResponseDto, PlaceFunnelLeadsDto, SaveFunnelAppElementDto, SaveFunnelDto, UpdateFunnelAppElementDto, UpdateFunnelDto } from '../models/index';
+import type { AvailableFunnelAppsResponseDto, ConfigureFunnelAppElementDto, FunnelAppElementResponseDto, FunnelAppElementsResponseDto, FunnelAppImportResponseDto, FunnelAppReportResponseDto, FunnelConditionOptionsResponseDto, FunnelHistoryResponseDto, FunnelOptionsResponseDto, FunnelPlacementResponseDto, FunnelPreviewQueryDto, FunnelPreviewResponseDto, FunnelResponseDto, FunnelStatisticsQueryDto, FunnelStatisticsResponseDto, FunnelsListResponseDto, LeadSubscriptionUtmTreeResponseDto, PlaceFunnelLeadsDto, SaveAdvertisingFunnelSourceDto, SaveFunnelAppElementDto, SaveFunnelDto, UpdateFunnelAppElementDto, UpdateFunnelDto } from '../models/index';
 export interface DeleteFunnelAppElementsRequest {
     funnelId: string;
     id: string;
@@ -35,6 +35,12 @@ export interface FunnelAppElementsRequest {
     projectId: string;
     saveFunnelAppElementDto: SaveFunnelAppElementDto;
     acceptLanguage?: FunnelAppElementsAcceptLanguageEnum;
+}
+export interface FunnelAppElementsAdvertisingRequest {
+    funnelId: string;
+    projectId: string;
+    saveAdvertisingFunnelSourceDto: SaveAdvertisingFunnelSourceDto;
+    acceptLanguage?: FunnelAppElementsAdvertisingAcceptLanguageEnum;
 }
 export interface FunnelAppElementsImportRequest {
     funnelId: string;
@@ -212,6 +218,16 @@ export declare class FunnelsApi extends runtime.BaseAPI {
      *
      */
     funnelAppElements(requestParameters: FunnelAppElementsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FunnelAppElementResponseDto>;
+    /**
+     * .
+     *
+     */
+    funnelAppElementsAdvertisingRaw(requestParameters: FunnelAppElementsAdvertisingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FunnelAppElementResponseDto>>;
+    /**
+     * .
+     *
+     */
+    funnelAppElementsAdvertising(requestParameters: FunnelAppElementsAdvertisingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FunnelAppElementResponseDto>;
     /**
      * . . ; next_cursor .
      *
@@ -435,6 +451,14 @@ export declare const FunnelAppElementsAcceptLanguageEnum: {
     readonly En: "en";
 };
 export type FunnelAppElementsAcceptLanguageEnum = typeof FunnelAppElementsAcceptLanguageEnum[keyof typeof FunnelAppElementsAcceptLanguageEnum];
+/**
+ * @export
+ */
+export declare const FunnelAppElementsAdvertisingAcceptLanguageEnum: {
+    readonly Ru: "ru";
+    readonly En: "en";
+};
+export type FunnelAppElementsAdvertisingAcceptLanguageEnum = typeof FunnelAppElementsAdvertisingAcceptLanguageEnum[keyof typeof FunnelAppElementsAdvertisingAcceptLanguageEnum];
 /**
  * @export
  */

@@ -55,6 +55,13 @@ import {
     GenerationCostDtoToJSON,
     GenerationCostDtoToJSONTyped,
 } from './GenerationCostDto';
+import type { AdvertisingRecommendationDto } from './AdvertisingRecommendationDto';
+import {
+    AdvertisingRecommendationDtoFromJSON,
+    AdvertisingRecommendationDtoFromJSONTyped,
+    AdvertisingRecommendationDtoToJSON,
+    AdvertisingRecommendationDtoToJSONTyped,
+} from './AdvertisingRecommendationDto';
 import type { PeriodInfoDto } from './PeriodInfoDto';
 import {
     PeriodInfoDtoFromJSON,
@@ -123,6 +130,12 @@ export interface SummarizationResponseDto {
      * @memberof SummarizationResponseDto
      */
     automationRecommendations: Array<AutomationRecommendationDto>;
+    /**
+     *
+     * @type {Array<AdvertisingRecommendationDto>}
+     * @memberof SummarizationResponseDto
+     */
+    adRecommendations?: Array<AdvertisingRecommendationDto>;
     /**
      * ,
      * @type {AutomationAnalysisDto}
@@ -212,6 +225,7 @@ export function SummarizationResponseDtoFromJSONTyped(json: any, ignoreDiscrimin
         'importantDiscussions': ((json['important_discussions'] as Array<any>).map(ImportantDiscussionDtoFromJSON)),
         'agentRecommendations': ((json['agent_recommendations'] as Array<any>).map(AgentRecommendationDtoFromJSON)),
         'automationRecommendations': ((json['automation_recommendations'] as Array<any>).map(AutomationRecommendationDtoFromJSON)),
+        'adRecommendations': json['ad_recommendations'] == null ? undefined : ((json['ad_recommendations'] as Array<any>).map(AdvertisingRecommendationDtoFromJSON)),
         'automationAnalysis': AutomationAnalysisDtoFromJSON(json['automation_analysis']),
         'businessRecommendations': json['business_recommendations'],
         'generation': GenerationCostDtoFromJSON(json['generation']),
@@ -241,6 +255,7 @@ export function SummarizationResponseDtoToJSONTyped(value?: SummarizationRespons
         'important_discussions': ((value['importantDiscussions'] as Array<any>).map(ImportantDiscussionDtoToJSON)),
         'agent_recommendations': ((value['agentRecommendations'] as Array<any>).map(AgentRecommendationDtoToJSON)),
         'automation_recommendations': ((value['automationRecommendations'] as Array<any>).map(AutomationRecommendationDtoToJSON)),
+        'ad_recommendations': value['adRecommendations'] == null ? undefined : ((value['adRecommendations'] as Array<any>).map(AdvertisingRecommendationDtoToJSON)),
         'automation_analysis': AutomationAnalysisDtoToJSON(value['automationAnalysis']),
         'business_recommendations': value['businessRecommendations'],
         'generation': GenerationCostDtoToJSON(value['generation']),

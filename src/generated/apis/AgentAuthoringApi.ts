@@ -88,6 +88,11 @@ import {
     UpdateAgentVariableBindingsDtoToJSON,
 } from '../models/index';
 
+export interface AgentAuthoringDraftsRequest {
+    createAgentAuthoringDraftDto: CreateAgentAuthoringDraftDto;
+    acceptLanguage?: AgentAuthoringDraftsAcceptLanguageEnum;
+}
+
 export interface DraftPublishRequest {
     id: string;
     publishAgentAuthoringDraftDto: PublishAgentAuthoringDraftDto;
@@ -97,11 +102,6 @@ export interface DraftPublishRequest {
 export interface DraftSnapshotRequest {
     id: string;
     acceptLanguage?: DraftSnapshotAcceptLanguageEnum;
-}
-
-export interface DraftsRequest {
-    createAgentAuthoringDraftDto: CreateAgentAuthoringDraftDto;
-    acceptLanguage?: DraftsAcceptLanguageEnum;
 }
 
 export interface GetInstructionReferenceRequest {
@@ -231,6 +231,66 @@ export interface UpdateDraftWizardRequest {
 export class AgentAuthoringApi extends runtime.BaseAPI {
 
     /**
+     * . ; publishDraft. . , instruction, , markdown AgentInstructionReferences_resolve .
+     *
+     */
+    async agentAuthoringDraftsRaw(requestParameters: AgentAuthoringDraftsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentSettingsResponseDto>> {
+        if (requestParameters['createAgentAuthoringDraftDto'] == null) {
+            throw new runtime.RequiredError(
+                'createAgentAuthoringDraftDto',
+                'Required parameter "createAgentAuthoringDraftDto" was null or undefined when calling agentAuthoringDrafts().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
+        }
+
+        const response = await this.request({
+            path: `/api/agents/drafts`,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: CreateAgentAuthoringDraftDtoToJSON(requestParameters['createAgentAuthoringDraftDto']),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => AgentSettingsResponseDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * . ; publishDraft. . , instruction, , markdown AgentInstructionReferences_resolve .
+     *
+     */
+    async agentAuthoringDrafts(requestParameters: AgentAuthoringDraftsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentSettingsResponseDto> {
+        const response = await this.agentAuthoringDraftsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * . : . . conflict_fields , ; agents.draft_conflict . . ; . .
      *
      */
@@ -351,66 +411,6 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
      */
     async draftSnapshot(requestParameters: DraftSnapshotRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDraftSettingsResponseDto> {
         const response = await this.draftSnapshotRaw(requestParameters, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * . ; publishDraft. . , instruction, , markdown AgentInstructionReferences_resolve .
-     *
-     */
-    async draftsRaw(requestParameters: DraftsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentSettingsResponseDto>> {
-        if (requestParameters['createAgentAuthoringDraftDto'] == null) {
-            throw new runtime.RequiredError(
-                'createAgentAuthoringDraftDto',
-                'Required parameter "createAgentAuthoringDraftDto" was null or undefined when calling drafts().'
-            );
-        }
-
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-        if (requestParameters['acceptLanguage'] != null) {
-            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
-        const response = await this.request({
-            path: `/api/agents/drafts`,
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-            body: CreateAgentAuthoringDraftDtoToJSON(requestParameters['createAgentAuthoringDraftDto']),
-        }, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => AgentSettingsResponseDtoFromJSON(jsonValue));
-    }
-
-    /**
-     * . ; publishDraft. . , instruction, , markdown AgentInstructionReferences_resolve .
-     *
-     */
-    async drafts(requestParameters: DraftsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentSettingsResponseDto> {
-        const response = await this.draftsRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -1762,6 +1762,14 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
 /**
  * @export
  */
+export const AgentAuthoringDraftsAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+} as const;
+export type AgentAuthoringDraftsAcceptLanguageEnum = typeof AgentAuthoringDraftsAcceptLanguageEnum[keyof typeof AgentAuthoringDraftsAcceptLanguageEnum];
+/**
+ * @export
+ */
 export const DraftPublishAcceptLanguageEnum = {
     Ru: 'ru',
     En: 'en'
@@ -1775,14 +1783,6 @@ export const DraftSnapshotAcceptLanguageEnum = {
     En: 'en'
 } as const;
 export type DraftSnapshotAcceptLanguageEnum = typeof DraftSnapshotAcceptLanguageEnum[keyof typeof DraftSnapshotAcceptLanguageEnum];
-/**
- * @export
- */
-export const DraftsAcceptLanguageEnum = {
-    Ru: 'ru',
-    En: 'en'
-} as const;
-export type DraftsAcceptLanguageEnum = typeof DraftsAcceptLanguageEnum[keyof typeof DraftsAcceptLanguageEnum];
 /**
  * @export
  */

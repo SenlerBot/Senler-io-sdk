@@ -6,6 +6,7 @@ import { Configuration } from './generated/runtime';
   
   import { AccessApi } from './generated/apis/AccessApi';
 import { AccessInvitationsApi } from './generated/apis/AccessInvitationsApi';
+import { AdvertisingApi } from './generated/apis/AdvertisingApi';
 import { AgentAssignmentRulesApi } from './generated/apis/AgentAssignmentRulesApi';
 import { AgentAuthoringApi } from './generated/apis/AgentAuthoringApi';
 import { AgentInstalledAppToolsApi } from './generated/apis/AgentInstalledAppToolsApi';
@@ -110,6 +111,7 @@ import { TrafficMarksApi } from './generated/apis/TrafficMarksApi';
   
     readonly access: AccessApi;
   readonly accessInvitations: AccessInvitationsApi;
+  readonly advertising: AdvertisingApi;
   readonly agentAssignmentRules: AgentAssignmentRulesApi;
   readonly agentAuthoring: AgentAuthoringApi;
   readonly agentInstalledAppTools: AgentInstalledAppToolsApi;
@@ -232,6 +234,7 @@ import { TrafficMarksApi } from './generated/apis/TrafficMarksApi';
   
       this.access = new AccessApi(configuration);
     this.accessInvitations = new AccessInvitationsApi(configuration);
+    this.advertising = new AdvertisingApi(configuration);
     this.agentAssignmentRules = new AgentAssignmentRulesApi(configuration);
     this.agentAuthoring = new AgentAuthoringApi(configuration);
     this.agentInstalledAppTools = new AgentInstalledAppToolsApi(configuration);
