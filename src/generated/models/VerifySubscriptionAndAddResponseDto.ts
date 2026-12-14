@@ -32,7 +32,7 @@ export interface VerifySubscriptionAndAddResponseDto {
      * @type {LeadResponseDto}
      * @memberof VerifySubscriptionAndAddResponseDto
      */
-    lead: LeadResponseDto;
+    contact: LeadResponseDto;
     /**
      * (true) (false)
      * @type {boolean}
@@ -45,7 +45,7 @@ export interface VerifySubscriptionAndAddResponseDto {
  * Check if a given object implements the VerifySubscriptionAndAddResponseDto interface.
  */
 export function instanceOfVerifySubscriptionAndAddResponseDto(value: object): value is VerifySubscriptionAndAddResponseDto {
-    if (!('lead' in value) || value['lead'] === undefined) return false;
+    if (!('contact' in value) || value['contact'] === undefined) return false;
     if (!('isNew' in value) || value['isNew'] === undefined) return false;
     return true;
 }
@@ -60,7 +60,7 @@ export function VerifySubscriptionAndAddResponseDtoFromJSONTyped(json: any, igno
     }
     return {
 
-        'lead': LeadResponseDtoFromJSON(json['lead']),
+        'contact': LeadResponseDtoFromJSON(json['contact']),
         'isNew': json['is_new'],
     };
 }
@@ -76,7 +76,7 @@ export function VerifySubscriptionAndAddResponseDtoToJSONTyped(value?: VerifySub
 
     return {
 
-        'lead': LeadResponseDtoToJSON(value['lead']),
+        'contact': LeadResponseDtoToJSON(value['contact']),
         'is_new': value['isNew'],
     };
 }

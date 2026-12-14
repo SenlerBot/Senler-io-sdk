@@ -33,7 +33,7 @@ export interface AutomationVariableDestinationDto {
  */
 export declare const AutomationVariableDestinationDtoVariableScopeEnum: {
     readonly Run: "run";
-    readonly Lead: "lead";
+    readonly Contact: "contact";
     readonly Dialog: "dialog";
     readonly Project: "project";
 };

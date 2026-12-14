@@ -21,7 +21,7 @@ export interface VerifySubscriptionAndAddResponseDto {
      * @type {LeadResponseDto}
      * @memberof VerifySubscriptionAndAddResponseDto
      */
-    lead: LeadResponseDto;
+    contact: LeadResponseDto;
     /**
      * (true) (false)
      * @type {boolean}

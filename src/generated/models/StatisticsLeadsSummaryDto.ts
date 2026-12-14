@@ -32,42 +32,42 @@ export interface StatisticsLeadsSummaryDto {
      * @type {StatisticsMetricDeltaDto}
      * @memberof StatisticsLeadsSummaryDto
      */
-    newLeads: StatisticsMetricDeltaDto;
+    newContacts: StatisticsMetricDeltaDto;
     /**
      *
      * @type {StatisticsMetricDeltaDto}
      * @memberof StatisticsLeadsSummaryDto
      */
-    activeLeads: StatisticsMetricDeltaDto;
+    activeContacts: StatisticsMetricDeltaDto;
     /**
      * ,
      * @type {StatisticsMetricDeltaDto}
      * @memberof StatisticsLeadsSummaryDto
      */
-    leadSubscriptions: StatisticsMetricDeltaDto;
+    contactSubscriptions: StatisticsMetricDeltaDto;
     /**
      * ,
      * @type {StatisticsMetricDeltaDto}
      * @memberof StatisticsLeadsSummaryDto
      */
-    leadUnsubscriptions: StatisticsMetricDeltaDto;
+    contactUnsubscriptions: StatisticsMetricDeltaDto;
     /**
      * :
      * @type {StatisticsMetricDeltaDto}
      * @memberof StatisticsLeadsSummaryDto
      */
-    leadNetGrowth: StatisticsMetricDeltaDto;
+    contactNetGrowth: StatisticsMetricDeltaDto;
 }
 
 /**
  * Check if a given object implements the StatisticsLeadsSummaryDto interface.
  */
 export function instanceOfStatisticsLeadsSummaryDto(value: object): value is StatisticsLeadsSummaryDto {
-    if (!('newLeads' in value) || value['newLeads'] === undefined) return false;
-    if (!('activeLeads' in value) || value['activeLeads'] === undefined) return false;
-    if (!('leadSubscriptions' in value) || value['leadSubscriptions'] === undefined) return false;
-    if (!('leadUnsubscriptions' in value) || value['leadUnsubscriptions'] === undefined) return false;
-    if (!('leadNetGrowth' in value) || value['leadNetGrowth'] === undefined) return false;
+    if (!('newContacts' in value) || value['newContacts'] === undefined) return false;
+    if (!('activeContacts' in value) || value['activeContacts'] === undefined) return false;
+    if (!('contactSubscriptions' in value) || value['contactSubscriptions'] === undefined) return false;
+    if (!('contactUnsubscriptions' in value) || value['contactUnsubscriptions'] === undefined) return false;
+    if (!('contactNetGrowth' in value) || value['contactNetGrowth'] === undefined) return false;
     return true;
 }
 
@@ -81,11 +81,11 @@ export function StatisticsLeadsSummaryDtoFromJSONTyped(json: any, ignoreDiscrimi
     }
     return {
 
-        'newLeads': StatisticsMetricDeltaDtoFromJSON(json['new_leads']),
-        'activeLeads': StatisticsMetricDeltaDtoFromJSON(json['active_leads']),
-        'leadSubscriptions': StatisticsMetricDeltaDtoFromJSON(json['lead_subscriptions']),
-        'leadUnsubscriptions': StatisticsMetricDeltaDtoFromJSON(json['lead_unsubscriptions']),
-        'leadNetGrowth': StatisticsMetricDeltaDtoFromJSON(json['lead_net_growth']),
+        'newContacts': StatisticsMetricDeltaDtoFromJSON(json['new_contacts']),
+        'activeContacts': StatisticsMetricDeltaDtoFromJSON(json['active_contacts']),
+        'contactSubscriptions': StatisticsMetricDeltaDtoFromJSON(json['contact_subscriptions']),
+        'contactUnsubscriptions': StatisticsMetricDeltaDtoFromJSON(json['contact_unsubscriptions']),
+        'contactNetGrowth': StatisticsMetricDeltaDtoFromJSON(json['contact_net_growth']),
     };
 }
 
@@ -100,10 +100,10 @@ export function StatisticsLeadsSummaryDtoToJSONTyped(value?: StatisticsLeadsSumm
 
     return {
 
-        'new_leads': StatisticsMetricDeltaDtoToJSON(value['newLeads']),
-        'active_leads': StatisticsMetricDeltaDtoToJSON(value['activeLeads']),
-        'lead_subscriptions': StatisticsMetricDeltaDtoToJSON(value['leadSubscriptions']),
-        'lead_unsubscriptions': StatisticsMetricDeltaDtoToJSON(value['leadUnsubscriptions']),
-        'lead_net_growth': StatisticsMetricDeltaDtoToJSON(value['leadNetGrowth']),
+        'new_contacts': StatisticsMetricDeltaDtoToJSON(value['newContacts']),
+        'active_contacts': StatisticsMetricDeltaDtoToJSON(value['activeContacts']),
+        'contact_subscriptions': StatisticsMetricDeltaDtoToJSON(value['contactSubscriptions']),
+        'contact_unsubscriptions': StatisticsMetricDeltaDtoToJSON(value['contactUnsubscriptions']),
+        'contact_net_growth': StatisticsMetricDeltaDtoToJSON(value['contactNetGrowth']),
     };
 }

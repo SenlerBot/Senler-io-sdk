@@ -22,13 +22,13 @@ export interface TestAutomationRunDto {
      */
     triggerNodeId?: string;
     /**
-     * contextual-. lead_id, dialog_id. .
+     * ID , 24 . channel_id, .
      * @type {string}
      * @memberof TestAutomationRunDto
      */
-    leadId?: string | null;
+    contactId?: string;
     /**
-     * contextual-. lead_id channel_id, .
+     * contextual-. contact_id channel_id, .
      * @type {string}
      * @memberof TestAutomationRunDto
      */

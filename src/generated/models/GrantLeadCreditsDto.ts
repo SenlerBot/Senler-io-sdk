@@ -20,6 +20,12 @@ import { mapValues } from '../runtime';
  */
 export interface GrantLeadCreditsDto {
     /**
+     * . , .
+     * @type {string}
+     * @memberof GrantLeadCreditsDto
+     */
+    channelId?: string;
+    /**
      * ., ; 1 = 10000 ; : 12.5 = 125000
      * @type {number}
      * @memberof GrantLeadCreditsDto
@@ -74,6 +80,7 @@ export function GrantLeadCreditsDtoFromJSONTyped(json: any, ignoreDiscriminator:
     }
     return {
 
+        'channelId': json['channel_id'] == null ? undefined : json['channel_id'],
         'credits': json['credits'],
         'type': json['type'] == null ? undefined : json['type'],
         'reason': json['reason'] == null ? undefined : json['reason'],
@@ -92,6 +99,7 @@ export function GrantLeadCreditsDtoToJSONTyped(value?: GrantLeadCreditsDto | nul
 
     return {
 
+        'channel_id': value['channelId'],
         'credits': value['credits'],
         'type': value['type'],
         'reason': value['reason'],

@@ -37,6 +37,7 @@ function LeadsSegmentOperationPayloadDtoFromJSONTyped(json, ignoreDiscriminator)
         return json;
     }
     return {
+        'frozenAudience': json['frozen_audience'] == null ? undefined : json['frozen_audience'],
         'projectId': json['project_id'],
         'params': (0, LeadsSegmentOperationParamsDto_1.LeadsSegmentOperationParamsDtoFromJSON)(json['params']),
     };
@@ -49,6 +50,7 @@ function LeadsSegmentOperationPayloadDtoToJSONTyped(value, ignoreDiscriminator =
         return value;
     }
     return {
+        'frozen_audience': value['frozenAudience'],
         'project_id': value['projectId'],
         'params': (0, LeadsSegmentOperationParamsDto_1.LeadsSegmentOperationParamsDtoToJSON)(value['params']),
     };

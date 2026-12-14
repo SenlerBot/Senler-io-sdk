@@ -32,6 +32,8 @@ exports.AutomationTriggerTestConditionResponseDtoEventTypeEnum = {
     LikeAdded: 'like_added',
     LikeRemoved: 'like_removed',
     LeadBlacklisted: 'lead_blacklisted',
+    VkMessageAllow: 'vk_message_allow',
+    LandingFormSubmitted: 'landing_form_submitted',
     DialogClosed: 'dialog_closed',
     DialogOperatorAssigned: 'dialog_operator_assigned',
     DialogOperatorUnassigned: 'dialog_operator_unassigned',
@@ -46,8 +48,9 @@ exports.AutomationTriggerTestConditionResponseDtoEventTypeEnum = {
  * @export
  */
 exports.AutomationTriggerTestConditionResponseDtoMessageSenderEnum = {
+    ContactOrOperator: 'contact_or_operator',
     Any: 'any',
-    Lead: 'lead',
+    Contact: 'contact',
     Operator: 'operator',
     Agent: 'agent'
 };
@@ -57,6 +60,7 @@ exports.AutomationTriggerTestConditionResponseDtoMessageSenderEnum = {
 exports.AutomationTriggerTestConditionResponseDtoMessageMatchModeEnum = {
     Any: 'any',
     ContainsAny: 'contains_any',
+    Exact: 'exact',
     StartPayloadPrefix: 'start_payload_prefix',
     Empty: 'empty',
     Equals: 'equals',
@@ -84,7 +88,7 @@ exports.AutomationTriggerTestConditionResponseDtoRunReentryModeEnum = {
  */
 exports.AutomationTriggerTestConditionResponseDtoStartParameterVariableScopeEnum = {
     Run: 'run',
-    Lead: 'lead',
+    Contact: 'contact',
     Dialog: 'dialog',
     Project: 'project'
 };
@@ -93,7 +97,7 @@ exports.AutomationTriggerTestConditionResponseDtoStartParameterVariableScopeEnum
  */
 exports.AutomationTriggerTestConditionResponseDtoIncomingMessageVariableScopeEnum = {
     Run: 'run',
-    Lead: 'lead',
+    Contact: 'contact',
     Dialog: 'dialog',
     Project: 'project'
 };
@@ -102,7 +106,7 @@ exports.AutomationTriggerTestConditionResponseDtoIncomingMessageVariableScopeEnu
  */
 exports.AutomationTriggerTestConditionResponseDtoIncomingAttachmentsVariableScopeEnum = {
     Run: 'run',
-    Lead: 'lead',
+    Contact: 'contact',
     Dialog: 'dialog',
     Project: 'project'
 };

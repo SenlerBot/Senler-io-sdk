@@ -63,6 +63,12 @@ import {
  */
 export interface LeadResponseDto {
     /**
+     * ID , .
+     * @type {string}
+     * @memberof LeadResponseDto
+     */
+    contactId?: string;
+    /**
      * . .
      * @type {Array<LeadAnalyticsIdentifierDto>}
      * @memberof LeadResponseDto
@@ -92,12 +98,6 @@ export interface LeadResponseDto {
      * @memberof LeadResponseDto
      */
     city?: string | null;
-    /**
-     *
-     * @type {Array<string>}
-     * @memberof LeadResponseDto
-     */
-    labels?: Array<string>;
     /**
      *
      * @type {string}
@@ -241,13 +241,13 @@ export interface LeadResponseDto {
      * @type {string}
      * @memberof LeadResponseDto
      */
-    leadSource: LeadResponseDtoLeadSourceEnum;
+    contactSource: LeadResponseDtoContactSourceEnum;
     /**
      * : user = , group_chat = , channel = /
      * @type {string}
      * @memberof LeadResponseDto
      */
-    leadType: LeadResponseDtoLeadTypeEnum;
+    contactType: LeadResponseDtoContactTypeEnum;
     /**
      *
      * @type {string}
@@ -339,8 +339,9 @@ export type LeadResponseDtoChannelTypeEnum = typeof LeadResponseDtoChannelTypeEn
 /**
  * @export
  */
-export const LeadResponseDtoLeadSourceEnum = {
+export const LeadResponseDtoContactSourceEnum = {
     GroupJoin: 'group_join',
+    VkLeadForm: 'vk_lead_form',
     GroupLeave: 'group_leave',
     Message: 'message',
     MessageAllow: 'message_allow',
@@ -352,17 +353,17 @@ export const LeadResponseDtoLeadSourceEnum = {
     Manual: 'manual',
     Imported: 'imported'
 } as const;
-export type LeadResponseDtoLeadSourceEnum = typeof LeadResponseDtoLeadSourceEnum[keyof typeof LeadResponseDtoLeadSourceEnum];
+export type LeadResponseDtoContactSourceEnum = typeof LeadResponseDtoContactSourceEnum[keyof typeof LeadResponseDtoContactSourceEnum];
 
 /**
  * @export
  */
-export const LeadResponseDtoLeadTypeEnum = {
+export const LeadResponseDtoContactTypeEnum = {
     User: 'user',
     GroupChat: 'group_chat',
     Channel: 'channel'
 } as const;
-export type LeadResponseDtoLeadTypeEnum = typeof LeadResponseDtoLeadTypeEnum[keyof typeof LeadResponseDtoLeadTypeEnum];
+export type LeadResponseDtoContactTypeEnum = typeof LeadResponseDtoContactTypeEnum[keyof typeof LeadResponseDtoContactTypeEnum];
 
 
 /**
@@ -383,8 +384,8 @@ export function instanceOfLeadResponseDto(value: object): value is LeadResponseD
     if (!('isBlacklisted' in value) || value['isBlacklisted'] === undefined) return false;
     if (!('isProjectOperator' in value) || value['isProjectOperator'] === undefined) return false;
     if (!('isProjectMemberIdentity' in value) || value['isProjectMemberIdentity'] === undefined) return false;
-    if (!('leadSource' in value) || value['leadSource'] === undefined) return false;
-    if (!('leadType' in value) || value['leadType'] === undefined) return false;
+    if (!('contactSource' in value) || value['contactSource'] === undefined) return false;
+    if (!('contactType' in value) || value['contactType'] === undefined) return false;
     if (!('createdAt' in value) || value['createdAt'] === undefined) return false;
     if (!('updatedAt' in value) || value['updatedAt'] === undefined) return false;
     if (!('spaces' in value) || value['spaces'] === undefined) return false;
@@ -403,12 +404,12 @@ export function LeadResponseDtoFromJSONTyped(json: any, ignoreDiscriminator: boo
     }
     return {
 
+        'contactId': json['contact_id'] == null ? undefined : json['contact_id'],
         'analyticsIdentifiers': ((json['analytics_identifiers'] as Array<any>).map(LeadAnalyticsIdentifierDtoFromJSON)),
         'birthday': LeadBirthdayDateDtoFromJSON(json['birthday']),
         'birthdayMode': json['birthday_mode'],
         'birthdaySource': json['birthday_source'] == null ? undefined : json['birthday_source'],
         'city': json['city'] == null ? undefined : json['city'],
-        'labels': json['labels'] == null ? undefined : json['labels'],
         'country': json['country'] == null ? undefined : json['country'],
         'birthdayChannel': LeadBirthdayDateDtoFromJSON(json['birthday_channel']),
         'birthdayUpdatedAt': json['birthday_updated_at'] == null ? undefined : (new Date(json['birthday_updated_at'])),
@@ -432,8 +433,8 @@ export function LeadResponseDtoFromJSONTyped(json: any, ignoreDiscriminator: boo
         'isProjectMemberIdentity': json['is_project_member_identity'],
         'blacklistedAt': json['blacklisted_at'] == null ? undefined : (new Date(json['blacklisted_at'])),
         'blacklistReason': json['blacklist_reason'] == null ? undefined : json['blacklist_reason'],
-        'leadSource': json['lead_source'],
-        'leadType': json['lead_type'],
+        'contactSource': json['contact_source'],
+        'contactType': json['contact_type'],
         'languageCode': json['language_code'] == null ? undefined : json['language_code'],
         'createdAt': (new Date(json['created_at'])),
         'updatedAt': (new Date(json['updated_at'])),
@@ -456,11 +457,11 @@ export function LeadResponseDtoToJSONTyped(value?: Omit<LeadResponseDto, 'analyt
 
     return {
 
+        'contact_id': value['contactId'],
         'birthday': LeadBirthdayDateDtoToJSON(value['birthday']),
         'birthday_mode': value['birthdayMode'],
         'birthday_source': value['birthdaySource'],
         'city': value['city'],
-        'labels': value['labels'],
         'country': value['country'],
         'birthday_channel': LeadBirthdayDateDtoToJSON(value['birthdayChannel']),
         'birthday_updated_at': value['birthdayUpdatedAt'] == null ? undefined : ((value['birthdayUpdatedAt'] as any).toISOString()),
@@ -484,8 +485,8 @@ export function LeadResponseDtoToJSONTyped(value?: Omit<LeadResponseDto, 'analyt
         'is_project_member_identity': value['isProjectMemberIdentity'],
         'blacklisted_at': value['blacklistedAt'] == null ? undefined : ((value['blacklistedAt'] as any).toISOString()),
         'blacklist_reason': value['blacklistReason'],
-        'lead_source': value['leadSource'],
-        'lead_type': value['leadType'],
+        'contact_source': value['contactSource'],
+        'contact_type': value['contactType'],
         'language_code': value['languageCode'],
         'created_at': ((value['createdAt']).toISOString()),
         'updated_at': ((value['updatedAt']).toISOString()),

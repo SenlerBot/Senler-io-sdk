@@ -44,11 +44,11 @@ export interface ExportLeadsByDeliveryDto {
      */
     channelIds?: Array<string>;
     /**
-     * ID . ; , .
+     * ID , 24 . channel_id, . UUID channel_ids.
      * @type {string}
      * @memberof ExportLeadsByDeliveryDto
      */
-    leadId?: string;
+    contactId?: string;
     /**
      * . .
      * @type {string}
@@ -129,7 +129,7 @@ export function ExportLeadsByDeliveryDtoFromJSONTyped(json: any, ignoreDiscrimin
         'deliveryId': json['delivery_id'],
         'runId': json['run_id'],
         'channelIds': json['channel_ids'] == null ? undefined : json['channel_ids'],
-        'leadId': json['lead_id'] == null ? undefined : json['lead_id'],
+        'contactId': json['contact_id'] == null ? undefined : json['contact_id'],
         'result': json['result'] == null ? undefined : json['result'],
         'format': json['format'],
         'encoding': json['encoding'],
@@ -151,7 +151,7 @@ export function ExportLeadsByDeliveryDtoToJSONTyped(value?: ExportLeadsByDeliver
         'delivery_id': value['deliveryId'],
         'run_id': value['runId'],
         'channel_ids': value['channelIds'],
-        'lead_id': value['leadId'],
+        'contact_id': value['contactId'],
         'result': value['result'],
         'format': value['format'],
         'encoding': value['encoding'],

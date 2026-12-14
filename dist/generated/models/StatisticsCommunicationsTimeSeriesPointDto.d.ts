@@ -32,7 +32,7 @@ export interface StatisticsCommunicationsTimeSeriesPointDto {
      * @type {number}
      * @memberof StatisticsCommunicationsTimeSeriesPointDto
      */
-    leadMessages: number;
+    contactMessages: number;
     /**
      * , AI-, ; AI-
      * @type {number}

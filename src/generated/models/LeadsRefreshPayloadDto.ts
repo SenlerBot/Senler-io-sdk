@@ -20,6 +20,12 @@ import { mapValues } from '../runtime';
  */
 export interface LeadsRefreshPayloadDto {
     /**
+     * .
+     * @type {boolean}
+     * @memberof LeadsRefreshPayloadDto
+     */
+    frozenAudience?: boolean;
+    /**
      * ID
      * @type {string}
      * @memberof LeadsRefreshPayloadDto
@@ -45,6 +51,7 @@ export function LeadsRefreshPayloadDtoFromJSONTyped(json: any, ignoreDiscriminat
     }
     return {
 
+        'frozenAudience': json['frozen_audience'] == null ? undefined : json['frozen_audience'],
         'projectId': json['project_id'],
     };
 }
@@ -60,6 +67,7 @@ export function LeadsRefreshPayloadDtoToJSONTyped(value?: LeadsRefreshPayloadDto
 
     return {
 
+        'frozen_audience': value['frozenAudience'],
         'project_id': value['projectId'],
     };
 }

@@ -46,7 +46,7 @@ exports.WidgetEventListItemDtoActionTypeEnum = {
 exports.WidgetEventListItemDtoTargetTypeEnum = {
     Message: 'message',
     Interaction: 'interaction',
-    Lead: 'lead',
+    Contact: 'contact',
     Segment: 'segment',
     Dialog: 'dialog',
     Chat: 'chat',
@@ -59,7 +59,8 @@ exports.WidgetEventListItemDtoTargetTypeEnum = {
     Control: 'control',
     Typing: 'typing',
     Ai: 'ai',
-    Billing: 'billing'
+    Billing: 'billing',
+    Lead: 'lead'
 };
 /**
  * Check if a given object implements the WidgetEventListItemDto interface.

@@ -29,7 +29,7 @@ export interface AutomationGroupedConditionDto {
      */
     name: string;
     /**
-     * : condition.variable, condition.date_time, condition.segment, condition.funnel_stage, condition.automation, condition.agent, condition.operator_assignment, condition.channel_type, condition.table_row.
+     * : condition.variable, condition.date_time, condition.segment, condition.funnel_stage, condition.automation, condition.agent, condition.operator_assignment, condition.channel_type, condition.contact_channel_state, condition.table_row.
      * @type {string}
      * @memberof AutomationGroupedConditionDto
      */
@@ -53,6 +53,7 @@ export declare const AutomationGroupedConditionDtoTypeEnum: {
     readonly ConditionAgent: "condition.agent";
     readonly ConditionOperatorAssignment: "condition.operator_assignment";
     readonly ConditionChannelType: "condition.channel_type";
+    readonly ConditionContactChannelState: "condition.contact_channel_state";
     readonly ConditionTableRow: "condition.table_row";
 };
 export type AutomationGroupedConditionDtoTypeEnum = typeof AutomationGroupedConditionDtoTypeEnum[keyof typeof AutomationGroupedConditionDtoTypeEnum];

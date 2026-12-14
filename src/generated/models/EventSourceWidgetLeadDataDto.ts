@@ -58,7 +58,7 @@ export interface EventSourceWidgetLeadDataDto {
      * @type {string}
      * @memberof EventSourceWidgetLeadDataDto
      */
-    leadId: string;
+    contactId?: string;
     /**
      * ID
      * @type {string}
@@ -100,7 +100,6 @@ export type EventSourceWidgetLeadDataDtoCustomActionsLanguageEnum = typeof Event
  * Check if a given object implements the EventSourceWidgetLeadDataDto interface.
  */
 export function instanceOfEventSourceWidgetLeadDataDto(value: object): value is EventSourceWidgetLeadDataDto {
-    if (!('leadId' in value) || value['leadId'] === undefined) return false;
     return true;
 }
 
@@ -116,7 +115,7 @@ export function EventSourceWidgetLeadDataDtoFromJSONTyped(json: any, ignoreDiscr
 
         'builtInUi': json['built_in_ui'] == null ? undefined : json['built_in_ui'],
         'request': json['request'] == null ? undefined : WidgetRequestContextDtoFromJSON(json['request']),
-        'leadId': json['lead_id'],
+        'contactId': json['contact_id'] == null ? undefined : json['contact_id'],
         'userId': json['user_id'] == null ? undefined : json['user_id'],
         'contextItems': json['context_items'] == null ? undefined : ((json['context_items'] as Array<any>).map(EventSourceWidgetContextItemDtoFromJSON)),
         'customActions': json['custom_actions'] == null ? undefined : ((json['custom_actions'] as Array<any>).map(WidgetCustomActionCapabilityDtoFromJSON)),
@@ -137,7 +136,7 @@ export function EventSourceWidgetLeadDataDtoToJSONTyped(value?: EventSourceWidge
 
         'built_in_ui': value['builtInUi'],
         'request': WidgetRequestContextDtoToJSON(value['request']),
-        'lead_id': value['leadId'],
+        'contact_id': value['contactId'],
         'user_id': value['userId'],
         'context_items': value['contextItems'] == null ? undefined : ((value['contextItems'] as Array<any>).map(EventSourceWidgetContextItemDtoToJSON)),
         'custom_actions': value['customActions'] == null ? undefined : ((value['customActions'] as Array<any>).map(WidgetCustomActionCapabilityDtoToJSON)),

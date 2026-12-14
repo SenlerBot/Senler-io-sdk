@@ -58,9 +58,9 @@ exports.DeliveryLeadDtoDeliveryStatusEnum = {
 function instanceOfDeliveryLeadDto(value) {
     if (!('id' in value) || value['id'] === undefined)
         return false;
-    if (!('leadId' in value) || value['leadId'] === undefined)
+    if (!('contactId' in value) || value['contactId'] === undefined)
         return false;
-    if (!('lead' in value) || value['lead'] === undefined)
+    if (!('contact' in value) || value['contact'] === undefined)
         return false;
     if (!('channelId' in value) || value['channelId'] === undefined)
         return false;
@@ -97,8 +97,8 @@ function DeliveryLeadDtoFromJSONTyped(json, ignoreDiscriminator) {
     }
     return {
         'id': json['id'],
-        'leadId': json['lead_id'],
-        'lead': (0, LeadResponseDto_1.LeadResponseDtoFromJSON)(json['lead']),
+        'contactId': json['contact_id'],
+        'contact': (0, LeadResponseDto_1.LeadResponseDtoFromJSON)(json['contact']),
         'channelId': json['channel_id'],
         'channelType': json['channel_type'],
         'externalUserId': json['external_user_id'],
@@ -122,8 +122,8 @@ function DeliveryLeadDtoToJSONTyped(value, ignoreDiscriminator = false) {
     }
     return {
         'id': value['id'],
-        'lead_id': value['leadId'],
-        'lead': (0, LeadResponseDto_1.LeadResponseDtoToJSON)(value['lead']),
+        'contact_id': value['contactId'],
+        'contact': (0, LeadResponseDto_1.LeadResponseDtoToJSON)(value['contact']),
         'channel_id': value['channelId'],
         'channel_type': value['channelType'],
         'external_user_id': value['externalUserId'],

@@ -19,6 +19,54 @@ import type { AutomationTableResultFieldDto } from './AutomationTableResultField
  */
 export interface AutomationBooleanConditionConfigDto {
     /**
+     * . ID . .
+     * @type {string}
+     * @memberof AutomationBooleanConditionConfigDto
+     */
+    targetContactId?: string;
+    /**
+     * ID .
+     * @type {string}
+     * @memberof AutomationBooleanConditionConfigDto
+     */
+    targetContactVariableScope?: AutomationBooleanConditionConfigDtoTargetContactVariableScopeEnum;
+    /**
+     * ID . .
+     * @type {string}
+     * @memberof AutomationBooleanConditionConfigDto
+     */
+    targetContactVariableName?: string;
+    /**
+     * . ID . .
+     * @type {string}
+     * @memberof AutomationBooleanConditionConfigDto
+     */
+    targetDialogId?: string;
+    /**
+     * ID .
+     * @type {string}
+     * @memberof AutomationBooleanConditionConfigDto
+     */
+    targetDialogVariableScope?: AutomationBooleanConditionConfigDtoTargetDialogVariableScopeEnum;
+    /**
+     * ID . .
+     * @type {string}
+     * @memberof AutomationBooleanConditionConfigDto
+     */
+    targetDialogVariableName?: string;
+    /**
+     * UUID .
+     * @type {string}
+     * @memberof AutomationBooleanConditionConfigDto
+     */
+    contactChannelVariableScope?: AutomationBooleanConditionConfigDtoContactChannelVariableScopeEnum;
+    /**
+     * UUID . .
+     * @type {string}
+     * @memberof AutomationBooleanConditionConfigDto
+     */
+    contactChannelVariableName?: string;
+    /**
      * Mongo ID .
      * @type {string}
      * @memberof AutomationBooleanConditionConfigDto
@@ -78,6 +126,18 @@ export interface AutomationBooleanConditionConfigDto {
      * @memberof AutomationBooleanConditionConfigDto
      */
     channelTypes?: Array<AutomationBooleanConditionConfigDtoChannelTypesEnum>;
+    /**
+     * , .
+     * @type {string}
+     * @memberof AutomationBooleanConditionConfigDto
+     */
+    contactChannelState?: AutomationBooleanConditionConfigDtoContactChannelStateEnum;
+    /**
+     * .
+     * @type {string}
+     * @memberof AutomationBooleanConditionConfigDto
+     */
+    contactChannelId?: string;
     /**
      * UUID .
      * @type {string}
@@ -229,7 +289,7 @@ export interface AutomationBooleanConditionConfigDto {
      */
     variableValueType?: AutomationBooleanConditionConfigDtoVariableValueTypeEnum;
     /**
-     * . convert , {{project.catalog}}. (mixed type)
+     * . matches_format number, phone, email, url, date time. convert , {{project.catalog}}. (mixed type)
      * @type {{ [key: string]: any; }}
      * @memberof AutomationBooleanConditionConfigDto
      */
@@ -249,6 +309,36 @@ export interface AutomationBooleanConditionConfigDto {
      */
     variableDurationUnit?: AutomationBooleanConditionConfigDtoVariableDurationUnitEnum;
 }
+/**
+ * @export
+ */
+export declare const AutomationBooleanConditionConfigDtoTargetContactVariableScopeEnum: {
+    readonly Run: "run";
+    readonly Contact: "contact";
+    readonly Dialog: "dialog";
+    readonly Project: "project";
+};
+export type AutomationBooleanConditionConfigDtoTargetContactVariableScopeEnum = typeof AutomationBooleanConditionConfigDtoTargetContactVariableScopeEnum[keyof typeof AutomationBooleanConditionConfigDtoTargetContactVariableScopeEnum];
+/**
+ * @export
+ */
+export declare const AutomationBooleanConditionConfigDtoTargetDialogVariableScopeEnum: {
+    readonly Run: "run";
+    readonly Contact: "contact";
+    readonly Dialog: "dialog";
+    readonly Project: "project";
+};
+export type AutomationBooleanConditionConfigDtoTargetDialogVariableScopeEnum = typeof AutomationBooleanConditionConfigDtoTargetDialogVariableScopeEnum[keyof typeof AutomationBooleanConditionConfigDtoTargetDialogVariableScopeEnum];
+/**
+ * @export
+ */
+export declare const AutomationBooleanConditionConfigDtoContactChannelVariableScopeEnum: {
+    readonly Run: "run";
+    readonly Contact: "contact";
+    readonly Dialog: "dialog";
+    readonly Project: "project";
+};
+export type AutomationBooleanConditionConfigDtoContactChannelVariableScopeEnum = typeof AutomationBooleanConditionConfigDtoContactChannelVariableScopeEnum[keyof typeof AutomationBooleanConditionConfigDtoContactChannelVariableScopeEnum];
 /**
  * @export
  */
@@ -285,6 +375,16 @@ export type AutomationBooleanConditionConfigDtoChannelTypesEnum = typeof Automat
 /**
  * @export
  */
+export declare const AutomationBooleanConditionConfigDtoContactChannelStateEnum: {
+    readonly Subscribed: "subscribed";
+    readonly Unsubscribed: "unsubscribed";
+    readonly Blocked: "blocked";
+    readonly Blacklisted: "blacklisted";
+};
+export type AutomationBooleanConditionConfigDtoContactChannelStateEnum = typeof AutomationBooleanConditionConfigDtoContactChannelStateEnum[keyof typeof AutomationBooleanConditionConfigDtoContactChannelStateEnum];
+/**
+ * @export
+ */
 export declare const AutomationBooleanConditionConfigDtoTableStructureModeEnum: {
     readonly FirstRow: "first_row";
     readonly Custom: "custom";
@@ -312,7 +412,7 @@ export type AutomationBooleanConditionConfigDtoTableFirstRowSaveModeEnum = typeo
  */
 export declare const AutomationBooleanConditionConfigDtoTableResultVariableScopeEnum: {
     readonly Run: "run";
-    readonly Lead: "lead";
+    readonly Contact: "contact";
     readonly Dialog: "dialog";
     readonly Project: "project";
 };
@@ -333,7 +433,7 @@ export type AutomationBooleanConditionConfigDtoDateTimeConditionEnum = typeof Au
  */
 export declare const AutomationBooleanConditionConfigDtoVariableScopeEnum: {
     readonly Run: "run";
-    readonly Lead: "lead";
+    readonly Contact: "contact";
     readonly Dialog: "dialog";
     readonly Project: "project";
 };
@@ -392,6 +492,7 @@ export declare const AutomationBooleanConditionConfigDtoVariableOperatorEnum: {
     readonly Before: "before";
     readonly After: "after";
     readonly Contains: "contains";
+    readonly MatchesFormat: "matches_format";
     readonly HasAttachments: "has_attachments";
     readonly NoAttachments: "no_attachments";
     readonly AttachmentType: "attachment_type";

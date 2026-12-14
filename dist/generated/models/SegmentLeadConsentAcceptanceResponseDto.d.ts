@@ -28,11 +28,11 @@ export interface SegmentLeadConsentAcceptanceResponseDto {
      */
     projectId: string;
     /**
-     * ID .
+     * ID , .
      * @type {string}
      * @memberof SegmentLeadConsentAcceptanceResponseDto
      */
-    leadId: string;
+    contactId?: string;
     /**
      * ID .
      * @type {string}

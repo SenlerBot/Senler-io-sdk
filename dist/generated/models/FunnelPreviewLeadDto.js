@@ -23,7 +23,7 @@ const FunnelPreviewLeadDetailsDto_1 = require("./FunnelPreviewLeadDetailsDto");
  * Check if a given object implements the FunnelPreviewLeadDto interface.
  */
 function instanceOfFunnelPreviewLeadDto(value) {
-    if (!('leadId' in value) || value['leadId'] === undefined)
+    if (!('contactId' in value) || value['contactId'] === undefined)
         return false;
     if (!('expectedStageId' in value) || value['expectedStageId'] === undefined)
         return false;
@@ -31,7 +31,7 @@ function instanceOfFunnelPreviewLeadDto(value) {
         return false;
     if (!('expectedRevision' in value) || value['expectedRevision'] === undefined)
         return false;
-    if (!('lead' in value) || value['lead'] === undefined)
+    if (!('contact' in value) || value['contact'] === undefined)
         return false;
     return true;
 }
@@ -43,13 +43,13 @@ function FunnelPreviewLeadDtoFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'leadId': json['lead_id'],
+        'contactId': json['contact_id'],
         'expectedStageId': json['expected_stage_id'],
         'expectedTransitionId': json['expected_transition_id'],
         'expectedRevision': json['expected_revision'],
         'expectedParticipationRevision': json['expected_participation_revision'] == null ? undefined : json['expected_participation_revision'],
         'markerIds': json['marker_ids'] == null ? undefined : json['marker_ids'],
-        'lead': (0, FunnelPreviewLeadDetailsDto_1.FunnelPreviewLeadDetailsDtoFromJSON)(json['lead']),
+        'contact': (0, FunnelPreviewLeadDetailsDto_1.FunnelPreviewLeadDetailsDtoFromJSON)(json['contact']),
     };
 }
 function FunnelPreviewLeadDtoToJSON(json) {
@@ -60,12 +60,12 @@ function FunnelPreviewLeadDtoToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'lead_id': value['leadId'],
+        'contact_id': value['contactId'],
         'expected_stage_id': value['expectedStageId'],
         'expected_transition_id': value['expectedTransitionId'],
         'expected_revision': value['expectedRevision'],
         'expected_participation_revision': value['expectedParticipationRevision'],
         'marker_ids': value['markerIds'],
-        'lead': (0, FunnelPreviewLeadDetailsDto_1.FunnelPreviewLeadDetailsDtoToJSON)(value['lead']),
+        'contact': (0, FunnelPreviewLeadDetailsDto_1.FunnelPreviewLeadDetailsDtoToJSON)(value['contact']),
     };
 }

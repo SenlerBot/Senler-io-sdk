@@ -138,12 +138,12 @@ export declare class AppVersionsApi extends runtime.BaseAPI {
      */
     versions(requestParameters: VersionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVersionResponseDto>;
     /**
-     * .
+     * . , . .
      *
      */
     versionsPublishRaw(requestParameters: VersionsPublishRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppVersionResponseDto>>;
     /**
-     * .
+     * . , . .
      *
      */
     versionsPublish(requestParameters: VersionsPublishRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVersionResponseDto>;

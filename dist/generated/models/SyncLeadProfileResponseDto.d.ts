@@ -21,7 +21,7 @@ export interface SyncLeadProfileResponseDto {
      * @type {LeadResponseDto}
      * @memberof SyncLeadProfileResponseDto
      */
-    lead: LeadResponseDto;
+    contact: LeadResponseDto;
     /**
      *
      * @type {Array<string>}

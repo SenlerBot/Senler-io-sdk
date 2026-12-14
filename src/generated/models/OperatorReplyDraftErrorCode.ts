@@ -21,6 +21,7 @@ export const OperatorReplyDraftErrorCode = {
     DialogsOperatorReplyDraftDialogProjectMissing: 'dialogs.operator_reply_draft.dialog_project_missing',
     DialogsOperatorReplyDraftAgentNotAssigned: 'dialogs.operator_reply_draft.agent_not_assigned',
     DialogsOperatorReplyDraftModelIdMissing: 'dialogs.operator_reply_draft.model_id_missing',
+    AiModelUnavailable: 'ai.model_unavailable',
     DialogsOperatorReplyDraftEmptyResponse: 'dialogs.operator_reply_draft.empty_response',
     DialogsOperatorReplyDraftSourceEventInvalid: 'dialogs.operator_reply_draft.source_event_invalid'
 } as const;

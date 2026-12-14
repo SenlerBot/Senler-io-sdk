@@ -30,8 +30,8 @@ exports.StatisticsLeadSubscriptionEventDtoEventTypeEnum = {
  * @export
  */
 exports.StatisticsLeadSubscriptionEventDtoActionTypeEnum = {
-    LeadSubscribed: 'lead_subscribed',
-    LeadUnsubscribed: 'lead_unsubscribed'
+    ContactSubscribed: 'contact_subscribed',
+    ContactUnsubscribed: 'contact_unsubscribed'
 };
 /**
  * @export
@@ -64,7 +64,7 @@ function instanceOfStatisticsLeadSubscriptionEventDto(value) {
         return false;
     if (!('actionType' in value) || value['actionType'] === undefined)
         return false;
-    if (!('leadId' in value) || value['leadId'] === undefined)
+    if (!('contactId' in value) || value['contactId'] === undefined)
         return false;
     if (!('channelId' in value) || value['channelId'] === undefined)
         return false;
@@ -82,11 +82,11 @@ function StatisticsLeadSubscriptionEventDtoFromJSONTyped(json, ignoreDiscriminat
         'timestamp': (new Date(json['timestamp'])),
         'eventType': json['event_type'],
         'actionType': json['action_type'],
-        'leadId': json['lead_id'],
+        'contactId': json['contact_id'],
         'channelId': json['channel_id'],
         'platformType': json['platform_type'] == null ? undefined : json['platform_type'],
         'externalUserId': json['external_user_id'] == null ? undefined : json['external_user_id'],
-        'leadName': json['lead_name'] == null ? undefined : json['lead_name'],
+        'contactName': json['contact_name'] == null ? undefined : json['contact_name'],
         'username': json['username'] == null ? undefined : json['username'],
         'avatarUrl': json['avatar_url'] == null ? undefined : json['avatar_url'],
         'source': json['source'] == null ? undefined : json['source'],
@@ -104,11 +104,11 @@ function StatisticsLeadSubscriptionEventDtoToJSONTyped(value, ignoreDiscriminato
         'timestamp': ((value['timestamp']).toISOString()),
         'event_type': value['eventType'],
         'action_type': value['actionType'],
-        'lead_id': value['leadId'],
+        'contact_id': value['contactId'],
         'channel_id': value['channelId'],
         'platform_type': value['platformType'],
         'external_user_id': value['externalUserId'],
-        'lead_name': value['leadName'],
+        'contact_name': value['contactName'],
         'username': value['username'],
         'avatar_url': value['avatarUrl'],
         'source': value['source'],

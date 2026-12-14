@@ -13,7 +13,7 @@
  * Do not edit the class manually.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.FunnelPreviewLeadDetailsDtoLeadSourceEnum = exports.FunnelPreviewLeadDetailsDtoChannelTypeEnum = void 0;
+exports.FunnelPreviewLeadDetailsDtoContactSourceEnum = exports.FunnelPreviewLeadDetailsDtoChannelTypeEnum = void 0;
 exports.instanceOfFunnelPreviewLeadDetailsDto = instanceOfFunnelPreviewLeadDetailsDto;
 exports.FunnelPreviewLeadDetailsDtoFromJSON = FunnelPreviewLeadDetailsDtoFromJSON;
 exports.FunnelPreviewLeadDetailsDtoFromJSONTyped = FunnelPreviewLeadDetailsDtoFromJSONTyped;
@@ -38,8 +38,9 @@ exports.FunnelPreviewLeadDetailsDtoChannelTypeEnum = {
 /**
  * @export
  */
-exports.FunnelPreviewLeadDetailsDtoLeadSourceEnum = {
+exports.FunnelPreviewLeadDetailsDtoContactSourceEnum = {
     GroupJoin: 'group_join',
+    VkLeadForm: 'vk_lead_form',
     GroupLeave: 'group_leave',
     Message: 'message',
     MessageAllow: 'message_allow',
@@ -67,7 +68,7 @@ function instanceOfFunnelPreviewLeadDetailsDto(value) {
         return false;
     if (!('isBlacklisted' in value) || value['isBlacklisted'] === undefined)
         return false;
-    if (!('leadSource' in value) || value['leadSource'] === undefined)
+    if (!('contactSource' in value) || value['contactSource'] === undefined)
         return false;
     if (!('createdAt' in value) || value['createdAt'] === undefined)
         return false;
@@ -92,7 +93,7 @@ function FunnelPreviewLeadDetailsDtoFromJSONTyped(json, ignoreDiscriminator) {
         'isSubscribed': json['is_subscribed'],
         'isBlacklisted': json['is_blacklisted'],
         'blacklistReason': json['blacklist_reason'] == null ? undefined : json['blacklist_reason'],
-        'leadSource': json['lead_source'],
+        'contactSource': json['contact_source'],
         'createdAt': (new Date(json['created_at'])),
     };
 }
@@ -115,7 +116,7 @@ function FunnelPreviewLeadDetailsDtoToJSONTyped(value, ignoreDiscriminator = fal
         'is_subscribed': value['isSubscribed'],
         'is_blacklisted': value['isBlacklisted'],
         'blacklist_reason': value['blacklistReason'],
-        'lead_source': value['leadSource'],
+        'contact_source': value['contactSource'],
         'created_at': ((value['createdAt']).toISOString()),
     };
 }

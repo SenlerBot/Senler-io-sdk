@@ -21,7 +21,7 @@ export interface FunnelPreviewLeadDto {
      * @type {string}
      * @memberof FunnelPreviewLeadDto
      */
-    leadId: string;
+    contactId: string;
     /**
      * , ; null,
      * @type {string}
@@ -41,7 +41,7 @@ export interface FunnelPreviewLeadDto {
      */
     expectedRevision: number;
     /**
-     * preview-leads; null, . expected_revision
+     * preview-contacts; null, . expected_revision
      * @type {number}
      * @memberof FunnelPreviewLeadDto
      */
@@ -57,7 +57,7 @@ export interface FunnelPreviewLeadDto {
      * @type {FunnelPreviewLeadDetailsDto}
      * @memberof FunnelPreviewLeadDto
      */
-    lead: FunnelPreviewLeadDetailsDto;
+    contact: FunnelPreviewLeadDetailsDto;
 }
 /**
  * Check if a given object implements the FunnelPreviewLeadDto interface.

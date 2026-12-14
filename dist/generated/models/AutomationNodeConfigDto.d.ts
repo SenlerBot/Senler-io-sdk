@@ -10,28 +10,29 @@
  * Do not edit the class manually.
  */
 import type { AutomationCallResultDto } from './AutomationCallResultDto';
-import type { AutomationBookingLeadFilter } from './AutomationBookingLeadFilter';
 import type { AutomationHttpConfigDto } from './AutomationHttpConfigDto';
-import type { AutomationLeadContactDto } from './AutomationLeadContactDto';
-import type { AutomationMessageAttachmentDto } from './AutomationMessageAttachmentDto';
 import type { AutomationAgentBranchDto } from './AutomationAgentBranchDto';
 import type { AutomationTableOutputDto } from './AutomationTableOutputDto';
 import type { AutomationRunVariableBindingDto } from './AutomationRunVariableBindingDto';
-import type { AutomationAppStepBranchSnapshotDto } from './AutomationAppStepBranchSnapshotDto';
 import type { AutomationAppStepFieldSnapshotDto } from './AutomationAppStepFieldSnapshotDto';
-import type { AutomationMessageButtonDto } from './AutomationMessageButtonDto';
 import type { AutomationTableResultFieldDto } from './AutomationTableResultFieldDto';
 import type { AutomationRandomBranchDto } from './AutomationRandomBranchDto';
 import type { AutomationVariableConversionDto } from './AutomationVariableConversionDto';
-import type { AutomationPaymentSourceDto } from './AutomationPaymentSourceDto';
+import type { AutomationVkGalleryCardDto } from './AutomationVkGalleryCardDto';
+import type { AutomationBookingContactFilter } from './AutomationBookingContactFilter';
 import type { AutomationPollOptionDto } from './AutomationPollOptionDto';
+import type { AutomationMessageContactDto } from './AutomationMessageContactDto';
 import type { AutomationVariableDestinationDto } from './AutomationVariableDestinationDto';
 import type { AutomationTableWriteDto } from './AutomationTableWriteDto';
-import type { AutomationGroupedConditionDto } from './AutomationGroupedConditionDto';
 import type { AutomationTelegramWidgetConfigDto } from './AutomationTelegramWidgetConfigDto';
-import type { AutomationTableFilterDto } from './AutomationTableFilterDto';
 import type { AutomationBookingInputsDto } from './AutomationBookingInputsDto';
 import type { AutomationBookingOperation } from './AutomationBookingOperation';
+import type { AutomationMessageAttachmentDto } from './AutomationMessageAttachmentDto';
+import type { AutomationAppStepBranchSnapshotDto } from './AutomationAppStepBranchSnapshotDto';
+import type { AutomationMessageButtonDto } from './AutomationMessageButtonDto';
+import type { AutomationPaymentSourceDto } from './AutomationPaymentSourceDto';
+import type { AutomationGroupedConditionDto } from './AutomationGroupedConditionDto';
+import type { AutomationTableFilterDto } from './AutomationTableFilterDto';
 import type { AutomationCallParameterDto } from './AutomationCallParameterDto';
 /**
  * AutomationNodeConfigDto.
@@ -39,6 +40,54 @@ import type { AutomationCallParameterDto } from './AutomationCallParameterDto';
  * @interface AutomationNodeConfigDto
  */
 export interface AutomationNodeConfigDto {
+    /**
+     * . ID . .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    targetContactId?: string;
+    /**
+     * ID .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    targetContactVariableScope?: AutomationNodeConfigDtoTargetContactVariableScopeEnum;
+    /**
+     * ID . .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    targetContactVariableName?: string;
+    /**
+     * . ID . .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    targetDialogId?: string;
+    /**
+     * ID .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    targetDialogVariableScope?: AutomationNodeConfigDtoTargetDialogVariableScopeEnum;
+    /**
+     * ID . .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    targetDialogVariableName?: string;
+    /**
+     * UUID .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    contactChannelVariableScope?: AutomationNodeConfigDtoContactChannelVariableScopeEnum;
+    /**
+     * UUID . .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    contactChannelVariableName?: string;
     /**
      * Mongo ID .
      * @type {string}
@@ -99,6 +148,18 @@ export interface AutomationNodeConfigDto {
      * @memberof AutomationNodeConfigDto
      */
     channelTypes?: Array<AutomationNodeConfigDtoChannelTypesEnum>;
+    /**
+     * , .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    contactChannelState?: AutomationNodeConfigDtoContactChannelStateEnum;
+    /**
+     * .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    contactChannelId?: string;
     /**
      * UUID .
      * @type {string}
@@ -250,7 +311,7 @@ export interface AutomationNodeConfigDto {
      */
     variableValueType?: AutomationNodeConfigDtoVariableValueTypeEnum;
     /**
-     * . convert , {{project.catalog}}. (mixed type)
+     * . matches_format number, phone, email, url, date time. convert , {{project.catalog}}. (mixed type)
      * @type {{ [key: string]: any; }}
      * @memberof AutomationNodeConfigDto
      */
@@ -269,6 +330,78 @@ export interface AutomationNodeConfigDto {
      * @memberof AutomationNodeConfigDto
      */
     variableDurationUnit?: AutomationNodeConfigDtoVariableDurationUnitEnum;
+    /**
+     * . true . .
+     * @type {boolean}
+     * @memberof AutomationNodeConfigDto
+     */
+    targetCurrentContact?: boolean;
+    /**
+     * .
+     * @type {boolean}
+     * @memberof AutomationNodeConfigDto
+     */
+    contactCurrentChannel?: boolean;
+    /**
+     * , .
+     * @type {number}
+     * @memberof AutomationNodeConfigDto
+     */
+    replyTimeoutSeconds?: number;
+    /**
+     * .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    requestButtonText?: string;
+    /**
+     * .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    resultVariableScope?: AutomationNodeConfigDtoResultVariableScopeEnum;
+    /**
+     * .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    phoneVariableName?: string;
+    /**
+     * .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    latitudeVariableName?: string;
+    /**
+     * .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    longitudeVariableName?: string;
+    /**
+     * , .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    activityKind?: AutomationNodeConfigDtoActivityKindEnum;
+    /**
+     * ID Telegram-.
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    noticeMessageNodeId?: string;
+    /**
+     * ID .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    noticeButtonId?: string;
+    /**
+     * .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    noticeText?: string;
     /**
      * .
      * @type {AutomationVariableConversionDto}
@@ -372,6 +505,12 @@ export interface AutomationNodeConfigDto {
      */
     bookingInputs?: AutomationBookingInputsDto;
     /**
+     * ID
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    stopRunId?: string;
+    /**
      * -
      * @type {string}
      * @memberof AutomationNodeConfigDto
@@ -396,11 +535,11 @@ export interface AutomationNodeConfigDto {
      */
     bookingServiceIds?: Array<string>;
     /**
-     * : all , with_lead , without_lead . .
-     * @type {AutomationBookingLeadFilter}
+     * . (all). with_contact , without_contact .
+     * @type {AutomationBookingContactFilter}
      * @memberof AutomationNodeConfigDto
      */
-    bookingLeadFilter?: AutomationBookingLeadFilter;
+    bookingContactFilter?: AutomationBookingContactFilter;
     /**
      *
      * @type {string}
@@ -558,7 +697,7 @@ export interface AutomationNodeConfigDto {
      */
     aiAttachments?: Array<AutomationMessageAttachmentDto>;
     /**
-     * : run, lead, dialog, project.
+     * : run, contact, dialog, project.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
@@ -607,18 +746,30 @@ export interface AutomationNodeConfigDto {
     eventType?: AutomationNodeConfigDtoEventTypeEnum;
     /**
      * . .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    landingId?: string;
+    /**
+     * . .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    landingFormId?: string;
+    /**
+     * . .
      * @type {Array<string>}
      * @memberof AutomationNodeConfigDto
      */
     reactionValues?: Array<string>;
     /**
-     * : , , .
+     * . . .
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     messageSender?: AutomationNodeConfigDtoMessageSenderEnum;
     /**
-     * , : , .
+     * . ignore_active , replace_active , parallel .
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
@@ -654,7 +805,7 @@ export interface AutomationNodeConfigDto {
      */
     startParameterVariableName?: string;
     /**
-     * : run, lead, dialog, project.
+     * : run, contact, dialog, project.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
@@ -888,6 +1039,12 @@ export interface AutomationNodeConfigDto {
      */
     tableMatchMode?: AutomationNodeConfigDtoTableMatchModeEnum;
     /**
+     * update table_match_mode exactly_one first. .
+     * @type {Set<string>}
+     * @memberof AutomationNodeConfigDto
+     */
+    tableFirstBinding?: Set<string>;
+    /**
      * , .
      * @type {Array<AutomationTableWriteDto>}
      * @memberof AutomationNodeConfigDto
@@ -912,23 +1069,29 @@ export interface AutomationNodeConfigDto {
      */
     variableFormula?: string;
     /**
-     * . {{lead_data.first_name}}, {{lead.name}}, {{run.code}}.
+     * . {{contact_data.id}} ID , {{contact_data.channel_id}} ID . {{contact_data.first_name}}. {{contact.name}}, {{run.code}}.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     messageText?: string;
     /**
-     * .
+     * VK .
+     * @type {Array<AutomationVkGalleryCardDto>}
+     * @memberof AutomationNodeConfigDto
+     */
+    vkGalleryCards?: Array<AutomationVkGalleryCardDto>;
+    /**
+     * 10 . attachment_id fileId .
      * @type {Array<AutomationMessageAttachmentDto>}
      * @memberof AutomationNodeConfigDto
      */
     messageAttachments?: Array<AutomationMessageAttachmentDto>;
     /**
-     * : MAX . .
-     * @type {AutomationLeadContactDto}
+     * MAX . .
+     * @type {AutomationMessageContactDto}
      * @memberof AutomationNodeConfigDto
      */
-    messageLeadContact?: AutomationLeadContactDto;
+    messageContact?: AutomationMessageContactDto;
     /**
      * Run- , .
      * @type {string}
@@ -1002,23 +1165,35 @@ export interface AutomationNodeConfigDto {
      */
     messageChannelTypes?: Array<AutomationNodeConfigDtoMessageChannelTypesEnum>;
     /**
-     * . current_context , .
+     * current_contact ( ), contact (message_target_id) contact_variable (). , UUID, . current_context , .
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     messageTargetType?: AutomationNodeConfigDtoMessageTargetTypeEnum;
     /**
-     * : . .
+     * , , . . .
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     messageVariableContext?: AutomationNodeConfigDtoMessageVariableContextEnum;
     /**
-     * ID message_target_type lead dialog.
+     * ID . message_target_channel_id.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     messageTargetId?: string;
+    /**
+     * UUID current_contact, contact contact_variable.
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    messageTargetChannelId?: string;
+    /**
+     * current_contact, contact contact_variable . . .
+     * @type {boolean}
+     * @memberof AutomationNodeConfigDto
+     */
+    messageTargetCurrentChannel?: boolean;
     /**
      * , .
      * @type {string}
@@ -1031,6 +1206,18 @@ export interface AutomationNodeConfigDto {
      * @memberof AutomationNodeConfigDto
      */
     messageTargetVariableName?: string;
+    /**
+     * , UUID .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    messageTargetChannelVariableScope?: AutomationNodeConfigDtoMessageTargetChannelVariableScopeEnum;
+    /**
+     * , UUID .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    messageTargetChannelVariableName?: string;
     /**
      * . source_message_id.
      * @type {boolean}
@@ -1085,6 +1272,12 @@ export interface AutomationNodeConfigDto {
      * @memberof AutomationNodeConfigDto
      */
     messageReplyVariableName?: string;
+    /**
+     * , . .
+     * @type {Array<string>}
+     * @memberof AutomationNodeConfigDto
+     */
+    messageReplyPhrases?: Array<string>;
     /**
      * , reply.
      * @type {string}
@@ -1287,6 +1480,36 @@ export interface AutomationNodeConfigDto {
 /**
  * @export
  */
+export declare const AutomationNodeConfigDtoTargetContactVariableScopeEnum: {
+    readonly Run: "run";
+    readonly Contact: "contact";
+    readonly Dialog: "dialog";
+    readonly Project: "project";
+};
+export type AutomationNodeConfigDtoTargetContactVariableScopeEnum = typeof AutomationNodeConfigDtoTargetContactVariableScopeEnum[keyof typeof AutomationNodeConfigDtoTargetContactVariableScopeEnum];
+/**
+ * @export
+ */
+export declare const AutomationNodeConfigDtoTargetDialogVariableScopeEnum: {
+    readonly Run: "run";
+    readonly Contact: "contact";
+    readonly Dialog: "dialog";
+    readonly Project: "project";
+};
+export type AutomationNodeConfigDtoTargetDialogVariableScopeEnum = typeof AutomationNodeConfigDtoTargetDialogVariableScopeEnum[keyof typeof AutomationNodeConfigDtoTargetDialogVariableScopeEnum];
+/**
+ * @export
+ */
+export declare const AutomationNodeConfigDtoContactChannelVariableScopeEnum: {
+    readonly Run: "run";
+    readonly Contact: "contact";
+    readonly Dialog: "dialog";
+    readonly Project: "project";
+};
+export type AutomationNodeConfigDtoContactChannelVariableScopeEnum = typeof AutomationNodeConfigDtoContactChannelVariableScopeEnum[keyof typeof AutomationNodeConfigDtoContactChannelVariableScopeEnum];
+/**
+ * @export
+ */
 export declare const AutomationNodeConfigDtoAgentRoleEnum: {
     readonly Primary: "primary";
     readonly Background: "background";
@@ -1320,6 +1543,16 @@ export type AutomationNodeConfigDtoChannelTypesEnum = typeof AutomationNodeConfi
 /**
  * @export
  */
+export declare const AutomationNodeConfigDtoContactChannelStateEnum: {
+    readonly Subscribed: "subscribed";
+    readonly Unsubscribed: "unsubscribed";
+    readonly Blocked: "blocked";
+    readonly Blacklisted: "blacklisted";
+};
+export type AutomationNodeConfigDtoContactChannelStateEnum = typeof AutomationNodeConfigDtoContactChannelStateEnum[keyof typeof AutomationNodeConfigDtoContactChannelStateEnum];
+/**
+ * @export
+ */
 export declare const AutomationNodeConfigDtoTableStructureModeEnum: {
     readonly FirstRow: "first_row";
     readonly Custom: "custom";
@@ -1347,7 +1580,7 @@ export type AutomationNodeConfigDtoTableFirstRowSaveModeEnum = typeof Automation
  */
 export declare const AutomationNodeConfigDtoTableResultVariableScopeEnum: {
     readonly Run: "run";
-    readonly Lead: "lead";
+    readonly Contact: "contact";
     readonly Dialog: "dialog";
     readonly Project: "project";
 };
@@ -1368,7 +1601,7 @@ export type AutomationNodeConfigDtoDateTimeConditionEnum = typeof AutomationNode
  */
 export declare const AutomationNodeConfigDtoVariableScopeEnum: {
     readonly Run: "run";
-    readonly Lead: "lead";
+    readonly Contact: "contact";
     readonly Dialog: "dialog";
     readonly Project: "project";
 };
@@ -1427,6 +1660,7 @@ export declare const AutomationNodeConfigDtoVariableOperatorEnum: {
     readonly Before: "before";
     readonly After: "after";
     readonly Contains: "contains";
+    readonly MatchesFormat: "matches_format";
     readonly HasAttachments: "has_attachments";
     readonly NoAttachments: "no_attachments";
     readonly AttachmentType: "attachment_type";
@@ -1459,9 +1693,31 @@ export type AutomationNodeConfigDtoVariableDurationUnitEnum = typeof AutomationN
 /**
  * @export
  */
+export declare const AutomationNodeConfigDtoResultVariableScopeEnum: {
+    readonly Run: "run";
+    readonly Contact: "contact";
+    readonly Dialog: "dialog";
+    readonly Project: "project";
+};
+export type AutomationNodeConfigDtoResultVariableScopeEnum = typeof AutomationNodeConfigDtoResultVariableScopeEnum[keyof typeof AutomationNodeConfigDtoResultVariableScopeEnum];
+/**
+ * @export
+ */
+export declare const AutomationNodeConfigDtoActivityKindEnum: {
+    readonly Typing: "typing";
+    readonly RecordVoice: "record_voice";
+    readonly UploadPhoto: "upload_photo";
+    readonly UploadVideo: "upload_video";
+    readonly UploadAudio: "upload_audio";
+    readonly UploadDocument: "upload_document";
+};
+export type AutomationNodeConfigDtoActivityKindEnum = typeof AutomationNodeConfigDtoActivityKindEnum[keyof typeof AutomationNodeConfigDtoActivityKindEnum];
+/**
+ * @export
+ */
 export declare const AutomationNodeConfigDtoBookingResultVariableScopeEnum: {
     readonly Run: "run";
-    readonly Lead: "lead";
+    readonly Contact: "contact";
     readonly Dialog: "dialog";
     readonly Project: "project";
 };
@@ -1520,7 +1776,7 @@ export type AutomationNodeConfigDtoBirthdayFeb29Enum = typeof AutomationNodeConf
  */
 export declare const AutomationNodeConfigDtoAiAttachmentsVariableScopeEnum: {
     readonly Run: "run";
-    readonly Lead: "lead";
+    readonly Contact: "contact";
     readonly Dialog: "dialog";
     readonly Project: "project";
 };
@@ -1538,6 +1794,8 @@ export declare const AutomationNodeConfigDtoEventTypeEnum: {
     readonly LikeAdded: "like_added";
     readonly LikeRemoved: "like_removed";
     readonly LeadBlacklisted: "lead_blacklisted";
+    readonly VkMessageAllow: "vk_message_allow";
+    readonly LandingFormSubmitted: "landing_form_submitted";
     readonly DialogClosed: "dialog_closed";
     readonly DialogOperatorAssigned: "dialog_operator_assigned";
     readonly DialogOperatorUnassigned: "dialog_operator_unassigned";
@@ -1553,8 +1811,9 @@ export type AutomationNodeConfigDtoEventTypeEnum = typeof AutomationNodeConfigDt
  * @export
  */
 export declare const AutomationNodeConfigDtoMessageSenderEnum: {
+    readonly ContactOrOperator: "contact_or_operator";
     readonly Any: "any";
-    readonly Lead: "lead";
+    readonly Contact: "contact";
     readonly Operator: "operator";
     readonly Agent: "agent";
 };
@@ -1574,6 +1833,7 @@ export type AutomationNodeConfigDtoRunReentryModeEnum = typeof AutomationNodeCon
 export declare const AutomationNodeConfigDtoMessageMatchModeEnum: {
     readonly Any: "any";
     readonly ContainsAny: "contains_any";
+    readonly Exact: "exact";
     readonly StartPayloadPrefix: "start_payload_prefix";
 };
 export type AutomationNodeConfigDtoMessageMatchModeEnum = typeof AutomationNodeConfigDtoMessageMatchModeEnum[keyof typeof AutomationNodeConfigDtoMessageMatchModeEnum];
@@ -1593,7 +1853,7 @@ export type AutomationNodeConfigDtoStartButtonMatchModeEnum = typeof AutomationN
  */
 export declare const AutomationNodeConfigDtoStartParameterVariableScopeEnum: {
     readonly Run: "run";
-    readonly Lead: "lead";
+    readonly Contact: "contact";
     readonly Dialog: "dialog";
     readonly Project: "project";
 };
@@ -1603,7 +1863,7 @@ export type AutomationNodeConfigDtoStartParameterVariableScopeEnum = typeof Auto
  */
 export declare const AutomationNodeConfigDtoIncomingAttachmentsVariableScopeEnum: {
     readonly Run: "run";
-    readonly Lead: "lead";
+    readonly Contact: "contact";
     readonly Dialog: "dialog";
     readonly Project: "project";
 };
@@ -1613,7 +1873,7 @@ export type AutomationNodeConfigDtoIncomingAttachmentsVariableScopeEnum = typeof
  */
 export declare const AutomationNodeConfigDtoIncomingMessageVariableScopeEnum: {
     readonly Run: "run";
-    readonly Lead: "lead";
+    readonly Contact: "contact";
     readonly Dialog: "dialog";
     readonly Project: "project";
 };
@@ -1632,7 +1892,7 @@ export type AutomationNodeConfigDtoOperatorAssignmentModeEnum = typeof Automatio
  */
 export declare const AutomationNodeConfigDtoAgentAttachmentsVariableScopeEnum: {
     readonly Run: "run";
-    readonly Lead: "lead";
+    readonly Contact: "contact";
     readonly Dialog: "dialog";
     readonly Project: "project";
 };
@@ -1642,7 +1902,7 @@ export type AutomationNodeConfigDtoAgentAttachmentsVariableScopeEnum = typeof Au
  */
 export declare const AutomationNodeConfigDtoAgentButtonClickVariableScopeEnum: {
     readonly Run: "run";
-    readonly Lead: "lead";
+    readonly Contact: "contact";
     readonly Dialog: "dialog";
     readonly Project: "project";
 };
@@ -1652,7 +1912,7 @@ export type AutomationNodeConfigDtoAgentButtonClickVariableScopeEnum = typeof Au
  */
 export declare const AutomationNodeConfigDtoAgentResponseTextVariableScopeEnum: {
     readonly Run: "run";
-    readonly Lead: "lead";
+    readonly Contact: "contact";
     readonly Dialog: "dialog";
     readonly Project: "project";
 };
@@ -1662,7 +1922,7 @@ export type AutomationNodeConfigDtoAgentResponseTextVariableScopeEnum = typeof A
  */
 export declare const AutomationNodeConfigDtoAgentResponseAttachmentsVariableScopeEnum: {
     readonly Run: "run";
-    readonly Lead: "lead";
+    readonly Contact: "contact";
     readonly Dialog: "dialog";
     readonly Project: "project";
 };
@@ -1672,7 +1932,7 @@ export type AutomationNodeConfigDtoAgentResponseAttachmentsVariableScopeEnum = t
  */
 export declare const AutomationNodeConfigDtoAgentResponseButtonsVariableScopeEnum: {
     readonly Run: "run";
-    readonly Lead: "lead";
+    readonly Contact: "contact";
     readonly Dialog: "dialog";
     readonly Project: "project";
 };
@@ -1682,7 +1942,7 @@ export type AutomationNodeConfigDtoAgentResponseButtonsVariableScopeEnum = typeo
  */
 export declare const AutomationNodeConfigDtoAgentResponseJsonVariableScopeEnum: {
     readonly Run: "run";
-    readonly Lead: "lead";
+    readonly Contact: "contact";
     readonly Dialog: "dialog";
     readonly Project: "project";
 };
@@ -1710,7 +1970,7 @@ export type AutomationNodeConfigDtoTableMatchModeEnum = typeof AutomationNodeCon
  */
 export declare const AutomationNodeConfigDtoMessageAttachmentsVariableScopeEnum: {
     readonly Run: "run";
-    readonly Lead: "lead";
+    readonly Contact: "contact";
     readonly Dialog: "dialog";
     readonly Project: "project";
 };
@@ -1720,7 +1980,7 @@ export type AutomationNodeConfigDtoMessageAttachmentsVariableScopeEnum = typeof 
  */
 export declare const AutomationNodeConfigDtoMessageDynamicButtonsVariableScopeEnum: {
     readonly Run: "run";
-    readonly Lead: "lead";
+    readonly Contact: "contact";
     readonly Dialog: "dialog";
     readonly Project: "project";
 };
@@ -1730,7 +1990,7 @@ export type AutomationNodeConfigDtoMessageDynamicButtonsVariableScopeEnum = type
  */
 export declare const AutomationNodeConfigDtoMessageButtonClickVariableScopeEnum: {
     readonly Run: "run";
-    readonly Lead: "lead";
+    readonly Contact: "contact";
     readonly Dialog: "dialog";
     readonly Project: "project";
 };
@@ -1758,9 +2018,10 @@ export type AutomationNodeConfigDtoMessageChannelTypesEnum = typeof AutomationNo
 export declare const AutomationNodeConfigDtoMessageTargetTypeEnum: {
     readonly CurrentContext: "current_context";
     readonly PrivateDialog: "private_dialog";
-    readonly Lead: "lead";
+    readonly CurrentContact: "current_contact";
+    readonly Contact: "contact";
     readonly Dialog: "dialog";
-    readonly LeadVariable: "lead_variable";
+    readonly ContactVariable: "contact_variable";
     readonly DialogVariable: "dialog_variable";
     readonly TelegramPost: "telegram_post";
 };
@@ -1778,7 +2039,7 @@ export type AutomationNodeConfigDtoMessageVariableContextEnum = typeof Automatio
  */
 export declare const AutomationNodeConfigDtoMessageTargetVariableScopeEnum: {
     readonly Run: "run";
-    readonly Lead: "lead";
+    readonly Contact: "contact";
     readonly Dialog: "dialog";
     readonly Project: "project";
 };
@@ -1786,9 +2047,19 @@ export type AutomationNodeConfigDtoMessageTargetVariableScopeEnum = typeof Autom
 /**
  * @export
  */
+export declare const AutomationNodeConfigDtoMessageTargetChannelVariableScopeEnum: {
+    readonly Run: "run";
+    readonly Contact: "contact";
+    readonly Dialog: "dialog";
+    readonly Project: "project";
+};
+export type AutomationNodeConfigDtoMessageTargetChannelVariableScopeEnum = typeof AutomationNodeConfigDtoMessageTargetChannelVariableScopeEnum[keyof typeof AutomationNodeConfigDtoMessageTargetChannelVariableScopeEnum];
+/**
+ * @export
+ */
 export declare const AutomationNodeConfigDtoMessageReactionVariableScopeEnum: {
     readonly Run: "run";
-    readonly Lead: "lead";
+    readonly Contact: "contact";
     readonly Dialog: "dialog";
     readonly Project: "project";
 };
@@ -1798,7 +2069,7 @@ export type AutomationNodeConfigDtoMessageReactionVariableScopeEnum = typeof Aut
  */
 export declare const AutomationNodeConfigDtoMessageReplyVariableScopeEnum: {
     readonly Run: "run";
-    readonly Lead: "lead";
+    readonly Contact: "contact";
     readonly Dialog: "dialog";
     readonly Project: "project";
 };
@@ -1808,7 +2079,7 @@ export type AutomationNodeConfigDtoMessageReplyVariableScopeEnum = typeof Automa
  */
 export declare const AutomationNodeConfigDtoMessageReplyAttachmentsVariableScopeEnum: {
     readonly Run: "run";
-    readonly Lead: "lead";
+    readonly Contact: "contact";
     readonly Dialog: "dialog";
     readonly Project: "project";
 };
@@ -1826,7 +2097,7 @@ export type AutomationNodeConfigDtoWaitModeEnum = typeof AutomationNodeConfigDto
  */
 export declare const AutomationNodeConfigDtoWaitVariableScopeEnum: {
     readonly Run: "run";
-    readonly Lead: "lead";
+    readonly Contact: "contact";
     readonly Dialog: "dialog";
     readonly Project: "project";
 };
@@ -1844,7 +2115,7 @@ export type AutomationNodeConfigDtoLoopModeEnum = typeof AutomationNodeConfigDto
  */
 export declare const AutomationNodeConfigDtoLoopCollectionVariableScopeEnum: {
     readonly Run: "run";
-    readonly Lead: "lead";
+    readonly Contact: "contact";
     readonly Dialog: "dialog";
     readonly Project: "project";
 };

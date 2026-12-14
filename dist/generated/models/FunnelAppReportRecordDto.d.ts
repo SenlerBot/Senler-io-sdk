@@ -32,7 +32,13 @@ export interface FunnelAppReportRecordDto {
      * @type {string}
      * @memberof FunnelAppReportRecordDto
      */
-    leadId: string | null;
+    contactId?: string | null;
+    /**
+     *
+     * @type {string}
+     * @memberof FunnelAppReportRecordDto
+     */
+    channelId?: string | null;
     /**
      * , null . null current.
      * @type {Date}

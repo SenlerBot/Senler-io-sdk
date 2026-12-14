@@ -84,7 +84,7 @@ export interface LeadCreditDetailDto {
 export const LeadCreditDetailDtoSourceEnum = {
     Project: 'project',
     Channel: 'channel',
-    Lead: 'lead'
+    Contact: 'contact'
 } as const;
 export type LeadCreditDetailDtoSourceEnum = typeof LeadCreditDetailDtoSourceEnum[keyof typeof LeadCreditDetailDtoSourceEnum];
 

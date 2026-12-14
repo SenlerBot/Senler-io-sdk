@@ -86,7 +86,7 @@ export interface FunnelPreviewLeadDetailsDto {
      * @type {string}
      * @memberof FunnelPreviewLeadDetailsDto
      */
-    leadSource: FunnelPreviewLeadDetailsDtoLeadSourceEnum;
+    contactSource: FunnelPreviewLeadDetailsDtoContactSourceEnum;
     /**
      *
      * @type {Date}
@@ -114,8 +114,9 @@ export type FunnelPreviewLeadDetailsDtoChannelTypeEnum = typeof FunnelPreviewLea
 /**
  * @export
  */
-export declare const FunnelPreviewLeadDetailsDtoLeadSourceEnum: {
+export declare const FunnelPreviewLeadDetailsDtoContactSourceEnum: {
     readonly GroupJoin: "group_join";
+    readonly VkLeadForm: "vk_lead_form";
     readonly GroupLeave: "group_leave";
     readonly Message: "message";
     readonly MessageAllow: "message_allow";
@@ -127,7 +128,7 @@ export declare const FunnelPreviewLeadDetailsDtoLeadSourceEnum: {
     readonly Manual: "manual";
     readonly Imported: "imported";
 };
-export type FunnelPreviewLeadDetailsDtoLeadSourceEnum = typeof FunnelPreviewLeadDetailsDtoLeadSourceEnum[keyof typeof FunnelPreviewLeadDetailsDtoLeadSourceEnum];
+export type FunnelPreviewLeadDetailsDtoContactSourceEnum = typeof FunnelPreviewLeadDetailsDtoContactSourceEnum[keyof typeof FunnelPreviewLeadDetailsDtoContactSourceEnum];
 /**
  * Check if a given object implements the FunnelPreviewLeadDetailsDto interface.
  */

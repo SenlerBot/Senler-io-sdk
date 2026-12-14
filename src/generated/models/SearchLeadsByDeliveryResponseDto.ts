@@ -48,7 +48,7 @@ export interface SearchLeadsByDeliveryResponseDto {
      */
     items: Array<DeliveryLeadDto>;
     /**
-     * , channel_ids lead_id; result.
+     * , channel_ids contact_id, result.
      * @type {DeliveryLeadCountsDto}
      * @memberof SearchLeadsByDeliveryResponseDto
      */

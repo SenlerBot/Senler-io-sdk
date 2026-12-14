@@ -91,7 +91,7 @@ export interface GetActiveForTrainingRequest {
 export class DataSourcesApi extends runtime.BaseAPI {
 
     /**
-     *
+     * URL . URL, id. name , config . .
      *
      */
     async bindWebsiteRaw(requestParameters: BindWebsiteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DataSourceResponseDto>> {
@@ -153,7 +153,7 @@ export class DataSourcesApi extends runtime.BaseAPI {
     }
 
     /**
-     *
+     * URL . URL, id. name , config . .
      *
      */
     async bindWebsite(requestParameters: BindWebsiteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DataSourceResponseDto> {
@@ -233,7 +233,7 @@ export class DataSourcesApi extends runtime.BaseAPI {
     }
 
     /**
-     *
+     * ID . ID.
      *
      */
     async dataSourcesDeactivateRaw(requestParameters: DataSourcesDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
@@ -281,7 +281,7 @@ export class DataSourcesApi extends runtime.BaseAPI {
     }
 
     /**
-     *
+     * ID . ID.
      *
      */
     async dataSourcesDeactivate(requestParameters: DataSourcesDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
@@ -289,7 +289,7 @@ export class DataSourcesApi extends runtime.BaseAPI {
     }
 
     /**
-     *
+     * , .
      * ID
      */
     async dataSourcesGetByIdRaw(requestParameters: DataSourcesGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DataSourceResponseDto>> {
@@ -337,7 +337,7 @@ export class DataSourcesApi extends runtime.BaseAPI {
     }
 
     /**
-     *
+     * , .
      * ID
      */
     async dataSourcesGetById(requestParameters: DataSourcesGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DataSourceResponseDto> {
@@ -346,7 +346,7 @@ export class DataSourcesApi extends runtime.BaseAPI {
     }
 
     /**
-     *
+     * , . .
      *
      */
     async dataSourcesListRaw(requestParameters: DataSourcesListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<DataSourceResponseDto>>> {
@@ -398,7 +398,7 @@ export class DataSourcesApi extends runtime.BaseAPI {
     }
 
     /**
-     *
+     * , . .
      *
      */
     async dataSourcesList(requestParameters: DataSourcesListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<DataSourceResponseDto>> {
@@ -407,7 +407,7 @@ export class DataSourcesApi extends runtime.BaseAPI {
     }
 
     /**
-     *
+     * . , is_enabled_for_training=false. config .
      *
      */
     async dataSourcesUpdateRaw(requestParameters: DataSourcesUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DataSourceResponseDto>> {
@@ -465,7 +465,7 @@ export class DataSourcesApi extends runtime.BaseAPI {
     }
 
     /**
-     *
+     * . , is_enabled_for_training=false. config .
      *
      */
     async dataSourcesUpdate(requestParameters: DataSourcesUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DataSourceResponseDto> {
@@ -474,7 +474,7 @@ export class DataSourcesApi extends runtime.BaseAPI {
     }
 
     /**
-     *
+     * ID .
      *
      */
     async dataSourcesUpdateRestoreRaw(requestParameters: DataSourcesUpdateRestoreRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DataSourceResponseDto>> {
@@ -522,7 +522,7 @@ export class DataSourcesApi extends runtime.BaseAPI {
     }
 
     /**
-     *
+     * ID .
      *
      */
     async dataSourcesUpdateRestore(requestParameters: DataSourcesUpdateRestoreRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DataSourceResponseDto> {
@@ -531,7 +531,7 @@ export class DataSourcesApi extends runtime.BaseAPI {
     }
 
     /**
-     *
+     * , , .
      *
      */
     async dataSourcesValidateRaw(requestParameters: DataSourcesValidateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ValidateDataSourceResultDto>> {
@@ -579,7 +579,7 @@ export class DataSourcesApi extends runtime.BaseAPI {
     }
 
     /**
-     *
+     * , , .
      *
      */
     async dataSourcesValidate(requestParameters: DataSourcesValidateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ValidateDataSourceResultDto> {
@@ -588,7 +588,7 @@ export class DataSourcesApi extends runtime.BaseAPI {
     }
 
     /**
-     * ,
+     * , . is_active=true is_enabled_for_training=true.
      *
      */
     async getActiveForTrainingRaw(requestParameters: GetActiveForTrainingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<DataSourceResponseDto>>> {
@@ -640,7 +640,7 @@ export class DataSourcesApi extends runtime.BaseAPI {
     }
 
     /**
-     * ,
+     * , . is_active=true is_enabled_for_training=true.
      *
      */
     async getActiveForTraining(requestParameters: GetActiveForTrainingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<DataSourceResponseDto>> {

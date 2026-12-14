@@ -17,6 +17,24 @@ import type { BookingAppointmentStatus } from './BookingAppointmentStatus';
  */
 export interface BookingChangeAppointmentDto {
     /**
+     * specialist_id . ID . .
+     * @type {Array<string>}
+     * @memberof BookingChangeAppointmentDto
+     */
+    specialistIds?: Array<string>;
+    /**
+     * . .
+     * @type {Array<number>}
+     * @memberof BookingChangeAppointmentDto
+     */
+    visitRevisions?: Array<number>;
+    /**
+     * . .
+     * @type {number}
+     * @memberof BookingChangeAppointmentDto
+     */
+    recalculatePrice?: number;
+    /**
      * , . .
      * @type {Date}
      * @memberof BookingChangeAppointmentDto

@@ -62,11 +62,11 @@ export interface SearchLeadsByAutomationDto {
      */
     status?: SearchLeadsByAutomationDtoStatusEnum;
     /**
-     * ID
+     * ID , 24 . channel_id, .
      * @type {string}
      * @memberof SearchLeadsByAutomationDto
      */
-    leadId?: string;
+    contactId?: string;
     /**
      *
      * @type {string}
@@ -133,7 +133,7 @@ export function SearchLeadsByAutomationDtoFromJSONTyped(json: any, ignoreDiscrim
         'channelIds': json['channel_ids'] == null ? undefined : json['channel_ids'],
         'nodeId': json['node_id'] == null ? undefined : json['node_id'],
         'status': json['status'] == null ? undefined : json['status'],
-        'leadId': json['lead_id'] == null ? undefined : json['lead_id'],
+        'contactId': json['contact_id'] == null ? undefined : json['contact_id'],
         'cursor': json['cursor'] == null ? undefined : json['cursor'],
         'limit': json['limit'] == null ? undefined : json['limit'],
     };
@@ -157,7 +157,7 @@ export function SearchLeadsByAutomationDtoToJSONTyped(value?: SearchLeadsByAutom
         'channel_ids': value['channelIds'],
         'node_id': value['nodeId'],
         'status': value['status'],
-        'lead_id': value['leadId'],
+        'contact_id': value['contactId'],
         'cursor': value['cursor'],
         'limit': value['limit'],
     };

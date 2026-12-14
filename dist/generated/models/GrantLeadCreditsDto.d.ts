@@ -16,6 +16,12 @@
  */
 export interface GrantLeadCreditsDto {
     /**
+     * . , .
+     * @type {string}
+     * @memberof GrantLeadCreditsDto
+     */
+    channelId?: string;
+    /**
      * ., ; 1 = 10000 ; : 12.5 = 125000
      * @type {number}
      * @memberof GrantLeadCreditsDto

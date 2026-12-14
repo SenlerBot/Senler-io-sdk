@@ -193,11 +193,11 @@ export interface UpdateAgentCapabilitiesDto {
      */
     enableSupportScheduleContext?: boolean;
     /**
-     * (block_lead tool)
+     * (block_contact tool)
      * @type {boolean}
      * @memberof UpdateAgentCapabilitiesDto
      */
-    enableLeadBlocking?: boolean;
+    enableContactBlocking?: boolean;
     /**
      * . false , ; metrics_collection_enabled=true. , true enable_user_message=false. enable_preliminary_response. AI- .
      * @type {boolean}
@@ -430,7 +430,7 @@ export function UpdateAgentCapabilitiesDtoFromJSONTyped(json: any, ignoreDiscrim
         'enableChart': json['enable_chart'] == null ? undefined : json['enable_chart'],
         'enableWebSearch': json['enable_web_search'] == null ? undefined : json['enable_web_search'],
         'enableSupportScheduleContext': json['enable_support_schedule_context'] == null ? undefined : json['enable_support_schedule_context'],
-        'enableLeadBlocking': json['enable_lead_blocking'] == null ? undefined : json['enable_lead_blocking'],
+        'enableContactBlocking': json['enable_contact_blocking'] == null ? undefined : json['enable_contact_blocking'],
         'enableAiResponse': json['enable_ai_response'] == null ? undefined : json['enable_ai_response'],
         'cancelPendingResponseOnProjectOperatorMessage': json['cancel_pending_response_on_project_operator_message'] == null ? undefined : json['cancel_pending_response_on_project_operator_message'],
         'cancelPendingResponseOnAutomationMessage': json['cancel_pending_response_on_automation_message'] == null ? undefined : json['cancel_pending_response_on_automation_message'],
@@ -494,7 +494,7 @@ export function UpdateAgentCapabilitiesDtoToJSONTyped(value?: UpdateAgentCapabil
         'enable_chart': value['enableChart'],
         'enable_web_search': value['enableWebSearch'],
         'enable_support_schedule_context': value['enableSupportScheduleContext'],
-        'enable_lead_blocking': value['enableLeadBlocking'],
+        'enable_contact_blocking': value['enableContactBlocking'],
         'enable_ai_response': value['enableAiResponse'],
         'cancel_pending_response_on_project_operator_message': value['cancelPendingResponseOnProjectOperatorMessage'],
         'cancel_pending_response_on_automation_message': value['cancelPendingResponseOnAutomationMessage'],

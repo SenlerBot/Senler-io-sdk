@@ -45,7 +45,7 @@ function instanceOfCabinetStatisticsLeadsResponseDto(value) {
         return false;
     if (!('summary' in value) || value['summary'] === undefined)
         return false;
-    if (!('leadBase' in value) || value['leadBase'] === undefined)
+    if (!('contactBase' in value) || value['contactBase'] === undefined)
         return false;
     if (!('charts' in value) || value['charts'] === undefined)
         return false;
@@ -66,7 +66,7 @@ function CabinetStatisticsLeadsResponseDtoFromJSONTyped(json, ignoreDiscriminato
         'periodEnd': (new Date(json['period_end'])),
         'granularity': json['granularity'],
         'summary': (0, StatisticsLeadsSummaryDto_1.StatisticsLeadsSummaryDtoFromJSON)(json['summary']),
-        'leadBase': (0, StatisticsLeadBaseDto_1.StatisticsLeadBaseDtoFromJSON)(json['lead_base']),
+        'contactBase': (0, StatisticsLeadBaseDto_1.StatisticsLeadBaseDtoFromJSON)(json['contact_base']),
         'charts': (0, StatisticsLeadsChartsDto_1.StatisticsLeadsChartsDtoFromJSON)(json['charts']),
         'segmentMemberships': (json['segment_memberships'].map(StatisticsSegmentMembershipBreakdownDto_1.StatisticsSegmentMembershipBreakdownDtoFromJSON)),
     };
@@ -84,7 +84,7 @@ function CabinetStatisticsLeadsResponseDtoToJSONTyped(value, ignoreDiscriminator
         'period_end': ((value['periodEnd']).toISOString()),
         'granularity': value['granularity'],
         'summary': (0, StatisticsLeadsSummaryDto_1.StatisticsLeadsSummaryDtoToJSON)(value['summary']),
-        'lead_base': (0, StatisticsLeadBaseDto_1.StatisticsLeadBaseDtoToJSON)(value['leadBase']),
+        'contact_base': (0, StatisticsLeadBaseDto_1.StatisticsLeadBaseDtoToJSON)(value['contactBase']),
         'charts': (0, StatisticsLeadsChartsDto_1.StatisticsLeadsChartsDtoToJSON)(value['charts']),
         'segment_memberships': (value['segmentMemberships'].map(StatisticsSegmentMembershipBreakdownDto_1.StatisticsSegmentMembershipBreakdownDtoToJSON)),
     };

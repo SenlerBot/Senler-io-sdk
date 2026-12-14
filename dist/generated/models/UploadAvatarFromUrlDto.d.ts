@@ -16,7 +16,7 @@
  */
 export interface UploadAvatarFromUrlDto {
     /**
-     * HTTP(S) URL , storage_url . url attachment_id. ; PUT .
+     * HTTP(S) URL , storage_url . url attachment_id. PUT .
      * @type {string}
      * @memberof UploadAvatarFromUrlDto
      */
@@ -28,7 +28,7 @@ export interface UploadAvatarFromUrlDto {
      */
     attachmentId?: string;
     /**
-     * . MIME-, .
+     * . .
      * @type {string}
      * @memberof UploadAvatarFromUrlDto
      */

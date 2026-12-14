@@ -24,11 +24,11 @@ export interface OperatorReplyDraftErrorDto {
      */
     name: OperatorReplyDraftErrorCode;
     /**
-     * . .
-     * @type {OperatorReplyDraftErrorCode}
+     * . data.code.
+     * @type {string}
      * @memberof OperatorReplyDraftErrorDto
      */
-    msg: OperatorReplyDraftErrorCode;
+    msg: string;
     /**
      *
      * @type {OperatorReplyDraftErrorDataDto}

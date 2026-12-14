@@ -31,6 +31,10 @@ function instanceOfAutomationOperationsResponseDto(value) {
         return false;
     if (!('currentSequence' in value) || value['currentSequence'] === undefined)
         return false;
+    if (!('currentRevision' in value) || value['currentRevision'] === undefined)
+        return false;
+    if (!('automationUpdatedAt' in value) || value['automationUpdatedAt'] === undefined)
+        return false;
     return true;
 }
 function AutomationOperationsResponseDtoFromJSON(json) {
@@ -45,6 +49,8 @@ function AutomationOperationsResponseDtoFromJSONTyped(json, ignoreDiscriminator)
         'lastSequence': json['last_sequence'],
         'snapshotRequired': json['snapshot_required'],
         'currentSequence': json['current_sequence'],
+        'currentRevision': json['current_revision'],
+        'automationUpdatedAt': (new Date(json['automation_updated_at'])),
     };
 }
 function AutomationOperationsResponseDtoToJSON(json) {
@@ -59,5 +65,7 @@ function AutomationOperationsResponseDtoToJSONTyped(value, ignoreDiscriminator =
         'last_sequence': value['lastSequence'],
         'snapshot_required': value['snapshotRequired'],
         'current_sequence': value['currentSequence'],
+        'current_revision': value['currentRevision'],
+        'automation_updated_at': ((value['automationUpdatedAt']).toISOString()),
     };
 }

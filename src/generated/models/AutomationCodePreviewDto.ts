@@ -34,7 +34,7 @@ export interface AutomationCodePreviewDto {
      */
     config: AutomationCodePreviewConfigDto;
     /**
-     * JSON: variables ( process/lead/dialog/project), context (lead/dialog/event), segments (), funnels ( ). . .
+     * JSON: variables ( process/contact/dialog/project), context (contact/dialog/event), segments (), funnels ( ). . .
      * @type {string}
      * @memberof AutomationCodePreviewDto
      */

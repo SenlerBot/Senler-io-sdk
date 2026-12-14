@@ -10,7 +10,7 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import type { AutoPurchaseResponseDto, BillingTransactionsResponseDto, CreateCryptoPaymentIntentDto, CreateOrderDto, CreateOrderResponseDto, CreditTransactionDetailsResponseDto, CreditTransactionsResponseDto, CreditUsageSummaryDto, CryptoPaymentIntentResponseDto, CryptoPaymentStatusResponseDto, OneTimeAddonPurchaseConfirmDto, OneTimeAddonPurchaseDto, OrderListResponseDto, PaymentSettingsResponseDto, PrepaidRenewalCancellationPreviewDto, ProjectBalanceInfoDto, ProjectSubscriptionResponseDto, ProjectTariffsResponseDto, SavePaymentSettingsDto, SavePaymentSettingsResponseDto, SubmitCryptoPaymentDto, SubscriptionCatalogResponseDto, SubscriptionChangeConfirmResponseDto, SubscriptionChangePreviewResponseDto, SubscriptionConfigurationConfirmDto, SubscriptionConfigurationDto, SubscriptionRenewalConfirmDto, SubscriptionRenewalDto, SubscriptionRenewalPreviewResponseDto, SuccessResponseDto, TransactionDetailsResponseDto, UpdateAutoPurchaseDto } from '../models/index';
+import type { AutoPurchaseResponseDto, BillingTransactionsResponseDto, CreateCryptoPaymentIntentDto, CreateOrderDto, CreateOrderResponseDto, CreditTransactionDetailsResponseDto, CreditTransactionsResponseDto, CreditUsageSummaryDto, CryptoPaymentIntentResponseDto, CryptoPaymentStatusResponseDto, OneTimeAddonPurchaseConfirmDto, OneTimeAddonPurchaseDto, OrderListResponseDto, PaymentSettingsResponseDto, PrepaidRenewalCancellationPreviewDto, ProjectBalanceInfoDto, ProjectSubscriptionResponseDto, ProjectTariffsResponseDto, SavePaymentSettingsDto, SavePaymentSettingsResponseDto, SubmitCryptoPaymentDto, SubscriptionCatalogPageResponseDto, SubscriptionCatalogResponseDto, SubscriptionChangeConfirmResponseDto, SubscriptionChangePreviewResponseDto, SubscriptionConfigurationConfirmDto, SubscriptionConfigurationDto, SubscriptionRenewalConfirmDto, SubscriptionRenewalDto, SubscriptionRenewalPreviewResponseDto, SuccessResponseDto, TransactionDetailsResponseDto, UpdateAutoPurchaseDto } from '../models/index';
 export interface DeleteProjectsSubscriptionPrepaidRenewalRequest {
     projectId: string;
     acceptLanguage?: DeleteProjectsSubscriptionPrepaidRenewalAcceptLanguageEnum;
@@ -71,7 +71,17 @@ export interface GetProjectsSubscriptionRequest {
 }
 export interface GetProjectsSubscriptionCatalogRequest {
     projectId: string;
+    kind?: GetProjectsSubscriptionCatalogKindEnum;
+    purchaseType?: GetProjectsSubscriptionCatalogPurchaseTypeEnum;
     acceptLanguage?: GetProjectsSubscriptionCatalogAcceptLanguageEnum;
+}
+export interface GetProjectsSubscriptionCatalogPageRequest {
+    projectId: string;
+    kind?: GetProjectsSubscriptionCatalogPageKindEnum;
+    purchaseType?: GetProjectsSubscriptionCatalogPagePurchaseTypeEnum;
+    limit?: number;
+    cursor?: string;
+    acceptLanguage?: GetProjectsSubscriptionCatalogPageAcceptLanguageEnum;
 }
 export interface GetProjectsSubscriptionPrepaidRenewalCancellationPreviewRequest {
     projectId: string;
@@ -279,15 +289,25 @@ export declare class BillingApi extends runtime.BaseAPI {
      */
     getProjectsSubscription(requestParameters: GetProjectsSubscriptionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectSubscriptionResponseDto>;
     /**
-     * .
+     * . kind purchase_type. catalog/page.
      *
      */
     getProjectsSubscriptionCatalogRaw(requestParameters: GetProjectsSubscriptionCatalogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SubscriptionCatalogResponseDto>>;
     /**
-     * .
+     * . kind purchase_type. catalog/page.
      *
      */
     getProjectsSubscriptionCatalog(requestParameters: GetProjectsSubscriptionCatalogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SubscriptionCatalogResponseDto>;
+    /**
+     * 20 ID, . kind purchase_type . next_cursor cursor .
+     *
+     */
+    getProjectsSubscriptionCatalogPageRaw(requestParameters: GetProjectsSubscriptionCatalogPageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SubscriptionCatalogPageResponseDto>>;
+    /**
+     * 20 ID, . kind purchase_type . next_cursor cursor .
+     *
+     */
+    getProjectsSubscriptionCatalogPage(requestParameters: GetProjectsSubscriptionCatalogPageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SubscriptionCatalogPageResponseDto>;
     /**
      * .
      *
@@ -560,11 +580,59 @@ export type GetProjectsSubscriptionAcceptLanguageEnum = typeof GetProjectsSubscr
 /**
  * @export
  */
+export declare const GetProjectsSubscriptionCatalogKindEnum: {
+    readonly Credits: "credits";
+    readonly AutomationSpeed: "automation_speed";
+    readonly MailingDaily: "mailing_daily";
+    readonly ApiDaily: "api_daily";
+    readonly Storage: "storage";
+    readonly MailingMessages: "mailing_messages";
+};
+export type GetProjectsSubscriptionCatalogKindEnum = typeof GetProjectsSubscriptionCatalogKindEnum[keyof typeof GetProjectsSubscriptionCatalogKindEnum];
+/**
+ * @export
+ */
+export declare const GetProjectsSubscriptionCatalogPurchaseTypeEnum: {
+    readonly Recurring: "recurring";
+    readonly OneTime: "one_time";
+};
+export type GetProjectsSubscriptionCatalogPurchaseTypeEnum = typeof GetProjectsSubscriptionCatalogPurchaseTypeEnum[keyof typeof GetProjectsSubscriptionCatalogPurchaseTypeEnum];
+/**
+ * @export
+ */
 export declare const GetProjectsSubscriptionCatalogAcceptLanguageEnum: {
     readonly Ru: "ru";
     readonly En: "en";
 };
 export type GetProjectsSubscriptionCatalogAcceptLanguageEnum = typeof GetProjectsSubscriptionCatalogAcceptLanguageEnum[keyof typeof GetProjectsSubscriptionCatalogAcceptLanguageEnum];
+/**
+ * @export
+ */
+export declare const GetProjectsSubscriptionCatalogPageKindEnum: {
+    readonly Credits: "credits";
+    readonly AutomationSpeed: "automation_speed";
+    readonly MailingDaily: "mailing_daily";
+    readonly ApiDaily: "api_daily";
+    readonly Storage: "storage";
+    readonly MailingMessages: "mailing_messages";
+};
+export type GetProjectsSubscriptionCatalogPageKindEnum = typeof GetProjectsSubscriptionCatalogPageKindEnum[keyof typeof GetProjectsSubscriptionCatalogPageKindEnum];
+/**
+ * @export
+ */
+export declare const GetProjectsSubscriptionCatalogPagePurchaseTypeEnum: {
+    readonly Recurring: "recurring";
+    readonly OneTime: "one_time";
+};
+export type GetProjectsSubscriptionCatalogPagePurchaseTypeEnum = typeof GetProjectsSubscriptionCatalogPagePurchaseTypeEnum[keyof typeof GetProjectsSubscriptionCatalogPagePurchaseTypeEnum];
+/**
+ * @export
+ */
+export declare const GetProjectsSubscriptionCatalogPageAcceptLanguageEnum: {
+    readonly Ru: "ru";
+    readonly En: "en";
+};
+export type GetProjectsSubscriptionCatalogPageAcceptLanguageEnum = typeof GetProjectsSubscriptionCatalogPageAcceptLanguageEnum[keyof typeof GetProjectsSubscriptionCatalogPageAcceptLanguageEnum];
 /**
  * @export
  */

@@ -32,11 +32,11 @@ export interface SearchVariableLeadsByArrayItemDto {
      */
     channelIds?: Array<string>;
     /**
-     * ID
+     * ID , 24 . channel_id, .
      * @type {string}
      * @memberof SearchVariableLeadsByArrayItemDto
      */
-    leadId?: string;
+    contactId?: string;
     /**
      *
      * @type {string}
@@ -50,11 +50,11 @@ export interface SearchVariableLeadsByArrayItemDto {
      */
     limit?: number;
     /**
-     * ID . , .
+     * . ID , 24 . channel_id, .
      * @type {Array<string>}
      * @memberof SearchVariableLeadsByArrayItemDto
      */
-    leadIds?: Array<string>;
+    contactIds?: Array<string>;
     /**
      * . false , length.
      * @type {boolean}
@@ -115,10 +115,10 @@ export function SearchVariableLeadsByArrayItemDtoFromJSONTyped(json: any, ignore
 
         'projectId': json['project_id'],
         'channelIds': json['channel_ids'] == null ? undefined : json['channel_ids'],
-        'leadId': json['lead_id'] == null ? undefined : json['lead_id'],
+        'contactId': json['contact_id'] == null ? undefined : json['contact_id'],
         'variableName': json['variable_name'],
         'limit': json['limit'] == null ? undefined : json['limit'],
-        'leadIds': json['lead_ids'] == null ? undefined : json['lead_ids'],
+        'contactIds': json['contact_ids'] == null ? undefined : json['contact_ids'],
         'includeValue': json['include_value'] == null ? undefined : json['include_value'],
         'order': json['order'] == null ? undefined : json['order'],
         'cursor': json['cursor'] == null ? undefined : json['cursor'],
@@ -139,10 +139,10 @@ export function SearchVariableLeadsByArrayItemDtoToJSONTyped(value?: SearchVaria
 
         'project_id': value['projectId'],
         'channel_ids': value['channelIds'],
-        'lead_id': value['leadId'],
+        'contact_id': value['contactId'],
         'variable_name': value['variableName'],
         'limit': value['limit'],
-        'lead_ids': value['leadIds'],
+        'contact_ids': value['contactIds'],
         'include_value': value['includeValue'],
         'order': value['order'],
         'cursor': value['cursor'],

@@ -28,11 +28,11 @@ export interface CountVariableLeadsByArrayItemDto {
      */
     channelIds?: Array<string>;
     /**
-     * ID
+     * ID , 24 . channel_id, .
      * @type {string}
      * @memberof CountVariableLeadsByArrayItemDto
      */
-    leadId?: string;
+    contactId?: string;
     /**
      *
      * @type {string}

@@ -39,7 +39,7 @@ exports.DeliveryAudienceRouteDtoChannelTypeEnum = {
  * Check if a given object implements the DeliveryAudienceRouteDto interface.
  */
 function instanceOfDeliveryAudienceRouteDto(value) {
-    if (!('leadId' in value) || value['leadId'] === undefined)
+    if (!('contactId' in value) || value['contactId'] === undefined)
         return false;
     if (!('channelId' in value) || value['channelId'] === undefined)
         return false;
@@ -57,7 +57,7 @@ function DeliveryAudienceRouteDtoFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'leadId': json['lead_id'],
+        'contactId': json['contact_id'],
         'channelId': json['channel_id'],
         'channelType': json['channel_type'],
         'externalUserId': json['external_user_id'],
@@ -71,7 +71,7 @@ function DeliveryAudienceRouteDtoToJSONTyped(value, ignoreDiscriminator = false)
         return value;
     }
     return {
-        'lead_id': value['leadId'],
+        'contact_id': value['contactId'],
         'channel_id': value['channelId'],
         'channel_type': value['channelType'],
         'external_user_id': value['externalUserId'],

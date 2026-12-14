@@ -25,7 +25,7 @@ const LandingPreviewRuleOutcomeDto_1 = require("./LandingPreviewRuleOutcomeDto")
  * Check if a given object implements the PreviewLeadLandingDto interface.
  */
 function instanceOfPreviewLeadLandingDto(value) {
-    if (!('leadId' in value) || value['leadId'] === undefined)
+    if (!('contactId' in value) || value['contactId'] === undefined)
         return false;
     return true;
 }
@@ -42,7 +42,7 @@ function PreviewLeadLandingDtoFromJSONTyped(json, ignoreDiscriminator) {
         'pageVariantId': json['page_variant_id'] == null ? undefined : json['page_variant_id'],
         'blockVariantIds': json['block_variant_ids'] == null ? undefined : json['block_variant_ids'],
         'traffic': json['traffic'] == null ? undefined : (0, LandingVisitTrafficDto_1.LandingVisitTrafficDtoFromJSON)(json['traffic']),
-        'leadId': json['lead_id'],
+        'contactId': json['contact_id'],
     };
 }
 function PreviewLeadLandingDtoToJSON(json) {
@@ -58,6 +58,6 @@ function PreviewLeadLandingDtoToJSONTyped(value, ignoreDiscriminator = false) {
         'page_variant_id': value['pageVariantId'],
         'block_variant_ids': value['blockVariantIds'],
         'traffic': (0, LandingVisitTrafficDto_1.LandingVisitTrafficDtoToJSON)(value['traffic']),
-        'lead_id': value['leadId'],
+        'contact_id': value['contactId'],
     };
 }

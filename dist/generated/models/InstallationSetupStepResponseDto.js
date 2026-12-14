@@ -23,6 +23,7 @@ const DefaultAssignmentResponseDto_1 = require("./DefaultAssignmentResponseDto")
 const InstallationSetupStepStateResponseDto_1 = require("./InstallationSetupStepStateResponseDto");
 const LocalizedTextDto_1 = require("./LocalizedTextDto");
 const InstallationConsentSegmentResponseDto_1 = require("./InstallationConsentSegmentResponseDto");
+const InstallationTemplateDto_1 = require("./InstallationTemplateDto");
 const InstallationSubscriptionLinkResponseDto_1 = require("./InstallationSubscriptionLinkResponseDto");
 const InstallationSetupStepVariableResponseDto_1 = require("./InstallationSetupStepVariableResponseDto");
 /**
@@ -42,6 +43,7 @@ exports.InstallationSetupStepResponseDtoTypeEnum = {
     AssignAgentToDialog: 'assign_agent_to_dialog',
     CustomInstruction: 'custom_instruction',
     SubscriptionLinks: 'subscription_links',
+    CreateFromTemplate: 'create_from_template',
     ConfigureConsents: 'configure_consents'
 };
 /**
@@ -85,6 +87,7 @@ function InstallationSetupStepResponseDtoFromJSONTyped(json, ignoreDiscriminator
         return json;
     }
     return {
+        'template': json['template'] == null ? undefined : (0, InstallationTemplateDto_1.InstallationTemplateDtoFromJSON)(json['template']),
         'id': json['id'],
         'phase': json['phase'],
         'type': json['type'],
@@ -112,6 +115,7 @@ function InstallationSetupStepResponseDtoToJSONTyped(value, ignoreDiscriminator 
         return value;
     }
     return {
+        'template': (0, InstallationTemplateDto_1.InstallationTemplateDtoToJSON)(value['template']),
         'id': value['id'],
         'phase': value['phase'],
         'type': value['type'],

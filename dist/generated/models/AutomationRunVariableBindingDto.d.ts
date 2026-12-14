@@ -39,7 +39,7 @@ export interface AutomationRunVariableBindingDto {
  */
 export declare const AutomationRunVariableBindingDtoSourceVariableScopeEnum: {
     readonly Run: "run";
-    readonly Lead: "lead";
+    readonly Contact: "contact";
     readonly Dialog: "dialog";
     readonly Project: "project";
 };

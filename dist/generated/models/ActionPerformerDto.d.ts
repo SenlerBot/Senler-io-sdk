@@ -56,6 +56,7 @@ export interface ActionPerformerDto {
  * @export
  */
 export declare const ActionPerformerDtoTypeEnum: {
+    readonly Contact: "contact";
     readonly Lead: "lead";
     readonly User: "user";
     readonly Admin: "admin";

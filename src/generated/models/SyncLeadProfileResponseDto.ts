@@ -32,7 +32,7 @@ export interface SyncLeadProfileResponseDto {
      * @type {LeadResponseDto}
      * @memberof SyncLeadProfileResponseDto
      */
-    lead: LeadResponseDto;
+    contact: LeadResponseDto;
     /**
      *
      * @type {Array<string>}
@@ -51,7 +51,7 @@ export interface SyncLeadProfileResponseDto {
  * Check if a given object implements the SyncLeadProfileResponseDto interface.
  */
 export function instanceOfSyncLeadProfileResponseDto(value: object): value is SyncLeadProfileResponseDto {
-    if (!('lead' in value) || value['lead'] === undefined) return false;
+    if (!('contact' in value) || value['contact'] === undefined) return false;
     if (!('updatedFields' in value) || value['updatedFields'] === undefined) return false;
     return true;
 }
@@ -66,7 +66,7 @@ export function SyncLeadProfileResponseDtoFromJSONTyped(json: any, ignoreDiscrim
     }
     return {
 
-        'lead': LeadResponseDtoFromJSON(json['lead']),
+        'contact': LeadResponseDtoFromJSON(json['contact']),
         'updatedFields': json['updated_fields'],
         'message': json['message'] == null ? undefined : json['message'],
     };
@@ -83,7 +83,7 @@ export function SyncLeadProfileResponseDtoToJSONTyped(value?: SyncLeadProfileRes
 
     return {
 
-        'lead': LeadResponseDtoToJSON(value['lead']),
+        'contact': LeadResponseDtoToJSON(value['contact']),
         'updated_fields': value['updatedFields'],
         'message': value['message'],
     };

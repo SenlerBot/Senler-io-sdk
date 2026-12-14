@@ -26,7 +26,7 @@ export interface AutomationTelegramWidgetBindingDto {
      */
     name: string;
     /**
-     * : run, lead, dialog, project.
+     * : run, contact, dialog, project.
      * @type {string}
      * @memberof AutomationTelegramWidgetBindingDto
      */
@@ -45,7 +45,7 @@ export interface AutomationTelegramWidgetBindingDto {
  */
 export const AutomationTelegramWidgetBindingDtoScopeEnum = {
     Run: 'run',
-    Lead: 'lead',
+    Contact: 'contact',
     Dialog: 'dialog',
     Project: 'project'
 } as const;

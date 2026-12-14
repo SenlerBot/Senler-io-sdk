@@ -31,6 +31,7 @@ import type {
   LandingPreviewResponseDto,
   LandingPublicationValidationDto,
   LandingPublicationsListResponseDto,
+  LandingPublicationsPageResponseDto,
   LandingRealtimeFocusResponseDto,
   LandingResponseDto,
   LandingShareLinksResponseDto,
@@ -78,6 +79,8 @@ import {
     LandingPublicationValidationDtoToJSON,
     LandingPublicationsListResponseDtoFromJSON,
     LandingPublicationsListResponseDtoToJSON,
+    LandingPublicationsPageResponseDtoFromJSON,
+    LandingPublicationsPageResponseDtoToJSON,
     LandingRealtimeFocusResponseDtoFromJSON,
     LandingRealtimeFocusResponseDtoToJSON,
     LandingResponseDtoFromJSON,
@@ -156,6 +159,14 @@ export interface GetPublicationsRequest {
     acceptLanguage?: GetPublicationsAcceptLanguageEnum;
 }
 
+export interface GetPublicationsPageRequest {
+    landingId: string;
+    kind?: GetPublicationsPageKindEnum;
+    limit?: number;
+    cursor?: string;
+    acceptLanguage?: GetPublicationsPageAcceptLanguageEnum;
+}
+
 export interface GetShareLinksRequest {
     landingId: string;
     acceptLanguage?: GetShareLinksAcceptLanguageEnum;
@@ -219,10 +230,10 @@ export interface PreviewRequest {
     acceptLanguage?: PreviewAcceptLanguageEnum;
 }
 
-export interface PreviewLeadRequest {
+export interface PreviewContactRequest {
     landingId: string;
     previewLeadLandingDto: PreviewLeadLandingDto;
-    acceptLanguage?: PreviewLeadAcceptLanguageEnum;
+    acceptLanguage?: PreviewContactAcceptLanguageEnum;
 }
 
 export interface PublicationsRestoreRequest {
@@ -319,8 +330,8 @@ export class LandingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * PNG, JPEG WebP 10 , 8000 40 . url , , . .
-     * URL attachment_id
+     * url attachment_id PNG, JPEG, WebP PDF 10 . . PDF url , . , . 8000 40 . .
+     * PDF URL attachment_id
      */
     async assetsFromUrlRaw(requestParameters: AssetsFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingAssetUploadResponseDto>> {
         if (requestParameters['landingId'] == null) {
@@ -377,8 +388,8 @@ export class LandingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * PNG, JPEG WebP 10 , 8000 40 . url , , . .
-     * URL attachment_id
+     * url attachment_id PNG, JPEG, WebP PDF 10 . . PDF url , . , . 8000 40 . .
+     * PDF URL attachment_id
      */
     async assetsFromUrl(requestParameters: AssetsFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingAssetUploadResponseDto> {
         const response = await this.assetsFromUrlRaw(requestParameters, initOverrides);
@@ -531,7 +542,7 @@ export class LandingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
+     * . expected_revision expected_order_revision.
      *
      */
     async deleteBlocksRaw(requestParameters: DeleteBlocksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockDeleteMutationResponseDto>> {
@@ -600,7 +611,7 @@ export class LandingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
+     * . expected_revision expected_order_revision.
      *
      */
     async deleteBlocks(requestParameters: DeleteBlocksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockDeleteMutationResponseDto> {
@@ -790,7 +801,76 @@ export class LandingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * - VK, Telegram MAX. .
+     * 10 . kind=app_release. next_cursor cursor .
+     *
+     */
+    async getPublicationsPageRaw(requestParameters: GetPublicationsPageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingPublicationsPageResponseDto>> {
+        if (requestParameters['landingId'] == null) {
+            throw new runtime.RequiredError(
+                'landingId',
+                'Required parameter "landingId" was null or undefined when calling getPublicationsPage().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['kind'] != null) {
+            queryParameters['kind'] = requestParameters['kind'];
+        }
+
+        if (requestParameters['limit'] != null) {
+            queryParameters['limit'] = requestParameters['limit'];
+        }
+
+        if (requestParameters['cursor'] != null) {
+            queryParameters['cursor'] = requestParameters['cursor'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
+        }
+
+        const response = await this.request({
+            path: `/api/landings/{landingId}/publications/page`.replace(`{${"landingId"}}`, encodeURIComponent(String(requestParameters['landingId']))),
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => LandingPublicationsPageResponseDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * 10 . kind=app_release. next_cursor cursor .
+     *
+     */
+    async getPublicationsPage(requestParameters: GetPublicationsPageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingPublicationsPageResponseDto> {
+        const response = await this.getPublicationsPageRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * VK, Telegram MAX. is_published=false . .
      *
      */
     async getShareLinksRaw(requestParameters: GetShareLinksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingShareLinksResponseDto>> {
@@ -838,7 +918,7 @@ export class LandingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * - VK, Telegram MAX. .
+     * VK, Telegram MAX. is_published=false . .
      *
      */
     async getShareLinks(requestParameters: GetShareLinksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingShareLinksResponseDto> {
@@ -918,7 +998,7 @@ export class LandingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , .
+     * . , .
      *
      */
     async landingsDeactivateRaw(requestParameters: LandingsDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingSummaryResponseDto>> {
@@ -966,7 +1046,7 @@ export class LandingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , .
+     * . , .
      *
      */
     async landingsDeactivate(requestParameters: LandingsDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingSummaryResponseDto> {
@@ -1447,18 +1527,18 @@ export class LandingsApi extends runtime.BaseAPI {
      * input_data ; . - . A/B-; .
      *
      */
-    async previewLeadRaw(requestParameters: PreviewLeadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingPreviewResponseDto>> {
+    async previewContactRaw(requestParameters: PreviewContactRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingPreviewResponseDto>> {
         if (requestParameters['landingId'] == null) {
             throw new runtime.RequiredError(
                 'landingId',
-                'Required parameter "landingId" was null or undefined when calling previewLead().'
+                'Required parameter "landingId" was null or undefined when calling previewContact().'
             );
         }
 
         if (requestParameters['previewLeadLandingDto'] == null) {
             throw new runtime.RequiredError(
                 'previewLeadLandingDto',
-                'Required parameter "previewLeadLandingDto" was null or undefined when calling previewLead().'
+                'Required parameter "previewLeadLandingDto" was null or undefined when calling previewContact().'
             );
         }
 
@@ -1491,7 +1571,7 @@ export class LandingsApi extends runtime.BaseAPI {
         }
 
         const response = await this.request({
-            path: `/api/landings/{landingId}/preview-lead`.replace(`{${"landingId"}}`, encodeURIComponent(String(requestParameters['landingId']))),
+            path: `/api/landings/{landingId}/preview-contact`.replace(`{${"landingId"}}`, encodeURIComponent(String(requestParameters['landingId']))),
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
@@ -1505,13 +1585,13 @@ export class LandingsApi extends runtime.BaseAPI {
      * input_data ; . - . A/B-; .
      *
      */
-    async previewLead(requestParameters: PreviewLeadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingPreviewResponseDto> {
-        const response = await this.previewLeadRaw(requestParameters, initOverrides);
+    async previewContact(requestParameters: PreviewContactRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingPreviewResponseDto> {
+        const response = await this.previewContactRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
     /**
-     * .
+     * . .
      *
      */
     async publicationsRestoreRaw(requestParameters: PublicationsRestoreRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingResponseDto>> {
@@ -1570,7 +1650,7 @@ export class LandingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
+     * . .
      *
      */
     async publicationsRestore(requestParameters: PublicationsRestoreRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingResponseDto> {
@@ -1789,6 +1869,22 @@ export type GetPublicationsAcceptLanguageEnum = typeof GetPublicationsAcceptLang
 /**
  * @export
  */
+export const GetPublicationsPageKindEnum = {
+    Published: 'published',
+    AppRelease: 'app_release'
+} as const;
+export type GetPublicationsPageKindEnum = typeof GetPublicationsPageKindEnum[keyof typeof GetPublicationsPageKindEnum];
+/**
+ * @export
+ */
+export const GetPublicationsPageAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+} as const;
+export type GetPublicationsPageAcceptLanguageEnum = typeof GetPublicationsPageAcceptLanguageEnum[keyof typeof GetPublicationsPageAcceptLanguageEnum];
+/**
+ * @export
+ */
 export const GetShareLinksAcceptLanguageEnum = {
     Ru: 'ru',
     En: 'en'
@@ -1878,11 +1974,11 @@ export type PreviewAcceptLanguageEnum = typeof PreviewAcceptLanguageEnum[keyof t
 /**
  * @export
  */
-export const PreviewLeadAcceptLanguageEnum = {
+export const PreviewContactAcceptLanguageEnum = {
     Ru: 'ru',
     En: 'en'
 } as const;
-export type PreviewLeadAcceptLanguageEnum = typeof PreviewLeadAcceptLanguageEnum[keyof typeof PreviewLeadAcceptLanguageEnum];
+export type PreviewContactAcceptLanguageEnum = typeof PreviewContactAcceptLanguageEnum[keyof typeof PreviewContactAcceptLanguageEnum];
 /**
  * @export
  */

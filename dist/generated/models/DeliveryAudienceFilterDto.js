@@ -49,11 +49,12 @@ function DeliveryAudienceFilterDtoFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'leadIds': json['lead_ids'] == null ? undefined : json['lead_ids'],
+        'excludeSegmentIds': json['exclude_segment_ids'] == null ? undefined : json['exclude_segment_ids'],
         'channelIds': json['channel_ids'] == null ? undefined : json['channel_ids'],
         'channelType': json['channel_type'] == null ? undefined : json['channel_type'],
         'segmentId': json['segment_id'] == null ? undefined : json['segment_id'],
         'segmentIsMember': json['segment_is_member'] == null ? undefined : json['segment_is_member'],
+        'contactIds': json['contact_ids'] == null ? undefined : json['contact_ids'],
     };
 }
 function DeliveryAudienceFilterDtoToJSON(json) {
@@ -64,10 +65,11 @@ function DeliveryAudienceFilterDtoToJSONTyped(value, ignoreDiscriminator = false
         return value;
     }
     return {
-        'lead_ids': value['leadIds'],
+        'exclude_segment_ids': value['excludeSegmentIds'],
         'channel_ids': value['channelIds'],
         'channel_type': value['channelType'],
         'segment_id': value['segmentId'],
         'segment_is_member': value['segmentIsMember'],
+        'contact_ids': value['contactIds'],
     };
 }

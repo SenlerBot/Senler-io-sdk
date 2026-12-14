@@ -24,7 +24,9 @@ exports.AttachmentSendToSelfResponseDtoToJSONTyped = AttachmentSendToSelfRespons
 function instanceOfAttachmentSendToSelfResponseDto(value) {
     if (!('success' in value) || value['success'] === undefined)
         return false;
-    if (!('recipientLeadId' in value) || value['recipientLeadId'] === undefined)
+    if (!('contactId' in value) || value['contactId'] === undefined)
+        return false;
+    if (!('channelId' in value) || value['channelId'] === undefined)
         return false;
     if (!('recipientExternalUserId' in value) || value['recipientExternalUserId'] === undefined)
         return false;
@@ -39,7 +41,8 @@ function AttachmentSendToSelfResponseDtoFromJSONTyped(json, ignoreDiscriminator)
     }
     return {
         'success': json['success'],
-        'recipientLeadId': json['recipient_lead_id'],
+        'contactId': json['contact_id'],
+        'channelId': json['channel_id'],
         'recipientExternalUserId': json['recipient_external_user_id'],
     };
 }
@@ -52,7 +55,8 @@ function AttachmentSendToSelfResponseDtoToJSONTyped(value, ignoreDiscriminator =
     }
     return {
         'success': value['success'],
-        'recipient_lead_id': value['recipientLeadId'],
+        'contact_id': value['contactId'],
+        'channel_id': value['channelId'],
         'recipient_external_user_id': value['recipientExternalUserId'],
     };
 }

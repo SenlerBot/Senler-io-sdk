@@ -20,7 +20,7 @@ import { mapValues } from '../runtime';
  */
 export interface ImportKnowledgeImageDto {
     /**
-     * HTTP(S) URL , storage_url . url attachment_id. ; PUT .
+     * HTTP(S) URL , storage_url . url attachment_id. PUT .
      * @type {string}
      * @memberof ImportKnowledgeImageDto
      */
@@ -32,7 +32,7 @@ export interface ImportKnowledgeImageDto {
      */
     attachmentId?: string;
     /**
-     * . MIME-, .
+     * . .
      * @type {string}
      * @memberof ImportKnowledgeImageDto
      */

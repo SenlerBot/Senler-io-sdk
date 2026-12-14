@@ -27,6 +27,13 @@ import {
     BookingResourceInputDtoToJSON,
     BookingResourceInputDtoToJSONTyped,
 } from './BookingResourceInputDto';
+import type { BookingPositionInputDto } from './BookingPositionInputDto';
+import {
+    BookingPositionInputDtoFromJSON,
+    BookingPositionInputDtoFromJSONTyped,
+    BookingPositionInputDtoToJSON,
+    BookingPositionInputDtoToJSONTyped,
+} from './BookingPositionInputDto';
 import type { BookingSettingsInputDto } from './BookingSettingsInputDto';
 import {
     BookingSettingsInputDtoFromJSON,
@@ -62,6 +69,13 @@ import {
     BookingChangeAppointmentDtoToJSON,
     BookingChangeAppointmentDtoToJSONTyped,
 } from './BookingChangeAppointmentDto';
+import type { BookingPriceChangeDto } from './BookingPriceChangeDto';
+import {
+    BookingPriceChangeDtoFromJSON,
+    BookingPriceChangeDtoFromJSONTyped,
+    BookingPriceChangeDtoToJSON,
+    BookingPriceChangeDtoToJSONTyped,
+} from './BookingPriceChangeDto';
 import type { BookingExceptionInputDto } from './BookingExceptionInputDto';
 import {
     BookingExceptionInputDtoFromJSON,
@@ -120,6 +134,12 @@ import {
 export interface BookingCommandDto {
     /**
      *
+     * @type {BookingPriceChangeDto}
+     * @memberof BookingCommandDto
+     */
+    pricing?: BookingPriceChangeDto;
+    /**
+     *
      * @type {BookingCreateVisitDto}
      * @memberof BookingCommandDto
      */
@@ -154,6 +174,12 @@ export interface BookingCommandDto {
      * @memberof BookingCommandDto
      */
     category?: BookingCategoryInputDto;
+    /**
+     *
+     * @type {BookingPositionInputDto}
+     * @memberof BookingCommandDto
+     */
+    position?: BookingPositionInputDto;
     /**
      *
      * @type {BookingSpecialistInputDto}
@@ -231,12 +257,14 @@ export function BookingCommandDtoFromJSONTyped(json: any, ignoreDiscriminator: b
     }
     return {
 
+        'pricing': json['pricing'] == null ? undefined : BookingPriceChangeDtoFromJSON(json['pricing']),
         'visit': json['visit'] == null ? undefined : BookingCreateVisitDtoFromJSON(json['visit']),
         'requestKey': json['request_key'],
         'action': BookingActionFromJSON(json['action']),
         'settings': json['settings'] == null ? undefined : BookingSettingsInputDtoFromJSON(json['settings']),
         'service': json['service'] == null ? undefined : BookingServiceInputDtoFromJSON(json['service']),
         'category': json['category'] == null ? undefined : BookingCategoryInputDtoFromJSON(json['category']),
+        'position': json['position'] == null ? undefined : BookingPositionInputDtoFromJSON(json['position']),
         'specialist': json['specialist'] == null ? undefined : BookingSpecialistInputDtoFromJSON(json['specialist']),
         'resource': json['resource'] == null ? undefined : BookingResourceInputDtoFromJSON(json['resource']),
         'remove': json['remove'] == null ? undefined : BookingCatalogDeleteDtoFromJSON(json['remove']),
@@ -260,12 +288,14 @@ export function BookingCommandDtoToJSONTyped(value?: BookingCommandDto | null, i
 
     return {
 
+        'pricing': BookingPriceChangeDtoToJSON(value['pricing']),
         'visit': BookingCreateVisitDtoToJSON(value['visit']),
         'request_key': value['requestKey'],
         'action': BookingActionToJSON(value['action']),
         'settings': BookingSettingsInputDtoToJSON(value['settings']),
         'service': BookingServiceInputDtoToJSON(value['service']),
         'category': BookingCategoryInputDtoToJSON(value['category']),
+        'position': BookingPositionInputDtoToJSON(value['position']),
         'specialist': BookingSpecialistInputDtoToJSON(value['specialist']),
         'resource': BookingResourceInputDtoToJSON(value['resource']),
         'remove': BookingCatalogDeleteDtoToJSON(value['remove']),

@@ -56,11 +56,11 @@ function instanceOfMemberChannelDto(value) {
         return false;
     if (!('role' in value) || value['role'] === undefined)
         return false;
-    if (!('canViewLeads' in value) || value['canViewLeads'] === undefined)
+    if (!('canViewContacts' in value) || value['canViewContacts'] === undefined)
         return false;
     if (!('canViewChannel' in value) || value['canViewChannel'] === undefined)
         return false;
-    if (!('canManageLeads' in value) || value['canManageLeads'] === undefined)
+    if (!('canManageContacts' in value) || value['canManageContacts'] === undefined)
         return false;
     if (!('canManageChannel' in value) || value['canManageChannel'] === undefined)
         return false;
@@ -88,9 +88,9 @@ function MemberChannelDtoFromJSONTyped(json, ignoreDiscriminator) {
         'externalId': json['external_id'] == null ? undefined : json['external_id'],
         'avatarUrl': json['avatar_url'] == null ? undefined : json['avatar_url'],
         'role': json['role'],
-        'canViewLeads': json['can_view_leads'],
+        'canViewContacts': json['can_view_contacts'],
         'canViewChannel': json['can_view_channel'],
-        'canManageLeads': json['can_manage_leads'],
+        'canManageContacts': json['can_manage_contacts'],
         'canManageChannel': json['can_manage_channel'],
         'canViewDialogs': json['can_view_dialogs'],
         'canViewSpaces': json['can_view_spaces'],
@@ -112,9 +112,9 @@ function MemberChannelDtoToJSONTyped(value, ignoreDiscriminator = false) {
         'external_id': value['externalId'],
         'avatar_url': value['avatarUrl'],
         'role': value['role'],
-        'can_view_leads': value['canViewLeads'],
+        'can_view_contacts': value['canViewContacts'],
         'can_view_channel': value['canViewChannel'],
-        'can_manage_leads': value['canManageLeads'],
+        'can_manage_contacts': value['canManageContacts'],
         'can_manage_channel': value['canManageChannel'],
         'can_view_dialogs': value['canViewDialogs'],
         'can_view_spaces': value['canViewSpaces'],

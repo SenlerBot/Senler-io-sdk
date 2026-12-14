@@ -46,11 +46,17 @@ export interface BookingSpecialistInputDto {
      */
     displayName: string;
     /**
-     *
+     * ID null, . position_id, position.
      * @type {string}
      * @memberof BookingSpecialistInputDto
      */
-    position: string;
+    positionId?: string | null;
+    /**
+     * position_id. , .
+     * @type {string}
+     * @memberof BookingSpecialistInputDto
+     */
+    position?: string;
     /**
      * ;
      * @type {string}

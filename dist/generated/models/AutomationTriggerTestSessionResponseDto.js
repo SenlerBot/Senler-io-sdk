@@ -33,6 +33,8 @@ exports.AutomationTriggerTestSessionResponseDtoEventTypeEnum = {
     LikeAdded: 'like_added',
     LikeRemoved: 'like_removed',
     LeadBlacklisted: 'lead_blacklisted',
+    VkMessageAllow: 'vk_message_allow',
+    LandingFormSubmitted: 'landing_form_submitted',
     DialogClosed: 'dialog_closed',
     DialogOperatorAssigned: 'dialog_operator_assigned',
     DialogOperatorUnassigned: 'dialog_operator_unassigned',

@@ -28,11 +28,11 @@ export interface ExportVariableLeadsByBooleanDto {
      */
     channelIds?: Array<string>;
     /**
-     * ID
+     * ID , 24 . channel_id, .
      * @type {string}
      * @memberof ExportVariableLeadsByBooleanDto
      */
-    leadId?: string;
+    contactId?: string;
     /**
      *
      * @type {string}

@@ -34,6 +34,7 @@ function LeadsRefreshPayloadDtoFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
+        'frozenAudience': json['frozen_audience'] == null ? undefined : json['frozen_audience'],
         'projectId': json['project_id'],
     };
 }
@@ -45,6 +46,7 @@ function LeadsRefreshPayloadDtoToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
+        'frozen_audience': value['frozenAudience'],
         'project_id': value['projectId'],
     };
 }

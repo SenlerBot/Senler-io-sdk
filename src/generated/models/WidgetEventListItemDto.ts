@@ -238,7 +238,7 @@ export type WidgetEventListItemDtoActionTypeEnum = typeof WidgetEventListItemDto
 export const WidgetEventListItemDtoTargetTypeEnum = {
     Message: 'message',
     Interaction: 'interaction',
-    Lead: 'lead',
+    Contact: 'contact',
     Segment: 'segment',
     Dialog: 'dialog',
     Chat: 'chat',
@@ -251,7 +251,8 @@ export const WidgetEventListItemDtoTargetTypeEnum = {
     Control: 'control',
     Typing: 'typing',
     Ai: 'ai',
-    Billing: 'billing'
+    Billing: 'billing',
+    Lead: 'lead'
 } as const;
 export type WidgetEventListItemDtoTargetTypeEnum = typeof WidgetEventListItemDtoTargetTypeEnum[keyof typeof WidgetEventListItemDtoTargetTypeEnum];
 

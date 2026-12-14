@@ -65,7 +65,7 @@ function instanceOfSegmentMembershipEventResponseDto(value) {
         return false;
     if (!('segmentId' in value) || value['segmentId'] === undefined)
         return false;
-    if (!('leadId' in value) || value['leadId'] === undefined)
+    if (!('contactId' in value) || value['contactId'] === undefined)
         return false;
     if (!('eventType' in value) || value['eventType'] === undefined)
         return false;
@@ -99,7 +99,7 @@ function SegmentMembershipEventResponseDtoFromJSONTyped(json, ignoreDiscriminato
     return {
         'eventId': json['event_id'],
         'segmentId': json['segment_id'],
-        'leadId': json['lead_id'],
+        'contactId': json['contact_id'],
         'eventType': json['event_type'],
         'source': json['source'],
         'reason': json['reason'],
@@ -122,7 +122,7 @@ function SegmentMembershipEventResponseDtoToJSONTyped(value, ignoreDiscriminator
     return {
         'event_id': value['eventId'],
         'segment_id': value['segmentId'],
-        'lead_id': value['leadId'],
+        'contact_id': value['contactId'],
         'event_type': value['eventType'],
         'source': value['source'],
         'reason': value['reason'],

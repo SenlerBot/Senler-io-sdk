@@ -90,7 +90,7 @@ export type AutomationTableFilterDtoValueSourceEnum = typeof AutomationTableFilt
  */
 export declare const AutomationTableFilterDtoVariableScopeEnum: {
     readonly Run: "run";
-    readonly Lead: "lead";
+    readonly Contact: "contact";
     readonly Dialog: "dialog";
     readonly Project: "project";
 };

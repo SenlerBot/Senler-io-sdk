@@ -18,14 +18,12 @@ exports.VariableLeadDtoFromJSON = VariableLeadDtoFromJSON;
 exports.VariableLeadDtoFromJSONTyped = VariableLeadDtoFromJSONTyped;
 exports.VariableLeadDtoToJSON = VariableLeadDtoToJSON;
 exports.VariableLeadDtoToJSONTyped = VariableLeadDtoToJSONTyped;
-const LeadResponseDto_1 = require("./LeadResponseDto");
+const ProjectContactDto_1 = require("./ProjectContactDto");
 const LeadVariableMatchDto_1 = require("./LeadVariableMatchDto");
 /**
  * Check if a given object implements the VariableLeadDto interface.
  */
 function instanceOfVariableLeadDto(value) {
-    if (!('lead' in value) || value['lead'] === undefined)
-        return false;
     if (!('variable' in value) || value['variable'] === undefined)
         return false;
     return true;
@@ -38,7 +36,7 @@ function VariableLeadDtoFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'lead': (0, LeadResponseDto_1.LeadResponseDtoFromJSON)(json['lead']),
+        'contact': json['contact'] == null ? undefined : (0, ProjectContactDto_1.ProjectContactDtoFromJSON)(json['contact']),
         'variable': (0, LeadVariableMatchDto_1.LeadVariableMatchDtoFromJSON)(json['variable']),
     };
 }
@@ -50,7 +48,7 @@ function VariableLeadDtoToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'lead': (0, LeadResponseDto_1.LeadResponseDtoToJSON)(value['lead']),
+        'contact': (0, ProjectContactDto_1.ProjectContactDtoToJSON)(value['contact']),
         'variable': (0, LeadVariableMatchDto_1.LeadVariableMatchDtoToJSON)(value['variable']),
     };
 }

@@ -20,7 +20,7 @@ import { mapValues } from '../runtime';
  */
 export interface LeadAudienceConditionDto {
     /**
-     * ,
+     *
      * @type {string}
      * @memberof LeadAudienceConditionDto
      */
@@ -44,7 +44,6 @@ export interface LeadAudienceConditionDto {
  * @export
  */
 export const LeadAudienceConditionDtoKindEnum = {
-    Label: 'label',
     SegmentTag: 'segment_tag',
     Segment: 'segment'
 } as const;

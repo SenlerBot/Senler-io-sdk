@@ -32,7 +32,7 @@ export interface AutomationHttpResponseMappingDto {
      */
     path: string;
     /**
-     * : run, lead, dialog, project.
+     * : run, contact, dialog, project.
      * @type {string}
      * @memberof AutomationHttpResponseMappingDto
      */
@@ -62,7 +62,7 @@ export type AutomationHttpResponseMappingDtoSourceEnum = typeof AutomationHttpRe
  */
 export const AutomationHttpResponseMappingDtoVariableScopeEnum = {
     Run: 'run',
-    Lead: 'lead',
+    Contact: 'contact',
     Dialog: 'dialog',
     Project: 'project'
 } as const;

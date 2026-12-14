@@ -42,6 +42,7 @@ function GrantLeadCreditsDtoFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
+        'channelId': json['channel_id'] == null ? undefined : json['channel_id'],
         'credits': json['credits'],
         'type': json['type'] == null ? undefined : json['type'],
         'reason': json['reason'] == null ? undefined : json['reason'],
@@ -56,6 +57,7 @@ function GrantLeadCreditsDtoToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
+        'channel_id': value['channelId'],
         'credits': value['credits'],
         'type': value['type'],
         'reason': value['reason'],

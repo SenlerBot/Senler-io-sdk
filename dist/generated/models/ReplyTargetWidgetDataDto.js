@@ -22,8 +22,6 @@ exports.ReplyTargetWidgetDataDtoToJSONTyped = ReplyTargetWidgetDataDtoToJSONType
  * Check if a given object implements the ReplyTargetWidgetDataDto interface.
  */
 function instanceOfReplyTargetWidgetDataDto(value) {
-    if (!('leadId' in value) || value['leadId'] === undefined)
-        return false;
     return true;
 }
 function ReplyTargetWidgetDataDtoFromJSON(json) {
@@ -34,7 +32,7 @@ function ReplyTargetWidgetDataDtoFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'leadId': json['lead_id'],
+        'contactId': json['contact_id'] == null ? undefined : json['contact_id'],
     };
 }
 function ReplyTargetWidgetDataDtoToJSON(json) {
@@ -45,6 +43,6 @@ function ReplyTargetWidgetDataDtoToJSONTyped(value, ignoreDiscriminator = false)
         return value;
     }
     return {
-        'lead_id': value['leadId'],
+        'contact_id': value['contactId'],
     };
 }

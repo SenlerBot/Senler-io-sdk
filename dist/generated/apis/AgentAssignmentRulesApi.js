@@ -106,7 +106,7 @@ class AgentAssignmentRulesApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     *
+     * ruleId . .
      *
      */
     async agentAssignmentRulesDeactivateRaw(requestParameters, initOverrides) {
@@ -142,7 +142,7 @@ class AgentAssignmentRulesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.SuccessResponseDtoFromJSON)(jsonValue));
     }
     /**
-     *
+     * ruleId . .
      *
      */
     async agentAssignmentRulesDeactivate(requestParameters, initOverrides) {
@@ -150,7 +150,7 @@ class AgentAssignmentRulesApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     *
+     * ruleId , (agent_id), . is_active , .
      * ID
      */
     async agentAssignmentRulesGetByIdRaw(requestParameters, initOverrides) {
@@ -186,7 +186,7 @@ class AgentAssignmentRulesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AgentAssignmentRuleResponseDtoFromJSON)(jsonValue));
     }
     /**
-     *
+     * ruleId , (agent_id), . is_active , .
      * ID
      */
     async agentAssignmentRulesGetById(requestParameters, initOverrides) {
@@ -194,7 +194,7 @@ class AgentAssignmentRulesApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * : , .
+     * . , .
      *
      */
     async agentAssignmentRulesListRaw(requestParameters, initOverrides) {
@@ -233,7 +233,7 @@ class AgentAssignmentRulesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AgentAssignmentRulesListDtoFromJSON)(jsonValue));
     }
     /**
-     * : , .
+     * . , .
      *
      */
     async agentAssignmentRulesList(requestParameters, initOverrides) {
@@ -241,7 +241,7 @@ class AgentAssignmentRulesApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * ,
+     * , . , is_active=false, is_active=true. agent_id=null .
      *
      */
     async agentAssignmentRulesUpdateRaw(requestParameters, initOverrides) {
@@ -282,7 +282,7 @@ class AgentAssignmentRulesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AgentAssignmentRuleResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * ,
+     * , . , is_active=false, is_active=true. agent_id=null .
      *
      */
     async agentAssignmentRulesUpdate(requestParameters, initOverrides) {
@@ -290,7 +290,7 @@ class AgentAssignmentRulesApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     *
+     * , ruleId. , is_active.
      *
      */
     async updateRestoreRaw(requestParameters, initOverrides) {
@@ -326,7 +326,7 @@ class AgentAssignmentRulesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AgentAssignmentRuleResponseDtoFromJSON)(jsonValue));
     }
     /**
-     *
+     * , ruleId. , is_active.
      *
      */
     async updateRestore(requestParameters, initOverrides) {

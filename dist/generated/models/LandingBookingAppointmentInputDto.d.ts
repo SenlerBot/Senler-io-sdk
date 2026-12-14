@@ -16,6 +16,18 @@
  */
 export interface LandingBookingAppointmentInputDto {
     /**
+     *
+     * @type {string}
+     * @memberof LandingBookingAppointmentInputDto
+     */
+    promoCode?: string;
+    /**
+     * .
+     * @type {Array<number>}
+     * @memberof LandingBookingAppointmentInputDto
+     */
+    expectedPrices?: Array<number>;
+    /**
      * , . .
      * @type {Date}
      * @memberof LandingBookingAppointmentInputDto

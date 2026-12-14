@@ -47,11 +47,11 @@ export interface SearchLeadsByVariableDto {
      */
     channelIds?: Array<string>;
     /**
-     * ID
+     * ID , 24 . channel_id, .
      * @type {string}
      * @memberof SearchLeadsByVariableDto
      */
-    leadId?: string;
+    contactId?: string;
     /**
      *
      * @type {string}
@@ -59,7 +59,7 @@ export interface SearchLeadsByVariableDto {
      */
     variableName: string;
     /**
-     *
+     * . not_set null. exists , 0, false .
      * @type {string}
      * @memberof SearchLeadsByVariableDto
      */
@@ -130,7 +130,7 @@ export function SearchLeadsByVariableDtoFromJSONTyped(json: any, ignoreDiscrimin
 
         'projectId': json['project_id'],
         'channelIds': json['channel_ids'] == null ? undefined : json['channel_ids'],
-        'leadId': json['lead_id'] == null ? undefined : json['lead_id'],
+        'contactId': json['contact_id'] == null ? undefined : json['contact_id'],
         'variableName': json['variable_name'],
         'operator': json['operator'],
         'value': json['value'] == null ? undefined : SearchLeadsByVariableDtoValueFromJSON(json['value']),
@@ -153,7 +153,7 @@ export function SearchLeadsByVariableDtoToJSONTyped(value?: SearchLeadsByVariabl
 
         'project_id': value['projectId'],
         'channel_ids': value['channelIds'],
-        'lead_id': value['leadId'],
+        'contact_id': value['contactId'],
         'variable_name': value['variableName'],
         'operator': value['operator'],
         'value': SearchLeadsByVariableDtoValueToJSON(value['value']),

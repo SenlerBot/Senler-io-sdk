@@ -12,6 +12,7 @@
 import type { DefaultAssignmentResponseDto } from './DefaultAssignmentResponseDto';
 import type { AppVersionSubscriptionLinkDto } from './AppVersionSubscriptionLinkDto';
 import type { LocalizedTextDto } from './LocalizedTextDto';
+import type { AppTemplateResourceResponseDto } from './AppTemplateResourceResponseDto';
 import type { AppVersionStepVariableResponseDto } from './AppVersionStepVariableResponseDto';
 /**
  * AppVersionStepResponseDto.
@@ -19,6 +20,12 @@ import type { AppVersionStepVariableResponseDto } from './AppVersionStepVariable
  * @interface AppVersionStepResponseDto
  */
 export interface AppVersionStepResponseDto {
+    /**
+     *
+     * @type {Array<AppTemplateResourceResponseDto>}
+     * @memberof AppVersionStepResponseDto
+     */
+    templateResources?: Array<AppTemplateResourceResponseDto>;
     /**
      * ID
      * @type {string}
@@ -152,6 +159,7 @@ export declare const AppVersionStepResponseDtoTypeEnum: {
     readonly AssignAgentToDialog: "assign_agent_to_dialog";
     readonly CustomInstruction: "custom_instruction";
     readonly SubscriptionLinks: "subscription_links";
+    readonly CreateFromTemplate: "create_from_template";
     readonly ConfigureConsents: "configure_consents";
 };
 export type AppVersionStepResponseDtoTypeEnum = typeof AppVersionStepResponseDtoTypeEnum[keyof typeof AppVersionStepResponseDtoTypeEnum];

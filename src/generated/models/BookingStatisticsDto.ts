@@ -38,6 +38,18 @@ export interface BookingStatisticsDto {
      * @type {number}
      * @memberof BookingStatisticsDto
      */
+    completedVisits: number;
+    /**
+     *
+     * @type {number}
+     * @memberof BookingStatisticsDto
+     */
+    completedServices: number;
+    /**
+     *
+     * @type {number}
+     * @memberof BookingStatisticsDto
+     */
     completedSeats: number;
     /**
      *
@@ -82,6 +94,8 @@ export interface BookingStatisticsDto {
  */
 export function instanceOfBookingStatisticsDto(value: object): value is BookingStatisticsDto {
     if (!('appointments' in value) || value['appointments'] === undefined) return false;
+    if (!('completedVisits' in value) || value['completedVisits'] === undefined) return false;
+    if (!('completedServices' in value) || value['completedServices'] === undefined) return false;
     if (!('completedSeats' in value) || value['completedSeats'] === undefined) return false;
     if (!('cancelled' in value) || value['cancelled'] === undefined) return false;
     if (!('noShowSeats' in value) || value['noShowSeats'] === undefined) return false;
@@ -103,6 +117,8 @@ export function BookingStatisticsDtoFromJSONTyped(json: any, ignoreDiscriminator
     return {
 
         'appointments': json['appointments'],
+        'completedVisits': json['completed_visits'],
+        'completedServices': json['completed_services'],
         'completedSeats': json['completed_seats'],
         'cancelled': json['cancelled'],
         'noShowSeats': json['no_show_seats'],
@@ -125,6 +141,8 @@ export function BookingStatisticsDtoToJSONTyped(value?: BookingStatisticsDto | n
     return {
 
         'appointments': value['appointments'],
+        'completed_visits': value['completedVisits'],
+        'completed_services': value['completedServices'],
         'completed_seats': value['completedSeats'],
         'cancelled': value['cancelled'],
         'no_show_seats': value['noShowSeats'],

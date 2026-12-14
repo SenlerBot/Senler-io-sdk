@@ -203,12 +203,12 @@ export declare class ChannelsApi extends runtime.BaseAPI {
      */
     deleteSenler(requestParameters: DeleteSenlerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuccessResponseDto>;
     /**
-     * () token . email- token : email credentials reconnect flow.
+     * Senler ID . , . email- .
      *
      */
     deleteTokensRaw(requestParameters: DeleteTokensRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SuccessResponseDto>>;
     /**
-     * () token . email- token : email credentials reconnect flow.
+     * Senler ID . , . email- .
      *
      */
     deleteTokens(requestParameters: DeleteTokensRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuccessResponseDto>;
@@ -303,13 +303,13 @@ export declare class ChannelsApi extends runtime.BaseAPI {
      */
     migrationStart(requestParameters: MigrationStartRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StartMigrationResponseDto>;
     /**
-     * is_paused. .
-     * /
+     * , . . channel.is_paused. , .
+     *
      */
     pauseRaw(requestParameters: PauseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<UpdateChannelResponseDto>>;
     /**
-     * is_paused. .
-     * /
+     * , . . channel.is_paused. , .
+     *
      */
     pause(requestParameters: PauseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UpdateChannelResponseDto>;
     /**

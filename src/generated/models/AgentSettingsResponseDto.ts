@@ -536,7 +536,7 @@ export interface AgentSettingsResponseDto {
      * @type {boolean}
      * @memberof AgentSettingsResponseDto
      */
-    enableLeadBlocking: boolean;
+    enableContactBlocking: boolean;
     /**
      * . false , ; metrics_collection_enabled=true. , true enable_user_message=false. enable_preliminary_response. AI- .
      * @type {boolean}
@@ -946,7 +946,7 @@ export function instanceOfAgentSettingsResponseDto(value: object): value is Agen
     if (!('enableChart' in value) || value['enableChart'] === undefined) return false;
     if (!('enableWebSearch' in value) || value['enableWebSearch'] === undefined) return false;
     if (!('enableSupportScheduleContext' in value) || value['enableSupportScheduleContext'] === undefined) return false;
-    if (!('enableLeadBlocking' in value) || value['enableLeadBlocking'] === undefined) return false;
+    if (!('enableContactBlocking' in value) || value['enableContactBlocking'] === undefined) return false;
     if (!('enableAiResponse' in value) || value['enableAiResponse'] === undefined) return false;
     if (!('cancelPendingResponseOnProjectOperatorMessage' in value) || value['cancelPendingResponseOnProjectOperatorMessage'] === undefined) return false;
     if (!('cancelPendingResponseOnAutomationMessage' in value) || value['cancelPendingResponseOnAutomationMessage'] === undefined) return false;
@@ -1062,7 +1062,7 @@ export function AgentSettingsResponseDtoFromJSONTyped(json: any, ignoreDiscrimin
         'enableChart': json['enable_chart'],
         'enableWebSearch': json['enable_web_search'],
         'enableSupportScheduleContext': json['enable_support_schedule_context'],
-        'enableLeadBlocking': json['enable_lead_blocking'],
+        'enableContactBlocking': json['enable_contact_blocking'],
         'enableAiResponse': json['enable_ai_response'],
         'cancelPendingResponseOnProjectOperatorMessage': json['cancel_pending_response_on_project_operator_message'],
         'cancelPendingResponseOnAutomationMessage': json['cancel_pending_response_on_automation_message'],
@@ -1179,7 +1179,7 @@ export function AgentSettingsResponseDtoToJSONTyped(value?: AgentSettingsRespons
         'enable_chart': value['enableChart'],
         'enable_web_search': value['enableWebSearch'],
         'enable_support_schedule_context': value['enableSupportScheduleContext'],
-        'enable_lead_blocking': value['enableLeadBlocking'],
+        'enable_contact_blocking': value['enableContactBlocking'],
         'enable_ai_response': value['enableAiResponse'],
         'cancel_pending_response_on_project_operator_message': value['cancelPendingResponseOnProjectOperatorMessage'],
         'cancel_pending_response_on_automation_message': value['cancelPendingResponseOnAutomationMessage'],

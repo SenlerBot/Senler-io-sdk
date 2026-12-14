@@ -16,6 +16,12 @@
  */
 export interface LeadsRefreshPayloadDto {
     /**
+     * .
+     * @type {boolean}
+     * @memberof LeadsRefreshPayloadDto
+     */
+    frozenAudience?: boolean;
+    /**
      * ID
      * @type {string}
      * @memberof LeadsRefreshPayloadDto

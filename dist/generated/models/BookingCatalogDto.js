@@ -21,6 +21,7 @@ exports.BookingCatalogDtoToJSONTyped = BookingCatalogDtoToJSONTyped;
 const BookingCategoryDto_1 = require("./BookingCategoryDto");
 const BookingScheduleDto_1 = require("./BookingScheduleDto");
 const BookingCurrencyDto_1 = require("./BookingCurrencyDto");
+const BookingPositionDto_1 = require("./BookingPositionDto");
 const BookingSeriesDto_1 = require("./BookingSeriesDto");
 const BookingSettingsDto_1 = require("./BookingSettingsDto");
 const BookingSpecialistDto_1 = require("./BookingSpecialistDto");
@@ -31,6 +32,8 @@ const BookingResourceDto_1 = require("./BookingResourceDto");
  */
 function instanceOfBookingCatalogDto(value) {
     if (!('categories' in value) || value['categories'] === undefined)
+        return false;
+    if (!('positions' in value) || value['positions'] === undefined)
         return false;
     if (!('settings' in value) || value['settings'] === undefined)
         return false;
@@ -57,6 +60,7 @@ function BookingCatalogDtoFromJSONTyped(json, ignoreDiscriminator) {
     }
     return {
         'categories': (json['categories'].map(BookingCategoryDto_1.BookingCategoryDtoFromJSON)),
+        'positions': (json['positions'].map(BookingPositionDto_1.BookingPositionDtoFromJSON)),
         'settings': (0, BookingSettingsDto_1.BookingSettingsDtoFromJSON)(json['settings']),
         'currencies': (json['currencies'].map(BookingCurrencyDto_1.BookingCurrencyDtoFromJSON)),
         'services': (json['services'].map(BookingServiceDto_1.BookingServiceDtoFromJSON)),
@@ -75,6 +79,7 @@ function BookingCatalogDtoToJSONTyped(value, ignoreDiscriminator = false) {
     }
     return {
         'categories': (value['categories'].map(BookingCategoryDto_1.BookingCategoryDtoToJSON)),
+        'positions': (value['positions'].map(BookingPositionDto_1.BookingPositionDtoToJSON)),
         'settings': (0, BookingSettingsDto_1.BookingSettingsDtoToJSON)(value['settings']),
         'currencies': (value['currencies'].map(BookingCurrencyDto_1.BookingCurrencyDtoToJSON)),
         'services': (value['services'].map(BookingServiceDto_1.BookingServiceDtoToJSON)),

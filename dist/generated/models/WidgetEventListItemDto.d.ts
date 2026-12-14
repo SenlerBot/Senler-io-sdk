@@ -158,7 +158,7 @@ export type WidgetEventListItemDtoActionTypeEnum = typeof WidgetEventListItemDto
 export declare const WidgetEventListItemDtoTargetTypeEnum: {
     readonly Message: "message";
     readonly Interaction: "interaction";
-    readonly Lead: "lead";
+    readonly Contact: "contact";
     readonly Segment: "segment";
     readonly Dialog: "dialog";
     readonly Chat: "chat";
@@ -172,6 +172,7 @@ export declare const WidgetEventListItemDtoTargetTypeEnum: {
     readonly Typing: "typing";
     readonly Ai: "ai";
     readonly Billing: "billing";
+    readonly Lead: "lead";
 };
 export type WidgetEventListItemDtoTargetTypeEnum = typeof WidgetEventListItemDtoTargetTypeEnum[keyof typeof WidgetEventListItemDtoTargetTypeEnum];
 /**

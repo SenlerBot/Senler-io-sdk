@@ -20,7 +20,7 @@ export interface LeadVariableWriteResponseDto {
      * @type {string}
      * @memberof LeadVariableWriteResponseDto
      */
-    leadId: string;
+    contactId: string;
     /**
      * ID
      * @type {string}

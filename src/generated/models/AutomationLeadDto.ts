@@ -35,11 +35,17 @@ import {
  */
 export interface AutomationLeadDto {
     /**
-     *
+     * . task.channel_id.
      * @type {LeadResponseDto}
      * @memberof AutomationLeadDto
      */
-    lead: LeadResponseDto;
+    contact: LeadResponseDto;
+    /**
+     * , .
+     * @type {Array<LeadResponseDto>}
+     * @memberof AutomationLeadDto
+     */
+    additionalProfiles?: Array<LeadResponseDto>;
     /**
      * . , .
      * @type {AutomationLeadTaskDto}
@@ -52,7 +58,7 @@ export interface AutomationLeadDto {
  * Check if a given object implements the AutomationLeadDto interface.
  */
 export function instanceOfAutomationLeadDto(value: object): value is AutomationLeadDto {
-    if (!('lead' in value) || value['lead'] === undefined) return false;
+    if (!('contact' in value) || value['contact'] === undefined) return false;
     if (!('task' in value) || value['task'] === undefined) return false;
     return true;
 }
@@ -67,7 +73,8 @@ export function AutomationLeadDtoFromJSONTyped(json: any, ignoreDiscriminator: b
     }
     return {
 
-        'lead': LeadResponseDtoFromJSON(json['lead']),
+        'contact': LeadResponseDtoFromJSON(json['contact']),
+        'additionalProfiles': json['additional_profiles'] == null ? undefined : ((json['additional_profiles'] as Array<any>).map(LeadResponseDtoFromJSON)),
         'task': AutomationLeadTaskDtoFromJSON(json['task']),
     };
 }
@@ -83,7 +90,8 @@ export function AutomationLeadDtoToJSONTyped(value?: AutomationLeadDto | null, i
 
     return {
 
-        'lead': LeadResponseDtoToJSON(value['lead']),
+        'contact': LeadResponseDtoToJSON(value['contact']),
+        'additional_profiles': value['additionalProfiles'] == null ? undefined : ((value['additionalProfiles'] as Array<any>).map(LeadResponseDtoToJSON)),
         'task': AutomationLeadTaskDtoToJSON(value['task']),
     };
 }

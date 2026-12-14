@@ -21,6 +21,12 @@ import type { LeadSubscriptionUtmDto } from './LeadSubscriptionUtmDto';
  */
 export interface EventFunnelDto {
     /**
+     * ,
+     * @type {string}
+     * @memberof EventFunnelDto
+     */
+    contactId?: string;
+    /**
      * : markers
      * @type {Array<FunnelMarkerSnapshotDto>}
      * @memberof EventFunnelDto

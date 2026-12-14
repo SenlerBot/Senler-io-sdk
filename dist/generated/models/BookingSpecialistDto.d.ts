@@ -46,12 +46,6 @@ export interface BookingSpecialistDto {
      */
     displayName: string;
     /**
-     *
-     * @type {string}
-     * @memberof BookingSpecialistDto
-     */
-    position: string;
-    /**
      * ;
      * @type {string}
      * @memberof BookingSpecialistDto
@@ -69,6 +63,18 @@ export interface BookingSpecialistDto {
      * @memberof BookingSpecialistDto
      */
     isActive: boolean;
+    /**
+     * ID
+     * @type {string}
+     * @memberof BookingSpecialistDto
+     */
+    positionId: string | null;
+    /**
+     *
+     * @type {string}
+     * @memberof BookingSpecialistDto
+     */
+    position: string;
 }
 /**
  * Check if a given object implements the BookingSpecialistDto interface.

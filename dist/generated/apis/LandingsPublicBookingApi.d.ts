@@ -10,7 +10,7 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import type { BookingAvailabilityDto, BookingOperationDto, LandingBookingAvailabilityDto, LandingBookingCatalogDto, LandingBookingContextDto, LandingBookingCreateDto, LandingBookingDaysDto, LandingBookingNotificationConnectDto, LandingBookingNotificationConnectionDto, LandingBookingNotificationOptionsDto, LandingBookingNotificationOptionsInputDto, LandingBookingOperationResultDto, LandingBookingPeriodDto, LandingBookingRestartDto, LandingBookingResultDto, LandingBookingResultQueryDto, LandingBookingSessionsDto } from '../models/index';
+import type { BookingAvailabilityDto, BookingOperationDto, LandingBookingAvailabilityDto, LandingBookingCatalogDto, LandingBookingContextDto, LandingBookingCreateDto, LandingBookingDaysDto, LandingBookingNotificationConnectDto, LandingBookingNotificationConnectionDto, LandingBookingNotificationOptionsDto, LandingBookingNotificationOptionsInputDto, LandingBookingOperationResultDto, LandingBookingPeriodDto, LandingBookingQuoteDto, LandingBookingQuoteInputDto, LandingBookingRestartDto, LandingBookingResultDto, LandingBookingResultQueryDto, LandingBookingSessionsDto } from '../models/index';
 export interface BookingAppointmentsRequest {
     landingPublicId: string;
     landingBookingCreateDto: LandingBookingCreateDto;
@@ -45,6 +45,11 @@ export interface BookingOperationsResultRequest {
     landingPublicId: string;
     landingBookingResultQueryDto: LandingBookingResultQueryDto;
     acceptLanguage?: BookingOperationsResultAcceptLanguageEnum;
+}
+export interface BookingQuoteRequest {
+    landingPublicId: string;
+    landingBookingQuoteInputDto: LandingBookingQuoteInputDto;
+    acceptLanguage?: BookingQuoteAcceptLanguageEnum;
 }
 export interface BookingRestartRequest {
     landingPublicId: string;
@@ -134,6 +139,16 @@ export declare class LandingsPublicBookingApi extends runtime.BaseAPI {
      * . .
      *
      */
+    bookingQuoteRaw(requestParameters: BookingQuoteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBookingQuoteDto>>;
+    /**
+     * . .
+     *
+     */
+    bookingQuote(requestParameters: BookingQuoteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBookingQuoteDto>;
+    /**
+     * . .
+     *
+     */
     bookingRestartRaw(requestParameters: BookingRestartRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBookingRestartDto>>;
     /**
      * . .
@@ -207,6 +222,14 @@ export declare const BookingOperationsResultAcceptLanguageEnum: {
     readonly En: "en";
 };
 export type BookingOperationsResultAcceptLanguageEnum = typeof BookingOperationsResultAcceptLanguageEnum[keyof typeof BookingOperationsResultAcceptLanguageEnum];
+/**
+ * @export
+ */
+export declare const BookingQuoteAcceptLanguageEnum: {
+    readonly Ru: "ru";
+    readonly En: "en";
+};
+export type BookingQuoteAcceptLanguageEnum = typeof BookingQuoteAcceptLanguageEnum[keyof typeof BookingQuoteAcceptLanguageEnum];
 /**
  * @export
  */

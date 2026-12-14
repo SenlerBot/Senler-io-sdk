@@ -32,7 +32,7 @@ exports.AutomationTableWriteDtoValueSourceEnum = {
  */
 exports.AutomationTableWriteDtoVariableScopeEnum = {
     Run: 'run',
-    Lead: 'lead',
+    Contact: 'contact',
     Dialog: 'dialog',
     Project: 'project'
 };

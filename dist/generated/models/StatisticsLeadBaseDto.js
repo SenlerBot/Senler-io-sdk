@@ -22,11 +22,11 @@ exports.StatisticsLeadBaseDtoToJSONTyped = StatisticsLeadBaseDtoToJSONTyped;
  * Check if a given object implements the StatisticsLeadBaseDto interface.
  */
 function instanceOfStatisticsLeadBaseDto(value) {
-    if (!('totalLeads' in value) || value['totalLeads'] === undefined)
+    if (!('totalContacts' in value) || value['totalContacts'] === undefined)
         return false;
-    if (!('subscribedLeads' in value) || value['subscribedLeads'] === undefined)
+    if (!('subscribedContacts' in value) || value['subscribedContacts'] === undefined)
         return false;
-    if (!('unavailableLeads' in value) || value['unavailableLeads'] === undefined)
+    if (!('unavailableContacts' in value) || value['unavailableContacts'] === undefined)
         return false;
     if (!('availablePercent' in value) || value['availablePercent'] === undefined)
         return false;
@@ -40,9 +40,9 @@ function StatisticsLeadBaseDtoFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'totalLeads': json['total_leads'],
-        'subscribedLeads': json['subscribed_leads'],
-        'unavailableLeads': json['unavailable_leads'],
+        'totalContacts': json['total_contacts'],
+        'subscribedContacts': json['subscribed_contacts'],
+        'unavailableContacts': json['unavailable_contacts'],
         'availablePercent': json['available_percent'],
     };
 }
@@ -54,9 +54,9 @@ function StatisticsLeadBaseDtoToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'total_leads': value['totalLeads'],
-        'subscribed_leads': value['subscribedLeads'],
-        'unavailable_leads': value['unavailableLeads'],
+        'total_contacts': value['totalContacts'],
+        'subscribed_contacts': value['subscribedContacts'],
+        'unavailable_contacts': value['unavailableContacts'],
         'available_percent': value['availablePercent'],
     };
 }

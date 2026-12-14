@@ -33,8 +33,6 @@ exports.EventSourceWidgetLeadDataDtoCustomActionsLanguageEnum = {
  * Check if a given object implements the EventSourceWidgetLeadDataDto interface.
  */
 function instanceOfEventSourceWidgetLeadDataDto(value) {
-    if (!('leadId' in value) || value['leadId'] === undefined)
-        return false;
     return true;
 }
 function EventSourceWidgetLeadDataDtoFromJSON(json) {
@@ -47,7 +45,7 @@ function EventSourceWidgetLeadDataDtoFromJSONTyped(json, ignoreDiscriminator) {
     return {
         'builtInUi': json['built_in_ui'] == null ? undefined : json['built_in_ui'],
         'request': json['request'] == null ? undefined : (0, WidgetRequestContextDto_1.WidgetRequestContextDtoFromJSON)(json['request']),
-        'leadId': json['lead_id'],
+        'contactId': json['contact_id'] == null ? undefined : json['contact_id'],
         'userId': json['user_id'] == null ? undefined : json['user_id'],
         'contextItems': json['context_items'] == null ? undefined : (json['context_items'].map(EventSourceWidgetContextItemDto_1.EventSourceWidgetContextItemDtoFromJSON)),
         'customActions': json['custom_actions'] == null ? undefined : (json['custom_actions'].map(WidgetCustomActionCapabilityDto_1.WidgetCustomActionCapabilityDtoFromJSON)),
@@ -64,7 +62,7 @@ function EventSourceWidgetLeadDataDtoToJSONTyped(value, ignoreDiscriminator = fa
     return {
         'built_in_ui': value['builtInUi'],
         'request': (0, WidgetRequestContextDto_1.WidgetRequestContextDtoToJSON)(value['request']),
-        'lead_id': value['leadId'],
+        'contact_id': value['contactId'],
         'user_id': value['userId'],
         'context_items': value['contextItems'] == null ? undefined : (value['contextItems'].map(EventSourceWidgetContextItemDto_1.EventSourceWidgetContextItemDtoToJSON)),
         'custom_actions': value['customActions'] == null ? undefined : (value['customActions'].map(WidgetCustomActionCapabilityDto_1.WidgetCustomActionCapabilityDtoToJSON)),

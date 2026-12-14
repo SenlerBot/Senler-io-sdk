@@ -392,7 +392,7 @@ export declare const GetInstructionReferenceResourceTypeEnum: {
     readonly KnowledgeFolder: "knowledge_folder";
     readonly KnowledgeTable: "knowledge_table";
     readonly ProjectVariable: "project_variable";
-    readonly LeadVariable: "lead_variable";
+    readonly ContactVariable: "contact_variable";
     readonly DialogVariable: "dialog_variable";
     readonly Segment: "segment";
     readonly FunnelStage: "funnel_stage";

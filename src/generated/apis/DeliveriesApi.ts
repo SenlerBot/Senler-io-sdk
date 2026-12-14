@@ -15,6 +15,7 @@
 
 import * as runtime from '../runtime';
 import type {
+  ConfirmBulkOperationDto,
   ConfirmUploadDto,
   ConfirmUploadResponseDto,
   CopyDeliveryDto,
@@ -31,6 +32,8 @@ import type {
   GetUploadUrlResponseDto,
   ImportAttachmentDto,
   ListDeliveriesResponseDto,
+  PrepareDeliveryStartDto,
+  PreparedDeliveryStartDto,
   ScheduleDeliveryDto,
   StartDeliveryResponseDto,
   SuccessMessageDto,
@@ -39,6 +42,8 @@ import type {
   UpdateDeliveryDto,
 } from '../models/index';
 import {
+    ConfirmBulkOperationDtoFromJSON,
+    ConfirmBulkOperationDtoToJSON,
     ConfirmUploadDtoFromJSON,
     ConfirmUploadDtoToJSON,
     ConfirmUploadResponseDtoFromJSON,
@@ -71,6 +76,10 @@ import {
     ImportAttachmentDtoToJSON,
     ListDeliveriesResponseDtoFromJSON,
     ListDeliveriesResponseDtoToJSON,
+    PrepareDeliveryStartDtoFromJSON,
+    PrepareDeliveryStartDtoToJSON,
+    PreparedDeliveryStartDtoFromJSON,
+    PreparedDeliveryStartDtoToJSON,
     ScheduleDeliveryDtoFromJSON,
     ScheduleDeliveryDtoToJSON,
     StartDeliveryResponseDtoFromJSON,
@@ -152,11 +161,12 @@ export interface DeliveriesUpdateRequest {
 
 export interface GetAudiencePreviewRequest {
     id: string;
-    leadIds?: Array<string>;
+    excludeSegmentIds?: Array<string>;
     channelIds?: Array<string>;
     channelType?: GetAudiencePreviewChannelTypeEnum;
     segmentId?: Array<string>;
     segmentIsMember?: boolean;
+    contactIds?: Array<string>;
     filterSource?: GetAudiencePreviewFilterSourceEnum;
     limit?: number;
     cursor?: string | null;
@@ -176,7 +186,20 @@ export interface GetTestRecipientsRequest {
 
 export interface StartRequest {
     id: string;
+    confirmBulkOperationDto: ConfirmBulkOperationDto;
     acceptLanguage?: StartAcceptLanguageEnum;
+}
+
+export interface StartPreparationRequest {
+    id: string;
+    confirmBulkOperationDto: ConfirmBulkOperationDto;
+    acceptLanguage?: StartPreparationAcceptLanguageEnum;
+}
+
+export interface StartPrepareRequest {
+    id: string;
+    prepareDeliveryStartDto: PrepareDeliveryStartDto;
+    acceptLanguage?: StartPrepareAcceptLanguageEnum;
 }
 
 export interface TestRequest {
@@ -209,7 +232,7 @@ export interface UpdateScheduleRequest {
 export class DeliveriesApi extends runtime.BaseAPI {
 
     /**
-     * .
+     * . .
      *
      */
     async cancelRaw(requestParameters: CancelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeliveryResponseDto>> {
@@ -257,7 +280,7 @@ export class DeliveriesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
+     * . .
      *
      */
     async cancel(requestParameters: CancelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeliveryResponseDto> {
@@ -335,7 +358,7 @@ export class DeliveriesApi extends runtime.BaseAPI {
     }
 
     /**
-     * ready .
+     * . scheduled_at ready.
      *
      */
     async deleteScheduleRaw(requestParameters: DeleteScheduleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeliveryResponseDto>> {
@@ -383,7 +406,7 @@ export class DeliveriesApi extends runtime.BaseAPI {
     }
 
     /**
-     * ready .
+     * . scheduled_at ready.
      *
      */
     async deleteSchedule(requestParameters: DeleteScheduleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeliveryResponseDto> {
@@ -605,7 +628,7 @@ export class DeliveriesApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , .
+     * . id. .
      *
      */
     async deliveriesCreateRaw(requestParameters: DeliveriesCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeliveryResponseDto>> {
@@ -667,7 +690,7 @@ export class DeliveriesApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , .
+     * . id. .
      *
      */
     async deliveriesCreate(requestParameters: DeliveriesCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeliveryResponseDto> {
@@ -867,7 +890,7 @@ export class DeliveriesApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
+     * filters. , ID filters.exclude_segment_ids ( 20). . segment_is_member=false: . . , . filters id. . , .
      *
      */
     async deliveriesUpdateRaw(requestParameters: DeliveriesUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeliveryResponseDto>> {
@@ -925,7 +948,7 @@ export class DeliveriesApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
+     * filters. , ID filters.exclude_segment_ids ( 20). . segment_is_member=false: . . , . filters id. . , .
      *
      */
     async deliveriesUpdate(requestParameters: DeliveriesUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeliveryResponseDto> {
@@ -934,8 +957,8 @@ export class DeliveriesApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , . ; filter_source=query , , . , . . .
-     * preview
+     * , . . filter_source=saved. delivery_id saved_filters, exclude_segment_ids. saved_filters , , . query . . total_unique_recipients=0 . , API .
+     *
      */
     async getAudiencePreviewRaw(requestParameters: GetAudiencePreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeliveryAudiencePreviewResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -947,8 +970,8 @@ export class DeliveriesApi extends runtime.BaseAPI {
 
         const queryParameters: any = {};
 
-        if (requestParameters['leadIds'] != null) {
-            queryParameters['lead_ids'] = requestParameters['leadIds'];
+        if (requestParameters['excludeSegmentIds'] != null) {
+            queryParameters['exclude_segment_ids'] = requestParameters['excludeSegmentIds'];
         }
 
         if (requestParameters['channelIds'] != null) {
@@ -965,6 +988,10 @@ export class DeliveriesApi extends runtime.BaseAPI {
 
         if (requestParameters['segmentIsMember'] != null) {
             queryParameters['segment_is_member'] = requestParameters['segmentIsMember'];
+        }
+
+        if (requestParameters['contactIds'] != null) {
+            queryParameters['contact_ids'] = requestParameters['contactIds'];
         }
 
         if (requestParameters['filterSource'] != null) {
@@ -1014,8 +1041,8 @@ export class DeliveriesApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , . ; filter_source=query , , . , . . .
-     * preview
+     * , . . filter_source=saved. delivery_id saved_filters, exclude_segment_ids. saved_filters , , . query . . total_unique_recipients=0 . , API .
+     *
      */
     async getAudiencePreview(requestParameters: GetAudiencePreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeliveryAudiencePreviewResponseDto> {
         const response = await this.getAudiencePreviewRaw(requestParameters, initOverrides);
@@ -1024,7 +1051,7 @@ export class DeliveriesApi extends runtime.BaseAPI {
 
     /**
      * , .
-     *
+     * ,
      */
     async getStartPreviewRaw(requestParameters: GetStartPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeliveryStartPreviewResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -1072,7 +1099,7 @@ export class DeliveriesApi extends runtime.BaseAPI {
 
     /**
      * , .
-     *
+     * ,
      */
     async getStartPreview(requestParameters: GetStartPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeliveryStartPreviewResponseDto> {
         const response = await this.getStartPreviewRaw(requestParameters, initOverrides);
@@ -1159,9 +1186,18 @@ export class DeliveriesApi extends runtime.BaseAPI {
             );
         }
 
+        if (requestParameters['confirmBulkOperationDto'] == null) {
+            throw new runtime.RequiredError(
+                'confirmBulkOperationDto',
+                'Required parameter "confirmBulkOperationDto" was null or undefined when calling start().'
+            );
+        }
+
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
 
         if (requestParameters['acceptLanguage'] != null) {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
@@ -1190,6 +1226,7 @@ export class DeliveriesApi extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
+            body: ConfirmBulkOperationDtoToJSON(requestParameters['confirmBulkOperationDto']),
         }, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => StartDeliveryResponseDtoFromJSON(jsonValue));
@@ -1201,6 +1238,140 @@ export class DeliveriesApi extends runtime.BaseAPI {
      */
     async start(requestParameters: StartRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StartDeliveryResponseDto> {
         const response = await this.startRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * prepare_id , , . .
+     *
+     */
+    async startPreparationRaw(requestParameters: StartPreparationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PreparedDeliveryStartDto>> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling startPreparation().'
+            );
+        }
+
+        if (requestParameters['confirmBulkOperationDto'] == null) {
+            throw new runtime.RequiredError(
+                'confirmBulkOperationDto',
+                'Required parameter "confirmBulkOperationDto" was null or undefined when calling startPreparation().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_deliveries"]);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_deliveries"]);
+        }
+
+        const response = await this.request({
+            path: `/api/deliveries/{id}/start-preparation`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: ConfirmBulkOperationDtoToJSON(requestParameters['confirmBulkOperationDto']),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => PreparedDeliveryStartDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * prepare_id , , . .
+     *
+     */
+    async startPreparation(requestParameters: StartPreparationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PreparedDeliveryStartDto> {
+        const response = await this.startPreparationRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * expected_filters , ID . {} . 409 . request_id . prepare_id, , , . . . .
+     *
+     */
+    async startPrepareRaw(requestParameters: StartPrepareRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PreparedDeliveryStartDto>> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling startPrepare().'
+            );
+        }
+
+        if (requestParameters['prepareDeliveryStartDto'] == null) {
+            throw new runtime.RequiredError(
+                'prepareDeliveryStartDto',
+                'Required parameter "prepareDeliveryStartDto" was null or undefined when calling startPrepare().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_deliveries"]);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_deliveries"]);
+        }
+
+        const response = await this.request({
+            path: `/api/deliveries/{id}/start-prepare`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: PrepareDeliveryStartDtoToJSON(requestParameters['prepareDeliveryStartDto']),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => PreparedDeliveryStartDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * expected_filters , ID . {} . 409 . request_id . prepare_id, , , . . . .
+     *
+     */
+    async startPrepare(requestParameters: StartPrepareRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PreparedDeliveryStartDto> {
+        const response = await this.startPrepareRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -1406,7 +1577,7 @@ export class DeliveriesApi extends runtime.BaseAPI {
     }
 
     /**
-     * scheduled .
+     * . UTC scheduled_at. scheduled.
      *
      */
     async updateScheduleRaw(requestParameters: UpdateScheduleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeliveryResponseDto>> {
@@ -1464,7 +1635,7 @@ export class DeliveriesApi extends runtime.BaseAPI {
     }
 
     /**
-     * scheduled .
+     * . UTC scheduled_at. scheduled.
      *
      */
     async updateSchedule(requestParameters: UpdateScheduleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeliveryResponseDto> {
@@ -1629,6 +1800,22 @@ export const StartAcceptLanguageEnum = {
     En: 'en'
 } as const;
 export type StartAcceptLanguageEnum = typeof StartAcceptLanguageEnum[keyof typeof StartAcceptLanguageEnum];
+/**
+ * @export
+ */
+export const StartPreparationAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+} as const;
+export type StartPreparationAcceptLanguageEnum = typeof StartPreparationAcceptLanguageEnum[keyof typeof StartPreparationAcceptLanguageEnum];
+/**
+ * @export
+ */
+export const StartPrepareAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+} as const;
+export type StartPrepareAcceptLanguageEnum = typeof StartPrepareAcceptLanguageEnum[keyof typeof StartPrepareAcceptLanguageEnum];
 /**
  * @export
  */

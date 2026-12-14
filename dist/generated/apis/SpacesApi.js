@@ -46,7 +46,7 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.TreeRefreshAcceptLanguageEnum = exports.SpacesUpdateProjectOperatorAcceptLanguageEnum = exports.SpacesRefreshAcceptLanguageEnum = exports.SpacesGetByIdAcceptLanguageEnum = exports.GetTreeRootAcceptLanguageEnum = exports.GetTreeRootDiscoveredFromEnum = exports.GetTreeRootKindEnum = exports.GetTreeNodesAcceptLanguageEnum = exports.GetTreeNodesDiscoveredFromEnum = exports.GetTreeNodesKindEnum = exports.GetTelegramPostLinkChannelAcceptLanguageEnum = exports.GetSectionsAcceptLanguageEnum = exports.GetSectionsChannelTypeEnum = exports.ChannelRefreshAcceptLanguageEnum = exports.SpacesApi = void 0;
+exports.UpdateProjectOperatorAcceptLanguageEnum = exports.TreeRefreshAcceptLanguageEnum = exports.SpacesRefreshAcceptLanguageEnum = exports.SpacesGetByIdAcceptLanguageEnum = exports.GetTreeRootAcceptLanguageEnum = exports.GetTreeRootDiscoveredFromEnum = exports.GetTreeRootKindEnum = exports.GetTreeNodesAcceptLanguageEnum = exports.GetTreeNodesDiscoveredFromEnum = exports.GetTreeNodesKindEnum = exports.GetTelegramPostLinkChannelAcceptLanguageEnum = exports.GetSectionsAcceptLanguageEnum = exports.GetSectionsChannelTypeEnum = exports.ChannelRefreshAcceptLanguageEnum = exports.SpacesApi = void 0;
 const runtime = __importStar(require("../runtime"));
 const index_1 = require("../models/index");
 /**
@@ -54,8 +54,8 @@ const index_1 = require("../models/index");
  */
 class SpacesApi extends runtime.BaseAPI {
     /**
-     * refresh metadata spaces .
-     * refresh spaces
+     * , . . ID .
+     *
      */
     async channelRefreshRaw(requestParameters, initOverrides) {
         if (requestParameters['createChannelSpacesRefreshProcessDto'] == null) {
@@ -92,16 +92,16 @@ class SpacesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ProcessResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * refresh metadata spaces .
-     * refresh spaces
+     * , . . ID .
+     *
      */
     async channelRefresh(requestParameters, initOverrides) {
         const response = await this.channelRefreshRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * : .
-     * spaces
+     * channel_id channel_type . , (count).
+     *
      */
     async getSectionsRaw(requestParameters, initOverrides) {
         if (requestParameters['channelId'] == null) {
@@ -145,14 +145,15 @@ class SpacesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ChannelSpaceSectionsResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * : .
-     * spaces
+     * channel_id channel_type . , (count).
+     *
      */
     async getSections(requestParameters, initOverrides) {
         const response = await this.getSectionsRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
+     * Telegram- .
      * Telegram-
      */
     async getTelegramPostLinkChannelRaw(requestParameters, initOverrides) {
@@ -203,6 +204,7 @@ class SpacesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.CheckTelegramPostChannelResponseDtoFromJSON)(jsonValue));
     }
     /**
+     * Telegram- .
      * Telegram-
      */
     async getTelegramPostLinkChannel(requestParameters, initOverrides) {
@@ -210,8 +212,8 @@ class SpacesApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * spaces cursor- . query channel_id. parent_space_id spaces . q tree- prunes , ancestors drill-down.
-     * spaces
+     * . channel_id . , parent_space_id. q, next_cursor cursor.
+     *
      */
     async getTreeNodesRaw(requestParameters, initOverrides) {
         if (requestParameters['channelId'] == null) {
@@ -288,16 +290,16 @@ class SpacesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.SpacesTreeNodesResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * spaces cursor- . query channel_id. parent_space_id spaces . q tree- prunes , ancestors drill-down.
-     * spaces
+     * . channel_id . , parent_space_id. q, next_cursor cursor.
+     *
      */
     async getTreeNodes(requestParameters, initOverrides) {
         const response = await this.getTreeNodesRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * cursor-. . q tree- ancestors .
-     * spaces
+     * . spaces_count . q . next_cursor cursor.
+     *
      */
     async getTreeRootRaw(requestParameters, initOverrides) {
         if (requestParameters['projectId'] == null) {
@@ -371,16 +373,16 @@ class SpacesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.SpacesTreeRootResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * cursor-. . q tree- ancestors .
-     * spaces
+     * . spaces_count . q . next_cursor cursor.
+     *
      */
     async getTreeRoot(requestParameters, initOverrides) {
         const response = await this.getTreeRootRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * space , breadcrumb ancestors .
-     * space
+     * ID. . channel , , ancestors .
+     * ID
      */
     async spacesGetByIdRaw(requestParameters, initOverrides) {
         if (requestParameters['id'] == null) {
@@ -415,16 +417,16 @@ class SpacesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.SpaceDetailsResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * space , breadcrumb ancestors .
-     * space
+     * ID. . channel , , ancestors .
+     * ID
      */
     async spacesGetById(requestParameters, initOverrides) {
         const response = await this.spacesGetByIdRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * metadata space , process.
-     * metadata space
+     * , VK, space. refreshed , . skipped reason.
+     *
      */
     async spacesRefreshRaw(requestParameters, initOverrides) {
         if (requestParameters['id'] == null) {
@@ -459,65 +461,16 @@ class SpacesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.RefreshSpaceResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * metadata space , process.
-     * metadata space
+     * , VK, space. refreshed , . skipped reason.
+     *
      */
     async spacesRefresh(requestParameters, initOverrides) {
         const response = await this.spacesRefreshRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * , .
+     * , . , . ID .
      *
-     */
-    async spacesUpdateProjectOperatorRaw(requestParameters, initOverrides) {
-        if (requestParameters['id'] == null) {
-            throw new runtime.RequiredError('id', 'Required parameter "id" was null or undefined when calling spacesUpdateProjectOperator().');
-        }
-        if (requestParameters['updateSpaceProjectOperatorDto'] == null) {
-            throw new runtime.RequiredError('updateSpaceProjectOperatorDto', 'Required parameter "updateSpaceProjectOperatorDto" was null or undefined when calling spacesUpdateProjectOperator().');
-        }
-        const queryParameters = {};
-        const headerParameters = {};
-        headerParameters['Content-Type'] = 'application/json';
-        if (requestParameters['acceptLanguage'] != null) {
-            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_spaces"]);
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_spaces"]);
-        }
-        const response = await this.request({
-            path: `/api/spaces/{id}/project-operator`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
-            method: 'PATCH',
-            headers: headerParameters,
-            query: queryParameters,
-            body: (0, index_1.UpdateSpaceProjectOperatorDtoToJSON)(requestParameters['updateSpaceProjectOperatorDto']),
-        }, initOverrides);
-        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.SpaceDetailsResponseDtoFromJSON)(jsonValue));
-    }
-    /**
-     * , .
-     *
-     */
-    async spacesUpdateProjectOperator(requestParameters, initOverrides) {
-        const response = await this.spacesUpdateProjectOperatorRaw(requestParameters, initOverrides);
-        return await response.value();
-    }
-    /**
-     * root spaces. , GET /api/spaces/tree/root.
-     * refresh spaces
      */
     async treeRefreshRaw(requestParameters, initOverrides) {
         if (requestParameters['createChannelsTreeRefreshProcessDto'] == null) {
@@ -554,11 +507,60 @@ class SpacesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ProcessResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * root spaces. , GET /api/spaces/tree/root.
-     * refresh spaces
+     * , . , . ID .
+     *
      */
     async treeRefresh(requestParameters, initOverrides) {
         const response = await this.treeRefreshRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+    /**
+     * , .
+     *
+     */
+    async updateProjectOperatorRaw(requestParameters, initOverrides) {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError('id', 'Required parameter "id" was null or undefined when calling updateProjectOperator().');
+        }
+        if (requestParameters['updateSpaceProjectOperatorDto'] == null) {
+            throw new runtime.RequiredError('updateSpaceProjectOperatorDto', 'Required parameter "updateSpaceProjectOperatorDto" was null or undefined when calling updateProjectOperator().');
+        }
+        const queryParameters = {};
+        const headerParameters = {};
+        headerParameters['Content-Type'] = 'application/json';
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_spaces"]);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_spaces"]);
+        }
+        const response = await this.request({
+            path: `/api/spaces/{id}/project-operator`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
+            method: 'PATCH',
+            headers: headerParameters,
+            query: queryParameters,
+            body: (0, index_1.UpdateSpaceProjectOperatorDtoToJSON)(requestParameters['updateSpaceProjectOperatorDto']),
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.SpaceDetailsResponseDtoFromJSON)(jsonValue));
+    }
+    /**
+     * , .
+     *
+     */
+    async updateProjectOperator(requestParameters, initOverrides) {
+        const response = await this.updateProjectOperatorRaw(requestParameters, initOverrides);
         return await response.value();
     }
 }
@@ -679,14 +681,14 @@ exports.SpacesRefreshAcceptLanguageEnum = {
 /**
  * @export
  */
-exports.SpacesUpdateProjectOperatorAcceptLanguageEnum = {
+exports.TreeRefreshAcceptLanguageEnum = {
     Ru: 'ru',
     En: 'en'
 };
 /**
  * @export
  */
-exports.TreeRefreshAcceptLanguageEnum = {
+exports.UpdateProjectOperatorAcceptLanguageEnum = {
     Ru: 'ru',
     En: 'en'
 };

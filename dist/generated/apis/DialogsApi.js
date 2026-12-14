@@ -46,7 +46,7 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.UpdateEventsNoteAcceptLanguageEnum = exports.TestDialogMessagesAcceptLanguageEnum = exports.GetUnreadCountAcceptLanguageEnum = exports.GetTestDialogAcceptLanguageEnum = exports.GetNavigationAcceptLanguageEnum = exports.GetMessageNotesAcceptLanguageEnum = exports.GetMarkAllReadBoundaryAcceptLanguageEnum = exports.GetLiveVoiceAcceptLanguageEnum = exports.GetLeadConversationEventsAcceptLanguageEnum = exports.GetLeadConversationAcceptLanguageEnum = exports.GetEventsReactionUsersAcceptLanguageEnum = exports.GetEventsPollOptionVotersAcceptLanguageEnum = exports.GetEventsNoteAcceptLanguageEnum = exports.GetEventsAcceptLanguageEnum = exports.GetEventsAttachmentTypesEnum = exports.GetEventsSortByEnum = exports.GetAiResponseQueueAcceptLanguageEnum = exports.GetAiCostsAcceptLanguageEnum = exports.EventsPollSnapshotRefreshAcceptLanguageEnum = exports.DirectMessageAcceptLanguageEnum = exports.DialogsListAcceptLanguageEnum = exports.DialogsGetByIdAcceptLanguageEnum = exports.DialogsCreateAcceptLanguageEnum = exports.DialogsApi = void 0;
+exports.UpdateEventsNoteAcceptLanguageEnum = exports.TestDialogMessagesAcceptLanguageEnum = exports.GetUnreadCountAcceptLanguageEnum = exports.GetTestDialogAcceptLanguageEnum = exports.GetNavigationAcceptLanguageEnum = exports.GetMessageNotesAcceptLanguageEnum = exports.GetMarkAllReadBoundaryAcceptLanguageEnum = exports.GetLiveVoiceAcceptLanguageEnum = exports.GetEventsReactionUsersAcceptLanguageEnum = exports.GetEventsPollOptionVotersAcceptLanguageEnum = exports.GetEventsNoteAcceptLanguageEnum = exports.GetEventsAcceptLanguageEnum = exports.GetEventsAttachmentTypesEnum = exports.GetEventsSortByEnum = exports.GetContactConversationEventsAcceptLanguageEnum = exports.GetContactConversationAcceptLanguageEnum = exports.GetAiResponseQueueAcceptLanguageEnum = exports.GetAiCostsAcceptLanguageEnum = exports.EventsPollSnapshotRefreshAcceptLanguageEnum = exports.DirectMessageAcceptLanguageEnum = exports.DialogsListAcceptLanguageEnum = exports.DialogsGetByIdAcceptLanguageEnum = exports.DialogsCreateAcceptLanguageEnum = exports.DialogsApi = void 0;
 const runtime = __importStar(require("../runtime"));
 const index_1 = require("../models/index");
 /**
@@ -134,7 +134,7 @@ class DialogsApi extends runtime.BaseAPI {
     }
     /**
      * . before limit; q.
-     * (JSON body)
+     *
      */
     async dialogsListRaw(requestParameters, initOverrides) {
         if (requestParameters['queryDialogsDto'] == null) {
@@ -172,7 +172,7 @@ class DialogsApi extends runtime.BaseAPI {
     }
     /**
      * . before limit; q.
-     * (JSON body)
+     *
      */
     async dialogsList(requestParameters, initOverrides) {
         const response = await this.dialogsListRaw(requestParameters, initOverrides);
@@ -363,6 +363,103 @@ class DialogsApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
+     * , ; .
+     *
+     */
+    async getContactConversationRaw(requestParameters, initOverrides) {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError('id', 'Required parameter "id" was null or undefined when calling getContactConversation().');
+        }
+        const queryParameters = {};
+        const headerParameters = {};
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
+        }
+        const response = await this.request({
+            path: `/api/dialogs/{id}/contact-conversation`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LeadConversationSummaryDtoFromJSON)(jsonValue));
+    }
+    /**
+     * , ; .
+     *
+     */
+    async getContactConversation(requestParameters, initOverrides) {
+        const response = await this.getContactConversationRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+    /**
+     * before , after . , .
+     *
+     */
+    async getContactConversationEventsRaw(requestParameters, initOverrides) {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError('id', 'Required parameter "id" was null or undefined when calling getContactConversationEvents().');
+        }
+        const queryParameters = {};
+        if (requestParameters['before'] != null) {
+            queryParameters['before'] = requestParameters['before'];
+        }
+        if (requestParameters['after'] != null) {
+            queryParameters['after'] = requestParameters['after'];
+        }
+        if (requestParameters['limit'] != null) {
+            queryParameters['limit'] = requestParameters['limit'];
+        }
+        const headerParameters = {};
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
+        }
+        const response = await this.request({
+            path: `/api/dialogs/{id}/contact-conversation/events`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LeadConversationEventsDtoFromJSON)(jsonValue));
+    }
+    /**
+     * before , after . , .
+     *
+     */
+    async getContactConversationEvents(requestParameters, initOverrides) {
+        const response = await this.getContactConversationEventsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+    /**
      * . before/after limit; inclusive jump around_event_id; q.
      *
      */
@@ -449,7 +546,7 @@ class DialogsApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * , .
+     * ID . , text .
      *
      */
     async getEventsNoteRaw(requestParameters, initOverrides) {
@@ -488,7 +585,7 @@ class DialogsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.DialogMessageNoteDtoFromJSON)(jsonValue));
     }
     /**
-     * , .
+     * ID . , text .
      *
      */
     async getEventsNote(requestParameters, initOverrides) {
@@ -496,7 +593,7 @@ class DialogsApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * , .
+     * option_id , . , , total. .
      *
      */
     async getEventsPollOptionVotersRaw(requestParameters, initOverrides) {
@@ -547,7 +644,7 @@ class DialogsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.EventPollOptionVotersResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * , .
+     * option_id , . , , total. .
      *
      */
     async getEventsPollOptionVoters(requestParameters, initOverrides) {
@@ -555,8 +652,8 @@ class DialogsApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * .
-     *
+     * , . emoji reaction_id. .
+     * ,
      */
     async getEventsReactionUsersRaw(requestParameters, initOverrides) {
         if (requestParameters['id'] == null) {
@@ -600,108 +697,11 @@ class DialogsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.EventReactionUsersResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * .
-     *
+     * , . emoji reaction_id. .
+     * ,
      */
     async getEventsReactionUsers(requestParameters, initOverrides) {
         const response = await this.getEventsReactionUsersRaw(requestParameters, initOverrides);
-        return await response.value();
-    }
-    /**
-     * , ; .
-     *
-     */
-    async getLeadConversationRaw(requestParameters, initOverrides) {
-        if (requestParameters['id'] == null) {
-            throw new runtime.RequiredError('id', 'Required parameter "id" was null or undefined when calling getLeadConversation().');
-        }
-        const queryParameters = {};
-        const headerParameters = {};
-        if (requestParameters['acceptLanguage'] != null) {
-            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-        const response = await this.request({
-            path: `/api/dialogs/{id}/lead-conversation`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
-            method: 'GET',
-            headers: headerParameters,
-            query: queryParameters,
-        }, initOverrides);
-        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LeadConversationSummaryDtoFromJSON)(jsonValue));
-    }
-    /**
-     * , ; .
-     *
-     */
-    async getLeadConversation(requestParameters, initOverrides) {
-        const response = await this.getLeadConversationRaw(requestParameters, initOverrides);
-        return await response.value();
-    }
-    /**
-     * before , after . , .
-     *
-     */
-    async getLeadConversationEventsRaw(requestParameters, initOverrides) {
-        if (requestParameters['id'] == null) {
-            throw new runtime.RequiredError('id', 'Required parameter "id" was null or undefined when calling getLeadConversationEvents().');
-        }
-        const queryParameters = {};
-        if (requestParameters['before'] != null) {
-            queryParameters['before'] = requestParameters['before'];
-        }
-        if (requestParameters['after'] != null) {
-            queryParameters['after'] = requestParameters['after'];
-        }
-        if (requestParameters['limit'] != null) {
-            queryParameters['limit'] = requestParameters['limit'];
-        }
-        const headerParameters = {};
-        if (requestParameters['acceptLanguage'] != null) {
-            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-        const response = await this.request({
-            path: `/api/dialogs/{id}/lead-conversation/events`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
-            method: 'GET',
-            headers: headerParameters,
-            query: queryParameters,
-        }, initOverrides);
-        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LeadConversationEventsDtoFromJSON)(jsonValue));
-    }
-    /**
-     * before , after . , .
-     *
-     */
-    async getLeadConversationEvents(requestParameters, initOverrides) {
-        const response = await this.getLeadConversationEventsRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
@@ -791,7 +791,7 @@ class DialogsApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * , . .
+     * , , . event_id . event_id .
      *
      */
     async getMessageNotesRaw(requestParameters, initOverrides) {
@@ -833,7 +833,7 @@ class DialogsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.DialogMessageNoteMarkersDtoFromJSON)(jsonValue));
     }
     /**
-     * , . .
+     * , , . event_id . event_id .
      *
      */
     async getMessageNotes(requestParameters, initOverrides) {
@@ -1103,6 +1103,20 @@ exports.GetAiResponseQueueAcceptLanguageEnum = {
 /**
  * @export
  */
+exports.GetContactConversationAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+};
+/**
+ * @export
+ */
+exports.GetContactConversationEventsAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+};
+/**
+ * @export
+ */
 exports.GetEventsSortByEnum = {
     Relevance: 'relevance',
     Timestamp: 'timestamp'
@@ -1143,20 +1157,6 @@ exports.GetEventsPollOptionVotersAcceptLanguageEnum = {
  * @export
  */
 exports.GetEventsReactionUsersAcceptLanguageEnum = {
-    Ru: 'ru',
-    En: 'en'
-};
-/**
- * @export
- */
-exports.GetLeadConversationAcceptLanguageEnum = {
-    Ru: 'ru',
-    En: 'en'
-};
-/**
- * @export
- */
-exports.GetLeadConversationEventsAcceptLanguageEnum = {
     Ru: 'ru',
     En: 'en'
 };

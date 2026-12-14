@@ -28,11 +28,11 @@ export interface SearchVariableLeadsByNumberDto {
      */
     channelIds?: Array<string>;
     /**
-     * ID
+     * ID , 24 . channel_id, .
      * @type {string}
      * @memberof SearchVariableLeadsByNumberDto
      */
-    leadId?: string;
+    contactId?: string;
     /**
      *
      * @type {string}

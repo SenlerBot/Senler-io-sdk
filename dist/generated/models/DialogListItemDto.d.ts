@@ -85,13 +85,13 @@ export interface DialogListItemDto {
      * @type {string}
      * @memberof DialogListItemDto
      */
-    leadResponseStatus: DialogListItemDtoLeadResponseStatusEnum;
+    contactResponseStatus: DialogListItemDtoContactResponseStatusEnum;
     /**
      *
      * @type {Date}
      * @memberof DialogListItemDto
      */
-    leadWaitingSince?: Date;
+    contactWaitingSince?: Date;
     /**
      *
      * @type {string}
@@ -223,7 +223,7 @@ export interface DialogListItemDto {
      * @type {Date}
      * @memberof DialogListItemDto
      */
-    lastLeadMessageAt?: Date;
+    lastContactMessageAt?: Date;
     /**
      *
      * @type {Date}
@@ -337,13 +337,13 @@ export interface DialogListItemDto {
      * @type {number}
      * @memberof DialogListItemDto
      */
-    leadUnreadCount: number;
+    contactUnreadCount: number;
     /**
-     * ID primary lead,
+     * ID . channel_id.
      * @type {string}
      * @memberof DialogListItemDto
      */
-    primaryLeadId?: string;
+    primaryContactId?: string;
     /**
      *
      * @type {DialogDisplayInfoDto}
@@ -356,6 +356,12 @@ export interface DialogListItemDto {
      * @memberof DialogListItemDto
      */
     streamviBroadcast?: StreamViBroadcastDto;
+    /**
+     * MAX. , .
+     * @type {boolean}
+     * @memberof DialogListItemDto
+     */
+    maxBotCanReadMessages?: boolean;
     /**
      * AI-
      * @type {string}
@@ -467,12 +473,12 @@ export type DialogListItemDtoOperatorResponseStatusEnum = typeof DialogListItemD
 /**
  * @export
  */
-export declare const DialogListItemDtoLeadResponseStatusEnum: {
+export declare const DialogListItemDtoContactResponseStatusEnum: {
     readonly Answered: "answered";
     readonly Unanswered: "unanswered";
     readonly NotApplicable: "not_applicable";
 };
-export type DialogListItemDtoLeadResponseStatusEnum = typeof DialogListItemDtoLeadResponseStatusEnum[keyof typeof DialogListItemDtoLeadResponseStatusEnum];
+export type DialogListItemDtoContactResponseStatusEnum = typeof DialogListItemDtoContactResponseStatusEnum[keyof typeof DialogListItemDtoContactResponseStatusEnum];
 /**
  * @export
  */

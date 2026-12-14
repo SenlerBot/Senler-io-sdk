@@ -37,9 +37,9 @@ export declare const WebhookEventInfoDtoEventEnum: {
     readonly MessageAllow: "message_allow";
     readonly MessageNew: "message_new";
     readonly ButtonClicked: "button_clicked";
-    readonly LeadCreated: "lead_created";
-    readonly LeadUnsubscribed: "lead_unsubscribed";
-    readonly LeadBlocked: "lead_blocked";
+    readonly ContactCreated: "contact_created";
+    readonly ContactUnsubscribed: "contact_unsubscribed";
+    readonly ContactBlocked: "contact_blocked";
     readonly SegmentSubscribed: "segment_subscribed";
     readonly SegmentUnsubscribed: "segment_unsubscribed";
     readonly MessageUndelivered: "message_undelivered";

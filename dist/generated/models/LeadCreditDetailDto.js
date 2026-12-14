@@ -26,7 +26,7 @@ const LeadCreditPeriodStateDto_1 = require("./LeadCreditPeriodStateDto");
 exports.LeadCreditDetailDtoSourceEnum = {
     Project: 'project',
     Channel: 'channel',
-    Lead: 'lead'
+    Contact: 'contact'
 };
 /**
  * Check if a given object implements the LeadCreditDetailDto interface.

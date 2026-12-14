@@ -46,8 +46,8 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.UpdateSoundMuteAcceptLanguageEnum = exports.UpdatePriorityAcceptLanguageEnum = exports.UpdateOperatorResponseAnsweredAcceptLanguageEnum = exports.UpdateOperatorResponseAcceptLanguageEnum = exports.UpdateOperatorResponseStatusEnum = exports.UpdateOperatorAssignmentMeAcceptLanguageEnum = exports.UpdateNotSpamAcceptLanguageEnum = exports.UpdateEventsSpamAcceptLanguageEnum = exports.UpdateEventsReactionAcceptLanguageEnum = exports.UpdateEventsAcceptLanguageEnum = exports.UpdateAutoAssignDisabledAcceptLanguageEnum = exports.UpdateArchiveAcceptLanguageEnum = exports.UpdateAgentAcceptLanguageEnum = exports.SupportSnoozeAcceptLanguageEnum = exports.SupportReopenAcceptLanguageEnum = exports.SupportHandoffAcceptLanguageEnum = exports.SupportCloseAcceptLanguageEnum = exports.ProjectsBillingRecoveryRetryAcceptLanguageEnum = exports.ProjectsBillingRecoveryDismissAcceptLanguageEnum = exports.GetSupportHistoryAcceptLanguageEnum = exports.GetProjectsSupportOperatorsAcceptLanguageEnum = exports.GetProjectsBillingRecoveryAcceptLanguageEnum = exports.GetParticipantsAcceptLanguageEnum = exports.GetEventsReactionOptionsAcceptLanguageEnum = exports.GetEventsReactionAcceptLanguageEnum = exports.GetEventsBillingRecoveryAcceptLanguageEnum = exports.GetEventsAiResponseRecoveryAcceptLanguageEnum = exports.GetBulkPreviewAcceptLanguageEnum = exports.GetBulkPreviewSpamStatusEnum = exports.GetBulkPreviewMuteStatusEnum = exports.GetBulkPreviewDialogTypeEnum = exports.GetBulkPreviewOperatorAssignmentEnum = exports.GetBulkPreviewLeadResponseStatusEnum = exports.GetBulkPreviewOperatorResponseStatusEnum = exports.GetBulkPreviewStatusEnum = exports.GetBulkPreviewSortByEnum = exports.GetBulkPreviewSnoozeStatusEnum = exports.GetBulkPreviewSupportGroupAssignmentEnum = exports.GetBulkPreviewScopeEnum = exports.GetBulkPreviewActionEnum = exports.GetBulkAcceptLanguageEnum = exports.EventsBillingRecoveryRetryAcceptLanguageEnum = exports.EventsAiResponseRecoveryRetryAcceptLanguageEnum = exports.DeleteOperatorAssignmentAcceptLanguageEnum = exports.DeleteEventsAcceptLanguageEnum = exports.DeleteAgentAcceptLanguageEnum = exports.DeleteAgentRoleEnum = exports.BulkCancelAcceptLanguageEnum = exports.BulkAcceptLanguageEnum = exports.DialogsManagementApi = void 0;
-exports.UpdateUnarchiveAcceptLanguageEnum = exports.UpdateSupportAssignmentAcceptLanguageEnum = void 0;
+exports.UpdateOperatorResponseAnsweredAcceptLanguageEnum = exports.UpdateOperatorResponseAcceptLanguageEnum = exports.UpdateOperatorResponseStatusEnum = exports.UpdateOperatorAssignmentMeAcceptLanguageEnum = exports.UpdateNotSpamAcceptLanguageEnum = exports.UpdateEventsSpamAcceptLanguageEnum = exports.UpdateEventsReactionAcceptLanguageEnum = exports.UpdateEventsAcceptLanguageEnum = exports.UpdateAutoAssignDisabledAcceptLanguageEnum = exports.UpdateArchiveAcceptLanguageEnum = exports.UpdateAgentAcceptLanguageEnum = exports.SupportSnoozeAcceptLanguageEnum = exports.SupportReopenAcceptLanguageEnum = exports.SupportHandoffAcceptLanguageEnum = exports.SupportCloseAcceptLanguageEnum = exports.ProjectsBillingRecoveryRetryAcceptLanguageEnum = exports.ProjectsBillingRecoveryDismissAcceptLanguageEnum = exports.GetSupportHistoryAcceptLanguageEnum = exports.GetProjectsSupportOperatorsAcceptLanguageEnum = exports.GetProjectsBillingRecoveryAcceptLanguageEnum = exports.GetParticipantsAcceptLanguageEnum = exports.GetEventsReactionOptionsAcceptLanguageEnum = exports.GetEventsReactionAcceptLanguageEnum = exports.GetEventsBillingRecoveryAcceptLanguageEnum = exports.GetEventsAiResponseRecoveryAcceptLanguageEnum = exports.GetBulkPreviewAcceptLanguageEnum = exports.GetBulkPreviewSpamStatusEnum = exports.GetBulkPreviewMuteStatusEnum = exports.GetBulkPreviewDialogTypeEnum = exports.GetBulkPreviewOperatorAssignmentEnum = exports.GetBulkPreviewContactResponseStatusEnum = exports.GetBulkPreviewOperatorResponseStatusEnum = exports.GetBulkPreviewStatusEnum = exports.GetBulkPreviewSortByEnum = exports.GetBulkPreviewSnoozeStatusEnum = exports.GetBulkPreviewSupportGroupAssignmentEnum = exports.GetBulkPreviewScopeEnum = exports.GetBulkPreviewActionEnum = exports.GetBulkAcceptLanguageEnum = exports.EventsBillingRecoveryRetryAcceptLanguageEnum = exports.EventsAiResponseRecoveryRetryAcceptLanguageEnum = exports.DeleteOperatorAssignmentAcceptLanguageEnum = exports.DeleteEventsAcceptLanguageEnum = exports.DeleteAgentAcceptLanguageEnum = exports.DeleteAgentRoleEnum = exports.BulkPrepareAcceptLanguageEnum = exports.BulkPreparationAcceptLanguageEnum = exports.BulkCancelAcceptLanguageEnum = exports.BulkAcceptLanguageEnum = exports.DialogsManagementApi = void 0;
+exports.UpdateUnarchiveAcceptLanguageEnum = exports.UpdateSupportAssignmentAcceptLanguageEnum = exports.UpdateSoundMuteAcceptLanguageEnum = exports.UpdatePriorityAcceptLanguageEnum = void 0;
 const runtime = __importStar(require("../runtime"));
 const index_1 = require("../models/index");
 /**
@@ -59,8 +59,8 @@ class DialogsManagementApi extends runtime.BaseAPI {
      *
      */
     async bulkRaw(requestParameters, initOverrides) {
-        if (requestParameters['createDialogBulkOperationDto'] == null) {
-            throw new runtime.RequiredError('createDialogBulkOperationDto', 'Required parameter "createDialogBulkOperationDto" was null or undefined when calling bulk().');
+        if (requestParameters['confirmBulkOperationDto'] == null) {
+            throw new runtime.RequiredError('confirmBulkOperationDto', 'Required parameter "confirmBulkOperationDto" was null or undefined when calling bulk().');
         }
         const queryParameters = {};
         const headerParameters = {};
@@ -77,7 +77,7 @@ class DialogsManagementApi extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: (0, index_1.CreateDialogBulkOperationDtoToJSON)(requestParameters['createDialogBulkOperationDto']),
+            body: (0, index_1.ConfirmBulkOperationDtoToJSON)(requestParameters['confirmBulkOperationDto']),
         }, initOverrides);
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ProcessResponseDtoFromJSON)(jsonValue));
     }
@@ -90,7 +90,7 @@ class DialogsManagementApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * . .
+     * , ID . . .
      *
      */
     async bulkCancelRaw(requestParameters, initOverrides) {
@@ -115,11 +115,81 @@ class DialogsManagementApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ProcessResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * . .
+     * , ID . . .
      *
      */
     async bulkCancel(requestParameters, initOverrides) {
         const response = await this.bulkCancelRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+    /**
+     * prepare_id , . , . ready=true total . confirmation_path .
+     *
+     */
+    async bulkPreparationRaw(requestParameters, initOverrides) {
+        if (requestParameters['confirmBulkOperationDto'] == null) {
+            throw new runtime.RequiredError('confirmBulkOperationDto', 'Required parameter "confirmBulkOperationDto" was null or undefined when calling bulkPreparation().');
+        }
+        const queryParameters = {};
+        const headerParameters = {};
+        headerParameters['Content-Type'] = 'application/json';
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialogs"]);
+        }
+        const response = await this.request({
+            path: `/api/dialogs/bulk/preparation`,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: (0, index_1.ConfirmBulkOperationDtoToJSON)(requestParameters['confirmBulkOperationDto']),
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.PreparedDialogOperationDtoFromJSON)(jsonValue));
+    }
+    /**
+     * prepare_id , . , . ready=true total . confirmation_path .
+     *
+     */
+    async bulkPreparation(requestParameters, initOverrides) {
+        const response = await this.bulkPreparationRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+    /**
+     * . prepare_id confirmation_path .
+     *
+     */
+    async bulkPrepareRaw(requestParameters, initOverrides) {
+        if (requestParameters['createDialogBulkOperationDto'] == null) {
+            throw new runtime.RequiredError('createDialogBulkOperationDto', 'Required parameter "createDialogBulkOperationDto" was null or undefined when calling bulkPrepare().');
+        }
+        const queryParameters = {};
+        const headerParameters = {};
+        headerParameters['Content-Type'] = 'application/json';
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialogs"]);
+        }
+        const response = await this.request({
+            path: `/api/dialogs/bulk/prepare`,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: (0, index_1.CreateDialogBulkOperationDtoToJSON)(requestParameters['createDialogBulkOperationDto']),
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.BulkPreparationViewDtoFromJSON)(jsonValue));
+    }
+    /**
+     * . prepare_id confirmation_path .
+     *
+     */
+    async bulkPrepare(requestParameters, initOverrides) {
+        const response = await this.bulkPrepareRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
@@ -173,7 +243,7 @@ class DialogsManagementApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * .  ** :** - **Telegram**: 48 ( + ) - **VK**: 24 ( ) - **MAX**: 24 ( ) - **Discord**: ( ) - **Widget**: ( )  **:** - (is_deleted=true) - ( ) - Centrifugo  ** :** HTTP 202 , . GET /api/events/{eventId}: message_interactions.platform_delete.state pending ( ), succeeded ( ), failed ( error/reason) not_required ( ). . , DELETE.
+     * .  ** :** - **Telegram**: 48 ( + ) - **VK**: 24 ( ) - **MAX**: . Senler . 24 . - **Discord**: ( ) - **Widget**: ( )  **:** - (is_deleted=true) - ( ) - Centrifugo  ** :** HTTP 202 , . GET /api/events/{eventId}: message_interactions.platform_delete.state pending ( ), succeeded ( ), failed ( error/reason) not_required ( ). . , DELETE.
      *
      */
     async deleteEventsRaw(requestParameters, initOverrides) {
@@ -212,7 +282,7 @@ class DialogsManagementApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.DeleteMessageResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * .  ** :** - **Telegram**: 48 ( + ) - **VK**: 24 ( ) - **MAX**: 24 ( ) - **Discord**: ( ) - **Widget**: ( )  **:** - (is_deleted=true) - ( ) - Centrifugo  ** :** HTTP 202 , . GET /api/events/{eventId}: message_interactions.platform_delete.state pending ( ), succeeded ( ), failed ( error/reason) not_required ( ). . , DELETE.
+     * .  ** :** - **Telegram**: 48 ( + ) - **VK**: 24 ( ) - **MAX**: . Senler . 24 . - **Discord**: ( ) - **Widget**: ( )  **:** - (is_deleted=true) - ( ) - Centrifugo  ** :** HTTP 202 , . GET /api/events/{eventId}: message_interactions.platform_delete.state pending ( ), succeeded ( ), failed ( error/reason) not_required ( ). . , DELETE.
      *
      */
     async deleteEvents(requestParameters, initOverrides) {
@@ -358,7 +428,7 @@ class DialogsManagementApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * .
+     * id . , , .
      *
      */
     async getBulkRaw(requestParameters, initOverrides) {
@@ -383,7 +453,7 @@ class DialogsManagementApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ProcessResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * .
+     * id . , , .
      *
      */
     async getBulk(requestParameters, initOverrides) {
@@ -391,7 +461,7 @@ class DialogsManagementApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * . .
+     * , , . total. exact=false .
      *
      */
     async getBulkPreviewRaw(requestParameters, initOverrides) {
@@ -465,8 +535,11 @@ class DialogsManagementApi extends runtime.BaseAPI {
         if (requestParameters['testAutomationTriggerSessionId'] != null) {
             queryParameters['test_automation_trigger_session_id'] = requestParameters['testAutomationTriggerSessionId'];
         }
-        if (requestParameters['leadId'] != null) {
-            queryParameters['lead_id'] = requestParameters['leadId'];
+        if (requestParameters['contactId'] != null) {
+            queryParameters['contact_id'] = requestParameters['contactId'];
+        }
+        if (requestParameters['contactIds'] != null) {
+            queryParameters['contact_ids'] = requestParameters['contactIds'];
         }
         if (requestParameters['dialogIds'] != null) {
             queryParameters['dialog_ids'] = requestParameters['dialogIds'];
@@ -480,8 +553,8 @@ class DialogsManagementApi extends runtime.BaseAPI {
         if (requestParameters['operatorResponseStatus'] != null) {
             queryParameters['operator_response_status'] = requestParameters['operatorResponseStatus'];
         }
-        if (requestParameters['leadResponseStatus'] != null) {
-            queryParameters['lead_response_status'] = requestParameters['leadResponseStatus'];
+        if (requestParameters['contactResponseStatus'] != null) {
+            queryParameters['contact_response_status'] = requestParameters['contactResponseStatus'];
         }
         if (requestParameters['operatorAssignment'] != null) {
             queryParameters['operator_assignment'] = requestParameters['operatorAssignment'];
@@ -504,8 +577,8 @@ class DialogsManagementApi extends runtime.BaseAPI {
         if (requestParameters['hasChannel'] != null) {
             queryParameters['has_channel'] = requestParameters['hasChannel'];
         }
-        if (requestParameters['hasLead'] != null) {
-            queryParameters['has_lead'] = requestParameters['hasLead'];
+        if (requestParameters['hasContact'] != null) {
+            queryParameters['has_contact'] = requestParameters['hasContact'];
         }
         if (requestParameters['hasEvents'] != null) {
             queryParameters['has_events'] = requestParameters['hasEvents'];
@@ -557,7 +630,7 @@ class DialogsManagementApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.DialogBulkPreviewDtoFromJSON)(jsonValue));
     }
     /**
-     * . .
+     * , , . total. exact=false .
      *
      */
     async getBulkPreview(requestParameters, initOverrides) {
@@ -659,6 +732,7 @@ class DialogsManagementApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
+     * , , requestId request_id . confirmed , declined , pending .
      *
      */
     async getEventsReactionRaw(requestParameters, initOverrides) {
@@ -700,6 +774,7 @@ class DialogsManagementApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.MessageReactionDeliveryDtoFromJSON)(jsonValue));
     }
     /**
+     * , , requestId request_id . confirmed , declined , pending .
      *
      */
     async getEventsReaction(requestParameters, initOverrides) {
@@ -707,7 +782,8 @@ class DialogsManagementApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     *
+     * emojis , . selected_emojis , .
+     * ,
      */
     async getEventsReactionOptionsRaw(requestParameters, initOverrides) {
         if (requestParameters['dialogId'] == null) {
@@ -745,7 +821,8 @@ class DialogsManagementApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.MessageReactionOptionsDtoFromJSON)(jsonValue));
     }
     /**
-     *
+     * emojis , . selected_emojis , .
+     * ,
      */
     async getEventsReactionOptions(requestParameters, initOverrides) {
         const response = await this.getEventsReactionOptionsRaw(requestParameters, initOverrides);
@@ -884,7 +961,7 @@ class DialogsManagementApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * 50 , .
+     * . 50 , .
      *
      */
     async getSupportHistoryRaw(requestParameters, initOverrides) {
@@ -920,7 +997,7 @@ class DialogsManagementApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(index_1.DialogSupportChangeDtoFromJSON));
     }
     /**
-     * 50 , .
+     * . 50 , .
      *
      */
     async getSupportHistory(requestParameters, initOverrides) {
@@ -1070,7 +1147,7 @@ class DialogsManagementApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * , .
+     * . .
      *
      */
     async supportHandoffRaw(requestParameters, initOverrides) {
@@ -1111,7 +1188,7 @@ class DialogsManagementApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.DialogDtoFromJSON)(jsonValue));
     }
     /**
-     * , .
+     * . .
      *
      */
     async supportHandoff(requestParameters, initOverrides) {
@@ -1119,7 +1196,7 @@ class DialogsManagementApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * . ; .
+     * . .
      *
      */
     async supportReopenRaw(requestParameters, initOverrides) {
@@ -1155,7 +1232,7 @@ class DialogsManagementApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.DialogDtoFromJSON)(jsonValue));
     }
     /**
-     * . ; .
+     * . .
      *
      */
     async supportReopen(requestParameters, initOverrides) {
@@ -1406,6 +1483,7 @@ class DialogsManagementApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
+     * , Telegram-. pending request_id.
      *
      */
     async updateEventsReactionRaw(requestParameters, initOverrides) {
@@ -1449,6 +1527,7 @@ class DialogsManagementApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.MessageReactionDeliveryDtoFromJSON)(jsonValue));
     }
     /**
+     * , Telegram-. pending request_id.
      *
      */
     async updateEventsReaction(requestParameters, initOverrides) {
@@ -1780,7 +1859,7 @@ class DialogsManagementApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * . .
+     * , user_id. group_id. user_id . .
      *
      */
     async updateSupportAssignmentRaw(requestParameters, initOverrides) {
@@ -1821,7 +1900,7 @@ class DialogsManagementApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.DialogDtoFromJSON)(jsonValue));
     }
     /**
-     * . .
+     * , user_id. group_id. user_id . .
      *
      */
     async updateSupportAssignment(requestParameters, initOverrides) {
@@ -1885,6 +1964,20 @@ exports.BulkAcceptLanguageEnum = {
  * @export
  */
 exports.BulkCancelAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+};
+/**
+ * @export
+ */
+exports.BulkPreparationAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+};
+/**
+ * @export
+ */
+exports.BulkPrepareAcceptLanguageEnum = {
     Ru: 'ru',
     En: 'en'
 };
@@ -1996,7 +2089,7 @@ exports.GetBulkPreviewOperatorResponseStatusEnum = {
 /**
  * @export
  */
-exports.GetBulkPreviewLeadResponseStatusEnum = {
+exports.GetBulkPreviewContactResponseStatusEnum = {
     Answered: 'answered',
     Unanswered: 'unanswered',
     NotApplicable: 'not_applicable'

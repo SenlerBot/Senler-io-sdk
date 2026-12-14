@@ -1232,7 +1232,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     *
+     * . , API .
      *
      */
     async projectVariablesDeactivateRaw(requestParameters: ProjectVariablesDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariablesDeactivate200Response>> {
@@ -1291,7 +1291,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     *
+     * . , API .
      *
      */
     async projectVariablesDeactivate(requestParameters: ProjectVariablesDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariablesDeactivate200Response> {
@@ -1300,7 +1300,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     *
+     * , , . app_id.
      *
      */
     async projectVariablesGetByIdRaw(requestParameters: ProjectVariablesGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
@@ -1363,7 +1363,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     *
+     * , , . app_id.
      *
      */
     async projectVariablesGetById(requestParameters: ProjectVariablesGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
@@ -1445,6 +1445,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
+     * .
      *
      */
     async reactionRaw(requestParameters: ReactionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
@@ -1506,6 +1507,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
+     * .
      *
      */
     async reaction(requestParameters: ReactionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
@@ -1819,8 +1821,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * array
+     * array. value .
+     *
      */
     async updateTypeArrayRaw(requestParameters: UpdateTypeArrayRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1888,8 +1890,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * array
+     * array. value .
+     *
      */
     async updateTypeArray(requestParameters: UpdateTypeArrayRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.updateTypeArrayRaw(requestParameters, initOverrides);
@@ -1897,8 +1899,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * boolean
+     * (boolean). true false value.
+     *
      */
     async updateTypeBooleanRaw(requestParameters: UpdateTypeBooleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1966,8 +1968,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * boolean
+     * (boolean). true false value.
+     *
      */
     async updateTypeBoolean(requestParameters: UpdateTypeBooleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.updateTypeBooleanRaw(requestParameters, initOverrides);
@@ -1975,8 +1977,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * date
+     * date. value ISO 8601.
+     *
      */
     async updateTypeDateRaw(requestParameters: UpdateTypeDateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -2044,8 +2046,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * date
+     * date. value ISO 8601.
+     *
      */
     async updateTypeDate(requestParameters: UpdateTypeDateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.updateTypeDateRaw(requestParameters, initOverrides);
@@ -2053,8 +2055,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * JSON- .
-     * json -
+     * json value .
+     * JSON ()
      */
     async updateTypeJsonArrayRaw(requestParameters: UpdateTypeJsonArrayRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -2122,8 +2124,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * JSON- .
-     * json -
+     * json value .
+     * JSON ()
      */
     async updateTypeJsonArray(requestParameters: UpdateTypeJsonArrayRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.updateTypeJsonArrayRaw(requestParameters, initOverrides);
@@ -2131,8 +2133,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * JSON- .
-     * json
+     * json true false value.
+     * JSON ( )
      */
     async updateTypeJsonBooleanRaw(requestParameters: UpdateTypeJsonBooleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -2200,8 +2202,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * JSON- .
-     * json
+     * json true false value.
+     * JSON ( )
      */
     async updateTypeJsonBoolean(requestParameters: UpdateTypeJsonBooleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.updateTypeJsonBooleanRaw(requestParameters, initOverrides);
@@ -2209,8 +2211,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * JSON- null.
-     * json null
+     * json null. .
+     * JSON (null)
      */
     async updateTypeJsonNullRaw(requestParameters: UpdateTypeJsonNullRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -2268,8 +2270,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * JSON- null.
-     * json null
+     * json null. .
+     * JSON (null)
      */
     async updateTypeJsonNull(requestParameters: UpdateTypeJsonNullRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.updateTypeJsonNullRaw(requestParameters, initOverrides);
@@ -2277,8 +2279,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * JSON- .
-     * json
+     * json value.
+     * JSON ()
      */
     async updateTypeJsonNumberRaw(requestParameters: UpdateTypeJsonNumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -2346,8 +2348,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * JSON- .
-     * json
+     * json value.
+     * JSON ()
      */
     async updateTypeJsonNumber(requestParameters: UpdateTypeJsonNumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.updateTypeJsonNumberRaw(requestParameters, initOverrides);
@@ -2355,8 +2357,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * JSON- .
-     * json -
+     * json value .
+     * JSON ()
      */
     async updateTypeJsonObjectRaw(requestParameters: UpdateTypeJsonObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -2424,8 +2426,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * JSON- .
-     * json -
+     * json value .
+     * JSON ()
      */
     async updateTypeJsonObject(requestParameters: UpdateTypeJsonObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.updateTypeJsonObjectRaw(requestParameters, initOverrides);
@@ -2433,8 +2435,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * JSON- .
-     * json
+     * json value.
+     * JSON ()
      */
     async updateTypeJsonStringRaw(requestParameters: UpdateTypeJsonStringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -2502,8 +2504,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * JSON- .
-     * json
+     * json value.
+     * JSON ()
      */
     async updateTypeJsonString(requestParameters: UpdateTypeJsonStringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.updateTypeJsonStringRaw(requestParameters, initOverrides);
@@ -2511,8 +2513,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * number
+     * (number). value.
+     *
      */
     async updateTypeNumberRaw(requestParameters: UpdateTypeNumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -2580,8 +2582,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * number
+     * (number). value.
+     *
      */
     async updateTypeNumber(requestParameters: UpdateTypeNumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.updateTypeNumberRaw(requestParameters, initOverrides);
@@ -2589,8 +2591,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * object
+     * object. value .
+     *
      */
     async updateTypeObjectRaw(requestParameters: UpdateTypeObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -2658,8 +2660,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * object
+     * object. value .
+     *
      */
     async updateTypeObject(requestParameters: UpdateTypeObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.updateTypeObjectRaw(requestParameters, initOverrides);
@@ -2667,6 +2669,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
+     * reaction. value null.
      *
      */
     async updateTypeReactionRaw(requestParameters: UpdateTypeReactionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
@@ -2735,6 +2738,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
+     * reaction. value null.
      *
      */
     async updateTypeReaction(requestParameters: UpdateTypeReactionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
@@ -2743,8 +2747,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * string
+     * (string). value.
+     *
      */
     async updateTypeStringRaw(requestParameters: UpdateTypeStringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -2812,8 +2816,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * string
+     * (string). value.
+     *
      */
     async updateTypeString(requestParameters: UpdateTypeStringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.updateTypeStringRaw(requestParameters, initOverrides);
@@ -3279,6 +3283,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
+     * . null .
      *
      */
     async updateValueReactionRaw(requestParameters: UpdateValueReactionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
@@ -3347,6 +3352,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
+     * . null .
      *
      */
     async updateValueReaction(requestParameters: UpdateValueReactionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {

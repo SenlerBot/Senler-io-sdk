@@ -13,7 +13,7 @@
  * Do not edit the class manually.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.AutomationTransitionEventResponseDtoOutcomeEnum = void 0;
+exports.AutomationTransitionEventResponseDtoRejectionReasonEnum = exports.AutomationTransitionEventResponseDtoOutcomeEnum = void 0;
 exports.instanceOfAutomationTransitionEventResponseDto = instanceOfAutomationTransitionEventResponseDto;
 exports.AutomationTransitionEventResponseDtoFromJSON = AutomationTransitionEventResponseDtoFromJSON;
 exports.AutomationTransitionEventResponseDtoFromJSONTyped = AutomationTransitionEventResponseDtoFromJSONTyped;
@@ -27,6 +27,12 @@ exports.AutomationTransitionEventResponseDtoOutcomeEnum = {
     NoConnection: 'no_connection',
     Duplicate: 'duplicate',
     Rejected: 'rejected'
+};
+/**
+ * @export
+ */
+exports.AutomationTransitionEventResponseDtoRejectionReasonEnum = {
+    ButtonRemoved: 'button_removed'
 };
 /**
  * Check if a given object implements the AutomationTransitionEventResponseDto interface.
@@ -68,9 +74,12 @@ function AutomationTransitionEventResponseDtoFromJSONTyped(json, ignoreDiscrimin
         'sourcePort': json['source_port'],
         'buttonId': json['button_id'],
         'buttonTextSnapshot': json['button_text_snapshot'],
+        'branchName': json['branch_name'] == null ? undefined : json['branch_name'],
+        'bookingOperation': json['booking_operation'] == null ? undefined : json['booking_operation'],
         'sourceEventId': json['source_event_id'],
         'targetNodeIds': json['target_node_ids'],
         'outcome': json['outcome'],
+        'rejectionReason': json['rejection_reason'] == null ? undefined : json['rejection_reason'],
         'createdAt': (new Date(json['created_at'])),
     };
 }
@@ -88,9 +97,12 @@ function AutomationTransitionEventResponseDtoToJSONTyped(value, ignoreDiscrimina
         'source_port': value['sourcePort'],
         'button_id': value['buttonId'],
         'button_text_snapshot': value['buttonTextSnapshot'],
+        'branch_name': value['branchName'],
+        'booking_operation': value['bookingOperation'],
         'source_event_id': value['sourceEventId'],
         'target_node_ids': value['targetNodeIds'],
         'outcome': value['outcome'],
+        'rejection_reason': value['rejectionReason'],
         'created_at': ((value['createdAt']).toISOString()),
     };
 }

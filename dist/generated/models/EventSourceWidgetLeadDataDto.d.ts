@@ -35,7 +35,7 @@ export interface EventSourceWidgetLeadDataDto {
      * @type {string}
      * @memberof EventSourceWidgetLeadDataDto
      */
-    leadId: string;
+    contactId?: string;
     /**
      * ID
      * @type {string}

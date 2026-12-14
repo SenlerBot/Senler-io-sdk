@@ -109,7 +109,7 @@ export interface UpdateSupportScheduleShiftsRequest {
 export class SupportSchedulesApi extends runtime.BaseAPI {
 
     /**
-     * .
+     * assignmentId. .
      *
      */
     async deleteSupportScheduleAssignmentsRaw(requestParameters: DeleteSupportScheduleAssignmentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SuccessResponseDto>> {
@@ -164,7 +164,7 @@ export class SupportSchedulesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
+     * assignmentId. .
      *
      */
     async deleteSupportScheduleAssignments(requestParameters: DeleteSupportScheduleAssignmentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuccessResponseDto> {
@@ -237,7 +237,7 @@ export class SupportSchedulesApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , UTC- .
+     * UTC, .
      *
      */
     async getSupportScheduleRaw(requestParameters: GetSupportScheduleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SupportScheduleResponseDto>> {
@@ -293,7 +293,7 @@ export class SupportSchedulesApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , UTC- .
+     * UTC, .
      *
      */
     async getSupportSchedule(requestParameters: GetSupportScheduleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SupportScheduleResponseDto> {
@@ -302,7 +302,7 @@ export class SupportSchedulesApi extends runtime.BaseAPI {
     }
 
     /**
-     * UTC-. shift_id .
+     * . project_member_id, starts_at ends_at . shift_id. , is_day_off is_vacation.
      *
      */
     async supportScheduleAssignmentsRaw(requestParameters: SupportScheduleAssignmentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SupportScheduleAssignmentDto>> {
@@ -360,7 +360,7 @@ export class SupportSchedulesApi extends runtime.BaseAPI {
     }
 
     /**
-     * UTC-. shift_id .
+     * . project_member_id, starts_at ends_at . shift_id. , is_day_off is_vacation.
      *
      */
     async supportScheduleAssignments(requestParameters: SupportScheduleAssignmentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SupportScheduleAssignmentDto> {
@@ -369,7 +369,7 @@ export class SupportSchedulesApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
+     * . , .
      *
      */
     async supportScheduleShiftsRaw(requestParameters: SupportScheduleShiftsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SupportShiftDto>> {
@@ -427,7 +427,7 @@ export class SupportSchedulesApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
+     * . , .
      *
      */
     async supportScheduleShifts(requestParameters: SupportScheduleShiftsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SupportShiftDto> {
@@ -436,7 +436,7 @@ export class SupportSchedulesApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , .
+     * , , . . .
      *
      */
     async updateSupportScheduleAssignmentsRaw(requestParameters: UpdateSupportScheduleAssignmentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SupportScheduleAssignmentDto>> {
@@ -501,7 +501,7 @@ export class SupportSchedulesApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , .
+     * , , . . .
      *
      */
     async updateSupportScheduleAssignments(requestParameters: UpdateSupportScheduleAssignmentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SupportScheduleAssignmentDto> {
@@ -510,7 +510,7 @@ export class SupportSchedulesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
+     * . enabled.
      *
      */
     async updateSupportScheduleSettingsRaw(requestParameters: UpdateSupportScheduleSettingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SupportScheduleSettingsDto>> {
@@ -568,7 +568,7 @@ export class SupportSchedulesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
+     * . enabled.
      *
      */
     async updateSupportScheduleSettings(requestParameters: UpdateSupportScheduleSettingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SupportScheduleSettingsDto> {

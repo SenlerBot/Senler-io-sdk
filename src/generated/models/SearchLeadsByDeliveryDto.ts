@@ -44,11 +44,11 @@ export interface SearchLeadsByDeliveryDto {
      */
     channelIds?: Array<string>;
     /**
-     * ID . ; , .
+     * ID , 24 . channel_id, . UUID channel_ids.
      * @type {string}
      * @memberof SearchLeadsByDeliveryDto
      */
-    leadId?: string;
+    contactId?: string;
     /**
      * . .
      * @type {string}
@@ -109,7 +109,7 @@ export function SearchLeadsByDeliveryDtoFromJSONTyped(json: any, ignoreDiscrimin
         'deliveryId': json['delivery_id'],
         'runId': json['run_id'],
         'channelIds': json['channel_ids'] == null ? undefined : json['channel_ids'],
-        'leadId': json['lead_id'] == null ? undefined : json['lead_id'],
+        'contactId': json['contact_id'] == null ? undefined : json['contact_id'],
         'result': json['result'] == null ? undefined : json['result'],
         'limit': json['limit'] == null ? undefined : json['limit'],
         'cursor': json['cursor'] == null ? undefined : json['cursor'],
@@ -131,7 +131,7 @@ export function SearchLeadsByDeliveryDtoToJSONTyped(value?: SearchLeadsByDeliver
         'delivery_id': value['deliveryId'],
         'run_id': value['runId'],
         'channel_ids': value['channelIds'],
-        'lead_id': value['leadId'],
+        'contact_id': value['contactId'],
         'result': value['result'],
         'limit': value['limit'],
         'cursor': value['cursor'],

@@ -38,13 +38,13 @@ export interface DeliveryLeadDto {
      * @type {string}
      * @memberof DeliveryLeadDto
      */
-    leadId: string;
+    contactId: string;
     /**
      * . null, .
      * @type {LeadResponseDto}
      * @memberof DeliveryLeadDto
      */
-    lead: LeadResponseDto | null;
+    contact: LeadResponseDto | null;
     /**
      * UUID
      * @type {string}
@@ -164,8 +164,8 @@ export type DeliveryLeadDtoDeliveryStatusEnum = typeof DeliveryLeadDtoDeliverySt
  */
 export function instanceOfDeliveryLeadDto(value: object): value is DeliveryLeadDto {
     if (!('id' in value) || value['id'] === undefined) return false;
-    if (!('leadId' in value) || value['leadId'] === undefined) return false;
-    if (!('lead' in value) || value['lead'] === undefined) return false;
+    if (!('contactId' in value) || value['contactId'] === undefined) return false;
+    if (!('contact' in value) || value['contact'] === undefined) return false;
     if (!('channelId' in value) || value['channelId'] === undefined) return false;
     if (!('channelType' in value) || value['channelType'] === undefined) return false;
     if (!('externalUserId' in value) || value['externalUserId'] === undefined) return false;
@@ -192,8 +192,8 @@ export function DeliveryLeadDtoFromJSONTyped(json: any, ignoreDiscriminator: boo
     return {
 
         'id': json['id'],
-        'leadId': json['lead_id'],
-        'lead': LeadResponseDtoFromJSON(json['lead']),
+        'contactId': json['contact_id'],
+        'contact': LeadResponseDtoFromJSON(json['contact']),
         'channelId': json['channel_id'],
         'channelType': json['channel_type'],
         'externalUserId': json['external_user_id'],
@@ -221,8 +221,8 @@ export function DeliveryLeadDtoToJSONTyped(value?: DeliveryLeadDto | null, ignor
     return {
 
         'id': value['id'],
-        'lead_id': value['leadId'],
-        'lead': LeadResponseDtoToJSON(value['lead']),
+        'contact_id': value['contactId'],
+        'contact': LeadResponseDtoToJSON(value['contact']),
         'channel_id': value['channelId'],
         'channel_type': value['channelType'],
         'external_user_id': value['externalUserId'],

@@ -9,8 +9,8 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import type { AutomationSelectedNodeDto } from './AutomationSelectedNodeDto';
 import type { AutomationEdgeResponseDto } from './AutomationEdgeResponseDto';
-import type { AutomationNodeResponseDto } from './AutomationNodeResponseDto';
 /**
  * AutomationNodesResponseDto.
  * @export
@@ -37,10 +37,10 @@ export interface AutomationNodesResponseDto {
     versionId: string | null;
     /**
      * .
-     * @type {Array<AutomationNodeResponseDto>}
+     * @type {Array<AutomationSelectedNodeDto>}
      * @memberof AutomationNodesResponseDto
      */
-    nodes: Array<AutomationNodeResponseDto>;
+    nodes: Array<AutomationSelectedNodeDto>;
     /**
      * ID, .
      * @type {Array<string>}

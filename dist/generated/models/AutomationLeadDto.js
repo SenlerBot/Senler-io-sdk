@@ -24,7 +24,7 @@ const AutomationLeadTaskDto_1 = require("./AutomationLeadTaskDto");
  * Check if a given object implements the AutomationLeadDto interface.
  */
 function instanceOfAutomationLeadDto(value) {
-    if (!('lead' in value) || value['lead'] === undefined)
+    if (!('contact' in value) || value['contact'] === undefined)
         return false;
     if (!('task' in value) || value['task'] === undefined)
         return false;
@@ -38,7 +38,8 @@ function AutomationLeadDtoFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'lead': (0, LeadResponseDto_1.LeadResponseDtoFromJSON)(json['lead']),
+        'contact': (0, LeadResponseDto_1.LeadResponseDtoFromJSON)(json['contact']),
+        'additionalProfiles': json['additional_profiles'] == null ? undefined : (json['additional_profiles'].map(LeadResponseDto_1.LeadResponseDtoFromJSON)),
         'task': (0, AutomationLeadTaskDto_1.AutomationLeadTaskDtoFromJSON)(json['task']),
     };
 }
@@ -50,7 +51,8 @@ function AutomationLeadDtoToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'lead': (0, LeadResponseDto_1.LeadResponseDtoToJSON)(value['lead']),
+        'contact': (0, LeadResponseDto_1.LeadResponseDtoToJSON)(value['contact']),
+        'additional_profiles': value['additionalProfiles'] == null ? undefined : (value['additionalProfiles'].map(LeadResponseDto_1.LeadResponseDtoToJSON)),
         'task': (0, AutomationLeadTaskDto_1.AutomationLeadTaskDtoToJSON)(value['task']),
     };
 }

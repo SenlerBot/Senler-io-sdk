@@ -54,7 +54,7 @@ const index_1 = require("../models/index");
  */
 class SupportSchedulesApi extends runtime.BaseAPI {
     /**
-     * .
+     * assignmentId. .
      *
      */
     async deleteSupportScheduleAssignmentsRaw(requestParameters, initOverrides) {
@@ -93,7 +93,7 @@ class SupportSchedulesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.SuccessResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * .
+     * assignmentId. .
      *
      */
     async deleteSupportScheduleAssignments(requestParameters, initOverrides) {
@@ -148,7 +148,7 @@ class SupportSchedulesApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * , , UTC- .
+     * UTC, .
      *
      */
     async getSupportScheduleRaw(requestParameters, initOverrides) {
@@ -190,7 +190,7 @@ class SupportSchedulesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.SupportScheduleResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * , , UTC- .
+     * UTC, .
      *
      */
     async getSupportSchedule(requestParameters, initOverrides) {
@@ -198,7 +198,7 @@ class SupportSchedulesApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * UTC-. shift_id .
+     * . project_member_id, starts_at ends_at . shift_id. , is_day_off is_vacation.
      *
      */
     async supportScheduleAssignmentsRaw(requestParameters, initOverrides) {
@@ -239,7 +239,7 @@ class SupportSchedulesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.SupportScheduleAssignmentDtoFromJSON)(jsonValue));
     }
     /**
-     * UTC-. shift_id .
+     * . project_member_id, starts_at ends_at . shift_id. , is_day_off is_vacation.
      *
      */
     async supportScheduleAssignments(requestParameters, initOverrides) {
@@ -247,7 +247,7 @@ class SupportSchedulesApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * . .
+     * . , .
      *
      */
     async supportScheduleShiftsRaw(requestParameters, initOverrides) {
@@ -288,7 +288,7 @@ class SupportSchedulesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.SupportShiftDtoFromJSON)(jsonValue));
     }
     /**
-     * . .
+     * . , .
      *
      */
     async supportScheduleShifts(requestParameters, initOverrides) {
@@ -296,7 +296,7 @@ class SupportSchedulesApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * , , .
+     * , , . . .
      *
      */
     async updateSupportScheduleAssignmentsRaw(requestParameters, initOverrides) {
@@ -340,7 +340,7 @@ class SupportSchedulesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.SupportScheduleAssignmentDtoFromJSON)(jsonValue));
     }
     /**
-     * , , .
+     * , , . . .
      *
      */
     async updateSupportScheduleAssignments(requestParameters, initOverrides) {
@@ -348,7 +348,7 @@ class SupportSchedulesApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * .
+     * . enabled.
      *
      */
     async updateSupportScheduleSettingsRaw(requestParameters, initOverrides) {
@@ -389,7 +389,7 @@ class SupportSchedulesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.SupportScheduleSettingsDtoFromJSON)(jsonValue));
     }
     /**
-     * .
+     * . enabled.
      *
      */
     async updateSupportScheduleSettings(requestParameters, initOverrides) {

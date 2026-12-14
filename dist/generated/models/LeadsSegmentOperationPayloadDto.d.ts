@@ -17,6 +17,12 @@ import type { LeadsSegmentOperationParamsDto } from './LeadsSegmentOperationPara
  */
 export interface LeadsSegmentOperationPayloadDto {
     /**
+     * .
+     * @type {boolean}
+     * @memberof LeadsSegmentOperationPayloadDto
+     */
+    frozenAudience?: boolean;
+    /**
      * ID
      * @type {string}
      * @memberof LeadsSegmentOperationPayloadDto

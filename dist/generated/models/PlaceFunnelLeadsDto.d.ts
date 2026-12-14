@@ -57,7 +57,7 @@ export interface PlaceFunnelLeadsDto {
      * @type {Array<FunnelPlacementDto>}
      * @memberof PlaceFunnelLeadsDto
      */
-    leads: Array<FunnelPlacementDto>;
+    contacts: Array<FunnelPlacementDto>;
 }
 /**
  * Check if a given object implements the PlaceFunnelLeadsDto interface.

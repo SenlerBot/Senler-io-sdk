@@ -60,7 +60,7 @@ export interface CabinetStatisticsOverviewResponseDto {
      * @type {StatisticsLeadBaseDto}
      * @memberof CabinetStatisticsOverviewResponseDto
      */
-    leadBase: StatisticsLeadBaseDto;
+    contactBase: StatisticsLeadBaseDto;
 }
 /**
  * @export

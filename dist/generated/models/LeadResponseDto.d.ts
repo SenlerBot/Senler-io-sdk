@@ -22,6 +22,12 @@ import type { SegmentMembershipResponseDto } from './SegmentMembershipResponseDt
  */
 export interface LeadResponseDto {
     /**
+     * ID , .
+     * @type {string}
+     * @memberof LeadResponseDto
+     */
+    contactId?: string;
+    /**
      * . .
      * @type {Array<LeadAnalyticsIdentifierDto>}
      * @memberof LeadResponseDto
@@ -51,12 +57,6 @@ export interface LeadResponseDto {
      * @memberof LeadResponseDto
      */
     city?: string | null;
-    /**
-     *
-     * @type {Array<string>}
-     * @memberof LeadResponseDto
-     */
-    labels?: Array<string>;
     /**
      *
      * @type {string}
@@ -200,13 +200,13 @@ export interface LeadResponseDto {
      * @type {string}
      * @memberof LeadResponseDto
      */
-    leadSource: LeadResponseDtoLeadSourceEnum;
+    contactSource: LeadResponseDtoContactSourceEnum;
     /**
      * : user = , group_chat = , channel = /
      * @type {string}
      * @memberof LeadResponseDto
      */
-    leadType: LeadResponseDtoLeadTypeEnum;
+    contactType: LeadResponseDtoContactTypeEnum;
     /**
      *
      * @type {string}
@@ -293,8 +293,9 @@ export type LeadResponseDtoChannelTypeEnum = typeof LeadResponseDtoChannelTypeEn
 /**
  * @export
  */
-export declare const LeadResponseDtoLeadSourceEnum: {
+export declare const LeadResponseDtoContactSourceEnum: {
     readonly GroupJoin: "group_join";
+    readonly VkLeadForm: "vk_lead_form";
     readonly GroupLeave: "group_leave";
     readonly Message: "message";
     readonly MessageAllow: "message_allow";
@@ -306,16 +307,16 @@ export declare const LeadResponseDtoLeadSourceEnum: {
     readonly Manual: "manual";
     readonly Imported: "imported";
 };
-export type LeadResponseDtoLeadSourceEnum = typeof LeadResponseDtoLeadSourceEnum[keyof typeof LeadResponseDtoLeadSourceEnum];
+export type LeadResponseDtoContactSourceEnum = typeof LeadResponseDtoContactSourceEnum[keyof typeof LeadResponseDtoContactSourceEnum];
 /**
  * @export
  */
-export declare const LeadResponseDtoLeadTypeEnum: {
+export declare const LeadResponseDtoContactTypeEnum: {
     readonly User: "user";
     readonly GroupChat: "group_chat";
     readonly Channel: "channel";
 };
-export type LeadResponseDtoLeadTypeEnum = typeof LeadResponseDtoLeadTypeEnum[keyof typeof LeadResponseDtoLeadTypeEnum];
+export type LeadResponseDtoContactTypeEnum = typeof LeadResponseDtoContactTypeEnum[keyof typeof LeadResponseDtoContactTypeEnum];
 /**
  * Check if a given object implements the LeadResponseDto interface.
  */

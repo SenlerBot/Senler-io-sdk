@@ -135,12 +135,12 @@ export declare class AdvertisingApi extends runtime.BaseAPI {
      */
     getAccounts(requestParameters: GetAccountsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AdAccountResponseDto>>;
     /**
-     * , , .
+     * , .
      *
      */
     getAccountsOptionsRaw(requestParameters: GetAccountsOptionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AdOptionDto>>>;
     /**
-     * , , .
+     * , .
      *
      */
     getAccountsOptions(requestParameters: GetAccountsOptionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AdOptionDto>>;
@@ -294,7 +294,6 @@ export type GetAccountsAcceptLanguageEnum = typeof GetAccountsAcceptLanguageEnum
  */
 export declare const GetAccountsOptionsResourceEnum: {
     readonly Packages: "packages";
-    readonly LeadForms: "lead_forms";
     readonly Feeds: "feeds";
     readonly Targets: "targets";
 };

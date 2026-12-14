@@ -78,6 +78,7 @@ function EventFunnelDtoFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
+        'contactId': json['contact_id'] == null ? undefined : json['contact_id'],
         'markers': json['markers'] == null ? undefined : (json['markers'].map(FunnelMarkerSnapshotDto_1.FunnelMarkerSnapshotDtoFromJSON)),
         'fromMarkers': json['from_markers'] == null ? undefined : (json['from_markers'].map(FunnelMarkerSnapshotDto_1.FunnelMarkerSnapshotDtoFromJSON)),
         'addedMarkers': json['added_markers'] == null ? undefined : (json['added_markers'].map(FunnelMarkerSnapshotDto_1.FunnelMarkerSnapshotDtoFromJSON)),
@@ -111,6 +112,7 @@ function EventFunnelDtoToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
+        'contact_id': value['contactId'],
         'markers': value['markers'] == null ? undefined : (value['markers'].map(FunnelMarkerSnapshotDto_1.FunnelMarkerSnapshotDtoToJSON)),
         'from_markers': value['fromMarkers'] == null ? undefined : (value['fromMarkers'].map(FunnelMarkerSnapshotDto_1.FunnelMarkerSnapshotDtoToJSON)),
         'added_markers': value['addedMarkers'] == null ? undefined : (value['addedMarkers'].map(FunnelMarkerSnapshotDto_1.FunnelMarkerSnapshotDtoToJSON)),

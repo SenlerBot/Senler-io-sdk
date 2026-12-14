@@ -22,7 +22,7 @@ exports.AttachmentSendToSelfRequestDtoToJSONTyped = AttachmentSendToSelfRequestD
  * Check if a given object implements the AttachmentSendToSelfRequestDto interface.
  */
 function instanceOfAttachmentSendToSelfRequestDto(value) {
-    if (!('recipientLeadId' in value) || value['recipientLeadId'] === undefined)
+    if (!('contactId' in value) || value['contactId'] === undefined)
         return false;
     return true;
 }
@@ -34,7 +34,7 @@ function AttachmentSendToSelfRequestDtoFromJSONTyped(json, ignoreDiscriminator) 
         return json;
     }
     return {
-        'recipientLeadId': json['recipient_lead_id'],
+        'contactId': json['contact_id'],
     };
 }
 function AttachmentSendToSelfRequestDtoToJSON(json) {
@@ -45,6 +45,6 @@ function AttachmentSendToSelfRequestDtoToJSONTyped(value, ignoreDiscriminator = 
         return value;
     }
     return {
-        'recipient_lead_id': value['recipientLeadId'],
+        'contact_id': value['contactId'],
     };
 }

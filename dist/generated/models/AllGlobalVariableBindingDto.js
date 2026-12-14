@@ -24,7 +24,7 @@ exports.AllGlobalVariableBindingDtoToJSONTyped = AllGlobalVariableBindingDtoToJS
  */
 exports.AllGlobalVariableBindingDtoScopeEnum = {
     Project: 'project',
-    Lead: 'lead',
+    Contact: 'contact',
     Dialog: 'dialog'
 };
 /**

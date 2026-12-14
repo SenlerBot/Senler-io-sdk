@@ -59,7 +59,7 @@ function ExportVariableLeadsByBooleanDtoFromJSONTyped(json, ignoreDiscriminator)
     return {
         'projectId': json['project_id'],
         'channelIds': json['channel_ids'] == null ? undefined : json['channel_ids'],
-        'leadId': json['lead_id'] == null ? undefined : json['lead_id'],
+        'contactId': json['contact_id'] == null ? undefined : json['contact_id'],
         'variableName': json['variable_name'],
         'format': json['format'],
         'encoding': json['encoding'],
@@ -76,7 +76,7 @@ function ExportVariableLeadsByBooleanDtoToJSONTyped(value, ignoreDiscriminator =
     return {
         'project_id': value['projectId'],
         'channel_ids': value['channelIds'],
-        'lead_id': value['leadId'],
+        'contact_id': value['contactId'],
         'variable_name': value['variableName'],
         'format': value['format'],
         'encoding': value['encoding'],

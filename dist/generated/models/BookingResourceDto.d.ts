@@ -34,12 +34,6 @@ export interface BookingResourceDto {
      */
     name: string;
     /**
-     * ,
-     * @type {string}
-     * @memberof BookingResourceDto
-     */
-    type: string;
-    /**
      *
      * @type {number}
      * @memberof BookingResourceDto
@@ -51,6 +45,12 @@ export interface BookingResourceDto {
      * @memberof BookingResourceDto
      */
     isEnabled: boolean;
+    /**
+     *
+     * @type {string}
+     * @memberof BookingResourceDto
+     */
+    type: string;
 }
 /**
  * Check if a given object implements the BookingResourceDto interface.

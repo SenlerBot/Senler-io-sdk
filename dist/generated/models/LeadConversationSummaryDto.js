@@ -22,7 +22,7 @@ exports.LeadConversationSummaryDtoToJSONTyped = LeadConversationSummaryDtoToJSON
  * Check if a given object implements the LeadConversationSummaryDto interface.
  */
 function instanceOfLeadConversationSummaryDto(value) {
-    if (!('leadId' in value) || value['leadId'] === undefined)
+    if (!('contactId' in value) || value['contactId'] === undefined)
         return false;
     if (!('dialogsCount' in value) || value['dialogsCount'] === undefined)
         return false;
@@ -38,7 +38,7 @@ function LeadConversationSummaryDtoFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'leadId': json['lead_id'],
+        'contactId': json['contact_id'],
         'dialogsCount': json['dialogs_count'],
         'historyReady': json['history_ready'],
     };
@@ -51,7 +51,7 @@ function LeadConversationSummaryDtoToJSONTyped(value, ignoreDiscriminator = fals
         return value;
     }
     return {
-        'lead_id': value['leadId'],
+        'contact_id': value['contactId'],
         'dialogs_count': value['dialogsCount'],
         'history_ready': value['historyReady'],
     };

@@ -28,11 +28,11 @@ export interface SearchVariableLeadsByArrayItemDto {
      */
     channelIds?: Array<string>;
     /**
-     * ID
+     * ID , 24 . channel_id, .
      * @type {string}
      * @memberof SearchVariableLeadsByArrayItemDto
      */
-    leadId?: string;
+    contactId?: string;
     /**
      *
      * @type {string}
@@ -46,11 +46,11 @@ export interface SearchVariableLeadsByArrayItemDto {
      */
     limit?: number;
     /**
-     * ID . , .
+     * . ID , 24 . channel_id, .
      * @type {Array<string>}
      * @memberof SearchVariableLeadsByArrayItemDto
      */
-    leadIds?: Array<string>;
+    contactIds?: Array<string>;
     /**
      * . false , length.
      * @type {boolean}

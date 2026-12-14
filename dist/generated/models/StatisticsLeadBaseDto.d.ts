@@ -20,19 +20,19 @@ export interface StatisticsLeadBaseDto {
      * @type {number}
      * @memberof StatisticsLeadBaseDto
      */
-    totalLeads: number;
+    totalContacts: number;
     /**
      * ,
      * @type {number}
      * @memberof StatisticsLeadBaseDto
      */
-    subscribedLeads: number;
+    subscribedContacts: number;
     /**
      * ,
      * @type {number}
      * @memberof StatisticsLeadBaseDto
      */
-    unavailableLeads: number;
+    unavailableContacts: number;
     /**
      * , %
      * @type {number}

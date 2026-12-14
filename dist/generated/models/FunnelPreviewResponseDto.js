@@ -23,7 +23,7 @@ const FunnelPreviewLeadDto_1 = require("./FunnelPreviewLeadDto");
  * Check if a given object implements the FunnelPreviewResponseDto interface.
  */
 function instanceOfFunnelPreviewResponseDto(value) {
-    if (!('leads' in value) || value['leads'] === undefined)
+    if (!('contacts' in value) || value['contacts'] === undefined)
         return false;
     if (!('hasMore' in value) || value['hasMore'] === undefined)
         return false;
@@ -37,7 +37,7 @@ function FunnelPreviewResponseDtoFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'leads': (json['leads'].map(FunnelPreviewLeadDto_1.FunnelPreviewLeadDtoFromJSON)),
+        'contacts': (json['contacts'].map(FunnelPreviewLeadDto_1.FunnelPreviewLeadDtoFromJSON)),
         'hasMore': json['has_more'],
     };
 }
@@ -49,7 +49,7 @@ function FunnelPreviewResponseDtoToJSONTyped(value, ignoreDiscriminator = false)
         return value;
     }
     return {
-        'leads': (value['leads'].map(FunnelPreviewLeadDto_1.FunnelPreviewLeadDtoToJSON)),
+        'contacts': (value['contacts'].map(FunnelPreviewLeadDto_1.FunnelPreviewLeadDtoToJSON)),
         'has_more': value['hasMore'],
     };
 }

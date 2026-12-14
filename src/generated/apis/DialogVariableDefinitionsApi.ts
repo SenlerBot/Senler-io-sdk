@@ -223,7 +223,7 @@ export class DialogVariableDefinitionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
+     * . , , .
      *
      */
     async dialogVariableDefinitionsGetByIdRaw(requestParameters: DialogVariableDefinitionsGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogVariableDefinitionResponseDto>> {
@@ -286,7 +286,7 @@ export class DialogVariableDefinitionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
+     * . , , .
      *
      */
     async dialogVariableDefinitionsGetById(requestParameters: DialogVariableDefinitionsGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogVariableDefinitionResponseDto> {

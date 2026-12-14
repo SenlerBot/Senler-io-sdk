@@ -420,7 +420,7 @@ export interface AgentDraftSettingsResponseDto {
      * @type {boolean}
      * @memberof AgentDraftSettingsResponseDto
      */
-    enableLeadBlocking: boolean;
+    enableContactBlocking: boolean;
     /**
      * . false , ; metrics_collection_enabled=true. , true enable_user_message=false. enable_preliminary_response. AI- .
      * @type {boolean}
@@ -708,7 +708,7 @@ export declare const AgentDraftSettingsResponseDtoConflictFieldsEnum: {
     readonly EnableChart: "enable_chart";
     readonly EnableWebSearch: "enable_web_search";
     readonly EnableSupportScheduleContext: "enable_support_schedule_context";
-    readonly EnableLeadBlocking: "enable_lead_blocking";
+    readonly EnableContactBlocking: "enable_contact_blocking";
     readonly EnableAiResponse: "enable_ai_response";
     readonly CancelPendingResponseOnProjectOperatorMessage: "cancel_pending_response_on_project_operator_message";
     readonly CancelPendingResponseOnAutomationMessage: "cancel_pending_response_on_automation_message";

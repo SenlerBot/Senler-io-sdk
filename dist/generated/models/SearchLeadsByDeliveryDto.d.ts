@@ -40,11 +40,11 @@ export interface SearchLeadsByDeliveryDto {
      */
     channelIds?: Array<string>;
     /**
-     * ID . ; , .
+     * ID , 24 . channel_id, . UUID channel_ids.
      * @type {string}
      * @memberof SearchLeadsByDeliveryDto
      */
-    leadId?: string;
+    contactId?: string;
     /**
      * . .
      * @type {string}

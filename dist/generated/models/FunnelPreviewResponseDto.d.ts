@@ -21,7 +21,7 @@ export interface FunnelPreviewResponseDto {
      * @type {Array<FunnelPreviewLeadDto>}
      * @memberof FunnelPreviewResponseDto
      */
-    leads: Array<FunnelPreviewLeadDto>;
+    contacts: Array<FunnelPreviewLeadDto>;
     /**
      * ;
      * @type {boolean}

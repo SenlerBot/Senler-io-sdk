@@ -48,7 +48,7 @@ export interface StatisticsLeadSubscriptionEventDto {
      * @type {string}
      * @memberof StatisticsLeadSubscriptionEventDto
      */
-    leadId: string;
+    contactId: string;
     /**
      * UUID
      * @type {string}
@@ -72,7 +72,7 @@ export interface StatisticsLeadSubscriptionEventDto {
      * @type {string}
      * @memberof StatisticsLeadSubscriptionEventDto
      */
-    leadName?: string | null;
+    contactName?: string | null;
     /**
      * Username
      * @type {string}
@@ -107,8 +107,8 @@ export type StatisticsLeadSubscriptionEventDtoEventTypeEnum = typeof StatisticsL
  * @export
  */
 export const StatisticsLeadSubscriptionEventDtoActionTypeEnum = {
-    LeadSubscribed: 'lead_subscribed',
-    LeadUnsubscribed: 'lead_unsubscribed'
+    ContactSubscribed: 'contact_subscribed',
+    ContactUnsubscribed: 'contact_unsubscribed'
 } as const;
 export type StatisticsLeadSubscriptionEventDtoActionTypeEnum = typeof StatisticsLeadSubscriptionEventDtoActionTypeEnum[keyof typeof StatisticsLeadSubscriptionEventDtoActionTypeEnum];
 
@@ -142,7 +142,7 @@ export function instanceOfStatisticsLeadSubscriptionEventDto(value: object): val
     if (!('timestamp' in value) || value['timestamp'] === undefined) return false;
     if (!('eventType' in value) || value['eventType'] === undefined) return false;
     if (!('actionType' in value) || value['actionType'] === undefined) return false;
-    if (!('leadId' in value) || value['leadId'] === undefined) return false;
+    if (!('contactId' in value) || value['contactId'] === undefined) return false;
     if (!('channelId' in value) || value['channelId'] === undefined) return false;
     return true;
 }
@@ -161,11 +161,11 @@ export function StatisticsLeadSubscriptionEventDtoFromJSONTyped(json: any, ignor
         'timestamp': (new Date(json['timestamp'])),
         'eventType': json['event_type'],
         'actionType': json['action_type'],
-        'leadId': json['lead_id'],
+        'contactId': json['contact_id'],
         'channelId': json['channel_id'],
         'platformType': json['platform_type'] == null ? undefined : json['platform_type'],
         'externalUserId': json['external_user_id'] == null ? undefined : json['external_user_id'],
-        'leadName': json['lead_name'] == null ? undefined : json['lead_name'],
+        'contactName': json['contact_name'] == null ? undefined : json['contact_name'],
         'username': json['username'] == null ? undefined : json['username'],
         'avatarUrl': json['avatar_url'] == null ? undefined : json['avatar_url'],
         'source': json['source'] == null ? undefined : json['source'],
@@ -187,11 +187,11 @@ export function StatisticsLeadSubscriptionEventDtoToJSONTyped(value?: Statistics
         'timestamp': ((value['timestamp']).toISOString()),
         'event_type': value['eventType'],
         'action_type': value['actionType'],
-        'lead_id': value['leadId'],
+        'contact_id': value['contactId'],
         'channel_id': value['channelId'],
         'platform_type': value['platformType'],
         'external_user_id': value['externalUserId'],
-        'lead_name': value['leadName'],
+        'contact_name': value['contactName'],
         'username': value['username'],
         'avatar_url': value['avatarUrl'],
         'source': value['source'],

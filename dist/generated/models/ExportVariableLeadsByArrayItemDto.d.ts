@@ -28,11 +28,11 @@ export interface ExportVariableLeadsByArrayItemDto {
      */
     channelIds?: Array<string>;
     /**
-     * ID
+     * ID , 24 . channel_id, .
      * @type {string}
      * @memberof ExportVariableLeadsByArrayItemDto
      */
-    leadId?: string;
+    contactId?: string;
     /**
      *
      * @type {string}

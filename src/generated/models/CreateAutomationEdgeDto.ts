@@ -38,7 +38,7 @@ export interface CreateAutomationEdgeDto {
      */
     targetNodeId: string;
     /**
-     * : next, true, false, loop, done, button:<uuid> branch:<uuid>.
+     * source_node_id (), target_node_id () source_port ( ). . from_port to_port . reply . branch:<branch_id> ID config.ai_branches otherwise . getAutomationNodes allowed_source_ports. next, .
      * @type {string}
      * @memberof CreateAutomationEdgeDto
      */

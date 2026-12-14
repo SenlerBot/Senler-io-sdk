@@ -24,9 +24,9 @@ exports.LandingPreviewVariableDtoToJSONTyped = LandingPreviewVariableDtoToJSONTy
  */
 exports.LandingPreviewVariableDtoScopeEnum = {
     Project: 'project',
-    Lead: 'lead',
+    Contact: 'contact',
     Dialog: 'dialog',
-    LeadData: 'lead_data'
+    ContactData: 'contact_data'
 };
 /**
  * @export

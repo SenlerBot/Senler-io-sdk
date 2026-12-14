@@ -54,7 +54,7 @@ const index_1 = require("../models/index");
  */
 class AgentInstalledAppToolsApi extends runtime.BaseAPI {
     /**
-     * .
+     * . , .
      *
      */
     async deleteInstalledAppToolsInstancesRaw(requestParameters, initOverrides) {
@@ -99,7 +99,7 @@ class AgentInstalledAppToolsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(index_1.AgentInstalledAppToolsGroupDtoFromJSON));
     }
     /**
-     * .
+     * . , .
      *
      */
     async deleteInstalledAppToolsInstances(requestParameters, initOverrides) {
@@ -107,8 +107,8 @@ class AgentInstalledAppToolsApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * .
-     * write-only
+     * (private_data) , . has_private_data=false. , setup_required.
+     *
      */
     async deleteInstalledAppToolsInstancesPrivateDataRaw(requestParameters, initOverrides) {
         if (requestParameters['id'] == null) {
@@ -152,15 +152,15 @@ class AgentInstalledAppToolsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(index_1.AgentInstalledAppToolsGroupDtoFromJSON));
     }
     /**
-     * .
-     * write-only
+     * (private_data) , . has_private_data=false. , setup_required.
+     *
      */
     async deleteInstalledAppToolsInstancesPrivateData(requestParameters, initOverrides) {
         const response = await this.deleteInstalledAppToolsInstancesPrivateDataRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * .
+     * . . , .
      *
      */
     async installedAppToolsInstancesRaw(requestParameters, initOverrides) {
@@ -207,7 +207,7 @@ class AgentInstalledAppToolsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(index_1.AgentInstalledAppToolsGroupDtoFromJSON));
     }
     /**
-     * .
+     * . . , .
      *
      */
     async installedAppToolsInstances(requestParameters, initOverrides) {
@@ -273,8 +273,8 @@ class AgentInstalledAppToolsApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * .
-     * write-only
+     * private_data . has_private_data , .
+     *
      */
     async updateInstalledAppToolsInstancesPrivateDataRaw(requestParameters, initOverrides) {
         if (requestParameters['id'] == null) {
@@ -323,8 +323,8 @@ class AgentInstalledAppToolsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(index_1.AgentInstalledAppToolsGroupDtoFromJSON));
     }
     /**
-     * .
-     * write-only
+     * private_data . has_private_data , .
+     *
      */
     async updateInstalledAppToolsInstancesPrivateData(requestParameters, initOverrides) {
         const response = await this.updateInstalledAppToolsInstancesPrivateDataRaw(requestParameters, initOverrides);

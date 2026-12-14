@@ -23,7 +23,7 @@ const LeadResponseDto_1 = require("./LeadResponseDto");
  * Check if a given object implements the SyncLeadProfileResponseDto interface.
  */
 function instanceOfSyncLeadProfileResponseDto(value) {
-    if (!('lead' in value) || value['lead'] === undefined)
+    if (!('contact' in value) || value['contact'] === undefined)
         return false;
     if (!('updatedFields' in value) || value['updatedFields'] === undefined)
         return false;
@@ -37,7 +37,7 @@ function SyncLeadProfileResponseDtoFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'lead': (0, LeadResponseDto_1.LeadResponseDtoFromJSON)(json['lead']),
+        'contact': (0, LeadResponseDto_1.LeadResponseDtoFromJSON)(json['contact']),
         'updatedFields': json['updated_fields'],
         'message': json['message'] == null ? undefined : json['message'],
     };
@@ -50,7 +50,7 @@ function SyncLeadProfileResponseDtoToJSONTyped(value, ignoreDiscriminator = fals
         return value;
     }
     return {
-        'lead': (0, LeadResponseDto_1.LeadResponseDtoToJSON)(value['lead']),
+        'contact': (0, LeadResponseDto_1.LeadResponseDtoToJSON)(value['contact']),
         'updated_fields': value['updatedFields'],
         'message': value['message'],
     };

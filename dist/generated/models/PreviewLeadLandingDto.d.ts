@@ -49,11 +49,11 @@ export interface PreviewLeadLandingDto {
      */
     traffic?: LandingVisitTrafficDto;
     /**
-     * ID
+     * ID , 24 . channel_id, .
      * @type {string}
      * @memberof PreviewLeadLandingDto
      */
-    leadId: string;
+    contactId: string;
 }
 /**
  * Check if a given object implements the PreviewLeadLandingDto interface.

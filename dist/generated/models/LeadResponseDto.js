@@ -13,7 +13,7 @@
  * Do not edit the class manually.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.LeadResponseDtoLeadTypeEnum = exports.LeadResponseDtoLeadSourceEnum = exports.LeadResponseDtoChannelTypeEnum = exports.LeadResponseDtoBirthdaySourceEnum = exports.LeadResponseDtoBirthdayModeEnum = void 0;
+exports.LeadResponseDtoContactTypeEnum = exports.LeadResponseDtoContactSourceEnum = exports.LeadResponseDtoChannelTypeEnum = exports.LeadResponseDtoBirthdaySourceEnum = exports.LeadResponseDtoBirthdayModeEnum = void 0;
 exports.instanceOfLeadResponseDto = instanceOfLeadResponseDto;
 exports.LeadResponseDtoFromJSON = LeadResponseDtoFromJSON;
 exports.LeadResponseDtoFromJSONTyped = LeadResponseDtoFromJSONTyped;
@@ -59,8 +59,9 @@ exports.LeadResponseDtoChannelTypeEnum = {
 /**
  * @export
  */
-exports.LeadResponseDtoLeadSourceEnum = {
+exports.LeadResponseDtoContactSourceEnum = {
     GroupJoin: 'group_join',
+    VkLeadForm: 'vk_lead_form',
     GroupLeave: 'group_leave',
     Message: 'message',
     MessageAllow: 'message_allow',
@@ -75,7 +76,7 @@ exports.LeadResponseDtoLeadSourceEnum = {
 /**
  * @export
  */
-exports.LeadResponseDtoLeadTypeEnum = {
+exports.LeadResponseDtoContactTypeEnum = {
     User: 'user',
     GroupChat: 'group_chat',
     Channel: 'channel'
@@ -112,9 +113,9 @@ function instanceOfLeadResponseDto(value) {
         return false;
     if (!('isProjectMemberIdentity' in value) || value['isProjectMemberIdentity'] === undefined)
         return false;
-    if (!('leadSource' in value) || value['leadSource'] === undefined)
+    if (!('contactSource' in value) || value['contactSource'] === undefined)
         return false;
-    if (!('leadType' in value) || value['leadType'] === undefined)
+    if (!('contactType' in value) || value['contactType'] === undefined)
         return false;
     if (!('createdAt' in value) || value['createdAt'] === undefined)
         return false;
@@ -136,12 +137,12 @@ function LeadResponseDtoFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
+        'contactId': json['contact_id'] == null ? undefined : json['contact_id'],
         'analyticsIdentifiers': (json['analytics_identifiers'].map(LeadAnalyticsIdentifierDto_1.LeadAnalyticsIdentifierDtoFromJSON)),
         'birthday': (0, LeadBirthdayDateDto_1.LeadBirthdayDateDtoFromJSON)(json['birthday']),
         'birthdayMode': json['birthday_mode'],
         'birthdaySource': json['birthday_source'] == null ? undefined : json['birthday_source'],
         'city': json['city'] == null ? undefined : json['city'],
-        'labels': json['labels'] == null ? undefined : json['labels'],
         'country': json['country'] == null ? undefined : json['country'],
         'birthdayChannel': (0, LeadBirthdayDateDto_1.LeadBirthdayDateDtoFromJSON)(json['birthday_channel']),
         'birthdayUpdatedAt': json['birthday_updated_at'] == null ? undefined : (new Date(json['birthday_updated_at'])),
@@ -165,8 +166,8 @@ function LeadResponseDtoFromJSONTyped(json, ignoreDiscriminator) {
         'isProjectMemberIdentity': json['is_project_member_identity'],
         'blacklistedAt': json['blacklisted_at'] == null ? undefined : (new Date(json['blacklisted_at'])),
         'blacklistReason': json['blacklist_reason'] == null ? undefined : json['blacklist_reason'],
-        'leadSource': json['lead_source'],
-        'leadType': json['lead_type'],
+        'contactSource': json['contact_source'],
+        'contactType': json['contact_type'],
         'languageCode': json['language_code'] == null ? undefined : json['language_code'],
         'createdAt': (new Date(json['created_at'])),
         'updatedAt': (new Date(json['updated_at'])),
@@ -185,11 +186,11 @@ function LeadResponseDtoToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
+        'contact_id': value['contactId'],
         'birthday': (0, LeadBirthdayDateDto_1.LeadBirthdayDateDtoToJSON)(value['birthday']),
         'birthday_mode': value['birthdayMode'],
         'birthday_source': value['birthdaySource'],
         'city': value['city'],
-        'labels': value['labels'],
         'country': value['country'],
         'birthday_channel': (0, LeadBirthdayDateDto_1.LeadBirthdayDateDtoToJSON)(value['birthdayChannel']),
         'birthday_updated_at': value['birthdayUpdatedAt'] == null ? undefined : (value['birthdayUpdatedAt'].toISOString()),
@@ -213,8 +214,8 @@ function LeadResponseDtoToJSONTyped(value, ignoreDiscriminator = false) {
         'is_project_member_identity': value['isProjectMemberIdentity'],
         'blacklisted_at': value['blacklistedAt'] == null ? undefined : (value['blacklistedAt'].toISOString()),
         'blacklist_reason': value['blacklistReason'],
-        'lead_source': value['leadSource'],
-        'lead_type': value['leadType'],
+        'contact_source': value['contactSource'],
+        'contact_type': value['contactType'],
         'language_code': value['languageCode'],
         'created_at': ((value['createdAt']).toISOString()),
         'updated_at': ((value['updatedAt']).toISOString()),

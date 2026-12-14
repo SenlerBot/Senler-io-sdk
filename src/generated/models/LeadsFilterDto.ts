@@ -49,7 +49,7 @@ import {
  */
 export interface LeadsFilterDto {
     /**
-     * , . .
+     * . .
      * @type {Array<LeadAudienceConditionDto>}
      * @memberof LeadsFilterDto
      */
@@ -66,18 +66,6 @@ export interface LeadsFilterDto {
      * @memberof LeadsFilterDto
      */
     refSource?: string;
-    /**
-     *
-     * @type {string}
-     * @memberof LeadsFilterDto
-     */
-    label?: string;
-    /**
-     *
-     * @type {string}
-     * @memberof LeadsFilterDto
-     */
-    excludeLabel?: string;
     /**
      *
      * @type {string}
@@ -187,11 +175,11 @@ export interface LeadsFilterDto {
      */
     funnels?: Array<LeadFunnelFilterDto>;
     /**
-     * ID (ObjectId, , 50 ). , ID
+     * , . ID , 24 . channel_id, .
      * @type {Array<string>}
      * @memberof LeadsFilterDto
      */
-    leadIds?: Array<string>;
+    contactIds?: Array<string>;
     /**
      * UUID .
      * @type {Array<string>}
@@ -227,7 +215,7 @@ export interface LeadsFilterDto {
      * @type {Array<string>}
      * @memberof LeadsFilterDto
      */
-    leadSource?: Array<LeadsFilterDtoLeadSourceEnum>;
+    contactSource?: Array<LeadsFilterDtoContactSourceEnum>;
     /**
      *
      * @type {Date}
@@ -352,8 +340,9 @@ export type LeadsFilterDtoChannelTypeEnum = typeof LeadsFilterDtoChannelTypeEnum
 /**
  * @export
  */
-export const LeadsFilterDtoLeadSourceEnum = {
+export const LeadsFilterDtoContactSourceEnum = {
     GroupJoin: 'group_join',
+    VkLeadForm: 'vk_lead_form',
     GroupLeave: 'group_leave',
     Message: 'message',
     MessageAllow: 'message_allow',
@@ -365,7 +354,7 @@ export const LeadsFilterDtoLeadSourceEnum = {
     Manual: 'manual',
     Imported: 'imported'
 } as const;
-export type LeadsFilterDtoLeadSourceEnum = typeof LeadsFilterDtoLeadSourceEnum[keyof typeof LeadsFilterDtoLeadSourceEnum];
+export type LeadsFilterDtoContactSourceEnum = typeof LeadsFilterDtoContactSourceEnum[keyof typeof LeadsFilterDtoContactSourceEnum];
 
 
 /**
@@ -388,8 +377,6 @@ export function LeadsFilterDtoFromJSONTyped(json: any, ignoreDiscriminator: bool
         'audienceConditions': json['audience_conditions'] == null ? undefined : ((json['audience_conditions'] as Array<any>).map(LeadAudienceConditionDtoFromJSON)),
         'ref': json['ref'] == null ? undefined : json['ref'],
         'refSource': json['ref_source'] == null ? undefined : json['ref_source'],
-        'label': json['label'] == null ? undefined : json['label'],
-        'excludeLabel': json['exclude_label'] == null ? undefined : json['exclude_label'],
         'segmentTag': json['segment_tag'] == null ? undefined : json['segment_tag'],
         'excludeSegmentTag': json['exclude_segment_tag'] == null ? undefined : json['exclude_segment_tag'],
         'sex': json['sex'] == null ? undefined : json['sex'],
@@ -408,13 +395,13 @@ export function LeadsFilterDtoFromJSONTyped(json: any, ignoreDiscriminator: bool
         'subscribedAtFrom': json['subscribed_at_from'] == null ? undefined : (new Date(json['subscribed_at_from'])),
         'subscribedAtTo': json['subscribed_at_to'] == null ? undefined : (new Date(json['subscribed_at_to'])),
         'funnels': json['funnels'] == null ? undefined : ((json['funnels'] as Array<any>).map(LeadFunnelFilterDtoFromJSON)),
-        'leadIds': json['lead_ids'] == null ? undefined : json['lead_ids'],
+        'contactIds': json['contact_ids'] == null ? undefined : json['contact_ids'],
         'channelIds': json['channel_ids'] == null ? undefined : json['channel_ids'],
         'channelType': json['channel_type'] == null ? undefined : json['channel_type'],
         'isSubscribed': json['is_subscribed'] == null ? undefined : json['is_subscribed'],
         'isBlacklisted': json['is_blacklisted'] == null ? undefined : json['is_blacklisted'],
         'isBlocked': json['is_blocked'] == null ? undefined : json['is_blocked'],
-        'leadSource': json['lead_source'] == null ? undefined : json['lead_source'],
+        'contactSource': json['contact_source'] == null ? undefined : json['contact_source'],
         'createdAtFrom': json['created_at_from'] == null ? undefined : (new Date(json['created_at_from'])),
         'createdAtTo': json['created_at_to'] == null ? undefined : (new Date(json['created_at_to'])),
         'updatedAtFrom': json['updated_at_from'] == null ? undefined : (new Date(json['updated_at_from'])),
@@ -445,8 +432,6 @@ export function LeadsFilterDtoToJSONTyped(value?: LeadsFilterDto | null, ignoreD
         'audience_conditions': value['audienceConditions'] == null ? undefined : ((value['audienceConditions'] as Array<any>).map(LeadAudienceConditionDtoToJSON)),
         'ref': value['ref'],
         'ref_source': value['refSource'],
-        'label': value['label'],
-        'exclude_label': value['excludeLabel'],
         'segment_tag': value['segmentTag'],
         'exclude_segment_tag': value['excludeSegmentTag'],
         'sex': value['sex'],
@@ -465,13 +450,13 @@ export function LeadsFilterDtoToJSONTyped(value?: LeadsFilterDto | null, ignoreD
         'subscribed_at_from': value['subscribedAtFrom'] == null ? undefined : ((value['subscribedAtFrom']).toISOString()),
         'subscribed_at_to': value['subscribedAtTo'] == null ? undefined : ((value['subscribedAtTo']).toISOString()),
         'funnels': value['funnels'] == null ? undefined : ((value['funnels'] as Array<any>).map(LeadFunnelFilterDtoToJSON)),
-        'lead_ids': value['leadIds'],
+        'contact_ids': value['contactIds'],
         'channel_ids': value['channelIds'],
         'channel_type': value['channelType'],
         'is_subscribed': value['isSubscribed'],
         'is_blacklisted': value['isBlacklisted'],
         'is_blocked': value['isBlocked'],
-        'lead_source': value['leadSource'],
+        'contact_source': value['contactSource'],
         'created_at_from': value['createdAtFrom'] == null ? undefined : ((value['createdAtFrom']).toISOString()),
         'created_at_to': value['createdAtTo'] == null ? undefined : ((value['createdAtTo']).toISOString()),
         'updated_at_from': value['updatedAtFrom'] == null ? undefined : ((value['updatedAtFrom']).toISOString()),

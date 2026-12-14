@@ -79,7 +79,7 @@ export interface UpdateInstalledAppToolsInstancesPrivateDataRequest {
 export class AgentInstalledAppToolsApi extends runtime.BaseAPI {
 
     /**
-     * .
+     * . , .
      *
      */
     async deleteInstalledAppToolsInstancesRaw(requestParameters: DeleteInstalledAppToolsInstancesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AgentInstalledAppToolsGroupDto>>> {
@@ -148,7 +148,7 @@ export class AgentInstalledAppToolsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
+     * . , .
      *
      */
     async deleteInstalledAppToolsInstances(requestParameters: DeleteInstalledAppToolsInstancesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AgentInstalledAppToolsGroupDto>> {
@@ -157,8 +157,8 @@ export class AgentInstalledAppToolsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * write-only
+     * (private_data) , . has_private_data=false. , setup_required.
+     *
      */
     async deleteInstalledAppToolsInstancesPrivateDataRaw(requestParameters: DeleteInstalledAppToolsInstancesPrivateDataRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AgentInstalledAppToolsGroupDto>>> {
         if (requestParameters['id'] == null) {
@@ -226,8 +226,8 @@ export class AgentInstalledAppToolsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * write-only
+     * (private_data) , . has_private_data=false. , setup_required.
+     *
      */
     async deleteInstalledAppToolsInstancesPrivateData(requestParameters: DeleteInstalledAppToolsInstancesPrivateDataRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AgentInstalledAppToolsGroupDto>> {
         const response = await this.deleteInstalledAppToolsInstancesPrivateDataRaw(requestParameters, initOverrides);
@@ -235,7 +235,7 @@ export class AgentInstalledAppToolsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
+     * . . , .
      *
      */
     async installedAppToolsInstancesRaw(requestParameters: InstalledAppToolsInstancesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AgentInstalledAppToolsGroupDto>>> {
@@ -307,7 +307,7 @@ export class AgentInstalledAppToolsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
+     * . . , .
      *
      */
     async installedAppToolsInstances(requestParameters: InstalledAppToolsInstancesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AgentInstalledAppToolsGroupDto>> {
@@ -404,8 +404,8 @@ export class AgentInstalledAppToolsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * write-only
+     * private_data . has_private_data , .
+     *
      */
     async updateInstalledAppToolsInstancesPrivateDataRaw(requestParameters: UpdateInstalledAppToolsInstancesPrivateDataRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AgentInstalledAppToolsGroupDto>>> {
         if (requestParameters['id'] == null) {
@@ -483,8 +483,8 @@ export class AgentInstalledAppToolsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * write-only
+     * private_data . has_private_data , .
+     *
      */
     async updateInstalledAppToolsInstancesPrivateData(requestParameters: UpdateInstalledAppToolsInstancesPrivateDataRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AgentInstalledAppToolsGroupDto>> {
         const response = await this.updateInstalledAppToolsInstancesPrivateDataRaw(requestParameters, initOverrides);

@@ -16,7 +16,7 @@
  */
 export interface LeadAudienceConditionDto {
     /**
-     * ,
+     *
      * @type {string}
      * @memberof LeadAudienceConditionDto
      */
@@ -38,7 +38,6 @@ export interface LeadAudienceConditionDto {
  * @export
  */
 export declare const LeadAudienceConditionDtoKindEnum: {
-    readonly Label: "label";
     readonly SegmentTag: "segment_tag";
     readonly Segment: "segment";
 };

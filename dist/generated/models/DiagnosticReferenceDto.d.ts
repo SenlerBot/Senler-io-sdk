@@ -71,12 +71,12 @@ export declare const DiagnosticReferenceDtoEntityTypeEnum: {
     readonly Agent: "agent";
     readonly Automation: "automation";
     readonly AutomationNode: "automation_node";
-    readonly Lead: "lead";
+    readonly Contact: "contact";
     readonly Channel: "channel";
     readonly Segment: "segment";
     readonly KnowledgeTable: "knowledge_table";
     readonly ProjectVariable: "project_variable";
-    readonly LeadVariable: "lead_variable";
+    readonly ContactVariable: "contact_variable";
     readonly DialogVariable: "dialog_variable";
 };
 export type DiagnosticReferenceDtoEntityTypeEnum = typeof DiagnosticReferenceDtoEntityTypeEnum[keyof typeof DiagnosticReferenceDtoEntityTypeEnum];

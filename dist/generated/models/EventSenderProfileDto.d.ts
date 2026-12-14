@@ -46,7 +46,7 @@ export interface EventSenderProfileDto {
      */
     platformType?: EventSenderProfileDtoPlatformTypeEnum;
     /**
-     * . lead sender.
+     * . .
      * @type {string}
      * @memberof EventSenderProfileDto
      */

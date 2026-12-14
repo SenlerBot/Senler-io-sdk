@@ -28,7 +28,7 @@ export interface AutomationHttpResponseMappingDto {
      */
     path: string;
     /**
-     * : run, lead, dialog, project.
+     * : run, contact, dialog, project.
      * @type {string}
      * @memberof AutomationHttpResponseMappingDto
      */
@@ -55,7 +55,7 @@ export type AutomationHttpResponseMappingDtoSourceEnum = typeof AutomationHttpRe
  */
 export declare const AutomationHttpResponseMappingDtoVariableScopeEnum: {
     readonly Run: "run";
-    readonly Lead: "lead";
+    readonly Contact: "contact";
     readonly Dialog: "dialog";
     readonly Project: "project";
 };

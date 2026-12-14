@@ -100,11 +100,17 @@ export interface DialogBulkFiltersDto {
      */
     testAutomationTriggerSessionId?: string;
     /**
-     * ID (ObjectId, , 20 )
+     * ID , 24 . channel_id, . UUID channel_id.
+     * @type {string}
+     * @memberof DialogBulkFiltersDto
+     */
+    contactId?: string;
+    /**
+     * 20 . ID , 24 . channel_id, .
      * @type {Array<string>}
      * @memberof DialogBulkFiltersDto
      */
-    leadId?: Array<string>;
+    contactIds?: Array<string>;
     /**
      * ID (ObjectId, , 100 )
      * @type {Array<string>}
@@ -134,7 +140,7 @@ export interface DialogBulkFiltersDto {
      * @type {string}
      * @memberof DialogBulkFiltersDto
      */
-    leadResponseStatus?: DialogBulkFiltersDtoLeadResponseStatusEnum;
+    contactResponseStatus?: DialogBulkFiltersDtoContactResponseStatusEnum;
     /**
      * : me - , none -
      * @type {string}
@@ -182,7 +188,7 @@ export interface DialogBulkFiltersDto {
      * @type {boolean}
      * @memberof DialogBulkFiltersDto
      */
-    hasLead?: boolean;
+    hasContact?: boolean;
     /**
      * : true - , false -
      * @type {boolean}
@@ -274,12 +280,12 @@ export type DialogBulkFiltersDtoOperatorResponseStatusEnum = typeof DialogBulkFi
 /**
  * @export
  */
-export declare const DialogBulkFiltersDtoLeadResponseStatusEnum: {
+export declare const DialogBulkFiltersDtoContactResponseStatusEnum: {
     readonly Answered: "answered";
     readonly Unanswered: "unanswered";
     readonly NotApplicable: "not_applicable";
 };
-export type DialogBulkFiltersDtoLeadResponseStatusEnum = typeof DialogBulkFiltersDtoLeadResponseStatusEnum[keyof typeof DialogBulkFiltersDtoLeadResponseStatusEnum];
+export type DialogBulkFiltersDtoContactResponseStatusEnum = typeof DialogBulkFiltersDtoContactResponseStatusEnum[keyof typeof DialogBulkFiltersDtoContactResponseStatusEnum];
 /**
  * @export
  */

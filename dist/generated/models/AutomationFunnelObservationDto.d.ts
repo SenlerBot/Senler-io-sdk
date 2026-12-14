@@ -28,11 +28,17 @@ export interface AutomationFunnelObservationDto {
      */
     projectId: string;
     /**
-     * ,
+     * ID
      * @type {string}
      * @memberof AutomationFunnelObservationDto
      */
-    leadId: string;
+    contactId: string;
+    /**
+     *
+     * @type {string}
+     * @memberof AutomationFunnelObservationDto
+     */
+    channelId?: string;
     /**
      *
      * @type {string}

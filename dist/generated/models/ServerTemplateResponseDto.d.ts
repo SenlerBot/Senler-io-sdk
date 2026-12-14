@@ -77,7 +77,7 @@ export interface ServerTemplateResponseDto {
      * @type {boolean}
      * @memberof ServerTemplateResponseDto
      */
-    supportsLeadAuth: boolean;
+    supportsContactAuth: boolean;
     /**
      *
      * @type {boolean}

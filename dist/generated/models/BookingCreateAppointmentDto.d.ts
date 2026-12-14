@@ -9,12 +9,38 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import type { BookingManualDiscountDto } from './BookingManualDiscountDto';
+import type { BookingServiceDiscountDto } from './BookingServiceDiscountDto';
 /**
  * BookingCreateAppointmentDto.
  * @export
  * @interface BookingCreateAppointmentDto
  */
 export interface BookingCreateAppointmentDto {
+    /**
+     *
+     * @type {string}
+     * @memberof BookingCreateAppointmentDto
+     */
+    promoCode?: string;
+    /**
+     *
+     * @type {BookingManualDiscountDto}
+     * @memberof BookingCreateAppointmentDto
+     */
+    manualDiscount?: BookingManualDiscountDto;
+    /**
+     * . .
+     * @type {Array<BookingServiceDiscountDto>}
+     * @memberof BookingCreateAppointmentDto
+     */
+    serviceDiscounts?: Array<BookingServiceDiscountDto>;
+    /**
+     * .
+     * @type {Array<number>}
+     * @memberof BookingCreateAppointmentDto
+     */
+    expectedPrices?: Array<number>;
     /**
      * , . .
      * @type {Date}
@@ -46,11 +72,17 @@ export interface BookingCreateAppointmentDto {
      */
     startsAt?: Date;
     /**
-     * ID ;
+     * ID , 24 . channel_id, . .
      * @type {string}
      * @memberof BookingCreateAppointmentDto
      */
-    leadId?: string;
+    contactId?: string;
+    /**
+     * .
+     * @type {string}
+     * @memberof BookingCreateAppointmentDto
+     */
+    channelId?: string;
     /**
      *
      * @type {string}

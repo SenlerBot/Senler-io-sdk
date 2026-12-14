@@ -23,17 +23,23 @@ export interface FunnelHistoryItemDto {
      */
     id: string;
     /**
-     * ID ,
+     * , .
      * @type {string}
      * @memberof FunnelHistoryItemDto
      */
-    leadId: string;
+    channelId: string | null;
     /**
-     * ; null,
+     * ,
+     * @type {string}
+     * @memberof FunnelHistoryItemDto
+     */
+    contactId?: string;
+    /**
+     * . null
      * @type {FunnelHistoryLeadDto}
      * @memberof FunnelHistoryItemDto
      */
-    lead: FunnelHistoryLeadDto | null;
+    contact: FunnelHistoryLeadDto | null;
     /**
      *
      * @type {Date}

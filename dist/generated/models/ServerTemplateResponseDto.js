@@ -41,7 +41,7 @@ function instanceOfServerTemplateResponseDto(value) {
         return false;
     if (!('supportsProjectAuth' in value) || value['supportsProjectAuth'] === undefined)
         return false;
-    if (!('supportsLeadAuth' in value) || value['supportsLeadAuth'] === undefined)
+    if (!('supportsContactAuth' in value) || value['supportsContactAuth'] === undefined)
         return false;
     if (!('supportsManualToken' in value) || value['supportsManualToken'] === undefined)
         return false;
@@ -84,7 +84,7 @@ function ServerTemplateResponseDtoFromJSONTyped(json, ignoreDiscriminator) {
         'baseUrl': json['base_url'] == null ? undefined : json['base_url'],
         'requiresCustomUrl': json['requires_custom_url'],
         'supportsProjectAuth': json['supports_project_auth'],
-        'supportsLeadAuth': json['supports_lead_auth'],
+        'supportsContactAuth': json['supports_contact_auth'],
         'supportsManualToken': json['supports_manual_token'],
         'supportsOauth': json['supports_oauth'],
         'supportsNoAuth': json['supports_no_auth'],
@@ -120,7 +120,7 @@ function ServerTemplateResponseDtoToJSONTyped(value, ignoreDiscriminator = false
         'base_url': value['baseUrl'],
         'requires_custom_url': value['requiresCustomUrl'],
         'supports_project_auth': value['supportsProjectAuth'],
-        'supports_lead_auth': value['supportsLeadAuth'],
+        'supports_contact_auth': value['supportsContactAuth'],
         'supports_manual_token': value['supportsManualToken'],
         'supports_oauth': value['supportsOauth'],
         'supports_no_auth': value['supportsNoAuth'],

@@ -46,7 +46,7 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.UpdateProjectsAutoPurchaseAcceptLanguageEnum = exports.ProjectsSubscriptionRenewalPreviewAcceptLanguageEnum = exports.ProjectsSubscriptionRenewAcceptLanguageEnum = exports.ProjectsSubscriptionPreviewAcceptLanguageEnum = exports.ProjectsSubscriptionConfirmAcceptLanguageEnum = exports.ProjectsPaymentSettingsAcceptLanguageEnum = exports.ProjectsOrdersRefreshAcceptLanguageEnum = exports.ProjectsOrdersCryptoSubmitAcceptLanguageEnum = exports.ProjectsOrdersCryptoIntentAcceptLanguageEnum = exports.ProjectsOrdersAcceptLanguageEnum = exports.ProjectsOneTimeAddonsPreviewAcceptLanguageEnum = exports.ProjectsOneTimeAddonsConfirmAcceptLanguageEnum = exports.GetTransactionsDetailsAcceptLanguageEnum = exports.GetTransactionsDetailsGroupByEnum = exports.GetProjectsTransactionsAcceptLanguageEnum = exports.GetProjectsTransactionsCurrencyEnum = exports.GetProjectsTransactionsTypeEnum = exports.GetProjectsTariffsAcceptLanguageEnum = exports.GetProjectsSubscriptionPrepaidRenewalCancellationPreviewAcceptLanguageEnum = exports.GetProjectsSubscriptionCatalogAcceptLanguageEnum = exports.GetProjectsSubscriptionAcceptLanguageEnum = exports.GetProjectsPaymentSettingsAcceptLanguageEnum = exports.GetProjectsOrdersCryptoStatusAcceptLanguageEnum = exports.GetProjectsOrdersAcceptLanguageEnum = exports.GetProjectsCreditUsageSummaryAcceptLanguageEnum = exports.GetProjectsCreditTransactionsAcceptLanguageEnum = exports.GetProjectsCreditTransactionsTypeEnum = exports.GetProjectsBalanceAcceptLanguageEnum = exports.GetCreditTransactionsDetailsAcceptLanguageEnum = exports.GetCreditTransactionsDetailsGroupByEnum = exports.DeleteProjectsSubscriptionScheduledConfigurationAcceptLanguageEnum = exports.DeleteProjectsSubscriptionRenewalAcceptLanguageEnum = exports.DeleteProjectsSubscriptionPrepaidRenewalAcceptLanguageEnum = exports.BillingApi = void 0;
+exports.UpdateProjectsAutoPurchaseAcceptLanguageEnum = exports.ProjectsSubscriptionRenewalPreviewAcceptLanguageEnum = exports.ProjectsSubscriptionRenewAcceptLanguageEnum = exports.ProjectsSubscriptionPreviewAcceptLanguageEnum = exports.ProjectsSubscriptionConfirmAcceptLanguageEnum = exports.ProjectsPaymentSettingsAcceptLanguageEnum = exports.ProjectsOrdersRefreshAcceptLanguageEnum = exports.ProjectsOrdersCryptoSubmitAcceptLanguageEnum = exports.ProjectsOrdersCryptoIntentAcceptLanguageEnum = exports.ProjectsOrdersAcceptLanguageEnum = exports.ProjectsOneTimeAddonsPreviewAcceptLanguageEnum = exports.ProjectsOneTimeAddonsConfirmAcceptLanguageEnum = exports.GetTransactionsDetailsAcceptLanguageEnum = exports.GetTransactionsDetailsGroupByEnum = exports.GetProjectsTransactionsAcceptLanguageEnum = exports.GetProjectsTransactionsCurrencyEnum = exports.GetProjectsTransactionsTypeEnum = exports.GetProjectsTariffsAcceptLanguageEnum = exports.GetProjectsSubscriptionPrepaidRenewalCancellationPreviewAcceptLanguageEnum = exports.GetProjectsSubscriptionCatalogPageAcceptLanguageEnum = exports.GetProjectsSubscriptionCatalogPagePurchaseTypeEnum = exports.GetProjectsSubscriptionCatalogPageKindEnum = exports.GetProjectsSubscriptionCatalogAcceptLanguageEnum = exports.GetProjectsSubscriptionCatalogPurchaseTypeEnum = exports.GetProjectsSubscriptionCatalogKindEnum = exports.GetProjectsSubscriptionAcceptLanguageEnum = exports.GetProjectsPaymentSettingsAcceptLanguageEnum = exports.GetProjectsOrdersCryptoStatusAcceptLanguageEnum = exports.GetProjectsOrdersAcceptLanguageEnum = exports.GetProjectsCreditUsageSummaryAcceptLanguageEnum = exports.GetProjectsCreditTransactionsAcceptLanguageEnum = exports.GetProjectsCreditTransactionsTypeEnum = exports.GetProjectsBalanceAcceptLanguageEnum = exports.GetCreditTransactionsDetailsAcceptLanguageEnum = exports.GetCreditTransactionsDetailsGroupByEnum = exports.DeleteProjectsSubscriptionScheduledConfigurationAcceptLanguageEnum = exports.DeleteProjectsSubscriptionRenewalAcceptLanguageEnum = exports.DeleteProjectsSubscriptionPrepaidRenewalAcceptLanguageEnum = exports.BillingApi = void 0;
 const runtime = __importStar(require("../runtime"));
 const index_1 = require("../models/index");
 /**
@@ -586,7 +586,7 @@ class BillingApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * .
+     * . kind purchase_type. catalog/page.
      *
      */
     async getProjectsSubscriptionCatalogRaw(requestParameters, initOverrides) {
@@ -594,6 +594,12 @@ class BillingApi extends runtime.BaseAPI {
             throw new runtime.RequiredError('projectId', 'Required parameter "projectId" was null or undefined when calling getProjectsSubscriptionCatalog().');
         }
         const queryParameters = {};
+        if (requestParameters['kind'] != null) {
+            queryParameters['kind'] = requestParameters['kind'];
+        }
+        if (requestParameters['purchaseType'] != null) {
+            queryParameters['purchase_type'] = requestParameters['purchaseType'];
+        }
         const headerParameters = {};
         if (requestParameters['acceptLanguage'] != null) {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
@@ -622,11 +628,67 @@ class BillingApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.SubscriptionCatalogResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * .
+     * . kind purchase_type. catalog/page.
      *
      */
     async getProjectsSubscriptionCatalog(requestParameters, initOverrides) {
         const response = await this.getProjectsSubscriptionCatalogRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+    /**
+     * 20 ID, . kind purchase_type . next_cursor cursor .
+     *
+     */
+    async getProjectsSubscriptionCatalogPageRaw(requestParameters, initOverrides) {
+        if (requestParameters['projectId'] == null) {
+            throw new runtime.RequiredError('projectId', 'Required parameter "projectId" was null or undefined when calling getProjectsSubscriptionCatalogPage().');
+        }
+        const queryParameters = {};
+        if (requestParameters['kind'] != null) {
+            queryParameters['kind'] = requestParameters['kind'];
+        }
+        if (requestParameters['purchaseType'] != null) {
+            queryParameters['purchase_type'] = requestParameters['purchaseType'];
+        }
+        if (requestParameters['limit'] != null) {
+            queryParameters['limit'] = requestParameters['limit'];
+        }
+        if (requestParameters['cursor'] != null) {
+            queryParameters['cursor'] = requestParameters['cursor'];
+        }
+        const headerParameters = {};
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
+        }
+        const response = await this.request({
+            path: `/api/billing/projects/{projectId}/subscription/catalog/page`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.SubscriptionCatalogPageResponseDtoFromJSON)(jsonValue));
+    }
+    /**
+     * 20 ID, . kind purchase_type . next_cursor cursor .
+     *
+     */
+    async getProjectsSubscriptionCatalogPage(requestParameters, initOverrides) {
+        const response = await this.getProjectsSubscriptionCatalogPageRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
@@ -1547,7 +1609,50 @@ exports.GetProjectsSubscriptionAcceptLanguageEnum = {
 /**
  * @export
  */
+exports.GetProjectsSubscriptionCatalogKindEnum = {
+    Credits: 'credits',
+    AutomationSpeed: 'automation_speed',
+    MailingDaily: 'mailing_daily',
+    ApiDaily: 'api_daily',
+    Storage: 'storage',
+    MailingMessages: 'mailing_messages'
+};
+/**
+ * @export
+ */
+exports.GetProjectsSubscriptionCatalogPurchaseTypeEnum = {
+    Recurring: 'recurring',
+    OneTime: 'one_time'
+};
+/**
+ * @export
+ */
 exports.GetProjectsSubscriptionCatalogAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+};
+/**
+ * @export
+ */
+exports.GetProjectsSubscriptionCatalogPageKindEnum = {
+    Credits: 'credits',
+    AutomationSpeed: 'automation_speed',
+    MailingDaily: 'mailing_daily',
+    ApiDaily: 'api_daily',
+    Storage: 'storage',
+    MailingMessages: 'mailing_messages'
+};
+/**
+ * @export
+ */
+exports.GetProjectsSubscriptionCatalogPagePurchaseTypeEnum = {
+    Recurring: 'recurring',
+    OneTime: 'one_time'
+};
+/**
+ * @export
+ */
+exports.GetProjectsSubscriptionCatalogPageAcceptLanguageEnum = {
     Ru: 'ru',
     En: 'en'
 };

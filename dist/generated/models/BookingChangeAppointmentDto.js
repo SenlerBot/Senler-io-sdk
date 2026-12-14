@@ -37,6 +37,9 @@ function BookingChangeAppointmentDtoFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
+        'specialistIds': json['specialist_ids'] == null ? undefined : json['specialist_ids'],
+        'visitRevisions': json['visit_revisions'] == null ? undefined : json['visit_revisions'],
+        'recalculatePrice': json['recalculate_price'] == null ? undefined : json['recalculate_price'],
         'waitlistConsentStartsAt': json['waitlist_consent_starts_at'] == null ? undefined : (new Date(json['waitlist_consent_starts_at'])),
         'id': json['id'],
         'expectedRevision': json['expected_revision'],
@@ -55,6 +58,9 @@ function BookingChangeAppointmentDtoToJSONTyped(value, ignoreDiscriminator = fal
         return value;
     }
     return {
+        'specialist_ids': value['specialistIds'],
+        'visit_revisions': value['visitRevisions'],
+        'recalculate_price': value['recalculatePrice'],
         'waitlist_consent_starts_at': value['waitlistConsentStartsAt'] == null ? undefined : ((value['waitlistConsentStartsAt']).toISOString()),
         'id': value['id'],
         'expected_revision': value['expectedRevision'],

@@ -30,19 +30,19 @@ export interface StatisticsLeadsTimeSeriesPointDto {
      * @type {number}
      * @memberof StatisticsLeadsTimeSeriesPointDto
      */
-    newLeads: number;
+    newContacts: number;
     /**
      *
      * @type {number}
      * @memberof StatisticsLeadsTimeSeriesPointDto
      */
-    leadSubscriptions: number;
+    contactSubscriptions: number;
     /**
      *
      * @type {number}
      * @memberof StatisticsLeadsTimeSeriesPointDto
      */
-    leadUnsubscriptions: number;
+    contactUnsubscriptions: number;
 }
 
 /**
@@ -50,9 +50,9 @@ export interface StatisticsLeadsTimeSeriesPointDto {
  */
 export function instanceOfStatisticsLeadsTimeSeriesPointDto(value: object): value is StatisticsLeadsTimeSeriesPointDto {
     if (!('timestamp' in value) || value['timestamp'] === undefined) return false;
-    if (!('newLeads' in value) || value['newLeads'] === undefined) return false;
-    if (!('leadSubscriptions' in value) || value['leadSubscriptions'] === undefined) return false;
-    if (!('leadUnsubscriptions' in value) || value['leadUnsubscriptions'] === undefined) return false;
+    if (!('newContacts' in value) || value['newContacts'] === undefined) return false;
+    if (!('contactSubscriptions' in value) || value['contactSubscriptions'] === undefined) return false;
+    if (!('contactUnsubscriptions' in value) || value['contactUnsubscriptions'] === undefined) return false;
     return true;
 }
 
@@ -67,9 +67,9 @@ export function StatisticsLeadsTimeSeriesPointDtoFromJSONTyped(json: any, ignore
     return {
 
         'timestamp': (new Date(json['timestamp'])),
-        'newLeads': json['new_leads'],
-        'leadSubscriptions': json['lead_subscriptions'],
-        'leadUnsubscriptions': json['lead_unsubscriptions'],
+        'newContacts': json['new_contacts'],
+        'contactSubscriptions': json['contact_subscriptions'],
+        'contactUnsubscriptions': json['contact_unsubscriptions'],
     };
 }
 
@@ -85,8 +85,8 @@ export function StatisticsLeadsTimeSeriesPointDtoToJSONTyped(value?: StatisticsL
     return {
 
         'timestamp': ((value['timestamp']).toISOString()),
-        'new_leads': value['newLeads'],
-        'lead_subscriptions': value['leadSubscriptions'],
-        'lead_unsubscriptions': value['leadUnsubscriptions'],
+        'new_contacts': value['newContacts'],
+        'contact_subscriptions': value['contactSubscriptions'],
+        'contact_unsubscriptions': value['contactUnsubscriptions'],
     };
 }

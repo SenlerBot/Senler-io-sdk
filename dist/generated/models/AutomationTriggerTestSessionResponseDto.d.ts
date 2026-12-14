@@ -47,7 +47,7 @@ export interface AutomationTriggerTestSessionResponseDto {
      */
     dialogId: string;
     /**
-     * : bot_started, chat_member_added, chat_member_removed, message_created, reaction_added, reaction_removed, like_added, like_removed, lead_blacklisted, dialog_closed, dialog_operator_assigned, dialog_operator_unassigned, dialog_snoozed, segment_subscribed, app_event_received, booking_changed, payment_received, telegram_post_stars.
+     * : bot_started, chat_member_added, chat_member_removed, message_created, reaction_added, reaction_removed, like_added, like_removed, lead_blacklisted, vk_message_allow, landing_form_submitted, dialog_closed, dialog_operator_assigned, dialog_operator_unassigned, dialog_snoozed, segment_subscribed, app_event_received, booking_changed, payment_received, telegram_post_stars.
      * @type {string}
      * @memberof AutomationTriggerTestSessionResponseDto
      */
@@ -108,6 +108,8 @@ export declare const AutomationTriggerTestSessionResponseDtoEventTypeEnum: {
     readonly LikeAdded: "like_added";
     readonly LikeRemoved: "like_removed";
     readonly LeadBlacklisted: "lead_blacklisted";
+    readonly VkMessageAllow: "vk_message_allow";
+    readonly LandingFormSubmitted: "landing_form_submitted";
     readonly DialogClosed: "dialog_closed";
     readonly DialogOperatorAssigned: "dialog_operator_assigned";
     readonly DialogOperatorUnassigned: "dialog_operator_unassigned";

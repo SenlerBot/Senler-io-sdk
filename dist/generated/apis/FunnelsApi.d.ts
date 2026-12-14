@@ -58,17 +58,17 @@ export interface FunnelsRequest {
     saveFunnelDto: SaveFunnelDto;
     acceptLanguage?: FunnelsAcceptLanguageEnum;
 }
-export interface FunnelsPlaceLeadsRequest {
+export interface FunnelsPlaceContactsRequest {
     projectId: string;
     id: string;
     placeFunnelLeadsDto: PlaceFunnelLeadsDto;
-    acceptLanguage?: FunnelsPlaceLeadsAcceptLanguageEnum;
+    acceptLanguage?: FunnelsPlaceContactsAcceptLanguageEnum;
 }
-export interface FunnelsPreviewLeadsRequest {
+export interface FunnelsPreviewContactsRequest {
     projectId: string;
     id: string;
     funnelPreviewQueryDto: FunnelPreviewQueryDto;
-    acceptLanguage?: FunnelsPreviewLeadsAcceptLanguageEnum;
+    acceptLanguage?: FunnelsPreviewContactsAcceptLanguageEnum;
 }
 export interface FunnelsStatisticsRequest {
     projectId: string;
@@ -252,22 +252,22 @@ export declare class FunnelsApi extends runtime.BaseAPI {
      * , . , .
      *
      */
-    funnelsPlaceLeadsRaw(requestParameters: FunnelsPlaceLeadsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FunnelPlacementResponseDto>>;
+    funnelsPlaceContactsRaw(requestParameters: FunnelsPlaceContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FunnelPlacementResponseDto>>;
     /**
      * , . , .
      *
      */
-    funnelsPlaceLeads(requestParameters: FunnelsPlaceLeadsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FunnelPlacementResponseDto>;
+    funnelsPlaceContacts(requestParameters: FunnelsPlaceContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FunnelPlacementResponseDto>;
     /**
      * . .
      *
      */
-    funnelsPreviewLeadsRaw(requestParameters: FunnelsPreviewLeadsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FunnelPreviewResponseDto>>;
+    funnelsPreviewContactsRaw(requestParameters: FunnelsPreviewContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FunnelPreviewResponseDto>>;
     /**
      * . .
      *
      */
-    funnelsPreviewLeads(requestParameters: FunnelsPreviewLeadsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FunnelPreviewResponseDto>;
+    funnelsPreviewContacts(requestParameters: FunnelsPreviewContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FunnelPreviewResponseDto>;
     /**
      * . [from, to), . markers.period_count , , . , . . . UTM .
      *
@@ -487,19 +487,19 @@ export type FunnelsAcceptLanguageEnum = typeof FunnelsAcceptLanguageEnum[keyof t
 /**
  * @export
  */
-export declare const FunnelsPlaceLeadsAcceptLanguageEnum: {
+export declare const FunnelsPlaceContactsAcceptLanguageEnum: {
     readonly Ru: "ru";
     readonly En: "en";
 };
-export type FunnelsPlaceLeadsAcceptLanguageEnum = typeof FunnelsPlaceLeadsAcceptLanguageEnum[keyof typeof FunnelsPlaceLeadsAcceptLanguageEnum];
+export type FunnelsPlaceContactsAcceptLanguageEnum = typeof FunnelsPlaceContactsAcceptLanguageEnum[keyof typeof FunnelsPlaceContactsAcceptLanguageEnum];
 /**
  * @export
  */
-export declare const FunnelsPreviewLeadsAcceptLanguageEnum: {
+export declare const FunnelsPreviewContactsAcceptLanguageEnum: {
     readonly Ru: "ru";
     readonly En: "en";
 };
-export type FunnelsPreviewLeadsAcceptLanguageEnum = typeof FunnelsPreviewLeadsAcceptLanguageEnum[keyof typeof FunnelsPreviewLeadsAcceptLanguageEnum];
+export type FunnelsPreviewContactsAcceptLanguageEnum = typeof FunnelsPreviewContactsAcceptLanguageEnum[keyof typeof FunnelsPreviewContactsAcceptLanguageEnum];
 /**
  * @export
  */

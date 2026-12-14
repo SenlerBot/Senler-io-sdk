@@ -24,7 +24,7 @@ export interface LeadVariableResponseDto {
      * @type {string}
      * @memberof LeadVariableResponseDto
      */
-    leadId: string;
+    contactId: string;
     /**
      * ID
      * @type {string}
@@ -67,7 +67,7 @@ export interface LeadVariableResponseDto {
  * Check if a given object implements the LeadVariableResponseDto interface.
  */
 export function instanceOfLeadVariableResponseDto(value: object): value is LeadVariableResponseDto {
-    if (!('leadId' in value) || value['leadId'] === undefined) return false;
+    if (!('contactId' in value) || value['contactId'] === undefined) return false;
     if (!('projectId' in value) || value['projectId'] === undefined) return false;
     if (!('appId' in value) || value['appId'] === undefined) return false;
     if (!('name' in value) || value['name'] === undefined) return false;
@@ -87,7 +87,7 @@ export function LeadVariableResponseDtoFromJSONTyped(json: any, ignoreDiscrimina
     }
     return {
 
-        'leadId': json['lead_id'],
+        'contactId': json['contact_id'],
         'projectId': json['project_id'],
         'appId': json['app_id'],
         'name': json['name'],
@@ -108,7 +108,7 @@ export function LeadVariableResponseDtoToJSONTyped(value?: LeadVariableResponseD
 
     return {
 
-        'lead_id': value['leadId'],
+        'contact_id': value['contactId'],
         'project_id': value['projectId'],
         'app_id': value['appId'],
         'name': value['name'],

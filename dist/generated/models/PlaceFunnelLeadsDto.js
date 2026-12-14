@@ -29,7 +29,7 @@ function instanceOfPlaceFunnelLeadsDto(value) {
         return false;
     if (!('stageId' in value) || value['stageId'] === undefined)
         return false;
-    if (!('leads' in value) || value['leads'] === undefined)
+    if (!('contacts' in value) || value['contacts'] === undefined)
         return false;
     return true;
 }
@@ -47,7 +47,7 @@ function PlaceFunnelLeadsDtoFromJSONTyped(json, ignoreDiscriminator) {
         'requestedAt': (new Date(json['requested_at'])),
         'requestId': json['request_id'],
         'stageId': json['stage_id'],
-        'leads': (json['leads'].map(FunnelPlacementDto_1.FunnelPlacementDtoFromJSON)),
+        'contacts': (json['contacts'].map(FunnelPlacementDto_1.FunnelPlacementDtoFromJSON)),
     };
 }
 function PlaceFunnelLeadsDtoToJSON(json) {
@@ -64,6 +64,6 @@ function PlaceFunnelLeadsDtoToJSONTyped(value, ignoreDiscriminator = false) {
         'requested_at': ((value['requestedAt']).toISOString()),
         'request_id': value['requestId'],
         'stage_id': value['stageId'],
-        'leads': (value['leads'].map(FunnelPlacementDto_1.FunnelPlacementDtoToJSON)),
+        'contacts': (value['contacts'].map(FunnelPlacementDto_1.FunnelPlacementDtoToJSON)),
     };
 }

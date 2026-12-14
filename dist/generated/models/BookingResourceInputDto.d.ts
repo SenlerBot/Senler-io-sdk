@@ -34,11 +34,11 @@ export interface BookingResourceInputDto {
      */
     name: string;
     /**
-     * ,
+     * . , .
      * @type {string}
      * @memberof BookingResourceInputDto
      */
-    type: string;
+    type?: string;
     /**
      *
      * @type {number}

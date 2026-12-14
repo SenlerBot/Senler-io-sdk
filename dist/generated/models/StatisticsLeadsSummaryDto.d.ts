@@ -21,31 +21,31 @@ export interface StatisticsLeadsSummaryDto {
      * @type {StatisticsMetricDeltaDto}
      * @memberof StatisticsLeadsSummaryDto
      */
-    newLeads: StatisticsMetricDeltaDto;
+    newContacts: StatisticsMetricDeltaDto;
     /**
      *
      * @type {StatisticsMetricDeltaDto}
      * @memberof StatisticsLeadsSummaryDto
      */
-    activeLeads: StatisticsMetricDeltaDto;
+    activeContacts: StatisticsMetricDeltaDto;
     /**
      * ,
      * @type {StatisticsMetricDeltaDto}
      * @memberof StatisticsLeadsSummaryDto
      */
-    leadSubscriptions: StatisticsMetricDeltaDto;
+    contactSubscriptions: StatisticsMetricDeltaDto;
     /**
      * ,
      * @type {StatisticsMetricDeltaDto}
      * @memberof StatisticsLeadsSummaryDto
      */
-    leadUnsubscriptions: StatisticsMetricDeltaDto;
+    contactUnsubscriptions: StatisticsMetricDeltaDto;
     /**
      * :
      * @type {StatisticsMetricDeltaDto}
      * @memberof StatisticsLeadsSummaryDto
      */
-    leadNetGrowth: StatisticsMetricDeltaDto;
+    contactNetGrowth: StatisticsMetricDeltaDto;
 }
 /**
  * Check if a given object implements the StatisticsLeadsSummaryDto interface.

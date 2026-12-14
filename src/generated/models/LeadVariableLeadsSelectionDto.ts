@@ -47,11 +47,11 @@ export interface LeadVariableLeadsSelectionDto {
      */
     channelIds?: Array<string>;
     /**
-     * ID
+     * ID , 24 . channel_id, .
      * @type {string}
      * @memberof LeadVariableLeadsSelectionDto
      */
-    leadId?: string;
+    contactId?: string;
     /**
      *
      * @type {string}
@@ -59,7 +59,7 @@ export interface LeadVariableLeadsSelectionDto {
      */
     variableName: string;
     /**
-     *
+     * . not_set null. exists , 0, false .
      * @type {string}
      * @memberof LeadVariableLeadsSelectionDto
      */
@@ -118,7 +118,7 @@ export function LeadVariableLeadsSelectionDtoFromJSONTyped(json: any, ignoreDisc
 
         'projectId': json['project_id'],
         'channelIds': json['channel_ids'] == null ? undefined : json['channel_ids'],
-        'leadId': json['lead_id'] == null ? undefined : json['lead_id'],
+        'contactId': json['contact_id'] == null ? undefined : json['contact_id'],
         'variableName': json['variable_name'],
         'operator': json['operator'],
         'value': json['value'] == null ? undefined : LeadVariableLeadsSelectionDtoValueFromJSON(json['value']),
@@ -139,7 +139,7 @@ export function LeadVariableLeadsSelectionDtoToJSONTyped(value?: LeadVariableLea
 
         'project_id': value['projectId'],
         'channel_ids': value['channelIds'],
-        'lead_id': value['leadId'],
+        'contact_id': value['contactId'],
         'variable_name': value['variableName'],
         'operator': value['operator'],
         'value': LeadVariableLeadsSelectionDtoValueToJSON(value['value']),

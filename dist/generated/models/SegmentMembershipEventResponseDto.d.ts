@@ -32,7 +32,7 @@ export interface SegmentMembershipEventResponseDto {
      * @type {string}
      * @memberof SegmentMembershipEventResponseDto
      */
-    leadId: string;
+    contactId: string;
     /**
      *
      * @type {string}

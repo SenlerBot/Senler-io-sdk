@@ -30,11 +30,11 @@ export interface LeadVariableLeadsSelectionDto {
      */
     channelIds?: Array<string>;
     /**
-     * ID
+     * ID , 24 . channel_id, .
      * @type {string}
      * @memberof LeadVariableLeadsSelectionDto
      */
-    leadId?: string;
+    contactId?: string;
     /**
      *
      * @type {string}
@@ -42,7 +42,7 @@ export interface LeadVariableLeadsSelectionDto {
      */
     variableName: string;
     /**
-     *
+     * . not_set null. exists , 0, false .
      * @type {string}
      * @memberof LeadVariableLeadsSelectionDto
      */

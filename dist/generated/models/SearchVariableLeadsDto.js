@@ -38,7 +38,7 @@ function SearchVariableLeadsDtoFromJSONTyped(json, ignoreDiscriminator) {
     return {
         'projectId': json['project_id'],
         'channelIds': json['channel_ids'] == null ? undefined : json['channel_ids'],
-        'leadId': json['lead_id'] == null ? undefined : json['lead_id'],
+        'contactId': json['contact_id'] == null ? undefined : json['contact_id'],
         'variableName': json['variable_name'],
         'limit': json['limit'] == null ? undefined : json['limit'],
         'cursor': json['cursor'] == null ? undefined : json['cursor'],
@@ -54,7 +54,7 @@ function SearchVariableLeadsDtoToJSONTyped(value, ignoreDiscriminator = false) {
     return {
         'project_id': value['projectId'],
         'channel_ids': value['channelIds'],
-        'lead_id': value['leadId'],
+        'contact_id': value['contactId'],
         'variable_name': value['variableName'],
         'limit': value['limit'],
         'cursor': value['cursor'],

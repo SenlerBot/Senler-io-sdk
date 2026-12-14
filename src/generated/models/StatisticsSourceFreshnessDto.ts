@@ -45,7 +45,7 @@ export interface StatisticsSourceFreshnessDto {
  */
 export const StatisticsSourceFreshnessDtoSourceEnum = {
     Activity: 'activity',
-    LeadBase: 'lead_base',
+    ContactBase: 'contact_base',
     DialogState: 'dialog_state',
     AiCosts: 'ai_costs'
 } as const;

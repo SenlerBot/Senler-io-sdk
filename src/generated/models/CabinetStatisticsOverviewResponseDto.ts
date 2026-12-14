@@ -89,7 +89,7 @@ export interface CabinetStatisticsOverviewResponseDto {
      * @type {StatisticsLeadBaseDto}
      * @memberof CabinetStatisticsOverviewResponseDto
      */
-    leadBase: StatisticsLeadBaseDto;
+    contactBase: StatisticsLeadBaseDto;
 }
 
 
@@ -113,7 +113,7 @@ export function instanceOfCabinetStatisticsOverviewResponseDto(value: object): v
     if (!('granularity' in value) || value['granularity'] === undefined) return false;
     if (!('summary' in value) || value['summary'] === undefined) return false;
     if (!('balanceForecast' in value) || value['balanceForecast'] === undefined) return false;
-    if (!('leadBase' in value) || value['leadBase'] === undefined) return false;
+    if (!('contactBase' in value) || value['contactBase'] === undefined) return false;
     return true;
 }
 
@@ -133,7 +133,7 @@ export function CabinetStatisticsOverviewResponseDtoFromJSONTyped(json: any, ign
         'granularity': json['granularity'],
         'summary': StatisticsSummaryDtoFromJSON(json['summary']),
         'balanceForecast': StatisticsBalanceForecastDtoFromJSON(json['balance_forecast']),
-        'leadBase': StatisticsLeadBaseDtoFromJSON(json['lead_base']),
+        'contactBase': StatisticsLeadBaseDtoFromJSON(json['contact_base']),
     };
 }
 
@@ -154,6 +154,6 @@ export function CabinetStatisticsOverviewResponseDtoToJSONTyped(value?: CabinetS
         'granularity': value['granularity'],
         'summary': StatisticsSummaryDtoToJSON(value['summary']),
         'balance_forecast': StatisticsBalanceForecastDtoToJSON(value['balanceForecast']),
-        'lead_base': StatisticsLeadBaseDtoToJSON(value['leadBase']),
+        'contact_base': StatisticsLeadBaseDtoToJSON(value['contactBase']),
     };
 }

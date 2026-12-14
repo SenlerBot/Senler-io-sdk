@@ -55,7 +55,7 @@ export interface CabinetStatisticsLeadsResponseDto {
      * @type {StatisticsLeadBaseDto}
      * @memberof CabinetStatisticsLeadsResponseDto
      */
-    leadBase: StatisticsLeadBaseDto;
+    contactBase: StatisticsLeadBaseDto;
     /**
      *
      * @type {StatisticsLeadsChartsDto}

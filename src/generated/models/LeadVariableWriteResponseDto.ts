@@ -24,7 +24,7 @@ export interface LeadVariableWriteResponseDto {
      * @type {string}
      * @memberof LeadVariableWriteResponseDto
      */
-    leadId: string;
+    contactId: string;
     /**
      * ID
      * @type {string}
@@ -73,7 +73,7 @@ export interface LeadVariableWriteResponseDto {
  * Check if a given object implements the LeadVariableWriteResponseDto interface.
  */
 export function instanceOfLeadVariableWriteResponseDto(value: object): value is LeadVariableWriteResponseDto {
-    if (!('leadId' in value) || value['leadId'] === undefined) return false;
+    if (!('contactId' in value) || value['contactId'] === undefined) return false;
     if (!('projectId' in value) || value['projectId'] === undefined) return false;
     if (!('appId' in value) || value['appId'] === undefined) return false;
     if (!('name' in value) || value['name'] === undefined) return false;
@@ -94,7 +94,7 @@ export function LeadVariableWriteResponseDtoFromJSONTyped(json: any, ignoreDiscr
     }
     return {
 
-        'leadId': json['lead_id'],
+        'contactId': json['contact_id'],
         'projectId': json['project_id'],
         'appId': json['app_id'],
         'name': json['name'],
@@ -116,7 +116,7 @@ export function LeadVariableWriteResponseDtoToJSONTyped(value?: LeadVariableWrit
 
     return {
 
-        'lead_id': value['leadId'],
+        'contact_id': value['contactId'],
         'project_id': value['projectId'],
         'app_id': value['appId'],
         'name': value['name'],

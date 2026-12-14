@@ -24,6 +24,7 @@ const EventSenderProfileDto_1 = require("./EventSenderProfileDto");
  * @export
  */
 exports.EventSenderDtoTypeEnum = {
+    Contact: 'contact',
     Lead: 'lead',
     User: 'user',
     Admin: 'admin',

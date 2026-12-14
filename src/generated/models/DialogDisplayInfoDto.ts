@@ -50,6 +50,7 @@ export interface DialogDisplayInfoDto {
  * @export
  */
 export const DialogDisplayInfoDtoSourceTypeEnum = {
+    Contact: 'contact',
     Lead: 'lead',
     GroupChat: 'group_chat',
     Agent: 'agent',

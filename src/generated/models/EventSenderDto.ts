@@ -28,7 +28,7 @@ import {
  */
 export interface EventSenderDto {
     /**
-     * ID (agent_id, lead_id, user_id, channel_id, space_id, app_id, api_key_id, delivery_id)
+     * ID (agent_id, contact_id, user_id, channel_id, space_id, app_id, api_key_id, delivery_id)
      * @type {string}
      * @memberof EventSenderDto
      */
@@ -64,6 +64,7 @@ export interface EventSenderDto {
  * @export
  */
 export const EventSenderDtoTypeEnum = {
+    Contact: 'contact',
     Lead: 'lead',
     User: 'user',
     Admin: 'admin',

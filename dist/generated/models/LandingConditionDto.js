@@ -23,7 +23,7 @@ exports.LandingConditionDtoToJSONTyped = LandingConditionDtoToJSONTyped;
  * @export
  */
 exports.LandingConditionDtoSourceEnum = {
-    Lead: 'lead',
+    Contact: 'contact',
     Project: 'project',
     Dialog: 'dialog',
     Traffic: 'traffic',

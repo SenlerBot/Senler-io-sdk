@@ -23,15 +23,15 @@ const StatisticsMetricDeltaDto_1 = require("./StatisticsMetricDeltaDto");
  * Check if a given object implements the StatisticsLeadsSummaryDto interface.
  */
 function instanceOfStatisticsLeadsSummaryDto(value) {
-    if (!('newLeads' in value) || value['newLeads'] === undefined)
+    if (!('newContacts' in value) || value['newContacts'] === undefined)
         return false;
-    if (!('activeLeads' in value) || value['activeLeads'] === undefined)
+    if (!('activeContacts' in value) || value['activeContacts'] === undefined)
         return false;
-    if (!('leadSubscriptions' in value) || value['leadSubscriptions'] === undefined)
+    if (!('contactSubscriptions' in value) || value['contactSubscriptions'] === undefined)
         return false;
-    if (!('leadUnsubscriptions' in value) || value['leadUnsubscriptions'] === undefined)
+    if (!('contactUnsubscriptions' in value) || value['contactUnsubscriptions'] === undefined)
         return false;
-    if (!('leadNetGrowth' in value) || value['leadNetGrowth'] === undefined)
+    if (!('contactNetGrowth' in value) || value['contactNetGrowth'] === undefined)
         return false;
     return true;
 }
@@ -43,11 +43,11 @@ function StatisticsLeadsSummaryDtoFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'newLeads': (0, StatisticsMetricDeltaDto_1.StatisticsMetricDeltaDtoFromJSON)(json['new_leads']),
-        'activeLeads': (0, StatisticsMetricDeltaDto_1.StatisticsMetricDeltaDtoFromJSON)(json['active_leads']),
-        'leadSubscriptions': (0, StatisticsMetricDeltaDto_1.StatisticsMetricDeltaDtoFromJSON)(json['lead_subscriptions']),
-        'leadUnsubscriptions': (0, StatisticsMetricDeltaDto_1.StatisticsMetricDeltaDtoFromJSON)(json['lead_unsubscriptions']),
-        'leadNetGrowth': (0, StatisticsMetricDeltaDto_1.StatisticsMetricDeltaDtoFromJSON)(json['lead_net_growth']),
+        'newContacts': (0, StatisticsMetricDeltaDto_1.StatisticsMetricDeltaDtoFromJSON)(json['new_contacts']),
+        'activeContacts': (0, StatisticsMetricDeltaDto_1.StatisticsMetricDeltaDtoFromJSON)(json['active_contacts']),
+        'contactSubscriptions': (0, StatisticsMetricDeltaDto_1.StatisticsMetricDeltaDtoFromJSON)(json['contact_subscriptions']),
+        'contactUnsubscriptions': (0, StatisticsMetricDeltaDto_1.StatisticsMetricDeltaDtoFromJSON)(json['contact_unsubscriptions']),
+        'contactNetGrowth': (0, StatisticsMetricDeltaDto_1.StatisticsMetricDeltaDtoFromJSON)(json['contact_net_growth']),
     };
 }
 function StatisticsLeadsSummaryDtoToJSON(json) {
@@ -58,10 +58,10 @@ function StatisticsLeadsSummaryDtoToJSONTyped(value, ignoreDiscriminator = false
         return value;
     }
     return {
-        'new_leads': (0, StatisticsMetricDeltaDto_1.StatisticsMetricDeltaDtoToJSON)(value['newLeads']),
-        'active_leads': (0, StatisticsMetricDeltaDto_1.StatisticsMetricDeltaDtoToJSON)(value['activeLeads']),
-        'lead_subscriptions': (0, StatisticsMetricDeltaDto_1.StatisticsMetricDeltaDtoToJSON)(value['leadSubscriptions']),
-        'lead_unsubscriptions': (0, StatisticsMetricDeltaDto_1.StatisticsMetricDeltaDtoToJSON)(value['leadUnsubscriptions']),
-        'lead_net_growth': (0, StatisticsMetricDeltaDto_1.StatisticsMetricDeltaDtoToJSON)(value['leadNetGrowth']),
+        'new_contacts': (0, StatisticsMetricDeltaDto_1.StatisticsMetricDeltaDtoToJSON)(value['newContacts']),
+        'active_contacts': (0, StatisticsMetricDeltaDto_1.StatisticsMetricDeltaDtoToJSON)(value['activeContacts']),
+        'contact_subscriptions': (0, StatisticsMetricDeltaDto_1.StatisticsMetricDeltaDtoToJSON)(value['contactSubscriptions']),
+        'contact_unsubscriptions': (0, StatisticsMetricDeltaDto_1.StatisticsMetricDeltaDtoToJSON)(value['contactUnsubscriptions']),
+        'contact_net_growth': (0, StatisticsMetricDeltaDto_1.StatisticsMetricDeltaDtoToJSON)(value['contactNetGrowth']),
     };
 }

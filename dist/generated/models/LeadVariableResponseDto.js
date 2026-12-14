@@ -22,7 +22,7 @@ exports.LeadVariableResponseDtoToJSONTyped = LeadVariableResponseDtoToJSONTyped;
  * Check if a given object implements the LeadVariableResponseDto interface.
  */
 function instanceOfLeadVariableResponseDto(value) {
-    if (!('leadId' in value) || value['leadId'] === undefined)
+    if (!('contactId' in value) || value['contactId'] === undefined)
         return false;
     if (!('projectId' in value) || value['projectId'] === undefined)
         return false;
@@ -46,7 +46,7 @@ function LeadVariableResponseDtoFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'leadId': json['lead_id'],
+        'contactId': json['contact_id'],
         'projectId': json['project_id'],
         'appId': json['app_id'],
         'name': json['name'],
@@ -63,7 +63,7 @@ function LeadVariableResponseDtoToJSONTyped(value, ignoreDiscriminator = false) 
         return value;
     }
     return {
-        'lead_id': value['leadId'],
+        'contact_id': value['contactId'],
         'project_id': value['projectId'],
         'app_id': value['appId'],
         'name': value['name'],

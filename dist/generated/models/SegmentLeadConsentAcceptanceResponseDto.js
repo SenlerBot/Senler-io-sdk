@@ -44,8 +44,6 @@ function instanceOfSegmentLeadConsentAcceptanceResponseDto(value) {
         return false;
     if (!('projectId' in value) || value['projectId'] === undefined)
         return false;
-    if (!('leadId' in value) || value['leadId'] === undefined)
-        return false;
     if (!('segmentId' in value) || value['segmentId'] === undefined)
         return false;
     if (!('channelId' in value) || value['channelId'] === undefined)
@@ -86,7 +84,7 @@ function SegmentLeadConsentAcceptanceResponseDtoFromJSONTyped(json, ignoreDiscri
     return {
         'id': json['id'],
         'projectId': json['project_id'],
-        'leadId': json['lead_id'],
+        'contactId': json['contact_id'] == null ? undefined : json['contact_id'],
         'segmentId': json['segment_id'],
         'channelId': json['channel_id'],
         'documentId': json['document_id'],
@@ -113,7 +111,7 @@ function SegmentLeadConsentAcceptanceResponseDtoToJSONTyped(value, ignoreDiscrim
     return {
         'id': value['id'],
         'project_id': value['projectId'],
-        'lead_id': value['leadId'],
+        'contact_id': value['contactId'],
         'segment_id': value['segmentId'],
         'channel_id': value['channelId'],
         'document_id': value['documentId'],

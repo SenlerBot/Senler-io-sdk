@@ -68,7 +68,7 @@ export interface PlaceFunnelLeadsDto {
      * @type {Array<FunnelPlacementDto>}
      * @memberof PlaceFunnelLeadsDto
      */
-    leads: Array<FunnelPlacementDto>;
+    contacts: Array<FunnelPlacementDto>;
 }
 
 /**
@@ -78,7 +78,7 @@ export function instanceOfPlaceFunnelLeadsDto(value: object): value is PlaceFunn
     if (!('requestedAt' in value) || value['requestedAt'] === undefined) return false;
     if (!('requestId' in value) || value['requestId'] === undefined) return false;
     if (!('stageId' in value) || value['stageId'] === undefined) return false;
-    if (!('leads' in value) || value['leads'] === undefined) return false;
+    if (!('contacts' in value) || value['contacts'] === undefined) return false;
     return true;
 }
 
@@ -98,7 +98,7 @@ export function PlaceFunnelLeadsDtoFromJSONTyped(json: any, ignoreDiscriminator:
         'requestedAt': (new Date(json['requested_at'])),
         'requestId': json['request_id'],
         'stageId': json['stage_id'],
-        'leads': ((json['leads'] as Array<any>).map(FunnelPlacementDtoFromJSON)),
+        'contacts': ((json['contacts'] as Array<any>).map(FunnelPlacementDtoFromJSON)),
     };
 }
 
@@ -119,6 +119,6 @@ export function PlaceFunnelLeadsDtoToJSONTyped(value?: PlaceFunnelLeadsDto | nul
         'requested_at': ((value['requestedAt']).toISOString()),
         'request_id': value['requestId'],
         'stage_id': value['stageId'],
-        'leads': ((value['leads'] as Array<any>).map(FunnelPlacementDtoToJSON)),
+        'contacts': ((value['contacts'] as Array<any>).map(FunnelPlacementDtoToJSON)),
     };
 }

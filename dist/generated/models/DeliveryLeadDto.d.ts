@@ -27,13 +27,13 @@ export interface DeliveryLeadDto {
      * @type {string}
      * @memberof DeliveryLeadDto
      */
-    leadId: string;
+    contactId: string;
     /**
      * . null, .
      * @type {LeadResponseDto}
      * @memberof DeliveryLeadDto
      */
-    lead: LeadResponseDto | null;
+    contact: LeadResponseDto | null;
     /**
      * UUID
      * @type {string}

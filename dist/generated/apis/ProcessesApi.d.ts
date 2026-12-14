@@ -11,9 +11,9 @@
  */
 import * as runtime from '../runtime';
 import type { CentrifugoSubscriptionDto, CreateSenlerImportProcessDto, ExportDownloadResponseDto, ListProcessesResponseDto, ProcessResponseDto, ProcessResultResponseDto, SenlerImportStatusDto, SuccessMessageDto } from '../models/index';
-export interface GetImportSenlerLeadsRequest {
+export interface GetImportSenlerContactsRequest {
     channelId: string;
-    acceptLanguage?: GetImportSenlerLeadsAcceptLanguageEnum;
+    acceptLanguage?: GetImportSenlerContactsAcceptLanguageEnum;
 }
 export interface GetRealtimeTokenRequest {
     projectId: string;
@@ -23,9 +23,9 @@ export interface GetResultRequest {
     id: string;
     acceptLanguage?: GetResultAcceptLanguageEnum;
 }
-export interface ImportSenlerLeadsRequest {
+export interface ImportSenlerContactsRequest {
     createSenlerImportProcessDto: CreateSenlerImportProcessDto;
-    acceptLanguage?: ImportSenlerLeadsAcceptLanguageEnum;
+    acceptLanguage?: ImportSenlerContactsAcceptLanguageEnum;
 }
 export interface ProcessesDeactivateRequest {
     id: string;
@@ -57,12 +57,12 @@ export declare class ProcessesApi extends runtime.BaseAPI {
      * null, .
      * Senler.ru
      */
-    getImportSenlerLeadsRaw(requestParameters: GetImportSenlerLeadsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SenlerImportStatusDto>>;
+    getImportSenlerContactsRaw(requestParameters: GetImportSenlerContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SenlerImportStatusDto>>;
     /**
      * null, .
      * Senler.ru
      */
-    getImportSenlerLeads(requestParameters: GetImportSenlerLeadsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SenlerImportStatusDto>;
+    getImportSenlerContacts(requestParameters: GetImportSenlerContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SenlerImportStatusDto>;
     /**
      * processes_access:project:{projectId}. subscription_token getData: async () => ({ authorization: subscription_token }).  ** :** - process_created - process_updated , - process_deleted
      *
@@ -87,19 +87,19 @@ export declare class ProcessesApi extends runtime.BaseAPI {
      * leads_import_senler VK, Telegram MAX . . .
      * Senler.ru
      */
-    importSenlerLeadsRaw(requestParameters: ImportSenlerLeadsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>>;
+    importSenlerContactsRaw(requestParameters: ImportSenlerContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>>;
     /**
      * leads_import_senler VK, Telegram MAX . . .
      * Senler.ru
      */
-    importSenlerLeads(requestParameters: ImportSenlerLeadsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto>;
+    importSenlerContacts(requestParameters: ImportSenlerContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto>;
     /**
-     * pending/preparing/processing completed/failed/cancelled
+     * , , . . , , .
      *
      */
     processesDeactivateRaw(requestParameters: ProcessesDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SuccessMessageDto>>;
     /**
-     * pending/preparing/processing completed/failed/cancelled
+     * , , . . , , .
      *
      */
     processesDeactivate(requestParameters: ProcessesDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuccessMessageDto>;
@@ -114,12 +114,12 @@ export declare class ProcessesApi extends runtime.BaseAPI {
      */
     processesGetById(requestParameters: ProcessesGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto>;
     /**
-     * .
+     * ID . url . expires_in. .
      *
      */
     processesGetDownloadRaw(requestParameters: ProcessesGetDownloadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ExportDownloadResponseDto>>;
     /**
-     * .
+     * ID . url . expires_in. .
      *
      */
     processesGetDownload(requestParameters: ProcessesGetDownloadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ExportDownloadResponseDto>;
@@ -137,11 +137,11 @@ export declare class ProcessesApi extends runtime.BaseAPI {
 /**
  * @export
  */
-export declare const GetImportSenlerLeadsAcceptLanguageEnum: {
+export declare const GetImportSenlerContactsAcceptLanguageEnum: {
     readonly Ru: "ru";
     readonly En: "en";
 };
-export type GetImportSenlerLeadsAcceptLanguageEnum = typeof GetImportSenlerLeadsAcceptLanguageEnum[keyof typeof GetImportSenlerLeadsAcceptLanguageEnum];
+export type GetImportSenlerContactsAcceptLanguageEnum = typeof GetImportSenlerContactsAcceptLanguageEnum[keyof typeof GetImportSenlerContactsAcceptLanguageEnum];
 /**
  * @export
  */
@@ -161,11 +161,11 @@ export type GetResultAcceptLanguageEnum = typeof GetResultAcceptLanguageEnum[key
 /**
  * @export
  */
-export declare const ImportSenlerLeadsAcceptLanguageEnum: {
+export declare const ImportSenlerContactsAcceptLanguageEnum: {
     readonly Ru: "ru";
     readonly En: "en";
 };
-export type ImportSenlerLeadsAcceptLanguageEnum = typeof ImportSenlerLeadsAcceptLanguageEnum[keyof typeof ImportSenlerLeadsAcceptLanguageEnum];
+export type ImportSenlerContactsAcceptLanguageEnum = typeof ImportSenlerContactsAcceptLanguageEnum[keyof typeof ImportSenlerContactsAcceptLanguageEnum];
 /**
  * @export
  */

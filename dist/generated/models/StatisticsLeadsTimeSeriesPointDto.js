@@ -24,11 +24,11 @@ exports.StatisticsLeadsTimeSeriesPointDtoToJSONTyped = StatisticsLeadsTimeSeries
 function instanceOfStatisticsLeadsTimeSeriesPointDto(value) {
     if (!('timestamp' in value) || value['timestamp'] === undefined)
         return false;
-    if (!('newLeads' in value) || value['newLeads'] === undefined)
+    if (!('newContacts' in value) || value['newContacts'] === undefined)
         return false;
-    if (!('leadSubscriptions' in value) || value['leadSubscriptions'] === undefined)
+    if (!('contactSubscriptions' in value) || value['contactSubscriptions'] === undefined)
         return false;
-    if (!('leadUnsubscriptions' in value) || value['leadUnsubscriptions'] === undefined)
+    if (!('contactUnsubscriptions' in value) || value['contactUnsubscriptions'] === undefined)
         return false;
     return true;
 }
@@ -41,9 +41,9 @@ function StatisticsLeadsTimeSeriesPointDtoFromJSONTyped(json, ignoreDiscriminato
     }
     return {
         'timestamp': (new Date(json['timestamp'])),
-        'newLeads': json['new_leads'],
-        'leadSubscriptions': json['lead_subscriptions'],
-        'leadUnsubscriptions': json['lead_unsubscriptions'],
+        'newContacts': json['new_contacts'],
+        'contactSubscriptions': json['contact_subscriptions'],
+        'contactUnsubscriptions': json['contact_unsubscriptions'],
     };
 }
 function StatisticsLeadsTimeSeriesPointDtoToJSON(json) {
@@ -55,8 +55,8 @@ function StatisticsLeadsTimeSeriesPointDtoToJSONTyped(value, ignoreDiscriminator
     }
     return {
         'timestamp': ((value['timestamp']).toISOString()),
-        'new_leads': value['newLeads'],
-        'lead_subscriptions': value['leadSubscriptions'],
-        'lead_unsubscriptions': value['leadUnsubscriptions'],
+        'new_contacts': value['newContacts'],
+        'contact_subscriptions': value['contactSubscriptions'],
+        'contact_unsubscriptions': value['contactUnsubscriptions'],
     };
 }

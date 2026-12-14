@@ -682,7 +682,7 @@ class ProjectVariablesApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     *
+     * . , API .
      *
      */
     async projectVariablesDeactivateRaw(requestParameters, initOverrides) {
@@ -724,7 +724,7 @@ class ProjectVariablesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ProjectVariablesDeactivate200ResponseFromJSON)(jsonValue));
     }
     /**
-     *
+     * . , API .
      *
      */
     async projectVariablesDeactivate(requestParameters, initOverrides) {
@@ -732,7 +732,7 @@ class ProjectVariablesApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     *
+     * , , . app_id.
      *
      */
     async projectVariablesGetByIdRaw(requestParameters, initOverrides) {
@@ -777,7 +777,7 @@ class ProjectVariablesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ProjectVariableResponseDtoFromJSON)(jsonValue));
     }
     /**
-     *
+     * , , . app_id.
      *
      */
     async projectVariablesGetById(requestParameters, initOverrides) {
@@ -841,6 +841,7 @@ class ProjectVariablesApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
+     * .
      *
      */
     async reactionRaw(requestParameters, initOverrides) {
@@ -884,6 +885,7 @@ class ProjectVariablesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ProjectVariableResponseDtoFromJSON)(jsonValue));
     }
     /**
+     * .
      *
      */
     async reaction(requestParameters, initOverrides) {
@@ -1108,8 +1110,8 @@ class ProjectVariablesApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * .
-     * array
+     * array. value .
+     *
      */
     async updateTypeArrayRaw(requestParameters, initOverrides) {
         if (requestParameters['projectId'] == null) {
@@ -1155,16 +1157,16 @@ class ProjectVariablesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ProjectVariableResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * .
-     * array
+     * array. value .
+     *
      */
     async updateTypeArray(requestParameters, initOverrides) {
         const response = await this.updateTypeArrayRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * .
-     * boolean
+     * (boolean). true false value.
+     *
      */
     async updateTypeBooleanRaw(requestParameters, initOverrides) {
         if (requestParameters['projectId'] == null) {
@@ -1210,16 +1212,16 @@ class ProjectVariablesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ProjectVariableResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * .
-     * boolean
+     * (boolean). true false value.
+     *
      */
     async updateTypeBoolean(requestParameters, initOverrides) {
         const response = await this.updateTypeBooleanRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * .
-     * date
+     * date. value ISO 8601.
+     *
      */
     async updateTypeDateRaw(requestParameters, initOverrides) {
         if (requestParameters['projectId'] == null) {
@@ -1265,16 +1267,16 @@ class ProjectVariablesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ProjectVariableResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * .
-     * date
+     * date. value ISO 8601.
+     *
      */
     async updateTypeDate(requestParameters, initOverrides) {
         const response = await this.updateTypeDateRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * JSON- .
-     * json -
+     * json value .
+     * JSON ()
      */
     async updateTypeJsonArrayRaw(requestParameters, initOverrides) {
         if (requestParameters['projectId'] == null) {
@@ -1320,16 +1322,16 @@ class ProjectVariablesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ProjectVariableResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * JSON- .
-     * json -
+     * json value .
+     * JSON ()
      */
     async updateTypeJsonArray(requestParameters, initOverrides) {
         const response = await this.updateTypeJsonArrayRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * JSON- .
-     * json
+     * json true false value.
+     * JSON ( )
      */
     async updateTypeJsonBooleanRaw(requestParameters, initOverrides) {
         if (requestParameters['projectId'] == null) {
@@ -1375,16 +1377,16 @@ class ProjectVariablesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ProjectVariableResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * JSON- .
-     * json
+     * json true false value.
+     * JSON ( )
      */
     async updateTypeJsonBoolean(requestParameters, initOverrides) {
         const response = await this.updateTypeJsonBooleanRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * JSON- null.
-     * json null
+     * json null. .
+     * JSON (null)
      */
     async updateTypeJsonNullRaw(requestParameters, initOverrides) {
         if (requestParameters['projectId'] == null) {
@@ -1425,16 +1427,16 @@ class ProjectVariablesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ProjectVariableResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * JSON- null.
-     * json null
+     * json null. .
+     * JSON (null)
      */
     async updateTypeJsonNull(requestParameters, initOverrides) {
         const response = await this.updateTypeJsonNullRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * JSON- .
-     * json
+     * json value.
+     * JSON ()
      */
     async updateTypeJsonNumberRaw(requestParameters, initOverrides) {
         if (requestParameters['projectId'] == null) {
@@ -1480,16 +1482,16 @@ class ProjectVariablesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ProjectVariableResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * JSON- .
-     * json
+     * json value.
+     * JSON ()
      */
     async updateTypeJsonNumber(requestParameters, initOverrides) {
         const response = await this.updateTypeJsonNumberRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * JSON- .
-     * json -
+     * json value .
+     * JSON ()
      */
     async updateTypeJsonObjectRaw(requestParameters, initOverrides) {
         if (requestParameters['projectId'] == null) {
@@ -1535,16 +1537,16 @@ class ProjectVariablesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ProjectVariableResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * JSON- .
-     * json -
+     * json value .
+     * JSON ()
      */
     async updateTypeJsonObject(requestParameters, initOverrides) {
         const response = await this.updateTypeJsonObjectRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * JSON- .
-     * json
+     * json value.
+     * JSON ()
      */
     async updateTypeJsonStringRaw(requestParameters, initOverrides) {
         if (requestParameters['projectId'] == null) {
@@ -1590,16 +1592,16 @@ class ProjectVariablesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ProjectVariableResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * JSON- .
-     * json
+     * json value.
+     * JSON ()
      */
     async updateTypeJsonString(requestParameters, initOverrides) {
         const response = await this.updateTypeJsonStringRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * .
-     * number
+     * (number). value.
+     *
      */
     async updateTypeNumberRaw(requestParameters, initOverrides) {
         if (requestParameters['projectId'] == null) {
@@ -1645,16 +1647,16 @@ class ProjectVariablesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ProjectVariableResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * .
-     * number
+     * (number). value.
+     *
      */
     async updateTypeNumber(requestParameters, initOverrides) {
         const response = await this.updateTypeNumberRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * .
-     * object
+     * object. value .
+     *
      */
     async updateTypeObjectRaw(requestParameters, initOverrides) {
         if (requestParameters['projectId'] == null) {
@@ -1700,14 +1702,15 @@ class ProjectVariablesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ProjectVariableResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * .
-     * object
+     * object. value .
+     *
      */
     async updateTypeObject(requestParameters, initOverrides) {
         const response = await this.updateTypeObjectRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
+     * reaction. value null.
      *
      */
     async updateTypeReactionRaw(requestParameters, initOverrides) {
@@ -1754,6 +1757,7 @@ class ProjectVariablesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ProjectVariableResponseDtoFromJSON)(jsonValue));
     }
     /**
+     * reaction. value null.
      *
      */
     async updateTypeReaction(requestParameters, initOverrides) {
@@ -1761,8 +1765,8 @@ class ProjectVariablesApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * .
-     * string
+     * (string). value.
+     *
      */
     async updateTypeStringRaw(requestParameters, initOverrides) {
         if (requestParameters['projectId'] == null) {
@@ -1808,8 +1812,8 @@ class ProjectVariablesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ProjectVariableResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * .
-     * string
+     * (string). value.
+     *
      */
     async updateTypeString(requestParameters, initOverrides) {
         const response = await this.updateTypeStringRaw(requestParameters, initOverrides);
@@ -2141,6 +2145,7 @@ class ProjectVariablesApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
+     * . null .
      *
      */
     async updateValueReactionRaw(requestParameters, initOverrides) {
@@ -2187,6 +2192,7 @@ class ProjectVariablesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ProjectVariableResponseDtoFromJSON)(jsonValue));
     }
     /**
+     * . null .
      *
      */
     async updateValueReaction(requestParameters, initOverrides) {

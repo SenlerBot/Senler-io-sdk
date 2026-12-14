@@ -77,6 +77,7 @@ export const UpdateLandingBlockDtoTypeEnum = {
     Widget: 'widget',
     App: 'app',
     Booking: 'booking',
+    Form: 'form',
     Other: 'other'
 } as const;
 export type UpdateLandingBlockDtoTypeEnum = typeof UpdateLandingBlockDtoTypeEnum[keyof typeof UpdateLandingBlockDtoTypeEnum];

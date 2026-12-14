@@ -22,6 +22,7 @@ exports.AppVersionStepResponseDtoToJSONTyped = AppVersionStepResponseDtoToJSONTy
 const DefaultAssignmentResponseDto_1 = require("./DefaultAssignmentResponseDto");
 const AppVersionSubscriptionLinkDto_1 = require("./AppVersionSubscriptionLinkDto");
 const LocalizedTextDto_1 = require("./LocalizedTextDto");
+const AppTemplateResourceResponseDto_1 = require("./AppTemplateResourceResponseDto");
 const AppVersionStepVariableResponseDto_1 = require("./AppVersionStepVariableResponseDto");
 /**
  * @export
@@ -40,6 +41,7 @@ exports.AppVersionStepResponseDtoTypeEnum = {
     AssignAgentToDialog: 'assign_agent_to_dialog',
     CustomInstruction: 'custom_instruction',
     SubscriptionLinks: 'subscription_links',
+    CreateFromTemplate: 'create_from_template',
     ConfigureConsents: 'configure_consents'
 };
 /**
@@ -89,6 +91,7 @@ function AppVersionStepResponseDtoFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
+        'templateResources': json['template_resources'] == null ? undefined : (json['template_resources'].map(AppTemplateResourceResponseDto_1.AppTemplateResourceResponseDtoFromJSON)),
         'id': json['id'],
         'appId': json['app_id'],
         'appVersionId': json['app_version_id'],
@@ -118,6 +121,7 @@ function AppVersionStepResponseDtoToJSONTyped(value, ignoreDiscriminator = false
         return value;
     }
     return {
+        'template_resources': value['templateResources'] == null ? undefined : (value['templateResources'].map(AppTemplateResourceResponseDto_1.AppTemplateResourceResponseDtoToJSON)),
         'id': value['id'],
         'app_id': value['appId'],
         'app_version_id': value['appVersionId'],

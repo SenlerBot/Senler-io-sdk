@@ -34,6 +34,13 @@ import {
     BookingCurrencyDtoToJSON,
     BookingCurrencyDtoToJSONTyped,
 } from './BookingCurrencyDto';
+import type { BookingPositionDto } from './BookingPositionDto';
+import {
+    BookingPositionDtoFromJSON,
+    BookingPositionDtoFromJSONTyped,
+    BookingPositionDtoToJSON,
+    BookingPositionDtoToJSONTyped,
+} from './BookingPositionDto';
 import type { BookingSeriesDto } from './BookingSeriesDto';
 import {
     BookingSeriesDtoFromJSON,
@@ -84,6 +91,12 @@ export interface BookingCatalogDto {
     categories: Array<BookingCategoryDto>;
     /**
      *
+     * @type {Array<BookingPositionDto>}
+     * @memberof BookingCatalogDto
+     */
+    positions: Array<BookingPositionDto>;
+    /**
+     *
      * @type {BookingSettingsDto}
      * @memberof BookingCatalogDto
      */
@@ -131,6 +144,7 @@ export interface BookingCatalogDto {
  */
 export function instanceOfBookingCatalogDto(value: object): value is BookingCatalogDto {
     if (!('categories' in value) || value['categories'] === undefined) return false;
+    if (!('positions' in value) || value['positions'] === undefined) return false;
     if (!('settings' in value) || value['settings'] === undefined) return false;
     if (!('currencies' in value) || value['currencies'] === undefined) return false;
     if (!('services' in value) || value['services'] === undefined) return false;
@@ -152,6 +166,7 @@ export function BookingCatalogDtoFromJSONTyped(json: any, ignoreDiscriminator: b
     return {
 
         'categories': ((json['categories'] as Array<any>).map(BookingCategoryDtoFromJSON)),
+        'positions': ((json['positions'] as Array<any>).map(BookingPositionDtoFromJSON)),
         'settings': BookingSettingsDtoFromJSON(json['settings']),
         'currencies': ((json['currencies'] as Array<any>).map(BookingCurrencyDtoFromJSON)),
         'services': ((json['services'] as Array<any>).map(BookingServiceDtoFromJSON)),
@@ -174,6 +189,7 @@ export function BookingCatalogDtoToJSONTyped(value?: BookingCatalogDto | null, i
     return {
 
         'categories': ((value['categories'] as Array<any>).map(BookingCategoryDtoToJSON)),
+        'positions': ((value['positions'] as Array<any>).map(BookingPositionDtoToJSON)),
         'settings': BookingSettingsDtoToJSON(value['settings']),
         'currencies': ((value['currencies'] as Array<any>).map(BookingCurrencyDtoToJSON)),
         'services': ((value['services'] as Array<any>).map(BookingServiceDtoToJSON)),

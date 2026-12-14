@@ -32,11 +32,11 @@ export interface SegmentLeadConsentAcceptanceResponseDto {
      */
     projectId: string;
     /**
-     * ID .
+     * ID , .
      * @type {string}
      * @memberof SegmentLeadConsentAcceptanceResponseDto
      */
-    leadId: string;
+    contactId?: string;
     /**
      * ID .
      * @type {string}
@@ -150,7 +150,6 @@ export type SegmentLeadConsentAcceptanceResponseDtoSourceEnum = typeof SegmentLe
 export function instanceOfSegmentLeadConsentAcceptanceResponseDto(value: object): value is SegmentLeadConsentAcceptanceResponseDto {
     if (!('id' in value) || value['id'] === undefined) return false;
     if (!('projectId' in value) || value['projectId'] === undefined) return false;
-    if (!('leadId' in value) || value['leadId'] === undefined) return false;
     if (!('segmentId' in value) || value['segmentId'] === undefined) return false;
     if (!('channelId' in value) || value['channelId'] === undefined) return false;
     if (!('documentId' in value) || value['documentId'] === undefined) return false;
@@ -180,7 +179,7 @@ export function SegmentLeadConsentAcceptanceResponseDtoFromJSONTyped(json: any, 
 
         'id': json['id'],
         'projectId': json['project_id'],
-        'leadId': json['lead_id'],
+        'contactId': json['contact_id'] == null ? undefined : json['contact_id'],
         'segmentId': json['segment_id'],
         'channelId': json['channel_id'],
         'documentId': json['document_id'],
@@ -211,7 +210,7 @@ export function SegmentLeadConsentAcceptanceResponseDtoToJSONTyped(value?: Segme
 
         'id': value['id'],
         'project_id': value['projectId'],
-        'lead_id': value['leadId'],
+        'contact_id': value['contactId'],
         'segment_id': value['segmentId'],
         'channel_id': value['channelId'],
         'document_id': value['documentId'],

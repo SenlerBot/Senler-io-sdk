@@ -23,6 +23,12 @@ export interface SetupStepsConfigureConsentsRequest {
     submitConfigureConsentsStepDto: SubmitConfigureConsentsStepDto;
     acceptLanguage?: SetupStepsConfigureConsentsAcceptLanguageEnum;
 }
+export interface SetupStepsCreateFromTemplateRequest {
+    installationId: string;
+    stepId: string;
+    reconfigureInstallationStepDto: ReconfigureInstallationStepDto;
+    acceptLanguage?: SetupStepsCreateFromTemplateAcceptLanguageEnum;
+}
 export interface SetupStepsCustomInstructionRequest {
     installationId: string;
     stepId: string;
@@ -78,32 +84,42 @@ export declare class AppInstallationSetupApi extends runtime.BaseAPI {
      */
     setupStepsConfigureConsents(requestParameters: SetupStepsConfigureConsentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<InstallationSetupResponseDto>;
     /**
-     * .
-     * custom_instruction
+     * . .
+     *
+     */
+    setupStepsCreateFromTemplateRaw(requestParameters: SetupStepsCreateFromTemplateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<InstallationSetupResponseDto>>;
+    /**
+     * . .
+     *
+     */
+    setupStepsCreateFromTemplate(requestParameters: SetupStepsCreateFromTemplateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<InstallationSetupResponseDto>;
+    /**
+     * . .
+     *
      */
     setupStepsCustomInstructionRaw(requestParameters: SetupStepsCustomInstructionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<InstallationSetupResponseDto>>;
     /**
-     * .
-     * custom_instruction
+     * . .
+     *
      */
     setupStepsCustomInstruction(requestParameters: SetupStepsCustomInstructionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<InstallationSetupResponseDto>;
     /**
      * .
-     * fill_variables
+     *
      */
     setupStepsFillVariablesRaw(requestParameters: SetupStepsFillVariablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<InstallationSetupResponseDto>>;
     /**
      * .
-     * fill_variables
+     *
      */
     setupStepsFillVariables(requestParameters: SetupStepsFillVariablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<InstallationSetupResponseDto>;
     /**
-     * dialog_id lead_id. ID .
+     * dialog_id contact_id. UUID channel_id. ID .
      *
      */
     setupStepsSelectRecipientRaw(requestParameters: SetupStepsSelectRecipientRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<InstallationSetupResponseDto>>;
     /**
-     * dialog_id lead_id. ID .
+     * dialog_id contact_id. UUID channel_id. ID .
      *
      */
     setupStepsSelectRecipient(requestParameters: SetupStepsSelectRecipientRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<InstallationSetupResponseDto>;
@@ -144,6 +160,14 @@ export declare const SetupStepsConfigureConsentsAcceptLanguageEnum: {
     readonly En: "en";
 };
 export type SetupStepsConfigureConsentsAcceptLanguageEnum = typeof SetupStepsConfigureConsentsAcceptLanguageEnum[keyof typeof SetupStepsConfigureConsentsAcceptLanguageEnum];
+/**
+ * @export
+ */
+export declare const SetupStepsCreateFromTemplateAcceptLanguageEnum: {
+    readonly Ru: "ru";
+    readonly En: "en";
+};
+export type SetupStepsCreateFromTemplateAcceptLanguageEnum = typeof SetupStepsCreateFromTemplateAcceptLanguageEnum[keyof typeof SetupStepsCreateFromTemplateAcceptLanguageEnum];
 /**
  * @export
  */

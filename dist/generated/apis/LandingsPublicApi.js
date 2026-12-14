@@ -46,7 +46,7 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.LandingsVariantEventsAcceptLanguageEnum = exports.LandingsSdkSubscriptionAcceptLanguageEnum = exports.LandingsResolveAcceptLanguageEnum = exports.LandingsLaunchVkMessageSubscriptionLinkAcceptLanguageEnum = exports.LandingsLaunchVariablesAcceptLanguageEnum = exports.LandingsLaunchUnsubscribeAcceptLanguageEnum = exports.LandingsLaunchSubscriptionStatusAcceptLanguageEnum = exports.LandingsLaunchSubscribeAcceptLanguageEnum = exports.LandingsLaunchMiniAppLaunchAcceptLanguageEnum = exports.LandingsLaunchBotSubscriptionLinkAcceptLanguageEnum = exports.LandingsContextRenewAcceptLanguageEnum = exports.LandingsAppsFrameAcceptLanguageEnum = exports.LandingsAppsExecuteAcceptLanguageEnum = exports.LandingsAppsAuthorizeAcceptLanguageEnum = exports.GetProjectsLandingsAnalyticsAcceptLanguageEnum = exports.GetProjectsLandingsAcceptLanguageEnum = exports.GetLandingsSdkLandingAcceptLanguageEnum = exports.GetLandingsLaunchAcceptLanguageEnum = exports.GetLandingsDomainsResolveAcceptLanguageEnum = exports.GetLandingsDomainsCertificateAcceptLanguageEnum = exports.GetLandingsAcceptLanguageEnum = exports.LandingsPublicApi = void 0;
+exports.LandingsVariantEventsAcceptLanguageEnum = exports.LandingsSdkSubscriptionAcceptLanguageEnum = exports.LandingsResolveAcceptLanguageEnum = exports.LandingsLaunchVkMessageSubscriptionLinkAcceptLanguageEnum = exports.LandingsLaunchVariablesAcceptLanguageEnum = exports.LandingsLaunchUnsubscribeAcceptLanguageEnum = exports.LandingsLaunchSubscriptionStatusAcceptLanguageEnum = exports.LandingsLaunchSubscribeAcceptLanguageEnum = exports.LandingsLaunchMiniAppLaunchAcceptLanguageEnum = exports.LandingsLaunchBotSubscriptionLinkAcceptLanguageEnum = exports.LandingsFormsAcceptLanguageEnum = exports.LandingsContextRenewAcceptLanguageEnum = exports.LandingsAppsFrameAcceptLanguageEnum = exports.LandingsAppsExecuteAcceptLanguageEnum = exports.LandingsAppsAuthorizeAcceptLanguageEnum = exports.GetProjectsLandingsAnalyticsAcceptLanguageEnum = exports.GetProjectsLandingsAcceptLanguageEnum = exports.GetLandingsSdkLandingAcceptLanguageEnum = exports.GetLandingsLaunchAcceptLanguageEnum = exports.GetLandingsDomainsResolveAcceptLanguageEnum = exports.GetLandingsDomainsCertificateAcceptLanguageEnum = exports.GetLandingsAcceptLanguageEnum = exports.LandingsPublicApi = void 0;
 const runtime = __importStar(require("../runtime"));
 const index_1 = require("../models/index");
 /**
@@ -386,6 +386,7 @@ class LandingsPublicApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
+     * , .
      *
      */
     async landingsContextRenewRaw(requestParameters, initOverrides) {
@@ -411,10 +412,48 @@ class LandingsPublicApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingRuntimeTokensDtoFromJSON)(jsonValue));
     }
     /**
+     * , .
      *
      */
     async landingsContextRenew(requestParameters, initOverrides) {
         const response = await this.landingsContextRenewRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+    /**
+     * -. operation_id.
+     *
+     */
+    async landingsFormsRaw(requestParameters, initOverrides) {
+        if (requestParameters['landingPublicId'] == null) {
+            throw new runtime.RequiredError('landingPublicId', 'Required parameter "landingPublicId" was null or undefined when calling landingsForms().');
+        }
+        if (requestParameters['blockId'] == null) {
+            throw new runtime.RequiredError('blockId', 'Required parameter "blockId" was null or undefined when calling landingsForms().');
+        }
+        if (requestParameters['landingFormSubmitDto'] == null) {
+            throw new runtime.RequiredError('landingFormSubmitDto', 'Required parameter "landingFormSubmitDto" was null or undefined when calling landingsForms().');
+        }
+        const queryParameters = {};
+        const headerParameters = {};
+        headerParameters['Content-Type'] = 'application/json';
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+        const response = await this.request({
+            path: `/api/public/landings/{landingPublicId}/forms/{blockId}`.replace(`{${"landingPublicId"}}`, encodeURIComponent(String(requestParameters['landingPublicId']))).replace(`{${"blockId"}}`, encodeURIComponent(String(requestParameters['blockId']))),
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: (0, index_1.LandingFormSubmitDtoToJSON)(requestParameters['landingFormSubmitDto']),
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingFormReceiptDtoFromJSON)(jsonValue));
+    }
+    /**
+     * -. operation_id.
+     *
+     */
+    async landingsForms(requestParameters, initOverrides) {
+        const response = await this.landingsFormsRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
@@ -856,6 +895,13 @@ exports.LandingsAppsFrameAcceptLanguageEnum = {
  * @export
  */
 exports.LandingsContextRenewAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+};
+/**
+ * @export
+ */
+exports.LandingsFormsAcceptLanguageEnum = {
     Ru: 'ru',
     En: 'en'
 };

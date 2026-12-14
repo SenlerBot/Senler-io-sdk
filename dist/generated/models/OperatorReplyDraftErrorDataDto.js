@@ -36,6 +36,8 @@ function OperatorReplyDraftErrorDataDtoFromJSONTyped(json, ignoreDiscriminator) 
     }
     return {
         'code': (0, OperatorReplyDraftErrorCode_1.OperatorReplyDraftErrorCodeFromJSON)(json['code']),
+        'requestId': json['request_id'] == null ? undefined : json['request_id'],
+        'errorId': json['error_id'] == null ? undefined : json['error_id'],
     };
 }
 function OperatorReplyDraftErrorDataDtoToJSON(json) {
@@ -47,5 +49,7 @@ function OperatorReplyDraftErrorDataDtoToJSONTyped(value, ignoreDiscriminator = 
     }
     return {
         'code': (0, OperatorReplyDraftErrorCode_1.OperatorReplyDraftErrorCodeToJSON)(value['code']),
+        'request_id': value['requestId'],
+        'error_id': value['errorId'],
     };
 }

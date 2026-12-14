@@ -32,7 +32,7 @@ export interface FunnelPreviewLeadDto {
      * @type {string}
      * @memberof FunnelPreviewLeadDto
      */
-    leadId: string;
+    contactId: string;
     /**
      * , ; null,
      * @type {string}
@@ -52,7 +52,7 @@ export interface FunnelPreviewLeadDto {
      */
     expectedRevision: number;
     /**
-     * preview-leads; null, . expected_revision
+     * preview-contacts; null, . expected_revision
      * @type {number}
      * @memberof FunnelPreviewLeadDto
      */
@@ -68,18 +68,18 @@ export interface FunnelPreviewLeadDto {
      * @type {FunnelPreviewLeadDetailsDto}
      * @memberof FunnelPreviewLeadDto
      */
-    lead: FunnelPreviewLeadDetailsDto;
+    contact: FunnelPreviewLeadDetailsDto;
 }
 
 /**
  * Check if a given object implements the FunnelPreviewLeadDto interface.
  */
 export function instanceOfFunnelPreviewLeadDto(value: object): value is FunnelPreviewLeadDto {
-    if (!('leadId' in value) || value['leadId'] === undefined) return false;
+    if (!('contactId' in value) || value['contactId'] === undefined) return false;
     if (!('expectedStageId' in value) || value['expectedStageId'] === undefined) return false;
     if (!('expectedTransitionId' in value) || value['expectedTransitionId'] === undefined) return false;
     if (!('expectedRevision' in value) || value['expectedRevision'] === undefined) return false;
-    if (!('lead' in value) || value['lead'] === undefined) return false;
+    if (!('contact' in value) || value['contact'] === undefined) return false;
     return true;
 }
 
@@ -93,13 +93,13 @@ export function FunnelPreviewLeadDtoFromJSONTyped(json: any, ignoreDiscriminator
     }
     return {
 
-        'leadId': json['lead_id'],
+        'contactId': json['contact_id'],
         'expectedStageId': json['expected_stage_id'],
         'expectedTransitionId': json['expected_transition_id'],
         'expectedRevision': json['expected_revision'],
         'expectedParticipationRevision': json['expected_participation_revision'] == null ? undefined : json['expected_participation_revision'],
         'markerIds': json['marker_ids'] == null ? undefined : json['marker_ids'],
-        'lead': FunnelPreviewLeadDetailsDtoFromJSON(json['lead']),
+        'contact': FunnelPreviewLeadDetailsDtoFromJSON(json['contact']),
     };
 }
 
@@ -114,12 +114,12 @@ export function FunnelPreviewLeadDtoToJSONTyped(value?: FunnelPreviewLeadDto | n
 
     return {
 
-        'lead_id': value['leadId'],
+        'contact_id': value['contactId'],
         'expected_stage_id': value['expectedStageId'],
         'expected_transition_id': value['expectedTransitionId'],
         'expected_revision': value['expectedRevision'],
         'expected_participation_revision': value['expectedParticipationRevision'],
         'marker_ids': value['markerIds'],
-        'lead': FunnelPreviewLeadDetailsDtoToJSON(value['lead']),
+        'contact': FunnelPreviewLeadDetailsDtoToJSON(value['contact']),
     };
 }

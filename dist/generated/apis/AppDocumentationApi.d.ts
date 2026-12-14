@@ -173,12 +173,12 @@ export declare class AppDocumentationApi extends runtime.BaseAPI {
      */
     deleteDocumentationFiles(requestParameters: DeleteDocumentationFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
     /**
-     * .
+     * . , .
      *
      */
     deleteDocumentationFoldersRaw(requestParameters: DeleteDocumentationFoldersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
     /**
-     * .
+     * . , .
      *
      */
     deleteDocumentationFolders(requestParameters: DeleteDocumentationFoldersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;

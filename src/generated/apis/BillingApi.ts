@@ -37,6 +37,7 @@ import type {
   SavePaymentSettingsDto,
   SavePaymentSettingsResponseDto,
   SubmitCryptoPaymentDto,
+  SubscriptionCatalogPageResponseDto,
   SubscriptionCatalogResponseDto,
   SubscriptionChangeConfirmResponseDto,
   SubscriptionChangePreviewResponseDto,
@@ -94,6 +95,8 @@ import {
     SavePaymentSettingsResponseDtoToJSON,
     SubmitCryptoPaymentDtoFromJSON,
     SubmitCryptoPaymentDtoToJSON,
+    SubscriptionCatalogPageResponseDtoFromJSON,
+    SubscriptionCatalogPageResponseDtoToJSON,
     SubscriptionCatalogResponseDtoFromJSON,
     SubscriptionCatalogResponseDtoToJSON,
     SubscriptionChangeConfirmResponseDtoFromJSON,
@@ -189,7 +192,18 @@ export interface GetProjectsSubscriptionRequest {
 
 export interface GetProjectsSubscriptionCatalogRequest {
     projectId: string;
+    kind?: GetProjectsSubscriptionCatalogKindEnum;
+    purchaseType?: GetProjectsSubscriptionCatalogPurchaseTypeEnum;
     acceptLanguage?: GetProjectsSubscriptionCatalogAcceptLanguageEnum;
+}
+
+export interface GetProjectsSubscriptionCatalogPageRequest {
+    projectId: string;
+    kind?: GetProjectsSubscriptionCatalogPageKindEnum;
+    purchaseType?: GetProjectsSubscriptionCatalogPagePurchaseTypeEnum;
+    limit?: number;
+    cursor?: string;
+    acceptLanguage?: GetProjectsSubscriptionCatalogPageAcceptLanguageEnum;
 }
 
 export interface GetProjectsSubscriptionPrepaidRenewalCancellationPreviewRequest {
@@ -1005,7 +1019,7 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
+     * . kind purchase_type. catalog/page.
      *
      */
     async getProjectsSubscriptionCatalogRaw(requestParameters: GetProjectsSubscriptionCatalogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SubscriptionCatalogResponseDto>> {
@@ -1017,6 +1031,14 @@ export class BillingApi extends runtime.BaseAPI {
         }
 
         const queryParameters: any = {};
+
+        if (requestParameters['kind'] != null) {
+            queryParameters['kind'] = requestParameters['kind'];
+        }
+
+        if (requestParameters['purchaseType'] != null) {
+            queryParameters['purchase_type'] = requestParameters['purchaseType'];
+        }
 
         const headerParameters: runtime.HTTPHeaders = {};
 
@@ -1053,11 +1075,84 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
+     * . kind purchase_type. catalog/page.
      *
      */
     async getProjectsSubscriptionCatalog(requestParameters: GetProjectsSubscriptionCatalogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SubscriptionCatalogResponseDto> {
         const response = await this.getProjectsSubscriptionCatalogRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * 20 ID, . kind purchase_type . next_cursor cursor .
+     *
+     */
+    async getProjectsSubscriptionCatalogPageRaw(requestParameters: GetProjectsSubscriptionCatalogPageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SubscriptionCatalogPageResponseDto>> {
+        if (requestParameters['projectId'] == null) {
+            throw new runtime.RequiredError(
+                'projectId',
+                'Required parameter "projectId" was null or undefined when calling getProjectsSubscriptionCatalogPage().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['kind'] != null) {
+            queryParameters['kind'] = requestParameters['kind'];
+        }
+
+        if (requestParameters['purchaseType'] != null) {
+            queryParameters['purchase_type'] = requestParameters['purchaseType'];
+        }
+
+        if (requestParameters['limit'] != null) {
+            queryParameters['limit'] = requestParameters['limit'];
+        }
+
+        if (requestParameters['cursor'] != null) {
+            queryParameters['cursor'] = requestParameters['cursor'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
+        }
+
+        const response = await this.request({
+            path: `/api/billing/projects/{projectId}/subscription/catalog/page`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SubscriptionCatalogPageResponseDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * 20 ID, . kind purchase_type . next_cursor cursor .
+     *
+     */
+    async getProjectsSubscriptionCatalogPage(requestParameters: GetProjectsSubscriptionCatalogPageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SubscriptionCatalogPageResponseDto> {
+        const response = await this.getProjectsSubscriptionCatalogPageRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -2296,11 +2391,59 @@ export type GetProjectsSubscriptionAcceptLanguageEnum = typeof GetProjectsSubscr
 /**
  * @export
  */
+export const GetProjectsSubscriptionCatalogKindEnum = {
+    Credits: 'credits',
+    AutomationSpeed: 'automation_speed',
+    MailingDaily: 'mailing_daily',
+    ApiDaily: 'api_daily',
+    Storage: 'storage',
+    MailingMessages: 'mailing_messages'
+} as const;
+export type GetProjectsSubscriptionCatalogKindEnum = typeof GetProjectsSubscriptionCatalogKindEnum[keyof typeof GetProjectsSubscriptionCatalogKindEnum];
+/**
+ * @export
+ */
+export const GetProjectsSubscriptionCatalogPurchaseTypeEnum = {
+    Recurring: 'recurring',
+    OneTime: 'one_time'
+} as const;
+export type GetProjectsSubscriptionCatalogPurchaseTypeEnum = typeof GetProjectsSubscriptionCatalogPurchaseTypeEnum[keyof typeof GetProjectsSubscriptionCatalogPurchaseTypeEnum];
+/**
+ * @export
+ */
 export const GetProjectsSubscriptionCatalogAcceptLanguageEnum = {
     Ru: 'ru',
     En: 'en'
 } as const;
 export type GetProjectsSubscriptionCatalogAcceptLanguageEnum = typeof GetProjectsSubscriptionCatalogAcceptLanguageEnum[keyof typeof GetProjectsSubscriptionCatalogAcceptLanguageEnum];
+/**
+ * @export
+ */
+export const GetProjectsSubscriptionCatalogPageKindEnum = {
+    Credits: 'credits',
+    AutomationSpeed: 'automation_speed',
+    MailingDaily: 'mailing_daily',
+    ApiDaily: 'api_daily',
+    Storage: 'storage',
+    MailingMessages: 'mailing_messages'
+} as const;
+export type GetProjectsSubscriptionCatalogPageKindEnum = typeof GetProjectsSubscriptionCatalogPageKindEnum[keyof typeof GetProjectsSubscriptionCatalogPageKindEnum];
+/**
+ * @export
+ */
+export const GetProjectsSubscriptionCatalogPagePurchaseTypeEnum = {
+    Recurring: 'recurring',
+    OneTime: 'one_time'
+} as const;
+export type GetProjectsSubscriptionCatalogPagePurchaseTypeEnum = typeof GetProjectsSubscriptionCatalogPagePurchaseTypeEnum[keyof typeof GetProjectsSubscriptionCatalogPagePurchaseTypeEnum];
+/**
+ * @export
+ */
+export const GetProjectsSubscriptionCatalogPageAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+} as const;
+export type GetProjectsSubscriptionCatalogPageAcceptLanguageEnum = typeof GetProjectsSubscriptionCatalogPageAcceptLanguageEnum[keyof typeof GetProjectsSubscriptionCatalogPageAcceptLanguageEnum];
 /**
  * @export
  */

@@ -18,11 +18,17 @@ import type { AutomationLeadTaskDto } from './AutomationLeadTaskDto';
  */
 export interface AutomationLeadDto {
     /**
-     *
+     * . task.channel_id.
      * @type {LeadResponseDto}
      * @memberof AutomationLeadDto
      */
-    lead: LeadResponseDto;
+    contact: LeadResponseDto;
+    /**
+     * , .
+     * @type {Array<LeadResponseDto>}
+     * @memberof AutomationLeadDto
+     */
+    additionalProfiles?: Array<LeadResponseDto>;
     /**
      * . , .
      * @type {AutomationLeadTaskDto}

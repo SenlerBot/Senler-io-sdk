@@ -9,6 +9,8 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import type { BookingManualDiscountDto } from './BookingManualDiscountDto';
+import type { BookingServiceDiscountDto } from './BookingServiceDiscountDto';
 /**
  * BookingCreateVisitDto.
  * @export
@@ -16,11 +18,41 @@
  */
 export interface BookingCreateVisitDto {
     /**
-     * ID ;
+     *
      * @type {string}
      * @memberof BookingCreateVisitDto
      */
-    leadId?: string;
+    promoCode?: string;
+    /**
+     *
+     * @type {BookingManualDiscountDto}
+     * @memberof BookingCreateVisitDto
+     */
+    manualDiscount?: BookingManualDiscountDto;
+    /**
+     * . .
+     * @type {Array<BookingServiceDiscountDto>}
+     * @memberof BookingCreateVisitDto
+     */
+    serviceDiscounts?: Array<BookingServiceDiscountDto>;
+    /**
+     * .
+     * @type {Array<number>}
+     * @memberof BookingCreateVisitDto
+     */
+    expectedPrices?: Array<number>;
+    /**
+     * ID , 24 . channel_id, . .
+     * @type {string}
+     * @memberof BookingCreateVisitDto
+     */
+    contactId?: string;
+    /**
+     * .
+     * @type {string}
+     * @memberof BookingCreateVisitDto
+     */
+    channelId?: string;
     /**
      *
      * @type {string}
@@ -52,11 +84,17 @@ export interface BookingCreateVisitDto {
      */
     serviceIds: Array<string>;
     /**
-     *
+     * specialist_id . ID . .
+     * @type {Array<string>}
+     * @memberof BookingCreateVisitDto
+     */
+    specialistIds?: Array<string>;
+    /**
+     * , specialist_ids
      * @type {string}
      * @memberof BookingCreateVisitDto
      */
-    specialistId: string;
+    specialistId?: string;
     /**
      *
      * @type {Date}

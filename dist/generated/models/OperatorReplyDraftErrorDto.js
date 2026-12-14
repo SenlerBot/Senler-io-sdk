@@ -41,7 +41,7 @@ function OperatorReplyDraftErrorDtoFromJSONTyped(json, ignoreDiscriminator) {
     }
     return {
         'name': (0, OperatorReplyDraftErrorCode_1.OperatorReplyDraftErrorCodeFromJSON)(json['name']),
-        'msg': (0, OperatorReplyDraftErrorCode_1.OperatorReplyDraftErrorCodeFromJSON)(json['msg']),
+        'msg': json['msg'],
         'data': (0, OperatorReplyDraftErrorDataDto_1.OperatorReplyDraftErrorDataDtoFromJSON)(json['data']),
     };
 }
@@ -54,7 +54,7 @@ function OperatorReplyDraftErrorDtoToJSONTyped(value, ignoreDiscriminator = fals
     }
     return {
         'name': (0, OperatorReplyDraftErrorCode_1.OperatorReplyDraftErrorCodeToJSON)(value['name']),
-        'msg': (0, OperatorReplyDraftErrorCode_1.OperatorReplyDraftErrorCodeToJSON)(value['msg']),
+        'msg': value['msg'],
         'data': (0, OperatorReplyDraftErrorDataDto_1.OperatorReplyDraftErrorDataDtoToJSON)(value['data']),
     };
 }

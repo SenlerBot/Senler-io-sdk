@@ -20,7 +20,7 @@ import type { LeadFunnelFilterDto } from './LeadFunnelFilterDto';
  */
 export interface LeadsFilterDto {
     /**
-     * , . .
+     * . .
      * @type {Array<LeadAudienceConditionDto>}
      * @memberof LeadsFilterDto
      */
@@ -37,18 +37,6 @@ export interface LeadsFilterDto {
      * @memberof LeadsFilterDto
      */
     refSource?: string;
-    /**
-     *
-     * @type {string}
-     * @memberof LeadsFilterDto
-     */
-    label?: string;
-    /**
-     *
-     * @type {string}
-     * @memberof LeadsFilterDto
-     */
-    excludeLabel?: string;
     /**
      *
      * @type {string}
@@ -158,11 +146,11 @@ export interface LeadsFilterDto {
      */
     funnels?: Array<LeadFunnelFilterDto>;
     /**
-     * ID (ObjectId, , 50 ). , ID
+     * , . ID , 24 . channel_id, .
      * @type {Array<string>}
      * @memberof LeadsFilterDto
      */
-    leadIds?: Array<string>;
+    contactIds?: Array<string>;
     /**
      * UUID .
      * @type {Array<string>}
@@ -198,7 +186,7 @@ export interface LeadsFilterDto {
      * @type {Array<string>}
      * @memberof LeadsFilterDto
      */
-    leadSource?: Array<LeadsFilterDtoLeadSourceEnum>;
+    contactSource?: Array<LeadsFilterDtoContactSourceEnum>;
     /**
      *
      * @type {Date}
@@ -318,8 +306,9 @@ export type LeadsFilterDtoChannelTypeEnum = typeof LeadsFilterDtoChannelTypeEnum
 /**
  * @export
  */
-export declare const LeadsFilterDtoLeadSourceEnum: {
+export declare const LeadsFilterDtoContactSourceEnum: {
     readonly GroupJoin: "group_join";
+    readonly VkLeadForm: "vk_lead_form";
     readonly GroupLeave: "group_leave";
     readonly Message: "message";
     readonly MessageAllow: "message_allow";
@@ -331,7 +320,7 @@ export declare const LeadsFilterDtoLeadSourceEnum: {
     readonly Manual: "manual";
     readonly Imported: "imported";
 };
-export type LeadsFilterDtoLeadSourceEnum = typeof LeadsFilterDtoLeadSourceEnum[keyof typeof LeadsFilterDtoLeadSourceEnum];
+export type LeadsFilterDtoContactSourceEnum = typeof LeadsFilterDtoContactSourceEnum[keyof typeof LeadsFilterDtoContactSourceEnum];
 /**
  * Check if a given object implements the LeadsFilterDto interface.
  */

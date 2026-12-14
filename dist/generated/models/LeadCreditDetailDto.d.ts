@@ -71,7 +71,7 @@ export interface LeadCreditDetailDto {
 export declare const LeadCreditDetailDtoSourceEnum: {
     readonly Project: "project";
     readonly Channel: "channel";
-    readonly Lead: "lead";
+    readonly Contact: "contact";
 };
 export type LeadCreditDetailDtoSourceEnum = typeof LeadCreditDetailDtoSourceEnum[keyof typeof LeadCreditDetailDtoSourceEnum];
 /**

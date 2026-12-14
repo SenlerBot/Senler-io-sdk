@@ -90,7 +90,7 @@ export interface FunnelPreviewLeadDetailsDto {
      * @type {string}
      * @memberof FunnelPreviewLeadDetailsDto
      */
-    leadSource: FunnelPreviewLeadDetailsDtoLeadSourceEnum;
+    contactSource: FunnelPreviewLeadDetailsDtoContactSourceEnum;
     /**
      *
      * @type {Date}
@@ -121,8 +121,9 @@ export type FunnelPreviewLeadDetailsDtoChannelTypeEnum = typeof FunnelPreviewLea
 /**
  * @export
  */
-export const FunnelPreviewLeadDetailsDtoLeadSourceEnum = {
+export const FunnelPreviewLeadDetailsDtoContactSourceEnum = {
     GroupJoin: 'group_join',
+    VkLeadForm: 'vk_lead_form',
     GroupLeave: 'group_leave',
     Message: 'message',
     MessageAllow: 'message_allow',
@@ -134,7 +135,7 @@ export const FunnelPreviewLeadDetailsDtoLeadSourceEnum = {
     Manual: 'manual',
     Imported: 'imported'
 } as const;
-export type FunnelPreviewLeadDetailsDtoLeadSourceEnum = typeof FunnelPreviewLeadDetailsDtoLeadSourceEnum[keyof typeof FunnelPreviewLeadDetailsDtoLeadSourceEnum];
+export type FunnelPreviewLeadDetailsDtoContactSourceEnum = typeof FunnelPreviewLeadDetailsDtoContactSourceEnum[keyof typeof FunnelPreviewLeadDetailsDtoContactSourceEnum];
 
 
 /**
@@ -147,7 +148,7 @@ export function instanceOfFunnelPreviewLeadDetailsDto(value: object): value is F
     if (!('externalUserId' in value) || value['externalUserId'] === undefined) return false;
     if (!('isSubscribed' in value) || value['isSubscribed'] === undefined) return false;
     if (!('isBlacklisted' in value) || value['isBlacklisted'] === undefined) return false;
-    if (!('leadSource' in value) || value['leadSource'] === undefined) return false;
+    if (!('contactSource' in value) || value['contactSource'] === undefined) return false;
     if (!('createdAt' in value) || value['createdAt'] === undefined) return false;
     return true;
 }
@@ -173,7 +174,7 @@ export function FunnelPreviewLeadDetailsDtoFromJSONTyped(json: any, ignoreDiscri
         'isSubscribed': json['is_subscribed'],
         'isBlacklisted': json['is_blacklisted'],
         'blacklistReason': json['blacklist_reason'] == null ? undefined : json['blacklist_reason'],
-        'leadSource': json['lead_source'],
+        'contactSource': json['contact_source'],
         'createdAt': (new Date(json['created_at'])),
     };
 }
@@ -200,7 +201,7 @@ export function FunnelPreviewLeadDetailsDtoToJSONTyped(value?: FunnelPreviewLead
         'is_subscribed': value['isSubscribed'],
         'is_blacklisted': value['isBlacklisted'],
         'blacklist_reason': value['blacklistReason'],
-        'lead_source': value['leadSource'],
+        'contact_source': value['contactSource'],
         'created_at': ((value['createdAt']).toISOString()),
     };
 }

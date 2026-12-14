@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { LeadResponseDto } from './LeadResponseDto';
+import type { ProjectContactDto } from './ProjectContactDto';
 import {
-    LeadResponseDtoFromJSON,
-    LeadResponseDtoFromJSONTyped,
-    LeadResponseDtoToJSON,
-    LeadResponseDtoToJSONTyped,
-} from './LeadResponseDto';
+    ProjectContactDtoFromJSON,
+    ProjectContactDtoFromJSONTyped,
+    ProjectContactDtoToJSON,
+    ProjectContactDtoToJSONTyped,
+} from './ProjectContactDto';
 import type { LeadVariableMatchDto } from './LeadVariableMatchDto';
 import {
     LeadVariableMatchDtoFromJSON,
@@ -36,10 +36,10 @@ import {
 export interface VariableLeadDto {
     /**
      *
-     * @type {LeadResponseDto}
+     * @type {ProjectContactDto}
      * @memberof VariableLeadDto
      */
-    lead: LeadResponseDto;
+    contact?: ProjectContactDto;
     /**
      * ,
      * @type {LeadVariableMatchDto}
@@ -52,7 +52,6 @@ export interface VariableLeadDto {
  * Check if a given object implements the VariableLeadDto interface.
  */
 export function instanceOfVariableLeadDto(value: object): value is VariableLeadDto {
-    if (!('lead' in value) || value['lead'] === undefined) return false;
     if (!('variable' in value) || value['variable'] === undefined) return false;
     return true;
 }
@@ -67,7 +66,7 @@ export function VariableLeadDtoFromJSONTyped(json: any, ignoreDiscriminator: boo
     }
     return {
 
-        'lead': LeadResponseDtoFromJSON(json['lead']),
+        'contact': json['contact'] == null ? undefined : ProjectContactDtoFromJSON(json['contact']),
         'variable': LeadVariableMatchDtoFromJSON(json['variable']),
     };
 }
@@ -83,7 +82,7 @@ export function VariableLeadDtoToJSONTyped(value?: VariableLeadDto | null, ignor
 
     return {
 
-        'lead': LeadResponseDtoToJSON(value['lead']),
+        'contact': ProjectContactDtoToJSON(value['contact']),
         'variable': LeadVariableMatchDtoToJSON(value['variable']),
     };
 }

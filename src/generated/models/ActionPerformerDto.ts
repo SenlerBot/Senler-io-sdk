@@ -62,6 +62,7 @@ export interface ActionPerformerDto {
  * @export
  */
 export const ActionPerformerDtoTypeEnum = {
+    Contact: 'contact',
     Lead: 'lead',
     User: 'user',
     Admin: 'admin',

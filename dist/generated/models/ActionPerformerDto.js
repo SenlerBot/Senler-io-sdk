@@ -23,6 +23,7 @@ exports.ActionPerformerDtoToJSONTyped = ActionPerformerDtoToJSONTyped;
  * @export
  */
 exports.ActionPerformerDtoTypeEnum = {
+    Contact: 'contact',
     Lead: 'lead',
     User: 'user',
     Admin: 'admin',

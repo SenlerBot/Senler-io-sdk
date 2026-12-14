@@ -44,7 +44,7 @@ export interface ImportLeadsParamsDto {
      * @type {string}
      * @memberof ImportLeadsParamsDto
      */
-    leadSource?: string;
+    contactSource?: string;
 }
 /**
  * @export

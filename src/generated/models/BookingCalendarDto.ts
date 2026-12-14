@@ -20,6 +20,13 @@ import {
     BookingSessionDtoToJSON,
     BookingSessionDtoToJSONTyped,
 } from './BookingSessionDto';
+import type { BookingBusyIntervalDto } from './BookingBusyIntervalDto';
+import {
+    BookingBusyIntervalDtoFromJSON,
+    BookingBusyIntervalDtoFromJSONTyped,
+    BookingBusyIntervalDtoToJSON,
+    BookingBusyIntervalDtoToJSONTyped,
+} from './BookingBusyIntervalDto';
 import type { BookingExceptionDto } from './BookingExceptionDto';
 import {
     BookingExceptionDtoFromJSON,
@@ -34,6 +41,12 @@ import {
  * @interface BookingCalendarDto
  */
 export interface BookingCalendarDto {
+    /**
+     * . .
+     * @type {Array<BookingBusyIntervalDto>}
+     * @memberof BookingCalendarDto
+     */
+    busy?: Array<BookingBusyIntervalDto>;
     /**
      *
      * @type {Array<BookingSessionDto>}
@@ -74,6 +87,7 @@ export function BookingCalendarDtoFromJSONTyped(json: any, ignoreDiscriminator: 
     }
     return {
 
+        'busy': json['busy'] == null ? undefined : ((json['busy'] as Array<any>).map(BookingBusyIntervalDtoFromJSON)),
         'sessions': ((json['sessions'] as Array<any>).map(BookingSessionDtoFromJSON)),
         'exceptions': ((json['exceptions'] as Array<any>).map(BookingExceptionDtoFromJSON)),
         'truncated': json['truncated'],
@@ -91,6 +105,7 @@ export function BookingCalendarDtoToJSONTyped(value?: BookingCalendarDto | null,
 
     return {
 
+        'busy': value['busy'] == null ? undefined : ((value['busy'] as Array<any>).map(BookingBusyIntervalDtoToJSON)),
         'sessions': ((value['sessions'] as Array<any>).map(BookingSessionDtoToJSON)),
         'exceptions': ((value['exceptions'] as Array<any>).map(BookingExceptionDtoToJSON)),
         'truncated': value['truncated'],

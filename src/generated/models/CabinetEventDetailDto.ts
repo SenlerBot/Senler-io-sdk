@@ -280,13 +280,13 @@ export interface CabinetEventDetailDto {
      * @type {string}
      * @memberof CabinetEventDetailDto
      */
-    leadId?: string;
+    contactId?: string;
     /**
-     * ;
+     * ID
      * @type {string}
      * @memberof CabinetEventDetailDto
      */
-    dialogLeadId?: string;
+    dialogContactId?: string;
     /**
      *
      * @type {string}
@@ -555,16 +555,16 @@ export const CabinetEventDetailDtoActionTypeEnum = {
     PollVoted: 'poll_voted',
     PollClosed: 'poll_closed',
     TypingStarted: 'typing_started',
-    LeadCreated: 'lead_created',
-    LeadUpdated: 'lead_updated',
-    LeadDeleted: 'lead_deleted',
-    LeadMerged: 'lead_merged',
-    LeadSubscribed: 'lead_subscribed',
-    LeadUnsubscribed: 'lead_unsubscribed',
+    ContactCreated: 'contact_created',
+    ContactUpdated: 'contact_updated',
+    ContactDeleted: 'contact_deleted',
+    ContactMerged: 'contact_merged',
+    ContactSubscribed: 'contact_subscribed',
+    ContactUnsubscribed: 'contact_unsubscribed',
     SegmentSubscribed: 'segment_subscribed',
-    LeadBlocked: 'lead_blocked',
-    LeadUnblocked: 'lead_unblocked',
-    LeadBlacklisted: 'lead_blacklisted',
+    ContactBlocked: 'contact_blocked',
+    ContactUnblocked: 'contact_unblocked',
+    ContactBlacklisted: 'contact_blacklisted',
     DialogStarted: 'dialog_started',
     DialogMuted: 'dialog_muted',
     DialogUnmuted: 'dialog_unmuted',
@@ -610,7 +610,7 @@ export type CabinetEventDetailDtoActionTypeEnum = typeof CabinetEventDetailDtoAc
 export const CabinetEventDetailDtoTargetTypeEnum = {
     Message: 'message',
     Interaction: 'interaction',
-    Lead: 'lead',
+    Contact: 'contact',
     Segment: 'segment',
     Dialog: 'dialog',
     Chat: 'chat',
@@ -687,8 +687,8 @@ export function CabinetEventDetailDtoFromJSONTyped(json: any, ignoreDiscriminato
         'projectId': json['project_id'] == null ? undefined : json['project_id'],
         'agentId': json['agent_id'] == null ? undefined : json['agent_id'],
         'appId': json['app_id'] == null ? undefined : json['app_id'],
-        'leadId': json['lead_id'] == null ? undefined : json['lead_id'],
-        'dialogLeadId': json['dialog_lead_id'] == null ? undefined : json['dialog_lead_id'],
+        'contactId': json['contact_id'] == null ? undefined : json['contact_id'],
+        'dialogContactId': json['dialog_contact_id'] == null ? undefined : json['dialog_contact_id'],
         'actionType': json['action_type'],
         'targetType': json['target_type'],
         'targetId': json['target_id'] == null ? undefined : json['target_id'],
@@ -750,8 +750,8 @@ export function CabinetEventDetailDtoToJSONTyped(value?: CabinetEventDetailDto |
         'project_id': value['projectId'],
         'agent_id': value['agentId'],
         'app_id': value['appId'],
-        'lead_id': value['leadId'],
-        'dialog_lead_id': value['dialogLeadId'],
+        'contact_id': value['contactId'],
+        'dialog_contact_id': value['dialogContactId'],
         'action_type': value['actionType'],
         'target_type': value['targetType'],
         'target_id': value['targetId'],

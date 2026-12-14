@@ -16,7 +16,7 @@
  */
 export interface AgentInstructionReferenceResponseDto {
     /**
-     * : knowledge_file, knowledge_folder, knowledge_table, project_variable, lead_variable, dialog_variable, segment, funnel_stage, plugin_tool, plugin_event, mcp_server.
+     * : knowledge_file, knowledge_folder, knowledge_table, project_variable, contact_variable, dialog_variable, segment, funnel_stage, plugin_tool, plugin_event, mcp_server.
      * @type {string}
      * @memberof AgentInstructionReferenceResponseDto
      */
@@ -48,7 +48,7 @@ export declare const AgentInstructionReferenceResponseDtoResourceTypeEnum: {
     readonly KnowledgeFolder: "knowledge_folder";
     readonly KnowledgeTable: "knowledge_table";
     readonly ProjectVariable: "project_variable";
-    readonly LeadVariable: "lead_variable";
+    readonly ContactVariable: "contact_variable";
     readonly DialogVariable: "dialog_variable";
     readonly Segment: "segment";
     readonly FunnelStage: "funnel_stage";

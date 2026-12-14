@@ -20,6 +20,18 @@ import { mapValues } from '../runtime';
  */
 export interface LandingBookingAppointmentInputDto {
     /**
+     *
+     * @type {string}
+     * @memberof LandingBookingAppointmentInputDto
+     */
+    promoCode?: string;
+    /**
+     * .
+     * @type {Array<number>}
+     * @memberof LandingBookingAppointmentInputDto
+     */
+    expectedPrices?: Array<number>;
+    /**
      * , . .
      * @type {Date}
      * @memberof LandingBookingAppointmentInputDto
@@ -116,6 +128,8 @@ export function LandingBookingAppointmentInputDtoFromJSONTyped(json: any, ignore
     }
     return {
 
+        'promoCode': json['promo_code'] == null ? undefined : json['promo_code'],
+        'expectedPrices': json['expected_prices'] == null ? undefined : json['expected_prices'],
         'waitlistConsentStartsAt': json['waitlist_consent_starts_at'] == null ? undefined : (new Date(json['waitlist_consent_starts_at'])),
         'sessionId': json['session_id'] == null ? undefined : json['session_id'],
         'serviceId': json['service_id'] == null ? undefined : json['service_id'],
@@ -142,6 +156,8 @@ export function LandingBookingAppointmentInputDtoToJSONTyped(value?: LandingBook
 
     return {
 
+        'promo_code': value['promoCode'],
+        'expected_prices': value['expectedPrices'],
         'waitlist_consent_starts_at': value['waitlistConsentStartsAt'] == null ? undefined : ((value['waitlistConsentStartsAt']).toISOString()),
         'session_id': value['sessionId'],
         'service_id': value['serviceId'],

@@ -26,19 +26,19 @@ export interface StatisticsLeadsTimeSeriesPointDto {
      * @type {number}
      * @memberof StatisticsLeadsTimeSeriesPointDto
      */
-    newLeads: number;
+    newContacts: number;
     /**
      *
      * @type {number}
      * @memberof StatisticsLeadsTimeSeriesPointDto
      */
-    leadSubscriptions: number;
+    contactSubscriptions: number;
     /**
      *
      * @type {number}
      * @memberof StatisticsLeadsTimeSeriesPointDto
      */
-    leadUnsubscriptions: number;
+    contactUnsubscriptions: number;
 }
 /**
  * Check if a given object implements the StatisticsLeadsTimeSeriesPointDto interface.

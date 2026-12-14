@@ -24,7 +24,7 @@ exports.DialogAccessDtoToJSONTyped = DialogAccessDtoToJSONTyped;
 function instanceOfDialogAccessDto(value) {
     if (!('canManageDialogs' in value) || value['canManageDialogs'] === undefined)
         return false;
-    if (!('canManageLeads' in value) || value['canManageLeads'] === undefined)
+    if (!('canManageContacts' in value) || value['canManageContacts'] === undefined)
         return false;
     if (!('canMarkRead' in value) || value['canMarkRead'] === undefined)
         return false;
@@ -49,7 +49,7 @@ function DialogAccessDtoFromJSONTyped(json, ignoreDiscriminator) {
     }
     return {
         'canManageDialogs': json['can_manage_dialogs'],
-        'canManageLeads': json['can_manage_leads'],
+        'canManageContacts': json['can_manage_contacts'],
         'canMarkRead': json['can_mark_read'],
         'canViewAgents': json['can_view_agents'],
         'canViewDialogVariables': json['can_view_dialog_variables'],
@@ -67,7 +67,7 @@ function DialogAccessDtoToJSONTyped(value, ignoreDiscriminator = false) {
     }
     return {
         'can_manage_dialogs': value['canManageDialogs'],
-        'can_manage_leads': value['canManageLeads'],
+        'can_manage_contacts': value['canManageContacts'],
         'can_mark_read': value['canMarkRead'],
         'can_view_agents': value['canViewAgents'],
         'can_view_dialog_variables': value['canViewDialogVariables'],

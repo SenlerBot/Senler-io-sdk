@@ -86,12 +86,12 @@ export declare class AccessApi extends runtime.BaseAPI {
      */
     accessGetMembers(requestParameters: AccessGetMembersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<ProjectMemberListItemDto>>;
     /**
-     * ,
+     * , memberId.
      *
      */
     accessGetMembers2Raw(requestParameters: AccessGetMembers2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetProjectMemberResponseDto>>;
     /**
-     * ,
+     * , memberId.
      *
      */
     accessGetMembers2(requestParameters: AccessGetMembers2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetProjectMemberResponseDto>;

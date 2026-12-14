@@ -90,7 +90,7 @@ export interface CabinetStatisticsLeadsResponseDto {
      * @type {StatisticsLeadBaseDto}
      * @memberof CabinetStatisticsLeadsResponseDto
      */
-    leadBase: StatisticsLeadBaseDto;
+    contactBase: StatisticsLeadBaseDto;
     /**
      *
      * @type {StatisticsLeadsChartsDto}
@@ -125,7 +125,7 @@ export function instanceOfCabinetStatisticsLeadsResponseDto(value: object): valu
     if (!('periodEnd' in value) || value['periodEnd'] === undefined) return false;
     if (!('granularity' in value) || value['granularity'] === undefined) return false;
     if (!('summary' in value) || value['summary'] === undefined) return false;
-    if (!('leadBase' in value) || value['leadBase'] === undefined) return false;
+    if (!('contactBase' in value) || value['contactBase'] === undefined) return false;
     if (!('charts' in value) || value['charts'] === undefined) return false;
     if (!('segmentMemberships' in value) || value['segmentMemberships'] === undefined) return false;
     return true;
@@ -146,7 +146,7 @@ export function CabinetStatisticsLeadsResponseDtoFromJSONTyped(json: any, ignore
         'periodEnd': (new Date(json['period_end'])),
         'granularity': json['granularity'],
         'summary': StatisticsLeadsSummaryDtoFromJSON(json['summary']),
-        'leadBase': StatisticsLeadBaseDtoFromJSON(json['lead_base']),
+        'contactBase': StatisticsLeadBaseDtoFromJSON(json['contact_base']),
         'charts': StatisticsLeadsChartsDtoFromJSON(json['charts']),
         'segmentMemberships': ((json['segment_memberships'] as Array<any>).map(StatisticsSegmentMembershipBreakdownDtoFromJSON)),
     };
@@ -168,7 +168,7 @@ export function CabinetStatisticsLeadsResponseDtoToJSONTyped(value?: CabinetStat
         'period_end': ((value['periodEnd']).toISOString()),
         'granularity': value['granularity'],
         'summary': StatisticsLeadsSummaryDtoToJSON(value['summary']),
-        'lead_base': StatisticsLeadBaseDtoToJSON(value['leadBase']),
+        'contact_base': StatisticsLeadBaseDtoToJSON(value['contactBase']),
         'charts': StatisticsLeadsChartsDtoToJSON(value['charts']),
         'segment_memberships': ((value['segmentMemberships'] as Array<any>).map(StatisticsSegmentMembershipBreakdownDtoToJSON)),
     };

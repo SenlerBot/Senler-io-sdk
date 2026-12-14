@@ -28,7 +28,7 @@ import {
  */
 export interface SimulateAutomationTriggerTestEventDto {
     /**
-     * : bot_started, chat_member_added, chat_member_removed, message_created, reaction_added, reaction_removed, like_added, like_removed, lead_blacklisted, dialog_closed, dialog_operator_assigned, dialog_operator_unassigned, dialog_snoozed, segment_subscribed, app_event_received, booking_changed, payment_received, telegram_post_stars.
+     * : bot_started, chat_member_added, chat_member_removed, message_created, reaction_added, reaction_removed, like_added, like_removed, lead_blacklisted, vk_message_allow, landing_form_submitted, dialog_closed, dialog_operator_assigned, dialog_operator_unassigned, dialog_snoozed, segment_subscribed, app_event_received, booking_changed, payment_received, telegram_post_stars.
      * @type {string}
      * @memberof SimulateAutomationTriggerTestEventDto
      */
@@ -55,6 +55,8 @@ export const SimulateAutomationTriggerTestEventDtoEventTypeEnum = {
     LikeAdded: 'like_added',
     LikeRemoved: 'like_removed',
     LeadBlacklisted: 'lead_blacklisted',
+    VkMessageAllow: 'vk_message_allow',
+    LandingFormSubmitted: 'landing_form_submitted',
     DialogClosed: 'dialog_closed',
     DialogOperatorAssigned: 'dialog_operator_assigned',
     DialogOperatorUnassigned: 'dialog_operator_unassigned',

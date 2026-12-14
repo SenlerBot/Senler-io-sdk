@@ -20,7 +20,7 @@ export interface LeadConversationSummaryDto {
      * @type {string}
      * @memberof LeadConversationSummaryDto
      */
-    leadId: string;
+    contactId: string;
     /**
      * ,
      * @type {number}

@@ -72,18 +72,18 @@ export interface PreviewLeadLandingDto {
      */
     traffic?: LandingVisitTrafficDto;
     /**
-     * ID
+     * ID , 24 . channel_id, .
      * @type {string}
      * @memberof PreviewLeadLandingDto
      */
-    leadId: string;
+    contactId: string;
 }
 
 /**
  * Check if a given object implements the PreviewLeadLandingDto interface.
  */
 export function instanceOfPreviewLeadLandingDto(value: object): value is PreviewLeadLandingDto {
-    if (!('leadId' in value) || value['leadId'] === undefined) return false;
+    if (!('contactId' in value) || value['contactId'] === undefined) return false;
     return true;
 }
 
@@ -102,7 +102,7 @@ export function PreviewLeadLandingDtoFromJSONTyped(json: any, ignoreDiscriminato
         'pageVariantId': json['page_variant_id'] == null ? undefined : json['page_variant_id'],
         'blockVariantIds': json['block_variant_ids'] == null ? undefined : json['block_variant_ids'],
         'traffic': json['traffic'] == null ? undefined : LandingVisitTrafficDtoFromJSON(json['traffic']),
-        'leadId': json['lead_id'],
+        'contactId': json['contact_id'],
     };
 }
 
@@ -122,6 +122,6 @@ export function PreviewLeadLandingDtoToJSONTyped(value?: PreviewLeadLandingDto |
         'page_variant_id': value['pageVariantId'],
         'block_variant_ids': value['blockVariantIds'],
         'traffic': LandingVisitTrafficDtoToJSON(value['traffic']),
-        'lead_id': value['leadId'],
+        'contact_id': value['contactId'],
     };
 }

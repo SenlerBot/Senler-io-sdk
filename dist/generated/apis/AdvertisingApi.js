@@ -203,7 +203,7 @@ class AdvertisingApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * , , .
+     * , .
      *
      */
     async getAccountsOptionsRaw(requestParameters, initOverrides) {
@@ -257,7 +257,7 @@ class AdvertisingApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(index_1.AdOptionDtoFromJSON));
     }
     /**
-     * , , .
+     * , .
      *
      */
     async getAccountsOptions(requestParameters, initOverrides) {
@@ -917,7 +917,6 @@ exports.GetAccountsAcceptLanguageEnum = {
  */
 exports.GetAccountsOptionsResourceEnum = {
     Packages: 'packages',
-    LeadForms: 'lead_forms',
     Feeds: 'feeds',
     Targets: 'targets'
 };

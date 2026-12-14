@@ -13,12 +13,51 @@
  */
 
 import { mapValues } from '../runtime';
+import type { BookingManualDiscountDto } from './BookingManualDiscountDto';
+import {
+    BookingManualDiscountDtoFromJSON,
+    BookingManualDiscountDtoFromJSONTyped,
+    BookingManualDiscountDtoToJSON,
+    BookingManualDiscountDtoToJSONTyped,
+} from './BookingManualDiscountDto';
+import type { BookingServiceDiscountDto } from './BookingServiceDiscountDto';
+import {
+    BookingServiceDiscountDtoFromJSON,
+    BookingServiceDiscountDtoFromJSONTyped,
+    BookingServiceDiscountDtoToJSON,
+    BookingServiceDiscountDtoToJSONTyped,
+} from './BookingServiceDiscountDto';
+
 /**
  * BookingCreateAppointmentDto.
  * @export
  * @interface BookingCreateAppointmentDto
  */
 export interface BookingCreateAppointmentDto {
+    /**
+     *
+     * @type {string}
+     * @memberof BookingCreateAppointmentDto
+     */
+    promoCode?: string;
+    /**
+     *
+     * @type {BookingManualDiscountDto}
+     * @memberof BookingCreateAppointmentDto
+     */
+    manualDiscount?: BookingManualDiscountDto;
+    /**
+     * . .
+     * @type {Array<BookingServiceDiscountDto>}
+     * @memberof BookingCreateAppointmentDto
+     */
+    serviceDiscounts?: Array<BookingServiceDiscountDto>;
+    /**
+     * .
+     * @type {Array<number>}
+     * @memberof BookingCreateAppointmentDto
+     */
+    expectedPrices?: Array<number>;
     /**
      * , . .
      * @type {Date}
@@ -50,11 +89,17 @@ export interface BookingCreateAppointmentDto {
      */
     startsAt?: Date;
     /**
-     * ID ;
+     * ID , 24 . channel_id, . .
      * @type {string}
      * @memberof BookingCreateAppointmentDto
      */
-    leadId?: string;
+    contactId?: string;
+    /**
+     * .
+     * @type {string}
+     * @memberof BookingCreateAppointmentDto
+     */
+    channelId?: string;
     /**
      *
      * @type {string}
@@ -116,12 +161,17 @@ export function BookingCreateAppointmentDtoFromJSONTyped(json: any, ignoreDiscri
     }
     return {
 
+        'promoCode': json['promo_code'] == null ? undefined : json['promo_code'],
+        'manualDiscount': json['manual_discount'] == null ? undefined : BookingManualDiscountDtoFromJSON(json['manual_discount']),
+        'serviceDiscounts': json['service_discounts'] == null ? undefined : ((json['service_discounts'] as Array<any>).map(BookingServiceDiscountDtoFromJSON)),
+        'expectedPrices': json['expected_prices'] == null ? undefined : json['expected_prices'],
         'waitlistConsentStartsAt': json['waitlist_consent_starts_at'] == null ? undefined : (new Date(json['waitlist_consent_starts_at'])),
         'sessionId': json['session_id'] == null ? undefined : json['session_id'],
         'serviceId': json['service_id'] == null ? undefined : json['service_id'],
         'specialistId': json['specialist_id'] == null ? undefined : json['specialist_id'],
         'startsAt': json['starts_at'] == null ? undefined : (new Date(json['starts_at'])),
-        'leadId': json['lead_id'] == null ? undefined : json['lead_id'],
+        'contactId': json['contact_id'] == null ? undefined : json['contact_id'],
+        'channelId': json['channel_id'] == null ? undefined : json['channel_id'],
         'clientName': json['client_name'],
         'clientPhone': json['client_phone'],
         'clientEmail': json['client_email'],
@@ -142,12 +192,17 @@ export function BookingCreateAppointmentDtoToJSONTyped(value?: BookingCreateAppo
 
     return {
 
+        'promo_code': value['promoCode'],
+        'manual_discount': BookingManualDiscountDtoToJSON(value['manualDiscount']),
+        'service_discounts': value['serviceDiscounts'] == null ? undefined : ((value['serviceDiscounts'] as Array<any>).map(BookingServiceDiscountDtoToJSON)),
+        'expected_prices': value['expectedPrices'],
         'waitlist_consent_starts_at': value['waitlistConsentStartsAt'] == null ? undefined : ((value['waitlistConsentStartsAt']).toISOString()),
         'session_id': value['sessionId'],
         'service_id': value['serviceId'],
         'specialist_id': value['specialistId'],
         'starts_at': value['startsAt'] == null ? undefined : ((value['startsAt']).toISOString()),
-        'lead_id': value['leadId'],
+        'contact_id': value['contactId'],
+        'channel_id': value['channelId'],
         'client_name': value['clientName'],
         'client_phone': value['clientPhone'],
         'client_email': value['clientEmail'],

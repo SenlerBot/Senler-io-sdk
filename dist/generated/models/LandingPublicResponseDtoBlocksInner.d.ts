@@ -14,6 +14,7 @@ import type { LandingPublicBookingBlockDto } from './LandingPublicBookingBlockDt
 import type { LandingPublicButtonBlockDto } from './LandingPublicButtonBlockDto';
 import type { LandingPublicCoverBlockDto } from './LandingPublicCoverBlockDto';
 import type { LandingPublicFeaturesBlockDto } from './LandingPublicFeaturesBlockDto';
+import type { LandingPublicFormBlockDto } from './LandingPublicFormBlockDto';
 import type { LandingPublicHtmlBlockDto } from './LandingPublicHtmlBlockDto';
 import type { LandingPublicImageBlockDto } from './LandingPublicImageBlockDto';
 import type { LandingPublicOtherBlockDto } from './LandingPublicOtherBlockDto';
@@ -39,6 +40,8 @@ export type LandingPublicResponseDtoBlocksInner = {
 } & LandingPublicCoverBlockDto | {
     type: 'features';
 } & LandingPublicFeaturesBlockDto | {
+    type: 'form';
+} & LandingPublicFormBlockDto | {
     type: 'html';
 } & LandingPublicHtmlBlockDto | {
     type: 'image';

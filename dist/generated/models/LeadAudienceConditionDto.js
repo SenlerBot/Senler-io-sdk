@@ -23,7 +23,6 @@ exports.LeadAudienceConditionDtoToJSONTyped = LeadAudienceConditionDtoToJSONType
  * @export
  */
 exports.LeadAudienceConditionDtoKindEnum = {
-    Label: 'label',
     SegmentTag: 'segment_tag',
     Segment: 'segment'
 };

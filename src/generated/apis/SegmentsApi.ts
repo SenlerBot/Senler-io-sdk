@@ -94,15 +94,21 @@ export interface ConsentDocumentsAssetsUploadUrlRequest {
     acceptLanguage?: ConsentDocumentsAssetsUploadUrlAcceptLanguageEnum;
 }
 
+export interface ContactsRequest {
+    id: string;
+    contactId: string;
+    acceptLanguage?: ContactsAcceptLanguageEnum;
+}
+
 export interface DeleteConsentDocumentsRequest {
     documentId: string;
     acceptLanguage?: DeleteConsentDocumentsAcceptLanguageEnum;
 }
 
-export interface DeleteLeadsRequest {
+export interface DeleteContactsRequest {
     id: string;
-    leadId: string;
-    acceptLanguage?: DeleteLeadsAcceptLanguageEnum;
+    contactId: string;
+    acceptLanguage?: DeleteContactsAcceptLanguageEnum;
 }
 
 export interface GetConsentDocumentsRequest {
@@ -140,12 +146,6 @@ export interface GetReferencesRequest {
 export interface GetSubscriptionLinksRequest {
     id: string;
     acceptLanguage?: GetSubscriptionLinksAcceptLanguageEnum;
-}
-
-export interface LeadsRequest {
-    id: string;
-    leadId: string;
-    acceptLanguage?: LeadsAcceptLanguageEnum;
 }
 
 export interface SegmentsCreateRequest {
@@ -405,6 +405,70 @@ export class SegmentsApi extends runtime.BaseAPI {
     }
 
     /**
+     * , manual.
+     *
+     */
+    async contactsRaw(requestParameters: ContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LeadResponseDto>> {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling contacts().'
+            );
+        }
+
+        if (requestParameters['contactId'] == null) {
+            throw new runtime.RequiredError(
+                'contactId',
+                'Required parameter "contactId" was null or undefined when calling contacts().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_segments"]);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_segments"]);
+        }
+
+        const response = await this.request({
+            path: `/api/segments/{id}/contacts/{contact_id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))).replace(`{${"contact_id"}}`, encodeURIComponent(String(requestParameters['contactId']))),
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => LeadResponseDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * , manual.
+     *
+     */
+    async contacts(requestParameters: ContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LeadResponseDto> {
+        const response = await this.contactsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * deleted_at. .
      *
      */
@@ -462,21 +526,21 @@ export class SegmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * manual.
+     * id contact_id. . . (manual).
      *
      */
-    async deleteLeadsRaw(requestParameters: DeleteLeadsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LeadResponseDto>> {
+    async deleteContactsRaw(requestParameters: DeleteContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LeadResponseDto>> {
         if (requestParameters['id'] == null) {
             throw new runtime.RequiredError(
                 'id',
-                'Required parameter "id" was null or undefined when calling deleteLeads().'
+                'Required parameter "id" was null or undefined when calling deleteContacts().'
             );
         }
 
-        if (requestParameters['leadId'] == null) {
+        if (requestParameters['contactId'] == null) {
             throw new runtime.RequiredError(
-                'leadId',
-                'Required parameter "leadId" was null or undefined when calling deleteLeads().'
+                'contactId',
+                'Required parameter "contactId" was null or undefined when calling deleteContacts().'
             );
         }
 
@@ -507,7 +571,7 @@ export class SegmentsApi extends runtime.BaseAPI {
         }
 
         const response = await this.request({
-            path: `/api/segments/{id}/leads/{leadId}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))).replace(`{${"leadId"}}`, encodeURIComponent(String(requestParameters['leadId']))),
+            path: `/api/segments/{id}/contacts/{contact_id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))).replace(`{${"contact_id"}}`, encodeURIComponent(String(requestParameters['contactId']))),
             method: 'DELETE',
             headers: headerParameters,
             query: queryParameters,
@@ -517,11 +581,11 @@ export class SegmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * manual.
+     * id contact_id. . . (manual).
      *
      */
-    async deleteLeads(requestParameters: DeleteLeadsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LeadResponseDto> {
-        const response = await this.deleteLeadsRaw(requestParameters, initOverrides);
+    async deleteContacts(requestParameters: DeleteContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LeadResponseDto> {
+        const response = await this.deleteContactsRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -823,8 +887,8 @@ export class SegmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * . .
+     * ID
      */
     async getReferencesRaw(requestParameters: GetReferencesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SegmentReferencesListResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -886,8 +950,8 @@ export class SegmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * . .
+     * ID
      */
     async getReferences(requestParameters: GetReferencesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SegmentReferencesListResponseDto> {
         const response = await this.getReferencesRaw(requestParameters, initOverrides);
@@ -948,70 +1012,6 @@ export class SegmentsApi extends runtime.BaseAPI {
      */
     async getSubscriptionLinks(requestParameters: GetSubscriptionLinksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SegmentSubscriptionLinksResponseDto> {
         const response = await this.getSubscriptionLinksRaw(requestParameters, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * manual.
-     *
-     */
-    async leadsRaw(requestParameters: LeadsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LeadResponseDto>> {
-        if (requestParameters['id'] == null) {
-            throw new runtime.RequiredError(
-                'id',
-                'Required parameter "id" was null or undefined when calling leads().'
-            );
-        }
-
-        if (requestParameters['leadId'] == null) {
-            throw new runtime.RequiredError(
-                'leadId',
-                'Required parameter "leadId" was null or undefined when calling leads().'
-            );
-        }
-
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        if (requestParameters['acceptLanguage'] != null) {
-            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_segments"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_segments"]);
-        }
-
-        const response = await this.request({
-            path: `/api/segments/{id}/leads/{leadId}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))).replace(`{${"leadId"}}`, encodeURIComponent(String(requestParameters['leadId']))),
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        }, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => LeadResponseDtoFromJSON(jsonValue));
-    }
-
-    /**
-     * manual.
-     *
-     */
-    async leads(requestParameters: LeadsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LeadResponseDto> {
-        const response = await this.leadsRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -1087,7 +1087,7 @@ export class SegmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * deleted_at .
+     * .
      *
      */
     async segmentsDeactivateRaw(requestParameters: SegmentsDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SegmentResponseDto>> {
@@ -1135,7 +1135,7 @@ export class SegmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * deleted_at .
+     * .
      *
      */
     async segmentsDeactivate(requestParameters: SegmentsDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SegmentResponseDto> {
@@ -1481,6 +1481,14 @@ export type ConsentDocumentsAssetsUploadUrlAcceptLanguageEnum = typeof ConsentDo
 /**
  * @export
  */
+export const ContactsAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+} as const;
+export type ContactsAcceptLanguageEnum = typeof ContactsAcceptLanguageEnum[keyof typeof ContactsAcceptLanguageEnum];
+/**
+ * @export
+ */
 export const DeleteConsentDocumentsAcceptLanguageEnum = {
     Ru: 'ru',
     En: 'en'
@@ -1489,11 +1497,11 @@ export type DeleteConsentDocumentsAcceptLanguageEnum = typeof DeleteConsentDocum
 /**
  * @export
  */
-export const DeleteLeadsAcceptLanguageEnum = {
+export const DeleteContactsAcceptLanguageEnum = {
     Ru: 'ru',
     En: 'en'
 } as const;
-export type DeleteLeadsAcceptLanguageEnum = typeof DeleteLeadsAcceptLanguageEnum[keyof typeof DeleteLeadsAcceptLanguageEnum];
+export type DeleteContactsAcceptLanguageEnum = typeof DeleteContactsAcceptLanguageEnum[keyof typeof DeleteContactsAcceptLanguageEnum];
 /**
  * @export
  */
@@ -1558,14 +1566,6 @@ export const GetSubscriptionLinksAcceptLanguageEnum = {
     En: 'en'
 } as const;
 export type GetSubscriptionLinksAcceptLanguageEnum = typeof GetSubscriptionLinksAcceptLanguageEnum[keyof typeof GetSubscriptionLinksAcceptLanguageEnum];
-/**
- * @export
- */
-export const LeadsAcceptLanguageEnum = {
-    Ru: 'ru',
-    En: 'en'
-} as const;
-export type LeadsAcceptLanguageEnum = typeof LeadsAcceptLanguageEnum[keyof typeof LeadsAcceptLanguageEnum];
 /**
  * @export
  */

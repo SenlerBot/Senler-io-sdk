@@ -13,7 +13,7 @@
  * Do not edit the class manually.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.LeadsFilterDtoLeadSourceEnum = exports.LeadsFilterDtoChannelTypeEnum = exports.LeadsFilterDtoMissingProfileFieldsEnum = exports.LeadsFilterDtoSexEnum = void 0;
+exports.LeadsFilterDtoContactSourceEnum = exports.LeadsFilterDtoChannelTypeEnum = exports.LeadsFilterDtoMissingProfileFieldsEnum = exports.LeadsFilterDtoSexEnum = void 0;
 exports.instanceOfLeadsFilterDto = instanceOfLeadsFilterDto;
 exports.LeadsFilterDtoFromJSON = LeadsFilterDtoFromJSON;
 exports.LeadsFilterDtoFromJSONTyped = LeadsFilterDtoFromJSONTyped;
@@ -60,8 +60,9 @@ exports.LeadsFilterDtoChannelTypeEnum = {
 /**
  * @export
  */
-exports.LeadsFilterDtoLeadSourceEnum = {
+exports.LeadsFilterDtoContactSourceEnum = {
     GroupJoin: 'group_join',
+    VkLeadForm: 'vk_lead_form',
     GroupLeave: 'group_leave',
     Message: 'message',
     MessageAllow: 'message_allow',
@@ -90,8 +91,6 @@ function LeadsFilterDtoFromJSONTyped(json, ignoreDiscriminator) {
         'audienceConditions': json['audience_conditions'] == null ? undefined : (json['audience_conditions'].map(LeadAudienceConditionDto_1.LeadAudienceConditionDtoFromJSON)),
         'ref': json['ref'] == null ? undefined : json['ref'],
         'refSource': json['ref_source'] == null ? undefined : json['ref_source'],
-        'label': json['label'] == null ? undefined : json['label'],
-        'excludeLabel': json['exclude_label'] == null ? undefined : json['exclude_label'],
         'segmentTag': json['segment_tag'] == null ? undefined : json['segment_tag'],
         'excludeSegmentTag': json['exclude_segment_tag'] == null ? undefined : json['exclude_segment_tag'],
         'sex': json['sex'] == null ? undefined : json['sex'],
@@ -110,13 +109,13 @@ function LeadsFilterDtoFromJSONTyped(json, ignoreDiscriminator) {
         'subscribedAtFrom': json['subscribed_at_from'] == null ? undefined : (new Date(json['subscribed_at_from'])),
         'subscribedAtTo': json['subscribed_at_to'] == null ? undefined : (new Date(json['subscribed_at_to'])),
         'funnels': json['funnels'] == null ? undefined : (json['funnels'].map(LeadFunnelFilterDto_1.LeadFunnelFilterDtoFromJSON)),
-        'leadIds': json['lead_ids'] == null ? undefined : json['lead_ids'],
+        'contactIds': json['contact_ids'] == null ? undefined : json['contact_ids'],
         'channelIds': json['channel_ids'] == null ? undefined : json['channel_ids'],
         'channelType': json['channel_type'] == null ? undefined : json['channel_type'],
         'isSubscribed': json['is_subscribed'] == null ? undefined : json['is_subscribed'],
         'isBlacklisted': json['is_blacklisted'] == null ? undefined : json['is_blacklisted'],
         'isBlocked': json['is_blocked'] == null ? undefined : json['is_blocked'],
-        'leadSource': json['lead_source'] == null ? undefined : json['lead_source'],
+        'contactSource': json['contact_source'] == null ? undefined : json['contact_source'],
         'createdAtFrom': json['created_at_from'] == null ? undefined : (new Date(json['created_at_from'])),
         'createdAtTo': json['created_at_to'] == null ? undefined : (new Date(json['created_at_to'])),
         'updatedAtFrom': json['updated_at_from'] == null ? undefined : (new Date(json['updated_at_from'])),
@@ -143,8 +142,6 @@ function LeadsFilterDtoToJSONTyped(value, ignoreDiscriminator = false) {
         'audience_conditions': value['audienceConditions'] == null ? undefined : (value['audienceConditions'].map(LeadAudienceConditionDto_1.LeadAudienceConditionDtoToJSON)),
         'ref': value['ref'],
         'ref_source': value['refSource'],
-        'label': value['label'],
-        'exclude_label': value['excludeLabel'],
         'segment_tag': value['segmentTag'],
         'exclude_segment_tag': value['excludeSegmentTag'],
         'sex': value['sex'],
@@ -163,13 +160,13 @@ function LeadsFilterDtoToJSONTyped(value, ignoreDiscriminator = false) {
         'subscribed_at_from': value['subscribedAtFrom'] == null ? undefined : ((value['subscribedAtFrom']).toISOString()),
         'subscribed_at_to': value['subscribedAtTo'] == null ? undefined : ((value['subscribedAtTo']).toISOString()),
         'funnels': value['funnels'] == null ? undefined : (value['funnels'].map(LeadFunnelFilterDto_1.LeadFunnelFilterDtoToJSON)),
-        'lead_ids': value['leadIds'],
+        'contact_ids': value['contactIds'],
         'channel_ids': value['channelIds'],
         'channel_type': value['channelType'],
         'is_subscribed': value['isSubscribed'],
         'is_blacklisted': value['isBlacklisted'],
         'is_blocked': value['isBlocked'],
-        'lead_source': value['leadSource'],
+        'contact_source': value['contactSource'],
         'created_at_from': value['createdAtFrom'] == null ? undefined : ((value['createdAtFrom']).toISOString()),
         'created_at_to': value['createdAtTo'] == null ? undefined : ((value['createdAtTo']).toISOString()),
         'updated_at_from': value['updatedAtFrom'] == null ? undefined : ((value['updatedAtFrom']).toISOString()),

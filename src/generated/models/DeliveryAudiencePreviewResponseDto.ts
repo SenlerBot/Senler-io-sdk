@@ -35,6 +35,12 @@ import {
  */
 export interface DeliveryAudiencePreviewResponseDto {
     /**
+     * ID . .
+     * @type {string}
+     * @memberof DeliveryAudiencePreviewResponseDto
+     */
+    deliveryId: string;
+    /**
      * ,
      * @type {DeliveryAudienceFilterDto}
      * @memberof DeliveryAudiencePreviewResponseDto
@@ -103,6 +109,7 @@ export type DeliveryAudiencePreviewResponseDtoAudienceScopeEnum = typeof Deliver
  * Check if a given object implements the DeliveryAudiencePreviewResponseDto interface.
  */
 export function instanceOfDeliveryAudiencePreviewResponseDto(value: object): value is DeliveryAudiencePreviewResponseDto {
+    if (!('deliveryId' in value) || value['deliveryId'] === undefined) return false;
     if (!('filters' in value) || value['filters'] === undefined) return false;
     if (!('savedFilters' in value) || value['savedFilters'] === undefined) return false;
     if (!('filterSource' in value) || value['filterSource'] === undefined) return false;
@@ -123,6 +130,7 @@ export function DeliveryAudiencePreviewResponseDtoFromJSONTyped(json: any, ignor
     }
     return {
 
+        'deliveryId': json['delivery_id'],
         'filters': DeliveryAudienceFilterDtoFromJSON(json['filters']),
         'savedFilters': DeliveryAudienceFilterDtoFromJSON(json['saved_filters']),
         'filterSource': json['filter_source'],
@@ -144,6 +152,7 @@ export function DeliveryAudiencePreviewResponseDtoToJSONTyped(value?: DeliveryAu
 
     return {
 
+        'delivery_id': value['deliveryId'],
         'filters': DeliveryAudienceFilterDtoToJSON(value['filters']),
         'saved_filters': DeliveryAudienceFilterDtoToJSON(value['savedFilters']),
         'filter_source': value['filterSource'],

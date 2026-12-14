@@ -16,11 +16,11 @@
  */
 export interface DeliveryAudienceFilterDto {
     /**
-     * ID (ObjectId, , 50 ). , ID
+     *
      * @type {Array<string>}
      * @memberof DeliveryAudienceFilterDto
      */
-    leadIds?: Array<string>;
+    excludeSegmentIds?: Array<string>;
     /**
      * UUID .
      * @type {Array<string>}
@@ -45,6 +45,12 @@ export interface DeliveryAudienceFilterDto {
      * @memberof DeliveryAudienceFilterDto
      */
     segmentIsMember?: boolean;
+    /**
+     * , . ID , 24 . channel_id, .
+     * @type {Array<string>}
+     * @memberof DeliveryAudienceFilterDto
+     */
+    contactIds?: Array<string>;
 }
 /**
  * @export

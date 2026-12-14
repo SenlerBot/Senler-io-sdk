@@ -18,6 +18,8 @@ exports.BookingCreateVisitDtoFromJSON = BookingCreateVisitDtoFromJSON;
 exports.BookingCreateVisitDtoFromJSONTyped = BookingCreateVisitDtoFromJSONTyped;
 exports.BookingCreateVisitDtoToJSON = BookingCreateVisitDtoToJSON;
 exports.BookingCreateVisitDtoToJSONTyped = BookingCreateVisitDtoToJSONTyped;
+const BookingManualDiscountDto_1 = require("./BookingManualDiscountDto");
+const BookingServiceDiscountDto_1 = require("./BookingServiceDiscountDto");
 /**
  * Check if a given object implements the BookingCreateVisitDto interface.
  */
@@ -32,8 +34,6 @@ function instanceOfBookingCreateVisitDto(value) {
         return false;
     if (!('serviceIds' in value) || value['serviceIds'] === undefined)
         return false;
-    if (!('specialistId' in value) || value['specialistId'] === undefined)
-        return false;
     if (!('startsAt' in value) || value['startsAt'] === undefined)
         return false;
     return true;
@@ -46,13 +46,19 @@ function BookingCreateVisitDtoFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'leadId': json['lead_id'] == null ? undefined : json['lead_id'],
+        'promoCode': json['promo_code'] == null ? undefined : json['promo_code'],
+        'manualDiscount': json['manual_discount'] == null ? undefined : (0, BookingManualDiscountDto_1.BookingManualDiscountDtoFromJSON)(json['manual_discount']),
+        'serviceDiscounts': json['service_discounts'] == null ? undefined : (json['service_discounts'].map(BookingServiceDiscountDto_1.BookingServiceDiscountDtoFromJSON)),
+        'expectedPrices': json['expected_prices'] == null ? undefined : json['expected_prices'],
+        'contactId': json['contact_id'] == null ? undefined : json['contact_id'],
+        'channelId': json['channel_id'] == null ? undefined : json['channel_id'],
         'clientName': json['client_name'],
         'clientPhone': json['client_phone'],
         'clientEmail': json['client_email'],
         'comment': json['comment'],
         'serviceIds': json['service_ids'],
-        'specialistId': json['specialist_id'],
+        'specialistIds': json['specialist_ids'] == null ? undefined : json['specialist_ids'],
+        'specialistId': json['specialist_id'] == null ? undefined : json['specialist_id'],
         'startsAt': (new Date(json['starts_at'])),
     };
 }
@@ -64,12 +70,18 @@ function BookingCreateVisitDtoToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'lead_id': value['leadId'],
+        'promo_code': value['promoCode'],
+        'manual_discount': (0, BookingManualDiscountDto_1.BookingManualDiscountDtoToJSON)(value['manualDiscount']),
+        'service_discounts': value['serviceDiscounts'] == null ? undefined : (value['serviceDiscounts'].map(BookingServiceDiscountDto_1.BookingServiceDiscountDtoToJSON)),
+        'expected_prices': value['expectedPrices'],
+        'contact_id': value['contactId'],
+        'channel_id': value['channelId'],
         'client_name': value['clientName'],
         'client_phone': value['clientPhone'],
         'client_email': value['clientEmail'],
         'comment': value['comment'],
         'service_ids': value['serviceIds'],
+        'specialist_ids': value['specialistIds'],
         'specialist_id': value['specialistId'],
         'starts_at': ((value['startsAt']).toISOString()),
     };

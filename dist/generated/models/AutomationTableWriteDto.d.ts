@@ -66,7 +66,7 @@ export type AutomationTableWriteDtoValueSourceEnum = typeof AutomationTableWrite
  */
 export declare const AutomationTableWriteDtoVariableScopeEnum: {
     readonly Run: "run";
-    readonly Lead: "lead";
+    readonly Contact: "contact";
     readonly Dialog: "dialog";
     readonly Project: "project";
 };

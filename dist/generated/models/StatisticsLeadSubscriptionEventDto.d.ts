@@ -44,7 +44,7 @@ export interface StatisticsLeadSubscriptionEventDto {
      * @type {string}
      * @memberof StatisticsLeadSubscriptionEventDto
      */
-    leadId: string;
+    contactId: string;
     /**
      * UUID
      * @type {string}
@@ -68,7 +68,7 @@ export interface StatisticsLeadSubscriptionEventDto {
      * @type {string}
      * @memberof StatisticsLeadSubscriptionEventDto
      */
-    leadName?: string | null;
+    contactName?: string | null;
     /**
      * Username
      * @type {string}
@@ -100,8 +100,8 @@ export type StatisticsLeadSubscriptionEventDtoEventTypeEnum = typeof StatisticsL
  * @export
  */
 export declare const StatisticsLeadSubscriptionEventDtoActionTypeEnum: {
-    readonly LeadSubscribed: "lead_subscribed";
-    readonly LeadUnsubscribed: "lead_unsubscribed";
+    readonly ContactSubscribed: "contact_subscribed";
+    readonly ContactUnsubscribed: "contact_unsubscribed";
 };
 export type StatisticsLeadSubscriptionEventDtoActionTypeEnum = typeof StatisticsLeadSubscriptionEventDtoActionTypeEnum[keyof typeof StatisticsLeadSubscriptionEventDtoActionTypeEnum];
 /**

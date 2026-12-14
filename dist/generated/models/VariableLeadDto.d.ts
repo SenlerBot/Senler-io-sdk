@@ -9,7 +9,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { LeadResponseDto } from './LeadResponseDto';
+import type { ProjectContactDto } from './ProjectContactDto';
 import type { LeadVariableMatchDto } from './LeadVariableMatchDto';
 /**
  * VariableLeadDto.
@@ -19,10 +19,10 @@ import type { LeadVariableMatchDto } from './LeadVariableMatchDto';
 export interface VariableLeadDto {
     /**
      *
-     * @type {LeadResponseDto}
+     * @type {ProjectContactDto}
      * @memberof VariableLeadDto
      */
-    lead: LeadResponseDto;
+    contact?: ProjectContactDto;
     /**
      * ,
      * @type {LeadVariableMatchDto}

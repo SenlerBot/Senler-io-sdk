@@ -28,6 +28,12 @@ import {
  */
 export interface LeadsSegmentOperationPayloadDto {
     /**
+     * .
+     * @type {boolean}
+     * @memberof LeadsSegmentOperationPayloadDto
+     */
+    frozenAudience?: boolean;
+    /**
      * ID
      * @type {string}
      * @memberof LeadsSegmentOperationPayloadDto
@@ -60,6 +66,7 @@ export function LeadsSegmentOperationPayloadDtoFromJSONTyped(json: any, ignoreDi
     }
     return {
 
+        'frozenAudience': json['frozen_audience'] == null ? undefined : json['frozen_audience'],
         'projectId': json['project_id'],
         'params': LeadsSegmentOperationParamsDtoFromJSON(json['params']),
     };
@@ -76,6 +83,7 @@ export function LeadsSegmentOperationPayloadDtoToJSONTyped(value?: LeadsSegmentO
 
     return {
 
+        'frozen_audience': value['frozenAudience'],
         'project_id': value['projectId'],
         'params': LeadsSegmentOperationParamsDtoToJSON(value['params']),
     };

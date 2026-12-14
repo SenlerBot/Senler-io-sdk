@@ -19,6 +19,7 @@ exports.BookingCalendarDtoFromJSONTyped = BookingCalendarDtoFromJSONTyped;
 exports.BookingCalendarDtoToJSON = BookingCalendarDtoToJSON;
 exports.BookingCalendarDtoToJSONTyped = BookingCalendarDtoToJSONTyped;
 const BookingSessionDto_1 = require("./BookingSessionDto");
+const BookingBusyIntervalDto_1 = require("./BookingBusyIntervalDto");
 const BookingExceptionDto_1 = require("./BookingExceptionDto");
 /**
  * Check if a given object implements the BookingCalendarDto interface.
@@ -40,6 +41,7 @@ function BookingCalendarDtoFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
+        'busy': json['busy'] == null ? undefined : (json['busy'].map(BookingBusyIntervalDto_1.BookingBusyIntervalDtoFromJSON)),
         'sessions': (json['sessions'].map(BookingSessionDto_1.BookingSessionDtoFromJSON)),
         'exceptions': (json['exceptions'].map(BookingExceptionDto_1.BookingExceptionDtoFromJSON)),
         'truncated': json['truncated'],
@@ -53,6 +55,7 @@ function BookingCalendarDtoToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
+        'busy': value['busy'] == null ? undefined : (value['busy'].map(BookingBusyIntervalDto_1.BookingBusyIntervalDtoToJSON)),
         'sessions': (value['sessions'].map(BookingSessionDto_1.BookingSessionDtoToJSON)),
         'exceptions': (value['exceptions'].map(BookingExceptionDto_1.BookingExceptionDtoToJSON)),
         'truncated': value['truncated'],

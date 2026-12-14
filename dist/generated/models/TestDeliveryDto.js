@@ -24,7 +24,7 @@ exports.TestDeliveryDtoToJSONTyped = TestDeliveryDtoToJSONTyped;
 function instanceOfTestDeliveryDto(value) {
     if (!('channelId' in value) || value['channelId'] === undefined)
         return false;
-    if (!('recipientLeadIds' in value) || value['recipientLeadIds'] === undefined)
+    if (!('contactIds' in value) || value['contactIds'] === undefined)
         return false;
     return true;
 }
@@ -37,7 +37,7 @@ function TestDeliveryDtoFromJSONTyped(json, ignoreDiscriminator) {
     }
     return {
         'channelId': json['channel_id'],
-        'recipientLeadIds': json['recipient_lead_ids'],
+        'contactIds': json['contact_ids'],
     };
 }
 function TestDeliveryDtoToJSON(json) {
@@ -49,6 +49,6 @@ function TestDeliveryDtoToJSONTyped(value, ignoreDiscriminator = false) {
     }
     return {
         'channel_id': value['channelId'],
-        'recipient_lead_ids': value['recipientLeadIds'],
+        'contact_ids': value['contactIds'],
     };
 }

@@ -24,7 +24,7 @@ exports.AutomationTelegramWidgetBindingDtoToJSONTyped = AutomationTelegramWidget
  */
 exports.AutomationTelegramWidgetBindingDtoScopeEnum = {
     Run: 'run',
-    Lead: 'lead',
+    Contact: 'contact',
     Dialog: 'dialog',
     Project: 'project'
 };

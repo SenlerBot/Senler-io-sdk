@@ -21,7 +21,7 @@ import type {
   ErrorResponse,
   GenerateOperatorReplyDraftDto,
   InterveneDto,
-  OperatorReplyDraftErrorResponseDto,
+  OperatorReplyDraft400Response,
   OperatorReplyDraftResponseDto,
   SendMessageResponseDto,
   SendMessageToDialogDto,
@@ -39,8 +39,8 @@ import {
     GenerateOperatorReplyDraftDtoToJSON,
     InterveneDtoFromJSON,
     InterveneDtoToJSON,
-    OperatorReplyDraftErrorResponseDtoFromJSON,
-    OperatorReplyDraftErrorResponseDtoToJSON,
+    OperatorReplyDraft400ResponseFromJSON,
+    OperatorReplyDraft400ResponseToJSON,
     OperatorReplyDraftResponseDtoFromJSON,
     OperatorReplyDraftResponseDtoToJSON,
     SendMessageResponseDtoFromJSON,
@@ -146,7 +146,7 @@ export class DialogsMessagingApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
+     * content. . user_id .
      *
      */
     async interveneRaw(requestParameters: InterveneRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogChatEventDto>> {
@@ -204,7 +204,7 @@ export class DialogsMessagingApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
+     * content. . user_id .
      *
      */
     async intervene(requestParameters: InterveneRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogChatEventDto> {

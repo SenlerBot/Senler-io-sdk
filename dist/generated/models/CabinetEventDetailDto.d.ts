@@ -113,13 +113,13 @@ export interface CabinetEventDetailDto {
      * @type {string}
      * @memberof CabinetEventDetailDto
      */
-    leadId?: string;
+    contactId?: string;
     /**
-     * ;
+     * ID
      * @type {string}
      * @memberof CabinetEventDetailDto
      */
-    dialogLeadId?: string;
+    dialogContactId?: string;
     /**
      *
      * @type {string}
@@ -385,16 +385,16 @@ export declare const CabinetEventDetailDtoActionTypeEnum: {
     readonly PollVoted: "poll_voted";
     readonly PollClosed: "poll_closed";
     readonly TypingStarted: "typing_started";
-    readonly LeadCreated: "lead_created";
-    readonly LeadUpdated: "lead_updated";
-    readonly LeadDeleted: "lead_deleted";
-    readonly LeadMerged: "lead_merged";
-    readonly LeadSubscribed: "lead_subscribed";
-    readonly LeadUnsubscribed: "lead_unsubscribed";
+    readonly ContactCreated: "contact_created";
+    readonly ContactUpdated: "contact_updated";
+    readonly ContactDeleted: "contact_deleted";
+    readonly ContactMerged: "contact_merged";
+    readonly ContactSubscribed: "contact_subscribed";
+    readonly ContactUnsubscribed: "contact_unsubscribed";
     readonly SegmentSubscribed: "segment_subscribed";
-    readonly LeadBlocked: "lead_blocked";
-    readonly LeadUnblocked: "lead_unblocked";
-    readonly LeadBlacklisted: "lead_blacklisted";
+    readonly ContactBlocked: "contact_blocked";
+    readonly ContactUnblocked: "contact_unblocked";
+    readonly ContactBlacklisted: "contact_blacklisted";
     readonly DialogStarted: "dialog_started";
     readonly DialogMuted: "dialog_muted";
     readonly DialogUnmuted: "dialog_unmuted";
@@ -439,7 +439,7 @@ export type CabinetEventDetailDtoActionTypeEnum = typeof CabinetEventDetailDtoAc
 export declare const CabinetEventDetailDtoTargetTypeEnum: {
     readonly Message: "message";
     readonly Interaction: "interaction";
-    readonly Lead: "lead";
+    readonly Contact: "contact";
     readonly Segment: "segment";
     readonly Dialog: "dialog";
     readonly Chat: "chat";

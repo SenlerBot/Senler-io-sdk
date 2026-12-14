@@ -58,11 +58,11 @@ export interface SearchLeadsByAutomationDto {
      */
     status?: SearchLeadsByAutomationDtoStatusEnum;
     /**
-     * ID
+     * ID , 24 . channel_id, .
      * @type {string}
      * @memberof SearchLeadsByAutomationDto
      */
-    leadId?: string;
+    contactId?: string;
     /**
      *
      * @type {string}
