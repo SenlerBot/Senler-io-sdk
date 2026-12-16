@@ -24,7 +24,7 @@ exports.AutomationRunVariableBindingDtoToJSONTyped = AutomationRunVariableBindin
  */
 exports.AutomationRunVariableBindingDtoSourceVariableScopeEnum = {
     Run: 'run',
-    Lead: 'lead',
+    Contact: 'contact',
     Dialog: 'dialog',
     Project: 'project'
 };

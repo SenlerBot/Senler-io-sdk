@@ -48,7 +48,7 @@ export interface TrafficMarkStatisticsTreeNodeDto {
      * @type {number}
      * @memberof TrafficMarkStatisticsTreeNodeDto
      */
-    uniqueLeads: number;
+    uniqueContacts: number;
     /**
      * UTM-
      * @type {boolean}
@@ -79,7 +79,7 @@ export function instanceOfTrafficMarkStatisticsTreeNodeDto(value: object): value
     if (!('level' in value) || value['level'] === undefined) return false;
     if (!('value' in value) || value['value'] === undefined) return false;
     if (!('subscriptions' in value) || value['subscriptions'] === undefined) return false;
-    if (!('uniqueLeads' in value) || value['uniqueLeads'] === undefined) return false;
+    if (!('uniqueContacts' in value) || value['uniqueContacts'] === undefined) return false;
     if (!('hasChildren' in value) || value['hasChildren'] === undefined) return false;
     return true;
 }
@@ -98,7 +98,7 @@ export function TrafficMarkStatisticsTreeNodeDtoFromJSONTyped(json: any, ignoreD
         'level': json['level'],
         'value': json['value'],
         'subscriptions': json['subscriptions'],
-        'uniqueLeads': json['unique_leads'],
+        'uniqueContacts': json['unique_contacts'],
         'hasChildren': json['has_children'],
     };
 }
@@ -118,7 +118,7 @@ export function TrafficMarkStatisticsTreeNodeDtoToJSONTyped(value?: TrafficMarkS
         'level': value['level'],
         'value': value['value'],
         'subscriptions': value['subscriptions'],
-        'unique_leads': value['uniqueLeads'],
+        'unique_contacts': value['uniqueContacts'],
         'has_children': value['hasChildren'],
     };
 }

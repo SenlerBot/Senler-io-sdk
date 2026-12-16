@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { BookingExpectedPriceDto } from './BookingExpectedPriceDto';
+import {
+    BookingExpectedPriceDtoFromJSON,
+    BookingExpectedPriceDtoFromJSONTyped,
+    BookingExpectedPriceDtoToJSON,
+    BookingExpectedPriceDtoToJSONTyped,
+} from './BookingExpectedPriceDto';
 import type { BookingAppointmentStatus } from './BookingAppointmentStatus';
 import {
     BookingAppointmentStatusFromJSON,
@@ -27,6 +34,36 @@ import {
  * @interface BookingChangeAppointmentDto
  */
 export interface BookingChangeAppointmentDto {
+    /**
+     * ID
+     * @type {string}
+     * @memberof BookingChangeAppointmentDto
+     */
+    sessionId?: string;
+    /**
+     * . session_changed.
+     * @type {number}
+     * @memberof BookingChangeAppointmentDto
+     */
+    expectedSessionRevision?: number;
+    /**
+     * specialist_id . ID . .
+     * @type {Array<string>}
+     * @memberof BookingChangeAppointmentDto
+     */
+    specialistIds?: Array<string>;
+    /**
+     * . .
+     * @type {Array<number>}
+     * @memberof BookingChangeAppointmentDto
+     */
+    visitRevisions?: Array<number>;
+    /**
+     * . .
+     * @type {BookingExpectedPriceDto}
+     * @memberof BookingChangeAppointmentDto
+     */
+    recalculatePrice?: BookingExpectedPriceDto;
     /**
      * , . .
      * @type {Date}
@@ -45,12 +82,6 @@ export interface BookingChangeAppointmentDto {
      * @memberof BookingChangeAppointmentDto
      */
     expectedRevision: number;
-    /**
-     *
-     * @type {string}
-     * @memberof BookingChangeAppointmentDto
-     */
-    sessionId?: string;
     /**
      *
      * @type {string}
@@ -98,10 +129,14 @@ export function BookingChangeAppointmentDtoFromJSONTyped(json: any, ignoreDiscri
     }
     return {
 
+        'sessionId': json['session_id'] == null ? undefined : json['session_id'],
+        'expectedSessionRevision': json['expected_session_revision'] == null ? undefined : json['expected_session_revision'],
+        'specialistIds': json['specialist_ids'] == null ? undefined : json['specialist_ids'],
+        'visitRevisions': json['visit_revisions'] == null ? undefined : json['visit_revisions'],
+        'recalculatePrice': json['recalculate_price'] == null ? undefined : BookingExpectedPriceDtoFromJSON(json['recalculate_price']),
         'waitlistConsentStartsAt': json['waitlist_consent_starts_at'] == null ? undefined : (new Date(json['waitlist_consent_starts_at'])),
         'id': json['id'],
         'expectedRevision': json['expected_revision'],
-        'sessionId': json['session_id'] == null ? undefined : json['session_id'],
         'specialistId': json['specialist_id'] == null ? undefined : json['specialist_id'],
         'startsAt': json['starts_at'] == null ? undefined : (new Date(json['starts_at'])),
         'status': json['status'] == null ? undefined : BookingAppointmentStatusFromJSON(json['status']),
@@ -120,10 +155,14 @@ export function BookingChangeAppointmentDtoToJSONTyped(value?: BookingChangeAppo
 
     return {
 
+        'session_id': value['sessionId'],
+        'expected_session_revision': value['expectedSessionRevision'],
+        'specialist_ids': value['specialistIds'],
+        'visit_revisions': value['visitRevisions'],
+        'recalculate_price': BookingExpectedPriceDtoToJSON(value['recalculatePrice']),
         'waitlist_consent_starts_at': value['waitlistConsentStartsAt'] == null ? undefined : ((value['waitlistConsentStartsAt']).toISOString()),
         'id': value['id'],
         'expected_revision': value['expectedRevision'],
-        'session_id': value['sessionId'],
         'specialist_id': value['specialistId'],
         'starts_at': value['startsAt'] == null ? undefined : ((value['startsAt']).toISOString()),
         'status': BookingAppointmentStatusToJSON(value['status']),

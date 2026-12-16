@@ -20,6 +20,13 @@ import {
     BookingServiceTypeToJSON,
     BookingServiceTypeToJSONTyped,
 } from './BookingServiceType';
+import type { BookingServicePriceDto } from './BookingServicePriceDto';
+import {
+    BookingServicePriceDtoFromJSON,
+    BookingServicePriceDtoFromJSONTyped,
+    BookingServicePriceDtoToJSON,
+    BookingServicePriceDtoToJSONTyped,
+} from './BookingServicePriceDto';
 
 /**
  * BookingServiceInputDto.
@@ -39,6 +46,12 @@ export interface BookingServiceInputDto {
      * @memberof BookingServiceInputDto
      */
     expectedRevision?: number;
+    /**
+     *
+     * @type {Array<BookingServicePriceDto>}
+     * @memberof BookingServiceInputDto
+     */
+    prices?: Array<BookingServicePriceDto>;
     /**
      * , service-photo
      * @type {string}
@@ -170,6 +183,7 @@ export function BookingServiceInputDtoFromJSONTyped(json: any, ignoreDiscriminat
 
         'id': json['id'] == null ? undefined : json['id'],
         'expectedRevision': json['expected_revision'] == null ? undefined : json['expected_revision'],
+        'prices': json['prices'] == null ? undefined : ((json['prices'] as Array<any>).map(BookingServicePriceDtoFromJSON)),
         'photoUrl': json['photo_url'] == null ? undefined : json['photo_url'],
         'specialistIds': json['specialist_ids'] == null ? undefined : json['specialist_ids'],
         'description': json['description'] == null ? undefined : json['description'],
@@ -202,6 +216,7 @@ export function BookingServiceInputDtoToJSONTyped(value?: BookingServiceInputDto
 
         'id': value['id'],
         'expected_revision': value['expectedRevision'],
+        'prices': value['prices'] == null ? undefined : ((value['prices'] as Array<any>).map(BookingServicePriceDtoToJSON)),
         'photo_url': value['photoUrl'],
         'specialist_ids': value['specialistIds'],
         'description': value['description'],

@@ -18,6 +18,12 @@ import type { DeliveryAudienceRecipientDto } from './DeliveryAudienceRecipientDt
  */
 export interface DeliveryAudiencePreviewResponseDto {
     /**
+     * ID . .
+     * @type {string}
+     * @memberof DeliveryAudiencePreviewResponseDto
+     */
+    deliveryId: string;
+    /**
      * ,
      * @type {DeliveryAudienceFilterDto}
      * @memberof DeliveryAudiencePreviewResponseDto

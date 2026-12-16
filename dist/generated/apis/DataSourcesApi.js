@@ -54,7 +54,7 @@ const index_1 = require("../models/index");
  */
 class DataSourcesApi extends runtime.BaseAPI {
     /**
-     *
+     * URL . URL, id. name , config . .
      *
      */
     async bindWebsiteRaw(requestParameters, initOverrides) {
@@ -98,7 +98,7 @@ class DataSourcesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.DataSourceResponseDtoFromJSON)(jsonValue));
     }
     /**
-     *
+     * URL . URL, id. name , config . .
      *
      */
     async bindWebsite(requestParameters, initOverrides) {
@@ -158,7 +158,7 @@ class DataSourcesApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     *
+     * ID . ID.
      *
      */
     async dataSourcesDeactivateRaw(requestParameters, initOverrides) {
@@ -194,14 +194,14 @@ class DataSourcesApi extends runtime.BaseAPI {
         return new runtime.VoidApiResponse(response);
     }
     /**
-     *
+     * ID . ID.
      *
      */
     async dataSourcesDeactivate(requestParameters, initOverrides) {
         await this.dataSourcesDeactivateRaw(requestParameters, initOverrides);
     }
     /**
-     *
+     * , .
      * ID
      */
     async dataSourcesGetByIdRaw(requestParameters, initOverrides) {
@@ -237,7 +237,7 @@ class DataSourcesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.DataSourceResponseDtoFromJSON)(jsonValue));
     }
     /**
-     *
+     * , .
      * ID
      */
     async dataSourcesGetById(requestParameters, initOverrides) {
@@ -245,7 +245,7 @@ class DataSourcesApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     *
+     * , . .
      *
      */
     async dataSourcesListRaw(requestParameters, initOverrides) {
@@ -284,7 +284,7 @@ class DataSourcesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(index_1.DataSourceResponseDtoFromJSON));
     }
     /**
-     *
+     * , . .
      *
      */
     async dataSourcesList(requestParameters, initOverrides) {
@@ -292,7 +292,7 @@ class DataSourcesApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     *
+     * . , is_enabled_for_training=false. config .
      *
      */
     async dataSourcesUpdateRaw(requestParameters, initOverrides) {
@@ -333,7 +333,7 @@ class DataSourcesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.DataSourceResponseDtoFromJSON)(jsonValue));
     }
     /**
-     *
+     * . , is_enabled_for_training=false. config .
      *
      */
     async dataSourcesUpdate(requestParameters, initOverrides) {
@@ -341,7 +341,7 @@ class DataSourcesApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     *
+     * ID .
      *
      */
     async dataSourcesUpdateRestoreRaw(requestParameters, initOverrides) {
@@ -377,7 +377,7 @@ class DataSourcesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.DataSourceResponseDtoFromJSON)(jsonValue));
     }
     /**
-     *
+     * ID .
      *
      */
     async dataSourcesUpdateRestore(requestParameters, initOverrides) {
@@ -385,7 +385,7 @@ class DataSourcesApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     *
+     * , , .
      *
      */
     async dataSourcesValidateRaw(requestParameters, initOverrides) {
@@ -421,7 +421,7 @@ class DataSourcesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ValidateDataSourceResultDtoFromJSON)(jsonValue));
     }
     /**
-     *
+     * , , .
      *
      */
     async dataSourcesValidate(requestParameters, initOverrides) {
@@ -429,7 +429,7 @@ class DataSourcesApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * ,
+     * , . is_active=true is_enabled_for_training=true.
      *
      */
     async getActiveForTrainingRaw(requestParameters, initOverrides) {
@@ -468,7 +468,7 @@ class DataSourcesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(index_1.DataSourceResponseDtoFromJSON));
     }
     /**
-     * ,
+     * , . is_active=true is_enabled_for_training=true.
      *
      */
     async getActiveForTraining(requestParameters, initOverrides) {

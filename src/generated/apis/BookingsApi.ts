@@ -25,10 +25,16 @@ import type {
   BookingOperationDto,
   BookingPhotoDto,
   BookingPhotoUploadDto,
+  BookingPricingDto,
+  BookingQuoteDto,
+  BookingQuoteInputDto,
+  BookingRecentVisitsDto,
+  BookingSessionDto,
   BookingSourceType,
   BookingStatisticsDto,
   ConfirmS3UploadDto,
   ErrorResponse,
+  ProjectReferenceDto,
   S3UploadUrlResponseDto,
 } from '../models/index';
 import {
@@ -52,6 +58,16 @@ import {
     BookingPhotoDtoToJSON,
     BookingPhotoUploadDtoFromJSON,
     BookingPhotoUploadDtoToJSON,
+    BookingPricingDtoFromJSON,
+    BookingPricingDtoToJSON,
+    BookingQuoteDtoFromJSON,
+    BookingQuoteDtoToJSON,
+    BookingQuoteInputDtoFromJSON,
+    BookingQuoteInputDtoToJSON,
+    BookingRecentVisitsDtoFromJSON,
+    BookingRecentVisitsDtoToJSON,
+    BookingSessionDtoFromJSON,
+    BookingSessionDtoToJSON,
     BookingSourceTypeFromJSON,
     BookingSourceTypeToJSON,
     BookingStatisticsDtoFromJSON,
@@ -60,6 +76,8 @@ import {
     ConfirmS3UploadDtoToJSON,
     ErrorResponseFromJSON,
     ErrorResponseToJSON,
+    ProjectReferenceDtoFromJSON,
+    ProjectReferenceDtoToJSON,
     S3UploadUrlResponseDtoFromJSON,
     S3UploadUrlResponseDtoToJSON,
 } from '../models/index';
@@ -76,6 +94,13 @@ export interface CommandsRequest {
     acceptLanguage?: CommandsAcceptLanguageEnum;
 }
 
+export interface GetAppointmentReferencesRequest {
+    projectId: string;
+    search?: string;
+    ids?: string;
+    acceptLanguage?: GetAppointmentReferencesAcceptLanguageEnum;
+}
+
 export interface GetAppointmentsRequest {
     projectId: string;
     dateFrom: string;
@@ -83,10 +108,11 @@ export interface GetAppointmentsRequest {
     specialistId?: string;
     serviceId?: string;
     sessionId?: string;
-    leadId?: string;
+    contactId?: string;
     status?: BookingAppointmentStatus;
     sourceType?: BookingSourceType;
     search?: string;
+    includeFirstDate?: boolean;
     beforeId?: string;
     limit?: number;
     acceptLanguage?: GetAppointmentsAcceptLanguageEnum;
@@ -96,9 +122,14 @@ export interface GetAvailabilityRequest {
     projectId: string;
     dateFrom: string;
     dateTo: string;
-    serviceId: string;
     specialistId?: string;
+    serviceId?: string;
     appointmentId?: string;
+    includePrices?: boolean;
+    firstSlotPerDay?: boolean;
+    specialistIds?: Array<string>;
+    visitId?: string;
+    serviceIds?: Array<string>;
     acceptLanguage?: GetAvailabilityAcceptLanguageEnum;
 }
 
@@ -109,10 +140,12 @@ export interface GetCalendarRequest {
     specialistId?: string;
     serviceId?: string;
     sessionId?: string;
-    leadId?: string;
+    contactId?: string;
     status?: BookingAppointmentStatus;
     sourceType?: BookingSourceType;
     search?: string;
+    view?: GetCalendarViewEnum;
+    exceptionsOnly?: boolean;
     seriesId?: string;
     acceptLanguage?: GetCalendarAcceptLanguageEnum;
 }
@@ -130,6 +163,24 @@ export interface GetHistoryRequest {
     acceptLanguage?: GetHistoryAcceptLanguageEnum;
 }
 
+export interface GetPricingRequest {
+    projectId: string;
+    acceptLanguage?: GetPricingAcceptLanguageEnum;
+}
+
+export interface GetRecentVisitsRequest {
+    projectId: string;
+    contactId: string;
+    acceptLanguage?: GetRecentVisitsAcceptLanguageEnum;
+}
+
+export interface GetSessionsRequest {
+    projectId: string;
+    sessionId: string;
+    forLanding?: boolean;
+    acceptLanguage?: GetSessionsAcceptLanguageEnum;
+}
+
 export interface GetStatisticsRequest {
     projectId: string;
     dateFrom: string;
@@ -137,6 +188,18 @@ export interface GetStatisticsRequest {
     specialistId?: string;
     serviceId?: string;
     acceptLanguage?: GetStatisticsAcceptLanguageEnum;
+}
+
+export interface GetVisitsRequest {
+    projectId: string;
+    visitId: string;
+    acceptLanguage?: GetVisitsAcceptLanguageEnum;
+}
+
+export interface QuoteRequest {
+    projectId: string;
+    bookingQuoteInputDto: BookingQuoteInputDto;
+    acceptLanguage?: QuoteAcceptLanguageEnum;
 }
 
 export interface ServicePhotoConfirmRequest {
@@ -170,7 +233,7 @@ export class BookingsApi extends runtime.BaseAPI {
 
     /**
      * request_key. HTTP 404 , ; .
-     *
+     * -
      */
     async bookingsGetOperationsRaw(requestParameters: BookingsGetOperationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookingOperationDto>> {
         if (requestParameters['projectId'] == null) {
@@ -225,7 +288,7 @@ export class BookingsApi extends runtime.BaseAPI {
 
     /**
      * request_key. HTTP 404 , ; .
-     *
+     * -
      */
     async bookingsGetOperations(requestParameters: BookingsGetOperationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingOperationDto> {
         const response = await this.bookingsGetOperationsRaw(requestParameters, initOverrides);
@@ -233,8 +296,8 @@ export class BookingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . request_key . pending , operations.
-     *
+     * , , , . action . request_key. pending operations .
+     * -
      */
     async commandsRaw(requestParameters: CommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookingOperationDto>> {
         if (requestParameters['projectId'] == null) {
@@ -291,8 +354,8 @@ export class BookingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . request_key . pending , operations.
-     *
+     * , , , . action . request_key. pending operations .
+     * -
      */
     async commands(requestParameters: CommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingOperationDto> {
         const response = await this.commandsRaw(requestParameters, initOverrides);
@@ -300,8 +363,73 @@ export class BookingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . ID; next_before_id before_id.
-     *
+     * .
+     * , ID
+     */
+    async getAppointmentReferencesRaw(requestParameters: GetAppointmentReferencesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<ProjectReferenceDto>>> {
+        if (requestParameters['projectId'] == null) {
+            throw new runtime.RequiredError(
+                'projectId',
+                'Required parameter "projectId" was null or undefined when calling getAppointmentReferences().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['search'] != null) {
+            queryParameters['search'] = requestParameters['search'];
+        }
+
+        if (requestParameters['ids'] != null) {
+            queryParameters['ids'] = requestParameters['ids'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
+        }
+
+        const response = await this.request({
+            path: `/api/bookings/{projectId}/appointment-references`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(ProjectReferenceDtoFromJSON));
+    }
+
+    /**
+     * .
+     * , ID
+     */
+    async getAppointmentReferences(requestParameters: GetAppointmentReferencesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<ProjectReferenceDto>> {
+        const response = await this.getAppointmentReferencesRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * . ID. next_before_id before_id.
+     * -
      */
     async getAppointmentsRaw(requestParameters: GetAppointmentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookingAppointmentsDto>> {
         if (requestParameters['projectId'] == null) {
@@ -347,8 +475,8 @@ export class BookingsApi extends runtime.BaseAPI {
             queryParameters['session_id'] = requestParameters['sessionId'];
         }
 
-        if (requestParameters['leadId'] != null) {
-            queryParameters['lead_id'] = requestParameters['leadId'];
+        if (requestParameters['contactId'] != null) {
+            queryParameters['contact_id'] = requestParameters['contactId'];
         }
 
         if (requestParameters['status'] != null) {
@@ -361,6 +489,10 @@ export class BookingsApi extends runtime.BaseAPI {
 
         if (requestParameters['search'] != null) {
             queryParameters['search'] = requestParameters['search'];
+        }
+
+        if (requestParameters['includeFirstDate'] != null) {
+            queryParameters['include_first_date'] = requestParameters['includeFirstDate'];
         }
 
         if (requestParameters['beforeId'] != null) {
@@ -406,8 +538,8 @@ export class BookingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . ID; next_before_id before_id.
-     *
+     * . ID. next_before_id before_id.
+     * -
      */
     async getAppointments(requestParameters: GetAppointmentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingAppointmentsDto> {
         const response = await this.getAppointmentsRaw(requestParameters, initOverrides);
@@ -415,7 +547,7 @@ export class BookingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . ; .
+     * service_id service_ids . specialist_id specialist_ids . any . ID. , . service_id appointment_id, visit_id . .
      *
      */
     async getAvailabilityRaw(requestParameters: GetAvailabilityRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookingAvailabilityDto>> {
@@ -440,13 +572,6 @@ export class BookingsApi extends runtime.BaseAPI {
             );
         }
 
-        if (requestParameters['serviceId'] == null) {
-            throw new runtime.RequiredError(
-                'serviceId',
-                'Required parameter "serviceId" was null or undefined when calling getAvailability().'
-            );
-        }
-
         const queryParameters: any = {};
 
         if (requestParameters['dateFrom'] != null) {
@@ -467,6 +592,26 @@ export class BookingsApi extends runtime.BaseAPI {
 
         if (requestParameters['appointmentId'] != null) {
             queryParameters['appointment_id'] = requestParameters['appointmentId'];
+        }
+
+        if (requestParameters['includePrices'] != null) {
+            queryParameters['include_prices'] = requestParameters['includePrices'];
+        }
+
+        if (requestParameters['firstSlotPerDay'] != null) {
+            queryParameters['first_slot_per_day'] = requestParameters['firstSlotPerDay'];
+        }
+
+        if (requestParameters['specialistIds'] != null) {
+            queryParameters['specialist_ids'] = requestParameters['specialistIds'];
+        }
+
+        if (requestParameters['visitId'] != null) {
+            queryParameters['visit_id'] = requestParameters['visitId'];
+        }
+
+        if (requestParameters['serviceIds'] != null) {
+            queryParameters['service_ids'] = requestParameters['serviceIds'];
         }
 
         const headerParameters: runtime.HTTPHeaders = {};
@@ -504,7 +649,7 @@ export class BookingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . ; .
+     * service_id service_ids . specialist_id specialist_ids . any . ID. , . service_id appointment_id, visit_id . .
      *
      */
     async getAvailability(requestParameters: GetAvailabilityRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingAvailabilityDto> {
@@ -560,8 +705,8 @@ export class BookingsApi extends runtime.BaseAPI {
             queryParameters['session_id'] = requestParameters['sessionId'];
         }
 
-        if (requestParameters['leadId'] != null) {
-            queryParameters['lead_id'] = requestParameters['leadId'];
+        if (requestParameters['contactId'] != null) {
+            queryParameters['contact_id'] = requestParameters['contactId'];
         }
 
         if (requestParameters['status'] != null) {
@@ -574,6 +719,14 @@ export class BookingsApi extends runtime.BaseAPI {
 
         if (requestParameters['search'] != null) {
             queryParameters['search'] = requestParameters['search'];
+        }
+
+        if (requestParameters['view'] != null) {
+            queryParameters['view'] = requestParameters['view'];
+        }
+
+        if (requestParameters['exceptionsOnly'] != null) {
+            queryParameters['exceptions_only'] = requestParameters['exceptionsOnly'];
         }
 
         if (requestParameters['seriesId'] != null) {
@@ -624,8 +777,8 @@ export class BookingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , , .
-     * -
+     * -, , , , .
+     * , -
      */
     async getCatalogRaw(requestParameters: GetCatalogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookingCatalogDto>> {
         if (requestParameters['projectId'] == null) {
@@ -672,8 +825,8 @@ export class BookingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , , .
-     * -
+     * -, , , , .
+     * , -
      */
     async getCatalog(requestParameters: GetCatalogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingCatalogDto> {
         const response = await this.getCatalogRaw(requestParameters, initOverrides);
@@ -753,6 +906,197 @@ export class BookingsApi extends runtime.BaseAPI {
      */
     async getHistory(requestParameters: GetHistoryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingHistoryDto> {
         const response = await this.getHistoryRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * , .
+     *
+     */
+    async getPricingRaw(requestParameters: GetPricingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookingPricingDto>> {
+        if (requestParameters['projectId'] == null) {
+            throw new runtime.RequiredError(
+                'projectId',
+                'Required parameter "projectId" was null or undefined when calling getPricing().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_bookings"]);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_bookings"]);
+        }
+
+        const response = await this.request({
+            path: `/api/bookings/{projectId}/pricing`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => BookingPricingDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * , .
+     *
+     */
+    async getPricing(requestParameters: GetPricingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingPricingDto> {
+        const response = await this.getPricingRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * 31 , . . .
+     *
+     */
+    async getRecentVisitsRaw(requestParameters: GetRecentVisitsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookingRecentVisitsDto>> {
+        if (requestParameters['projectId'] == null) {
+            throw new runtime.RequiredError(
+                'projectId',
+                'Required parameter "projectId" was null or undefined when calling getRecentVisits().'
+            );
+        }
+
+        if (requestParameters['contactId'] == null) {
+            throw new runtime.RequiredError(
+                'contactId',
+                'Required parameter "contactId" was null or undefined when calling getRecentVisits().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['contactId'] != null) {
+            queryParameters['contact_id'] = requestParameters['contactId'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
+        }
+
+        const response = await this.request({
+            path: `/api/bookings/{projectId}/recent-visits`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => BookingRecentVisitsDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * 31 , . . .
+     *
+     */
+    async getRecentVisits(requestParameters: GetRecentVisitsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingRecentVisitsDto> {
+        const response = await this.getRecentVisitsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     *
+     */
+    async getSessionsRaw(requestParameters: GetSessionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookingSessionDto>> {
+        if (requestParameters['projectId'] == null) {
+            throw new runtime.RequiredError(
+                'projectId',
+                'Required parameter "projectId" was null or undefined when calling getSessions().'
+            );
+        }
+
+        if (requestParameters['sessionId'] == null) {
+            throw new runtime.RequiredError(
+                'sessionId',
+                'Required parameter "sessionId" was null or undefined when calling getSessions().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['forLanding'] != null) {
+            queryParameters['for_landing'] = requestParameters['forLanding'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
+        }
+
+        const response = await this.request({
+            path: `/api/bookings/{projectId}/sessions/{sessionId}`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))).replace(`{${"sessionId"}}`, encodeURIComponent(String(requestParameters['sessionId']))),
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => BookingSessionDtoFromJSON(jsonValue));
+    }
+
+    /**
+     *
+     */
+    async getSessions(requestParameters: GetSessionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingSessionDto> {
+        const response = await this.getSessionsRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -840,6 +1184,137 @@ export class BookingsApi extends runtime.BaseAPI {
      */
     async getStatistics(requestParameters: GetStatisticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingStatisticsDto> {
         const response = await this.getStatisticsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * , .
+     *
+     */
+    async getVisitsRaw(requestParameters: GetVisitsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookingAppointmentsDto>> {
+        if (requestParameters['projectId'] == null) {
+            throw new runtime.RequiredError(
+                'projectId',
+                'Required parameter "projectId" was null or undefined when calling getVisits().'
+            );
+        }
+
+        if (requestParameters['visitId'] == null) {
+            throw new runtime.RequiredError(
+                'visitId',
+                'Required parameter "visitId" was null or undefined when calling getVisits().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
+        }
+
+        const response = await this.request({
+            path: `/api/bookings/{projectId}/visits/{visitId}`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))).replace(`{${"visitId"}}`, encodeURIComponent(String(requestParameters['visitId']))),
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => BookingAppointmentsDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * , .
+     *
+     */
+    async getVisits(requestParameters: GetVisitsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingAppointmentsDto> {
+        const response = await this.getVisitsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * , .
+     *
+     */
+    async quoteRaw(requestParameters: QuoteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookingQuoteDto>> {
+        if (requestParameters['projectId'] == null) {
+            throw new runtime.RequiredError(
+                'projectId',
+                'Required parameter "projectId" was null or undefined when calling quote().'
+            );
+        }
+
+        if (requestParameters['bookingQuoteInputDto'] == null) {
+            throw new runtime.RequiredError(
+                'bookingQuoteInputDto',
+                'Required parameter "bookingQuoteInputDto" was null or undefined when calling quote().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_bookings"]);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_bookings"]);
+        }
+
+        const response = await this.request({
+            path: `/api/bookings/{projectId}/quote`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: BookingQuoteInputDtoToJSON(requestParameters['bookingQuoteInputDto']),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => BookingQuoteDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * , .
+     *
+     */
+    async quote(requestParameters: QuoteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingQuoteDto> {
+        const response = await this.quoteRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -1132,6 +1607,14 @@ export type CommandsAcceptLanguageEnum = typeof CommandsAcceptLanguageEnum[keyof
 /**
  * @export
  */
+export const GetAppointmentReferencesAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+} as const;
+export type GetAppointmentReferencesAcceptLanguageEnum = typeof GetAppointmentReferencesAcceptLanguageEnum[keyof typeof GetAppointmentReferencesAcceptLanguageEnum];
+/**
+ * @export
+ */
 export const GetAppointmentsAcceptLanguageEnum = {
     Ru: 'ru',
     En: 'en'
@@ -1145,6 +1628,15 @@ export const GetAvailabilityAcceptLanguageEnum = {
     En: 'en'
 } as const;
 export type GetAvailabilityAcceptLanguageEnum = typeof GetAvailabilityAcceptLanguageEnum[keyof typeof GetAvailabilityAcceptLanguageEnum];
+/**
+ * @export
+ */
+export const GetCalendarViewEnum = {
+    Sessions: 'sessions',
+    Occupancy: 'occupancy',
+    Landing: 'landing'
+} as const;
+export type GetCalendarViewEnum = typeof GetCalendarViewEnum[keyof typeof GetCalendarViewEnum];
 /**
  * @export
  */
@@ -1172,11 +1664,51 @@ export type GetHistoryAcceptLanguageEnum = typeof GetHistoryAcceptLanguageEnum[k
 /**
  * @export
  */
+export const GetPricingAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+} as const;
+export type GetPricingAcceptLanguageEnum = typeof GetPricingAcceptLanguageEnum[keyof typeof GetPricingAcceptLanguageEnum];
+/**
+ * @export
+ */
+export const GetRecentVisitsAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+} as const;
+export type GetRecentVisitsAcceptLanguageEnum = typeof GetRecentVisitsAcceptLanguageEnum[keyof typeof GetRecentVisitsAcceptLanguageEnum];
+/**
+ * @export
+ */
+export const GetSessionsAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+} as const;
+export type GetSessionsAcceptLanguageEnum = typeof GetSessionsAcceptLanguageEnum[keyof typeof GetSessionsAcceptLanguageEnum];
+/**
+ * @export
+ */
 export const GetStatisticsAcceptLanguageEnum = {
     Ru: 'ru',
     En: 'en'
 } as const;
 export type GetStatisticsAcceptLanguageEnum = typeof GetStatisticsAcceptLanguageEnum[keyof typeof GetStatisticsAcceptLanguageEnum];
+/**
+ * @export
+ */
+export const GetVisitsAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+} as const;
+export type GetVisitsAcceptLanguageEnum = typeof GetVisitsAcceptLanguageEnum[keyof typeof GetVisitsAcceptLanguageEnum];
+/**
+ * @export
+ */
+export const QuoteAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+} as const;
+export type QuoteAcceptLanguageEnum = typeof QuoteAcceptLanguageEnum[keyof typeof QuoteAcceptLanguageEnum];
 /**
  * @export
  */

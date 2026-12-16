@@ -455,7 +455,7 @@ export interface AgentSettingsResponseDto {
      * @type {boolean}
      * @memberof AgentSettingsResponseDto
      */
-    enableLeadBlocking: boolean;
+    enableContactBlocking: boolean;
     /**
      * . false , ; metrics_collection_enabled=true. , true enable_user_message=false. enable_preliminary_response. AI- .
      * @type {boolean}

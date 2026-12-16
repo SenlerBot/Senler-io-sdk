@@ -20,7 +20,7 @@ import { mapValues } from '../runtime';
  */
 export interface LandingConditionDto {
     /**
-     * : lead, project, dialog, traffic, segment, funnel.
+     * : contact, project, dialog, traffic, segment, funnel.
      * @type {string}
      * @memberof LandingConditionDto
      */
@@ -56,7 +56,7 @@ export interface LandingConditionDto {
  * @export
  */
 export const LandingConditionDtoSourceEnum = {
-    Lead: 'lead',
+    Contact: 'contact',
     Project: 'project',
     Dialog: 'dialog',
     Traffic: 'traffic',

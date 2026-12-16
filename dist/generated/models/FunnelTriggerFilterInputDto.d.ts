@@ -58,7 +58,7 @@ export type FunnelTriggerFilterInputDtoRoleEnum = typeof FunnelTriggerFilterInpu
  * @export
  */
 export declare const FunnelTriggerFilterInputDtoTriggerEnum: {
-    readonly LeadCreated: "lead_created";
+    readonly ContactCreated: "contact_created";
     readonly SubscriptionChanged: "subscription_changed";
     readonly BlacklistChanged: "blacklist_changed";
     readonly BlockedChanged: "blocked_changed";

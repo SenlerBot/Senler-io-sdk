@@ -36,7 +36,13 @@ export interface FunnelAppReportRecordDto {
      * @type {string}
      * @memberof FunnelAppReportRecordDto
      */
-    leadId: string | null;
+    contactId?: string | null;
+    /**
+     *
+     * @type {string}
+     * @memberof FunnelAppReportRecordDto
+     */
+    channelId?: string | null;
     /**
      * , null . null current.
      * @type {Date}
@@ -88,7 +94,6 @@ export type FunnelAppReportRecordDtoMatchStatusEnum = typeof FunnelAppReportReco
 export function instanceOfFunnelAppReportRecordDto(value: object): value is FunnelAppReportRecordDto {
     if (!('id' in value) || value['id'] === undefined) return false;
     if (!('externalId' in value) || value['externalId'] === undefined) return false;
-    if (!('leadId' in value) || value['leadId'] === undefined) return false;
     if (!('occurredAt' in value) || value['occurredAt'] === undefined) return false;
     if (!('dateFrom' in value) || value['dateFrom'] === undefined) return false;
     if (!('dateTo' in value) || value['dateTo'] === undefined) return false;
@@ -109,7 +114,8 @@ export function FunnelAppReportRecordDtoFromJSONTyped(json: any, ignoreDiscrimin
 
         'id': json['id'],
         'externalId': json['external_id'],
-        'leadId': json['lead_id'],
+        'contactId': json['contact_id'] == null ? undefined : json['contact_id'],
+        'channelId': json['channel_id'] == null ? undefined : json['channel_id'],
         'occurredAt': (json['occurred_at'] == null ? null : new Date(json['occurred_at'])),
         'dateFrom': (json['date_from'] == null ? null : new Date(json['date_from'])),
         'dateTo': (json['date_to'] == null ? null : new Date(json['date_to'])),
@@ -131,7 +137,8 @@ export function FunnelAppReportRecordDtoToJSONTyped(value?: FunnelAppReportRecor
 
         'id': value['id'],
         'external_id': value['externalId'],
-        'lead_id': value['leadId'],
+        'contact_id': value['contactId'],
+        'channel_id': value['channelId'],
         'occurred_at': (value['occurredAt'] == null ? null : (value['occurredAt'] as any).toISOString()),
         'date_from': (value['dateFrom'] == null ? null : (value['dateFrom'] as any).toISOString()),
         'date_to': (value['dateTo'] == null ? null : (value['dateTo'] as any).toISOString()),

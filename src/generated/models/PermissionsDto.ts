@@ -120,25 +120,25 @@ export interface PermissionsDto {
      * @type {boolean}
      * @memberof PermissionsDto
      */
-    canViewLeads: boolean;
+    canViewContacts: boolean;
     /**
      * , ,
      * @type {boolean}
      * @memberof PermissionsDto
      */
-    canManageLeads: boolean;
+    canManageContacts: boolean;
     /**
      *
      * @type {boolean}
      * @memberof PermissionsDto
      */
-    canViewLeadVariables: boolean;
+    canViewContactVariables: boolean;
     /**
      *
      * @type {boolean}
      * @memberof PermissionsDto
      */
-    canManageLeadVariables: boolean;
+    canManageContactVariables: boolean;
     /**
      *
      * @type {boolean}
@@ -407,10 +407,10 @@ export function instanceOfPermissionsDto(value: object): value is PermissionsDto
     if (!('canManageDeliveries' in value) || value['canManageDeliveries'] === undefined) return false;
     if (!('canViewSpaces' in value) || value['canViewSpaces'] === undefined) return false;
     if (!('canManageSpaces' in value) || value['canManageSpaces'] === undefined) return false;
-    if (!('canViewLeads' in value) || value['canViewLeads'] === undefined) return false;
-    if (!('canManageLeads' in value) || value['canManageLeads'] === undefined) return false;
-    if (!('canViewLeadVariables' in value) || value['canViewLeadVariables'] === undefined) return false;
-    if (!('canManageLeadVariables' in value) || value['canManageLeadVariables'] === undefined) return false;
+    if (!('canViewContacts' in value) || value['canViewContacts'] === undefined) return false;
+    if (!('canManageContacts' in value) || value['canManageContacts'] === undefined) return false;
+    if (!('canViewContactVariables' in value) || value['canViewContactVariables'] === undefined) return false;
+    if (!('canManageContactVariables' in value) || value['canManageContactVariables'] === undefined) return false;
     if (!('canViewDialogVariables' in value) || value['canViewDialogVariables'] === undefined) return false;
     if (!('canManageDialogVariables' in value) || value['canManageDialogVariables'] === undefined) return false;
     if (!('canViewSegments' in value) || value['canViewSegments'] === undefined) return false;
@@ -481,10 +481,10 @@ export function PermissionsDtoFromJSONTyped(json: any, ignoreDiscriminator: bool
         'canManageDeliveries': json['can_manage_deliveries'],
         'canViewSpaces': json['can_view_spaces'],
         'canManageSpaces': json['can_manage_spaces'],
-        'canViewLeads': json['can_view_leads'],
-        'canManageLeads': json['can_manage_leads'],
-        'canViewLeadVariables': json['can_view_lead_variables'],
-        'canManageLeadVariables': json['can_manage_lead_variables'],
+        'canViewContacts': json['can_view_contacts'],
+        'canManageContacts': json['can_manage_contacts'],
+        'canViewContactVariables': json['can_view_contact_variables'],
+        'canManageContactVariables': json['can_manage_contact_variables'],
         'canViewDialogVariables': json['can_view_dialog_variables'],
         'canManageDialogVariables': json['can_manage_dialog_variables'],
         'canViewSegments': json['can_view_segments'],
@@ -556,10 +556,10 @@ export function PermissionsDtoToJSONTyped(value?: PermissionsDto | null, ignoreD
         'can_manage_deliveries': value['canManageDeliveries'],
         'can_view_spaces': value['canViewSpaces'],
         'can_manage_spaces': value['canManageSpaces'],
-        'can_view_leads': value['canViewLeads'],
-        'can_manage_leads': value['canManageLeads'],
-        'can_view_lead_variables': value['canViewLeadVariables'],
-        'can_manage_lead_variables': value['canManageLeadVariables'],
+        'can_view_contacts': value['canViewContacts'],
+        'can_manage_contacts': value['canManageContacts'],
+        'can_view_contact_variables': value['canViewContactVariables'],
+        'can_manage_contact_variables': value['canManageContactVariables'],
         'can_view_dialog_variables': value['canViewDialogVariables'],
         'can_manage_dialog_variables': value['canManageDialogVariables'],
         'can_view_segments': value['canViewSegments'],

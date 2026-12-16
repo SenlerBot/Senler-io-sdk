@@ -476,7 +476,7 @@ class ChannelsApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * () token . email- token : email credentials reconnect flow.
+     * Senler ID . , . email- .
      *
      */
     async deleteTokensRaw(requestParameters, initOverrides) {
@@ -515,7 +515,7 @@ class ChannelsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.SuccessResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * () token . email- token : email credentials reconnect flow.
+     * Senler ID . , . email- .
      *
      */
     async deleteTokens(requestParameters, initOverrides) {
@@ -932,8 +932,8 @@ class ChannelsApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * is_paused. .
-     * /
+     * , . . channel.is_paused. , .
+     *
      */
     async pauseRaw(requestParameters, initOverrides) {
         if (requestParameters['id'] == null) {
@@ -968,8 +968,8 @@ class ChannelsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.UpdateChannelResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * is_paused. .
-     * /
+     * , . . channel.is_paused. , .
+     *
      */
     async pause(requestParameters, initOverrides) {
         const response = await this.pauseRaw(requestParameters, initOverrides);

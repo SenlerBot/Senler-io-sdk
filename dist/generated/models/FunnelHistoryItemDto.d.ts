@@ -9,7 +9,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { FunnelHistoryLeadDto } from './FunnelHistoryLeadDto';
+import type { FunnelHistoryContactDto } from './FunnelHistoryContactDto';
 /**
  * FunnelHistoryItemDto.
  * @export
@@ -23,17 +23,23 @@ export interface FunnelHistoryItemDto {
      */
     id: string;
     /**
-     * ID ,
+     * , .
      * @type {string}
      * @memberof FunnelHistoryItemDto
      */
-    leadId: string;
+    channelId: string | null;
     /**
-     * ; null,
-     * @type {FunnelHistoryLeadDto}
+     * ,
+     * @type {string}
      * @memberof FunnelHistoryItemDto
      */
-    lead: FunnelHistoryLeadDto | null;
+    contactId?: string;
+    /**
+     * . null
+     * @type {FunnelHistoryContactDto}
+     * @memberof FunnelHistoryItemDto
+     */
+    contact: FunnelHistoryContactDto | null;
     /**
      *
      * @type {Date}

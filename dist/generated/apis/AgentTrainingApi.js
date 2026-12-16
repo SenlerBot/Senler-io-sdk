@@ -147,7 +147,7 @@ class AgentTrainingApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     *
+     * , . ID , .
      *
      */
     async getTrainingStatusRaw(requestParameters, initOverrides) {
@@ -183,7 +183,7 @@ class AgentTrainingApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.TrainingStatusResponseDtoFromJSON)(jsonValue));
     }
     /**
-     *
+     * , . ID , .
      *
      */
     async getTrainingStatus(requestParameters, initOverrides) {
@@ -191,7 +191,7 @@ class AgentTrainingApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     *
+     * , ID . . , API 400.
      *
      */
     async trainingCancelRaw(requestParameters, initOverrides) {
@@ -227,14 +227,14 @@ class AgentTrainingApi extends runtime.BaseAPI {
         return new runtime.VoidApiResponse(response);
     }
     /**
-     *
+     * , ID . . , API 400.
      *
      */
     async trainingCancel(requestParameters, initOverrides) {
         await this.trainingCancelRaw(requestParameters, initOverrides);
     }
     /**
-     * preview , , .
+     * . , , .
      *
      */
     async trainingPreviewRaw(requestParameters, initOverrides) {
@@ -275,7 +275,7 @@ class AgentTrainingApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.TrainingPreviewResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * preview , , .
+     * . , , .
      *
      */
     async trainingPreview(requestParameters, initOverrides) {
@@ -283,7 +283,7 @@ class AgentTrainingApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     *
+     * . . , .
      *
      */
     async trainingStartRaw(requestParameters, initOverrides) {
@@ -324,7 +324,7 @@ class AgentTrainingApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.StartTrainingResponseDtoFromJSON)(jsonValue));
     }
     /**
-     *
+     * . . , .
      *
      */
     async trainingStart(requestParameters, initOverrides) {

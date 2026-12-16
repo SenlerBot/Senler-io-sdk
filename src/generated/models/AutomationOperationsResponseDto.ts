@@ -51,6 +51,18 @@ export interface AutomationOperationsResponseDto {
      * @memberof AutomationOperationsResponseDto
      */
     currentSequence: number;
+    /**
+     * , .
+     * @type {number}
+     * @memberof AutomationOperationsResponseDto
+     */
+    currentRevision: number;
+    /**
+     * .
+     * @type {Date}
+     * @memberof AutomationOperationsResponseDto
+     */
+    automationUpdatedAt: Date;
 }
 
 /**
@@ -61,6 +73,8 @@ export function instanceOfAutomationOperationsResponseDto(value: object): value 
     if (!('lastSequence' in value) || value['lastSequence'] === undefined) return false;
     if (!('snapshotRequired' in value) || value['snapshotRequired'] === undefined) return false;
     if (!('currentSequence' in value) || value['currentSequence'] === undefined) return false;
+    if (!('currentRevision' in value) || value['currentRevision'] === undefined) return false;
+    if (!('automationUpdatedAt' in value) || value['automationUpdatedAt'] === undefined) return false;
     return true;
 }
 
@@ -78,6 +92,8 @@ export function AutomationOperationsResponseDtoFromJSONTyped(json: any, ignoreDi
         'lastSequence': json['last_sequence'],
         'snapshotRequired': json['snapshot_required'],
         'currentSequence': json['current_sequence'],
+        'currentRevision': json['current_revision'],
+        'automationUpdatedAt': (new Date(json['automation_updated_at'])),
     };
 }
 
@@ -96,5 +112,7 @@ export function AutomationOperationsResponseDtoToJSONTyped(value?: AutomationOpe
         'last_sequence': value['lastSequence'],
         'snapshot_required': value['snapshotRequired'],
         'current_sequence': value['currentSequence'],
+        'current_revision': value['currentRevision'],
+        'automation_updated_at': ((value['automationUpdatedAt']).toISOString()),
     };
 }

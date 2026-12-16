@@ -16,7 +16,7 @@
  */
 export interface LandingPreviewVariableDto {
     /**
-     * : project, lead, dialog, lead_data.
+     * : project, contact, dialog, contact_data.
      * @type {string}
      * @memberof LandingPreviewVariableDto
      */
@@ -47,9 +47,9 @@ export interface LandingPreviewVariableDto {
  */
 export declare const LandingPreviewVariableDtoScopeEnum: {
     readonly Project: "project";
-    readonly Lead: "lead";
+    readonly Contact: "contact";
     readonly Dialog: "dialog";
-    readonly LeadData: "lead_data";
+    readonly ContactData: "contact_data";
 };
 export type LandingPreviewVariableDtoScopeEnum = typeof LandingPreviewVariableDtoScopeEnum[keyof typeof LandingPreviewVariableDtoScopeEnum];
 /**

@@ -158,23 +158,23 @@ export declare class MCPServersApi extends runtime.BaseAPI {
      */
     customOauthStart(requestParameters: CustomOauthStartRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StartCustomMcpOAuthResponseDto>;
     /**
-     * .
-     * MCP
+     * , . MCP- .
+     * MCP-
      */
     deleteListsRaw(requestParameters: DeleteListsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
     /**
-     * .
-     * MCP
+     * , . MCP- .
+     * MCP-
      */
     deleteLists(requestParameters: DeleteListsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
     /**
-     * MCP .
-     * MCP
+     * , . MCP- .
+     * MCP-
      */
     deleteListsServersRaw(requestParameters: DeleteListsServersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<McpServerListResponseDto>>;
     /**
-     * MCP .
-     * MCP
+     * , . MCP- .
+     * MCP-
      */
     deleteListsServers(requestParameters: DeleteListsServersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<McpServerListResponseDto>;
     /**

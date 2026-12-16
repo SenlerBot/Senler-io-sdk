@@ -9,6 +9,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import type { BookingExpectedPriceDto } from './BookingExpectedPriceDto';
 /**
  * LandingBookingAppointmentInputDto.
  * @export
@@ -16,17 +17,35 @@
  */
 export interface LandingBookingAppointmentInputDto {
     /**
-     * , . .
-     * @type {Date}
+     *
+     * @type {string}
      * @memberof LandingBookingAppointmentInputDto
      */
-    waitlistConsentStartsAt?: Date;
+    promoCode?: string;
+    /**
+     * . .
+     * @type {Array<BookingExpectedPriceDto>}
+     * @memberof LandingBookingAppointmentInputDto
+     */
+    expectedPrices?: Array<BookingExpectedPriceDto>;
     /**
      * ID
      * @type {string}
      * @memberof LandingBookingAppointmentInputDto
      */
     sessionId?: string;
+    /**
+     * . session_changed.
+     * @type {number}
+     * @memberof LandingBookingAppointmentInputDto
+     */
+    expectedSessionRevision?: number;
+    /**
+     * , . .
+     * @type {Date}
+     * @memberof LandingBookingAppointmentInputDto
+     */
+    waitlistConsentStartsAt?: Date;
     /**
      * ID
      * @type {string}

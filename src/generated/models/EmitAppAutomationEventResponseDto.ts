@@ -44,7 +44,7 @@ export interface EmitAppAutomationEventResponseDto {
      */
     status: EmitAppAutomationEventResponseDtoStatusEnum;
     /**
-     * : deal_dialog, lead_dialog, created_dialog, unresolved.
+     * : deal_dialog, contact_dialog, created_dialog, unresolved.
      * @type {string}
      * @memberof EmitAppAutomationEventResponseDto
      */
@@ -66,7 +66,7 @@ export type EmitAppAutomationEventResponseDtoStatusEnum = typeof EmitAppAutomati
  */
 export const EmitAppAutomationEventResponseDtoRouteEnum = {
     DealDialog: 'deal_dialog',
-    LeadDialog: 'lead_dialog',
+    ContactDialog: 'contact_dialog',
     CreatedDialog: 'created_dialog',
     Unresolved: 'unresolved'
 } as const;

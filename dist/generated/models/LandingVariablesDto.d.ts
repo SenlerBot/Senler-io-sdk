@@ -28,7 +28,7 @@ export interface LandingVariablesDto {
      * @type {{ [key: string]: any; }}
      * @memberof LandingVariablesDto
      */
-    lead: {
+    contact: {
         [key: string]: any;
     };
 }

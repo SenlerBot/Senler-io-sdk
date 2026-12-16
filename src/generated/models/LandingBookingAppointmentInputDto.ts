@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime';
+import type { BookingExpectedPriceDto } from './BookingExpectedPriceDto';
+import {
+    BookingExpectedPriceDtoFromJSON,
+    BookingExpectedPriceDtoFromJSONTyped,
+    BookingExpectedPriceDtoToJSON,
+    BookingExpectedPriceDtoToJSONTyped,
+} from './BookingExpectedPriceDto';
+
 /**
  * LandingBookingAppointmentInputDto.
  * @export
@@ -20,17 +28,35 @@ import { mapValues } from '../runtime';
  */
 export interface LandingBookingAppointmentInputDto {
     /**
-     * , . .
-     * @type {Date}
+     *
+     * @type {string}
      * @memberof LandingBookingAppointmentInputDto
      */
-    waitlistConsentStartsAt?: Date;
+    promoCode?: string;
+    /**
+     * . .
+     * @type {Array<BookingExpectedPriceDto>}
+     * @memberof LandingBookingAppointmentInputDto
+     */
+    expectedPrices?: Array<BookingExpectedPriceDto>;
     /**
      * ID
      * @type {string}
      * @memberof LandingBookingAppointmentInputDto
      */
     sessionId?: string;
+    /**
+     * . session_changed.
+     * @type {number}
+     * @memberof LandingBookingAppointmentInputDto
+     */
+    expectedSessionRevision?: number;
+    /**
+     * , . .
+     * @type {Date}
+     * @memberof LandingBookingAppointmentInputDto
+     */
+    waitlistConsentStartsAt?: Date;
     /**
      * ID
      * @type {string}
@@ -116,8 +142,11 @@ export function LandingBookingAppointmentInputDtoFromJSONTyped(json: any, ignore
     }
     return {
 
-        'waitlistConsentStartsAt': json['waitlist_consent_starts_at'] == null ? undefined : (new Date(json['waitlist_consent_starts_at'])),
+        'promoCode': json['promo_code'] == null ? undefined : json['promo_code'],
+        'expectedPrices': json['expected_prices'] == null ? undefined : ((json['expected_prices'] as Array<any>).map(BookingExpectedPriceDtoFromJSON)),
         'sessionId': json['session_id'] == null ? undefined : json['session_id'],
+        'expectedSessionRevision': json['expected_session_revision'] == null ? undefined : json['expected_session_revision'],
+        'waitlistConsentStartsAt': json['waitlist_consent_starts_at'] == null ? undefined : (new Date(json['waitlist_consent_starts_at'])),
         'serviceId': json['service_id'] == null ? undefined : json['service_id'],
         'specialistId': json['specialist_id'] == null ? undefined : json['specialist_id'],
         'startsAt': json['starts_at'] == null ? undefined : (new Date(json['starts_at'])),
@@ -142,8 +171,11 @@ export function LandingBookingAppointmentInputDtoToJSONTyped(value?: LandingBook
 
     return {
 
-        'waitlist_consent_starts_at': value['waitlistConsentStartsAt'] == null ? undefined : ((value['waitlistConsentStartsAt']).toISOString()),
+        'promo_code': value['promoCode'],
+        'expected_prices': value['expectedPrices'] == null ? undefined : ((value['expectedPrices'] as Array<any>).map(BookingExpectedPriceDtoToJSON)),
         'session_id': value['sessionId'],
+        'expected_session_revision': value['expectedSessionRevision'],
+        'waitlist_consent_starts_at': value['waitlistConsentStartsAt'] == null ? undefined : ((value['waitlistConsentStartsAt']).toISOString()),
         'service_id': value['serviceId'],
         'specialist_id': value['specialistId'],
         'starts_at': value['startsAt'] == null ? undefined : ((value['startsAt']).toISOString()),

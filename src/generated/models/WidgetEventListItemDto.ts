@@ -238,7 +238,7 @@ export type WidgetEventListItemDtoActionTypeEnum = typeof WidgetEventListItemDto
 export const WidgetEventListItemDtoTargetTypeEnum = {
     Message: 'message',
     Interaction: 'interaction',
-    Lead: 'lead',
+    Contact: 'contact',
     Segment: 'segment',
     Dialog: 'dialog',
     Chat: 'chat',

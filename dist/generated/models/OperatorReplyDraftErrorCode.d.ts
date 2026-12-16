@@ -17,6 +17,7 @@ export declare const OperatorReplyDraftErrorCode: {
     readonly DialogsOperatorReplyDraftDialogProjectMissing: "dialogs.operator_reply_draft.dialog_project_missing";
     readonly DialogsOperatorReplyDraftAgentNotAssigned: "dialogs.operator_reply_draft.agent_not_assigned";
     readonly DialogsOperatorReplyDraftModelIdMissing: "dialogs.operator_reply_draft.model_id_missing";
+    readonly AiModelUnavailable: "ai.model_unavailable";
     readonly DialogsOperatorReplyDraftEmptyResponse: "dialogs.operator_reply_draft.empty_response";
     readonly DialogsOperatorReplyDraftSourceEventInvalid: "dialogs.operator_reply_draft.source_event_invalid";
 };

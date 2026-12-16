@@ -10,6 +10,7 @@
  * Do not edit the class manually.
  */
 import type { BookingServiceType } from './BookingServiceType';
+import type { BookingServicePriceDto } from './BookingServicePriceDto';
 /**
  * BookingServiceDto.
  * @export
@@ -28,6 +29,12 @@ export interface BookingServiceDto {
      * @memberof BookingServiceDto
      */
     revision: number;
+    /**
+     *
+     * @type {Array<BookingServicePriceDto>}
+     * @memberof BookingServiceDto
+     */
+    prices?: Array<BookingServicePriceDto>;
     /**
      * , service-photo
      * @type {string}

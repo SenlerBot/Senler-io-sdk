@@ -20,19 +20,19 @@ import { mapValues } from '../runtime';
  */
 export interface DeliveryAudienceRouteDto {
     /**
-     * ID , route
+     * ID
      * @type {string}
      * @memberof DeliveryAudienceRouteDto
      */
-    leadId: string;
+    contactId: string;
     /**
-     * UUID route-
+     * UUID
      * @type {string}
      * @memberof DeliveryAudienceRouteDto
      */
     channelId: string;
     /**
-     * route-
+     *
      * @type {string}
      * @memberof DeliveryAudienceRouteDto
      */
@@ -69,7 +69,7 @@ export type DeliveryAudienceRouteDtoChannelTypeEnum = typeof DeliveryAudienceRou
  * Check if a given object implements the DeliveryAudienceRouteDto interface.
  */
 export function instanceOfDeliveryAudienceRouteDto(value: object): value is DeliveryAudienceRouteDto {
-    if (!('leadId' in value) || value['leadId'] === undefined) return false;
+    if (!('contactId' in value) || value['contactId'] === undefined) return false;
     if (!('channelId' in value) || value['channelId'] === undefined) return false;
     if (!('channelType' in value) || value['channelType'] === undefined) return false;
     if (!('externalUserId' in value) || value['externalUserId'] === undefined) return false;
@@ -86,7 +86,7 @@ export function DeliveryAudienceRouteDtoFromJSONTyped(json: any, ignoreDiscrimin
     }
     return {
 
-        'leadId': json['lead_id'],
+        'contactId': json['contact_id'],
         'channelId': json['channel_id'],
         'channelType': json['channel_type'],
         'externalUserId': json['external_user_id'],
@@ -104,7 +104,7 @@ export function DeliveryAudienceRouteDtoToJSONTyped(value?: DeliveryAudienceRout
 
     return {
 
-        'lead_id': value['leadId'],
+        'contact_id': value['contactId'],
         'channel_id': value['channelId'],
         'channel_type': value['channelType'],
         'external_user_id': value['externalUserId'],

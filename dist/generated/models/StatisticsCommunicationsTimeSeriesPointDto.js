@@ -26,7 +26,7 @@ function instanceOfStatisticsCommunicationsTimeSeriesPointDto(value) {
         return false;
     if (!('messagesTotal' in value) || value['messagesTotal'] === undefined)
         return false;
-    if (!('leadMessages' in value) || value['leadMessages'] === undefined)
+    if (!('contactMessages' in value) || value['contactMessages'] === undefined)
         return false;
     if (!('aiMessages' in value) || value['aiMessages'] === undefined)
         return false;
@@ -46,7 +46,7 @@ function StatisticsCommunicationsTimeSeriesPointDtoFromJSONTyped(json, ignoreDis
     return {
         'timestamp': (new Date(json['timestamp'])),
         'messagesTotal': json['messages_total'],
-        'leadMessages': json['lead_messages'],
+        'contactMessages': json['contact_messages'],
         'aiMessages': json['ai_messages'],
         'operatorMessages': json['operator_messages'],
         'newDialogs': json['new_dialogs'],
@@ -62,7 +62,7 @@ function StatisticsCommunicationsTimeSeriesPointDtoToJSONTyped(value, ignoreDisc
     return {
         'timestamp': ((value['timestamp']).toISOString()),
         'messages_total': value['messagesTotal'],
-        'lead_messages': value['leadMessages'],
+        'contact_messages': value['contactMessages'],
         'ai_messages': value['aiMessages'],
         'operator_messages': value['operatorMessages'],
         'new_dialogs': value['newDialogs'],

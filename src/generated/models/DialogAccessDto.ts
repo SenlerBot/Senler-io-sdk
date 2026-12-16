@@ -30,7 +30,7 @@ export interface DialogAccessDto {
      * @type {boolean}
      * @memberof DialogAccessDto
      */
-    canManageLeads: boolean;
+    canManageContacts: boolean;
     /**
      *
      * @type {boolean}
@@ -74,7 +74,7 @@ export interface DialogAccessDto {
  */
 export function instanceOfDialogAccessDto(value: object): value is DialogAccessDto {
     if (!('canManageDialogs' in value) || value['canManageDialogs'] === undefined) return false;
-    if (!('canManageLeads' in value) || value['canManageLeads'] === undefined) return false;
+    if (!('canManageContacts' in value) || value['canManageContacts'] === undefined) return false;
     if (!('canMarkRead' in value) || value['canMarkRead'] === undefined) return false;
     if (!('canViewAgents' in value) || value['canViewAgents'] === undefined) return false;
     if (!('canViewDialogVariables' in value) || value['canViewDialogVariables'] === undefined) return false;
@@ -95,7 +95,7 @@ export function DialogAccessDtoFromJSONTyped(json: any, ignoreDiscriminator: boo
     return {
 
         'canManageDialogs': json['can_manage_dialogs'],
-        'canManageLeads': json['can_manage_leads'],
+        'canManageContacts': json['can_manage_contacts'],
         'canMarkRead': json['can_mark_read'],
         'canViewAgents': json['can_view_agents'],
         'canViewDialogVariables': json['can_view_dialog_variables'],
@@ -117,7 +117,7 @@ export function DialogAccessDtoToJSONTyped(value?: DialogAccessDto | null, ignor
     return {
 
         'can_manage_dialogs': value['canManageDialogs'],
-        'can_manage_leads': value['canManageLeads'],
+        'can_manage_contacts': value['canManageContacts'],
         'can_mark_read': value['canMarkRead'],
         'can_view_agents': value['canViewAgents'],
         'can_view_dialog_variables': value['canViewDialogVariables'],

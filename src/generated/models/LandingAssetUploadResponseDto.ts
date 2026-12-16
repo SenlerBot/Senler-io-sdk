@@ -20,7 +20,7 @@ import { mapValues } from '../runtime';
  */
 export interface LandingAssetUploadResponseDto {
     /**
-     * URL S3-. .
+     * URL S3-. PDF.
      * @type {string}
      * @memberof LandingAssetUploadResponseDto
      */

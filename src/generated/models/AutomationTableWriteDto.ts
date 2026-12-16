@@ -80,7 +80,7 @@ export type AutomationTableWriteDtoValueSourceEnum = typeof AutomationTableWrite
  */
 export const AutomationTableWriteDtoVariableScopeEnum = {
     Run: 'run',
-    Lead: 'lead',
+    Contact: 'contact',
     Dialog: 'dialog',
     Project: 'project'
 } as const;

@@ -54,7 +54,7 @@ const index_1 = require("../models/index");
  */
 class LandingPlatformSettingsApi extends runtime.BaseAPI {
     /**
-     * .
+     * Telegram .
      * Telegram
      */
     async deleteTelegramMenuButtonRaw(requestParameters, initOverrides) {
@@ -90,7 +90,7 @@ class LandingPlatformSettingsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingTelegramMenuButtonResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * .
+     * Telegram .
      * Telegram
      */
     async deleteTelegramMenuButton(requestParameters, initOverrides) {
@@ -484,7 +484,7 @@ class LandingPlatformSettingsApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * Telegram- .
+     * Telegram , .
      * Telegram-
      */
     async telegramMenuButtonCheckRaw(requestParameters, initOverrides) {
@@ -528,7 +528,7 @@ class LandingPlatformSettingsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingTelegramMenuButtonResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * Telegram- .
+     * Telegram , .
      * Telegram-
      */
     async telegramMenuButtonCheck(requestParameters, initOverrides) {
@@ -641,7 +641,7 @@ class LandingPlatformSettingsApi extends runtime.BaseAPI {
     }
     /**
      * .
-     *
+     * Telegram-
      */
     async updateTelegramMenuButtonBannerGridRaw(requestParameters, initOverrides) {
         if (requestParameters['channelId'] == null) {
@@ -682,7 +682,7 @@ class LandingPlatformSettingsApi extends runtime.BaseAPI {
     }
     /**
      * .
-     *
+     * Telegram-
      */
     async updateTelegramMenuButtonBannerGrid(requestParameters, initOverrides) {
         const response = await this.updateTelegramMenuButtonBannerGridRaw(requestParameters, initOverrides);
@@ -690,7 +690,7 @@ class LandingPlatformSettingsApi extends runtime.BaseAPI {
     }
     /**
      * .
-     *
+     * Telegram-
      */
     async updateTelegramMenuButtonIconListRaw(requestParameters, initOverrides) {
         if (requestParameters['channelId'] == null) {
@@ -731,15 +731,15 @@ class LandingPlatformSettingsApi extends runtime.BaseAPI {
     }
     /**
      * .
-     *
+     * Telegram-
      */
     async updateTelegramMenuButtonIconList(requestParameters, initOverrides) {
         const response = await this.updateTelegramMenuButtonIconListRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * .
-     *
+     * Telegram-. .
+     * Telegram-
      */
     async updateTelegramMenuButtonLandingRaw(requestParameters, initOverrides) {
         if (requestParameters['channelId'] == null) {
@@ -782,8 +782,8 @@ class LandingPlatformSettingsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingTelegramMenuButtonResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * .
-     *
+     * Telegram-. .
+     * Telegram-
      */
     async updateTelegramMenuButtonLanding(requestParameters, initOverrides) {
         const response = await this.updateTelegramMenuButtonLandingRaw(requestParameters, initOverrides);
@@ -791,7 +791,7 @@ class LandingPlatformSettingsApi extends runtime.BaseAPI {
     }
     /**
      * .
-     *
+     * Telegram-
      */
     async updateTelegramMenuButtonListRaw(requestParameters, initOverrides) {
         if (requestParameters['channelId'] == null) {
@@ -832,7 +832,7 @@ class LandingPlatformSettingsApi extends runtime.BaseAPI {
     }
     /**
      * .
-     *
+     * Telegram-
      */
     async updateTelegramMenuButtonList(requestParameters, initOverrides) {
         const response = await this.updateTelegramMenuButtonListRaw(requestParameters, initOverrides);

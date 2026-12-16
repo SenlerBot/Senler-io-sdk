@@ -40,6 +40,20 @@ import {
     ChannelsTreeRefreshPayloadDtoFromJSONTyped,
     ChannelsTreeRefreshPayloadDtoToJSON,
 } from './ChannelsTreeRefreshPayloadDto';
+import type { ContactsRefreshPayloadDto } from './ContactsRefreshPayloadDto';
+import {
+    instanceOfContactsRefreshPayloadDto,
+    ContactsRefreshPayloadDtoFromJSON,
+    ContactsRefreshPayloadDtoFromJSONTyped,
+    ContactsRefreshPayloadDtoToJSON,
+} from './ContactsRefreshPayloadDto';
+import type { ContactsSegmentOperationPayloadDto } from './ContactsSegmentOperationPayloadDto';
+import {
+    instanceOfContactsSegmentOperationPayloadDto,
+    ContactsSegmentOperationPayloadDtoFromJSON,
+    ContactsSegmentOperationPayloadDtoFromJSONTyped,
+    ContactsSegmentOperationPayloadDtoToJSON,
+} from './ContactsSegmentOperationPayloadDto';
 import type { DeliverySendPayloadDto } from './DeliverySendPayloadDto';
 import {
     instanceOfDeliverySendPayloadDto,
@@ -54,34 +68,20 @@ import {
     DialogBulkProcessPayloadDtoFromJSONTyped,
     DialogBulkProcessPayloadDtoToJSON,
 } from './DialogBulkProcessPayloadDto';
-import type { ExportLeadsPayloadDto } from './ExportLeadsPayloadDto';
+import type { ExportContactsPayloadDto } from './ExportContactsPayloadDto';
 import {
-    instanceOfExportLeadsPayloadDto,
-    ExportLeadsPayloadDtoFromJSON,
-    ExportLeadsPayloadDtoFromJSONTyped,
-    ExportLeadsPayloadDtoToJSON,
-} from './ExportLeadsPayloadDto';
-import type { ImportLeadsPayloadDto } from './ImportLeadsPayloadDto';
+    instanceOfExportContactsPayloadDto,
+    ExportContactsPayloadDtoFromJSON,
+    ExportContactsPayloadDtoFromJSONTyped,
+    ExportContactsPayloadDtoToJSON,
+} from './ExportContactsPayloadDto';
+import type { ImportContactsPayloadDto } from './ImportContactsPayloadDto';
 import {
-    instanceOfImportLeadsPayloadDto,
-    ImportLeadsPayloadDtoFromJSON,
-    ImportLeadsPayloadDtoFromJSONTyped,
-    ImportLeadsPayloadDtoToJSON,
-} from './ImportLeadsPayloadDto';
-import type { LeadsRefreshPayloadDto } from './LeadsRefreshPayloadDto';
-import {
-    instanceOfLeadsRefreshPayloadDto,
-    LeadsRefreshPayloadDtoFromJSON,
-    LeadsRefreshPayloadDtoFromJSONTyped,
-    LeadsRefreshPayloadDtoToJSON,
-} from './LeadsRefreshPayloadDto';
-import type { LeadsSegmentOperationPayloadDto } from './LeadsSegmentOperationPayloadDto';
-import {
-    instanceOfLeadsSegmentOperationPayloadDto,
-    LeadsSegmentOperationPayloadDtoFromJSON,
-    LeadsSegmentOperationPayloadDtoFromJSONTyped,
-    LeadsSegmentOperationPayloadDtoToJSON,
-} from './LeadsSegmentOperationPayloadDto';
+    instanceOfImportContactsPayloadDto,
+    ImportContactsPayloadDtoFromJSON,
+    ImportContactsPayloadDtoFromJSONTyped,
+    ImportContactsPayloadDtoToJSON,
+} from './ImportContactsPayloadDto';
 import type { ResourcePackageImportPayloadDto } from './ResourcePackageImportPayloadDto';
 import {
     instanceOfResourcePackageImportPayloadDto,
@@ -95,7 +95,7 @@ import {
  *
  * @export
  */
-export type ProcessResponseDtoPayload = ChannelMigrationPayloadDto | ChannelSpacesRefreshPayloadDto | ChannelWebhooksRefreshPayloadDto | ChannelsTreeRefreshPayloadDto | DeliverySendPayloadDto | DialogBulkProcessPayloadDto | ExportLeadsPayloadDto | ImportLeadsPayloadDto | LeadsRefreshPayloadDto | LeadsSegmentOperationPayloadDto | ResourcePackageImportPayloadDto;
+export type ProcessResponseDtoPayload = ChannelMigrationPayloadDto | ChannelSpacesRefreshPayloadDto | ChannelWebhooksRefreshPayloadDto | ChannelsTreeRefreshPayloadDto | ContactsRefreshPayloadDto | ContactsSegmentOperationPayloadDto | DeliverySendPayloadDto | DialogBulkProcessPayloadDto | ExportContactsPayloadDto | ImportContactsPayloadDto | ResourcePackageImportPayloadDto;
 
 export function ProcessResponseDtoPayloadFromJSON(json: any): ProcessResponseDtoPayload {
     return ProcessResponseDtoPayloadFromJSONTyped(json, false);
@@ -117,23 +117,23 @@ export function ProcessResponseDtoPayloadFromJSONTyped(json: any, ignoreDiscrimi
     if (instanceOfChannelsTreeRefreshPayloadDto(json)) {
         return ChannelsTreeRefreshPayloadDtoFromJSONTyped(json, true);
     }
+    if (instanceOfContactsRefreshPayloadDto(json)) {
+        return ContactsRefreshPayloadDtoFromJSONTyped(json, true);
+    }
+    if (instanceOfContactsSegmentOperationPayloadDto(json)) {
+        return ContactsSegmentOperationPayloadDtoFromJSONTyped(json, true);
+    }
     if (instanceOfDeliverySendPayloadDto(json)) {
         return DeliverySendPayloadDtoFromJSONTyped(json, true);
     }
     if (instanceOfDialogBulkProcessPayloadDto(json)) {
         return DialogBulkProcessPayloadDtoFromJSONTyped(json, true);
     }
-    if (instanceOfExportLeadsPayloadDto(json)) {
-        return ExportLeadsPayloadDtoFromJSONTyped(json, true);
+    if (instanceOfExportContactsPayloadDto(json)) {
+        return ExportContactsPayloadDtoFromJSONTyped(json, true);
     }
-    if (instanceOfImportLeadsPayloadDto(json)) {
-        return ImportLeadsPayloadDtoFromJSONTyped(json, true);
-    }
-    if (instanceOfLeadsRefreshPayloadDto(json)) {
-        return LeadsRefreshPayloadDtoFromJSONTyped(json, true);
-    }
-    if (instanceOfLeadsSegmentOperationPayloadDto(json)) {
-        return LeadsSegmentOperationPayloadDtoFromJSONTyped(json, true);
+    if (instanceOfImportContactsPayloadDto(json)) {
+        return ImportContactsPayloadDtoFromJSONTyped(json, true);
     }
     if (instanceOfResourcePackageImportPayloadDto(json)) {
         return ResourcePackageImportPayloadDtoFromJSONTyped(json, true);
@@ -163,23 +163,23 @@ export function ProcessResponseDtoPayloadToJSONTyped(value?: ProcessResponseDtoP
     if (instanceOfChannelsTreeRefreshPayloadDto(value)) {
         return ChannelsTreeRefreshPayloadDtoToJSON(value as ChannelsTreeRefreshPayloadDto);
     }
+    if (instanceOfContactsRefreshPayloadDto(value)) {
+        return ContactsRefreshPayloadDtoToJSON(value as ContactsRefreshPayloadDto);
+    }
+    if (instanceOfContactsSegmentOperationPayloadDto(value)) {
+        return ContactsSegmentOperationPayloadDtoToJSON(value as ContactsSegmentOperationPayloadDto);
+    }
     if (instanceOfDeliverySendPayloadDto(value)) {
         return DeliverySendPayloadDtoToJSON(value as DeliverySendPayloadDto);
     }
     if (instanceOfDialogBulkProcessPayloadDto(value)) {
         return DialogBulkProcessPayloadDtoToJSON(value as DialogBulkProcessPayloadDto);
     }
-    if (instanceOfExportLeadsPayloadDto(value)) {
-        return ExportLeadsPayloadDtoToJSON(value as ExportLeadsPayloadDto);
+    if (instanceOfExportContactsPayloadDto(value)) {
+        return ExportContactsPayloadDtoToJSON(value as ExportContactsPayloadDto);
     }
-    if (instanceOfImportLeadsPayloadDto(value)) {
-        return ImportLeadsPayloadDtoToJSON(value as ImportLeadsPayloadDto);
-    }
-    if (instanceOfLeadsRefreshPayloadDto(value)) {
-        return LeadsRefreshPayloadDtoToJSON(value as LeadsRefreshPayloadDto);
-    }
-    if (instanceOfLeadsSegmentOperationPayloadDto(value)) {
-        return LeadsSegmentOperationPayloadDtoToJSON(value as LeadsSegmentOperationPayloadDto);
+    if (instanceOfImportContactsPayloadDto(value)) {
+        return ImportContactsPayloadDtoToJSON(value as ImportContactsPayloadDto);
     }
     if (instanceOfResourcePackageImportPayloadDto(value)) {
         return ResourcePackageImportPayloadDtoToJSON(value as ResourcePackageImportPayloadDto);

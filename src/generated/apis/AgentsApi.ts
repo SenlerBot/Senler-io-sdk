@@ -567,7 +567,7 @@ export class AgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
+     * , .
      *
      */
     async deleteAgentsDraftRaw(requestParameters: DeleteAgentsDraftRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
@@ -615,7 +615,7 @@ export class AgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
+     * , .
      *
      */
     async deleteAgentsDraft(requestParameters: DeleteAgentsDraftRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {

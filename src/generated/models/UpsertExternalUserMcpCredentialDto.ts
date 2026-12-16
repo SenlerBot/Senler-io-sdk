@@ -52,11 +52,11 @@ export interface UpsertExternalUserMcpCredentialDto {
      */
     mcpServerId: string;
     /**
-     * ID . , .
+     * ID , 24 . channel_id, .
      * @type {string}
      * @memberof UpsertExternalUserMcpCredentialDto
      */
-    leadId?: string;
+    contactId?: string;
     /**
      * MCP
      * @type {string}
@@ -146,7 +146,7 @@ export function UpsertExternalUserMcpCredentialDtoFromJSONTyped(json: any, ignor
         'channelId': json['channel_id'],
         'externalUserId': json['external_user_id'],
         'mcpServerId': json['mcp_server_id'],
-        'leadId': json['lead_id'] == null ? undefined : json['lead_id'],
+        'contactId': json['contact_id'] == null ? undefined : json['contact_id'],
         'credentialType': json['credential_type'],
         'secretPayload': json['secret_payload'],
         'sourceSessionId': json['source_session_id'] == null ? undefined : json['source_session_id'],
@@ -171,7 +171,7 @@ export function UpsertExternalUserMcpCredentialDtoToJSONTyped(value?: UpsertExte
         'channel_id': value['channelId'],
         'external_user_id': value['externalUserId'],
         'mcp_server_id': value['mcpServerId'],
-        'lead_id': value['leadId'],
+        'contact_id': value['contactId'],
         'credential_type': value['credentialType'],
         'secret_payload': value['secretPayload'],
         'source_session_id': value['sourceSessionId'],

@@ -11,11 +11,13 @@
  */
 import type { BookingScheduleInputDto } from './BookingScheduleInputDto';
 import type { BookingResourceInputDto } from './BookingResourceInputDto';
+import type { BookingPositionInputDto } from './BookingPositionInputDto';
 import type { BookingSettingsInputDto } from './BookingSettingsInputDto';
 import type { BookingCatalogDeleteDto } from './BookingCatalogDeleteDto';
 import type { BookingCreateVisitDto } from './BookingCreateVisitDto';
 import type { BookingSessionInputDto } from './BookingSessionInputDto';
 import type { BookingChangeAppointmentDto } from './BookingChangeAppointmentDto';
+import type { BookingPriceChangeDto } from './BookingPriceChangeDto';
 import type { BookingExceptionInputDto } from './BookingExceptionInputDto';
 import type { BookingCreateAppointmentDto } from './BookingCreateAppointmentDto';
 import type { BookingCategoryInputDto } from './BookingCategoryInputDto';
@@ -29,6 +31,12 @@ import type { BookingServiceInputDto } from './BookingServiceInputDto';
  * @interface BookingCommandDto
  */
 export interface BookingCommandDto {
+    /**
+     *
+     * @type {BookingPriceChangeDto}
+     * @memberof BookingCommandDto
+     */
+    pricing?: BookingPriceChangeDto;
     /**
      *
      * @type {BookingCreateVisitDto}
@@ -65,6 +73,12 @@ export interface BookingCommandDto {
      * @memberof BookingCommandDto
      */
     category?: BookingCategoryInputDto;
+    /**
+     *
+     * @type {BookingPositionInputDto}
+     * @memberof BookingCommandDto
+     */
+    position?: BookingPositionInputDto;
     /**
      *
      * @type {BookingSpecialistInputDto}

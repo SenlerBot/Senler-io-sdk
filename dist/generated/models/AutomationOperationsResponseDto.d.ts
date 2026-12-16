@@ -40,6 +40,18 @@ export interface AutomationOperationsResponseDto {
      * @memberof AutomationOperationsResponseDto
      */
     currentSequence: number;
+    /**
+     * , .
+     * @type {number}
+     * @memberof AutomationOperationsResponseDto
+     */
+    currentRevision: number;
+    /**
+     * .
+     * @type {Date}
+     * @memberof AutomationOperationsResponseDto
+     */
+    automationUpdatedAt: Date;
 }
 /**
  * Check if a given object implements the AutomationOperationsResponseDto interface.

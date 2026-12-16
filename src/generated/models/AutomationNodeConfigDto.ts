@@ -20,13 +20,6 @@ import {
     AutomationCallResultDtoToJSON,
     AutomationCallResultDtoToJSONTyped,
 } from './AutomationCallResultDto';
-import type { AutomationBookingLeadFilter } from './AutomationBookingLeadFilter';
-import {
-    AutomationBookingLeadFilterFromJSON,
-    AutomationBookingLeadFilterFromJSONTyped,
-    AutomationBookingLeadFilterToJSON,
-    AutomationBookingLeadFilterToJSONTyped,
-} from './AutomationBookingLeadFilter';
 import type { AutomationHttpConfigDto } from './AutomationHttpConfigDto';
 import {
     AutomationHttpConfigDtoFromJSON,
@@ -34,20 +27,6 @@ import {
     AutomationHttpConfigDtoToJSON,
     AutomationHttpConfigDtoToJSONTyped,
 } from './AutomationHttpConfigDto';
-import type { AutomationLeadContactDto } from './AutomationLeadContactDto';
-import {
-    AutomationLeadContactDtoFromJSON,
-    AutomationLeadContactDtoFromJSONTyped,
-    AutomationLeadContactDtoToJSON,
-    AutomationLeadContactDtoToJSONTyped,
-} from './AutomationLeadContactDto';
-import type { AutomationMessageAttachmentDto } from './AutomationMessageAttachmentDto';
-import {
-    AutomationMessageAttachmentDtoFromJSON,
-    AutomationMessageAttachmentDtoFromJSONTyped,
-    AutomationMessageAttachmentDtoToJSON,
-    AutomationMessageAttachmentDtoToJSONTyped,
-} from './AutomationMessageAttachmentDto';
 import type { AutomationAgentBranchDto } from './AutomationAgentBranchDto';
 import {
     AutomationAgentBranchDtoFromJSON,
@@ -69,13 +48,13 @@ import {
     AutomationRunVariableBindingDtoToJSON,
     AutomationRunVariableBindingDtoToJSONTyped,
 } from './AutomationRunVariableBindingDto';
-import type { AutomationAppStepBranchSnapshotDto } from './AutomationAppStepBranchSnapshotDto';
+import type { AutomationCallEntryDto } from './AutomationCallEntryDto';
 import {
-    AutomationAppStepBranchSnapshotDtoFromJSON,
-    AutomationAppStepBranchSnapshotDtoFromJSONTyped,
-    AutomationAppStepBranchSnapshotDtoToJSON,
-    AutomationAppStepBranchSnapshotDtoToJSONTyped,
-} from './AutomationAppStepBranchSnapshotDto';
+    AutomationCallEntryDtoFromJSON,
+    AutomationCallEntryDtoFromJSONTyped,
+    AutomationCallEntryDtoToJSON,
+    AutomationCallEntryDtoToJSONTyped,
+} from './AutomationCallEntryDto';
 import type { AutomationAppStepFieldSnapshotDto } from './AutomationAppStepFieldSnapshotDto';
 import {
     AutomationAppStepFieldSnapshotDtoFromJSON,
@@ -83,13 +62,6 @@ import {
     AutomationAppStepFieldSnapshotDtoToJSON,
     AutomationAppStepFieldSnapshotDtoToJSONTyped,
 } from './AutomationAppStepFieldSnapshotDto';
-import type { AutomationMessageButtonDto } from './AutomationMessageButtonDto';
-import {
-    AutomationMessageButtonDtoFromJSON,
-    AutomationMessageButtonDtoFromJSONTyped,
-    AutomationMessageButtonDtoToJSON,
-    AutomationMessageButtonDtoToJSONTyped,
-} from './AutomationMessageButtonDto';
 import type { AutomationTableResultFieldDto } from './AutomationTableResultFieldDto';
 import {
     AutomationTableResultFieldDtoFromJSON,
@@ -111,13 +83,20 @@ import {
     AutomationVariableConversionDtoToJSON,
     AutomationVariableConversionDtoToJSONTyped,
 } from './AutomationVariableConversionDto';
-import type { AutomationPaymentSourceDto } from './AutomationPaymentSourceDto';
+import type { AutomationVkGalleryCardDto } from './AutomationVkGalleryCardDto';
 import {
-    AutomationPaymentSourceDtoFromJSON,
-    AutomationPaymentSourceDtoFromJSONTyped,
-    AutomationPaymentSourceDtoToJSON,
-    AutomationPaymentSourceDtoToJSONTyped,
-} from './AutomationPaymentSourceDto';
+    AutomationVkGalleryCardDtoFromJSON,
+    AutomationVkGalleryCardDtoFromJSONTyped,
+    AutomationVkGalleryCardDtoToJSON,
+    AutomationVkGalleryCardDtoToJSONTyped,
+} from './AutomationVkGalleryCardDto';
+import type { AutomationBookingContactFilter } from './AutomationBookingContactFilter';
+import {
+    AutomationBookingContactFilterFromJSON,
+    AutomationBookingContactFilterFromJSONTyped,
+    AutomationBookingContactFilterToJSON,
+    AutomationBookingContactFilterToJSONTyped,
+} from './AutomationBookingContactFilter';
 import type { AutomationPollOptionDto } from './AutomationPollOptionDto';
 import {
     AutomationPollOptionDtoFromJSON,
@@ -125,6 +104,13 @@ import {
     AutomationPollOptionDtoToJSON,
     AutomationPollOptionDtoToJSONTyped,
 } from './AutomationPollOptionDto';
+import type { AutomationMessageContactDto } from './AutomationMessageContactDto';
+import {
+    AutomationMessageContactDtoFromJSON,
+    AutomationMessageContactDtoFromJSONTyped,
+    AutomationMessageContactDtoToJSON,
+    AutomationMessageContactDtoToJSONTyped,
+} from './AutomationMessageContactDto';
 import type { AutomationVariableDestinationDto } from './AutomationVariableDestinationDto';
 import {
     AutomationVariableDestinationDtoFromJSON,
@@ -139,13 +125,6 @@ import {
     AutomationTableWriteDtoToJSON,
     AutomationTableWriteDtoToJSONTyped,
 } from './AutomationTableWriteDto';
-import type { AutomationGroupedConditionDto } from './AutomationGroupedConditionDto';
-import {
-    AutomationGroupedConditionDtoFromJSON,
-    AutomationGroupedConditionDtoFromJSONTyped,
-    AutomationGroupedConditionDtoToJSON,
-    AutomationGroupedConditionDtoToJSONTyped,
-} from './AutomationGroupedConditionDto';
 import type { AutomationTelegramWidgetConfigDto } from './AutomationTelegramWidgetConfigDto';
 import {
     AutomationTelegramWidgetConfigDtoFromJSON,
@@ -153,13 +132,6 @@ import {
     AutomationTelegramWidgetConfigDtoToJSON,
     AutomationTelegramWidgetConfigDtoToJSONTyped,
 } from './AutomationTelegramWidgetConfigDto';
-import type { AutomationTableFilterDto } from './AutomationTableFilterDto';
-import {
-    AutomationTableFilterDtoFromJSON,
-    AutomationTableFilterDtoFromJSONTyped,
-    AutomationTableFilterDtoToJSON,
-    AutomationTableFilterDtoToJSONTyped,
-} from './AutomationTableFilterDto';
 import type { AutomationBookingInputsDto } from './AutomationBookingInputsDto';
 import {
     AutomationBookingInputsDtoFromJSON,
@@ -174,6 +146,48 @@ import {
     AutomationBookingOperationToJSON,
     AutomationBookingOperationToJSONTyped,
 } from './AutomationBookingOperation';
+import type { AutomationMessageAttachmentDto } from './AutomationMessageAttachmentDto';
+import {
+    AutomationMessageAttachmentDtoFromJSON,
+    AutomationMessageAttachmentDtoFromJSONTyped,
+    AutomationMessageAttachmentDtoToJSON,
+    AutomationMessageAttachmentDtoToJSONTyped,
+} from './AutomationMessageAttachmentDto';
+import type { AutomationAppStepBranchSnapshotDto } from './AutomationAppStepBranchSnapshotDto';
+import {
+    AutomationAppStepBranchSnapshotDtoFromJSON,
+    AutomationAppStepBranchSnapshotDtoFromJSONTyped,
+    AutomationAppStepBranchSnapshotDtoToJSON,
+    AutomationAppStepBranchSnapshotDtoToJSONTyped,
+} from './AutomationAppStepBranchSnapshotDto';
+import type { AutomationMessageButtonDto } from './AutomationMessageButtonDto';
+import {
+    AutomationMessageButtonDtoFromJSON,
+    AutomationMessageButtonDtoFromJSONTyped,
+    AutomationMessageButtonDtoToJSON,
+    AutomationMessageButtonDtoToJSONTyped,
+} from './AutomationMessageButtonDto';
+import type { AutomationPaymentSourceDto } from './AutomationPaymentSourceDto';
+import {
+    AutomationPaymentSourceDtoFromJSON,
+    AutomationPaymentSourceDtoFromJSONTyped,
+    AutomationPaymentSourceDtoToJSON,
+    AutomationPaymentSourceDtoToJSONTyped,
+} from './AutomationPaymentSourceDto';
+import type { AutomationGroupedConditionDto } from './AutomationGroupedConditionDto';
+import {
+    AutomationGroupedConditionDtoFromJSON,
+    AutomationGroupedConditionDtoFromJSONTyped,
+    AutomationGroupedConditionDtoToJSON,
+    AutomationGroupedConditionDtoToJSONTyped,
+} from './AutomationGroupedConditionDto';
+import type { AutomationTableFilterDto } from './AutomationTableFilterDto';
+import {
+    AutomationTableFilterDtoFromJSON,
+    AutomationTableFilterDtoFromJSONTyped,
+    AutomationTableFilterDtoToJSON,
+    AutomationTableFilterDtoToJSONTyped,
+} from './AutomationTableFilterDto';
 import type { AutomationCallParameterDto } from './AutomationCallParameterDto';
 import {
     AutomationCallParameterDtoFromJSON,
@@ -189,11 +203,65 @@ import {
  */
 export interface AutomationNodeConfigDto {
     /**
+     * . ID . .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    targetContactId?: string;
+    /**
+     * ID .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    targetContactVariableScope?: AutomationNodeConfigDtoTargetContactVariableScopeEnum;
+    /**
+     * ID . .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    targetContactVariableName?: string;
+    /**
+     * . ID . .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    targetDialogId?: string;
+    /**
+     * ID .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    targetDialogVariableScope?: AutomationNodeConfigDtoTargetDialogVariableScopeEnum;
+    /**
+     * ID . .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    targetDialogVariableName?: string;
+    /**
+     * UUID .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    contactChannelVariableScope?: AutomationNodeConfigDtoContactChannelVariableScopeEnum;
+    /**
+     * UUID . .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    contactChannelVariableName?: string;
+    /**
      * Mongo ID .
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     segmentId?: string;
+    /**
+     * segment_id , .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    segmentMode?: AutomationNodeConfigDtoSegmentModeEnum;
     /**
      * .
      * @type {string}
@@ -212,6 +280,12 @@ export interface AutomationNodeConfigDto {
      * @memberof AutomationNodeConfigDto
      */
     targetAutomationId?: string;
+    /**
+     * target_automation_id . .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    automationMode?: AutomationNodeConfigDtoAutomationModeEnum;
     /**
      * UUID .
      * @type {string}
@@ -248,6 +322,24 @@ export interface AutomationNodeConfigDto {
      * @memberof AutomationNodeConfigDto
      */
     channelTypes?: Array<AutomationNodeConfigDtoChannelTypesEnum>;
+    /**
+     * , .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    contactChannelState?: AutomationNodeConfigDtoContactChannelStateEnum;
+    /**
+     * , , . .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    membershipSpaceId?: string;
+    /**
+     * .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    contactChannelId?: string;
     /**
      * UUID .
      * @type {string}
@@ -399,7 +491,7 @@ export interface AutomationNodeConfigDto {
      */
     variableValueType?: AutomationNodeConfigDtoVariableValueTypeEnum;
     /**
-     * . convert , {{project.catalog}}. (mixed type)
+     * . matches_format number, phone, email, url, date time. convert , {{project.catalog}}. (mixed type)
      * @type {{ [key: string]: any; }}
      * @memberof AutomationNodeConfigDto
      */
@@ -416,6 +508,78 @@ export interface AutomationNodeConfigDto {
      * @memberof AutomationNodeConfigDto
      */
     variableDurationUnit?: AutomationNodeConfigDtoVariableDurationUnitEnum;
+    /**
+     * . true . .
+     * @type {boolean}
+     * @memberof AutomationNodeConfigDto
+     */
+    targetCurrentContact?: boolean;
+    /**
+     * .
+     * @type {boolean}
+     * @memberof AutomationNodeConfigDto
+     */
+    contactCurrentChannel?: boolean;
+    /**
+     * , .
+     * @type {number}
+     * @memberof AutomationNodeConfigDto
+     */
+    replyTimeoutSeconds?: number;
+    /**
+     * .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    requestButtonText?: string;
+    /**
+     * .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    resultVariableScope?: AutomationNodeConfigDtoResultVariableScopeEnum;
+    /**
+     * .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    phoneVariableName?: string;
+    /**
+     * .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    latitudeVariableName?: string;
+    /**
+     * .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    longitudeVariableName?: string;
+    /**
+     * , .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    activityKind?: AutomationNodeConfigDtoActivityKindEnum;
+    /**
+     * ID Telegram-.
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    noticeMessageNodeId?: string;
+    /**
+     * ID .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    noticeButtonId?: string;
+    /**
+     * .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    noticeText?: string;
     /**
      * .
      * @type {AutomationVariableConversionDto}
@@ -519,6 +683,12 @@ export interface AutomationNodeConfigDto {
      */
     bookingInputs?: AutomationBookingInputsDto;
     /**
+     * ID
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    stopRunId?: string;
+    /**
      * -
      * @type {string}
      * @memberof AutomationNodeConfigDto
@@ -543,11 +713,11 @@ export interface AutomationNodeConfigDto {
      */
     bookingServiceIds?: Array<string>;
     /**
-     * : all , with_lead , without_lead . .
-     * @type {AutomationBookingLeadFilter}
+     * . (all). with_contact , without_contact .
+     * @type {AutomationBookingContactFilter}
      * @memberof AutomationNodeConfigDto
      */
-    bookingLeadFilter?: AutomationBookingLeadFilter;
+    bookingContactFilter?: AutomationBookingContactFilter;
     /**
      *
      * @type {string}
@@ -602,6 +772,18 @@ export interface AutomationNodeConfigDto {
      * @memberof AutomationNodeConfigDto
      */
     callResults?: Array<AutomationCallResultDto>;
+    /**
+     * .
+     * @type {Array<AutomationCallEntryDto>}
+     * @memberof AutomationNodeConfigDto
+     */
+    callEntryPoints?: Array<AutomationCallEntryDto>;
+    /**
+     * UUID . .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    targetEntryId?: string;
     /**
      * .
      * @type {boolean}
@@ -705,7 +887,7 @@ export interface AutomationNodeConfigDto {
      */
     aiAttachments?: Array<AutomationMessageAttachmentDto>;
     /**
-     * : run, lead, dialog, project.
+     * : run, contact, dialog, project.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
@@ -754,18 +936,30 @@ export interface AutomationNodeConfigDto {
     eventType?: AutomationNodeConfigDtoEventTypeEnum;
     /**
      * . .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    landingId?: string;
+    /**
+     * . .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    landingFormId?: string;
+    /**
+     * . .
      * @type {Array<string>}
      * @memberof AutomationNodeConfigDto
      */
     reactionValues?: Array<string>;
     /**
-     * : , , .
+     * . . .
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     messageSender?: AutomationNodeConfigDtoMessageSenderEnum;
     /**
-     * , : , .
+     * . ignore_active , replace_active , parallel .
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
@@ -801,7 +995,7 @@ export interface AutomationNodeConfigDto {
      */
     startParameterVariableName?: string;
     /**
-     * : run, lead, dialog, project.
+     * : run, contact, dialog, project.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
@@ -866,12 +1060,6 @@ export interface AutomationNodeConfigDto {
      * @memberof AutomationNodeConfigDto
      */
     membershipChannelId?: string;
-    /**
-     * , , . VK .
-     * @type {string}
-     * @memberof AutomationNodeConfigDto
-     */
-    membershipSpaceId?: string;
     /**
      * , .
      * @type {Array<string>}
@@ -1035,6 +1223,12 @@ export interface AutomationNodeConfigDto {
      */
     tableMatchMode?: AutomationNodeConfigDtoTableMatchModeEnum;
     /**
+     * update table_match_mode exactly_one first. .
+     * @type {Set<string>}
+     * @memberof AutomationNodeConfigDto
+     */
+    tableFirstBinding?: Set<string>;
+    /**
      * , .
      * @type {Array<AutomationTableWriteDto>}
      * @memberof AutomationNodeConfigDto
@@ -1059,23 +1253,29 @@ export interface AutomationNodeConfigDto {
      */
     variableFormula?: string;
     /**
-     * . {{lead_data.first_name}}, {{lead.name}}, {{run.code}}.
+     * . {{contact_data.id}} ID , {{contact_data.channel_id}} ID . {{contact_data.first_name}}. {{contact.name}}, {{run.code}}.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     messageText?: string;
     /**
-     * .
+     * VK .
+     * @type {Array<AutomationVkGalleryCardDto>}
+     * @memberof AutomationNodeConfigDto
+     */
+    vkGalleryCards?: Array<AutomationVkGalleryCardDto>;
+    /**
+     * 10 . attachment_id fileId .
      * @type {Array<AutomationMessageAttachmentDto>}
      * @memberof AutomationNodeConfigDto
      */
     messageAttachments?: Array<AutomationMessageAttachmentDto>;
     /**
-     * : MAX . .
-     * @type {AutomationLeadContactDto}
+     * MAX . .
+     * @type {AutomationMessageContactDto}
      * @memberof AutomationNodeConfigDto
      */
-    messageLeadContact?: AutomationLeadContactDto;
+    messageContact?: AutomationMessageContactDto;
     /**
      * Run- , .
      * @type {string}
@@ -1149,23 +1349,35 @@ export interface AutomationNodeConfigDto {
      */
     messageChannelTypes?: Array<AutomationNodeConfigDtoMessageChannelTypesEnum>;
     /**
-     * . current_context , .
+     * current_contact ( ), contact (message_target_id) contact_variable (). , UUID, . current_context , .
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     messageTargetType?: AutomationNodeConfigDtoMessageTargetTypeEnum;
     /**
-     * : . .
+     * , , . . .
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     messageVariableContext?: AutomationNodeConfigDtoMessageVariableContextEnum;
     /**
-     * ID message_target_type lead dialog.
+     * ID . message_target_channel_id.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     messageTargetId?: string;
+    /**
+     * UUID current_contact, contact contact_variable.
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    messageTargetChannelId?: string;
+    /**
+     * current_contact, contact contact_variable . . .
+     * @type {boolean}
+     * @memberof AutomationNodeConfigDto
+     */
+    messageTargetCurrentChannel?: boolean;
     /**
      * , .
      * @type {string}
@@ -1178,6 +1390,18 @@ export interface AutomationNodeConfigDto {
      * @memberof AutomationNodeConfigDto
      */
     messageTargetVariableName?: string;
+    /**
+     * , UUID .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    messageTargetChannelVariableScope?: AutomationNodeConfigDtoMessageTargetChannelVariableScopeEnum;
+    /**
+     * , UUID .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    messageTargetChannelVariableName?: string;
     /**
      * . source_message_id.
      * @type {boolean}
@@ -1232,6 +1456,12 @@ export interface AutomationNodeConfigDto {
      * @memberof AutomationNodeConfigDto
      */
     messageReplyVariableName?: string;
+    /**
+     * , . .
+     * @type {Array<string>}
+     * @memberof AutomationNodeConfigDto
+     */
+    messageReplyPhrases?: Array<string>;
     /**
      * , reply.
      * @type {string}
@@ -1430,6 +1660,59 @@ export interface AutomationNodeConfigDto {
 /**
  * @export
  */
+export const AutomationNodeConfigDtoTargetContactVariableScopeEnum = {
+    Run: 'run',
+    Contact: 'contact',
+    Dialog: 'dialog',
+    Project: 'project'
+} as const;
+export type AutomationNodeConfigDtoTargetContactVariableScopeEnum = typeof AutomationNodeConfigDtoTargetContactVariableScopeEnum[keyof typeof AutomationNodeConfigDtoTargetContactVariableScopeEnum];
+
+/**
+ * @export
+ */
+export const AutomationNodeConfigDtoTargetDialogVariableScopeEnum = {
+    Run: 'run',
+    Contact: 'contact',
+    Dialog: 'dialog',
+    Project: 'project'
+} as const;
+export type AutomationNodeConfigDtoTargetDialogVariableScopeEnum = typeof AutomationNodeConfigDtoTargetDialogVariableScopeEnum[keyof typeof AutomationNodeConfigDtoTargetDialogVariableScopeEnum];
+
+/**
+ * @export
+ */
+export const AutomationNodeConfigDtoContactChannelVariableScopeEnum = {
+    Run: 'run',
+    Contact: 'contact',
+    Dialog: 'dialog',
+    Project: 'project'
+} as const;
+export type AutomationNodeConfigDtoContactChannelVariableScopeEnum = typeof AutomationNodeConfigDtoContactChannelVariableScopeEnum[keyof typeof AutomationNodeConfigDtoContactChannelVariableScopeEnum];
+
+/**
+ * @export
+ */
+export const AutomationNodeConfigDtoSegmentModeEnum = {
+    Any: 'any',
+    All: 'all',
+    None: 'none'
+} as const;
+export type AutomationNodeConfigDtoSegmentModeEnum = typeof AutomationNodeConfigDtoSegmentModeEnum[keyof typeof AutomationNodeConfigDtoSegmentModeEnum];
+
+/**
+ * @export
+ */
+export const AutomationNodeConfigDtoAutomationModeEnum = {
+    Any: 'any',
+    All: 'all',
+    None: 'none'
+} as const;
+export type AutomationNodeConfigDtoAutomationModeEnum = typeof AutomationNodeConfigDtoAutomationModeEnum[keyof typeof AutomationNodeConfigDtoAutomationModeEnum];
+
+/**
+ * @export
+ */
 export const AutomationNodeConfigDtoAgentRoleEnum = {
     Primary: 'primary',
     Background: 'background'
@@ -1466,6 +1749,24 @@ export type AutomationNodeConfigDtoChannelTypesEnum = typeof AutomationNodeConfi
 /**
  * @export
  */
+export const AutomationNodeConfigDtoContactChannelStateEnum = {
+    VkCommunity: 'vk_community',
+    VkChat: 'vk_chat',
+    TelegramChannel: 'telegram_channel',
+    TelegramChat: 'telegram_chat',
+    MaxChannel: 'max_channel',
+    MaxChat: 'max_chat',
+    DiscordGuild: 'discord_guild',
+    Subscribed: 'subscribed',
+    Unsubscribed: 'unsubscribed',
+    Blocked: 'blocked',
+    Blacklisted: 'blacklisted'
+} as const;
+export type AutomationNodeConfigDtoContactChannelStateEnum = typeof AutomationNodeConfigDtoContactChannelStateEnum[keyof typeof AutomationNodeConfigDtoContactChannelStateEnum];
+
+/**
+ * @export
+ */
 export const AutomationNodeConfigDtoTableStructureModeEnum = {
     FirstRow: 'first_row',
     Custom: 'custom'
@@ -1496,7 +1797,7 @@ export type AutomationNodeConfigDtoTableFirstRowSaveModeEnum = typeof Automation
  */
 export const AutomationNodeConfigDtoTableResultVariableScopeEnum = {
     Run: 'run',
-    Lead: 'lead',
+    Contact: 'contact',
     Dialog: 'dialog',
     Project: 'project'
 } as const;
@@ -1519,7 +1820,7 @@ export type AutomationNodeConfigDtoDateTimeConditionEnum = typeof AutomationNode
  */
 export const AutomationNodeConfigDtoVariableScopeEnum = {
     Run: 'run',
-    Lead: 'lead',
+    Contact: 'contact',
     Dialog: 'dialog',
     Project: 'project'
 } as const;
@@ -1581,6 +1882,7 @@ export const AutomationNodeConfigDtoVariableOperatorEnum = {
     Before: 'before',
     After: 'after',
     Contains: 'contains',
+    MatchesFormat: 'matches_format',
     HasAttachments: 'has_attachments',
     NoAttachments: 'no_attachments',
     AttachmentType: 'attachment_type',
@@ -1616,9 +1918,33 @@ export type AutomationNodeConfigDtoVariableDurationUnitEnum = typeof AutomationN
 /**
  * @export
  */
+export const AutomationNodeConfigDtoResultVariableScopeEnum = {
+    Run: 'run',
+    Contact: 'contact',
+    Dialog: 'dialog',
+    Project: 'project'
+} as const;
+export type AutomationNodeConfigDtoResultVariableScopeEnum = typeof AutomationNodeConfigDtoResultVariableScopeEnum[keyof typeof AutomationNodeConfigDtoResultVariableScopeEnum];
+
+/**
+ * @export
+ */
+export const AutomationNodeConfigDtoActivityKindEnum = {
+    Typing: 'typing',
+    RecordVoice: 'record_voice',
+    UploadPhoto: 'upload_photo',
+    UploadVideo: 'upload_video',
+    UploadAudio: 'upload_audio',
+    UploadDocument: 'upload_document'
+} as const;
+export type AutomationNodeConfigDtoActivityKindEnum = typeof AutomationNodeConfigDtoActivityKindEnum[keyof typeof AutomationNodeConfigDtoActivityKindEnum];
+
+/**
+ * @export
+ */
 export const AutomationNodeConfigDtoBookingResultVariableScopeEnum = {
     Run: 'run',
-    Lead: 'lead',
+    Contact: 'contact',
     Dialog: 'dialog',
     Project: 'project'
 } as const;
@@ -1683,7 +2009,7 @@ export type AutomationNodeConfigDtoBirthdayFeb29Enum = typeof AutomationNodeConf
  */
 export const AutomationNodeConfigDtoAiAttachmentsVariableScopeEnum = {
     Run: 'run',
-    Lead: 'lead',
+    Contact: 'contact',
     Dialog: 'dialog',
     Project: 'project'
 } as const;
@@ -1701,7 +2027,9 @@ export const AutomationNodeConfigDtoEventTypeEnum = {
     ReactionRemoved: 'reaction_removed',
     LikeAdded: 'like_added',
     LikeRemoved: 'like_removed',
-    LeadBlacklisted: 'lead_blacklisted',
+    ContactBlacklisted: 'contact_blacklisted',
+    VkMessageAllow: 'vk_message_allow',
+    LandingFormSubmitted: 'landing_form_submitted',
     DialogClosed: 'dialog_closed',
     DialogOperatorAssigned: 'dialog_operator_assigned',
     DialogOperatorUnassigned: 'dialog_operator_unassigned',
@@ -1718,8 +2046,9 @@ export type AutomationNodeConfigDtoEventTypeEnum = typeof AutomationNodeConfigDt
  * @export
  */
 export const AutomationNodeConfigDtoMessageSenderEnum = {
+    ContactOrOperator: 'contact_or_operator',
     Any: 'any',
-    Lead: 'lead',
+    Contact: 'contact',
     Operator: 'operator',
     Agent: 'agent'
 } as const;
@@ -1741,6 +2070,7 @@ export type AutomationNodeConfigDtoRunReentryModeEnum = typeof AutomationNodeCon
 export const AutomationNodeConfigDtoMessageMatchModeEnum = {
     Any: 'any',
     ContainsAny: 'contains_any',
+    Exact: 'exact',
     StartPayloadPrefix: 'start_payload_prefix'
 } as const;
 export type AutomationNodeConfigDtoMessageMatchModeEnum = typeof AutomationNodeConfigDtoMessageMatchModeEnum[keyof typeof AutomationNodeConfigDtoMessageMatchModeEnum];
@@ -1762,7 +2092,7 @@ export type AutomationNodeConfigDtoStartButtonMatchModeEnum = typeof AutomationN
  */
 export const AutomationNodeConfigDtoStartParameterVariableScopeEnum = {
     Run: 'run',
-    Lead: 'lead',
+    Contact: 'contact',
     Dialog: 'dialog',
     Project: 'project'
 } as const;
@@ -1773,7 +2103,7 @@ export type AutomationNodeConfigDtoStartParameterVariableScopeEnum = typeof Auto
  */
 export const AutomationNodeConfigDtoIncomingAttachmentsVariableScopeEnum = {
     Run: 'run',
-    Lead: 'lead',
+    Contact: 'contact',
     Dialog: 'dialog',
     Project: 'project'
 } as const;
@@ -1784,7 +2114,7 @@ export type AutomationNodeConfigDtoIncomingAttachmentsVariableScopeEnum = typeof
  */
 export const AutomationNodeConfigDtoIncomingMessageVariableScopeEnum = {
     Run: 'run',
-    Lead: 'lead',
+    Contact: 'contact',
     Dialog: 'dialog',
     Project: 'project'
 } as const;
@@ -1805,7 +2135,7 @@ export type AutomationNodeConfigDtoOperatorAssignmentModeEnum = typeof Automatio
  */
 export const AutomationNodeConfigDtoAgentAttachmentsVariableScopeEnum = {
     Run: 'run',
-    Lead: 'lead',
+    Contact: 'contact',
     Dialog: 'dialog',
     Project: 'project'
 } as const;
@@ -1816,7 +2146,7 @@ export type AutomationNodeConfigDtoAgentAttachmentsVariableScopeEnum = typeof Au
  */
 export const AutomationNodeConfigDtoAgentButtonClickVariableScopeEnum = {
     Run: 'run',
-    Lead: 'lead',
+    Contact: 'contact',
     Dialog: 'dialog',
     Project: 'project'
 } as const;
@@ -1827,7 +2157,7 @@ export type AutomationNodeConfigDtoAgentButtonClickVariableScopeEnum = typeof Au
  */
 export const AutomationNodeConfigDtoAgentResponseTextVariableScopeEnum = {
     Run: 'run',
-    Lead: 'lead',
+    Contact: 'contact',
     Dialog: 'dialog',
     Project: 'project'
 } as const;
@@ -1838,7 +2168,7 @@ export type AutomationNodeConfigDtoAgentResponseTextVariableScopeEnum = typeof A
  */
 export const AutomationNodeConfigDtoAgentResponseAttachmentsVariableScopeEnum = {
     Run: 'run',
-    Lead: 'lead',
+    Contact: 'contact',
     Dialog: 'dialog',
     Project: 'project'
 } as const;
@@ -1849,7 +2179,7 @@ export type AutomationNodeConfigDtoAgentResponseAttachmentsVariableScopeEnum = t
  */
 export const AutomationNodeConfigDtoAgentResponseButtonsVariableScopeEnum = {
     Run: 'run',
-    Lead: 'lead',
+    Contact: 'contact',
     Dialog: 'dialog',
     Project: 'project'
 } as const;
@@ -1860,7 +2190,7 @@ export type AutomationNodeConfigDtoAgentResponseButtonsVariableScopeEnum = typeo
  */
 export const AutomationNodeConfigDtoAgentResponseJsonVariableScopeEnum = {
     Run: 'run',
-    Lead: 'lead',
+    Contact: 'contact',
     Dialog: 'dialog',
     Project: 'project'
 } as const;
@@ -1891,7 +2221,7 @@ export type AutomationNodeConfigDtoTableMatchModeEnum = typeof AutomationNodeCon
  */
 export const AutomationNodeConfigDtoMessageAttachmentsVariableScopeEnum = {
     Run: 'run',
-    Lead: 'lead',
+    Contact: 'contact',
     Dialog: 'dialog',
     Project: 'project'
 } as const;
@@ -1902,7 +2232,7 @@ export type AutomationNodeConfigDtoMessageAttachmentsVariableScopeEnum = typeof 
  */
 export const AutomationNodeConfigDtoMessageDynamicButtonsVariableScopeEnum = {
     Run: 'run',
-    Lead: 'lead',
+    Contact: 'contact',
     Dialog: 'dialog',
     Project: 'project'
 } as const;
@@ -1913,7 +2243,7 @@ export type AutomationNodeConfigDtoMessageDynamicButtonsVariableScopeEnum = type
  */
 export const AutomationNodeConfigDtoMessageButtonClickVariableScopeEnum = {
     Run: 'run',
-    Lead: 'lead',
+    Contact: 'contact',
     Dialog: 'dialog',
     Project: 'project'
 } as const;
@@ -1943,9 +2273,10 @@ export type AutomationNodeConfigDtoMessageChannelTypesEnum = typeof AutomationNo
 export const AutomationNodeConfigDtoMessageTargetTypeEnum = {
     CurrentContext: 'current_context',
     PrivateDialog: 'private_dialog',
-    Lead: 'lead',
+    CurrentContact: 'current_contact',
+    Contact: 'contact',
     Dialog: 'dialog',
-    LeadVariable: 'lead_variable',
+    ContactVariable: 'contact_variable',
     DialogVariable: 'dialog_variable',
     TelegramPost: 'telegram_post'
 } as const;
@@ -1965,7 +2296,7 @@ export type AutomationNodeConfigDtoMessageVariableContextEnum = typeof Automatio
  */
 export const AutomationNodeConfigDtoMessageTargetVariableScopeEnum = {
     Run: 'run',
-    Lead: 'lead',
+    Contact: 'contact',
     Dialog: 'dialog',
     Project: 'project'
 } as const;
@@ -1974,9 +2305,20 @@ export type AutomationNodeConfigDtoMessageTargetVariableScopeEnum = typeof Autom
 /**
  * @export
  */
+export const AutomationNodeConfigDtoMessageTargetChannelVariableScopeEnum = {
+    Run: 'run',
+    Contact: 'contact',
+    Dialog: 'dialog',
+    Project: 'project'
+} as const;
+export type AutomationNodeConfigDtoMessageTargetChannelVariableScopeEnum = typeof AutomationNodeConfigDtoMessageTargetChannelVariableScopeEnum[keyof typeof AutomationNodeConfigDtoMessageTargetChannelVariableScopeEnum];
+
+/**
+ * @export
+ */
 export const AutomationNodeConfigDtoMessageReactionVariableScopeEnum = {
     Run: 'run',
-    Lead: 'lead',
+    Contact: 'contact',
     Dialog: 'dialog',
     Project: 'project'
 } as const;
@@ -1987,7 +2329,7 @@ export type AutomationNodeConfigDtoMessageReactionVariableScopeEnum = typeof Aut
  */
 export const AutomationNodeConfigDtoMessageReplyVariableScopeEnum = {
     Run: 'run',
-    Lead: 'lead',
+    Contact: 'contact',
     Dialog: 'dialog',
     Project: 'project'
 } as const;
@@ -1998,7 +2340,7 @@ export type AutomationNodeConfigDtoMessageReplyVariableScopeEnum = typeof Automa
  */
 export const AutomationNodeConfigDtoMessageReplyAttachmentsVariableScopeEnum = {
     Run: 'run',
-    Lead: 'lead',
+    Contact: 'contact',
     Dialog: 'dialog',
     Project: 'project'
 } as const;
@@ -2018,7 +2360,7 @@ export type AutomationNodeConfigDtoWaitModeEnum = typeof AutomationNodeConfigDto
  */
 export const AutomationNodeConfigDtoWaitVariableScopeEnum = {
     Run: 'run',
-    Lead: 'lead',
+    Contact: 'contact',
     Dialog: 'dialog',
     Project: 'project'
 } as const;
@@ -2038,7 +2380,7 @@ export type AutomationNodeConfigDtoLoopModeEnum = typeof AutomationNodeConfigDto
  */
 export const AutomationNodeConfigDtoLoopCollectionVariableScopeEnum = {
     Run: 'run',
-    Lead: 'lead',
+    Contact: 'contact',
     Dialog: 'dialog',
     Project: 'project'
 } as const;
@@ -2108,16 +2450,29 @@ export function AutomationNodeConfigDtoFromJSONTyped(json: any, ignoreDiscrimina
     }
     return {
 
+        'targetContactId': json['target_contact_id'] == null ? undefined : json['target_contact_id'],
+        'targetContactVariableScope': json['target_contact_variable_scope'] == null ? undefined : json['target_contact_variable_scope'],
+        'targetContactVariableName': json['target_contact_variable_name'] == null ? undefined : json['target_contact_variable_name'],
+        'targetDialogId': json['target_dialog_id'] == null ? undefined : json['target_dialog_id'],
+        'targetDialogVariableScope': json['target_dialog_variable_scope'] == null ? undefined : json['target_dialog_variable_scope'],
+        'targetDialogVariableName': json['target_dialog_variable_name'] == null ? undefined : json['target_dialog_variable_name'],
+        'contactChannelVariableScope': json['contact_channel_variable_scope'] == null ? undefined : json['contact_channel_variable_scope'],
+        'contactChannelVariableName': json['contact_channel_variable_name'] == null ? undefined : json['contact_channel_variable_name'],
         'segmentId': json['segment_id'] == null ? undefined : json['segment_id'],
+        'segmentMode': json['segment_mode'] == null ? undefined : json['segment_mode'],
         'funnelId': json['funnel_id'] == null ? undefined : json['funnel_id'],
         'funnelStageId': json['funnel_stage_id'] == null ? undefined : json['funnel_stage_id'],
         'targetAutomationId': json['target_automation_id'] == null ? undefined : json['target_automation_id'],
+        'automationMode': json['automation_mode'] == null ? undefined : json['automation_mode'],
         'agentId': json['agent_id'] == null ? undefined : json['agent_id'],
         'agentRole': json['agent_role'] == null ? undefined : json['agent_role'],
         'operatorGroupId': json['operator_group_id'] == null ? undefined : json['operator_group_id'],
         'operatorUserId': json['operator_user_id'] == null ? undefined : json['operator_user_id'],
         'operatorCondition': json['operator_condition'] == null ? undefined : json['operator_condition'],
         'channelTypes': json['channel_types'] == null ? undefined : json['channel_types'],
+        'contactChannelState': json['contact_channel_state'] == null ? undefined : json['contact_channel_state'],
+        'membershipSpaceId': json['membership_space_id'] == null ? undefined : json['membership_space_id'],
+        'contactChannelId': json['contact_channel_id'] == null ? undefined : json['contact_channel_id'],
         'tableId': json['table_id'] == null ? undefined : json['table_id'],
         'tableSheetId': json['table_sheet_id'] == null ? undefined : json['table_sheet_id'],
         'tableStructureMode': json['table_structure_mode'] == null ? undefined : json['table_structure_mode'],
@@ -2146,6 +2501,18 @@ export function AutomationNodeConfigDtoFromJSONTyped(json: any, ignoreDiscrimina
         'variableValue': json['variable_value'] == null ? undefined : json['variable_value'],
         'variableItemLabelPath': json['variable_item_label_path'] == null ? undefined : json['variable_item_label_path'],
         'variableDurationUnit': json['variable_duration_unit'] == null ? undefined : json['variable_duration_unit'],
+        'targetCurrentContact': json['target_current_contact'] == null ? undefined : json['target_current_contact'],
+        'contactCurrentChannel': json['contact_current_channel'] == null ? undefined : json['contact_current_channel'],
+        'replyTimeoutSeconds': json['reply_timeout_seconds'] == null ? undefined : json['reply_timeout_seconds'],
+        'requestButtonText': json['request_button_text'] == null ? undefined : json['request_button_text'],
+        'resultVariableScope': json['result_variable_scope'] == null ? undefined : json['result_variable_scope'],
+        'phoneVariableName': json['phone_variable_name'] == null ? undefined : json['phone_variable_name'],
+        'latitudeVariableName': json['latitude_variable_name'] == null ? undefined : json['latitude_variable_name'],
+        'longitudeVariableName': json['longitude_variable_name'] == null ? undefined : json['longitude_variable_name'],
+        'activityKind': json['activity_kind'] == null ? undefined : json['activity_kind'],
+        'noticeMessageNodeId': json['notice_message_node_id'] == null ? undefined : json['notice_message_node_id'],
+        'noticeButtonId': json['notice_button_id'] == null ? undefined : json['notice_button_id'],
+        'noticeText': json['notice_text'] == null ? undefined : json['notice_text'],
         'variableConversion': json['variable_conversion'] == null ? undefined : AutomationVariableConversionDtoFromJSON(json['variable_conversion']),
         'resultVariableName': json['result_variable_name'],
         'invoiceAmount': json['invoice_amount'] == null ? undefined : json['invoice_amount'],
@@ -2163,11 +2530,12 @@ export function AutomationNodeConfigDtoFromJSONTyped(json: any, ignoreDiscrimina
         'messageDeleteAutomationId': json['message_delete_automation_id'] == null ? undefined : json['message_delete_automation_id'],
         'bookingOperation': json['booking_operation'] == null ? undefined : AutomationBookingOperationFromJSON(json['booking_operation']),
         'bookingInputs': json['booking_inputs'] == null ? undefined : AutomationBookingInputsDtoFromJSON(json['booking_inputs']),
+        'stopRunId': json['stop_run_id'] == null ? undefined : json['stop_run_id'],
         'bookingResultVariableScope': json['booking_result_variable_scope'] == null ? undefined : json['booking_result_variable_scope'],
         'bookingResultVariable': json['booking_result_variable'] == null ? undefined : json['booking_result_variable'],
         'bookingEvents': json['booking_events'] == null ? undefined : json['booking_events'],
         'bookingServiceIds': json['booking_service_ids'] == null ? undefined : json['booking_service_ids'],
-        'bookingLeadFilter': json['booking_lead_filter'] == null ? undefined : AutomationBookingLeadFilterFromJSON(json['booking_lead_filter']),
+        'bookingContactFilter': json['booking_contact_filter'] == null ? undefined : AutomationBookingContactFilterFromJSON(json['booking_contact_filter']),
         'bookingEventVariableName': json['booking_event_variable_name'] == null ? undefined : json['booking_event_variable_name'],
         'codeLanguage': json['code_language'] == null ? undefined : json['code_language'],
         'codeSource': json['code_source'] == null ? undefined : json['code_source'],
@@ -2177,6 +2545,8 @@ export function AutomationNodeConfigDtoFromJSONTyped(json: any, ignoreDiscrimina
         'resultParameters': json['result_parameters'] == null ? undefined : ((json['result_parameters'] as Array<any>).map(AutomationCallParameterDtoFromJSON)),
         'resultBindings': json['result_bindings'] == null ? undefined : ((json['result_bindings'] as Array<any>).map(AutomationRunVariableBindingDtoFromJSON)),
         'callResults': json['call_results'] == null ? undefined : ((json['call_results'] as Array<any>).map(AutomationCallResultDtoFromJSON)),
+        'callEntryPoints': json['call_entry_points'] == null ? undefined : ((json['call_entry_points'] as Array<any>).map(AutomationCallEntryDtoFromJSON)),
+        'targetEntryId': json['target_entry_id'] == null ? undefined : json['target_entry_id'],
         'waitResult': json['wait_result'] == null ? undefined : json['wait_result'],
         'conditionGroupOperator': json['condition_group_operator'] == null ? undefined : json['condition_group_operator'],
         'conditionGroupShowBranches': json['condition_group_show_branches'] == null ? undefined : json['condition_group_show_branches'],
@@ -2202,6 +2572,8 @@ export function AutomationNodeConfigDtoFromJSONTyped(json: any, ignoreDiscrimina
         'aiIncludeDialogHistory': json['ai_include_dialog_history'] == null ? undefined : json['ai_include_dialog_history'],
         'http': json['http'] == null ? undefined : AutomationHttpConfigDtoFromJSON(json['http']),
         'eventType': json['event_type'] == null ? undefined : json['event_type'],
+        'landingId': json['landing_id'] == null ? undefined : json['landing_id'],
+        'landingFormId': json['landing_form_id'] == null ? undefined : json['landing_form_id'],
         'reactionValues': json['reaction_values'] == null ? undefined : json['reaction_values'],
         'messageSender': json['message_sender'] == null ? undefined : json['message_sender'],
         'runReentryMode': json['run_reentry_mode'] == null ? undefined : json['run_reentry_mode'],
@@ -2221,7 +2593,6 @@ export function AutomationNodeConfigDtoFromJSONTyped(json: any, ignoreDiscrimina
         'appEventVariableName': json['app_event_variable_name'] == null ? undefined : json['app_event_variable_name'],
         'channelIds': json['channel_ids'] == null ? undefined : json['channel_ids'],
         'membershipChannelId': json['membership_channel_id'] == null ? undefined : json['membership_channel_id'],
-        'membershipSpaceId': json['membership_space_id'] == null ? undefined : json['membership_space_id'],
         'dialogIds': json['dialog_ids'] == null ? undefined : json['dialog_ids'],
         'dialogScope': json['dialog_scope'] == null ? undefined : json['dialog_scope'],
         'addMarkerIds': json['add_marker_ids'] == null ? undefined : json['add_marker_ids'],
@@ -2249,13 +2620,15 @@ export function AutomationNodeConfigDtoFromJSONTyped(json: any, ignoreDiscrimina
         'agentResponseJsonVariableName': json['agent_response_json_variable_name'] == null ? undefined : json['agent_response_json_variable_name'],
         'tableWriteMode': json['table_write_mode'] == null ? undefined : json['table_write_mode'],
         'tableMatchMode': json['table_match_mode'] == null ? undefined : json['table_match_mode'],
+        'tableFirstBinding': json['table_first_binding'] == null ? undefined : new Set(json['table_first_binding']),
         'tableWrites': json['table_writes'] == null ? undefined : ((json['table_writes'] as Array<any>).map(AutomationTableWriteDtoFromJSON)),
         'randomBranches': json['random_branches'] == null ? undefined : ((json['random_branches'] as Array<any>).map(AutomationRandomBranchDtoFromJSON)),
         'agentBranches': json['agent_branches'] == null ? undefined : ((json['agent_branches'] as Array<any>).map(AutomationAgentBranchDtoFromJSON)),
         'variableFormula': json['variable_formula'] == null ? undefined : json['variable_formula'],
         'messageText': json['message_text'] == null ? undefined : json['message_text'],
+        'vkGalleryCards': json['vk_gallery_cards'] == null ? undefined : ((json['vk_gallery_cards'] as Array<any>).map(AutomationVkGalleryCardDtoFromJSON)),
         'messageAttachments': json['message_attachments'] == null ? undefined : ((json['message_attachments'] as Array<any>).map(AutomationMessageAttachmentDtoFromJSON)),
-        'messageLeadContact': json['message_lead_contact'] == null ? undefined : AutomationLeadContactDtoFromJSON(json['message_lead_contact']),
+        'messageContact': json['message_contact'] == null ? undefined : AutomationMessageContactDtoFromJSON(json['message_contact']),
         'messageAttachmentsVariableName': json['message_attachments_variable_name'] == null ? undefined : json['message_attachments_variable_name'],
         'messageAttachmentsVariableScope': json['message_attachments_variable_scope'] == null ? undefined : json['message_attachments_variable_scope'],
         'messageButtons': json['message_buttons'] == null ? undefined : ((json['message_buttons'] as Array<any>).map(AutomationMessageButtonDtoFromJSON)),
@@ -2271,8 +2644,12 @@ export function AutomationNodeConfigDtoFromJSONTyped(json: any, ignoreDiscrimina
         'messageTargetType': json['message_target_type'] == null ? undefined : json['message_target_type'],
         'messageVariableContext': json['message_variable_context'] == null ? undefined : json['message_variable_context'],
         'messageTargetId': json['message_target_id'] == null ? undefined : json['message_target_id'],
+        'messageTargetChannelId': json['message_target_channel_id'] == null ? undefined : json['message_target_channel_id'],
+        'messageTargetCurrentChannel': json['message_target_current_channel'] == null ? undefined : json['message_target_current_channel'],
         'messageTargetVariableScope': json['message_target_variable_scope'] == null ? undefined : json['message_target_variable_scope'],
         'messageTargetVariableName': json['message_target_variable_name'] == null ? undefined : json['message_target_variable_name'],
+        'messageTargetChannelVariableScope': json['message_target_channel_variable_scope'] == null ? undefined : json['message_target_channel_variable_scope'],
+        'messageTargetChannelVariableName': json['message_target_channel_variable_name'] == null ? undefined : json['message_target_channel_variable_name'],
         'messageReplyToSource': json['message_reply_to_source'] == null ? undefined : json['message_reply_to_source'],
         'messageWaitForReply': json['message_wait_for_reply'] == null ? undefined : json['message_wait_for_reply'],
         'messageWaitForReaction': json['message_wait_for_reaction'] == null ? undefined : json['message_wait_for_reaction'],
@@ -2282,6 +2659,7 @@ export function AutomationNodeConfigDtoFromJSONTyped(json: any, ignoreDiscrimina
         'keepReplyAfterChoice': json['keep_reply_after_choice'] == null ? undefined : json['keep_reply_after_choice'],
         'messageReplyVariableScope': json['message_reply_variable_scope'] == null ? undefined : json['message_reply_variable_scope'],
         'messageReplyVariableName': json['message_reply_variable_name'] == null ? undefined : json['message_reply_variable_name'],
+        'messageReplyPhrases': json['message_reply_phrases'] == null ? undefined : json['message_reply_phrases'],
         'messageReplyAttachmentsVariableName': json['message_reply_attachments_variable_name'] == null ? undefined : json['message_reply_attachments_variable_name'],
         'messageReplyAttachmentsVariableScope': json['message_reply_attachments_variable_scope'] == null ? undefined : json['message_reply_attachments_variable_scope'],
         'waitMode': json['wait_mode'] == null ? undefined : json['wait_mode'],
@@ -2328,16 +2706,29 @@ export function AutomationNodeConfigDtoToJSONTyped(value?: AutomationNodeConfigD
 
     return {
 
+        'target_contact_id': value['targetContactId'],
+        'target_contact_variable_scope': value['targetContactVariableScope'],
+        'target_contact_variable_name': value['targetContactVariableName'],
+        'target_dialog_id': value['targetDialogId'],
+        'target_dialog_variable_scope': value['targetDialogVariableScope'],
+        'target_dialog_variable_name': value['targetDialogVariableName'],
+        'contact_channel_variable_scope': value['contactChannelVariableScope'],
+        'contact_channel_variable_name': value['contactChannelVariableName'],
         'segment_id': value['segmentId'],
+        'segment_mode': value['segmentMode'],
         'funnel_id': value['funnelId'],
         'funnel_stage_id': value['funnelStageId'],
         'target_automation_id': value['targetAutomationId'],
+        'automation_mode': value['automationMode'],
         'agent_id': value['agentId'],
         'agent_role': value['agentRole'],
         'operator_group_id': value['operatorGroupId'],
         'operator_user_id': value['operatorUserId'],
         'operator_condition': value['operatorCondition'],
         'channel_types': value['channelTypes'],
+        'contact_channel_state': value['contactChannelState'],
+        'membership_space_id': value['membershipSpaceId'],
+        'contact_channel_id': value['contactChannelId'],
         'table_id': value['tableId'],
         'table_sheet_id': value['tableSheetId'],
         'table_structure_mode': value['tableStructureMode'],
@@ -2366,6 +2757,18 @@ export function AutomationNodeConfigDtoToJSONTyped(value?: AutomationNodeConfigD
         'variable_value': value['variableValue'],
         'variable_item_label_path': value['variableItemLabelPath'],
         'variable_duration_unit': value['variableDurationUnit'],
+        'target_current_contact': value['targetCurrentContact'],
+        'contact_current_channel': value['contactCurrentChannel'],
+        'reply_timeout_seconds': value['replyTimeoutSeconds'],
+        'request_button_text': value['requestButtonText'],
+        'result_variable_scope': value['resultVariableScope'],
+        'phone_variable_name': value['phoneVariableName'],
+        'latitude_variable_name': value['latitudeVariableName'],
+        'longitude_variable_name': value['longitudeVariableName'],
+        'activity_kind': value['activityKind'],
+        'notice_message_node_id': value['noticeMessageNodeId'],
+        'notice_button_id': value['noticeButtonId'],
+        'notice_text': value['noticeText'],
         'variable_conversion': AutomationVariableConversionDtoToJSON(value['variableConversion']),
         'result_variable_name': value['resultVariableName'],
         'invoice_amount': value['invoiceAmount'],
@@ -2383,11 +2786,12 @@ export function AutomationNodeConfigDtoToJSONTyped(value?: AutomationNodeConfigD
         'message_delete_automation_id': value['messageDeleteAutomationId'],
         'booking_operation': AutomationBookingOperationToJSON(value['bookingOperation']),
         'booking_inputs': AutomationBookingInputsDtoToJSON(value['bookingInputs']),
+        'stop_run_id': value['stopRunId'],
         'booking_result_variable_scope': value['bookingResultVariableScope'],
         'booking_result_variable': value['bookingResultVariable'],
         'booking_events': value['bookingEvents'],
         'booking_service_ids': value['bookingServiceIds'],
-        'booking_lead_filter': AutomationBookingLeadFilterToJSON(value['bookingLeadFilter']),
+        'booking_contact_filter': AutomationBookingContactFilterToJSON(value['bookingContactFilter']),
         'booking_event_variable_name': value['bookingEventVariableName'],
         'code_language': value['codeLanguage'],
         'code_source': value['codeSource'],
@@ -2397,6 +2801,8 @@ export function AutomationNodeConfigDtoToJSONTyped(value?: AutomationNodeConfigD
         'result_parameters': value['resultParameters'] == null ? undefined : ((value['resultParameters'] as Array<any>).map(AutomationCallParameterDtoToJSON)),
         'result_bindings': value['resultBindings'] == null ? undefined : ((value['resultBindings'] as Array<any>).map(AutomationRunVariableBindingDtoToJSON)),
         'call_results': value['callResults'] == null ? undefined : ((value['callResults'] as Array<any>).map(AutomationCallResultDtoToJSON)),
+        'call_entry_points': value['callEntryPoints'] == null ? undefined : ((value['callEntryPoints'] as Array<any>).map(AutomationCallEntryDtoToJSON)),
+        'target_entry_id': value['targetEntryId'],
         'wait_result': value['waitResult'],
         'condition_group_operator': value['conditionGroupOperator'],
         'condition_group_show_branches': value['conditionGroupShowBranches'],
@@ -2422,6 +2828,8 @@ export function AutomationNodeConfigDtoToJSONTyped(value?: AutomationNodeConfigD
         'ai_include_dialog_history': value['aiIncludeDialogHistory'],
         'http': AutomationHttpConfigDtoToJSON(value['http']),
         'event_type': value['eventType'],
+        'landing_id': value['landingId'],
+        'landing_form_id': value['landingFormId'],
         'reaction_values': value['reactionValues'],
         'message_sender': value['messageSender'],
         'run_reentry_mode': value['runReentryMode'],
@@ -2441,7 +2849,6 @@ export function AutomationNodeConfigDtoToJSONTyped(value?: AutomationNodeConfigD
         'app_event_variable_name': value['appEventVariableName'],
         'channel_ids': value['channelIds'],
         'membership_channel_id': value['membershipChannelId'],
-        'membership_space_id': value['membershipSpaceId'],
         'dialog_ids': value['dialogIds'],
         'dialog_scope': value['dialogScope'],
         'add_marker_ids': value['addMarkerIds'],
@@ -2469,13 +2876,15 @@ export function AutomationNodeConfigDtoToJSONTyped(value?: AutomationNodeConfigD
         'agent_response_json_variable_name': value['agentResponseJsonVariableName'],
         'table_write_mode': value['tableWriteMode'],
         'table_match_mode': value['tableMatchMode'],
+        'table_first_binding': value['tableFirstBinding'] == null ? undefined : Array.from(value['tableFirstBinding'] as Set<any>),
         'table_writes': value['tableWrites'] == null ? undefined : ((value['tableWrites'] as Array<any>).map(AutomationTableWriteDtoToJSON)),
         'random_branches': value['randomBranches'] == null ? undefined : ((value['randomBranches'] as Array<any>).map(AutomationRandomBranchDtoToJSON)),
         'agent_branches': value['agentBranches'] == null ? undefined : ((value['agentBranches'] as Array<any>).map(AutomationAgentBranchDtoToJSON)),
         'variable_formula': value['variableFormula'],
         'message_text': value['messageText'],
+        'vk_gallery_cards': value['vkGalleryCards'] == null ? undefined : ((value['vkGalleryCards'] as Array<any>).map(AutomationVkGalleryCardDtoToJSON)),
         'message_attachments': value['messageAttachments'] == null ? undefined : ((value['messageAttachments'] as Array<any>).map(AutomationMessageAttachmentDtoToJSON)),
-        'message_lead_contact': AutomationLeadContactDtoToJSON(value['messageLeadContact']),
+        'message_contact': AutomationMessageContactDtoToJSON(value['messageContact']),
         'message_attachments_variable_name': value['messageAttachmentsVariableName'],
         'message_attachments_variable_scope': value['messageAttachmentsVariableScope'],
         'message_buttons': value['messageButtons'] == null ? undefined : ((value['messageButtons'] as Array<any>).map(AutomationMessageButtonDtoToJSON)),
@@ -2491,8 +2900,12 @@ export function AutomationNodeConfigDtoToJSONTyped(value?: AutomationNodeConfigD
         'message_target_type': value['messageTargetType'],
         'message_variable_context': value['messageVariableContext'],
         'message_target_id': value['messageTargetId'],
+        'message_target_channel_id': value['messageTargetChannelId'],
+        'message_target_current_channel': value['messageTargetCurrentChannel'],
         'message_target_variable_scope': value['messageTargetVariableScope'],
         'message_target_variable_name': value['messageTargetVariableName'],
+        'message_target_channel_variable_scope': value['messageTargetChannelVariableScope'],
+        'message_target_channel_variable_name': value['messageTargetChannelVariableName'],
         'message_reply_to_source': value['messageReplyToSource'],
         'message_wait_for_reply': value['messageWaitForReply'],
         'message_wait_for_reaction': value['messageWaitForReaction'],
@@ -2502,6 +2915,7 @@ export function AutomationNodeConfigDtoToJSONTyped(value?: AutomationNodeConfigD
         'keep_reply_after_choice': value['keepReplyAfterChoice'],
         'message_reply_variable_scope': value['messageReplyVariableScope'],
         'message_reply_variable_name': value['messageReplyVariableName'],
+        'message_reply_phrases': value['messageReplyPhrases'],
         'message_reply_attachments_variable_name': value['messageReplyAttachmentsVariableName'],
         'message_reply_attachments_variable_scope': value['messageReplyAttachmentsVariableScope'],
         'wait_mode': value['waitMode'],

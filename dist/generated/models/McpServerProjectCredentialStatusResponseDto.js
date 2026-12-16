@@ -25,7 +25,7 @@ const McpCredentialConnectedIdentityDto_1 = require("./McpCredentialConnectedIde
  */
 exports.McpServerProjectCredentialStatusResponseDtoAuthModeEnum = {
     Project: 'project',
-    Lead: 'lead'
+    Contact: 'contact'
 };
 /**
  * @export

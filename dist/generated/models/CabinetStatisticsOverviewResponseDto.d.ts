@@ -10,8 +10,8 @@
  * Do not edit the class manually.
  */
 import type { StatisticsBalanceForecastDto } from './StatisticsBalanceForecastDto';
-import type { StatisticsLeadBaseDto } from './StatisticsLeadBaseDto';
 import type { StatisticsSummaryDto } from './StatisticsSummaryDto';
+import type { StatisticsContactBaseDto } from './StatisticsContactBaseDto';
 import type { StatisticsSourceFreshnessDto } from './StatisticsSourceFreshnessDto';
 /**
  * CabinetStatisticsOverviewResponseDto.
@@ -57,10 +57,10 @@ export interface CabinetStatisticsOverviewResponseDto {
     balanceForecast: StatisticsBalanceForecastDto;
     /**
      *
-     * @type {StatisticsLeadBaseDto}
+     * @type {StatisticsContactBaseDto}
      * @memberof CabinetStatisticsOverviewResponseDto
      */
-    leadBase: StatisticsLeadBaseDto;
+    contactBase: StatisticsContactBaseDto;
 }
 /**
  * @export

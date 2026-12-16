@@ -20,6 +20,7 @@ import type {
   CreateButtonLandingBlockDto,
   CreateCoverLandingBlockDto,
   CreateFeaturesLandingBlockDto,
+  CreateFormLandingBlockDto,
   CreateHtmlLandingBlockDto,
   CreateImageLandingBlockDto,
   CreateLandingActionBlockDto,
@@ -45,6 +46,7 @@ import type {
   UpdateButtonLandingBlockDto,
   UpdateCoverLandingBlockDto,
   UpdateFeaturesLandingBlockDto,
+  UpdateFormLandingBlockDto,
   UpdateHtmlLandingBlockDto,
   UpdateImageLandingBlockDto,
   UpdateLandingActionBlockDto,
@@ -68,6 +70,8 @@ import {
     CreateCoverLandingBlockDtoToJSON,
     CreateFeaturesLandingBlockDtoFromJSON,
     CreateFeaturesLandingBlockDtoToJSON,
+    CreateFormLandingBlockDtoFromJSON,
+    CreateFormLandingBlockDtoToJSON,
     CreateHtmlLandingBlockDtoFromJSON,
     CreateHtmlLandingBlockDtoToJSON,
     CreateImageLandingBlockDtoFromJSON,
@@ -118,6 +122,8 @@ import {
     UpdateCoverLandingBlockDtoToJSON,
     UpdateFeaturesLandingBlockDtoFromJSON,
     UpdateFeaturesLandingBlockDtoToJSON,
+    UpdateFormLandingBlockDtoFromJSON,
+    UpdateFormLandingBlockDtoToJSON,
     UpdateHtmlLandingBlockDtoFromJSON,
     UpdateHtmlLandingBlockDtoToJSON,
     UpdateImageLandingBlockDtoFromJSON,
@@ -175,6 +181,13 @@ export interface BlocksFeaturesRequest {
     createFeaturesLandingBlockDto: CreateFeaturesLandingBlockDto;
     xLandingEditorSessionId?: string;
     acceptLanguage?: BlocksFeaturesAcceptLanguageEnum;
+}
+
+export interface BlocksFormRequest {
+    resourceId: string;
+    createFormLandingBlockDto: CreateFormLandingBlockDto;
+    xLandingEditorSessionId?: string;
+    acceptLanguage?: BlocksFormAcceptLanguageEnum;
 }
 
 export interface BlocksHtmlRequest {
@@ -335,6 +348,14 @@ export interface UpdateBlocksFeaturesRequest {
     acceptLanguage?: UpdateBlocksFeaturesAcceptLanguageEnum;
 }
 
+export interface UpdateBlocksFormRequest {
+    resourceId: string;
+    blockId: string;
+    updateFormLandingBlockDto: UpdateFormLandingBlockDto;
+    xLandingEditorSessionId?: string;
+    acceptLanguage?: UpdateBlocksFormAcceptLanguageEnum;
+}
+
 export interface UpdateBlocksHtmlRequest {
     resourceId: string;
     blockId: string;
@@ -429,8 +450,8 @@ export interface UpdateBlocksWidgetRequest {
 export class LandingBlocksApi extends runtime.BaseAPI {
 
     /**
-     * . expected_order_revision; block_id.
-     * app
+     * . expected_order_revision. block_id.
+     *
      */
     async blocksAppRaw(requestParameters: BlocksAppRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -491,8 +512,8 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . expected_order_revision; block_id.
-     * app
+     * . expected_order_revision. block_id.
+     *
      */
     async blocksApp(requestParameters: BlocksAppRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto> {
         const response = await this.blocksAppRaw(requestParameters, initOverrides);
@@ -500,8 +521,8 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . expected_order_revision; block_id.
-     * booking
+     * . expected_order_revision. block_id.
+     * -
      */
     async blocksBookingRaw(requestParameters: BlocksBookingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -562,8 +583,8 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . expected_order_revision; block_id.
-     * booking
+     * . expected_order_revision. block_id.
+     * -
      */
     async blocksBooking(requestParameters: BlocksBookingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto> {
         const response = await this.blocksBookingRaw(requestParameters, initOverrides);
@@ -571,8 +592,8 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . expected_order_revision; block_id.
-     * button
+     * . expected_order_revision. block_id.
+     *
      */
     async blocksButtonRaw(requestParameters: BlocksButtonRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -633,8 +654,8 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . expected_order_revision; block_id.
-     * button
+     * . expected_order_revision. block_id.
+     *
      */
     async blocksButton(requestParameters: BlocksButtonRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto> {
         const response = await this.blocksButtonRaw(requestParameters, initOverrides);
@@ -642,8 +663,8 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . expected_order_revision; block_id.
-     * cover
+     * , . expected_order_revision. block_id.
+     *
      */
     async blocksCoverRaw(requestParameters: BlocksCoverRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -704,8 +725,8 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . expected_order_revision; block_id.
-     * cover
+     * , . expected_order_revision. block_id.
+     *
      */
     async blocksCover(requestParameters: BlocksCoverRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto> {
         const response = await this.blocksCoverRaw(requestParameters, initOverrides);
@@ -713,8 +734,8 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . expected_order_revision; block_id.
-     * features
+     * . expected_order_revision. block_id.
+     *
      */
     async blocksFeaturesRaw(requestParameters: BlocksFeaturesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -775,8 +796,8 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . expected_order_revision; block_id.
-     * features
+     * . expected_order_revision. block_id.
+     *
      */
     async blocksFeatures(requestParameters: BlocksFeaturesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto> {
         const response = await this.blocksFeaturesRaw(requestParameters, initOverrides);
@@ -784,8 +805,79 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . expected_order_revision; block_id. HTML- , CSS JS ; style on*- HTML . HTML.
-     * html
+     * . expected_order_revision. block_id.
+     *
+     */
+    async blocksFormRaw(requestParameters: BlocksFormRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>> {
+        if (requestParameters['resourceId'] == null) {
+            throw new runtime.RequiredError(
+                'resourceId',
+                'Required parameter "resourceId" was null or undefined when calling blocksForm().'
+            );
+        }
+
+        if (requestParameters['createFormLandingBlockDto'] == null) {
+            throw new runtime.RequiredError(
+                'createFormLandingBlockDto',
+                'Required parameter "createFormLandingBlockDto" was null or undefined when calling blocksForm().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xLandingEditorSessionId'] != null) {
+            headerParameters['x-landing-editor-session-id'] = String(requestParameters['xLandingEditorSessionId']);
+        }
+
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_landings"]);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_landings"]);
+        }
+
+        const response = await this.request({
+            path: `/api/landings/{resourceId}/blocks/form`.replace(`{${"resourceId"}}`, encodeURIComponent(String(requestParameters['resourceId']))),
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: CreateFormLandingBlockDtoToJSON(requestParameters['createFormLandingBlockDto']),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => LandingBlockCreateMutationResponseDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * . expected_order_revision. block_id.
+     *
+     */
+    async blocksForm(requestParameters: BlocksFormRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto> {
+        const response = await this.blocksFormRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * . expected_order_revision. block_id. , CSS JS . style on*- HTML. HTML.
+     * HTML-
      */
     async blocksHtmlRaw(requestParameters: BlocksHtmlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -846,8 +938,8 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . expected_order_revision; block_id. HTML- , CSS JS ; style on*- HTML . HTML.
-     * html
+     * . expected_order_revision. block_id. , CSS JS . style on*- HTML. HTML.
+     * HTML-
      */
     async blocksHtml(requestParameters: BlocksHtmlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto> {
         const response = await this.blocksHtmlRaw(requestParameters, initOverrides);
@@ -855,8 +947,8 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . expected_order_revision; block_id.
-     * image
+     * . . expected_order_revision. block_id.
+     *
      */
     async blocksImageRaw(requestParameters: BlocksImageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -917,8 +1009,8 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . expected_order_revision; block_id.
-     * image
+     * . . expected_order_revision. block_id.
+     *
      */
     async blocksImage(requestParameters: BlocksImageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto> {
         const response = await this.blocksImageRaw(requestParameters, initOverrides);
@@ -997,7 +1089,7 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * ( other). payload: {}; .
+     * ( other). {} payload. . expected_order_revision. block_id.
      *
      */
     async blocksOtherRaw(requestParameters: BlocksOtherRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>> {
@@ -1059,7 +1151,7 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * ( other). payload: {}; .
+     * ( other). {} payload. . expected_order_revision. block_id.
      *
      */
     async blocksOther(requestParameters: BlocksOtherRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto> {
@@ -1068,8 +1160,8 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . expected_order_revision; block_id.
-     * products
+     * . payload.items. expected_order_revision. block_id.
+     *
      */
     async blocksProductsRaw(requestParameters: BlocksProductsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -1130,8 +1222,8 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . expected_order_revision; block_id.
-     * products
+     * . payload.items. expected_order_revision. block_id.
+     *
      */
     async blocksProducts(requestParameters: BlocksProductsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto> {
         const response = await this.blocksProductsRaw(requestParameters, initOverrides);
@@ -1139,8 +1231,8 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . expected_order_revision; block_id.
-     * reviews
+     * . expected_order_revision. block_id.
+     *
      */
     async blocksReviewsRaw(requestParameters: BlocksReviewsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -1201,8 +1293,8 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . expected_order_revision; block_id.
-     * reviews
+     * . expected_order_revision. block_id.
+     *
      */
     async blocksReviews(requestParameters: BlocksReviewsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto> {
         const response = await this.blocksReviewsRaw(requestParameters, initOverrides);
@@ -1210,8 +1302,8 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . expected_order_revision; block_id.
-     * text
+     * . expected_order_revision. block_id.
+     *
      */
     async blocksTextRaw(requestParameters: BlocksTextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -1272,8 +1364,8 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . expected_order_revision; block_id.
-     * text
+     * . expected_order_revision. block_id.
+     *
      */
     async blocksText(requestParameters: BlocksTextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto> {
         const response = await this.blocksTextRaw(requestParameters, initOverrides);
@@ -1281,8 +1373,8 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . expected_order_revision; block_id.
-     * timer
+     * . payload.content.datetime_end. expected_order_revision. block_id.
+     *
      */
     async blocksTimerRaw(requestParameters: BlocksTimerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -1343,8 +1435,8 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . expected_order_revision; block_id.
-     * timer
+     * . payload.content.datetime_end. expected_order_revision. block_id.
+     *
      */
     async blocksTimer(requestParameters: BlocksTimerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto> {
         const response = await this.blocksTimerRaw(requestParameters, initOverrides);
@@ -1352,8 +1444,8 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . expected_order_revision; block_id.
-     * video
+     * . , payload.video.url. expected_order_revision. block_id.
+     *
      */
     async blocksVideoRaw(requestParameters: BlocksVideoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -1414,8 +1506,8 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . expected_order_revision; block_id.
-     * video
+     * . , payload.video.url. expected_order_revision. block_id.
+     *
      */
     async blocksVideo(requestParameters: BlocksVideoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto> {
         const response = await this.blocksVideoRaw(requestParameters, initOverrides);
@@ -1423,8 +1515,8 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . expected_order_revision; block_id.
-     * widget
+     * . payload.channel_id payload.placement. expected_order_revision. block_id.
+     *
      */
     async blocksWidgetRaw(requestParameters: BlocksWidgetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -1485,8 +1577,8 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . expected_order_revision; block_id.
-     * widget
+     * . payload.channel_id payload.placement. expected_order_revision. block_id.
+     *
      */
     async blocksWidget(requestParameters: BlocksWidgetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto> {
         const response = await this.blocksWidgetRaw(requestParameters, initOverrides);
@@ -1494,7 +1586,7 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
+     * . . expected_revision.
      *
      */
     async deleteBlocksActionRaw(requestParameters: DeleteBlocksActionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>> {
@@ -1563,7 +1655,7 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
+     * . . expected_revision.
      *
      */
     async deleteBlocksAction(requestParameters: DeleteBlocksActionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto> {
@@ -1572,8 +1664,8 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     * URL
+     * . app.method_name. app.installation_id .
+     *
      */
     async updateBlocksActionAppActionRaw(requestParameters: UpdateBlocksActionAppActionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -1641,8 +1733,8 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     * URL
+     * . app.method_name. app.installation_id .
+     *
      */
     async updateBlocksActionAppAction(requestParameters: UpdateBlocksActionAppActionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto> {
         const response = await this.updateBlocksActionAppActionRaw(requestParameters, initOverrides);
@@ -1806,8 +1898,8 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     * URL
+     * . url. .
+     *
      */
     async updateBlocksActionOpenUrlRaw(requestParameters: UpdateBlocksActionOpenUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -1875,8 +1967,8 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     * URL
+     * . url. .
+     *
      */
     async updateBlocksActionOpenUrl(requestParameters: UpdateBlocksActionOpenUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto> {
         const response = await this.updateBlocksActionOpenUrlRaw(requestParameters, initOverrides);
@@ -1962,7 +2054,7 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * payload . , expected_revision; 409 . .
+     * payload . , . expected_revision. 409 . .
      *
      */
     async updateBlocksAppRaw(requestParameters: UpdateBlocksAppRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>> {
@@ -2031,7 +2123,7 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * payload . , expected_revision; 409 . .
+     * payload . , . expected_revision. 409 . .
      *
      */
     async updateBlocksApp(requestParameters: UpdateBlocksAppRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto> {
@@ -2040,7 +2132,7 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * payload . , expected_revision; 409 . .
+     * payload . , . expected_revision. 409 . .
      * -
      */
     async updateBlocksBookingRaw(requestParameters: UpdateBlocksBookingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>> {
@@ -2109,7 +2201,7 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * payload . , expected_revision; 409 . .
+     * payload . , . expected_revision. 409 . .
      * -
      */
     async updateBlocksBooking(requestParameters: UpdateBlocksBookingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto> {
@@ -2118,8 +2210,8 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * payload . , expected_revision; 409 . .
-     * button
+     * . payload expected_revision. . 409 .
+     *
      */
     async updateBlocksButtonRaw(requestParameters: UpdateBlocksButtonRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -2187,8 +2279,8 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * payload . , expected_revision; 409 . .
-     * button
+     * . payload expected_revision. . 409 .
+     *
      */
     async updateBlocksButton(requestParameters: UpdateBlocksButtonRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto> {
         const response = await this.updateBlocksButtonRaw(requestParameters, initOverrides);
@@ -2196,8 +2288,8 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * payload . , expected_revision; 409 . .
-     * cover
+     * payload . , . expected_revision. 409 . .
+     *
      */
     async updateBlocksCoverRaw(requestParameters: UpdateBlocksCoverRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -2265,8 +2357,8 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * payload . , expected_revision; 409 . .
-     * cover
+     * payload . , . expected_revision. 409 . .
+     *
      */
     async updateBlocksCover(requestParameters: UpdateBlocksCoverRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto> {
         const response = await this.updateBlocksCoverRaw(requestParameters, initOverrides);
@@ -2274,8 +2366,8 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * payload . , expected_revision; 409 . .
-     * features
+     * payload . , . expected_revision. 409 . .
+     *
      */
     async updateBlocksFeaturesRaw(requestParameters: UpdateBlocksFeaturesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -2343,8 +2435,8 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * payload . , expected_revision; 409 . .
-     * features
+     * payload . , . expected_revision. 409 . .
+     *
      */
     async updateBlocksFeatures(requestParameters: UpdateBlocksFeaturesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto> {
         const response = await this.updateBlocksFeaturesRaw(requestParameters, initOverrides);
@@ -2352,8 +2444,86 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * payload . PATCH blocks/:blockId/html . , expected_revision; 409 . . HTML- , CSS JS ; style on*- HTML . HTML. JavaScript payload.js.
-     * html
+     * payload . , . expected_revision. 409 . .
+     *
+     */
+    async updateBlocksFormRaw(requestParameters: UpdateBlocksFormRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>> {
+        if (requestParameters['resourceId'] == null) {
+            throw new runtime.RequiredError(
+                'resourceId',
+                'Required parameter "resourceId" was null or undefined when calling updateBlocksForm().'
+            );
+        }
+
+        if (requestParameters['blockId'] == null) {
+            throw new runtime.RequiredError(
+                'blockId',
+                'Required parameter "blockId" was null or undefined when calling updateBlocksForm().'
+            );
+        }
+
+        if (requestParameters['updateFormLandingBlockDto'] == null) {
+            throw new runtime.RequiredError(
+                'updateFormLandingBlockDto',
+                'Required parameter "updateFormLandingBlockDto" was null or undefined when calling updateBlocksForm().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['xLandingEditorSessionId'] != null) {
+            headerParameters['x-landing-editor-session-id'] = String(requestParameters['xLandingEditorSessionId']);
+        }
+
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_landings"]);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_landings"]);
+        }
+
+        const response = await this.request({
+            path: `/api/landings/{resourceId}/blocks/{blockId}/form`.replace(`{${"resourceId"}}`, encodeURIComponent(String(requestParameters['resourceId']))).replace(`{${"blockId"}}`, encodeURIComponent(String(requestParameters['blockId']))),
+            method: 'PUT',
+            headers: headerParameters,
+            query: queryParameters,
+            body: UpdateFormLandingBlockDtoToJSON(requestParameters['updateFormLandingBlockDto']),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => LandingBlockContentMutationResponseDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * payload . , . expected_revision. 409 . .
+     *
+     */
+    async updateBlocksForm(requestParameters: UpdateBlocksFormRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto> {
+        const response = await this.updateBlocksFormRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * HTML- . PATCH blocks/:blockId/html. payload , CSS JavaScript . , payload.js. expected_revision. 409 . . style on*- HTML. HTML.
+     * HTML-
      */
     async updateBlocksHtmlRaw(requestParameters: UpdateBlocksHtmlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -2421,8 +2591,8 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * payload . PATCH blocks/:blockId/html . , expected_revision; 409 . . HTML- , CSS JS ; style on*- HTML . HTML. JavaScript payload.js.
-     * html
+     * HTML- . PATCH blocks/:blockId/html. payload , CSS JavaScript . , payload.js. expected_revision. 409 . . style on*- HTML. HTML.
+     * HTML-
      */
     async updateBlocksHtml(requestParameters: UpdateBlocksHtmlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto> {
         const response = await this.updateBlocksHtmlRaw(requestParameters, initOverrides);
@@ -2430,7 +2600,7 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * HTML- . payload. revision; expected_revision . . , 409 : . , . block_id revision HTML. MCP- read_tool_result path.
+     * . expected_revision . . , , API 409 . . , . block_id revision. MCP read_tool_result path.
      * HTML, CSS JavaScript
      */
     async updateBlocksHtml2Raw(requestParameters: UpdateBlocksHtml2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingHtmlPatchResponseDto>> {
@@ -2499,7 +2669,7 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * HTML- . payload. revision; expected_revision . . , 409 : . , . block_id revision HTML. MCP- read_tool_result path.
+     * . expected_revision . . , , API 409 . . , . block_id revision. MCP read_tool_result path.
      * HTML, CSS JavaScript
      */
     async updateBlocksHtml2(requestParameters: UpdateBlocksHtml2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingHtmlPatchResponseDto> {
@@ -2508,8 +2678,8 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * payload . , expected_revision; 409 . .
-     * image
+     * , payload expected_revision. , . . 409 . .
+     *
      */
     async updateBlocksImageRaw(requestParameters: UpdateBlocksImageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -2577,8 +2747,8 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * payload . , expected_revision; 409 . .
-     * image
+     * , payload expected_revision. , . . 409 . .
+     *
      */
     async updateBlocksImage(requestParameters: UpdateBlocksImageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto> {
         const response = await this.updateBlocksImageRaw(requestParameters, initOverrides);
@@ -2664,7 +2834,7 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * ( other) . payload: {}; .
+     * is_visible ( other). expected_revision {} payload.
      *
      */
     async updateBlocksOtherRaw(requestParameters: UpdateBlocksOtherRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>> {
@@ -2733,7 +2903,7 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * ( other) . payload: {}; .
+     * is_visible ( other). expected_revision {} payload.
      *
      */
     async updateBlocksOther(requestParameters: UpdateBlocksOtherRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto> {
@@ -2742,8 +2912,8 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * payload . , expected_revision; 409 . .
-     * products
+     * payload . , . expected_revision. 409 . .
+     *
      */
     async updateBlocksProductsRaw(requestParameters: UpdateBlocksProductsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -2811,8 +2981,8 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * payload . , expected_revision; 409 . .
-     * products
+     * payload . , . expected_revision. 409 . .
+     *
      */
     async updateBlocksProducts(requestParameters: UpdateBlocksProductsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto> {
         const response = await this.updateBlocksProductsRaw(requestParameters, initOverrides);
@@ -2820,8 +2990,8 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * payload . , expected_revision; 409 . .
-     * reviews
+     * payload . , . expected_revision. 409 . .
+     *
      */
     async updateBlocksReviewsRaw(requestParameters: UpdateBlocksReviewsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -2889,8 +3059,8 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * payload . , expected_revision; 409 . .
-     * reviews
+     * payload . , . expected_revision. 409 . .
+     *
      */
     async updateBlocksReviews(requestParameters: UpdateBlocksReviewsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto> {
         const response = await this.updateBlocksReviewsRaw(requestParameters, initOverrides);
@@ -2898,8 +3068,8 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * payload . , expected_revision; 409 . .
-     * text
+     * payload . , . expected_revision. 409 . .
+     *
      */
     async updateBlocksTextRaw(requestParameters: UpdateBlocksTextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -2967,8 +3137,8 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * payload . , expected_revision; 409 . .
-     * text
+     * payload . , . expected_revision. 409 . .
+     *
      */
     async updateBlocksText(requestParameters: UpdateBlocksTextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto> {
         const response = await this.updateBlocksTextRaw(requestParameters, initOverrides);
@@ -2976,8 +3146,8 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * payload . , expected_revision; 409 . .
-     * timer
+     * payload . , . expected_revision. 409 . .
+     *
      */
     async updateBlocksTimerRaw(requestParameters: UpdateBlocksTimerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -3045,8 +3215,8 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * payload . , expected_revision; 409 . .
-     * timer
+     * payload . , . expected_revision. 409 . .
+     *
      */
     async updateBlocksTimer(requestParameters: UpdateBlocksTimerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto> {
         const response = await this.updateBlocksTimerRaw(requestParameters, initOverrides);
@@ -3054,8 +3224,8 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * payload . , expected_revision; 409 . .
-     * video
+     * payload . , . expected_revision. 409 . .
+     *
      */
     async updateBlocksVideoRaw(requestParameters: UpdateBlocksVideoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -3123,8 +3293,8 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * payload . , expected_revision; 409 . .
-     * video
+     * payload . , . expected_revision. 409 . .
+     *
      */
     async updateBlocksVideo(requestParameters: UpdateBlocksVideoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto> {
         const response = await this.updateBlocksVideoRaw(requestParameters, initOverrides);
@@ -3132,7 +3302,7 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * payload . , expected_revision; 409 . .
+     * payload . , . expected_revision. 409 . .
      *
      */
     async updateBlocksWidgetRaw(requestParameters: UpdateBlocksWidgetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>> {
@@ -3201,7 +3371,7 @@ export class LandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * payload . , expected_revision; 409 . .
+     * payload . , . expected_revision. 409 . .
      *
      */
     async updateBlocksWidget(requestParameters: UpdateBlocksWidgetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto> {
@@ -3251,6 +3421,14 @@ export const BlocksFeaturesAcceptLanguageEnum = {
     En: 'en'
 } as const;
 export type BlocksFeaturesAcceptLanguageEnum = typeof BlocksFeaturesAcceptLanguageEnum[keyof typeof BlocksFeaturesAcceptLanguageEnum];
+/**
+ * @export
+ */
+export const BlocksFormAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+} as const;
+export type BlocksFormAcceptLanguageEnum = typeof BlocksFormAcceptLanguageEnum[keyof typeof BlocksFormAcceptLanguageEnum];
 /**
  * @export
  */
@@ -3419,6 +3597,14 @@ export const UpdateBlocksFeaturesAcceptLanguageEnum = {
     En: 'en'
 } as const;
 export type UpdateBlocksFeaturesAcceptLanguageEnum = typeof UpdateBlocksFeaturesAcceptLanguageEnum[keyof typeof UpdateBlocksFeaturesAcceptLanguageEnum];
+/**
+ * @export
+ */
+export const UpdateBlocksFormAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+} as const;
+export type UpdateBlocksFormAcceptLanguageEnum = typeof UpdateBlocksFormAcceptLanguageEnum[keyof typeof UpdateBlocksFormAcceptLanguageEnum];
 /**
  * @export
  */

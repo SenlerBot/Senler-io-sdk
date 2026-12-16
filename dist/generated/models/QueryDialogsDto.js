@@ -13,7 +13,7 @@
  * Do not edit the class manually.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.QueryDialogsDtoSpamStatusEnum = exports.QueryDialogsDtoMuteStatusEnum = exports.QueryDialogsDtoDialogTypeEnum = exports.QueryDialogsDtoOperatorAssignmentEnum = exports.QueryDialogsDtoLeadResponseStatusEnum = exports.QueryDialogsDtoOperatorResponseStatusEnum = exports.QueryDialogsDtoStatusEnum = exports.QueryDialogsDtoSortByEnum = exports.QueryDialogsDtoSnoozeStatusEnum = exports.QueryDialogsDtoSupportGroupAssignmentEnum = void 0;
+exports.QueryDialogsDtoSpamStatusEnum = exports.QueryDialogsDtoMuteStatusEnum = exports.QueryDialogsDtoDialogTypeEnum = exports.QueryDialogsDtoOperatorAssignmentEnum = exports.QueryDialogsDtoContactResponseStatusEnum = exports.QueryDialogsDtoOperatorResponseStatusEnum = exports.QueryDialogsDtoStatusEnum = exports.QueryDialogsDtoSortByEnum = exports.QueryDialogsDtoSnoozeStatusEnum = exports.QueryDialogsDtoSupportGroupAssignmentEnum = void 0;
 exports.instanceOfQueryDialogsDto = instanceOfQueryDialogsDto;
 exports.QueryDialogsDtoFromJSON = QueryDialogsDtoFromJSON;
 exports.QueryDialogsDtoFromJSONTyped = QueryDialogsDtoFromJSONTyped;
@@ -59,7 +59,7 @@ exports.QueryDialogsDtoOperatorResponseStatusEnum = {
 /**
  * @export
  */
-exports.QueryDialogsDtoLeadResponseStatusEnum = {
+exports.QueryDialogsDtoContactResponseStatusEnum = {
     Answered: 'answered',
     Unanswered: 'unanswered',
     NotApplicable: 'not_applicable'
@@ -131,12 +131,13 @@ function QueryDialogsDtoFromJSONTyped(json, ignoreDiscriminator) {
         'testAutomationId': json['test_automation_id'] == null ? undefined : json['test_automation_id'],
         'testAutomationTriggerNodeId': json['test_automation_trigger_node_id'] == null ? undefined : json['test_automation_trigger_node_id'],
         'testAutomationTriggerSessionId': json['test_automation_trigger_session_id'] == null ? undefined : json['test_automation_trigger_session_id'],
-        'leadId': json['lead_id'] == null ? undefined : json['lead_id'],
+        'contactId': json['contact_id'] == null ? undefined : json['contact_id'],
+        'contactIds': json['contact_ids'] == null ? undefined : json['contact_ids'],
         'dialogIds': json['dialog_ids'] == null ? undefined : json['dialog_ids'],
         'selectionRef': json['selection_ref'] == null ? undefined : json['selection_ref'],
         'status': json['status'] == null ? undefined : json['status'],
         'operatorResponseStatus': json['operator_response_status'] == null ? undefined : json['operator_response_status'],
-        'leadResponseStatus': json['lead_response_status'] == null ? undefined : json['lead_response_status'],
+        'contactResponseStatus': json['contact_response_status'] == null ? undefined : json['contact_response_status'],
         'operatorAssignment': json['operator_assignment'] == null ? undefined : json['operator_assignment'],
         'operatorUserId': json['operator_user_id'] == null ? undefined : json['operator_user_id'],
         'dialogType': json['dialog_type'] == null ? undefined : json['dialog_type'],
@@ -144,7 +145,7 @@ function QueryDialogsDtoFromJSONTyped(json, ignoreDiscriminator) {
         'spaceId': json['space_id'] == null ? undefined : json['space_id'],
         'spaceIds': json['space_ids'] == null ? undefined : json['space_ids'],
         'hasChannel': json['has_channel'] == null ? undefined : json['has_channel'],
-        'hasLead': json['has_lead'] == null ? undefined : json['has_lead'],
+        'hasContact': json['has_contact'] == null ? undefined : json['has_contact'],
         'hasEvents': json['has_events'] == null ? undefined : json['has_events'],
         'hasMessageNotes': json['has_message_notes'] == null ? undefined : json['has_message_notes'],
         'isTest': json['is_test'] == null ? undefined : json['is_test'],
@@ -184,12 +185,13 @@ function QueryDialogsDtoToJSONTyped(value, ignoreDiscriminator = false) {
         'test_automation_id': value['testAutomationId'],
         'test_automation_trigger_node_id': value['testAutomationTriggerNodeId'],
         'test_automation_trigger_session_id': value['testAutomationTriggerSessionId'],
-        'lead_id': value['leadId'],
+        'contact_id': value['contactId'],
+        'contact_ids': value['contactIds'],
         'dialog_ids': value['dialogIds'],
         'selection_ref': value['selectionRef'],
         'status': value['status'],
         'operator_response_status': value['operatorResponseStatus'],
-        'lead_response_status': value['leadResponseStatus'],
+        'contact_response_status': value['contactResponseStatus'],
         'operator_assignment': value['operatorAssignment'],
         'operator_user_id': value['operatorUserId'],
         'dialog_type': value['dialogType'],
@@ -197,7 +199,7 @@ function QueryDialogsDtoToJSONTyped(value, ignoreDiscriminator = false) {
         'space_id': value['spaceId'],
         'space_ids': value['spaceIds'],
         'has_channel': value['hasChannel'],
-        'has_lead': value['hasLead'],
+        'has_contact': value['hasContact'],
         'has_events': value['hasEvents'],
         'has_message_notes': value['hasMessageNotes'],
         'is_test': value['isTest'],

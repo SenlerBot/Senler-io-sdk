@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { FunnelPreviewLeadDto } from './FunnelPreviewLeadDto';
+import type { FunnelPreviewContactDto } from './FunnelPreviewContactDto';
 import {
-    FunnelPreviewLeadDtoFromJSON,
-    FunnelPreviewLeadDtoFromJSONTyped,
-    FunnelPreviewLeadDtoToJSON,
-    FunnelPreviewLeadDtoToJSONTyped,
-} from './FunnelPreviewLeadDto';
+    FunnelPreviewContactDtoFromJSON,
+    FunnelPreviewContactDtoFromJSONTyped,
+    FunnelPreviewContactDtoToJSON,
+    FunnelPreviewContactDtoToJSONTyped,
+} from './FunnelPreviewContactDto';
 
 /**
  * FunnelPreviewResponseDto.
@@ -29,10 +29,10 @@ import {
 export interface FunnelPreviewResponseDto {
     /**
      * 50
-     * @type {Array<FunnelPreviewLeadDto>}
+     * @type {Array<FunnelPreviewContactDto>}
      * @memberof FunnelPreviewResponseDto
      */
-    leads: Array<FunnelPreviewLeadDto>;
+    contacts: Array<FunnelPreviewContactDto>;
     /**
      * ;
      * @type {boolean}
@@ -45,7 +45,7 @@ export interface FunnelPreviewResponseDto {
  * Check if a given object implements the FunnelPreviewResponseDto interface.
  */
 export function instanceOfFunnelPreviewResponseDto(value: object): value is FunnelPreviewResponseDto {
-    if (!('leads' in value) || value['leads'] === undefined) return false;
+    if (!('contacts' in value) || value['contacts'] === undefined) return false;
     if (!('hasMore' in value) || value['hasMore'] === undefined) return false;
     return true;
 }
@@ -60,7 +60,7 @@ export function FunnelPreviewResponseDtoFromJSONTyped(json: any, ignoreDiscrimin
     }
     return {
 
-        'leads': ((json['leads'] as Array<any>).map(FunnelPreviewLeadDtoFromJSON)),
+        'contacts': ((json['contacts'] as Array<any>).map(FunnelPreviewContactDtoFromJSON)),
         'hasMore': json['has_more'],
     };
 }
@@ -76,7 +76,7 @@ export function FunnelPreviewResponseDtoToJSONTyped(value?: FunnelPreviewRespons
 
     return {
 
-        'leads': ((value['leads'] as Array<any>).map(FunnelPreviewLeadDtoToJSON)),
+        'contacts': ((value['contacts'] as Array<any>).map(FunnelPreviewContactDtoToJSON)),
         'has_more': value['hasMore'],
     };
 }

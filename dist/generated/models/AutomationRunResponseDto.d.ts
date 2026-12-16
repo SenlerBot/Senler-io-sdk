@@ -72,11 +72,11 @@ export interface AutomationRunResponseDto {
      */
     paused: boolean;
     /**
-     * lead id.
+     * .
      * @type {string}
      * @memberof AutomationRunResponseDto
      */
-    leadId: string | null;
+    contactId: string | null;
     /**
      * dialog id.
      * @type {string}

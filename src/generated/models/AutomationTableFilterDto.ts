@@ -105,7 +105,7 @@ export type AutomationTableFilterDtoValueSourceEnum = typeof AutomationTableFilt
  */
 export const AutomationTableFilterDtoVariableScopeEnum = {
     Run: 'run',
-    Lead: 'lead',
+    Contact: 'contact',
     Dialog: 'dialog',
     Project: 'project'
 } as const;

@@ -38,6 +38,7 @@ function BookingAppointmentsDtoFromJSONTyped(json, ignoreDiscriminator) {
     }
     return {
         'items': (json['items'].map(BookingAppointmentDto_1.BookingAppointmentDtoFromJSON)),
+        'firstDate': json['first_date'] == null ? undefined : (new Date(json['first_date'])),
         'nextBeforeId': json['next_before_id'],
     };
 }
@@ -50,6 +51,7 @@ function BookingAppointmentsDtoToJSONTyped(value, ignoreDiscriminator = false) {
     }
     return {
         'items': (value['items'].map(BookingAppointmentDto_1.BookingAppointmentDtoToJSON)),
+        'first_date': value['firstDate'] == null ? undefined : (value['firstDate'].toISOString().substring(0, 10)),
         'next_before_id': value['nextBeforeId'],
     };
 }

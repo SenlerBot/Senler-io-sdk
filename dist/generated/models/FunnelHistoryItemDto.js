@@ -19,7 +19,7 @@ exports.FunnelHistoryItemDtoFromJSON = FunnelHistoryItemDtoFromJSON;
 exports.FunnelHistoryItemDtoFromJSONTyped = FunnelHistoryItemDtoFromJSONTyped;
 exports.FunnelHistoryItemDtoToJSON = FunnelHistoryItemDtoToJSON;
 exports.FunnelHistoryItemDtoToJSONTyped = FunnelHistoryItemDtoToJSONTyped;
-const FunnelHistoryLeadDto_1 = require("./FunnelHistoryLeadDto");
+const FunnelHistoryContactDto_1 = require("./FunnelHistoryContactDto");
 /**
  * @export
  */
@@ -36,9 +36,9 @@ exports.FunnelHistoryItemDtoReasonEnum = {
 function instanceOfFunnelHistoryItemDto(value) {
     if (!('id' in value) || value['id'] === undefined)
         return false;
-    if (!('leadId' in value) || value['leadId'] === undefined)
+    if (!('channelId' in value) || value['channelId'] === undefined)
         return false;
-    if (!('lead' in value) || value['lead'] === undefined)
+    if (!('contact' in value) || value['contact'] === undefined)
         return false;
     if (!('occurredAt' in value) || value['occurredAt'] === undefined)
         return false;
@@ -65,8 +65,9 @@ function FunnelHistoryItemDtoFromJSONTyped(json, ignoreDiscriminator) {
     }
     return {
         'id': json['id'],
-        'leadId': json['lead_id'],
-        'lead': (0, FunnelHistoryLeadDto_1.FunnelHistoryLeadDtoFromJSON)(json['lead']),
+        'channelId': json['channel_id'],
+        'contactId': json['contact_id'] == null ? undefined : json['contact_id'],
+        'contact': (0, FunnelHistoryContactDto_1.FunnelHistoryContactDtoFromJSON)(json['contact']),
         'occurredAt': (new Date(json['occurred_at'])),
         'fromStageName': json['from_stage_name'],
         'toStageName': json['to_stage_name'],
@@ -85,8 +86,9 @@ function FunnelHistoryItemDtoToJSONTyped(value, ignoreDiscriminator = false) {
     }
     return {
         'id': value['id'],
-        'lead_id': value['leadId'],
-        'lead': (0, FunnelHistoryLeadDto_1.FunnelHistoryLeadDtoToJSON)(value['lead']),
+        'channel_id': value['channelId'],
+        'contact_id': value['contactId'],
+        'contact': (0, FunnelHistoryContactDto_1.FunnelHistoryContactDtoToJSON)(value['contact']),
         'occurred_at': ((value['occurredAt']).toISOString()),
         'from_stage_name': value['fromStageName'],
         'to_stage_name': value['toStageName'],

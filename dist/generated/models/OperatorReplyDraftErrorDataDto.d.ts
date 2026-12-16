@@ -22,6 +22,18 @@ export interface OperatorReplyDraftErrorDataDto {
      * @memberof OperatorReplyDraftErrorDataDto
      */
     code: OperatorReplyDraftErrorCode;
+    /**
+     * HTTP- .
+     * @type {string}
+     * @memberof OperatorReplyDraftErrorDataDto
+     */
+    requestId?: string;
+    /**
+     * .
+     * @type {string}
+     * @memberof OperatorReplyDraftErrorDataDto
+     */
+    errorId?: string;
 }
 /**
  * Check if a given object implements the OperatorReplyDraftErrorDataDto interface.

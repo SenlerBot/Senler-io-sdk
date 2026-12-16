@@ -54,9 +54,9 @@ function instanceOfRolePermissionsDto(value) {
         return false;
     if (!('canManageSpaces' in value) || value['canManageSpaces'] === undefined)
         return false;
-    if (!('canViewLeads' in value) || value['canViewLeads'] === undefined)
+    if (!('canViewContacts' in value) || value['canViewContacts'] === undefined)
         return false;
-    if (!('canManageLeads' in value) || value['canManageLeads'] === undefined)
+    if (!('canManageContacts' in value) || value['canManageContacts'] === undefined)
         return false;
     if (!('canViewSegments' in value) || value['canViewSegments'] === undefined)
         return false;
@@ -164,8 +164,8 @@ function RolePermissionsDtoFromJSONTyped(json, ignoreDiscriminator) {
         'canManageDeliveries': json['can_manage_deliveries'],
         'canViewSpaces': json['can_view_spaces'],
         'canManageSpaces': json['can_manage_spaces'],
-        'canViewLeads': json['can_view_leads'],
-        'canManageLeads': json['can_manage_leads'],
+        'canViewContacts': json['can_view_contacts'],
+        'canManageContacts': json['can_manage_contacts'],
         'canViewSegments': json['can_view_segments'],
         'canManageSegments': json['can_manage_segments'],
         'canViewLandings': json['can_view_landings'],
@@ -232,8 +232,8 @@ function RolePermissionsDtoToJSONTyped(value, ignoreDiscriminator = false) {
         'can_manage_deliveries': value['canManageDeliveries'],
         'can_view_spaces': value['canViewSpaces'],
         'can_manage_spaces': value['canManageSpaces'],
-        'can_view_leads': value['canViewLeads'],
-        'can_manage_leads': value['canManageLeads'],
+        'can_view_contacts': value['canViewContacts'],
+        'can_manage_contacts': value['canManageContacts'],
         'can_view_segments': value['canViewSegments'],
         'can_manage_segments': value['canManageSegments'],
         'can_view_landings': value['canViewLandings'],

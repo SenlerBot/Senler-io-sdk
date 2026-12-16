@@ -317,7 +317,7 @@ class AgentsApi extends runtime.BaseAPI {
         await this.deleteAgentsRaw(requestParameters, initOverrides);
     }
     /**
-     * .
+     * , .
      *
      */
     async deleteAgentsDraftRaw(requestParameters, initOverrides) {
@@ -353,7 +353,7 @@ class AgentsApi extends runtime.BaseAPI {
         return new runtime.VoidApiResponse(response);
     }
     /**
-     * .
+     * , .
      *
      */
     async deleteAgentsDraft(requestParameters, initOverrides) {

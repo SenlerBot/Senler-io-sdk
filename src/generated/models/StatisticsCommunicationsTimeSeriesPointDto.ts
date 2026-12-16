@@ -36,7 +36,7 @@ export interface StatisticsCommunicationsTimeSeriesPointDto {
      * @type {number}
      * @memberof StatisticsCommunicationsTimeSeriesPointDto
      */
-    leadMessages: number;
+    contactMessages: number;
     /**
      * , AI-, ; AI-
      * @type {number}
@@ -63,7 +63,7 @@ export interface StatisticsCommunicationsTimeSeriesPointDto {
 export function instanceOfStatisticsCommunicationsTimeSeriesPointDto(value: object): value is StatisticsCommunicationsTimeSeriesPointDto {
     if (!('timestamp' in value) || value['timestamp'] === undefined) return false;
     if (!('messagesTotal' in value) || value['messagesTotal'] === undefined) return false;
-    if (!('leadMessages' in value) || value['leadMessages'] === undefined) return false;
+    if (!('contactMessages' in value) || value['contactMessages'] === undefined) return false;
     if (!('aiMessages' in value) || value['aiMessages'] === undefined) return false;
     if (!('operatorMessages' in value) || value['operatorMessages'] === undefined) return false;
     if (!('newDialogs' in value) || value['newDialogs'] === undefined) return false;
@@ -82,7 +82,7 @@ export function StatisticsCommunicationsTimeSeriesPointDtoFromJSONTyped(json: an
 
         'timestamp': (new Date(json['timestamp'])),
         'messagesTotal': json['messages_total'],
-        'leadMessages': json['lead_messages'],
+        'contactMessages': json['contact_messages'],
         'aiMessages': json['ai_messages'],
         'operatorMessages': json['operator_messages'],
         'newDialogs': json['new_dialogs'],
@@ -102,7 +102,7 @@ export function StatisticsCommunicationsTimeSeriesPointDtoToJSONTyped(value?: St
 
         'timestamp': ((value['timestamp']).toISOString()),
         'messages_total': value['messagesTotal'],
-        'lead_messages': value['leadMessages'],
+        'contact_messages': value['contactMessages'],
         'ai_messages': value['aiMessages'],
         'operator_messages': value['operatorMessages'],
         'new_dialogs': value['newDialogs'],

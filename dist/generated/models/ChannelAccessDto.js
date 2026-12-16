@@ -30,9 +30,9 @@ function instanceOfChannelAccessDto(value) {
         return false;
     if (!('canManageDialogs' in value) || value['canManageDialogs'] === undefined)
         return false;
-    if (!('canViewLeads' in value) || value['canViewLeads'] === undefined)
+    if (!('canViewContacts' in value) || value['canViewContacts'] === undefined)
         return false;
-    if (!('canManageLeads' in value) || value['canManageLeads'] === undefined)
+    if (!('canManageContacts' in value) || value['canManageContacts'] === undefined)
         return false;
     if (!('canViewSpaces' in value) || value['canViewSpaces'] === undefined)
         return false;
@@ -56,8 +56,8 @@ function ChannelAccessDtoFromJSONTyped(json, ignoreDiscriminator) {
         'canManageChannel': json['can_manage_channel'],
         'canViewDialogs': json['can_view_dialogs'],
         'canManageDialogs': json['can_manage_dialogs'],
-        'canViewLeads': json['can_view_leads'],
-        'canManageLeads': json['can_manage_leads'],
+        'canViewContacts': json['can_view_contacts'],
+        'canManageContacts': json['can_manage_contacts'],
         'canViewSpaces': json['can_view_spaces'],
         'canManageSpaces': json['can_manage_spaces'],
         'canViewDataSources': json['can_view_data_sources'],
@@ -76,8 +76,8 @@ function ChannelAccessDtoToJSONTyped(value, ignoreDiscriminator = false) {
         'can_manage_channel': value['canManageChannel'],
         'can_view_dialogs': value['canViewDialogs'],
         'can_manage_dialogs': value['canManageDialogs'],
-        'can_view_leads': value['canViewLeads'],
-        'can_manage_leads': value['canManageLeads'],
+        'can_view_contacts': value['canViewContacts'],
+        'can_manage_contacts': value['canManageContacts'],
         'can_view_spaces': value['canViewSpaces'],
         'can_manage_spaces': value['canManageSpaces'],
         'can_view_data_sources': value['canViewDataSources'],

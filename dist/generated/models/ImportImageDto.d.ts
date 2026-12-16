@@ -16,7 +16,7 @@
  */
 export interface ImportImageDto {
     /**
-     * HTTP(S) URL , storage_url . url attachment_id. ; PUT .
+     * HTTP(S) URL , storage_url . url attachment_id. PUT .
      * @type {string}
      * @memberof ImportImageDto
      */
@@ -28,7 +28,7 @@ export interface ImportImageDto {
      */
     attachmentId?: string;
     /**
-     * . MIME-, .
+     * . .
      * @type {string}
      * @memberof ImportImageDto
      */

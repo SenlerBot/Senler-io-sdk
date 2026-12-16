@@ -330,8 +330,8 @@ export class MCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * MCP
+     * , . MCP- .
+     * MCP-
      */
     async deleteListsRaw(requestParameters: DeleteListsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
         if (requestParameters['id'] == null) {
@@ -378,16 +378,16 @@ export class MCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * MCP
+     * , . MCP- .
+     * MCP-
      */
     async deleteLists(requestParameters: DeleteListsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.deleteListsRaw(requestParameters, initOverrides);
     }
 
     /**
-     * MCP .
-     * MCP
+     * , . MCP- .
+     * MCP-
      */
     async deleteListsServersRaw(requestParameters: DeleteListsServersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<McpServerListResponseDto>> {
         if (requestParameters['listId'] == null) {
@@ -441,8 +441,8 @@ export class MCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * MCP .
-     * MCP
+     * , . MCP- .
+     * MCP-
      */
     async deleteListsServers(requestParameters: DeleteListsServersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<McpServerListResponseDto> {
         const response = await this.deleteListsServersRaw(requestParameters, initOverrides);

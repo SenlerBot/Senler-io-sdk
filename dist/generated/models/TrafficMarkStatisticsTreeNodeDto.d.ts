@@ -44,7 +44,7 @@ export interface TrafficMarkStatisticsTreeNodeDto {
      * @type {number}
      * @memberof TrafficMarkStatisticsTreeNodeDto
      */
-    uniqueLeads: number;
+    uniqueContacts: number;
     /**
      * UTM-
      * @type {boolean}

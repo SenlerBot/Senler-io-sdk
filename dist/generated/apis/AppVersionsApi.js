@@ -310,7 +310,7 @@ class AppVersionsApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * .
+     * . , . .
      *
      */
     async versionsPublishRaw(requestParameters, initOverrides) {
@@ -338,7 +338,7 @@ class AppVersionsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AppVersionResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * .
+     * . , . .
      *
      */
     async versionsPublish(requestParameters, initOverrides) {

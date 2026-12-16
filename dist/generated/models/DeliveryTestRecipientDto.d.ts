@@ -20,7 +20,13 @@ export interface DeliveryTestRecipientDto {
      * @type {string}
      * @memberof DeliveryTestRecipientDto
      */
-    leadId: string;
+    contactId: string;
+    /**
+     * UUID
+     * @type {string}
+     * @memberof DeliveryTestRecipientDto
+     */
+    channelId: string;
     /**
      *
      * @type {string}

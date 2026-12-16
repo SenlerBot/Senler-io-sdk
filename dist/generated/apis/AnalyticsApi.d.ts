@@ -200,22 +200,22 @@ export interface UpdateSummarizeSettingsRequest {
  */
 export declare class AnalyticsApi extends runtime.BaseAPI {
     /**
-     * . ; AI.
+     * . pausing. paused , .
      *
      */
     analysisJobsPauseRaw(requestParameters: AnalysisJobsPauseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AnalysisJobDto>>;
     /**
-     * . ; AI.
+     * . pausing. paused , .
      *
      */
     analysisJobsPause(requestParameters: AnalysisJobsPauseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AnalysisJobDto>;
     /**
-     * . ; AI.
+     * . max_credits .
      *
      */
     analysisJobsResumeRaw(requestParameters: AnalysisJobsResumeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AnalysisJobDto>>;
     /**
-     * . ; AI.
+     * . max_credits .
      *
      */
     analysisJobsResume(requestParameters: AnalysisJobsResumeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AnalysisJobDto>;
@@ -250,30 +250,32 @@ export declare class AnalyticsApi extends runtime.BaseAPI {
      */
     diagnosticsSave(requestParameters: DiagnosticsSaveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DiagnosticsResponseDto>;
     /**
+     * .
      * ,
      */
     getAgentMetricsCoverageRaw(requestParameters: GetAgentMetricsCoverageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentMetricsCoverageDto>>;
     /**
+     * .
      * ,
      */
     getAgentMetricsCoverage(requestParameters: GetAgentMetricsCoverageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentMetricsCoverageDto>;
     /**
-     * . , .
-     * L1:
+     * agentId. . , .
+     *
      */
     getAgentsTopMetricsRaw(requestParameters: GetAgentsTopMetricsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DrillDownByAgentResponseDto>>;
     /**
-     * . , .
-     * L1:
+     * agentId. . , .
+     *
      */
     getAgentsTopMetrics(requestParameters: GetAgentsTopMetricsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DrillDownByAgentResponseDto>;
     /**
-     * . ; AI.
+     * job_id , .
      *
      */
     getAnalysisJobsRaw(requestParameters: GetAnalysisJobsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AnalysisJobDto>>;
     /**
-     * . ; AI.
+     * job_id , .
      *
      */
     getAnalysisJobs(requestParameters: GetAnalysisJobsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AnalysisJobDto>;
@@ -298,12 +300,12 @@ export declare class AnalyticsApi extends runtime.BaseAPI {
      */
     getAnalysisJobsInsightHistory(requestParameters: GetAnalysisJobsInsightHistoryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<InsightHistoryDto>;
     /**
-     * . ; AI.
+     * . , , null.
      *
      */
     getAnalysisJobsLatestRaw(requestParameters: GetAnalysisJobsLatestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AnalysisJobDto>>;
     /**
-     * . ; AI.
+     * . , , null.
      *
      */
     getAnalysisJobsLatest(requestParameters: GetAnalysisJobsLatestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AnalysisJobDto>;
@@ -378,53 +380,53 @@ export declare class AnalyticsApi extends runtime.BaseAPI {
      */
     getMetricsLog(requestParameters: GetMetricsLogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MetricsLogResponseDto>;
     /**
-     * . , .
-     * L1:
+     * metricId , . , .
+     *
      */
     getMetricsTopAgentsRaw(requestParameters: GetMetricsTopAgentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DrillDownByMetricResponseDto>>;
     /**
-     * . , .
-     * L1:
+     * metricId , . , .
+     *
      */
     getMetricsTopAgents(requestParameters: GetMetricsTopAgentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DrillDownByMetricResponseDto>;
     /**
-     * .
-     * ID
+     * . ID items[].id -.
+     * - ID
      */
     getSummarizeRaw(requestParameters: GetSummarizeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SummarizationResponseDto>>;
     /**
-     * .
-     * ID
+     * . ID items[].id -.
+     * - ID
      */
     getSummarize(requestParameters: GetSummarizeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SummarizationResponseDto>;
     /**
      * . .
-     *
+     * -
      */
     getSummarizeEstimateRaw(requestParameters: GetSummarizeEstimateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<EstimateSummarizationResponseDto>>;
     /**
      * . .
-     *
+     * -
      */
     getSummarizeEstimate(requestParameters: GetSummarizeEstimateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<EstimateSummarizationResponseDto>;
     /**
-     * .
-     *
+     * , . 10 . offset.
+     * -
      */
     getSummarizeHistoryRaw(requestParameters: GetSummarizeHistoryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SummarizationHistoryResponseDto>>;
     /**
-     * .
-     *
+     * , . 10 . offset.
+     * -
      */
     getSummarizeHistory(requestParameters: GetSummarizeHistoryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SummarizationHistoryResponseDto>;
     /**
-     * .
-     *
+     * . , null.
+     * -
      */
     getSummarizeLatestRaw(requestParameters: GetSummarizeLatestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SummarizationResponseDto>>;
     /**
-     * .
-     *
+     * . , null.
+     * -
      */
     getSummarizeLatest(requestParameters: GetSummarizeLatestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SummarizationResponseDto>;
     /**
@@ -438,33 +440,33 @@ export declare class AnalyticsApi extends runtime.BaseAPI {
      */
     getSummarizeSettings(requestParameters: GetSummarizeSettingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SummarizationSettingsResponseDto>;
     /**
-     * . score, -3 .
-     * L0:
+     * (top=worst) (score). top=best . .
+     *
      */
     getTopAgentsRaw(requestParameters: GetTopAgentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TopAgentsResponseDto>>;
     /**
-     * . score, -3 .
-     * L0:
+     * (top=worst) (score). top=best . .
+     *
      */
     getTopAgents(requestParameters: GetTopAgentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TopAgentsResponseDto>;
     /**
-     * . (anomaly/trend/normative) /.
-     * L0:
+     * , . (top=worst), top=best .
+     *
      */
     getTopMetricsRaw(requestParameters: GetTopMetricsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TopMetricsResponseDto>>;
     /**
-     * . (anomaly/trend/normative) /.
-     * L0:
+     * , . (top=worst), top=best .
+     *
      */
     getTopMetrics(requestParameters: GetTopMetricsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TopMetricsResponseDto>;
     /**
-     * AI- . model_id . .
-     *
+     * - id . (model_id), (max_credits) (operation_id).
+     * -
      */
     summarizeRaw(requestParameters: SummarizeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AnalysisJobDto>>;
     /**
-     * AI- . model_id . .
-     *
+     * - id . (model_id), (max_credits) (operation_id).
+     * -
      */
     summarize(requestParameters: SummarizeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AnalysisJobDto>;
     /**

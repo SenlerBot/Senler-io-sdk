@@ -46,7 +46,7 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.UpdateLandingBlocksWidgetAcceptLanguageEnum = exports.UpdateLandingBlocksVideoAcceptLanguageEnum = exports.UpdateLandingBlocksTimerAcceptLanguageEnum = exports.UpdateLandingBlocksTextAcceptLanguageEnum = exports.UpdateLandingBlocksReviewsAcceptLanguageEnum = exports.UpdateLandingBlocksProductsAcceptLanguageEnum = exports.UpdateLandingBlocksOtherAcceptLanguageEnum = exports.UpdateLandingBlocksInteractiveAcceptLanguageEnum = exports.UpdateLandingBlocksImageAcceptLanguageEnum = exports.UpdateLandingBlocksHtml2AcceptLanguageEnum = exports.UpdateLandingBlocksHtmlAcceptLanguageEnum = exports.UpdateLandingBlocksFeaturesAcceptLanguageEnum = exports.UpdateLandingBlocksCoverAcceptLanguageEnum = exports.UpdateLandingBlocksButtonAcceptLanguageEnum = exports.UpdateLandingBlocksBookingAcceptLanguageEnum = exports.UpdateLandingBlocksAppAcceptLanguageEnum = exports.UpdateLandingBlocksActionSubscribeSegmentAcceptLanguageEnum = exports.UpdateLandingBlocksActionOpenUrlAcceptLanguageEnum = exports.UpdateLandingBlocksActionOpenLandingAcceptLanguageEnum = exports.UpdateLandingBlocksActionOpenBookingAcceptLanguageEnum = exports.UpdateLandingBlocksActionAppActionAcceptLanguageEnum = exports.LandingBlocksWidgetAcceptLanguageEnum = exports.LandingBlocksVideoAcceptLanguageEnum = exports.LandingBlocksTimerAcceptLanguageEnum = exports.LandingBlocksTextAcceptLanguageEnum = exports.LandingBlocksReviewsAcceptLanguageEnum = exports.LandingBlocksProductsAcceptLanguageEnum = exports.LandingBlocksOtherAcceptLanguageEnum = exports.LandingBlocksInteractiveAcceptLanguageEnum = exports.LandingBlocksImageAcceptLanguageEnum = exports.LandingBlocksHtmlAcceptLanguageEnum = exports.LandingBlocksFeaturesAcceptLanguageEnum = exports.LandingBlocksCoverAcceptLanguageEnum = exports.LandingBlocksButtonAcceptLanguageEnum = exports.LandingBlocksBookingAcceptLanguageEnum = exports.LandingBlocksAppAcceptLanguageEnum = exports.DeleteLandingBlocksActionAcceptLanguageEnum = exports.AgentLandingBlocksApi = void 0;
+exports.UpdateLandingBlocksWidgetAcceptLanguageEnum = exports.UpdateLandingBlocksVideoAcceptLanguageEnum = exports.UpdateLandingBlocksTimerAcceptLanguageEnum = exports.UpdateLandingBlocksTextAcceptLanguageEnum = exports.UpdateLandingBlocksReviewsAcceptLanguageEnum = exports.UpdateLandingBlocksProductsAcceptLanguageEnum = exports.UpdateLandingBlocksOtherAcceptLanguageEnum = exports.UpdateLandingBlocksInteractiveAcceptLanguageEnum = exports.UpdateLandingBlocksImageAcceptLanguageEnum = exports.UpdateLandingBlocksHtml2AcceptLanguageEnum = exports.UpdateLandingBlocksHtmlAcceptLanguageEnum = exports.UpdateLandingBlocksFormAcceptLanguageEnum = exports.UpdateLandingBlocksFeaturesAcceptLanguageEnum = exports.UpdateLandingBlocksCoverAcceptLanguageEnum = exports.UpdateLandingBlocksButtonAcceptLanguageEnum = exports.UpdateLandingBlocksBookingAcceptLanguageEnum = exports.UpdateLandingBlocksAppAcceptLanguageEnum = exports.UpdateLandingBlocksActionSubscribeSegmentAcceptLanguageEnum = exports.UpdateLandingBlocksActionOpenUrlAcceptLanguageEnum = exports.UpdateLandingBlocksActionOpenLandingAcceptLanguageEnum = exports.UpdateLandingBlocksActionOpenBookingAcceptLanguageEnum = exports.UpdateLandingBlocksActionAppActionAcceptLanguageEnum = exports.LandingBlocksWidgetAcceptLanguageEnum = exports.LandingBlocksVideoAcceptLanguageEnum = exports.LandingBlocksTimerAcceptLanguageEnum = exports.LandingBlocksTextAcceptLanguageEnum = exports.LandingBlocksReviewsAcceptLanguageEnum = exports.LandingBlocksProductsAcceptLanguageEnum = exports.LandingBlocksOtherAcceptLanguageEnum = exports.LandingBlocksInteractiveAcceptLanguageEnum = exports.LandingBlocksImageAcceptLanguageEnum = exports.LandingBlocksHtmlAcceptLanguageEnum = exports.LandingBlocksFormAcceptLanguageEnum = exports.LandingBlocksFeaturesAcceptLanguageEnum = exports.LandingBlocksCoverAcceptLanguageEnum = exports.LandingBlocksButtonAcceptLanguageEnum = exports.LandingBlocksBookingAcceptLanguageEnum = exports.LandingBlocksAppAcceptLanguageEnum = exports.DeleteLandingBlocksActionAcceptLanguageEnum = exports.AgentLandingBlocksApi = void 0;
 const runtime = __importStar(require("../runtime"));
 const index_1 = require("../models/index");
 /**
@@ -54,7 +54,7 @@ const index_1 = require("../models/index");
  */
 class AgentLandingBlocksApi extends runtime.BaseAPI {
     /**
-     * , .
+     * . . expected_revision.
      *
      */
     async deleteLandingBlocksActionRaw(requestParameters, initOverrides) {
@@ -101,7 +101,7 @@ class AgentLandingBlocksApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingBlockContentMutationResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * , .
+     * . . expected_revision.
      *
      */
     async deleteLandingBlocksAction(requestParameters, initOverrides) {
@@ -109,8 +109,8 @@ class AgentLandingBlocksApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * . expected_order_revision; block_id.
-     * app
+     * . expected_order_revision. block_id.
+     *
      */
     async landingBlocksAppRaw(requestParameters, initOverrides) {
         if (requestParameters['resourceId'] == null) {
@@ -153,16 +153,16 @@ class AgentLandingBlocksApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingBlockCreateMutationResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * . expected_order_revision; block_id.
-     * app
+     * . expected_order_revision. block_id.
+     *
      */
     async landingBlocksApp(requestParameters, initOverrides) {
         const response = await this.landingBlocksAppRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * . expected_order_revision; block_id.
-     * booking
+     * . expected_order_revision. block_id.
+     * -
      */
     async landingBlocksBookingRaw(requestParameters, initOverrides) {
         if (requestParameters['resourceId'] == null) {
@@ -205,16 +205,16 @@ class AgentLandingBlocksApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingBlockCreateMutationResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * . expected_order_revision; block_id.
-     * booking
+     * . expected_order_revision. block_id.
+     * -
      */
     async landingBlocksBooking(requestParameters, initOverrides) {
         const response = await this.landingBlocksBookingRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * . expected_order_revision; block_id.
-     * button
+     * . expected_order_revision. block_id.
+     *
      */
     async landingBlocksButtonRaw(requestParameters, initOverrides) {
         if (requestParameters['resourceId'] == null) {
@@ -257,16 +257,16 @@ class AgentLandingBlocksApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingBlockCreateMutationResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * . expected_order_revision; block_id.
-     * button
+     * . expected_order_revision. block_id.
+     *
      */
     async landingBlocksButton(requestParameters, initOverrides) {
         const response = await this.landingBlocksButtonRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * . expected_order_revision; block_id.
-     * cover
+     * , . expected_order_revision. block_id.
+     *
      */
     async landingBlocksCoverRaw(requestParameters, initOverrides) {
         if (requestParameters['resourceId'] == null) {
@@ -309,16 +309,16 @@ class AgentLandingBlocksApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingBlockCreateMutationResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * . expected_order_revision; block_id.
-     * cover
+     * , . expected_order_revision. block_id.
+     *
      */
     async landingBlocksCover(requestParameters, initOverrides) {
         const response = await this.landingBlocksCoverRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * . expected_order_revision; block_id.
-     * features
+     * . expected_order_revision. block_id.
+     *
      */
     async landingBlocksFeaturesRaw(requestParameters, initOverrides) {
         if (requestParameters['resourceId'] == null) {
@@ -361,16 +361,68 @@ class AgentLandingBlocksApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingBlockCreateMutationResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * . expected_order_revision; block_id.
-     * features
+     * . expected_order_revision. block_id.
+     *
      */
     async landingBlocksFeatures(requestParameters, initOverrides) {
         const response = await this.landingBlocksFeaturesRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * . expected_order_revision; block_id. HTML- , CSS JS ; style on*- HTML . HTML.
-     * html
+     * . expected_order_revision. block_id.
+     *
+     */
+    async landingBlocksFormRaw(requestParameters, initOverrides) {
+        if (requestParameters['resourceId'] == null) {
+            throw new runtime.RequiredError('resourceId', 'Required parameter "resourceId" was null or undefined when calling landingBlocksForm().');
+        }
+        if (requestParameters['createFormLandingBlockDto'] == null) {
+            throw new runtime.RequiredError('createFormLandingBlockDto', 'Required parameter "createFormLandingBlockDto" was null or undefined when calling landingBlocksForm().');
+        }
+        const queryParameters = {};
+        const headerParameters = {};
+        headerParameters['Content-Type'] = 'application/json';
+        if (requestParameters['xLandingEditorSessionId'] != null) {
+            headerParameters['x-landing-editor-session-id'] = String(requestParameters['xLandingEditorSessionId']);
+        }
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
+        }
+        const response = await this.request({
+            path: `/api/agents/{resourceId}/landing/blocks/form`.replace(`{${"resourceId"}}`, encodeURIComponent(String(requestParameters['resourceId']))),
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: (0, index_1.CreateFormLandingBlockDtoToJSON)(requestParameters['createFormLandingBlockDto']),
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingBlockCreateMutationResponseDtoFromJSON)(jsonValue));
+    }
+    /**
+     * . expected_order_revision. block_id.
+     *
+     */
+    async landingBlocksForm(requestParameters, initOverrides) {
+        const response = await this.landingBlocksFormRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+    /**
+     * . expected_order_revision. block_id. , CSS JS . style on*- HTML. HTML.
+     * HTML-
      */
     async landingBlocksHtmlRaw(requestParameters, initOverrides) {
         if (requestParameters['resourceId'] == null) {
@@ -413,16 +465,16 @@ class AgentLandingBlocksApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingBlockCreateMutationResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * . expected_order_revision; block_id. HTML- , CSS JS ; style on*- HTML . HTML.
-     * html
+     * . expected_order_revision. block_id. , CSS JS . style on*- HTML. HTML.
+     * HTML-
      */
     async landingBlocksHtml(requestParameters, initOverrides) {
         const response = await this.landingBlocksHtmlRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * . expected_order_revision; block_id.
-     * image
+     * . . expected_order_revision. block_id.
+     *
      */
     async landingBlocksImageRaw(requestParameters, initOverrides) {
         if (requestParameters['resourceId'] == null) {
@@ -465,8 +517,8 @@ class AgentLandingBlocksApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingBlockCreateMutationResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * . expected_order_revision; block_id.
-     * image
+     * . . expected_order_revision. block_id.
+     *
      */
     async landingBlocksImage(requestParameters, initOverrides) {
         const response = await this.landingBlocksImageRaw(requestParameters, initOverrides);
@@ -525,7 +577,7 @@ class AgentLandingBlocksApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * ( other). payload: {}; .
+     * ( other). {} payload. . expected_order_revision. block_id.
      *
      */
     async landingBlocksOtherRaw(requestParameters, initOverrides) {
@@ -569,7 +621,7 @@ class AgentLandingBlocksApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingBlockCreateMutationResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * ( other). payload: {}; .
+     * ( other). {} payload. . expected_order_revision. block_id.
      *
      */
     async landingBlocksOther(requestParameters, initOverrides) {
@@ -577,8 +629,8 @@ class AgentLandingBlocksApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * . expected_order_revision; block_id.
-     * products
+     * . payload.items. expected_order_revision. block_id.
+     *
      */
     async landingBlocksProductsRaw(requestParameters, initOverrides) {
         if (requestParameters['resourceId'] == null) {
@@ -621,16 +673,16 @@ class AgentLandingBlocksApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingBlockCreateMutationResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * . expected_order_revision; block_id.
-     * products
+     * . payload.items. expected_order_revision. block_id.
+     *
      */
     async landingBlocksProducts(requestParameters, initOverrides) {
         const response = await this.landingBlocksProductsRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * . expected_order_revision; block_id.
-     * reviews
+     * . expected_order_revision. block_id.
+     *
      */
     async landingBlocksReviewsRaw(requestParameters, initOverrides) {
         if (requestParameters['resourceId'] == null) {
@@ -673,16 +725,16 @@ class AgentLandingBlocksApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingBlockCreateMutationResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * . expected_order_revision; block_id.
-     * reviews
+     * . expected_order_revision. block_id.
+     *
      */
     async landingBlocksReviews(requestParameters, initOverrides) {
         const response = await this.landingBlocksReviewsRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * . expected_order_revision; block_id.
-     * text
+     * . expected_order_revision. block_id.
+     *
      */
     async landingBlocksTextRaw(requestParameters, initOverrides) {
         if (requestParameters['resourceId'] == null) {
@@ -725,16 +777,16 @@ class AgentLandingBlocksApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingBlockCreateMutationResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * . expected_order_revision; block_id.
-     * text
+     * . expected_order_revision. block_id.
+     *
      */
     async landingBlocksText(requestParameters, initOverrides) {
         const response = await this.landingBlocksTextRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * . expected_order_revision; block_id.
-     * timer
+     * . payload.content.datetime_end. expected_order_revision. block_id.
+     *
      */
     async landingBlocksTimerRaw(requestParameters, initOverrides) {
         if (requestParameters['resourceId'] == null) {
@@ -777,16 +829,16 @@ class AgentLandingBlocksApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingBlockCreateMutationResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * . expected_order_revision; block_id.
-     * timer
+     * . payload.content.datetime_end. expected_order_revision. block_id.
+     *
      */
     async landingBlocksTimer(requestParameters, initOverrides) {
         const response = await this.landingBlocksTimerRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * . expected_order_revision; block_id.
-     * video
+     * . , payload.video.url. expected_order_revision. block_id.
+     *
      */
     async landingBlocksVideoRaw(requestParameters, initOverrides) {
         if (requestParameters['resourceId'] == null) {
@@ -829,16 +881,16 @@ class AgentLandingBlocksApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingBlockCreateMutationResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * . expected_order_revision; block_id.
-     * video
+     * . , payload.video.url. expected_order_revision. block_id.
+     *
      */
     async landingBlocksVideo(requestParameters, initOverrides) {
         const response = await this.landingBlocksVideoRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * . expected_order_revision; block_id.
-     * widget
+     * . payload.channel_id payload.placement. expected_order_revision. block_id.
+     *
      */
     async landingBlocksWidgetRaw(requestParameters, initOverrides) {
         if (requestParameters['resourceId'] == null) {
@@ -881,16 +933,16 @@ class AgentLandingBlocksApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingBlockCreateMutationResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * . expected_order_revision; block_id.
-     * widget
+     * . payload.channel_id payload.placement. expected_order_revision. block_id.
+     *
      */
     async landingBlocksWidget(requestParameters, initOverrides) {
         const response = await this.landingBlocksWidgetRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * , .
-     * URL
+     * . app.method_name. app.installation_id .
+     *
      */
     async updateLandingBlocksActionAppActionRaw(requestParameters, initOverrides) {
         if (requestParameters['resourceId'] == null) {
@@ -936,8 +988,8 @@ class AgentLandingBlocksApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingBlockContentMutationResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * , .
-     * URL
+     * . app.method_name. app.installation_id .
+     *
      */
     async updateLandingBlocksActionAppAction(requestParameters, initOverrides) {
         const response = await this.updateLandingBlocksActionAppActionRaw(requestParameters, initOverrides);
@@ -1054,8 +1106,8 @@ class AgentLandingBlocksApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * , .
-     * URL
+     * . url. .
+     *
      */
     async updateLandingBlocksActionOpenUrlRaw(requestParameters, initOverrides) {
         if (requestParameters['resourceId'] == null) {
@@ -1101,8 +1153,8 @@ class AgentLandingBlocksApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingBlockContentMutationResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * , .
-     * URL
+     * . url. .
+     *
      */
     async updateLandingBlocksActionOpenUrl(requestParameters, initOverrides) {
         const response = await this.updateLandingBlocksActionOpenUrlRaw(requestParameters, initOverrides);
@@ -1164,7 +1216,7 @@ class AgentLandingBlocksApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * payload . , expected_revision; 409 . .
+     * payload . , . expected_revision. 409 . .
      *
      */
     async updateLandingBlocksAppRaw(requestParameters, initOverrides) {
@@ -1211,7 +1263,7 @@ class AgentLandingBlocksApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingBlockContentMutationResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * payload . , expected_revision; 409 . .
+     * payload . , . expected_revision. 409 . .
      *
      */
     async updateLandingBlocksApp(requestParameters, initOverrides) {
@@ -1219,7 +1271,7 @@ class AgentLandingBlocksApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * payload . , expected_revision; 409 . .
+     * payload . , . expected_revision. 409 . .
      * -
      */
     async updateLandingBlocksBookingRaw(requestParameters, initOverrides) {
@@ -1266,7 +1318,7 @@ class AgentLandingBlocksApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingBlockContentMutationResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * payload . , expected_revision; 409 . .
+     * payload . , . expected_revision. 409 . .
      * -
      */
     async updateLandingBlocksBooking(requestParameters, initOverrides) {
@@ -1274,8 +1326,8 @@ class AgentLandingBlocksApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * payload . , expected_revision; 409 . .
-     * button
+     * . payload expected_revision. . 409 .
+     *
      */
     async updateLandingBlocksButtonRaw(requestParameters, initOverrides) {
         if (requestParameters['resourceId'] == null) {
@@ -1321,16 +1373,16 @@ class AgentLandingBlocksApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingBlockContentMutationResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * payload . , expected_revision; 409 . .
-     * button
+     * . payload expected_revision. . 409 .
+     *
      */
     async updateLandingBlocksButton(requestParameters, initOverrides) {
         const response = await this.updateLandingBlocksButtonRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * payload . , expected_revision; 409 . .
-     * cover
+     * payload . , . expected_revision. 409 . .
+     *
      */
     async updateLandingBlocksCoverRaw(requestParameters, initOverrides) {
         if (requestParameters['resourceId'] == null) {
@@ -1376,16 +1428,16 @@ class AgentLandingBlocksApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingBlockContentMutationResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * payload . , expected_revision; 409 . .
-     * cover
+     * payload . , . expected_revision. 409 . .
+     *
      */
     async updateLandingBlocksCover(requestParameters, initOverrides) {
         const response = await this.updateLandingBlocksCoverRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * payload . , expected_revision; 409 . .
-     * features
+     * payload . , . expected_revision. 409 . .
+     *
      */
     async updateLandingBlocksFeaturesRaw(requestParameters, initOverrides) {
         if (requestParameters['resourceId'] == null) {
@@ -1431,16 +1483,71 @@ class AgentLandingBlocksApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingBlockContentMutationResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * payload . , expected_revision; 409 . .
-     * features
+     * payload . , . expected_revision. 409 . .
+     *
      */
     async updateLandingBlocksFeatures(requestParameters, initOverrides) {
         const response = await this.updateLandingBlocksFeaturesRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * payload . PATCH blocks/:blockId/html . , expected_revision; 409 . . HTML- , CSS JS ; style on*- HTML . HTML. JavaScript payload.js.
-     * html
+     * payload . , . expected_revision. 409 . .
+     *
+     */
+    async updateLandingBlocksFormRaw(requestParameters, initOverrides) {
+        if (requestParameters['resourceId'] == null) {
+            throw new runtime.RequiredError('resourceId', 'Required parameter "resourceId" was null or undefined when calling updateLandingBlocksForm().');
+        }
+        if (requestParameters['blockId'] == null) {
+            throw new runtime.RequiredError('blockId', 'Required parameter "blockId" was null or undefined when calling updateLandingBlocksForm().');
+        }
+        if (requestParameters['updateFormLandingBlockDto'] == null) {
+            throw new runtime.RequiredError('updateFormLandingBlockDto', 'Required parameter "updateFormLandingBlockDto" was null or undefined when calling updateLandingBlocksForm().');
+        }
+        const queryParameters = {};
+        const headerParameters = {};
+        headerParameters['Content-Type'] = 'application/json';
+        if (requestParameters['xLandingEditorSessionId'] != null) {
+            headerParameters['x-landing-editor-session-id'] = String(requestParameters['xLandingEditorSessionId']);
+        }
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
+        }
+        const response = await this.request({
+            path: `/api/agents/{resourceId}/landing/blocks/{blockId}/form`.replace(`{${"resourceId"}}`, encodeURIComponent(String(requestParameters['resourceId']))).replace(`{${"blockId"}}`, encodeURIComponent(String(requestParameters['blockId']))),
+            method: 'PUT',
+            headers: headerParameters,
+            query: queryParameters,
+            body: (0, index_1.UpdateFormLandingBlockDtoToJSON)(requestParameters['updateFormLandingBlockDto']),
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingBlockContentMutationResponseDtoFromJSON)(jsonValue));
+    }
+    /**
+     * payload . , . expected_revision. 409 . .
+     *
+     */
+    async updateLandingBlocksForm(requestParameters, initOverrides) {
+        const response = await this.updateLandingBlocksFormRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+    /**
+     * HTML- . PATCH blocks/:blockId/html. payload , CSS JavaScript . , payload.js. expected_revision. 409 . . style on*- HTML. HTML.
+     * HTML-
      */
     async updateLandingBlocksHtmlRaw(requestParameters, initOverrides) {
         if (requestParameters['resourceId'] == null) {
@@ -1486,15 +1593,15 @@ class AgentLandingBlocksApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingBlockContentMutationResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * payload . PATCH blocks/:blockId/html . , expected_revision; 409 . . HTML- , CSS JS ; style on*- HTML . HTML. JavaScript payload.js.
-     * html
+     * HTML- . PATCH blocks/:blockId/html. payload , CSS JavaScript . , payload.js. expected_revision. 409 . . style on*- HTML. HTML.
+     * HTML-
      */
     async updateLandingBlocksHtml(requestParameters, initOverrides) {
         const response = await this.updateLandingBlocksHtmlRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * HTML- . payload. revision; expected_revision . . , 409 : . , . block_id revision HTML. MCP- read_tool_result path.
+     * . expected_revision . . , , API 409 . . , . block_id revision. MCP read_tool_result path.
      * HTML, CSS JavaScript
      */
     async updateLandingBlocksHtml2Raw(requestParameters, initOverrides) {
@@ -1541,7 +1648,7 @@ class AgentLandingBlocksApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingHtmlPatchResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * HTML- . payload. revision; expected_revision . . , 409 : . , . block_id revision HTML. MCP- read_tool_result path.
+     * . expected_revision . . , , API 409 . . , . block_id revision. MCP read_tool_result path.
      * HTML, CSS JavaScript
      */
     async updateLandingBlocksHtml2(requestParameters, initOverrides) {
@@ -1549,8 +1656,8 @@ class AgentLandingBlocksApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * payload . , expected_revision; 409 . .
-     * image
+     * , payload expected_revision. , . . 409 . .
+     *
      */
     async updateLandingBlocksImageRaw(requestParameters, initOverrides) {
         if (requestParameters['resourceId'] == null) {
@@ -1596,8 +1703,8 @@ class AgentLandingBlocksApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingBlockContentMutationResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * payload . , expected_revision; 409 . .
-     * image
+     * , payload expected_revision. , . . 409 . .
+     *
      */
     async updateLandingBlocksImage(requestParameters, initOverrides) {
         const response = await this.updateLandingBlocksImageRaw(requestParameters, initOverrides);
@@ -1659,7 +1766,7 @@ class AgentLandingBlocksApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * ( other) . payload: {}; .
+     * is_visible ( other). expected_revision {} payload.
      *
      */
     async updateLandingBlocksOtherRaw(requestParameters, initOverrides) {
@@ -1706,7 +1813,7 @@ class AgentLandingBlocksApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingBlockContentMutationResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * ( other) . payload: {}; .
+     * is_visible ( other). expected_revision {} payload.
      *
      */
     async updateLandingBlocksOther(requestParameters, initOverrides) {
@@ -1714,8 +1821,8 @@ class AgentLandingBlocksApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * payload . , expected_revision; 409 . .
-     * products
+     * payload . , . expected_revision. 409 . .
+     *
      */
     async updateLandingBlocksProductsRaw(requestParameters, initOverrides) {
         if (requestParameters['resourceId'] == null) {
@@ -1761,16 +1868,16 @@ class AgentLandingBlocksApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingBlockContentMutationResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * payload . , expected_revision; 409 . .
-     * products
+     * payload . , . expected_revision. 409 . .
+     *
      */
     async updateLandingBlocksProducts(requestParameters, initOverrides) {
         const response = await this.updateLandingBlocksProductsRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * payload . , expected_revision; 409 . .
-     * reviews
+     * payload . , . expected_revision. 409 . .
+     *
      */
     async updateLandingBlocksReviewsRaw(requestParameters, initOverrides) {
         if (requestParameters['resourceId'] == null) {
@@ -1816,16 +1923,16 @@ class AgentLandingBlocksApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingBlockContentMutationResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * payload . , expected_revision; 409 . .
-     * reviews
+     * payload . , . expected_revision. 409 . .
+     *
      */
     async updateLandingBlocksReviews(requestParameters, initOverrides) {
         const response = await this.updateLandingBlocksReviewsRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * payload . , expected_revision; 409 . .
-     * text
+     * payload . , . expected_revision. 409 . .
+     *
      */
     async updateLandingBlocksTextRaw(requestParameters, initOverrides) {
         if (requestParameters['resourceId'] == null) {
@@ -1871,16 +1978,16 @@ class AgentLandingBlocksApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingBlockContentMutationResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * payload . , expected_revision; 409 . .
-     * text
+     * payload . , . expected_revision. 409 . .
+     *
      */
     async updateLandingBlocksText(requestParameters, initOverrides) {
         const response = await this.updateLandingBlocksTextRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * payload . , expected_revision; 409 . .
-     * timer
+     * payload . , . expected_revision. 409 . .
+     *
      */
     async updateLandingBlocksTimerRaw(requestParameters, initOverrides) {
         if (requestParameters['resourceId'] == null) {
@@ -1926,16 +2033,16 @@ class AgentLandingBlocksApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingBlockContentMutationResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * payload . , expected_revision; 409 . .
-     * timer
+     * payload . , . expected_revision. 409 . .
+     *
      */
     async updateLandingBlocksTimer(requestParameters, initOverrides) {
         const response = await this.updateLandingBlocksTimerRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * payload . , expected_revision; 409 . .
-     * video
+     * payload . , . expected_revision. 409 . .
+     *
      */
     async updateLandingBlocksVideoRaw(requestParameters, initOverrides) {
         if (requestParameters['resourceId'] == null) {
@@ -1981,15 +2088,15 @@ class AgentLandingBlocksApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingBlockContentMutationResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * payload . , expected_revision; 409 . .
-     * video
+     * payload . , . expected_revision. 409 . .
+     *
      */
     async updateLandingBlocksVideo(requestParameters, initOverrides) {
         const response = await this.updateLandingBlocksVideoRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * payload . , expected_revision; 409 . .
+     * payload . , . expected_revision. 409 . .
      *
      */
     async updateLandingBlocksWidgetRaw(requestParameters, initOverrides) {
@@ -2036,7 +2143,7 @@ class AgentLandingBlocksApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingBlockContentMutationResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * payload . , expected_revision; 409 . .
+     * payload . , . expected_revision. 409 . .
      *
      */
     async updateLandingBlocksWidget(requestParameters, initOverrides) {
@@ -2084,6 +2191,13 @@ exports.LandingBlocksCoverAcceptLanguageEnum = {
  * @export
  */
 exports.LandingBlocksFeaturesAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+};
+/**
+ * @export
+ */
+exports.LandingBlocksFormAcceptLanguageEnum = {
     Ru: 'ru',
     En: 'en'
 };
@@ -2224,6 +2338,13 @@ exports.UpdateLandingBlocksCoverAcceptLanguageEnum = {
  * @export
  */
 exports.UpdateLandingBlocksFeaturesAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+};
+/**
+ * @export
+ */
+exports.UpdateLandingBlocksFormAcceptLanguageEnum = {
     Ru: 'ru',
     En: 'en'
 };

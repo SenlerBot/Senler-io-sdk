@@ -16,11 +16,11 @@
  */
 export interface ReplyTargetWidgetDataDto {
     /**
-     * ID widget-,
+     * ID
      * @type {string}
      * @memberof ReplyTargetWidgetDataDto
      */
-    leadId: string;
+    contactId?: string;
 }
 /**
  * Check if a given object implements the ReplyTargetWidgetDataDto interface.

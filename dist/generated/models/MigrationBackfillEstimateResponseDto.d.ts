@@ -22,11 +22,11 @@ export interface MigrationBackfillEstimateResponseDto {
      */
     available: boolean;
     /**
-     * , /
+     *
      * @type {number}
      * @memberof MigrationBackfillEstimateResponseDto
      */
-    leads: number;
+    contacts: number;
     /**
      *
      * @type {number}

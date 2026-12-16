@@ -1791,7 +1791,7 @@ export const GetInstructionReferenceResourceTypeEnum = {
     KnowledgeFolder: 'knowledge_folder',
     KnowledgeTable: 'knowledge_table',
     ProjectVariable: 'project_variable',
-    LeadVariable: 'lead_variable',
+    ContactVariable: 'contact_variable',
     DialogVariable: 'dialog_variable',
     Segment: 'segment',
     FunnelStage: 'funnel_stage',

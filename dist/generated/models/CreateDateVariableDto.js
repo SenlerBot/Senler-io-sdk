@@ -39,7 +39,7 @@ function CreateDateVariableDtoFromJSONTyped(json, ignoreDiscriminator) {
         'name': json['name'],
         'description': json['description'] == null ? undefined : json['description'],
         'agentInstruction': json['agent_instruction'] == null ? undefined : json['agent_instruction'],
-        'value': (new Date(json['value'])),
+        'value': json['value'],
     };
 }
 function CreateDateVariableDtoToJSON(json) {
@@ -53,6 +53,6 @@ function CreateDateVariableDtoToJSONTyped(value, ignoreDiscriminator = false) {
         'name': value['name'],
         'description': value['description'],
         'agent_instruction': value['agentInstruction'],
-        'value': ((value['value']).toISOString()),
+        'value': value['value'],
     };
 }

@@ -44,7 +44,7 @@ export interface DialogDisplayInfoDto {
  * @export
  */
 export declare const DialogDisplayInfoDtoSourceTypeEnum: {
-    readonly Lead: "lead";
+    readonly Contact: "contact";
     readonly GroupChat: "group_chat";
     readonly Agent: "agent";
     readonly Comment: "comment";

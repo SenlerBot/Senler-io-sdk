@@ -13,19 +13,19 @@ import type { ChannelMigrationProcessResultDto } from './ChannelMigrationProcess
 import type { ChannelSpacesRefreshProcessResultDto } from './ChannelSpacesRefreshProcessResultDto';
 import type { ChannelWebhooksRefreshProcessResultDto } from './ChannelWebhooksRefreshProcessResultDto';
 import type { ChannelsTreeRefreshProcessResultDto } from './ChannelsTreeRefreshProcessResultDto';
+import type { ContactsRefreshProcessResultDto } from './ContactsRefreshProcessResultDto';
+import type { ContactsSegmentOperationProcessResultDto } from './ContactsSegmentOperationProcessResultDto';
 import type { DeliverySendProcessResultDto } from './DeliverySendProcessResultDto';
 import type { DialogBulkProcessResultDto } from './DialogBulkProcessResultDto';
 import type { ExportProcessResultDto } from './ExportProcessResultDto';
 import type { ImportProcessResultDto } from './ImportProcessResultDto';
-import type { LeadsRefreshProcessResultDto } from './LeadsRefreshProcessResultDto';
-import type { LeadsSegmentOperationProcessResultDto } from './LeadsSegmentOperationProcessResultDto';
 import type { ResourcePackageImportProcessResultDto } from './ResourcePackageImportProcessResultDto';
 /**
  * @type ProcessResponseDtoResult
  *
  * @export
  */
-export type ProcessResponseDtoResult = ChannelMigrationProcessResultDto | ChannelSpacesRefreshProcessResultDto | ChannelWebhooksRefreshProcessResultDto | ChannelsTreeRefreshProcessResultDto | DeliverySendProcessResultDto | DialogBulkProcessResultDto | ExportProcessResultDto | ImportProcessResultDto | LeadsRefreshProcessResultDto | LeadsSegmentOperationProcessResultDto | ResourcePackageImportProcessResultDto;
+export type ProcessResponseDtoResult = ChannelMigrationProcessResultDto | ChannelSpacesRefreshProcessResultDto | ChannelWebhooksRefreshProcessResultDto | ChannelsTreeRefreshProcessResultDto | ContactsRefreshProcessResultDto | ContactsSegmentOperationProcessResultDto | DeliverySendProcessResultDto | DialogBulkProcessResultDto | ExportProcessResultDto | ImportProcessResultDto | ResourcePackageImportProcessResultDto;
 export declare function ProcessResponseDtoResultFromJSON(json: any): ProcessResponseDtoResult;
 export declare function ProcessResponseDtoResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): ProcessResponseDtoResult;
 export declare function ProcessResponseDtoResultToJSON(json: any): any;

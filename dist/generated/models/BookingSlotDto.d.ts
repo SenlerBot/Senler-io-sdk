@@ -9,12 +9,25 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import type { BookingSlotPriceDto } from './BookingSlotPriceDto';
 /**
  * BookingSlotDto.
  * @export
  * @interface BookingSlotDto
  */
 export interface BookingSlotDto {
+    /**
+     * . , .
+     * @type {Array<BookingSlotPriceDto>}
+     * @memberof BookingSlotDto
+     */
+    visitPrices?: Array<BookingSlotPriceDto>;
+    /**
+     *
+     * @type {Array<string>}
+     * @memberof BookingSlotDto
+     */
+    specialistIds?: Array<string>;
     /**
      * ID
      * @type {string}

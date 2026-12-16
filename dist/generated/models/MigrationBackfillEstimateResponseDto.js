@@ -24,7 +24,7 @@ exports.MigrationBackfillEstimateResponseDtoToJSONTyped = MigrationBackfillEstim
 function instanceOfMigrationBackfillEstimateResponseDto(value) {
     if (!('available' in value) || value['available'] === undefined)
         return false;
-    if (!('leads' in value) || value['leads'] === undefined)
+    if (!('contacts' in value) || value['contacts'] === undefined)
         return false;
     if (!('dialogs' in value) || value['dialogs'] === undefined)
         return false;
@@ -43,7 +43,7 @@ function MigrationBackfillEstimateResponseDtoFromJSONTyped(json, ignoreDiscrimin
     }
     return {
         'available': json['available'],
-        'leads': json['leads'],
+        'contacts': json['contacts'],
         'dialogs': json['dialogs'],
         'events': json['events'],
         'estimatedSeconds': json['estimated_seconds'],
@@ -59,7 +59,7 @@ function MigrationBackfillEstimateResponseDtoToJSONTyped(value, ignoreDiscrimina
     }
     return {
         'available': value['available'],
-        'leads': value['leads'],
+        'contacts': value['contacts'],
         'dialogs': value['dialogs'],
         'events': value['events'],
         'estimated_seconds': value['estimatedSeconds'],

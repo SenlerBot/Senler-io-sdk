@@ -146,7 +146,7 @@ export class AgentAssignmentRulesApi extends runtime.BaseAPI {
     }
 
     /**
-     *
+     * ruleId . .
      *
      */
     async agentAssignmentRulesDeactivateRaw(requestParameters: AgentAssignmentRulesDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SuccessResponseDto>> {
@@ -194,7 +194,7 @@ export class AgentAssignmentRulesApi extends runtime.BaseAPI {
     }
 
     /**
-     *
+     * ruleId . .
      *
      */
     async agentAssignmentRulesDeactivate(requestParameters: AgentAssignmentRulesDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuccessResponseDto> {
@@ -203,7 +203,7 @@ export class AgentAssignmentRulesApi extends runtime.BaseAPI {
     }
 
     /**
-     *
+     * ruleId , (agent_id), . is_active , .
      * ID
      */
     async agentAssignmentRulesGetByIdRaw(requestParameters: AgentAssignmentRulesGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentAssignmentRuleResponseDto>> {
@@ -251,7 +251,7 @@ export class AgentAssignmentRulesApi extends runtime.BaseAPI {
     }
 
     /**
-     *
+     * ruleId , (agent_id), . is_active , .
      * ID
      */
     async agentAssignmentRulesGetById(requestParameters: AgentAssignmentRulesGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentAssignmentRuleResponseDto> {
@@ -260,7 +260,7 @@ export class AgentAssignmentRulesApi extends runtime.BaseAPI {
     }
 
     /**
-     * : , .
+     * . , .
      *
      */
     async agentAssignmentRulesListRaw(requestParameters: AgentAssignmentRulesListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentAssignmentRulesListDto>> {
@@ -312,7 +312,7 @@ export class AgentAssignmentRulesApi extends runtime.BaseAPI {
     }
 
     /**
-     * : , .
+     * . , .
      *
      */
     async agentAssignmentRulesList(requestParameters: AgentAssignmentRulesListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentAssignmentRulesListDto> {
@@ -321,7 +321,7 @@ export class AgentAssignmentRulesApi extends runtime.BaseAPI {
     }
 
     /**
-     * ,
+     * , . , is_active=false, is_active=true. agent_id=null .
      *
      */
     async agentAssignmentRulesUpdateRaw(requestParameters: AgentAssignmentRulesUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentAssignmentRuleResponseDto>> {
@@ -379,7 +379,7 @@ export class AgentAssignmentRulesApi extends runtime.BaseAPI {
     }
 
     /**
-     * ,
+     * , . , is_active=false, is_active=true. agent_id=null .
      *
      */
     async agentAssignmentRulesUpdate(requestParameters: AgentAssignmentRulesUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentAssignmentRuleResponseDto> {
@@ -388,7 +388,7 @@ export class AgentAssignmentRulesApi extends runtime.BaseAPI {
     }
 
     /**
-     *
+     * , ruleId. , is_active.
      *
      */
     async updateRestoreRaw(requestParameters: UpdateRestoreRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentAssignmentRuleResponseDto>> {
@@ -436,7 +436,7 @@ export class AgentAssignmentRulesApi extends runtime.BaseAPI {
     }
 
     /**
-     *
+     * , ruleId. , is_active.
      *
      */
     async updateRestore(requestParameters: UpdateRestoreRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentAssignmentRuleResponseDto> {

@@ -46,7 +46,7 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.SummariesRecommendationsDraftAcceptLanguageEnum = exports.ObjectsBotLinkAcceptLanguageEnum = exports.GetTypesDescribeAcceptLanguageEnum = exports.GetTypesAcceptLanguageEnum = exports.GetTypesPlatformEnum = exports.GetObjectsStatisticsAcceptLanguageEnum = exports.GetObjects2AcceptLanguageEnum = exports.GetObjectsAcceptLanguageEnum = exports.GetObjectsKindEnum = exports.GetOauthCallbackAcceptLanguageEnum = exports.GetDraftsResultsAcceptLanguageEnum = exports.GetDrafts2AcceptLanguageEnum = exports.GetDraftsAcceptLanguageEnum = exports.GetAudiencesAcceptLanguageEnum = exports.GetAccountsOptionsAcceptLanguageEnum = exports.GetAccountsOptionsResourceEnum = exports.GetAccountsAcceptLanguageEnum = exports.DraftsAcceptLanguageEnum = exports.AccountsRefreshAcceptLanguageEnum = exports.AdvertisingApi = void 0;
+exports.SummariesRecommendationsDraftAcceptLanguageEnum = exports.ObjectsBotLinkAcceptLanguageEnum = exports.GetTypesDescribeAcceptLanguageEnum = exports.GetTypesAcceptLanguageEnum = exports.GetTypesPlatformEnum = exports.GetObjectsStatisticsAcceptLanguageEnum = exports.GetObjects2AcceptLanguageEnum = exports.GetObjectsAcceptLanguageEnum = exports.GetObjectsKindEnum = exports.GetOauthCallbackAcceptLanguageEnum = exports.GetDraftsResultsAcceptLanguageEnum = exports.GetDrafts2AcceptLanguageEnum = exports.GetDraftsAcceptLanguageEnum = exports.GetAudiences2AcceptLanguageEnum = exports.GetAudiencesAcceptLanguageEnum = exports.GetAccountsOptionsAcceptLanguageEnum = exports.GetAccountsOptionsResourceEnum = exports.GetAccountsAcceptLanguageEnum = exports.DraftsAcceptLanguageEnum = exports.AccountsRefreshAcceptLanguageEnum = exports.AdvertisingApi = void 0;
 const runtime = __importStar(require("../runtime"));
 const index_1 = require("../models/index");
 /**
@@ -156,7 +156,7 @@ class AdvertisingApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * .
+     * , . campaigns_access = active. audiences_access = active.
      *
      */
     async getAccountsRaw(requestParameters, initOverrides) {
@@ -195,7 +195,7 @@ class AdvertisingApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(index_1.AdAccountResponseDtoFromJSON));
     }
     /**
-     * .
+     * , . campaigns_access = active. audiences_access = active.
      *
      */
     async getAccounts(requestParameters, initOverrides) {
@@ -203,7 +203,7 @@ class AdvertisingApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * , , .
+     * , .
      *
      */
     async getAccountsOptionsRaw(requestParameters, initOverrides) {
@@ -257,7 +257,7 @@ class AdvertisingApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(index_1.AdOptionDtoFromJSON));
     }
     /**
-     * , , .
+     * , .
      *
      */
     async getAccountsOptions(requestParameters, initOverrides) {
@@ -275,6 +275,18 @@ class AdvertisingApi extends runtime.BaseAPI {
         const queryParameters = {};
         if (requestParameters['projectId'] != null) {
             queryParameters['project_id'] = requestParameters['projectId'];
+        }
+        if (requestParameters['accountId'] != null) {
+            queryParameters['account_id'] = requestParameters['accountId'];
+        }
+        if (requestParameters['segmentId'] != null) {
+            queryParameters['segment_id'] = requestParameters['segmentId'];
+        }
+        if (requestParameters['search'] != null) {
+            queryParameters['search'] = requestParameters['search'];
+        }
+        if (requestParameters['after'] != null) {
+            queryParameters['after'] = requestParameters['after'];
         }
         const headerParameters = {};
         if (requestParameters['acceptLanguage'] != null) {
@@ -301,7 +313,7 @@ class AdvertisingApi extends runtime.BaseAPI {
             headers: headerParameters,
             query: queryParameters,
         }, initOverrides);
-        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(index_1.AdAudienceResponseDtoFromJSON));
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AdAudiencePageDtoFromJSON)(jsonValue));
     }
     /**
      * Senler .
@@ -309,6 +321,56 @@ class AdvertisingApi extends runtime.BaseAPI {
      */
     async getAudiences(requestParameters, initOverrides) {
         const response = await this.getAudiencesRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+    /**
+     * .
+     *
+     */
+    async getAudiences2Raw(requestParameters, initOverrides) {
+        if (requestParameters['projectId'] == null) {
+            throw new runtime.RequiredError('projectId', 'Required parameter "projectId" was null or undefined when calling getAudiences2().');
+        }
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError('id', 'Required parameter "id" was null or undefined when calling getAudiences2().');
+        }
+        const queryParameters = {};
+        if (requestParameters['projectId'] != null) {
+            queryParameters['project_id'] = requestParameters['projectId'];
+        }
+        const headerParameters = {};
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
+        }
+        const response = await this.request({
+            path: `/api/advertising/audiences/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AdAudienceResponseDtoFromJSON)(jsonValue));
+    }
+    /**
+     * .
+     *
+     */
+    async getAudiences2(requestParameters, initOverrides) {
+        const response = await this.getAudiences2Raw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
@@ -917,7 +979,6 @@ exports.GetAccountsAcceptLanguageEnum = {
  */
 exports.GetAccountsOptionsResourceEnum = {
     Packages: 'packages',
-    LeadForms: 'lead_forms',
     Feeds: 'feeds',
     Targets: 'targets'
 };
@@ -932,6 +993,13 @@ exports.GetAccountsOptionsAcceptLanguageEnum = {
  * @export
  */
 exports.GetAudiencesAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+};
+/**
+ * @export
+ */
+exports.GetAudiences2AcceptLanguageEnum = {
     Ru: 'ru',
     En: 'en'
 };

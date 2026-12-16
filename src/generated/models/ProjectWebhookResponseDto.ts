@@ -52,7 +52,25 @@ export interface ProjectWebhookResponseDto {
      */
     kind: ProjectWebhookResponseDtoKindEnum;
     /**
-     * URL HTTP; null Hermes
+     * MCP Events
+     * @type {Date}
+     * @memberof ProjectWebhookResponseDto
+     */
+    mcpExpiresAt?: Date;
+    /**
+     * MCP Events
+     * @type {string}
+     * @memberof ProjectWebhookResponseDto
+     */
+    mcpChannelId?: string;
+    /**
+     * MCP Events
+     * @type {string}
+     * @memberof ProjectWebhookResponseDto
+     */
+    mcpSegmentId?: string;
+    /**
+     * URL HTTP;
      * @type {string}
      * @memberof ProjectWebhookResponseDto
      */
@@ -113,7 +131,8 @@ export interface ProjectWebhookResponseDto {
  */
 export const ProjectWebhookResponseDtoKindEnum = {
     Http: 'http',
-    Hermes: 'hermes'
+    Hermes: 'hermes',
+    McpEvents: 'mcp_events'
 } as const;
 export type ProjectWebhookResponseDtoKindEnum = typeof ProjectWebhookResponseDtoKindEnum[keyof typeof ProjectWebhookResponseDtoKindEnum];
 
@@ -125,9 +144,9 @@ export const ProjectWebhookResponseDtoEventsEnum = {
     MessageAllow: 'message_allow',
     MessageNew: 'message_new',
     ButtonClicked: 'button_clicked',
-    LeadCreated: 'lead_created',
-    LeadUnsubscribed: 'lead_unsubscribed',
-    LeadBlocked: 'lead_blocked',
+    ContactCreated: 'contact_created',
+    ContactUnsubscribed: 'contact_unsubscribed',
+    ContactBlocked: 'contact_blocked',
     SegmentSubscribed: 'segment_subscribed',
     SegmentUnsubscribed: 'segment_unsubscribed',
     MessageUndelivered: 'message_undelivered',
@@ -189,6 +208,9 @@ export function ProjectWebhookResponseDtoFromJSONTyped(json: any, ignoreDiscrimi
         'projectId': json['project_id'],
         'name': json['name'],
         'kind': json['kind'],
+        'mcpExpiresAt': json['mcp_expires_at'] == null ? undefined : (new Date(json['mcp_expires_at'])),
+        'mcpChannelId': json['mcp_channel_id'] == null ? undefined : json['mcp_channel_id'],
+        'mcpSegmentId': json['mcp_segment_id'] == null ? undefined : json['mcp_segment_id'],
         'url': json['url'],
         'hermes': HermesConnectionResponseDtoFromJSON(json['hermes']),
         'events': json['events'],
@@ -216,6 +238,9 @@ export function ProjectWebhookResponseDtoToJSONTyped(value?: ProjectWebhookRespo
         'project_id': value['projectId'],
         'name': value['name'],
         'kind': value['kind'],
+        'mcp_expires_at': value['mcpExpiresAt'] == null ? undefined : ((value['mcpExpiresAt']).toISOString()),
+        'mcp_channel_id': value['mcpChannelId'],
+        'mcp_segment_id': value['mcpSegmentId'],
         'url': value['url'],
         'hermes': HermesConnectionResponseDtoToJSON(value['hermes']),
         'events': value['events'],

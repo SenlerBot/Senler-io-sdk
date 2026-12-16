@@ -20,11 +20,11 @@ import { mapValues } from '../runtime';
  */
 export interface DateVariableValueDto {
     /**
-     * ISO 8601: -
-     * @type {Date}
+     * ISO 8601. (mixed type)
+     * @type {{ [key: string]: any; }}
      * @memberof DateVariableValueDto
      */
-    value: Date;
+    value: { [key: string]: any; };
 }
 
 /**
@@ -45,7 +45,7 @@ export function DateVariableValueDtoFromJSONTyped(json: any, ignoreDiscriminator
     }
     return {
 
-        'value': (new Date(json['value'])),
+        'value': json['value'],
     };
 }
 
@@ -60,6 +60,6 @@ export function DateVariableValueDtoToJSONTyped(value?: DateVariableValueDto | n
 
     return {
 
-        'value': ((value['value']).toISOString()),
+        'value': value['value'],
     };
 }

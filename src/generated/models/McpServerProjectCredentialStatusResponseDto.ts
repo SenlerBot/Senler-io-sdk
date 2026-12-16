@@ -83,7 +83,7 @@ export interface McpServerProjectCredentialStatusResponseDto {
  */
 export const McpServerProjectCredentialStatusResponseDtoAuthModeEnum = {
     Project: 'project',
-    Lead: 'lead'
+    Contact: 'contact'
 } as const;
 export type McpServerProjectCredentialStatusResponseDtoAuthModeEnum = typeof McpServerProjectCredentialStatusResponseDtoAuthModeEnum[keyof typeof McpServerProjectCredentialStatusResponseDtoAuthModeEnum];
 

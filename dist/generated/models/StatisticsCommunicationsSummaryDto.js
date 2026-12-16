@@ -26,7 +26,7 @@ const StatisticsMetricDeltaDto_1 = require("./StatisticsMetricDeltaDto");
 function instanceOfStatisticsCommunicationsSummaryDto(value) {
     if (!('messagesTotal' in value) || value['messagesTotal'] === undefined)
         return false;
-    if (!('leadMessages' in value) || value['leadMessages'] === undefined)
+    if (!('contactMessages' in value) || value['contactMessages'] === undefined)
         return false;
     if (!('aiMessages' in value) || value['aiMessages'] === undefined)
         return false;
@@ -61,7 +61,7 @@ function StatisticsCommunicationsSummaryDtoFromJSONTyped(json, ignoreDiscriminat
     }
     return {
         'messagesTotal': (0, StatisticsMetricDeltaDto_1.StatisticsMetricDeltaDtoFromJSON)(json['messages_total']),
-        'leadMessages': (0, StatisticsMetricDeltaDto_1.StatisticsMetricDeltaDtoFromJSON)(json['lead_messages']),
+        'contactMessages': (0, StatisticsMetricDeltaDto_1.StatisticsMetricDeltaDtoFromJSON)(json['contact_messages']),
         'aiMessages': (0, StatisticsMetricDeltaDto_1.StatisticsMetricDeltaDtoFromJSON)(json['ai_messages']),
         'operatorMessages': (0, StatisticsMetricDeltaDto_1.StatisticsMetricDeltaDtoFromJSON)(json['operator_messages']),
         'newDialogs': (0, StatisticsMetricDeltaDto_1.StatisticsMetricDeltaDtoFromJSON)(json['new_dialogs']),
@@ -84,7 +84,7 @@ function StatisticsCommunicationsSummaryDtoToJSONTyped(value, ignoreDiscriminato
     }
     return {
         'messages_total': (0, StatisticsMetricDeltaDto_1.StatisticsMetricDeltaDtoToJSON)(value['messagesTotal']),
-        'lead_messages': (0, StatisticsMetricDeltaDto_1.StatisticsMetricDeltaDtoToJSON)(value['leadMessages']),
+        'contact_messages': (0, StatisticsMetricDeltaDto_1.StatisticsMetricDeltaDtoToJSON)(value['contactMessages']),
         'ai_messages': (0, StatisticsMetricDeltaDto_1.StatisticsMetricDeltaDtoToJSON)(value['aiMessages']),
         'operator_messages': (0, StatisticsMetricDeltaDto_1.StatisticsMetricDeltaDtoToJSON)(value['operatorMessages']),
         'new_dialogs': (0, StatisticsMetricDeltaDto_1.StatisticsMetricDeltaDtoToJSON)(value['newDialogs']),

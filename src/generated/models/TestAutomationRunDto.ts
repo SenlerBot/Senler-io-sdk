@@ -26,13 +26,19 @@ export interface TestAutomationRunDto {
      */
     triggerNodeId?: string;
     /**
-     * contextual-. lead_id, dialog_id. .
+     * UUID . .
      * @type {string}
      * @memberof TestAutomationRunDto
      */
-    leadId?: string | null;
+    targetEntryId?: string;
     /**
-     * contextual-. lead_id channel_id, .
+     * ID , 24 . channel_id, .
+     * @type {string}
+     * @memberof TestAutomationRunDto
+     */
+    contactId?: string;
+    /**
+     * contextual-. contact_id channel_id, .
      * @type {string}
      * @memberof TestAutomationRunDto
      */
@@ -75,7 +81,8 @@ export function TestAutomationRunDtoFromJSONTyped(json: any, ignoreDiscriminator
     return {
 
         'triggerNodeId': json['trigger_node_id'] == null ? undefined : json['trigger_node_id'],
-        'leadId': json['lead_id'] == null ? undefined : json['lead_id'],
+        'targetEntryId': json['target_entry_id'] == null ? undefined : json['target_entry_id'],
+        'contactId': json['contact_id'] == null ? undefined : json['contact_id'],
         'dialogId': json['dialog_id'] == null ? undefined : json['dialog_id'],
         'sourceMessageId': json['source_message_id'] == null ? undefined : json['source_message_id'],
         'channelId': json['channel_id'] == null ? undefined : json['channel_id'],
@@ -95,7 +102,8 @@ export function TestAutomationRunDtoToJSONTyped(value?: TestAutomationRunDto | n
     return {
 
         'trigger_node_id': value['triggerNodeId'],
-        'lead_id': value['leadId'],
+        'target_entry_id': value['targetEntryId'],
+        'contact_id': value['contactId'],
         'dialog_id': value['dialogId'],
         'source_message_id': value['sourceMessageId'],
         'channel_id': value['channelId'],

@@ -46,7 +46,7 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.UpdateRealtimeFocusAcceptLanguageEnum = exports.UpdateDraftAcceptLanguageEnum = exports.PublicationsRestoreAcceptLanguageEnum = exports.PreviewLeadAcceptLanguageEnum = exports.PreviewAcceptLanguageEnum = exports.PersonalizationAcceptLanguageEnum = exports.LandingsUpdateAcceptLanguageEnum = exports.LandingsPublishAcceptLanguageEnum = exports.LandingsListAcceptLanguageEnum = exports.LandingsGetStatisticsAcceptLanguageEnum = exports.LandingsGetStatisticsDaysEnum = exports.LandingsGetByIdAcceptLanguageEnum = exports.LandingsDeactivateAcceptLanguageEnum = exports.LandingsCreateAcceptLanguageEnum = exports.GetShareLinksAcceptLanguageEnum = exports.GetPublicationsAcceptLanguageEnum = exports.GetPublicationValidationAcceptLanguageEnum = exports.DuplicateAcceptLanguageEnum = exports.DeleteBlocksAcceptLanguageEnum = exports.BlocksMoveAcceptLanguageEnum = exports.AssetsUploadUrlAcceptLanguageEnum = exports.AssetsFromUrlAcceptLanguageEnum = exports.AssetsConfirmAcceptLanguageEnum = exports.LandingsApi = void 0;
+exports.UpdateRealtimeFocusAcceptLanguageEnum = exports.UpdateDraftAcceptLanguageEnum = exports.PublicationsRestoreAcceptLanguageEnum = exports.PreviewContactAcceptLanguageEnum = exports.PreviewAcceptLanguageEnum = exports.PersonalizationAcceptLanguageEnum = exports.LandingsUpdateAcceptLanguageEnum = exports.LandingsPublishAcceptLanguageEnum = exports.LandingsListAcceptLanguageEnum = exports.LandingsGetStatisticsAcceptLanguageEnum = exports.LandingsGetStatisticsDaysEnum = exports.LandingsGetByIdAcceptLanguageEnum = exports.LandingsDeactivateAcceptLanguageEnum = exports.LandingsCreateAcceptLanguageEnum = exports.GetShareLinksAcceptLanguageEnum = exports.GetPublicationsPageAcceptLanguageEnum = exports.GetPublicationsPageKindEnum = exports.GetPublicationsAcceptLanguageEnum = exports.GetPublicationValidationAcceptLanguageEnum = exports.DuplicateAcceptLanguageEnum = exports.DeleteBlocksAcceptLanguageEnum = exports.BlocksMoveAcceptLanguageEnum = exports.AssetsUploadUrlAcceptLanguageEnum = exports.AssetsFromUrlAcceptLanguageEnum = exports.AssetsConfirmAcceptLanguageEnum = exports.LandingsApi = void 0;
 const runtime = __importStar(require("../runtime"));
 const index_1 = require("../models/index");
 /**
@@ -103,8 +103,8 @@ class LandingsApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * PNG, JPEG WebP 10 , 8000 40 . url , , . .
-     * URL attachment_id
+     * url attachment_id PNG, JPEG, WebP PDF 10 . . PDF url , . , . 8000 40 . .
+     * PDF URL attachment_id
      */
     async assetsFromUrlRaw(requestParameters, initOverrides) {
         if (requestParameters['landingId'] == null) {
@@ -144,8 +144,8 @@ class LandingsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingAssetUploadResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * PNG, JPEG WebP 10 , 8000 40 . url , , . .
-     * URL attachment_id
+     * url attachment_id PNG, JPEG, WebP PDF 10 . . PDF url , . , . 8000 40 . .
+     * PDF URL attachment_id
      */
     async assetsFromUrl(requestParameters, initOverrides) {
         const response = await this.assetsFromUrlRaw(requestParameters, initOverrides);
@@ -256,7 +256,7 @@ class LandingsApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * .
+     * . expected_revision expected_order_revision.
      *
      */
     async deleteBlocksRaw(requestParameters, initOverrides) {
@@ -303,7 +303,7 @@ class LandingsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingBlockDeleteMutationResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * .
+     * . expected_revision expected_order_revision.
      *
      */
     async deleteBlocks(requestParameters, initOverrides) {
@@ -448,7 +448,60 @@ class LandingsApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * - VK, Telegram MAX. .
+     * 10 . kind=app_release. next_cursor cursor .
+     *
+     */
+    async getPublicationsPageRaw(requestParameters, initOverrides) {
+        if (requestParameters['landingId'] == null) {
+            throw new runtime.RequiredError('landingId', 'Required parameter "landingId" was null or undefined when calling getPublicationsPage().');
+        }
+        const queryParameters = {};
+        if (requestParameters['kind'] != null) {
+            queryParameters['kind'] = requestParameters['kind'];
+        }
+        if (requestParameters['limit'] != null) {
+            queryParameters['limit'] = requestParameters['limit'];
+        }
+        if (requestParameters['cursor'] != null) {
+            queryParameters['cursor'] = requestParameters['cursor'];
+        }
+        const headerParameters = {};
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
+        }
+        const response = await this.request({
+            path: `/api/landings/{landingId}/publications/page`.replace(`{${"landingId"}}`, encodeURIComponent(String(requestParameters['landingId']))),
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingPublicationsPageResponseDtoFromJSON)(jsonValue));
+    }
+    /**
+     * 10 . kind=app_release. next_cursor cursor .
+     *
+     */
+    async getPublicationsPage(requestParameters, initOverrides) {
+        const response = await this.getPublicationsPageRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+    /**
+     * VK, Telegram MAX. is_published=false . .
      *
      */
     async getShareLinksRaw(requestParameters, initOverrides) {
@@ -484,7 +537,7 @@ class LandingsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingShareLinksResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * - VK, Telegram MAX. .
+     * VK, Telegram MAX. is_published=false . .
      *
      */
     async getShareLinks(requestParameters, initOverrides) {
@@ -544,7 +597,7 @@ class LandingsApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * , , .
+     * . , .
      *
      */
     async landingsDeactivateRaw(requestParameters, initOverrides) {
@@ -580,7 +633,7 @@ class LandingsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingSummaryResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * , , .
+     * . , .
      *
      */
     async landingsDeactivate(requestParameters, initOverrides) {
@@ -944,12 +997,12 @@ class LandingsApi extends runtime.BaseAPI {
      * input_data ; . - . A/B-; .
      *
      */
-    async previewLeadRaw(requestParameters, initOverrides) {
+    async previewContactRaw(requestParameters, initOverrides) {
         if (requestParameters['landingId'] == null) {
-            throw new runtime.RequiredError('landingId', 'Required parameter "landingId" was null or undefined when calling previewLead().');
+            throw new runtime.RequiredError('landingId', 'Required parameter "landingId" was null or undefined when calling previewContact().');
         }
-        if (requestParameters['previewLeadLandingDto'] == null) {
-            throw new runtime.RequiredError('previewLeadLandingDto', 'Required parameter "previewLeadLandingDto" was null or undefined when calling previewLead().');
+        if (requestParameters['previewContactLandingDto'] == null) {
+            throw new runtime.RequiredError('previewContactLandingDto', 'Required parameter "previewContactLandingDto" was null or undefined when calling previewContact().');
         }
         const queryParameters = {};
         const headerParameters = {};
@@ -973,11 +1026,11 @@ class LandingsApi extends runtime.BaseAPI {
             headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_landings"]);
         }
         const response = await this.request({
-            path: `/api/landings/{landingId}/preview-lead`.replace(`{${"landingId"}}`, encodeURIComponent(String(requestParameters['landingId']))),
+            path: `/api/landings/{landingId}/preview-contact`.replace(`{${"landingId"}}`, encodeURIComponent(String(requestParameters['landingId']))),
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: (0, index_1.PreviewLeadLandingDtoToJSON)(requestParameters['previewLeadLandingDto']),
+            body: (0, index_1.PreviewContactLandingDtoToJSON)(requestParameters['previewContactLandingDto']),
         }, initOverrides);
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingPreviewResponseDtoFromJSON)(jsonValue));
     }
@@ -985,12 +1038,12 @@ class LandingsApi extends runtime.BaseAPI {
      * input_data ; . - . A/B-; .
      *
      */
-    async previewLead(requestParameters, initOverrides) {
-        const response = await this.previewLeadRaw(requestParameters, initOverrides);
+    async previewContact(requestParameters, initOverrides) {
+        const response = await this.previewContactRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * .
+     * . .
      *
      */
     async publicationsRestoreRaw(requestParameters, initOverrides) {
@@ -1032,7 +1085,7 @@ class LandingsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * .
+     * . .
      *
      */
     async publicationsRestore(requestParameters, initOverrides) {
@@ -1204,6 +1257,20 @@ exports.GetPublicationsAcceptLanguageEnum = {
 /**
  * @export
  */
+exports.GetPublicationsPageKindEnum = {
+    Published: 'published',
+    AppRelease: 'app_release'
+};
+/**
+ * @export
+ */
+exports.GetPublicationsPageAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+};
+/**
+ * @export
+ */
 exports.GetShareLinksAcceptLanguageEnum = {
     Ru: 'ru',
     En: 'en'
@@ -1282,7 +1349,7 @@ exports.PreviewAcceptLanguageEnum = {
 /**
  * @export
  */
-exports.PreviewLeadAcceptLanguageEnum = {
+exports.PreviewContactAcceptLanguageEnum = {
     Ru: 'ru',
     En: 'en'
 };

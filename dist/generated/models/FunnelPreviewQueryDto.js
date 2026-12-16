@@ -18,7 +18,7 @@ exports.FunnelPreviewQueryDtoFromJSON = FunnelPreviewQueryDtoFromJSON;
 exports.FunnelPreviewQueryDtoFromJSONTyped = FunnelPreviewQueryDtoFromJSONTyped;
 exports.FunnelPreviewQueryDtoToJSON = FunnelPreviewQueryDtoToJSON;
 exports.FunnelPreviewQueryDtoToJSONTyped = FunnelPreviewQueryDtoToJSONTyped;
-const LeadsFilterDto_1 = require("./LeadsFilterDto");
+const ContactsFilterDto_1 = require("./ContactsFilterDto");
 /**
  * Check if a given object implements the FunnelPreviewQueryDto interface.
  */
@@ -39,7 +39,7 @@ function FunnelPreviewQueryDtoFromJSONTyped(json, ignoreDiscriminator) {
     return {
         'includeCurrentStage': json['include_current_stage'] == null ? undefined : json['include_current_stage'],
         'stageId': json['stage_id'],
-        'filters': (0, LeadsFilterDto_1.LeadsFilterDtoFromJSON)(json['filters']),
+        'filters': (0, ContactsFilterDto_1.ContactsFilterDtoFromJSON)(json['filters']),
     };
 }
 function FunnelPreviewQueryDtoToJSON(json) {
@@ -52,6 +52,6 @@ function FunnelPreviewQueryDtoToJSONTyped(value, ignoreDiscriminator = false) {
     return {
         'include_current_stage': value['includeCurrentStage'],
         'stage_id': value['stageId'],
-        'filters': (0, LeadsFilterDto_1.LeadsFilterDtoToJSON)(value['filters']),
+        'filters': (0, ContactsFilterDto_1.ContactsFilterDtoToJSON)(value['filters']),
     };
 }

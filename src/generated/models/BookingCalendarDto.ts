@@ -20,6 +20,13 @@ import {
     BookingSessionDtoToJSON,
     BookingSessionDtoToJSONTyped,
 } from './BookingSessionDto';
+import type { BookingBusyIntervalDto } from './BookingBusyIntervalDto';
+import {
+    BookingBusyIntervalDtoFromJSON,
+    BookingBusyIntervalDtoFromJSONTyped,
+    BookingBusyIntervalDtoToJSON,
+    BookingBusyIntervalDtoToJSONTyped,
+} from './BookingBusyIntervalDto';
 import type { BookingExceptionDto } from './BookingExceptionDto';
 import {
     BookingExceptionDtoFromJSON,
@@ -27,6 +34,13 @@ import {
     BookingExceptionDtoToJSON,
     BookingExceptionDtoToJSONTyped,
 } from './BookingExceptionDto';
+import type { BookingBusyResourceDto } from './BookingBusyResourceDto';
+import {
+    BookingBusyResourceDtoFromJSON,
+    BookingBusyResourceDtoFromJSONTyped,
+    BookingBusyResourceDtoToJSON,
+    BookingBusyResourceDtoToJSONTyped,
+} from './BookingBusyResourceDto';
 
 /**
  * BookingCalendarDto.
@@ -34,6 +48,18 @@ import {
  * @interface BookingCalendarDto
  */
 export interface BookingCalendarDto {
+    /**
+     * , . .
+     * @type {Array<BookingBusyResourceDto>}
+     * @memberof BookingCalendarDto
+     */
+    resourceBusy?: Array<BookingBusyResourceDto>;
+    /**
+     * . .
+     * @type {Array<BookingBusyIntervalDto>}
+     * @memberof BookingCalendarDto
+     */
+    busy?: Array<BookingBusyIntervalDto>;
     /**
      *
      * @type {Array<BookingSessionDto>}
@@ -74,6 +100,8 @@ export function BookingCalendarDtoFromJSONTyped(json: any, ignoreDiscriminator: 
     }
     return {
 
+        'resourceBusy': json['resource_busy'] == null ? undefined : ((json['resource_busy'] as Array<any>).map(BookingBusyResourceDtoFromJSON)),
+        'busy': json['busy'] == null ? undefined : ((json['busy'] as Array<any>).map(BookingBusyIntervalDtoFromJSON)),
         'sessions': ((json['sessions'] as Array<any>).map(BookingSessionDtoFromJSON)),
         'exceptions': ((json['exceptions'] as Array<any>).map(BookingExceptionDtoFromJSON)),
         'truncated': json['truncated'],
@@ -91,6 +119,8 @@ export function BookingCalendarDtoToJSONTyped(value?: BookingCalendarDto | null,
 
     return {
 
+        'resource_busy': value['resourceBusy'] == null ? undefined : ((value['resourceBusy'] as Array<any>).map(BookingBusyResourceDtoToJSON)),
+        'busy': value['busy'] == null ? undefined : ((value['busy'] as Array<any>).map(BookingBusyIntervalDtoToJSON)),
         'sessions': ((value['sessions'] as Array<any>).map(BookingSessionDtoToJSON)),
         'exceptions': ((value['exceptions'] as Array<any>).map(BookingExceptionDtoToJSON)),
         'truncated': value['truncated'],

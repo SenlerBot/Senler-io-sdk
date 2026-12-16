@@ -26,6 +26,8 @@ import type {
   LandingBotSubscriptionLinkResponseDto,
   LandingDomainMutationResultDto,
   LandingDomainResolutionDto,
+  LandingFormReceiptDto,
+  LandingFormSubmitDto,
   LandingLaunchContextResponseDto,
   LandingMiniAppLaunchResponseDto,
   LandingPublicAnalyticsDto,
@@ -69,6 +71,10 @@ import {
     LandingDomainMutationResultDtoToJSON,
     LandingDomainResolutionDtoFromJSON,
     LandingDomainResolutionDtoToJSON,
+    LandingFormReceiptDtoFromJSON,
+    LandingFormReceiptDtoToJSON,
+    LandingFormSubmitDtoFromJSON,
+    LandingFormSubmitDtoToJSON,
     LandingLaunchContextResponseDtoFromJSON,
     LandingLaunchContextResponseDtoToJSON,
     LandingMiniAppLaunchResponseDtoFromJSON,
@@ -172,6 +178,13 @@ export interface LandingsContextRenewRequest {
     landingPublicId: string;
     renewLandingRuntimeContextDto: RenewLandingRuntimeContextDto;
     acceptLanguage?: LandingsContextRenewAcceptLanguageEnum;
+}
+
+export interface LandingsFormsRequest {
+    landingPublicId: string;
+    blockId: string;
+    landingFormSubmitDto: LandingFormSubmitDto;
+    acceptLanguage?: LandingsFormsAcceptLanguageEnum;
 }
 
 export interface LandingsLaunchBotSubscriptionLinkRequest {
@@ -715,6 +728,7 @@ export class LandingsPublicApi extends runtime.BaseAPI {
     }
 
     /**
+     * , .
      *
      */
     async landingsContextRenewRaw(requestParameters: LandingsContextRenewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingRuntimeTokensDto>> {
@@ -754,10 +768,67 @@ export class LandingsPublicApi extends runtime.BaseAPI {
     }
 
     /**
+     * , .
      *
      */
     async landingsContextRenew(requestParameters: LandingsContextRenewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingRuntimeTokensDto> {
         const response = await this.landingsContextRenewRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * -. operation_id.
+     *
+     */
+    async landingsFormsRaw(requestParameters: LandingsFormsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingFormReceiptDto>> {
+        if (requestParameters['landingPublicId'] == null) {
+            throw new runtime.RequiredError(
+                'landingPublicId',
+                'Required parameter "landingPublicId" was null or undefined when calling landingsForms().'
+            );
+        }
+
+        if (requestParameters['blockId'] == null) {
+            throw new runtime.RequiredError(
+                'blockId',
+                'Required parameter "blockId" was null or undefined when calling landingsForms().'
+            );
+        }
+
+        if (requestParameters['landingFormSubmitDto'] == null) {
+            throw new runtime.RequiredError(
+                'landingFormSubmitDto',
+                'Required parameter "landingFormSubmitDto" was null or undefined when calling landingsForms().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+
+        const response = await this.request({
+            path: `/api/public/landings/{landingPublicId}/forms/{blockId}`.replace(`{${"landingPublicId"}}`, encodeURIComponent(String(requestParameters['landingPublicId']))).replace(`{${"blockId"}}`, encodeURIComponent(String(requestParameters['blockId']))),
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: LandingFormSubmitDtoToJSON(requestParameters['landingFormSubmitDto']),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => LandingFormReceiptDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * -. operation_id.
+     *
+     */
+    async landingsForms(requestParameters: LandingsFormsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingFormReceiptDto> {
+        const response = await this.landingsFormsRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -1384,6 +1455,14 @@ export const LandingsContextRenewAcceptLanguageEnum = {
     En: 'en'
 } as const;
 export type LandingsContextRenewAcceptLanguageEnum = typeof LandingsContextRenewAcceptLanguageEnum[keyof typeof LandingsContextRenewAcceptLanguageEnum];
+/**
+ * @export
+ */
+export const LandingsFormsAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+} as const;
+export type LandingsFormsAcceptLanguageEnum = typeof LandingsFormsAcceptLanguageEnum[keyof typeof LandingsFormsAcceptLanguageEnum];
 /**
  * @export
  */

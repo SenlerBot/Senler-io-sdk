@@ -115,8 +115,8 @@ class MCPServersApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * .
-     * MCP
+     * , . MCP- .
+     * MCP-
      */
     async deleteListsRaw(requestParameters, initOverrides) {
         if (requestParameters['id'] == null) {
@@ -151,15 +151,15 @@ class MCPServersApi extends runtime.BaseAPI {
         return new runtime.VoidApiResponse(response);
     }
     /**
-     * .
-     * MCP
+     * , . MCP- .
+     * MCP-
      */
     async deleteLists(requestParameters, initOverrides) {
         await this.deleteListsRaw(requestParameters, initOverrides);
     }
     /**
-     * MCP .
-     * MCP
+     * , . MCP- .
+     * MCP-
      */
     async deleteListsServersRaw(requestParameters, initOverrides) {
         if (requestParameters['listId'] == null) {
@@ -197,8 +197,8 @@ class MCPServersApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.McpServerListResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * MCP .
-     * MCP
+     * , . MCP- .
+     * MCP-
      */
     async deleteListsServers(requestParameters, initOverrides) {
         const response = await this.deleteListsServersRaw(requestParameters, initOverrides);

@@ -46,7 +46,7 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.UpdateLandingRealtimeFocusAcceptLanguageEnum = exports.UpdateLandingDraftAcceptLanguageEnum = exports.LandingPreviewLeadAcceptLanguageEnum = exports.LandingPreviewAcceptLanguageEnum = exports.LandingPersonalizationAcceptLanguageEnum = exports.LandingBlocksMoveAcceptLanguageEnum = exports.LandingAssetsUploadUrlAcceptLanguageEnum = exports.LandingAssetsFromUrlAcceptLanguageEnum = exports.LandingAssetsConfirmAcceptLanguageEnum = exports.GetLandingStatisticsAcceptLanguageEnum = exports.GetLandingStatisticsDaysEnum = exports.GetLandingShareLinksAcceptLanguageEnum = exports.GetLandingPublicationsAcceptLanguageEnum = exports.GetLandingPublicationValidationAcceptLanguageEnum = exports.GetLandingAcceptLanguageEnum = exports.DeleteLandingBlocksAcceptLanguageEnum = exports.AgentsLandingApi = void 0;
+exports.UpdateLandingRealtimeFocusAcceptLanguageEnum = exports.UpdateLandingDraftAcceptLanguageEnum = exports.LandingPreviewContactAcceptLanguageEnum = exports.LandingPreviewAcceptLanguageEnum = exports.LandingPersonalizationAcceptLanguageEnum = exports.LandingBlocksMoveAcceptLanguageEnum = exports.LandingAssetsUploadUrlAcceptLanguageEnum = exports.LandingAssetsFromUrlAcceptLanguageEnum = exports.LandingAssetsConfirmAcceptLanguageEnum = exports.GetLandingStatisticsAcceptLanguageEnum = exports.GetLandingStatisticsDaysEnum = exports.GetLandingShareLinksAcceptLanguageEnum = exports.GetLandingPublicationsPageAcceptLanguageEnum = exports.GetLandingPublicationsPageKindEnum = exports.GetLandingPublicationsAcceptLanguageEnum = exports.GetLandingPublicationValidationAcceptLanguageEnum = exports.GetLandingAcceptLanguageEnum = exports.DeleteLandingBlocksAcceptLanguageEnum = exports.AgentsLandingApi = void 0;
 const runtime = __importStar(require("../runtime"));
 const index_1 = require("../models/index");
 /**
@@ -241,6 +241,59 @@ class AgentsLandingApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
+     * 10 . kind=app_release. next_cursor cursor .
+     *
+     */
+    async getLandingPublicationsPageRaw(requestParameters, initOverrides) {
+        if (requestParameters['agentId'] == null) {
+            throw new runtime.RequiredError('agentId', 'Required parameter "agentId" was null or undefined when calling getLandingPublicationsPage().');
+        }
+        const queryParameters = {};
+        if (requestParameters['kind'] != null) {
+            queryParameters['kind'] = requestParameters['kind'];
+        }
+        if (requestParameters['limit'] != null) {
+            queryParameters['limit'] = requestParameters['limit'];
+        }
+        if (requestParameters['cursor'] != null) {
+            queryParameters['cursor'] = requestParameters['cursor'];
+        }
+        const headerParameters = {};
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
+        }
+        const response = await this.request({
+            path: `/api/agents/{agentId}/landing/publications/page`.replace(`{${"agentId"}}`, encodeURIComponent(String(requestParameters['agentId']))),
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingPublicationsPageResponseDtoFromJSON)(jsonValue));
+    }
+    /**
+     * 10 . kind=app_release. next_cursor cursor .
+     *
+     */
+    async getLandingPublicationsPage(requestParameters, initOverrides) {
+        const response = await this.getLandingPublicationsPageRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+    /**
      * : . state next_action, . prepare_landing AgentsUser ensureAcquisition, publish_agent . AgentsUser getSubscriptionLinks. VK, Telegram MAX.
      *
      */
@@ -381,8 +434,8 @@ class AgentsLandingApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * PNG, JPEG WebP 10 , 8000 40 . url , , . .
-     * URL attachment_id
+     * url attachment_id PNG, JPEG, WebP PDF 10 . . PDF url , . , . 8000 40 . .
+     * PDF URL attachment_id
      */
     async landingAssetsFromUrlRaw(requestParameters, initOverrides) {
         if (requestParameters['agentId'] == null) {
@@ -422,8 +475,8 @@ class AgentsLandingApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingAssetUploadResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * PNG, JPEG WebP 10 , 8000 40 . url , , . .
-     * URL attachment_id
+     * url attachment_id PNG, JPEG, WebP PDF 10 . . PDF url , . , . 8000 40 . .
+     * PDF URL attachment_id
      */
     async landingAssetsFromUrl(requestParameters, initOverrides) {
         const response = await this.landingAssetsFromUrlRaw(requestParameters, initOverrides);
@@ -638,12 +691,12 @@ class AgentsLandingApi extends runtime.BaseAPI {
      * input_data ; . - . A/B-; .
      *
      */
-    async landingPreviewLeadRaw(requestParameters, initOverrides) {
+    async landingPreviewContactRaw(requestParameters, initOverrides) {
         if (requestParameters['agentId'] == null) {
-            throw new runtime.RequiredError('agentId', 'Required parameter "agentId" was null or undefined when calling landingPreviewLead().');
+            throw new runtime.RequiredError('agentId', 'Required parameter "agentId" was null or undefined when calling landingPreviewContact().');
         }
-        if (requestParameters['previewLeadLandingDto'] == null) {
-            throw new runtime.RequiredError('previewLeadLandingDto', 'Required parameter "previewLeadLandingDto" was null or undefined when calling landingPreviewLead().');
+        if (requestParameters['previewContactLandingDto'] == null) {
+            throw new runtime.RequiredError('previewContactLandingDto', 'Required parameter "previewContactLandingDto" was null or undefined when calling landingPreviewContact().');
         }
         const queryParameters = {};
         const headerParameters = {};
@@ -667,11 +720,11 @@ class AgentsLandingApi extends runtime.BaseAPI {
             headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
         }
         const response = await this.request({
-            path: `/api/agents/{agentId}/landing/preview-lead`.replace(`{${"agentId"}}`, encodeURIComponent(String(requestParameters['agentId']))),
+            path: `/api/agents/{agentId}/landing/preview-contact`.replace(`{${"agentId"}}`, encodeURIComponent(String(requestParameters['agentId']))),
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: (0, index_1.PreviewLeadLandingDtoToJSON)(requestParameters['previewLeadLandingDto']),
+            body: (0, index_1.PreviewContactLandingDtoToJSON)(requestParameters['previewContactLandingDto']),
         }, initOverrides);
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingPreviewResponseDtoFromJSON)(jsonValue));
     }
@@ -679,8 +732,8 @@ class AgentsLandingApi extends runtime.BaseAPI {
      * input_data ; . - . A/B-; .
      *
      */
-    async landingPreviewLead(requestParameters, initOverrides) {
-        const response = await this.landingPreviewLeadRaw(requestParameters, initOverrides);
+    async landingPreviewContact(requestParameters, initOverrides) {
+        const response = await this.landingPreviewContactRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
@@ -820,6 +873,20 @@ exports.GetLandingPublicationsAcceptLanguageEnum = {
 /**
  * @export
  */
+exports.GetLandingPublicationsPageKindEnum = {
+    Published: 'published',
+    AppRelease: 'app_release'
+};
+/**
+ * @export
+ */
+exports.GetLandingPublicationsPageAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+};
+/**
+ * @export
+ */
 exports.GetLandingShareLinksAcceptLanguageEnum = {
     Ru: 'ru',
     En: 'en'
@@ -884,7 +951,7 @@ exports.LandingPreviewAcceptLanguageEnum = {
 /**
  * @export
  */
-exports.LandingPreviewLeadAcceptLanguageEnum = {
+exports.LandingPreviewContactAcceptLanguageEnum = {
     Ru: 'ru',
     En: 'en'
 };

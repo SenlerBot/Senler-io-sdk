@@ -81,12 +81,12 @@ export declare class SupportOperatorsApi extends runtime.BaseAPI {
      */
     getSupportOperators(requestParameters: GetSupportOperatorsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SupportOperatorDirectoryDto>;
     /**
-     * , , .
+     * , . , , .
      *
      */
     getSupportOperatorsAutoAssignmentRaw(requestParameters: GetSupportOperatorsAutoAssignmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SupportAutoAssignmentSettingsDto>>;
     /**
-     * , , .
+     * , . , , .
      *
      */
     getSupportOperatorsAutoAssignment(requestParameters: GetSupportOperatorsAutoAssignmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SupportAutoAssignmentSettingsDto>;

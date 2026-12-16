@@ -16,11 +16,13 @@
  */
 export interface DateVariableValueDto {
     /**
-     * ISO 8601: -
-     * @type {Date}
+     * ISO 8601. (mixed type)
+     * @type {{ [key: string]: any; }}
      * @memberof DateVariableValueDto
      */
-    value: Date;
+    value: {
+        [key: string]: any;
+    };
 }
 /**
  * Check if a given object implements the DateVariableValueDto interface.

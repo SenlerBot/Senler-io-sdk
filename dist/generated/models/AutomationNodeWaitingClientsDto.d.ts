@@ -26,7 +26,7 @@ export interface AutomationNodeWaitingClientsDto {
      * @type {number}
      * @memberof AutomationNodeWaitingClientsDto
      */
-    leadCount: number;
+    contactCount: number;
 }
 /**
  * Check if a given object implements the AutomationNodeWaitingClientsDto interface.

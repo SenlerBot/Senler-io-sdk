@@ -61,7 +61,7 @@ export interface EventsListRequest {
     agentId?: string;
     channelId?: string;
     channelIds?: Array<string>;
-    leadId?: string;
+    contactId?: string;
     creditTransactionId?: string;
     actionType?: EventsListActionTypeEnum;
     messageDirection?: EventsListMessageDirectionEnum;
@@ -284,8 +284,8 @@ export class EventsApi extends runtime.BaseAPI {
             queryParameters['project_id'] = requestParameters['projectId'];
         }
 
-        if (requestParameters['leadId'] != null) {
-            queryParameters['lead_id'] = requestParameters['leadId'];
+        if (requestParameters['contactId'] != null) {
+            queryParameters['contact_id'] = requestParameters['contactId'];
         }
 
         if (requestParameters['creditTransactionId'] != null) {
@@ -661,16 +661,16 @@ export const EventsListActionTypeEnum = {
     PollVoted: 'poll_voted',
     PollClosed: 'poll_closed',
     TypingStarted: 'typing_started',
-    LeadCreated: 'lead_created',
-    LeadUpdated: 'lead_updated',
-    LeadDeleted: 'lead_deleted',
-    LeadMerged: 'lead_merged',
-    LeadSubscribed: 'lead_subscribed',
-    LeadUnsubscribed: 'lead_unsubscribed',
+    ContactCreated: 'contact_created',
+    ContactUpdated: 'contact_updated',
+    ContactDeleted: 'contact_deleted',
+    ContactMerged: 'contact_merged',
+    ContactSubscribed: 'contact_subscribed',
+    ContactUnsubscribed: 'contact_unsubscribed',
     SegmentSubscribed: 'segment_subscribed',
-    LeadBlocked: 'lead_blocked',
-    LeadUnblocked: 'lead_unblocked',
-    LeadBlacklisted: 'lead_blacklisted',
+    ContactBlocked: 'contact_blocked',
+    ContactUnblocked: 'contact_unblocked',
+    ContactBlacklisted: 'contact_blacklisted',
     DialogStarted: 'dialog_started',
     DialogMuted: 'dialog_muted',
     DialogUnmuted: 'dialog_unmuted',
@@ -734,7 +734,7 @@ export type EventsListMessageSenderKindEnum = typeof EventsListMessageSenderKind
 export const EventsListTargetTypeEnum = {
     Message: 'message',
     Interaction: 'interaction',
-    Lead: 'lead',
+    Contact: 'contact',
     Segment: 'segment',
     Dialog: 'dialog',
     Chat: 'chat',

@@ -54,6 +54,24 @@ export interface AutomationTaskResponseDto {
      */
     nodeName: string | null;
     /**
+     * , .
+     * @type {string}
+     * @memberof AutomationTaskResponseDto
+     */
+    nameAtExecution?: string;
+    /**
+     * ID .
+     * @type {boolean}
+     * @memberof AutomationTaskResponseDto
+     */
+    nodeRemoved?: boolean;
+    /**
+     * .
+     * @type {string}
+     * @memberof AutomationTaskResponseDto
+     */
+    nodeType?: AutomationTaskResponseDtoNodeTypeEnum;
+    /**
      * , claim .
      * @type {string}
      * @memberof AutomationTaskResponseDto
@@ -132,6 +150,71 @@ export interface AutomationTaskResponseDto {
      */
     completedAt: Date | null;
 }
+/**
+ * @export
+ */
+export declare const AutomationTaskResponseDtoNodeTypeEnum: {
+    readonly TriggerBirthday: "trigger.birthday";
+    readonly TriggerStart: "trigger.start";
+    readonly TriggerStartButton: "trigger.start_button";
+    readonly TriggerMembershipJoined: "trigger.membership_joined";
+    readonly TriggerIncomingMessage: "trigger.incoming_message";
+    readonly TriggerSegmentEntered: "trigger.segment_entered";
+    readonly TriggerEvent: "trigger.event";
+    readonly TriggerMessageEvent: "trigger.message_event";
+    readonly TriggerDialogEvent: "trigger.dialog_event";
+    readonly TriggerContactEvent: "trigger.contact_event";
+    readonly TriggerAppEvent: "trigger.app_event";
+    readonly TriggerLandingForm: "trigger.landing_form";
+    readonly TriggerBooking: "trigger.booking";
+    readonly TriggerPaymentReceived: "trigger.payment_received";
+    readonly TriggerTelegramPostStars: "trigger.telegram_post_stars";
+    readonly ConditionGroup: "condition.group";
+    readonly ConditionVariable: "condition.variable";
+    readonly ConditionAi: "condition.ai";
+    readonly ConditionDateTime: "condition.date_time";
+    readonly ConditionSegment: "condition.segment";
+    readonly ConditionFunnelStage: "condition.funnel_stage";
+    readonly ConditionAutomation: "condition.automation";
+    readonly ConditionAgent: "condition.agent";
+    readonly ConditionOperatorAssignment: "condition.operator_assignment";
+    readonly ConditionChannelType: "condition.channel_type";
+    readonly ConditionContactChannelState: "condition.contact_channel_state";
+    readonly ConditionTableRow: "condition.table_row";
+    readonly BranchRandom: "branch.random";
+    readonly ActionSetVariable: "action.set_variable";
+    readonly ActionMessage: "action.message";
+    readonly ActionDeleteMessage: "action.delete_message";
+    readonly ActionPoll: "action.poll";
+    readonly ActionVkGallery: "action.vk_gallery";
+    readonly ActionTelegramWidget: "action.telegram_widget";
+    readonly ActionTelegramInvoice: "action.telegram_invoice";
+    readonly ActionTyping: "action.typing";
+    readonly ActionRequestPhone: "action.request_phone";
+    readonly ActionRequestLocation: "action.request_location";
+    readonly ActionExternalKeyboard: "action.external_keyboard";
+    readonly ActionActivity: "action.activity";
+    readonly ActionTelegramCallbackNotice: "action.telegram_callback_notice";
+    readonly ActionAgentRequest: "action.agent_request";
+    readonly ActionAddSegment: "action.add_segment";
+    readonly ActionMoveFunnelStage: "action.move_funnel_stage";
+    readonly ActionRemoveSegment: "action.remove_segment";
+    readonly ActionAddAutomation: "action.add_automation";
+    readonly ActionRemoveAutomation: "action.remove_automation";
+    readonly ActionAssignAgent: "action.assign_agent";
+    readonly ActionUnassignAgent: "action.unassign_agent";
+    readonly ActionHandoffToOperator: "action.handoff_to_operator";
+    readonly ActionTableWrite: "action.table_write";
+    readonly ActionHttp: "action.http";
+    readonly ActionCode: "action.code";
+    readonly ActionApp: "action.app";
+    readonly ActionBooking: "action.booking";
+    readonly ControlWait: "control.wait";
+    readonly ControlStopRun: "control.stop_run";
+    readonly ControlLoop: "control.loop";
+    readonly ControlReturn: "control.return";
+};
+export type AutomationTaskResponseDtoNodeTypeEnum = typeof AutomationTaskResponseDtoNodeTypeEnum[keyof typeof AutomationTaskResponseDtoNodeTypeEnum];
 /**
  * @export
  */

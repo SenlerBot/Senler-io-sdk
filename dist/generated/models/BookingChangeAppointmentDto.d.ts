@@ -9,6 +9,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import type { BookingExpectedPriceDto } from './BookingExpectedPriceDto';
 import type { BookingAppointmentStatus } from './BookingAppointmentStatus';
 /**
  * BookingChangeAppointmentDto.
@@ -16,6 +17,36 @@ import type { BookingAppointmentStatus } from './BookingAppointmentStatus';
  * @interface BookingChangeAppointmentDto
  */
 export interface BookingChangeAppointmentDto {
+    /**
+     * ID
+     * @type {string}
+     * @memberof BookingChangeAppointmentDto
+     */
+    sessionId?: string;
+    /**
+     * . session_changed.
+     * @type {number}
+     * @memberof BookingChangeAppointmentDto
+     */
+    expectedSessionRevision?: number;
+    /**
+     * specialist_id . ID . .
+     * @type {Array<string>}
+     * @memberof BookingChangeAppointmentDto
+     */
+    specialistIds?: Array<string>;
+    /**
+     * . .
+     * @type {Array<number>}
+     * @memberof BookingChangeAppointmentDto
+     */
+    visitRevisions?: Array<number>;
+    /**
+     * . .
+     * @type {BookingExpectedPriceDto}
+     * @memberof BookingChangeAppointmentDto
+     */
+    recalculatePrice?: BookingExpectedPriceDto;
     /**
      * , . .
      * @type {Date}
@@ -34,12 +65,6 @@ export interface BookingChangeAppointmentDto {
      * @memberof BookingChangeAppointmentDto
      */
     expectedRevision: number;
-    /**
-     *
-     * @type {string}
-     * @memberof BookingChangeAppointmentDto
-     */
-    sessionId?: string;
     /**
      *
      * @type {string}

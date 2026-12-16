@@ -46,7 +46,7 @@ exports.WidgetEventListItemDtoActionTypeEnum = {
 exports.WidgetEventListItemDtoTargetTypeEnum = {
     Message: 'message',
     Interaction: 'interaction',
-    Lead: 'lead',
+    Contact: 'contact',
     Segment: 'segment',
     Dialog: 'dialog',
     Chat: 'chat',

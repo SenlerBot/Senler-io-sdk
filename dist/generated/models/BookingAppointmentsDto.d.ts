@@ -23,6 +23,12 @@ export interface BookingAppointmentsDto {
      */
     items: Array<BookingAppointmentDto>;
     /**
+     * include_first_date null,
+     * @type {Date}
+     * @memberof BookingAppointmentsDto
+     */
+    firstDate?: Date | null;
+    /**
      * before_id ; null
      * @type {string}
      * @memberof BookingAppointmentsDto

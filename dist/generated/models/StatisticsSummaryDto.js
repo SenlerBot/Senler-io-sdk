@@ -37,13 +37,13 @@ function instanceOfStatisticsSummaryDto(value) {
         return false;
     if (!('newDialogs' in value) || value['newDialogs'] === undefined)
         return false;
-    if (!('newLeads' in value) || value['newLeads'] === undefined)
+    if (!('newContacts' in value) || value['newContacts'] === undefined)
         return false;
-    if (!('leadSubscriptions' in value) || value['leadSubscriptions'] === undefined)
+    if (!('contactSubscriptions' in value) || value['contactSubscriptions'] === undefined)
         return false;
-    if (!('leadUnsubscriptions' in value) || value['leadUnsubscriptions'] === undefined)
+    if (!('contactUnsubscriptions' in value) || value['contactUnsubscriptions'] === undefined)
         return false;
-    if (!('leadNetGrowth' in value) || value['leadNetGrowth'] === undefined)
+    if (!('contactNetGrowth' in value) || value['contactNetGrowth'] === undefined)
         return false;
     if (!('unansweredDialogs' in value) || value['unansweredDialogs'] === undefined)
         return false;
@@ -63,10 +63,10 @@ function StatisticsSummaryDtoFromJSONTyped(json, ignoreDiscriminator) {
         'aiMessages': (0, StatisticsMetricDeltaDto_1.StatisticsMetricDeltaDtoFromJSON)(json['ai_messages']),
         'operatorMessages': (0, StatisticsMetricDeltaDto_1.StatisticsMetricDeltaDtoFromJSON)(json['operator_messages']),
         'newDialogs': (0, StatisticsMetricDeltaDto_1.StatisticsMetricDeltaDtoFromJSON)(json['new_dialogs']),
-        'newLeads': (0, StatisticsMetricDeltaDto_1.StatisticsMetricDeltaDtoFromJSON)(json['new_leads']),
-        'leadSubscriptions': (0, StatisticsMetricDeltaDto_1.StatisticsMetricDeltaDtoFromJSON)(json['lead_subscriptions']),
-        'leadUnsubscriptions': (0, StatisticsMetricDeltaDto_1.StatisticsMetricDeltaDtoFromJSON)(json['lead_unsubscriptions']),
-        'leadNetGrowth': (0, StatisticsMetricDeltaDto_1.StatisticsMetricDeltaDtoFromJSON)(json['lead_net_growth']),
+        'newContacts': (0, StatisticsMetricDeltaDto_1.StatisticsMetricDeltaDtoFromJSON)(json['new_contacts']),
+        'contactSubscriptions': (0, StatisticsMetricDeltaDto_1.StatisticsMetricDeltaDtoFromJSON)(json['contact_subscriptions']),
+        'contactUnsubscriptions': (0, StatisticsMetricDeltaDto_1.StatisticsMetricDeltaDtoFromJSON)(json['contact_unsubscriptions']),
+        'contactNetGrowth': (0, StatisticsMetricDeltaDto_1.StatisticsMetricDeltaDtoFromJSON)(json['contact_net_growth']),
         'unansweredDialogs': (0, StatisticsMetricDeltaDto_1.StatisticsMetricDeltaDtoFromJSON)(json['unanswered_dialogs']),
     };
 }
@@ -84,10 +84,10 @@ function StatisticsSummaryDtoToJSONTyped(value, ignoreDiscriminator = false) {
         'ai_messages': (0, StatisticsMetricDeltaDto_1.StatisticsMetricDeltaDtoToJSON)(value['aiMessages']),
         'operator_messages': (0, StatisticsMetricDeltaDto_1.StatisticsMetricDeltaDtoToJSON)(value['operatorMessages']),
         'new_dialogs': (0, StatisticsMetricDeltaDto_1.StatisticsMetricDeltaDtoToJSON)(value['newDialogs']),
-        'new_leads': (0, StatisticsMetricDeltaDto_1.StatisticsMetricDeltaDtoToJSON)(value['newLeads']),
-        'lead_subscriptions': (0, StatisticsMetricDeltaDto_1.StatisticsMetricDeltaDtoToJSON)(value['leadSubscriptions']),
-        'lead_unsubscriptions': (0, StatisticsMetricDeltaDto_1.StatisticsMetricDeltaDtoToJSON)(value['leadUnsubscriptions']),
-        'lead_net_growth': (0, StatisticsMetricDeltaDto_1.StatisticsMetricDeltaDtoToJSON)(value['leadNetGrowth']),
+        'new_contacts': (0, StatisticsMetricDeltaDto_1.StatisticsMetricDeltaDtoToJSON)(value['newContacts']),
+        'contact_subscriptions': (0, StatisticsMetricDeltaDto_1.StatisticsMetricDeltaDtoToJSON)(value['contactSubscriptions']),
+        'contact_unsubscriptions': (0, StatisticsMetricDeltaDto_1.StatisticsMetricDeltaDtoToJSON)(value['contactUnsubscriptions']),
+        'contact_net_growth': (0, StatisticsMetricDeltaDto_1.StatisticsMetricDeltaDtoToJSON)(value['contactNetGrowth']),
         'unanswered_dialogs': (0, StatisticsMetricDeltaDto_1.StatisticsMetricDeltaDtoToJSON)(value['unansweredDialogs']),
     };
 }

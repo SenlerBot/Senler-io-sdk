@@ -111,7 +111,7 @@ exports.AgentDraftSettingsResponseDtoConflictFieldsEnum = {
     EnableChart: 'enable_chart',
     EnableWebSearch: 'enable_web_search',
     EnableSupportScheduleContext: 'enable_support_schedule_context',
-    EnableLeadBlocking: 'enable_lead_blocking',
+    EnableContactBlocking: 'enable_contact_blocking',
     EnableAiResponse: 'enable_ai_response',
     CancelPendingResponseOnProjectOperatorMessage: 'cancel_pending_response_on_project_operator_message',
     CancelPendingResponseOnAutomationMessage: 'cancel_pending_response_on_automation_message',
@@ -354,7 +354,7 @@ function instanceOfAgentDraftSettingsResponseDto(value) {
         return false;
     if (!('enableSupportScheduleContext' in value) || value['enableSupportScheduleContext'] === undefined)
         return false;
-    if (!('enableLeadBlocking' in value) || value['enableLeadBlocking'] === undefined)
+    if (!('enableContactBlocking' in value) || value['enableContactBlocking'] === undefined)
         return false;
     if (!('enableAiResponse' in value) || value['enableAiResponse'] === undefined)
         return false;
@@ -495,7 +495,7 @@ function AgentDraftSettingsResponseDtoFromJSONTyped(json, ignoreDiscriminator) {
         'enableChart': json['enable_chart'],
         'enableWebSearch': json['enable_web_search'],
         'enableSupportScheduleContext': json['enable_support_schedule_context'],
-        'enableLeadBlocking': json['enable_lead_blocking'],
+        'enableContactBlocking': json['enable_contact_blocking'],
         'enableAiResponse': json['enable_ai_response'],
         'cancelPendingResponseOnProjectOperatorMessage': json['cancel_pending_response_on_project_operator_message'],
         'cancelPendingResponseOnAutomationMessage': json['cancel_pending_response_on_automation_message'],
@@ -603,7 +603,7 @@ function AgentDraftSettingsResponseDtoToJSONTyped(value, ignoreDiscriminator = f
         'enable_chart': value['enableChart'],
         'enable_web_search': value['enableWebSearch'],
         'enable_support_schedule_context': value['enableSupportScheduleContext'],
-        'enable_lead_blocking': value['enableLeadBlocking'],
+        'enable_contact_blocking': value['enableContactBlocking'],
         'enable_ai_response': value['enableAiResponse'],
         'cancel_pending_response_on_project_operator_message': value['cancelPendingResponseOnProjectOperatorMessage'],
         'cancel_pending_response_on_automation_message': value['cancelPendingResponseOnAutomationMessage'],

@@ -103,7 +103,7 @@ class DialogsMessagingApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * .
+     * content. . user_id .
      *
      */
     async interveneRaw(requestParameters, initOverrides) {
@@ -144,7 +144,7 @@ class DialogsMessagingApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.DialogChatEventDtoFromJSON)(jsonValue));
     }
     /**
-     * .
+     * content. . user_id .
      *
      */
     async intervene(requestParameters, initOverrides) {

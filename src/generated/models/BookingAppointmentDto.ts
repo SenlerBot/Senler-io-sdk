@@ -20,6 +20,13 @@ import {
     BookingReminderDtoToJSON,
     BookingReminderDtoToJSONTyped,
 } from './BookingReminderDto';
+import type { BookingPriceBreakdownDto } from './BookingPriceBreakdownDto';
+import {
+    BookingPriceBreakdownDtoFromJSON,
+    BookingPriceBreakdownDtoFromJSONTyped,
+    BookingPriceBreakdownDtoToJSON,
+    BookingPriceBreakdownDtoToJSONTyped,
+} from './BookingPriceBreakdownDto';
 import type { BookingSessionDto } from './BookingSessionDto';
 import {
     BookingSessionDtoFromJSON,
@@ -62,6 +69,12 @@ export interface BookingAppointmentDto {
     revision: number;
     /**
      *
+     * @type {BookingPriceBreakdownDto}
+     * @memberof BookingAppointmentDto
+     */
+    priceBreakdown?: BookingPriceBreakdownDto;
+    /**
+     *
      * @type {boolean}
      * @memberof BookingAppointmentDto
      */
@@ -97,11 +110,17 @@ export interface BookingAppointmentDto {
      */
     session: BookingSessionDto;
     /**
-     * ID
+     * .
      * @type {string}
      * @memberof BookingAppointmentDto
      */
-    leadId: string | null;
+    contactId: string | null;
+    /**
+     * source channel id.
+     * @type {string}
+     * @memberof BookingAppointmentDto
+     */
+    sourceChannelId: string | null;
     /**
      *
      * @type {string}
@@ -175,7 +194,8 @@ export function instanceOfBookingAppointmentDto(value: object): value is Booking
     if (!('waitlistAutoPromote' in value) || value['waitlistAutoPromote'] === undefined) return false;
     if (!('waitlistConsentStartsAt' in value) || value['waitlistConsentStartsAt'] === undefined) return false;
     if (!('session' in value) || value['session'] === undefined) return false;
-    if (!('leadId' in value) || value['leadId'] === undefined) return false;
+    if (!('contactId' in value) || value['contactId'] === undefined) return false;
+    if (!('sourceChannelId' in value) || value['sourceChannelId'] === undefined) return false;
     if (!('clientName' in value) || value['clientName'] === undefined) return false;
     if (!('clientPhone' in value) || value['clientPhone'] === undefined) return false;
     if (!('clientEmail' in value) || value['clientEmail'] === undefined) return false;
@@ -201,13 +221,15 @@ export function BookingAppointmentDtoFromJSONTyped(json: any, ignoreDiscriminato
 
         'id': json['id'],
         'revision': json['revision'],
+        'priceBreakdown': json['price_breakdown'] == null ? undefined : BookingPriceBreakdownDtoFromJSON(json['price_breakdown']),
         'waitlistAutoPromote': json['waitlist_auto_promote'],
         'waitlistConsentStartsAt': (json['waitlist_consent_starts_at'] == null ? null : new Date(json['waitlist_consent_starts_at'])),
         'visitId': json['visit_id'] == null ? undefined : json['visit_id'],
         'visitPosition': json['visit_position'] == null ? undefined : json['visit_position'],
         'reminder': json['reminder'] == null ? undefined : BookingReminderDtoFromJSON(json['reminder']),
         'session': BookingSessionDtoFromJSON(json['session']),
-        'leadId': json['lead_id'],
+        'contactId': json['contact_id'],
+        'sourceChannelId': json['source_channel_id'],
         'clientName': json['client_name'],
         'clientPhone': json['client_phone'],
         'clientEmail': json['client_email'],
@@ -234,13 +256,15 @@ export function BookingAppointmentDtoToJSONTyped(value?: BookingAppointmentDto |
 
         'id': value['id'],
         'revision': value['revision'],
+        'price_breakdown': BookingPriceBreakdownDtoToJSON(value['priceBreakdown']),
         'waitlist_auto_promote': value['waitlistAutoPromote'],
         'waitlist_consent_starts_at': (value['waitlistConsentStartsAt'] == null ? null : (value['waitlistConsentStartsAt'] as any).toISOString()),
         'visit_id': value['visitId'],
         'visit_position': value['visitPosition'],
         'reminder': BookingReminderDtoToJSON(value['reminder']),
         'session': BookingSessionDtoToJSON(value['session']),
-        'lead_id': value['leadId'],
+        'contact_id': value['contactId'],
+        'source_channel_id': value['sourceChannelId'],
         'client_name': value['clientName'],
         'client_phone': value['clientPhone'],
         'client_email': value['clientEmail'],

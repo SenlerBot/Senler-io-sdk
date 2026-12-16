@@ -10,7 +10,7 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import type { AppVersionStepResponseDto, CreateConfigureConsentsStepDto, CreateCustomInstructionStepDto, CreateDefaultAgentStepDto, CreateDialogAssignmentStepDto, CreateFillVariablesStepDto, CreateRecipientStepDto, CreateSubscriptionLinksStepDto, ReorderAppVersionStepsDto, SuccessResponseDto, UpdateConfigureConsentsStepDto, UpdateCustomInstructionStepDto, UpdateDefaultAgentStepDto, UpdateDialogAssignmentStepDto, UpdateFillVariablesStepDto, UpdateRecipientStepDto, UpdateSubscriptionLinksStepDto } from '../models/index';
+import type { AppVersionStepResponseDto, CreateConfigureConsentsStepDto, CreateCustomInstructionStepDto, CreateDefaultAgentStepDto, CreateDialogAssignmentStepDto, CreateFillVariablesStepDto, CreateRecipientStepDto, CreateSubscriptionLinksStepDto, CreateTemplateStepDto, ReorderAppVersionStepsDto, SuccessResponseDto, UpdateConfigureConsentsStepDto, UpdateCustomInstructionStepDto, UpdateDefaultAgentStepDto, UpdateDialogAssignmentStepDto, UpdateFillVariablesStepDto, UpdateRecipientStepDto, UpdateSubscriptionLinksStepDto, UpdateTemplateStepDto } from '../models/index';
 export interface DeleteVersionsStepsRequest {
     appId: string;
     versionId: string;
@@ -35,6 +35,13 @@ export interface UpdateVersionsStepsConfigureConsentsRequest {
     stepId: string;
     updateConfigureConsentsStepDto: UpdateConfigureConsentsStepDto;
     acceptLanguage?: UpdateVersionsStepsConfigureConsentsAcceptLanguageEnum;
+}
+export interface UpdateVersionsStepsCreateFromTemplateRequest {
+    appId: string;
+    versionId: string;
+    stepId: string;
+    updateTemplateStepDto: UpdateTemplateStepDto;
+    acceptLanguage?: UpdateVersionsStepsCreateFromTemplateAcceptLanguageEnum;
 }
 export interface UpdateVersionsStepsCustomInstructionRequest {
     appId: string;
@@ -88,6 +95,12 @@ export interface VersionsStepsConfigureConsentsRequest {
     versionId: string;
     createConfigureConsentsStepDto: CreateConfigureConsentsStepDto;
     acceptLanguage?: VersionsStepsConfigureConsentsAcceptLanguageEnum;
+}
+export interface VersionsStepsCreateFromTemplateRequest {
+    appId: string;
+    versionId: string;
+    createTemplateStepDto: CreateTemplateStepDto;
+    acceptLanguage?: VersionsStepsCreateFromTemplateAcceptLanguageEnum;
 }
 export interface VersionsStepsCustomInstructionRequest {
     appId: string;
@@ -163,6 +176,16 @@ export declare class AppVersionStepsApi extends runtime.BaseAPI {
      *
      */
     updateVersionsStepsConfigureConsents(requestParameters: UpdateVersionsStepsConfigureConsentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVersionStepResponseDto>;
+    /**
+     * .
+     *
+     */
+    updateVersionsStepsCreateFromTemplateRaw(requestParameters: UpdateVersionsStepsCreateFromTemplateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppVersionStepResponseDto>>;
+    /**
+     * .
+     *
+     */
+    updateVersionsStepsCreateFromTemplate(requestParameters: UpdateVersionsStepsCreateFromTemplateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVersionStepResponseDto>;
     /**
      * .
      * custom_instruction
@@ -245,6 +268,16 @@ export declare class AppVersionStepsApi extends runtime.BaseAPI {
     versionsStepsConfigureConsents(requestParameters: VersionsStepsConfigureConsentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVersionStepResponseDto>;
     /**
      * .
+     *
+     */
+    versionsStepsCreateFromTemplateRaw(requestParameters: VersionsStepsCreateFromTemplateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppVersionStepResponseDto>>;
+    /**
+     * .
+     *
+     */
+    versionsStepsCreateFromTemplate(requestParameters: VersionsStepsCreateFromTemplateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVersionStepResponseDto>;
+    /**
+     * .
      * custom_instruction
      */
     versionsStepsCustomInstructionRaw(requestParameters: VersionsStepsCustomInstructionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppVersionStepResponseDto>>;
@@ -254,13 +287,13 @@ export declare class AppVersionStepsApi extends runtime.BaseAPI {
      */
     versionsStepsCustomInstruction(requestParameters: VersionsStepsCustomInstructionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVersionStepResponseDto>;
     /**
-     * .
-     * fill_variables
+     * , .
+     *
      */
     versionsStepsFillVariablesRaw(requestParameters: VersionsStepsFillVariablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppVersionStepResponseDto>>;
     /**
-     * .
-     * fill_variables
+     * , .
+     *
      */
     versionsStepsFillVariables(requestParameters: VersionsStepsFillVariablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVersionStepResponseDto>;
     /**
@@ -329,6 +362,14 @@ export type UpdateVersionsStepsConfigureConsentsAcceptLanguageEnum = typeof Upda
 /**
  * @export
  */
+export declare const UpdateVersionsStepsCreateFromTemplateAcceptLanguageEnum: {
+    readonly Ru: "ru";
+    readonly En: "en";
+};
+export type UpdateVersionsStepsCreateFromTemplateAcceptLanguageEnum = typeof UpdateVersionsStepsCreateFromTemplateAcceptLanguageEnum[keyof typeof UpdateVersionsStepsCreateFromTemplateAcceptLanguageEnum];
+/**
+ * @export
+ */
 export declare const UpdateVersionsStepsCustomInstructionAcceptLanguageEnum: {
     readonly Ru: "ru";
     readonly En: "en";
@@ -390,6 +431,14 @@ export declare const VersionsStepsConfigureConsentsAcceptLanguageEnum: {
     readonly En: "en";
 };
 export type VersionsStepsConfigureConsentsAcceptLanguageEnum = typeof VersionsStepsConfigureConsentsAcceptLanguageEnum[keyof typeof VersionsStepsConfigureConsentsAcceptLanguageEnum];
+/**
+ * @export
+ */
+export declare const VersionsStepsCreateFromTemplateAcceptLanguageEnum: {
+    readonly Ru: "ru";
+    readonly En: "en";
+};
+export type VersionsStepsCreateFromTemplateAcceptLanguageEnum = typeof VersionsStepsCreateFromTemplateAcceptLanguageEnum[keyof typeof VersionsStepsCreateFromTemplateAcceptLanguageEnum];
 /**
  * @export
  */

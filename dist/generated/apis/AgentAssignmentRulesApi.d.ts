@@ -52,52 +52,52 @@ export declare class AgentAssignmentRulesApi extends runtime.BaseAPI {
      */
     agentAssignmentRulesCreate(requestParameters: AgentAssignmentRulesCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentAssignmentRuleResponseDto>;
     /**
-     *
+     * ruleId . .
      *
      */
     agentAssignmentRulesDeactivateRaw(requestParameters: AgentAssignmentRulesDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SuccessResponseDto>>;
     /**
-     *
+     * ruleId . .
      *
      */
     agentAssignmentRulesDeactivate(requestParameters: AgentAssignmentRulesDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuccessResponseDto>;
     /**
-     *
+     * ruleId , (agent_id), . is_active , .
      * ID
      */
     agentAssignmentRulesGetByIdRaw(requestParameters: AgentAssignmentRulesGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentAssignmentRuleResponseDto>>;
     /**
-     *
+     * ruleId , (agent_id), . is_active , .
      * ID
      */
     agentAssignmentRulesGetById(requestParameters: AgentAssignmentRulesGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentAssignmentRuleResponseDto>;
     /**
-     * : , .
+     * . , .
      *
      */
     agentAssignmentRulesListRaw(requestParameters: AgentAssignmentRulesListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentAssignmentRulesListDto>>;
     /**
-     * : , .
+     * . , .
      *
      */
     agentAssignmentRulesList(requestParameters: AgentAssignmentRulesListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentAssignmentRulesListDto>;
     /**
-     * ,
+     * , . , is_active=false, is_active=true. agent_id=null .
      *
      */
     agentAssignmentRulesUpdateRaw(requestParameters: AgentAssignmentRulesUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentAssignmentRuleResponseDto>>;
     /**
-     * ,
+     * , . , is_active=false, is_active=true. agent_id=null .
      *
      */
     agentAssignmentRulesUpdate(requestParameters: AgentAssignmentRulesUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentAssignmentRuleResponseDto>;
     /**
-     *
+     * , ruleId. , is_active.
      *
      */
     updateRestoreRaw(requestParameters: UpdateRestoreRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentAssignmentRuleResponseDto>>;
     /**
-     *
+     * , ruleId. , is_active.
      *
      */
     updateRestore(requestParameters: UpdateRestoreRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentAssignmentRuleResponseDto>;

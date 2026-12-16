@@ -69,6 +69,7 @@ export declare const PublicImageGenerationPriceResponseDtoResolutionTierEnum: {
     readonly _1k: "1k";
     readonly _2k: "2k";
     readonly _4k: "4k";
+    readonly _8k: "8k";
 };
 export type PublicImageGenerationPriceResponseDtoResolutionTierEnum = typeof PublicImageGenerationPriceResponseDtoResolutionTierEnum[keyof typeof PublicImageGenerationPriceResponseDtoResolutionTierEnum];
 /**

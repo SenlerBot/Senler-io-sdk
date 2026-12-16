@@ -26,6 +26,8 @@ export declare const LandingPublicationErrorCode: {
     readonly AppConfigurationRequired: "app_configuration_required";
     readonly AppConfigurationInvalid: "app_configuration_invalid";
     readonly ActionIdDuplicate: "action_id_duplicate";
+    readonly FormVariableMissing: "form_variable_missing";
+    readonly FormVariableType: "form_variable_type";
     readonly SegmentUnavailable: "segment_unavailable";
     readonly ChannelUnavailable: "channel_unavailable";
     readonly ManagedSegmentMissing: "managed_segment_missing";

@@ -9,7 +9,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { LeadsFilterDto } from './LeadsFilterDto';
+import type { ContactsFilterDto } from './ContactsFilterDto';
 /**
  * CreateExportProcessDto.
  * @export
@@ -24,10 +24,10 @@ export interface CreateExportProcessDto {
     projectId: string;
     /**
      *
-     * @type {LeadsFilterDto}
+     * @type {ContactsFilterDto}
      * @memberof CreateExportProcessDto
      */
-    filters?: LeadsFilterDto;
+    filters?: ContactsFilterDto;
     /**
      * (txt - ID, csv - )
      * @type {string}

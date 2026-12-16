@@ -13,19 +13,19 @@ import type { ChannelMigrationPayloadDto } from './ChannelMigrationPayloadDto';
 import type { ChannelSpacesRefreshPayloadDto } from './ChannelSpacesRefreshPayloadDto';
 import type { ChannelWebhooksRefreshPayloadDto } from './ChannelWebhooksRefreshPayloadDto';
 import type { ChannelsTreeRefreshPayloadDto } from './ChannelsTreeRefreshPayloadDto';
+import type { ContactsRefreshPayloadDto } from './ContactsRefreshPayloadDto';
+import type { ContactsSegmentOperationPayloadDto } from './ContactsSegmentOperationPayloadDto';
 import type { DeliverySendPayloadDto } from './DeliverySendPayloadDto';
 import type { DialogBulkProcessPayloadDto } from './DialogBulkProcessPayloadDto';
-import type { ExportLeadsPayloadDto } from './ExportLeadsPayloadDto';
-import type { ImportLeadsPayloadDto } from './ImportLeadsPayloadDto';
-import type { LeadsRefreshPayloadDto } from './LeadsRefreshPayloadDto';
-import type { LeadsSegmentOperationPayloadDto } from './LeadsSegmentOperationPayloadDto';
+import type { ExportContactsPayloadDto } from './ExportContactsPayloadDto';
+import type { ImportContactsPayloadDto } from './ImportContactsPayloadDto';
 import type { ResourcePackageImportPayloadDto } from './ResourcePackageImportPayloadDto';
 /**
  * @type ProcessResponseDtoPayload
  *
  * @export
  */
-export type ProcessResponseDtoPayload = ChannelMigrationPayloadDto | ChannelSpacesRefreshPayloadDto | ChannelWebhooksRefreshPayloadDto | ChannelsTreeRefreshPayloadDto | DeliverySendPayloadDto | DialogBulkProcessPayloadDto | ExportLeadsPayloadDto | ImportLeadsPayloadDto | LeadsRefreshPayloadDto | LeadsSegmentOperationPayloadDto | ResourcePackageImportPayloadDto;
+export type ProcessResponseDtoPayload = ChannelMigrationPayloadDto | ChannelSpacesRefreshPayloadDto | ChannelWebhooksRefreshPayloadDto | ChannelsTreeRefreshPayloadDto | ContactsRefreshPayloadDto | ContactsSegmentOperationPayloadDto | DeliverySendPayloadDto | DialogBulkProcessPayloadDto | ExportContactsPayloadDto | ImportContactsPayloadDto | ResourcePackageImportPayloadDto;
 export declare function ProcessResponseDtoPayloadFromJSON(json: any): ProcessResponseDtoPayload;
 export declare function ProcessResponseDtoPayloadFromJSONTyped(json: any, ignoreDiscriminator: boolean): ProcessResponseDtoPayload;
 export declare function ProcessResponseDtoPayloadToJSON(json: any): any;

@@ -38,6 +38,13 @@ import type {
   ProjectVariableResponseDto,
   ProjectVariablesDeactivate200Response,
   ReactionVariableValueDto,
+  ReplaceArrayVariableDto,
+  ReplaceBooleanVariableDto,
+  ReplaceDateVariableDto,
+  ReplaceNumberVariableDto,
+  ReplaceObjectVariableDto,
+  ReplaceReactionVariableDto,
+  ReplaceStringVariableDto,
   StringVariableValueDto,
   UpdateVariableMetadataDto,
   VariableSchemaValueDto,
@@ -89,6 +96,20 @@ import {
     ProjectVariablesDeactivate200ResponseToJSON,
     ReactionVariableValueDtoFromJSON,
     ReactionVariableValueDtoToJSON,
+    ReplaceArrayVariableDtoFromJSON,
+    ReplaceArrayVariableDtoToJSON,
+    ReplaceBooleanVariableDtoFromJSON,
+    ReplaceBooleanVariableDtoToJSON,
+    ReplaceDateVariableDtoFromJSON,
+    ReplaceDateVariableDtoToJSON,
+    ReplaceNumberVariableDtoFromJSON,
+    ReplaceNumberVariableDtoToJSON,
+    ReplaceObjectVariableDtoFromJSON,
+    ReplaceObjectVariableDtoToJSON,
+    ReplaceReactionVariableDtoFromJSON,
+    ReplaceReactionVariableDtoToJSON,
+    ReplaceStringVariableDtoFromJSON,
+    ReplaceStringVariableDtoToJSON,
     StringVariableValueDtoFromJSON,
     StringVariableValueDtoToJSON,
     UpdateVariableMetadataDtoFromJSON,
@@ -227,35 +248,35 @@ export interface UpdateObjectSchemaRequest {
 export interface UpdateTypeArrayRequest {
     projectId: string;
     name: string;
-    arrayVariableValueDto: ArrayVariableValueDto;
+    replaceArrayVariableDto: ReplaceArrayVariableDto;
     acceptLanguage?: UpdateTypeArrayAcceptLanguageEnum;
 }
 
 export interface UpdateTypeBooleanRequest {
     projectId: string;
     name: string;
-    booleanVariableValueDto: BooleanVariableValueDto;
+    replaceBooleanVariableDto: ReplaceBooleanVariableDto;
     acceptLanguage?: UpdateTypeBooleanAcceptLanguageEnum;
 }
 
 export interface UpdateTypeDateRequest {
     projectId: string;
     name: string;
-    dateVariableValueDto: DateVariableValueDto;
+    replaceDateVariableDto: ReplaceDateVariableDto;
     acceptLanguage?: UpdateTypeDateAcceptLanguageEnum;
 }
 
 export interface UpdateTypeJsonArrayRequest {
     projectId: string;
     name: string;
-    arrayVariableValueDto: ArrayVariableValueDto;
+    replaceArrayVariableDto: ReplaceArrayVariableDto;
     acceptLanguage?: UpdateTypeJsonArrayAcceptLanguageEnum;
 }
 
 export interface UpdateTypeJsonBooleanRequest {
     projectId: string;
     name: string;
-    booleanVariableValueDto: BooleanVariableValueDto;
+    replaceBooleanVariableDto: ReplaceBooleanVariableDto;
     acceptLanguage?: UpdateTypeJsonBooleanAcceptLanguageEnum;
 }
 
@@ -263,54 +284,55 @@ export interface UpdateTypeJsonNullRequest {
     projectId: string;
     name: string;
     acceptLanguage?: UpdateTypeJsonNullAcceptLanguageEnum;
+    updateVariableMetadataDto?: UpdateVariableMetadataDto;
 }
 
 export interface UpdateTypeJsonNumberRequest {
     projectId: string;
     name: string;
-    numberVariableValueDto: NumberVariableValueDto;
+    replaceNumberVariableDto: ReplaceNumberVariableDto;
     acceptLanguage?: UpdateTypeJsonNumberAcceptLanguageEnum;
 }
 
 export interface UpdateTypeJsonObjectRequest {
     projectId: string;
     name: string;
-    objectVariableValueDto: ObjectVariableValueDto;
+    replaceObjectVariableDto: ReplaceObjectVariableDto;
     acceptLanguage?: UpdateTypeJsonObjectAcceptLanguageEnum;
 }
 
 export interface UpdateTypeJsonStringRequest {
     projectId: string;
     name: string;
-    stringVariableValueDto: StringVariableValueDto;
+    replaceStringVariableDto: ReplaceStringVariableDto;
     acceptLanguage?: UpdateTypeJsonStringAcceptLanguageEnum;
 }
 
 export interface UpdateTypeNumberRequest {
     projectId: string;
     name: string;
-    numberVariableValueDto: NumberVariableValueDto;
+    replaceNumberVariableDto: ReplaceNumberVariableDto;
     acceptLanguage?: UpdateTypeNumberAcceptLanguageEnum;
 }
 
 export interface UpdateTypeObjectRequest {
     projectId: string;
     name: string;
-    objectVariableValueDto: ObjectVariableValueDto;
+    replaceObjectVariableDto: ReplaceObjectVariableDto;
     acceptLanguage?: UpdateTypeObjectAcceptLanguageEnum;
 }
 
 export interface UpdateTypeReactionRequest {
     projectId: string;
     name: string;
-    reactionVariableValueDto: ReactionVariableValueDto;
+    replaceReactionVariableDto: ReplaceReactionVariableDto;
     acceptLanguage?: UpdateTypeReactionAcceptLanguageEnum;
 }
 
 export interface UpdateTypeStringRequest {
     projectId: string;
     name: string;
-    stringVariableValueDto: StringVariableValueDto;
+    replaceStringVariableDto: ReplaceStringVariableDto;
     acceptLanguage?: UpdateTypeStringAcceptLanguageEnum;
 }
 
@@ -1232,7 +1254,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     *
+     * . , API .
      *
      */
     async projectVariablesDeactivateRaw(requestParameters: ProjectVariablesDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariablesDeactivate200Response>> {
@@ -1291,7 +1313,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     *
+     * . , API .
      *
      */
     async projectVariablesDeactivate(requestParameters: ProjectVariablesDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariablesDeactivate200Response> {
@@ -1300,7 +1322,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     *
+     * , , . app_id.
      *
      */
     async projectVariablesGetByIdRaw(requestParameters: ProjectVariablesGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
@@ -1363,7 +1385,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     *
+     * , , . app_id.
      *
      */
     async projectVariablesGetById(requestParameters: ProjectVariablesGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
@@ -1445,6 +1467,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
+     * .
      *
      */
     async reactionRaw(requestParameters: ReactionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
@@ -1506,6 +1529,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
+     * .
      *
      */
     async reaction(requestParameters: ReactionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
@@ -1819,8 +1843,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * array
+     * array. value .
+     *
      */
     async updateTypeArrayRaw(requestParameters: UpdateTypeArrayRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1837,10 +1861,10 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             );
         }
 
-        if (requestParameters['arrayVariableValueDto'] == null) {
+        if (requestParameters['replaceArrayVariableDto'] == null) {
             throw new runtime.RequiredError(
-                'arrayVariableValueDto',
-                'Required parameter "arrayVariableValueDto" was null or undefined when calling updateTypeArray().'
+                'replaceArrayVariableDto',
+                'Required parameter "replaceArrayVariableDto" was null or undefined when calling updateTypeArray().'
             );
         }
 
@@ -1881,15 +1905,15 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             method: 'PUT',
             headers: headerParameters,
             query: queryParameters,
-            body: ArrayVariableValueDtoToJSON(requestParameters['arrayVariableValueDto']),
+            body: ReplaceArrayVariableDtoToJSON(requestParameters['replaceArrayVariableDto']),
         }, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => ProjectVariableResponseDtoFromJSON(jsonValue));
     }
 
     /**
-     * .
-     * array
+     * array. value .
+     *
      */
     async updateTypeArray(requestParameters: UpdateTypeArrayRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.updateTypeArrayRaw(requestParameters, initOverrides);
@@ -1897,8 +1921,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * boolean
+     * (boolean). true false value.
+     *
      */
     async updateTypeBooleanRaw(requestParameters: UpdateTypeBooleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1915,10 +1939,10 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             );
         }
 
-        if (requestParameters['booleanVariableValueDto'] == null) {
+        if (requestParameters['replaceBooleanVariableDto'] == null) {
             throw new runtime.RequiredError(
-                'booleanVariableValueDto',
-                'Required parameter "booleanVariableValueDto" was null or undefined when calling updateTypeBoolean().'
+                'replaceBooleanVariableDto',
+                'Required parameter "replaceBooleanVariableDto" was null or undefined when calling updateTypeBoolean().'
             );
         }
 
@@ -1959,15 +1983,15 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             method: 'PUT',
             headers: headerParameters,
             query: queryParameters,
-            body: BooleanVariableValueDtoToJSON(requestParameters['booleanVariableValueDto']),
+            body: ReplaceBooleanVariableDtoToJSON(requestParameters['replaceBooleanVariableDto']),
         }, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => ProjectVariableResponseDtoFromJSON(jsonValue));
     }
 
     /**
-     * .
-     * boolean
+     * (boolean). true false value.
+     *
      */
     async updateTypeBoolean(requestParameters: UpdateTypeBooleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.updateTypeBooleanRaw(requestParameters, initOverrides);
@@ -1975,8 +1999,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * date
+     * date. value ISO 8601.
+     *
      */
     async updateTypeDateRaw(requestParameters: UpdateTypeDateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1993,10 +2017,10 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             );
         }
 
-        if (requestParameters['dateVariableValueDto'] == null) {
+        if (requestParameters['replaceDateVariableDto'] == null) {
             throw new runtime.RequiredError(
-                'dateVariableValueDto',
-                'Required parameter "dateVariableValueDto" was null or undefined when calling updateTypeDate().'
+                'replaceDateVariableDto',
+                'Required parameter "replaceDateVariableDto" was null or undefined when calling updateTypeDate().'
             );
         }
 
@@ -2037,15 +2061,15 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             method: 'PUT',
             headers: headerParameters,
             query: queryParameters,
-            body: DateVariableValueDtoToJSON(requestParameters['dateVariableValueDto']),
+            body: ReplaceDateVariableDtoToJSON(requestParameters['replaceDateVariableDto']),
         }, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => ProjectVariableResponseDtoFromJSON(jsonValue));
     }
 
     /**
-     * .
-     * date
+     * date. value ISO 8601.
+     *
      */
     async updateTypeDate(requestParameters: UpdateTypeDateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.updateTypeDateRaw(requestParameters, initOverrides);
@@ -2053,8 +2077,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * JSON- .
-     * json -
+     * json value .
+     * JSON ()
      */
     async updateTypeJsonArrayRaw(requestParameters: UpdateTypeJsonArrayRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -2071,10 +2095,10 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             );
         }
 
-        if (requestParameters['arrayVariableValueDto'] == null) {
+        if (requestParameters['replaceArrayVariableDto'] == null) {
             throw new runtime.RequiredError(
-                'arrayVariableValueDto',
-                'Required parameter "arrayVariableValueDto" was null or undefined when calling updateTypeJsonArray().'
+                'replaceArrayVariableDto',
+                'Required parameter "replaceArrayVariableDto" was null or undefined when calling updateTypeJsonArray().'
             );
         }
 
@@ -2115,15 +2139,15 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             method: 'PUT',
             headers: headerParameters,
             query: queryParameters,
-            body: ArrayVariableValueDtoToJSON(requestParameters['arrayVariableValueDto']),
+            body: ReplaceArrayVariableDtoToJSON(requestParameters['replaceArrayVariableDto']),
         }, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => ProjectVariableResponseDtoFromJSON(jsonValue));
     }
 
     /**
-     * JSON- .
-     * json -
+     * json value .
+     * JSON ()
      */
     async updateTypeJsonArray(requestParameters: UpdateTypeJsonArrayRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.updateTypeJsonArrayRaw(requestParameters, initOverrides);
@@ -2131,8 +2155,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * JSON- .
-     * json
+     * json true false value.
+     * JSON ( )
      */
     async updateTypeJsonBooleanRaw(requestParameters: UpdateTypeJsonBooleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -2149,10 +2173,10 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             );
         }
 
-        if (requestParameters['booleanVariableValueDto'] == null) {
+        if (requestParameters['replaceBooleanVariableDto'] == null) {
             throw new runtime.RequiredError(
-                'booleanVariableValueDto',
-                'Required parameter "booleanVariableValueDto" was null or undefined when calling updateTypeJsonBoolean().'
+                'replaceBooleanVariableDto',
+                'Required parameter "replaceBooleanVariableDto" was null or undefined when calling updateTypeJsonBoolean().'
             );
         }
 
@@ -2193,15 +2217,15 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             method: 'PUT',
             headers: headerParameters,
             query: queryParameters,
-            body: BooleanVariableValueDtoToJSON(requestParameters['booleanVariableValueDto']),
+            body: ReplaceBooleanVariableDtoToJSON(requestParameters['replaceBooleanVariableDto']),
         }, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => ProjectVariableResponseDtoFromJSON(jsonValue));
     }
 
     /**
-     * JSON- .
-     * json
+     * json true false value.
+     * JSON ( )
      */
     async updateTypeJsonBoolean(requestParameters: UpdateTypeJsonBooleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.updateTypeJsonBooleanRaw(requestParameters, initOverrides);
@@ -2209,8 +2233,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * JSON- null.
-     * json null
+     * json null. .
+     * JSON (null)
      */
     async updateTypeJsonNullRaw(requestParameters: UpdateTypeJsonNullRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -2234,6 +2258,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
         }
 
         const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
 
         if (requestParameters['acceptLanguage'] != null) {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
@@ -2262,14 +2288,15 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             method: 'PUT',
             headers: headerParameters,
             query: queryParameters,
+            body: UpdateVariableMetadataDtoToJSON(requestParameters['updateVariableMetadataDto']),
         }, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => ProjectVariableResponseDtoFromJSON(jsonValue));
     }
 
     /**
-     * JSON- null.
-     * json null
+     * json null. .
+     * JSON (null)
      */
     async updateTypeJsonNull(requestParameters: UpdateTypeJsonNullRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.updateTypeJsonNullRaw(requestParameters, initOverrides);
@@ -2277,8 +2304,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * JSON- .
-     * json
+     * json value.
+     * JSON ()
      */
     async updateTypeJsonNumberRaw(requestParameters: UpdateTypeJsonNumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -2295,10 +2322,10 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             );
         }
 
-        if (requestParameters['numberVariableValueDto'] == null) {
+        if (requestParameters['replaceNumberVariableDto'] == null) {
             throw new runtime.RequiredError(
-                'numberVariableValueDto',
-                'Required parameter "numberVariableValueDto" was null or undefined when calling updateTypeJsonNumber().'
+                'replaceNumberVariableDto',
+                'Required parameter "replaceNumberVariableDto" was null or undefined when calling updateTypeJsonNumber().'
             );
         }
 
@@ -2339,15 +2366,15 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             method: 'PUT',
             headers: headerParameters,
             query: queryParameters,
-            body: NumberVariableValueDtoToJSON(requestParameters['numberVariableValueDto']),
+            body: ReplaceNumberVariableDtoToJSON(requestParameters['replaceNumberVariableDto']),
         }, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => ProjectVariableResponseDtoFromJSON(jsonValue));
     }
 
     /**
-     * JSON- .
-     * json
+     * json value.
+     * JSON ()
      */
     async updateTypeJsonNumber(requestParameters: UpdateTypeJsonNumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.updateTypeJsonNumberRaw(requestParameters, initOverrides);
@@ -2355,8 +2382,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * JSON- .
-     * json -
+     * json value .
+     * JSON ()
      */
     async updateTypeJsonObjectRaw(requestParameters: UpdateTypeJsonObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -2373,10 +2400,10 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             );
         }
 
-        if (requestParameters['objectVariableValueDto'] == null) {
+        if (requestParameters['replaceObjectVariableDto'] == null) {
             throw new runtime.RequiredError(
-                'objectVariableValueDto',
-                'Required parameter "objectVariableValueDto" was null or undefined when calling updateTypeJsonObject().'
+                'replaceObjectVariableDto',
+                'Required parameter "replaceObjectVariableDto" was null or undefined when calling updateTypeJsonObject().'
             );
         }
 
@@ -2417,15 +2444,15 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             method: 'PUT',
             headers: headerParameters,
             query: queryParameters,
-            body: ObjectVariableValueDtoToJSON(requestParameters['objectVariableValueDto']),
+            body: ReplaceObjectVariableDtoToJSON(requestParameters['replaceObjectVariableDto']),
         }, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => ProjectVariableResponseDtoFromJSON(jsonValue));
     }
 
     /**
-     * JSON- .
-     * json -
+     * json value .
+     * JSON ()
      */
     async updateTypeJsonObject(requestParameters: UpdateTypeJsonObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.updateTypeJsonObjectRaw(requestParameters, initOverrides);
@@ -2433,8 +2460,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * JSON- .
-     * json
+     * json value.
+     * JSON ()
      */
     async updateTypeJsonStringRaw(requestParameters: UpdateTypeJsonStringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -2451,10 +2478,10 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             );
         }
 
-        if (requestParameters['stringVariableValueDto'] == null) {
+        if (requestParameters['replaceStringVariableDto'] == null) {
             throw new runtime.RequiredError(
-                'stringVariableValueDto',
-                'Required parameter "stringVariableValueDto" was null or undefined when calling updateTypeJsonString().'
+                'replaceStringVariableDto',
+                'Required parameter "replaceStringVariableDto" was null or undefined when calling updateTypeJsonString().'
             );
         }
 
@@ -2495,15 +2522,15 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             method: 'PUT',
             headers: headerParameters,
             query: queryParameters,
-            body: StringVariableValueDtoToJSON(requestParameters['stringVariableValueDto']),
+            body: ReplaceStringVariableDtoToJSON(requestParameters['replaceStringVariableDto']),
         }, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => ProjectVariableResponseDtoFromJSON(jsonValue));
     }
 
     /**
-     * JSON- .
-     * json
+     * json value.
+     * JSON ()
      */
     async updateTypeJsonString(requestParameters: UpdateTypeJsonStringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.updateTypeJsonStringRaw(requestParameters, initOverrides);
@@ -2511,8 +2538,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * number
+     * (number). value.
+     *
      */
     async updateTypeNumberRaw(requestParameters: UpdateTypeNumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -2529,10 +2556,10 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             );
         }
 
-        if (requestParameters['numberVariableValueDto'] == null) {
+        if (requestParameters['replaceNumberVariableDto'] == null) {
             throw new runtime.RequiredError(
-                'numberVariableValueDto',
-                'Required parameter "numberVariableValueDto" was null or undefined when calling updateTypeNumber().'
+                'replaceNumberVariableDto',
+                'Required parameter "replaceNumberVariableDto" was null or undefined when calling updateTypeNumber().'
             );
         }
 
@@ -2573,15 +2600,15 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             method: 'PUT',
             headers: headerParameters,
             query: queryParameters,
-            body: NumberVariableValueDtoToJSON(requestParameters['numberVariableValueDto']),
+            body: ReplaceNumberVariableDtoToJSON(requestParameters['replaceNumberVariableDto']),
         }, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => ProjectVariableResponseDtoFromJSON(jsonValue));
     }
 
     /**
-     * .
-     * number
+     * (number). value.
+     *
      */
     async updateTypeNumber(requestParameters: UpdateTypeNumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.updateTypeNumberRaw(requestParameters, initOverrides);
@@ -2589,8 +2616,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * object
+     * object. value .
+     *
      */
     async updateTypeObjectRaw(requestParameters: UpdateTypeObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -2607,10 +2634,10 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             );
         }
 
-        if (requestParameters['objectVariableValueDto'] == null) {
+        if (requestParameters['replaceObjectVariableDto'] == null) {
             throw new runtime.RequiredError(
-                'objectVariableValueDto',
-                'Required parameter "objectVariableValueDto" was null or undefined when calling updateTypeObject().'
+                'replaceObjectVariableDto',
+                'Required parameter "replaceObjectVariableDto" was null or undefined when calling updateTypeObject().'
             );
         }
 
@@ -2651,15 +2678,15 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             method: 'PUT',
             headers: headerParameters,
             query: queryParameters,
-            body: ObjectVariableValueDtoToJSON(requestParameters['objectVariableValueDto']),
+            body: ReplaceObjectVariableDtoToJSON(requestParameters['replaceObjectVariableDto']),
         }, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => ProjectVariableResponseDtoFromJSON(jsonValue));
     }
 
     /**
-     * .
-     * object
+     * object. value .
+     *
      */
     async updateTypeObject(requestParameters: UpdateTypeObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.updateTypeObjectRaw(requestParameters, initOverrides);
@@ -2667,6 +2694,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
+     * reaction. value null.
      *
      */
     async updateTypeReactionRaw(requestParameters: UpdateTypeReactionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
@@ -2684,10 +2712,10 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             );
         }
 
-        if (requestParameters['reactionVariableValueDto'] == null) {
+        if (requestParameters['replaceReactionVariableDto'] == null) {
             throw new runtime.RequiredError(
-                'reactionVariableValueDto',
-                'Required parameter "reactionVariableValueDto" was null or undefined when calling updateTypeReaction().'
+                'replaceReactionVariableDto',
+                'Required parameter "replaceReactionVariableDto" was null or undefined when calling updateTypeReaction().'
             );
         }
 
@@ -2728,13 +2756,14 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             method: 'PUT',
             headers: headerParameters,
             query: queryParameters,
-            body: ReactionVariableValueDtoToJSON(requestParameters['reactionVariableValueDto']),
+            body: ReplaceReactionVariableDtoToJSON(requestParameters['replaceReactionVariableDto']),
         }, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => ProjectVariableResponseDtoFromJSON(jsonValue));
     }
 
     /**
+     * reaction. value null.
      *
      */
     async updateTypeReaction(requestParameters: UpdateTypeReactionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
@@ -2743,8 +2772,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * string
+     * (string). value.
+     *
      */
     async updateTypeStringRaw(requestParameters: UpdateTypeStringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -2761,10 +2790,10 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             );
         }
 
-        if (requestParameters['stringVariableValueDto'] == null) {
+        if (requestParameters['replaceStringVariableDto'] == null) {
             throw new runtime.RequiredError(
-                'stringVariableValueDto',
-                'Required parameter "stringVariableValueDto" was null or undefined when calling updateTypeString().'
+                'replaceStringVariableDto',
+                'Required parameter "replaceStringVariableDto" was null or undefined when calling updateTypeString().'
             );
         }
 
@@ -2805,15 +2834,15 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             method: 'PUT',
             headers: headerParameters,
             query: queryParameters,
-            body: StringVariableValueDtoToJSON(requestParameters['stringVariableValueDto']),
+            body: ReplaceStringVariableDtoToJSON(requestParameters['replaceStringVariableDto']),
         }, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => ProjectVariableResponseDtoFromJSON(jsonValue));
     }
 
     /**
-     * .
-     * string
+     * (string). value.
+     *
      */
     async updateTypeString(requestParameters: UpdateTypeStringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.updateTypeStringRaw(requestParameters, initOverrides);
@@ -3279,6 +3308,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
+     * . null .
      *
      */
     async updateValueReactionRaw(requestParameters: UpdateValueReactionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
@@ -3347,6 +3377,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
+     * . null .
      *
      */
     async updateValueReaction(requestParameters: UpdateValueReactionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {

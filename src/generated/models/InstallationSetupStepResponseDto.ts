@@ -41,6 +41,13 @@ import {
     InstallationConsentSegmentResponseDtoToJSON,
     InstallationConsentSegmentResponseDtoToJSONTyped,
 } from './InstallationConsentSegmentResponseDto';
+import type { InstallationTemplateDto } from './InstallationTemplateDto';
+import {
+    InstallationTemplateDtoFromJSON,
+    InstallationTemplateDtoFromJSONTyped,
+    InstallationTemplateDtoToJSON,
+    InstallationTemplateDtoToJSONTyped,
+} from './InstallationTemplateDto';
 import type { InstallationSubscriptionLinkResponseDto } from './InstallationSubscriptionLinkResponseDto';
 import {
     InstallationSubscriptionLinkResponseDtoFromJSON,
@@ -62,6 +69,12 @@ import {
  * @interface InstallationSetupStepResponseDto
  */
 export interface InstallationSetupStepResponseDto {
+    /**
+     *
+     * @type {InstallationTemplateDto}
+     * @memberof InstallationSetupStepResponseDto
+     */
+    template?: InstallationTemplateDto;
     /**
      * ID
      * @type {string}
@@ -186,6 +199,7 @@ export const InstallationSetupStepResponseDtoTypeEnum = {
     AssignAgentToDialog: 'assign_agent_to_dialog',
     CustomInstruction: 'custom_instruction',
     SubscriptionLinks: 'subscription_links',
+    CreateFromTemplate: 'create_from_template',
     ConfigureConsents: 'configure_consents'
 } as const;
 export type InstallationSetupStepResponseDtoTypeEnum = typeof InstallationSetupStepResponseDtoTypeEnum[keyof typeof InstallationSetupStepResponseDtoTypeEnum];
@@ -227,6 +241,7 @@ export function InstallationSetupStepResponseDtoFromJSONTyped(json: any, ignoreD
     }
     return {
 
+        'template': json['template'] == null ? undefined : InstallationTemplateDtoFromJSON(json['template']),
         'id': json['id'],
         'phase': json['phase'],
         'type': json['type'],
@@ -258,6 +273,7 @@ export function InstallationSetupStepResponseDtoToJSONTyped(value?: Installation
 
     return {
 
+        'template': InstallationTemplateDtoToJSON(value['template']),
         'id': value['id'],
         'phase': value['phase'],
         'type': value['type'],

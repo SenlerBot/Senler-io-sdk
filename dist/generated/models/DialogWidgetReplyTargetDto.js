@@ -30,7 +30,7 @@ exports.DialogWidgetReplyTargetDtoChannelTypeEnum = {
  * @export
  */
 exports.DialogWidgetReplyTargetDtoKindEnum = {
-    WidgetLead: 'widget_lead'
+    WidgetContact: 'widget_contact'
 };
 /**
  * Check if a given object implements the DialogWidgetReplyTargetDto interface.

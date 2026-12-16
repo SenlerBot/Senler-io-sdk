@@ -10,7 +10,7 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import type { ConfirmUploadDto, ConfirmUploadResponseDto, CopyDeliveryDto, CreateDeliveryDto, CreateDeliveryTestRecipientLinkDto, DeliveryAudiencePreviewResponseDto, DeliveryResponseDto, DeliveryStartPreviewResponseDto, DeliveryTestRecipientDto, DeliveryTestRecipientLinkResponseDto, DeliveryTestRecipientsResponseDto, GetUploadUrlDto, GetUploadUrlResponseDto, ImportAttachmentDto, ListDeliveriesResponseDto, ScheduleDeliveryDto, StartDeliveryResponseDto, SuccessMessageDto, TestDeliveryDto, TestDeliveryResponseDto, UpdateDeliveryDto } from '../models/index';
+import type { ConfirmBulkOperationDto, ConfirmUploadDto, ConfirmUploadResponseDto, CopyDeliveryDto, CreateDeliveryDto, CreateDeliveryTestRecipientLinkDto, DeliveryAudiencePreviewResponseDto, DeliveryResponseDto, DeliveryStartPreviewResponseDto, DeliveryTestRecipientDto, DeliveryTestRecipientLinkResponseDto, DeliveryTestRecipientsResponseDto, GetUploadUrlDto, GetUploadUrlResponseDto, ImportAttachmentDto, ListDeliveriesResponseDto, PrepareDeliveryStartDto, PreparedDeliveryStartDto, ScheduleDeliveryDto, StartDeliveryResponseDto, SuccessMessageDto, TestDeliveryDto, TestDeliveryResponseDto, UpdateDeliveryDto } from '../models/index';
 export interface CancelRequest {
     id: string;
     acceptLanguage?: CancelAcceptLanguageEnum;
@@ -67,11 +67,15 @@ export interface DeliveriesUpdateRequest {
 }
 export interface GetAudiencePreviewRequest {
     id: string;
-    leadIds?: Array<string>;
+    excludeSegmentIds?: Array<string>;
+    contactIds?: Array<string>;
     channelIds?: Array<string>;
     channelType?: GetAudiencePreviewChannelTypeEnum;
     segmentId?: Array<string>;
     segmentIsMember?: boolean;
+    pendingSegmentId?: Array<string>;
+    utmPaths?: string;
+    utmChannelIds?: Array<string>;
     filterSource?: GetAudiencePreviewFilterSourceEnum;
     limit?: number;
     cursor?: string | null;
@@ -88,7 +92,18 @@ export interface GetTestRecipientsRequest {
 }
 export interface StartRequest {
     id: string;
+    confirmBulkOperationDto: ConfirmBulkOperationDto;
     acceptLanguage?: StartAcceptLanguageEnum;
+}
+export interface StartPreparationRequest {
+    id: string;
+    confirmBulkOperationDto: ConfirmBulkOperationDto;
+    acceptLanguage?: StartPreparationAcceptLanguageEnum;
+}
+export interface StartPrepareRequest {
+    id: string;
+    prepareDeliveryStartDto: PrepareDeliveryStartDto;
+    acceptLanguage?: StartPrepareAcceptLanguageEnum;
 }
 export interface TestRequest {
     id: string;
@@ -115,12 +130,12 @@ export interface UpdateScheduleRequest {
  */
 export declare class DeliveriesApi extends runtime.BaseAPI {
     /**
-     * .
+     * . .
      *
      */
     cancelRaw(requestParameters: CancelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeliveryResponseDto>>;
     /**
-     * .
+     * . .
      *
      */
     cancel(requestParameters: CancelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeliveryResponseDto>;
@@ -137,12 +152,12 @@ export declare class DeliveriesApi extends runtime.BaseAPI {
      */
     copy(requestParameters: CopyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeliveryResponseDto>;
     /**
-     * ready .
+     * . scheduled_at ready.
      *
      */
     deleteScheduleRaw(requestParameters: DeleteScheduleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeliveryResponseDto>>;
     /**
-     * ready .
+     * . scheduled_at ready.
      *
      */
     deleteSchedule(requestParameters: DeleteScheduleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeliveryResponseDto>;
@@ -177,12 +192,12 @@ export declare class DeliveriesApi extends runtime.BaseAPI {
      */
     deliveriesAttachmentsUploadUrl(requestParameters: DeliveriesAttachmentsUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetUploadUrlResponseDto>;
     /**
-     * . , .
+     * . id. .
      *
      */
     deliveriesCreateRaw(requestParameters: DeliveriesCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeliveryResponseDto>>;
     /**
-     * . , .
+     * . id. .
      *
      */
     deliveriesCreate(requestParameters: DeliveriesCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeliveryResponseDto>;
@@ -217,33 +232,33 @@ export declare class DeliveriesApi extends runtime.BaseAPI {
      */
     deliveriesList(requestParameters: DeliveriesListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListDeliveriesResponseDto>;
     /**
-     * , .
+     * filters. pending_segment_id segment_id segment_is_member. . , ID filters.exclude_segment_ids ( 20). . segment_is_member=false: . . , . filters id. . , .
      *
      */
     deliveriesUpdateRaw(requestParameters: DeliveriesUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeliveryResponseDto>>;
     /**
-     * , .
+     * filters. pending_segment_id segment_id segment_is_member. . , ID filters.exclude_segment_ids ( 20). . segment_is_member=false: . . , . filters id. . , .
      *
      */
     deliveriesUpdate(requestParameters: DeliveriesUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeliveryResponseDto>;
     /**
-     * , , . ; filter_source=query , , . , . . .
-     * preview
+     * , . . filter_source=saved. delivery_id saved_filters, exclude_segment_ids. saved_filters , , . query . . total_unique_recipients=0 . , API .
+     *
      */
     getAudiencePreviewRaw(requestParameters: GetAudiencePreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeliveryAudiencePreviewResponseDto>>;
     /**
-     * , , . ; filter_source=query , , . , . . .
-     * preview
+     * , . . filter_source=saved. delivery_id saved_filters, exclude_segment_ids. saved_filters , , . query . . total_unique_recipients=0 . , API .
+     *
      */
     getAudiencePreview(requestParameters: GetAudiencePreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeliveryAudiencePreviewResponseDto>;
     /**
      * , .
-     *
+     * ,
      */
     getStartPreviewRaw(requestParameters: GetStartPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeliveryStartPreviewResponseDto>>;
     /**
      * , .
-     *
+     * ,
      */
     getStartPreview(requestParameters: GetStartPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeliveryStartPreviewResponseDto>;
     /**
@@ -266,6 +281,26 @@ export declare class DeliveriesApi extends runtime.BaseAPI {
      *
      */
     start(requestParameters: StartRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StartDeliveryResponseDto>;
+    /**
+     * prepare_id , , . .
+     *
+     */
+    startPreparationRaw(requestParameters: StartPreparationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PreparedDeliveryStartDto>>;
+    /**
+     * prepare_id , , . .
+     *
+     */
+    startPreparation(requestParameters: StartPreparationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PreparedDeliveryStartDto>;
+    /**
+     * expected_filters , ID . {} . 409 . request_id . prepare_id, , , . . . .
+     *
+     */
+    startPrepareRaw(requestParameters: StartPrepareRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PreparedDeliveryStartDto>>;
+    /**
+     * expected_filters , ID . {} . 409 . request_id . prepare_id, , , . . . .
+     *
+     */
+    startPrepare(requestParameters: StartPrepareRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PreparedDeliveryStartDto>;
     /**
      * .
      *
@@ -297,12 +332,12 @@ export declare class DeliveriesApi extends runtime.BaseAPI {
      */
     testRecipientVkConfirm(requestParameters: TestRecipientVkConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeliveryTestRecipientDto>;
     /**
-     * scheduled .
+     * . UTC scheduled_at. scheduled.
      *
      */
     updateScheduleRaw(requestParameters: UpdateScheduleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeliveryResponseDto>>;
     /**
-     * scheduled .
+     * . UTC scheduled_at. scheduled.
      *
      */
     updateSchedule(requestParameters: UpdateScheduleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeliveryResponseDto>;
@@ -462,6 +497,22 @@ export declare const StartAcceptLanguageEnum: {
     readonly En: "en";
 };
 export type StartAcceptLanguageEnum = typeof StartAcceptLanguageEnum[keyof typeof StartAcceptLanguageEnum];
+/**
+ * @export
+ */
+export declare const StartPreparationAcceptLanguageEnum: {
+    readonly Ru: "ru";
+    readonly En: "en";
+};
+export type StartPreparationAcceptLanguageEnum = typeof StartPreparationAcceptLanguageEnum[keyof typeof StartPreparationAcceptLanguageEnum];
+/**
+ * @export
+ */
+export declare const StartPrepareAcceptLanguageEnum: {
+    readonly Ru: "ru";
+    readonly En: "en";
+};
+export type StartPrepareAcceptLanguageEnum = typeof StartPrepareAcceptLanguageEnum[keyof typeof StartPrepareAcceptLanguageEnum];
 /**
  * @export
  */

@@ -10,7 +10,7 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import type { AdAcceptedDto, AdAccountResponseDto, AdAudienceResponseDto, AdBotLinkDto, AdCampaignMetricsDto, AdDraftResponseDto, AdFormatResponseDto, AdObjectPageDto, AdObjectResponseDto, AdOperationResponseDto, AdOptionDto, SaveAdDraftDto } from '../models/index';
+import type { AdAcceptedDto, AdAccountResponseDto, AdAudiencePageDto, AdAudienceResponseDto, AdBotLinkDto, AdCampaignMetricsDto, AdDraftResponseDto, AdFormatResponseDto, AdObjectPageDto, AdObjectResponseDto, AdOperationResponseDto, AdOptionDto, SaveAdDraftDto } from '../models/index';
 export interface AccountsRefreshRequest {
     projectId: string;
     id: string;
@@ -35,7 +35,16 @@ export interface GetAccountsOptionsRequest {
 }
 export interface GetAudiencesRequest {
     projectId: string;
+    accountId?: string;
+    segmentId?: string;
+    search?: string;
+    after?: string;
     acceptLanguage?: GetAudiencesAcceptLanguageEnum;
+}
+export interface GetAudiences2Request {
+    projectId: string;
+    id: string;
+    acceptLanguage?: GetAudiences2AcceptLanguageEnum;
 }
 export interface GetDraftsRequest {
     projectId: string;
@@ -125,22 +134,22 @@ export declare class AdvertisingApi extends runtime.BaseAPI {
      */
     drafts(requestParameters: DraftsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdDraftResponseDto>;
     /**
-     * .
+     * , . campaigns_access = active. audiences_access = active.
      *
      */
     getAccountsRaw(requestParameters: GetAccountsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AdAccountResponseDto>>>;
     /**
-     * .
+     * , . campaigns_access = active. audiences_access = active.
      *
      */
     getAccounts(requestParameters: GetAccountsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AdAccountResponseDto>>;
     /**
-     * , , .
+     * , .
      *
      */
     getAccountsOptionsRaw(requestParameters: GetAccountsOptionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AdOptionDto>>>;
     /**
-     * , , .
+     * , .
      *
      */
     getAccountsOptions(requestParameters: GetAccountsOptionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AdOptionDto>>;
@@ -148,12 +157,22 @@ export declare class AdvertisingApi extends runtime.BaseAPI {
      * Senler .
      *
      */
-    getAudiencesRaw(requestParameters: GetAudiencesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AdAudienceResponseDto>>>;
+    getAudiencesRaw(requestParameters: GetAudiencesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AdAudiencePageDto>>;
     /**
      * Senler .
      *
      */
-    getAudiences(requestParameters: GetAudiencesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AdAudienceResponseDto>>;
+    getAudiences(requestParameters: GetAudiencesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdAudiencePageDto>;
+    /**
+     * .
+     *
+     */
+    getAudiences2Raw(requestParameters: GetAudiences2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AdAudienceResponseDto>>;
+    /**
+     * .
+     *
+     */
+    getAudiences2(requestParameters: GetAudiences2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdAudienceResponseDto>;
     /**
      * .
      *
@@ -294,7 +313,6 @@ export type GetAccountsAcceptLanguageEnum = typeof GetAccountsAcceptLanguageEnum
  */
 export declare const GetAccountsOptionsResourceEnum: {
     readonly Packages: "packages";
-    readonly LeadForms: "lead_forms";
     readonly Feeds: "feeds";
     readonly Targets: "targets";
 };
@@ -315,6 +333,14 @@ export declare const GetAudiencesAcceptLanguageEnum: {
     readonly En: "en";
 };
 export type GetAudiencesAcceptLanguageEnum = typeof GetAudiencesAcceptLanguageEnum[keyof typeof GetAudiencesAcceptLanguageEnum];
+/**
+ * @export
+ */
+export declare const GetAudiences2AcceptLanguageEnum: {
+    readonly Ru: "ru";
+    readonly En: "en";
+};
+export type GetAudiences2AcceptLanguageEnum = typeof GetAudiences2AcceptLanguageEnum[keyof typeof GetAudiences2AcceptLanguageEnum];
 /**
  * @export
  */

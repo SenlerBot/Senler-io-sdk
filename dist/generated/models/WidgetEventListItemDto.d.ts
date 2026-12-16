@@ -158,7 +158,7 @@ export type WidgetEventListItemDtoActionTypeEnum = typeof WidgetEventListItemDto
 export declare const WidgetEventListItemDtoTargetTypeEnum: {
     readonly Message: "message";
     readonly Interaction: "interaction";
-    readonly Lead: "lead";
+    readonly Contact: "contact";
     readonly Segment: "segment";
     readonly Dialog: "dialog";
     readonly Chat: "chat";

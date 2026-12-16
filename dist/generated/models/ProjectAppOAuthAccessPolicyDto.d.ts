@@ -76,10 +76,10 @@ export declare const ProjectAppOAuthAccessPolicyDtoAllowedPermissionsEnum: {
     readonly CanManageDeliveries: "can_manage_deliveries";
     readonly CanViewSpaces: "can_view_spaces";
     readonly CanManageSpaces: "can_manage_spaces";
-    readonly CanViewLeads: "can_view_leads";
-    readonly CanManageLeads: "can_manage_leads";
-    readonly CanViewLeadVariables: "can_view_lead_variables";
-    readonly CanManageLeadVariables: "can_manage_lead_variables";
+    readonly CanViewContacts: "can_view_contacts";
+    readonly CanManageContacts: "can_manage_contacts";
+    readonly CanViewContactVariables: "can_view_contact_variables";
+    readonly CanManageContactVariables: "can_manage_contact_variables";
     readonly CanViewDialogVariables: "can_view_dialog_variables";
     readonly CanManageDialogVariables: "can_manage_dialog_variables";
     readonly CanViewSegments: "can_view_segments";

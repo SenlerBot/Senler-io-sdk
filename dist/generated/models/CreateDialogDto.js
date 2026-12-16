@@ -35,7 +35,7 @@ function CreateDialogDtoFromJSONTyped(json, ignoreDiscriminator) {
     }
     return {
         'projectId': json['project_id'],
-        'leadId': json['lead_id'] == null ? undefined : json['lead_id'],
+        'contactId': json['contact_id'] == null ? undefined : json['contact_id'],
         'channelId': json['channel_id'] == null ? undefined : json['channel_id'],
         'forceCreate': json['force_create'] == null ? undefined : json['force_create'],
         'userTimezoneOffsetMinutes': json['user_timezone_offset_minutes'] == null ? undefined : json['user_timezone_offset_minutes'],
@@ -50,7 +50,7 @@ function CreateDialogDtoToJSONTyped(value, ignoreDiscriminator = false) {
     }
     return {
         'project_id': value['projectId'],
-        'lead_id': value['leadId'],
+        'contact_id': value['contactId'],
         'channel_id': value['channelId'],
         'force_create': value['forceCreate'],
         'user_timezone_offset_minutes': value['userTimezoneOffsetMinutes'],

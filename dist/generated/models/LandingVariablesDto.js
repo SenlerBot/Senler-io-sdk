@@ -24,7 +24,7 @@ exports.LandingVariablesDtoToJSONTyped = LandingVariablesDtoToJSONTyped;
 function instanceOfLandingVariablesDto(value) {
     if (!('project' in value) || value['project'] === undefined)
         return false;
-    if (!('lead' in value) || value['lead'] === undefined)
+    if (!('contact' in value) || value['contact'] === undefined)
         return false;
     return true;
 }
@@ -37,7 +37,7 @@ function LandingVariablesDtoFromJSONTyped(json, ignoreDiscriminator) {
     }
     return {
         'project': json['project'],
-        'lead': json['lead'],
+        'contact': json['contact'],
     };
 }
 function LandingVariablesDtoToJSON(json) {
@@ -49,6 +49,6 @@ function LandingVariablesDtoToJSONTyped(value, ignoreDiscriminator = false) {
     }
     return {
         'project': value['project'],
-        'lead': value['lead'],
+        'contact': value['contact'],
     };
 }

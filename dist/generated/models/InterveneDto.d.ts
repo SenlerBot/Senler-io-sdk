@@ -22,7 +22,7 @@ export interface InterveneDto {
      */
     content: string;
     /**
-     * ID ,
+     * UUID . .
      * @type {string}
      * @memberof InterveneDto
      */

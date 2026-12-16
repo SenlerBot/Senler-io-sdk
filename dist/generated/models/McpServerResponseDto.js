@@ -37,14 +37,14 @@ exports.McpServerResponseDtoCustomAuthModeEnum = {
     AccessToken: 'access_token',
     CustomHeaders: 'custom_headers',
     McpOauth: 'mcp_oauth',
-    LeadJwt: 'lead_jwt'
+    ContactJwt: 'contact_jwt'
 };
 /**
  * @export
  */
 exports.McpServerResponseDtoAuthModeEnum = {
     Project: 'project',
-    Lead: 'lead'
+    Contact: 'contact'
 };
 /**
  * @export
@@ -95,12 +95,12 @@ function McpServerResponseDtoFromJSONTyped(json, ignoreDiscriminator) {
     return {
         'senlerDynamicToolLoadingEnabled': json['senler_dynamic_tool_loading_enabled'] == null ? undefined : json['senler_dynamic_tool_loading_enabled'],
         'senlerToolSearchLanguage': json['senler_tool_search_language'] == null ? undefined : json['senler_tool_search_language'],
-        'leadAuthHeaderName': json['lead_auth_header_name'] == null ? undefined : json['lead_auth_header_name'],
-        'leadAuthHeaderPrefix': json['lead_auth_header_prefix'] == null ? undefined : json['lead_auth_header_prefix'],
-        'leadAuthRequireVerified': json['lead_auth_require_verified'] == null ? undefined : json['lead_auth_require_verified'],
-        'leadAuthPublicKey': json['lead_auth_public_key'] == null ? undefined : json['lead_auth_public_key'],
-        'leadAuthIssuer': json['lead_auth_issuer'] == null ? undefined : json['lead_auth_issuer'],
-        'leadAuthAudience': json['lead_auth_audience'] == null ? undefined : json['lead_auth_audience'],
+        'contactAuthHeaderName': json['contact_auth_header_name'] == null ? undefined : json['contact_auth_header_name'],
+        'contactAuthHeaderPrefix': json['contact_auth_header_prefix'] == null ? undefined : json['contact_auth_header_prefix'],
+        'contactAuthRequireVerified': json['contact_auth_require_verified'] == null ? undefined : json['contact_auth_require_verified'],
+        'contactAuthPublicKey': json['contact_auth_public_key'] == null ? undefined : json['contact_auth_public_key'],
+        'contactAuthIssuer': json['contact_auth_issuer'] == null ? undefined : json['contact_auth_issuer'],
+        'contactAuthAudience': json['contact_auth_audience'] == null ? undefined : json['contact_auth_audience'],
         'id': json['id'],
         'name': json['name'] == null ? undefined : json['name'],
         'templateName': json['template_name'] == null ? undefined : json['template_name'],
@@ -139,12 +139,12 @@ function McpServerResponseDtoToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'lead_auth_header_name': value['leadAuthHeaderName'],
-        'lead_auth_header_prefix': value['leadAuthHeaderPrefix'],
-        'lead_auth_require_verified': value['leadAuthRequireVerified'],
-        'lead_auth_public_key': value['leadAuthPublicKey'],
-        'lead_auth_issuer': value['leadAuthIssuer'],
-        'lead_auth_audience': value['leadAuthAudience'],
+        'contact_auth_header_name': value['contactAuthHeaderName'],
+        'contact_auth_header_prefix': value['contactAuthHeaderPrefix'],
+        'contact_auth_require_verified': value['contactAuthRequireVerified'],
+        'contact_auth_public_key': value['contactAuthPublicKey'],
+        'contact_auth_issuer': value['contactAuthIssuer'],
+        'contact_auth_audience': value['contactAuthAudience'],
         'id': value['id'],
         'name': value['name'],
         'template_name': value['templateName'],

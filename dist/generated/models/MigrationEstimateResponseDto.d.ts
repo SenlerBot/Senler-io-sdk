@@ -21,7 +21,7 @@ export interface MigrationEstimateResponseDto {
      * @type {number}
      * @memberof MigrationEstimateResponseDto
      */
-    leadsCount: number;
+    contactsCount: number;
     /**
      * .
      * @type {Array<MigrationHistoryOptionEstimate>}

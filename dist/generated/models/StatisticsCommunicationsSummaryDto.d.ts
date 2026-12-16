@@ -28,7 +28,7 @@ export interface StatisticsCommunicationsSummaryDto {
      * @type {StatisticsMetricDeltaDto}
      * @memberof StatisticsCommunicationsSummaryDto
      */
-    leadMessages: StatisticsMetricDeltaDto;
+    contactMessages: StatisticsMetricDeltaDto;
     /**
      * , AI-; AI-
      * @type {StatisticsMetricDeltaDto}

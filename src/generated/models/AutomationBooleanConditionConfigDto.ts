@@ -42,11 +42,65 @@ import {
  */
 export interface AutomationBooleanConditionConfigDto {
     /**
+     * . ID . .
+     * @type {string}
+     * @memberof AutomationBooleanConditionConfigDto
+     */
+    targetContactId?: string;
+    /**
+     * ID .
+     * @type {string}
+     * @memberof AutomationBooleanConditionConfigDto
+     */
+    targetContactVariableScope?: AutomationBooleanConditionConfigDtoTargetContactVariableScopeEnum;
+    /**
+     * ID . .
+     * @type {string}
+     * @memberof AutomationBooleanConditionConfigDto
+     */
+    targetContactVariableName?: string;
+    /**
+     * . ID . .
+     * @type {string}
+     * @memberof AutomationBooleanConditionConfigDto
+     */
+    targetDialogId?: string;
+    /**
+     * ID .
+     * @type {string}
+     * @memberof AutomationBooleanConditionConfigDto
+     */
+    targetDialogVariableScope?: AutomationBooleanConditionConfigDtoTargetDialogVariableScopeEnum;
+    /**
+     * ID . .
+     * @type {string}
+     * @memberof AutomationBooleanConditionConfigDto
+     */
+    targetDialogVariableName?: string;
+    /**
+     * UUID .
+     * @type {string}
+     * @memberof AutomationBooleanConditionConfigDto
+     */
+    contactChannelVariableScope?: AutomationBooleanConditionConfigDtoContactChannelVariableScopeEnum;
+    /**
+     * UUID . .
+     * @type {string}
+     * @memberof AutomationBooleanConditionConfigDto
+     */
+    contactChannelVariableName?: string;
+    /**
      * Mongo ID .
      * @type {string}
      * @memberof AutomationBooleanConditionConfigDto
      */
     segmentId?: string;
+    /**
+     * segment_id , .
+     * @type {string}
+     * @memberof AutomationBooleanConditionConfigDto
+     */
+    segmentMode?: AutomationBooleanConditionConfigDtoSegmentModeEnum;
     /**
      * .
      * @type {string}
@@ -65,6 +119,12 @@ export interface AutomationBooleanConditionConfigDto {
      * @memberof AutomationBooleanConditionConfigDto
      */
     targetAutomationId?: string;
+    /**
+     * target_automation_id . .
+     * @type {string}
+     * @memberof AutomationBooleanConditionConfigDto
+     */
+    automationMode?: AutomationBooleanConditionConfigDtoAutomationModeEnum;
     /**
      * UUID .
      * @type {string}
@@ -101,6 +161,24 @@ export interface AutomationBooleanConditionConfigDto {
      * @memberof AutomationBooleanConditionConfigDto
      */
     channelTypes?: Array<AutomationBooleanConditionConfigDtoChannelTypesEnum>;
+    /**
+     * , .
+     * @type {string}
+     * @memberof AutomationBooleanConditionConfigDto
+     */
+    contactChannelState?: AutomationBooleanConditionConfigDtoContactChannelStateEnum;
+    /**
+     * , , . .
+     * @type {string}
+     * @memberof AutomationBooleanConditionConfigDto
+     */
+    membershipSpaceId?: string;
+    /**
+     * .
+     * @type {string}
+     * @memberof AutomationBooleanConditionConfigDto
+     */
+    contactChannelId?: string;
     /**
      * UUID .
      * @type {string}
@@ -252,7 +330,7 @@ export interface AutomationBooleanConditionConfigDto {
      */
     variableValueType?: AutomationBooleanConditionConfigDtoVariableValueTypeEnum;
     /**
-     * . convert , {{project.catalog}}. (mixed type)
+     * . matches_format number, phone, email, url, date time. convert , {{project.catalog}}. (mixed type)
      * @type {{ [key: string]: any; }}
      * @memberof AutomationBooleanConditionConfigDto
      */
@@ -271,6 +349,59 @@ export interface AutomationBooleanConditionConfigDto {
     variableDurationUnit?: AutomationBooleanConditionConfigDtoVariableDurationUnitEnum;
 }
 
+
+/**
+ * @export
+ */
+export const AutomationBooleanConditionConfigDtoTargetContactVariableScopeEnum = {
+    Run: 'run',
+    Contact: 'contact',
+    Dialog: 'dialog',
+    Project: 'project'
+} as const;
+export type AutomationBooleanConditionConfigDtoTargetContactVariableScopeEnum = typeof AutomationBooleanConditionConfigDtoTargetContactVariableScopeEnum[keyof typeof AutomationBooleanConditionConfigDtoTargetContactVariableScopeEnum];
+
+/**
+ * @export
+ */
+export const AutomationBooleanConditionConfigDtoTargetDialogVariableScopeEnum = {
+    Run: 'run',
+    Contact: 'contact',
+    Dialog: 'dialog',
+    Project: 'project'
+} as const;
+export type AutomationBooleanConditionConfigDtoTargetDialogVariableScopeEnum = typeof AutomationBooleanConditionConfigDtoTargetDialogVariableScopeEnum[keyof typeof AutomationBooleanConditionConfigDtoTargetDialogVariableScopeEnum];
+
+/**
+ * @export
+ */
+export const AutomationBooleanConditionConfigDtoContactChannelVariableScopeEnum = {
+    Run: 'run',
+    Contact: 'contact',
+    Dialog: 'dialog',
+    Project: 'project'
+} as const;
+export type AutomationBooleanConditionConfigDtoContactChannelVariableScopeEnum = typeof AutomationBooleanConditionConfigDtoContactChannelVariableScopeEnum[keyof typeof AutomationBooleanConditionConfigDtoContactChannelVariableScopeEnum];
+
+/**
+ * @export
+ */
+export const AutomationBooleanConditionConfigDtoSegmentModeEnum = {
+    Any: 'any',
+    All: 'all',
+    None: 'none'
+} as const;
+export type AutomationBooleanConditionConfigDtoSegmentModeEnum = typeof AutomationBooleanConditionConfigDtoSegmentModeEnum[keyof typeof AutomationBooleanConditionConfigDtoSegmentModeEnum];
+
+/**
+ * @export
+ */
+export const AutomationBooleanConditionConfigDtoAutomationModeEnum = {
+    Any: 'any',
+    All: 'all',
+    None: 'none'
+} as const;
+export type AutomationBooleanConditionConfigDtoAutomationModeEnum = typeof AutomationBooleanConditionConfigDtoAutomationModeEnum[keyof typeof AutomationBooleanConditionConfigDtoAutomationModeEnum];
 
 /**
  * @export
@@ -311,6 +442,24 @@ export type AutomationBooleanConditionConfigDtoChannelTypesEnum = typeof Automat
 /**
  * @export
  */
+export const AutomationBooleanConditionConfigDtoContactChannelStateEnum = {
+    VkCommunity: 'vk_community',
+    VkChat: 'vk_chat',
+    TelegramChannel: 'telegram_channel',
+    TelegramChat: 'telegram_chat',
+    MaxChannel: 'max_channel',
+    MaxChat: 'max_chat',
+    DiscordGuild: 'discord_guild',
+    Subscribed: 'subscribed',
+    Unsubscribed: 'unsubscribed',
+    Blocked: 'blocked',
+    Blacklisted: 'blacklisted'
+} as const;
+export type AutomationBooleanConditionConfigDtoContactChannelStateEnum = typeof AutomationBooleanConditionConfigDtoContactChannelStateEnum[keyof typeof AutomationBooleanConditionConfigDtoContactChannelStateEnum];
+
+/**
+ * @export
+ */
 export const AutomationBooleanConditionConfigDtoTableStructureModeEnum = {
     FirstRow: 'first_row',
     Custom: 'custom'
@@ -341,7 +490,7 @@ export type AutomationBooleanConditionConfigDtoTableFirstRowSaveModeEnum = typeo
  */
 export const AutomationBooleanConditionConfigDtoTableResultVariableScopeEnum = {
     Run: 'run',
-    Lead: 'lead',
+    Contact: 'contact',
     Dialog: 'dialog',
     Project: 'project'
 } as const;
@@ -364,7 +513,7 @@ export type AutomationBooleanConditionConfigDtoDateTimeConditionEnum = typeof Au
  */
 export const AutomationBooleanConditionConfigDtoVariableScopeEnum = {
     Run: 'run',
-    Lead: 'lead',
+    Contact: 'contact',
     Dialog: 'dialog',
     Project: 'project'
 } as const;
@@ -426,6 +575,7 @@ export const AutomationBooleanConditionConfigDtoVariableOperatorEnum = {
     Before: 'before',
     After: 'after',
     Contains: 'contains',
+    MatchesFormat: 'matches_format',
     HasAttachments: 'has_attachments',
     NoAttachments: 'no_attachments',
     AttachmentType: 'attachment_type',
@@ -476,16 +626,29 @@ export function AutomationBooleanConditionConfigDtoFromJSONTyped(json: any, igno
     }
     return {
 
+        'targetContactId': json['target_contact_id'] == null ? undefined : json['target_contact_id'],
+        'targetContactVariableScope': json['target_contact_variable_scope'] == null ? undefined : json['target_contact_variable_scope'],
+        'targetContactVariableName': json['target_contact_variable_name'] == null ? undefined : json['target_contact_variable_name'],
+        'targetDialogId': json['target_dialog_id'] == null ? undefined : json['target_dialog_id'],
+        'targetDialogVariableScope': json['target_dialog_variable_scope'] == null ? undefined : json['target_dialog_variable_scope'],
+        'targetDialogVariableName': json['target_dialog_variable_name'] == null ? undefined : json['target_dialog_variable_name'],
+        'contactChannelVariableScope': json['contact_channel_variable_scope'] == null ? undefined : json['contact_channel_variable_scope'],
+        'contactChannelVariableName': json['contact_channel_variable_name'] == null ? undefined : json['contact_channel_variable_name'],
         'segmentId': json['segment_id'] == null ? undefined : json['segment_id'],
+        'segmentMode': json['segment_mode'] == null ? undefined : json['segment_mode'],
         'funnelId': json['funnel_id'] == null ? undefined : json['funnel_id'],
         'funnelStageId': json['funnel_stage_id'] == null ? undefined : json['funnel_stage_id'],
         'targetAutomationId': json['target_automation_id'] == null ? undefined : json['target_automation_id'],
+        'automationMode': json['automation_mode'] == null ? undefined : json['automation_mode'],
         'agentId': json['agent_id'] == null ? undefined : json['agent_id'],
         'agentRole': json['agent_role'] == null ? undefined : json['agent_role'],
         'operatorGroupId': json['operator_group_id'] == null ? undefined : json['operator_group_id'],
         'operatorUserId': json['operator_user_id'] == null ? undefined : json['operator_user_id'],
         'operatorCondition': json['operator_condition'] == null ? undefined : json['operator_condition'],
         'channelTypes': json['channel_types'] == null ? undefined : json['channel_types'],
+        'contactChannelState': json['contact_channel_state'] == null ? undefined : json['contact_channel_state'],
+        'membershipSpaceId': json['membership_space_id'] == null ? undefined : json['membership_space_id'],
+        'contactChannelId': json['contact_channel_id'] == null ? undefined : json['contact_channel_id'],
         'tableId': json['table_id'] == null ? undefined : json['table_id'],
         'tableSheetId': json['table_sheet_id'] == null ? undefined : json['table_sheet_id'],
         'tableStructureMode': json['table_structure_mode'] == null ? undefined : json['table_structure_mode'],
@@ -528,16 +691,29 @@ export function AutomationBooleanConditionConfigDtoToJSONTyped(value?: Automatio
 
     return {
 
+        'target_contact_id': value['targetContactId'],
+        'target_contact_variable_scope': value['targetContactVariableScope'],
+        'target_contact_variable_name': value['targetContactVariableName'],
+        'target_dialog_id': value['targetDialogId'],
+        'target_dialog_variable_scope': value['targetDialogVariableScope'],
+        'target_dialog_variable_name': value['targetDialogVariableName'],
+        'contact_channel_variable_scope': value['contactChannelVariableScope'],
+        'contact_channel_variable_name': value['contactChannelVariableName'],
         'segment_id': value['segmentId'],
+        'segment_mode': value['segmentMode'],
         'funnel_id': value['funnelId'],
         'funnel_stage_id': value['funnelStageId'],
         'target_automation_id': value['targetAutomationId'],
+        'automation_mode': value['automationMode'],
         'agent_id': value['agentId'],
         'agent_role': value['agentRole'],
         'operator_group_id': value['operatorGroupId'],
         'operator_user_id': value['operatorUserId'],
         'operator_condition': value['operatorCondition'],
         'channel_types': value['channelTypes'],
+        'contact_channel_state': value['contactChannelState'],
+        'membership_space_id': value['membershipSpaceId'],
+        'contact_channel_id': value['contactChannelId'],
         'table_id': value['tableId'],
         'table_sheet_id': value['tableSheetId'],
         'table_structure_mode': value['tableStructureMode'],

@@ -82,25 +82,25 @@ export interface StatisticsSummaryDto {
      * @type {StatisticsMetricDeltaDto}
      * @memberof StatisticsSummaryDto
      */
-    newLeads: StatisticsMetricDeltaDto;
+    newContacts: StatisticsMetricDeltaDto;
     /**
      * ,
      * @type {StatisticsMetricDeltaDto}
      * @memberof StatisticsSummaryDto
      */
-    leadSubscriptions: StatisticsMetricDeltaDto;
+    contactSubscriptions: StatisticsMetricDeltaDto;
     /**
      * ,
      * @type {StatisticsMetricDeltaDto}
      * @memberof StatisticsSummaryDto
      */
-    leadUnsubscriptions: StatisticsMetricDeltaDto;
+    contactUnsubscriptions: StatisticsMetricDeltaDto;
     /**
      * :
      * @type {StatisticsMetricDeltaDto}
      * @memberof StatisticsSummaryDto
      */
-    leadNetGrowth: StatisticsMetricDeltaDto;
+    contactNetGrowth: StatisticsMetricDeltaDto;
     /**
      * ,
      * @type {StatisticsMetricDeltaDto}
@@ -119,10 +119,10 @@ export function instanceOfStatisticsSummaryDto(value: object): value is Statisti
     if (!('aiMessages' in value) || value['aiMessages'] === undefined) return false;
     if (!('operatorMessages' in value) || value['operatorMessages'] === undefined) return false;
     if (!('newDialogs' in value) || value['newDialogs'] === undefined) return false;
-    if (!('newLeads' in value) || value['newLeads'] === undefined) return false;
-    if (!('leadSubscriptions' in value) || value['leadSubscriptions'] === undefined) return false;
-    if (!('leadUnsubscriptions' in value) || value['leadUnsubscriptions'] === undefined) return false;
-    if (!('leadNetGrowth' in value) || value['leadNetGrowth'] === undefined) return false;
+    if (!('newContacts' in value) || value['newContacts'] === undefined) return false;
+    if (!('contactSubscriptions' in value) || value['contactSubscriptions'] === undefined) return false;
+    if (!('contactUnsubscriptions' in value) || value['contactUnsubscriptions'] === undefined) return false;
+    if (!('contactNetGrowth' in value) || value['contactNetGrowth'] === undefined) return false;
     if (!('unansweredDialogs' in value) || value['unansweredDialogs'] === undefined) return false;
     return true;
 }
@@ -143,10 +143,10 @@ export function StatisticsSummaryDtoFromJSONTyped(json: any, ignoreDiscriminator
         'aiMessages': StatisticsMetricDeltaDtoFromJSON(json['ai_messages']),
         'operatorMessages': StatisticsMetricDeltaDtoFromJSON(json['operator_messages']),
         'newDialogs': StatisticsMetricDeltaDtoFromJSON(json['new_dialogs']),
-        'newLeads': StatisticsMetricDeltaDtoFromJSON(json['new_leads']),
-        'leadSubscriptions': StatisticsMetricDeltaDtoFromJSON(json['lead_subscriptions']),
-        'leadUnsubscriptions': StatisticsMetricDeltaDtoFromJSON(json['lead_unsubscriptions']),
-        'leadNetGrowth': StatisticsMetricDeltaDtoFromJSON(json['lead_net_growth']),
+        'newContacts': StatisticsMetricDeltaDtoFromJSON(json['new_contacts']),
+        'contactSubscriptions': StatisticsMetricDeltaDtoFromJSON(json['contact_subscriptions']),
+        'contactUnsubscriptions': StatisticsMetricDeltaDtoFromJSON(json['contact_unsubscriptions']),
+        'contactNetGrowth': StatisticsMetricDeltaDtoFromJSON(json['contact_net_growth']),
         'unansweredDialogs': StatisticsMetricDeltaDtoFromJSON(json['unanswered_dialogs']),
     };
 }
@@ -168,10 +168,10 @@ export function StatisticsSummaryDtoToJSONTyped(value?: StatisticsSummaryDto | n
         'ai_messages': StatisticsMetricDeltaDtoToJSON(value['aiMessages']),
         'operator_messages': StatisticsMetricDeltaDtoToJSON(value['operatorMessages']),
         'new_dialogs': StatisticsMetricDeltaDtoToJSON(value['newDialogs']),
-        'new_leads': StatisticsMetricDeltaDtoToJSON(value['newLeads']),
-        'lead_subscriptions': StatisticsMetricDeltaDtoToJSON(value['leadSubscriptions']),
-        'lead_unsubscriptions': StatisticsMetricDeltaDtoToJSON(value['leadUnsubscriptions']),
-        'lead_net_growth': StatisticsMetricDeltaDtoToJSON(value['leadNetGrowth']),
+        'new_contacts': StatisticsMetricDeltaDtoToJSON(value['newContacts']),
+        'contact_subscriptions': StatisticsMetricDeltaDtoToJSON(value['contactSubscriptions']),
+        'contact_unsubscriptions': StatisticsMetricDeltaDtoToJSON(value['contactUnsubscriptions']),
+        'contact_net_growth': StatisticsMetricDeltaDtoToJSON(value['contactNetGrowth']),
         'unanswered_dialogs': StatisticsMetricDeltaDtoToJSON(value['unansweredDialogs']),
     };
 }

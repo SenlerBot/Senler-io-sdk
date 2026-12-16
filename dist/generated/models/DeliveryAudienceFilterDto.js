@@ -19,6 +19,7 @@ exports.DeliveryAudienceFilterDtoFromJSON = DeliveryAudienceFilterDtoFromJSON;
 exports.DeliveryAudienceFilterDtoFromJSONTyped = DeliveryAudienceFilterDtoFromJSONTyped;
 exports.DeliveryAudienceFilterDtoToJSON = DeliveryAudienceFilterDtoToJSON;
 exports.DeliveryAudienceFilterDtoToJSONTyped = DeliveryAudienceFilterDtoToJSONTyped;
+const ContactSubscriptionUtmPathDto_1 = require("./ContactSubscriptionUtmPathDto");
 /**
  * @export
  */
@@ -49,11 +50,15 @@ function DeliveryAudienceFilterDtoFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'leadIds': json['lead_ids'] == null ? undefined : json['lead_ids'],
+        'excludeSegmentIds': json['exclude_segment_ids'] == null ? undefined : json['exclude_segment_ids'],
+        'contactIds': json['contact_ids'] == null ? undefined : json['contact_ids'],
         'channelIds': json['channel_ids'] == null ? undefined : json['channel_ids'],
         'channelType': json['channel_type'] == null ? undefined : json['channel_type'],
         'segmentId': json['segment_id'] == null ? undefined : json['segment_id'],
         'segmentIsMember': json['segment_is_member'] == null ? undefined : json['segment_is_member'],
+        'pendingSegmentId': json['pending_segment_id'] == null ? undefined : json['pending_segment_id'],
+        'utmPaths': json['utm_paths'] == null ? undefined : (json['utm_paths'].map(ContactSubscriptionUtmPathDto_1.ContactSubscriptionUtmPathDtoFromJSON)),
+        'utmChannelIds': json['utm_channel_ids'] == null ? undefined : json['utm_channel_ids'],
     };
 }
 function DeliveryAudienceFilterDtoToJSON(json) {
@@ -64,10 +69,14 @@ function DeliveryAudienceFilterDtoToJSONTyped(value, ignoreDiscriminator = false
         return value;
     }
     return {
-        'lead_ids': value['leadIds'],
+        'exclude_segment_ids': value['excludeSegmentIds'],
+        'contact_ids': value['contactIds'],
         'channel_ids': value['channelIds'],
         'channel_type': value['channelType'],
         'segment_id': value['segmentId'],
         'segment_is_member': value['segmentIsMember'],
+        'pending_segment_id': value['pendingSegmentId'],
+        'utm_paths': value['utmPaths'] == null ? undefined : (value['utmPaths'].map(ContactSubscriptionUtmPathDto_1.ContactSubscriptionUtmPathDtoToJSON)),
+        'utm_channel_ids': value['utmChannelIds'],
     };
 }

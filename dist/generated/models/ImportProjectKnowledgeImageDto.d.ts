@@ -16,7 +16,7 @@
  */
 export interface ImportProjectKnowledgeImageDto {
     /**
-     * HTTP(S) URL , storage_url . url attachment_id. ; PUT .
+     * HTTP(S) URL , storage_url . url attachment_id. PUT .
      * @type {string}
      * @memberof ImportProjectKnowledgeImageDto
      */
@@ -28,7 +28,7 @@ export interface ImportProjectKnowledgeImageDto {
      */
     attachmentId?: string;
     /**
-     * . MIME-, .
+     * . .
      * @type {string}
      * @memberof ImportProjectKnowledgeImageDto
      */

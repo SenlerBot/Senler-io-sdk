@@ -22,7 +22,7 @@ export interface AutomationCodePreviewActionDto {
      */
     kind: AutomationCodePreviewActionDtoKindEnum;
     /**
-     * : process, lead, dialog, project.
+     * : process, contact, dialog, project.
      * @type {string}
      * @memberof AutomationCodePreviewActionDto
      */
@@ -71,7 +71,7 @@ export type AutomationCodePreviewActionDtoKindEnum = typeof AutomationCodePrevie
  */
 export declare const AutomationCodePreviewActionDtoScopeEnum: {
     readonly Process: "process";
-    readonly Lead: "lead";
+    readonly Contact: "contact";
     readonly Dialog: "dialog";
     readonly Project: "project";
 };

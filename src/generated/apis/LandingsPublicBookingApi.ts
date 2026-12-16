@@ -29,6 +29,8 @@ import type {
   LandingBookingNotificationOptionsInputDto,
   LandingBookingOperationResultDto,
   LandingBookingPeriodDto,
+  LandingBookingQuoteDto,
+  LandingBookingQuoteInputDto,
   LandingBookingRestartDto,
   LandingBookingResultDto,
   LandingBookingResultQueryDto,
@@ -63,6 +65,10 @@ import {
     LandingBookingOperationResultDtoToJSON,
     LandingBookingPeriodDtoFromJSON,
     LandingBookingPeriodDtoToJSON,
+    LandingBookingQuoteDtoFromJSON,
+    LandingBookingQuoteDtoToJSON,
+    LandingBookingQuoteInputDtoFromJSON,
+    LandingBookingQuoteInputDtoToJSON,
     LandingBookingRestartDtoFromJSON,
     LandingBookingRestartDtoToJSON,
     LandingBookingResultDtoFromJSON,
@@ -113,6 +119,12 @@ export interface BookingOperationsResultRequest {
     landingPublicId: string;
     landingBookingResultQueryDto: LandingBookingResultQueryDto;
     acceptLanguage?: BookingOperationsResultAcceptLanguageEnum;
+}
+
+export interface BookingQuoteRequest {
+    landingPublicId: string;
+    landingBookingQuoteInputDto: LandingBookingQuoteInputDto;
+    acceptLanguage?: BookingQuoteAcceptLanguageEnum;
 }
 
 export interface BookingRestartRequest {
@@ -479,6 +491,55 @@ export class LandingsPublicBookingApi extends runtime.BaseAPI {
      * . .
      *
      */
+    async bookingQuoteRaw(requestParameters: BookingQuoteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBookingQuoteDto>> {
+        if (requestParameters['landingPublicId'] == null) {
+            throw new runtime.RequiredError(
+                'landingPublicId',
+                'Required parameter "landingPublicId" was null or undefined when calling bookingQuote().'
+            );
+        }
+
+        if (requestParameters['landingBookingQuoteInputDto'] == null) {
+            throw new runtime.RequiredError(
+                'landingBookingQuoteInputDto',
+                'Required parameter "landingBookingQuoteInputDto" was null or undefined when calling bookingQuote().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+
+        const response = await this.request({
+            path: `/api/public/landings/{landingPublicId}/booking/quote`.replace(`{${"landingPublicId"}}`, encodeURIComponent(String(requestParameters['landingPublicId']))),
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: LandingBookingQuoteInputDtoToJSON(requestParameters['landingBookingQuoteInputDto']),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => LandingBookingQuoteDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * . .
+     *
+     */
+    async bookingQuote(requestParameters: BookingQuoteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBookingQuoteDto> {
+        const response = await this.bookingQuoteRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * . .
+     *
+     */
     async bookingRestartRaw(requestParameters: BookingRestartRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBookingRestartDto>> {
         if (requestParameters['landingPublicId'] == null) {
             throw new runtime.RequiredError(
@@ -631,6 +692,14 @@ export const BookingOperationsResultAcceptLanguageEnum = {
     En: 'en'
 } as const;
 export type BookingOperationsResultAcceptLanguageEnum = typeof BookingOperationsResultAcceptLanguageEnum[keyof typeof BookingOperationsResultAcceptLanguageEnum];
+/**
+ * @export
+ */
+export const BookingQuoteAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+} as const;
+export type BookingQuoteAcceptLanguageEnum = typeof BookingQuoteAcceptLanguageEnum[keyof typeof BookingQuoteAcceptLanguageEnum];
 /**
  * @export
  */

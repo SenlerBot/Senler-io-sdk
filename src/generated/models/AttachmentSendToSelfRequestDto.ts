@@ -20,18 +20,18 @@ import { mapValues } from '../runtime';
  */
 export interface AttachmentSendToSelfRequestDto {
     /**
-     * ID ,
+     * ID , 24 . channel_id, .
      * @type {string}
      * @memberof AttachmentSendToSelfRequestDto
      */
-    recipientLeadId: string;
+    contactId: string;
 }
 
 /**
  * Check if a given object implements the AttachmentSendToSelfRequestDto interface.
  */
 export function instanceOfAttachmentSendToSelfRequestDto(value: object): value is AttachmentSendToSelfRequestDto {
-    if (!('recipientLeadId' in value) || value['recipientLeadId'] === undefined) return false;
+    if (!('contactId' in value) || value['contactId'] === undefined) return false;
     return true;
 }
 
@@ -45,7 +45,7 @@ export function AttachmentSendToSelfRequestDtoFromJSONTyped(json: any, ignoreDis
     }
     return {
 
-        'recipientLeadId': json['recipient_lead_id'],
+        'contactId': json['contact_id'],
     };
 }
 
@@ -60,6 +60,6 @@ export function AttachmentSendToSelfRequestDtoToJSONTyped(value?: AttachmentSend
 
     return {
 
-        'recipient_lead_id': value['recipientLeadId'],
+        'contact_id': value['contactId'],
     };
 }

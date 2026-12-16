@@ -41,13 +41,13 @@ import {
     FunnelMarkerSnapshotDtoToJSON,
     FunnelMarkerSnapshotDtoToJSONTyped,
 } from './FunnelMarkerSnapshotDto';
-import type { LeadSubscriptionUtmDto } from './LeadSubscriptionUtmDto';
+import type { ContactSubscriptionUtmDto } from './ContactSubscriptionUtmDto';
 import {
-    LeadSubscriptionUtmDtoFromJSON,
-    LeadSubscriptionUtmDtoFromJSONTyped,
-    LeadSubscriptionUtmDtoToJSON,
-    LeadSubscriptionUtmDtoToJSONTyped,
-} from './LeadSubscriptionUtmDto';
+    ContactSubscriptionUtmDtoFromJSON,
+    ContactSubscriptionUtmDtoFromJSONTyped,
+    ContactSubscriptionUtmDtoToJSON,
+    ContactSubscriptionUtmDtoToJSONTyped,
+} from './ContactSubscriptionUtmDto';
 
 /**
  * EventFunnelDto.
@@ -55,6 +55,12 @@ import {
  * @interface EventFunnelDto
  */
 export interface EventFunnelDto {
+    /**
+     * ,
+     * @type {string}
+     * @memberof EventFunnelDto
+     */
+    contactId?: string;
     /**
      * : markers
      * @type {Array<FunnelMarkerSnapshotDto>}
@@ -183,10 +189,10 @@ export interface EventFunnelDto {
     rule: FunnelRuleDto | null;
     /**
      * UTM
-     * @type {LeadSubscriptionUtmDto}
+     * @type {ContactSubscriptionUtmDto}
      * @memberof EventFunnelDto
      */
-    entryUtm: LeadSubscriptionUtmDto;
+    entryUtm: ContactSubscriptionUtmDto;
     /**
      * ,
      * @type {Array<EventFunnelPreviousStageDto>}
@@ -241,6 +247,7 @@ export function EventFunnelDtoFromJSONTyped(json: any, ignoreDiscriminator: bool
     }
     return {
 
+        'contactId': json['contact_id'] == null ? undefined : json['contact_id'],
         'markers': json['markers'] == null ? undefined : ((json['markers'] as Array<any>).map(FunnelMarkerSnapshotDtoFromJSON)),
         'fromMarkers': json['from_markers'] == null ? undefined : ((json['from_markers'] as Array<any>).map(FunnelMarkerSnapshotDtoFromJSON)),
         'addedMarkers': json['added_markers'] == null ? undefined : ((json['added_markers'] as Array<any>).map(FunnelMarkerSnapshotDtoFromJSON)),
@@ -262,7 +269,7 @@ export function EventFunnelDtoFromJSONTyped(json: any, ignoreDiscriminator: bool
         'sourceKey': json['source_key'],
         'sourceEventId': json['source_event_id'],
         'rule': FunnelRuleDtoFromJSON(json['rule']),
-        'entryUtm': LeadSubscriptionUtmDtoFromJSON(json['entry_utm']),
+        'entryUtm': ContactSubscriptionUtmDtoFromJSON(json['entry_utm']),
         'previousStages': json['previous_stages'] == null ? undefined : ((json['previous_stages'] as Array<any>).map(EventFunnelPreviousStageDtoFromJSON)),
     };
 }
@@ -278,6 +285,7 @@ export function EventFunnelDtoToJSONTyped(value?: EventFunnelDto | null, ignoreD
 
     return {
 
+        'contact_id': value['contactId'],
         'markers': value['markers'] == null ? undefined : ((value['markers'] as Array<any>).map(FunnelMarkerSnapshotDtoToJSON)),
         'from_markers': value['fromMarkers'] == null ? undefined : ((value['fromMarkers'] as Array<any>).map(FunnelMarkerSnapshotDtoToJSON)),
         'added_markers': value['addedMarkers'] == null ? undefined : ((value['addedMarkers'] as Array<any>).map(FunnelMarkerSnapshotDtoToJSON)),
@@ -299,7 +307,7 @@ export function EventFunnelDtoToJSONTyped(value?: EventFunnelDto | null, ignoreD
         'source_key': value['sourceKey'],
         'source_event_id': value['sourceEventId'],
         'rule': FunnelRuleDtoToJSON(value['rule']),
-        'entry_utm': LeadSubscriptionUtmDtoToJSON(value['entryUtm']),
+        'entry_utm': ContactSubscriptionUtmDtoToJSON(value['entryUtm']),
         'previous_stages': value['previousStages'] == null ? undefined : ((value['previousStages'] as Array<any>).map(EventFunnelPreviousStageDtoToJSON)),
     };
 }
