@@ -10,7 +10,7 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import type { BookingAppointmentStatus, BookingAppointmentsDto, BookingAvailabilityDto, BookingCalendarDto, BookingCatalogDto, BookingCommandDto, BookingHistoryDto, BookingOperationDto, BookingPhotoDto, BookingPhotoUploadDto, BookingSourceType, BookingStatisticsDto, ConfirmS3UploadDto, S3UploadUrlResponseDto } from '../models/index';
+import type { BookingAppointmentStatus, BookingAppointmentsDto, BookingAvailabilityDto, BookingCalendarDto, BookingCatalogDto, BookingCommandDto, BookingHistoryDto, BookingOperationDto, BookingPhotoDto, BookingPhotoUploadDto, BookingPricingDto, BookingQuoteDto, BookingQuoteInputDto, BookingRecentVisitsDto, BookingSessionDto, BookingSourceType, BookingStatisticsDto, ConfirmS3UploadDto, ProjectReferenceDto, S3UploadUrlResponseDto } from '../models/index';
 export interface BookingsGetOperationsRequest {
     projectId: string;
     requestKey: string;
@@ -21,6 +21,12 @@ export interface CommandsRequest {
     bookingCommandDto: BookingCommandDto;
     acceptLanguage?: CommandsAcceptLanguageEnum;
 }
+export interface GetAppointmentReferencesRequest {
+    projectId: string;
+    search?: string;
+    ids?: string;
+    acceptLanguage?: GetAppointmentReferencesAcceptLanguageEnum;
+}
 export interface GetAppointmentsRequest {
     projectId: string;
     dateFrom: string;
@@ -28,10 +34,11 @@ export interface GetAppointmentsRequest {
     specialistId?: string;
     serviceId?: string;
     sessionId?: string;
-    leadId?: string;
+    contactId?: string;
     status?: BookingAppointmentStatus;
     sourceType?: BookingSourceType;
     search?: string;
+    includeFirstDate?: boolean;
     beforeId?: string;
     limit?: number;
     acceptLanguage?: GetAppointmentsAcceptLanguageEnum;
@@ -40,9 +47,14 @@ export interface GetAvailabilityRequest {
     projectId: string;
     dateFrom: string;
     dateTo: string;
-    serviceId: string;
     specialistId?: string;
+    serviceId?: string;
     appointmentId?: string;
+    includePrices?: boolean;
+    firstSlotPerDay?: boolean;
+    specialistIds?: Array<string>;
+    visitId?: string;
+    serviceIds?: Array<string>;
     acceptLanguage?: GetAvailabilityAcceptLanguageEnum;
 }
 export interface GetCalendarRequest {
@@ -52,10 +64,12 @@ export interface GetCalendarRequest {
     specialistId?: string;
     serviceId?: string;
     sessionId?: string;
-    leadId?: string;
+    contactId?: string;
     status?: BookingAppointmentStatus;
     sourceType?: BookingSourceType;
     search?: string;
+    view?: GetCalendarViewEnum;
+    exceptionsOnly?: boolean;
     seriesId?: string;
     acceptLanguage?: GetCalendarAcceptLanguageEnum;
 }
@@ -70,6 +84,21 @@ export interface GetHistoryRequest {
     beforeId?: string;
     acceptLanguage?: GetHistoryAcceptLanguageEnum;
 }
+export interface GetPricingRequest {
+    projectId: string;
+    acceptLanguage?: GetPricingAcceptLanguageEnum;
+}
+export interface GetRecentVisitsRequest {
+    projectId: string;
+    contactId: string;
+    acceptLanguage?: GetRecentVisitsAcceptLanguageEnum;
+}
+export interface GetSessionsRequest {
+    projectId: string;
+    sessionId: string;
+    forLanding?: boolean;
+    acceptLanguage?: GetSessionsAcceptLanguageEnum;
+}
 export interface GetStatisticsRequest {
     projectId: string;
     dateFrom: string;
@@ -77,6 +106,16 @@ export interface GetStatisticsRequest {
     specialistId?: string;
     serviceId?: string;
     acceptLanguage?: GetStatisticsAcceptLanguageEnum;
+}
+export interface GetVisitsRequest {
+    projectId: string;
+    visitId: string;
+    acceptLanguage?: GetVisitsAcceptLanguageEnum;
+}
+export interface QuoteRequest {
+    projectId: string;
+    bookingQuoteInputDto: BookingQuoteInputDto;
+    acceptLanguage?: QuoteAcceptLanguageEnum;
 }
 export interface ServicePhotoConfirmRequest {
     projectId: string;
@@ -104,41 +143,51 @@ export interface SpecialistPhotoUploadUrlRequest {
 export declare class BookingsApi extends runtime.BaseAPI {
     /**
      * request_key. HTTP 404 , ; .
-     *
+     * -
      */
     bookingsGetOperationsRaw(requestParameters: BookingsGetOperationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookingOperationDto>>;
     /**
      * request_key. HTTP 404 , ; .
-     *
+     * -
      */
     bookingsGetOperations(requestParameters: BookingsGetOperationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingOperationDto>;
     /**
-     * . request_key . pending , operations.
-     *
+     * , , , . action . request_key. pending operations .
+     * -
      */
     commandsRaw(requestParameters: CommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookingOperationDto>>;
     /**
-     * . request_key . pending , operations.
-     *
+     * , , , . action . request_key. pending operations .
+     * -
      */
     commands(requestParameters: CommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingOperationDto>;
     /**
-     * . ID; next_before_id before_id.
-     *
+     * .
+     * , ID
+     */
+    getAppointmentReferencesRaw(requestParameters: GetAppointmentReferencesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<ProjectReferenceDto>>>;
+    /**
+     * .
+     * , ID
+     */
+    getAppointmentReferences(requestParameters: GetAppointmentReferencesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<ProjectReferenceDto>>;
+    /**
+     * . ID. next_before_id before_id.
+     * -
      */
     getAppointmentsRaw(requestParameters: GetAppointmentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookingAppointmentsDto>>;
     /**
-     * . ID; next_before_id before_id.
-     *
+     * . ID. next_before_id before_id.
+     * -
      */
     getAppointments(requestParameters: GetAppointmentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingAppointmentsDto>;
     /**
-     * , . ; .
+     * service_id service_ids . specialist_id specialist_ids . any . ID. , . service_id appointment_id, visit_id . .
      *
      */
     getAvailabilityRaw(requestParameters: GetAvailabilityRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookingAvailabilityDto>>;
     /**
-     * , . ; .
+     * service_id service_ids . specialist_id specialist_ids . any . ID. , . service_id appointment_id, visit_id . .
      *
      */
     getAvailability(requestParameters: GetAvailabilityRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingAvailabilityDto>;
@@ -153,13 +202,13 @@ export declare class BookingsApi extends runtime.BaseAPI {
      */
     getCalendar(requestParameters: GetCalendarRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingCalendarDto>;
     /**
-     * , , , .
-     * -
+     * -, , , , .
+     * , -
      */
     getCatalogRaw(requestParameters: GetCatalogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookingCatalogDto>>;
     /**
-     * , , , .
-     * -
+     * -, , , , .
+     * , -
      */
     getCatalog(requestParameters: GetCatalogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingCatalogDto>;
     /**
@@ -173,6 +222,34 @@ export declare class BookingsApi extends runtime.BaseAPI {
      */
     getHistory(requestParameters: GetHistoryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingHistoryDto>;
     /**
+     * , .
+     *
+     */
+    getPricingRaw(requestParameters: GetPricingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookingPricingDto>>;
+    /**
+     * , .
+     *
+     */
+    getPricing(requestParameters: GetPricingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingPricingDto>;
+    /**
+     * 31 , . . .
+     *
+     */
+    getRecentVisitsRaw(requestParameters: GetRecentVisitsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookingRecentVisitsDto>>;
+    /**
+     * 31 , . . .
+     *
+     */
+    getRecentVisits(requestParameters: GetRecentVisitsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingRecentVisitsDto>;
+    /**
+     *
+     */
+    getSessionsRaw(requestParameters: GetSessionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookingSessionDto>>;
+    /**
+     *
+     */
+    getSessions(requestParameters: GetSessionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingSessionDto>;
+    /**
      * 31 . .
      *
      */
@@ -182,6 +259,26 @@ export declare class BookingsApi extends runtime.BaseAPI {
      *
      */
     getStatistics(requestParameters: GetStatisticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingStatisticsDto>;
+    /**
+     * , .
+     *
+     */
+    getVisitsRaw(requestParameters: GetVisitsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookingAppointmentsDto>>;
+    /**
+     * , .
+     *
+     */
+    getVisits(requestParameters: GetVisitsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingAppointmentsDto>;
+    /**
+     * , .
+     *
+     */
+    quoteRaw(requestParameters: QuoteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookingQuoteDto>>;
+    /**
+     * , .
+     *
+     */
+    quote(requestParameters: QuoteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingQuoteDto>;
     /**
      * photo_url service.save.
      *
@@ -242,6 +339,14 @@ export type CommandsAcceptLanguageEnum = typeof CommandsAcceptLanguageEnum[keyof
 /**
  * @export
  */
+export declare const GetAppointmentReferencesAcceptLanguageEnum: {
+    readonly Ru: "ru";
+    readonly En: "en";
+};
+export type GetAppointmentReferencesAcceptLanguageEnum = typeof GetAppointmentReferencesAcceptLanguageEnum[keyof typeof GetAppointmentReferencesAcceptLanguageEnum];
+/**
+ * @export
+ */
 export declare const GetAppointmentsAcceptLanguageEnum: {
     readonly Ru: "ru";
     readonly En: "en";
@@ -255,6 +360,15 @@ export declare const GetAvailabilityAcceptLanguageEnum: {
     readonly En: "en";
 };
 export type GetAvailabilityAcceptLanguageEnum = typeof GetAvailabilityAcceptLanguageEnum[keyof typeof GetAvailabilityAcceptLanguageEnum];
+/**
+ * @export
+ */
+export declare const GetCalendarViewEnum: {
+    readonly Sessions: "sessions";
+    readonly Occupancy: "occupancy";
+    readonly Landing: "landing";
+};
+export type GetCalendarViewEnum = typeof GetCalendarViewEnum[keyof typeof GetCalendarViewEnum];
 /**
  * @export
  */
@@ -282,11 +396,51 @@ export type GetHistoryAcceptLanguageEnum = typeof GetHistoryAcceptLanguageEnum[k
 /**
  * @export
  */
+export declare const GetPricingAcceptLanguageEnum: {
+    readonly Ru: "ru";
+    readonly En: "en";
+};
+export type GetPricingAcceptLanguageEnum = typeof GetPricingAcceptLanguageEnum[keyof typeof GetPricingAcceptLanguageEnum];
+/**
+ * @export
+ */
+export declare const GetRecentVisitsAcceptLanguageEnum: {
+    readonly Ru: "ru";
+    readonly En: "en";
+};
+export type GetRecentVisitsAcceptLanguageEnum = typeof GetRecentVisitsAcceptLanguageEnum[keyof typeof GetRecentVisitsAcceptLanguageEnum];
+/**
+ * @export
+ */
+export declare const GetSessionsAcceptLanguageEnum: {
+    readonly Ru: "ru";
+    readonly En: "en";
+};
+export type GetSessionsAcceptLanguageEnum = typeof GetSessionsAcceptLanguageEnum[keyof typeof GetSessionsAcceptLanguageEnum];
+/**
+ * @export
+ */
 export declare const GetStatisticsAcceptLanguageEnum: {
     readonly Ru: "ru";
     readonly En: "en";
 };
 export type GetStatisticsAcceptLanguageEnum = typeof GetStatisticsAcceptLanguageEnum[keyof typeof GetStatisticsAcceptLanguageEnum];
+/**
+ * @export
+ */
+export declare const GetVisitsAcceptLanguageEnum: {
+    readonly Ru: "ru";
+    readonly En: "en";
+};
+export type GetVisitsAcceptLanguageEnum = typeof GetVisitsAcceptLanguageEnum[keyof typeof GetVisitsAcceptLanguageEnum];
+/**
+ * @export
+ */
+export declare const QuoteAcceptLanguageEnum: {
+    readonly Ru: "ru";
+    readonly En: "en";
+};
+export type QuoteAcceptLanguageEnum = typeof QuoteAcceptLanguageEnum[keyof typeof QuoteAcceptLanguageEnum];
 /**
  * @export
  */

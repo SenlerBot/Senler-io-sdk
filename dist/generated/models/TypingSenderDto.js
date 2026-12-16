@@ -23,7 +23,8 @@ exports.TypingSenderDtoToJSONTyped = TypingSenderDtoToJSONTyped;
  * @export
  */
 exports.TypingSenderDtoTypeEnum = {
-    Lead: 'lead',
+    Contact: 'contact',
+    ExternalUser: 'external_user',
     User: 'user',
     Admin: 'admin',
     App: 'app',

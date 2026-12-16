@@ -60,7 +60,7 @@ export type DialogWidgetReplyTargetDtoChannelTypeEnum = typeof DialogWidgetReply
  * @export
  */
 export const DialogWidgetReplyTargetDtoKindEnum = {
-    WidgetLead: 'widget_lead'
+    WidgetContact: 'widget_contact'
 } as const;
 export type DialogWidgetReplyTargetDtoKindEnum = typeof DialogWidgetReplyTargetDtoKindEnum[keyof typeof DialogWidgetReplyTargetDtoKindEnum];
 

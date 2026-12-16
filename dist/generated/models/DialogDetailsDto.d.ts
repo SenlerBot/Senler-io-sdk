@@ -11,9 +11,9 @@
  */
 import type { StreamViBroadcastDto } from './StreamViBroadcastDto';
 import type { DialogDtoReplyTarget } from './DialogDtoReplyTarget';
+import type { DialogContactDto } from './DialogContactDto';
 import type { DialogDisplayInfoDto } from './DialogDisplayInfoDto';
 import type { AiResponseActivityDto } from './AiResponseActivityDto';
-import type { DialogLeadDto } from './DialogLeadDto';
 import type { DialogDtoDialogAgentsInner } from './DialogDtoDialogAgentsInner';
 import type { DialogLastMessageDto } from './DialogLastMessageDto';
 import type { EventSenderDto } from './EventSenderDto';
@@ -87,13 +87,13 @@ export interface DialogDetailsDto {
      * @type {string}
      * @memberof DialogDetailsDto
      */
-    leadResponseStatus: DialogDetailsDtoLeadResponseStatusEnum;
+    contactResponseStatus: DialogDetailsDtoContactResponseStatusEnum;
     /**
      *
      * @type {Date}
      * @memberof DialogDetailsDto
      */
-    leadWaitingSince?: Date;
+    contactWaitingSince?: Date;
     /**
      *
      * @type {string}
@@ -225,7 +225,7 @@ export interface DialogDetailsDto {
      * @type {Date}
      * @memberof DialogDetailsDto
      */
-    lastLeadMessageAt?: Date;
+    lastContactMessageAt?: Date;
     /**
      *
      * @type {Date}
@@ -339,13 +339,13 @@ export interface DialogDetailsDto {
      * @type {number}
      * @memberof DialogDetailsDto
      */
-    leadUnreadCount: number;
+    contactUnreadCount: number;
     /**
-     * ID primary lead,
+     * ID . channel_id.
      * @type {string}
      * @memberof DialogDetailsDto
      */
-    primaryLeadId?: string;
+    primaryContactId?: string;
     /**
      *
      * @type {DialogDisplayInfoDto}
@@ -358,6 +358,12 @@ export interface DialogDetailsDto {
      * @memberof DialogDetailsDto
      */
     streamviBroadcast?: StreamViBroadcastDto;
+    /**
+     * MAX. , .
+     * @type {boolean}
+     * @memberof DialogDetailsDto
+     */
+    maxBotCanReadMessages?: boolean;
     /**
      * AI-
      * @type {string}
@@ -437,11 +443,11 @@ export interface DialogDetailsDto {
      */
     access: DialogAccessDto;
     /**
-     * ( VK/TG )
-     * @type {DialogLeadDto}
+     * Telegram
+     * @type {DialogContactDto}
      * @memberof DialogDetailsDto
      */
-    lead?: DialogLeadDto | null;
+    contact?: DialogContactDto | null;
     /**
      *
      * @type {DialogChannelInfoDto}
@@ -481,12 +487,12 @@ export type DialogDetailsDtoOperatorResponseStatusEnum = typeof DialogDetailsDto
 /**
  * @export
  */
-export declare const DialogDetailsDtoLeadResponseStatusEnum: {
+export declare const DialogDetailsDtoContactResponseStatusEnum: {
     readonly Answered: "answered";
     readonly Unanswered: "unanswered";
     readonly NotApplicable: "not_applicable";
 };
-export type DialogDetailsDtoLeadResponseStatusEnum = typeof DialogDetailsDtoLeadResponseStatusEnum[keyof typeof DialogDetailsDtoLeadResponseStatusEnum];
+export type DialogDetailsDtoContactResponseStatusEnum = typeof DialogDetailsDtoContactResponseStatusEnum[keyof typeof DialogDetailsDtoContactResponseStatusEnum];
 /**
  * @export
  */

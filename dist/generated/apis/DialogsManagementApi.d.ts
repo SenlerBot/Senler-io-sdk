@@ -10,14 +10,22 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import type { AssignAgentToDialogDto, CloseDialogDto, CreateDialogBulkOperationDto, DeleteMessageResponseDto, DialogAiBillingRecoveryBulkRetryResponseDto, DialogAiBillingRecoveryEventStatusDto, DialogAiBillingRecoveryRetryResponseDto, DialogAiBillingRecoverySummaryDto, DialogAiResponseRecoveryRetryDto, DialogAiResponseRecoveryStatusDto, DialogBulkPreviewDto, DialogDto, DialogParticipantsResponseDto, DialogSupportChangeDto, EditMessageDto, EditMessageResponseDto, HandoffDialogDto, MessageReactionDeliveryDto, MessageReactionOptionsDto, ProcessResponseDto, RetryDialogAiBillingRecoveryDto, SetAutoAssignDisabledDto, SetDialogPriorityDto, SetMessageReactionDto, SetSoundMuteDto, SnoozeDialogDto, SupportOperatorDirectoryDto, TransferDialogOperatorDto } from '../models/index';
+import type { AssignAgentToDialogDto, BulkPreparationViewDto, CloseDialogDto, ConfirmBulkOperationDto, CreateDialogBulkOperationDto, DeleteMessageResponseDto, DialogAiBillingRecoveryBulkRetryResponseDto, DialogAiBillingRecoveryEventStatusDto, DialogAiBillingRecoveryRetryResponseDto, DialogAiBillingRecoverySummaryDto, DialogAiResponseRecoveryRetryDto, DialogAiResponseRecoveryStatusDto, DialogBulkPreviewDto, DialogDto, DialogParticipantsResponseDto, DialogSupportChangeDto, EditMessageDto, EditMessageResponseDto, HandoffDialogDto, MessageReactionDeliveryDto, MessageReactionOptionsDto, PreparedDialogOperationDto, ProcessResponseDto, RetryDialogAiBillingRecoveryDto, SetAutoAssignDisabledDto, SetDialogPriorityDto, SetMessageReactionDto, SetSoundMuteDto, SnoozeDialogDto, SupportOperatorDirectoryDto, TransferDialogOperatorDto } from '../models/index';
 export interface BulkRequest {
-    createDialogBulkOperationDto: CreateDialogBulkOperationDto;
+    confirmBulkOperationDto: ConfirmBulkOperationDto;
     acceptLanguage?: BulkAcceptLanguageEnum;
 }
 export interface BulkCancelRequest {
     id: string;
     acceptLanguage?: BulkCancelAcceptLanguageEnum;
+}
+export interface BulkPreparationRequest {
+    confirmBulkOperationDto: ConfirmBulkOperationDto;
+    acceptLanguage?: BulkPreparationAcceptLanguageEnum;
+}
+export interface BulkPrepareRequest {
+    createDialogBulkOperationDto: CreateDialogBulkOperationDto;
+    acceptLanguage?: BulkPrepareAcceptLanguageEnum;
 }
 export interface DeleteAgentRequest {
     id: string;
@@ -70,12 +78,13 @@ export interface GetBulkPreviewRequest {
     testAutomationId?: string;
     testAutomationTriggerNodeId?: string;
     testAutomationTriggerSessionId?: string;
-    leadId?: Array<string>;
+    contactId?: string;
+    contactIds?: Array<string>;
     dialogIds?: Array<string>;
     selectionRef?: string;
     status?: GetBulkPreviewStatusEnum;
     operatorResponseStatus?: GetBulkPreviewOperatorResponseStatusEnum;
-    leadResponseStatus?: GetBulkPreviewLeadResponseStatusEnum;
+    contactResponseStatus?: GetBulkPreviewContactResponseStatusEnum;
     operatorAssignment?: GetBulkPreviewOperatorAssignmentEnum;
     operatorUserId?: string;
     dialogType?: GetBulkPreviewDialogTypeEnum;
@@ -83,7 +92,7 @@ export interface GetBulkPreviewRequest {
     spaceId?: Array<string>;
     spaceIds?: Array<string>;
     hasChannel?: boolean;
-    hasLead?: boolean;
+    hasContact?: boolean;
     hasEvents?: boolean;
     hasMessageNotes?: boolean;
     isTest?: boolean;
@@ -242,15 +251,35 @@ export declare class DialogsManagementApi extends runtime.BaseAPI {
      */
     bulk(requestParameters: BulkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto>;
     /**
-     * . .
+     * , ID . . .
      *
      */
     bulkCancelRaw(requestParameters: BulkCancelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>>;
     /**
-     * . .
+     * , ID . . .
      *
      */
     bulkCancel(requestParameters: BulkCancelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto>;
+    /**
+     * prepare_id , . , . ready=true total . confirmation_path .
+     *
+     */
+    bulkPreparationRaw(requestParameters: BulkPreparationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PreparedDialogOperationDto>>;
+    /**
+     * prepare_id , . , . ready=true total . confirmation_path .
+     *
+     */
+    bulkPreparation(requestParameters: BulkPreparationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PreparedDialogOperationDto>;
+    /**
+     * . prepare_id confirmation_path .
+     *
+     */
+    bulkPrepareRaw(requestParameters: BulkPrepareRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BulkPreparationViewDto>>;
+    /**
+     * . prepare_id confirmation_path .
+     *
+     */
+    bulkPrepare(requestParameters: BulkPrepareRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BulkPreparationViewDto>;
     /**
      * .
      *
@@ -262,12 +291,12 @@ export declare class DialogsManagementApi extends runtime.BaseAPI {
      */
     deleteAgent(requestParameters: DeleteAgentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogDto>;
     /**
-     * .  ** :** - **Telegram**: 48 ( + ) - **VK**: 24 ( ) - **MAX**: 24 ( ) - **Discord**: ( ) - **Widget**: ( )  **:** - (is_deleted=true) - ( ) - Centrifugo  ** :** HTTP 202 , . GET /api/events/{eventId}: message_interactions.platform_delete.state pending ( ), succeeded ( ), failed ( error/reason) not_required ( ). . , DELETE.
+     * .  ** :** - **Telegram**: 48 ( + ) - **VK**: 24 ( ) - **MAX**: . Senler . 24 . - **Discord**: ( ) - **Widget**: ( )  **:** - (is_deleted=true) - ( ) - Centrifugo  ** :** HTTP 202 , . GET /api/events/{eventId}: message_interactions.platform_delete.state pending ( ), succeeded ( ), failed ( error/reason) not_required ( ). . , DELETE.
      *
      */
     deleteEventsRaw(requestParameters: DeleteEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeleteMessageResponseDto>>;
     /**
-     * .  ** :** - **Telegram**: 48 ( + ) - **VK**: 24 ( ) - **MAX**: 24 ( ) - **Discord**: ( ) - **Widget**: ( )  **:** - (is_deleted=true) - ( ) - Centrifugo  ** :** HTTP 202 , . GET /api/events/{eventId}: message_interactions.platform_delete.state pending ( ), succeeded ( ), failed ( error/reason) not_required ( ). . , DELETE.
+     * .  ** :** - **Telegram**: 48 ( + ) - **VK**: 24 ( ) - **MAX**: . Senler . 24 . - **Discord**: ( ) - **Widget**: ( )  **:** - (is_deleted=true) - ( ) - Centrifugo  ** :** HTTP 202 , . GET /api/events/{eventId}: message_interactions.platform_delete.state pending ( ), succeeded ( ), failed ( error/reason) not_required ( ). . , DELETE.
      *
      */
     deleteEvents(requestParameters: DeleteEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeleteMessageResponseDto>;
@@ -302,22 +331,22 @@ export declare class DialogsManagementApi extends runtime.BaseAPI {
      */
     eventsBillingRecoveryRetry(requestParameters: EventsBillingRecoveryRetryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogAiBillingRecoveryRetryResponseDto>;
     /**
-     * .
+     * id . , , .
      *
      */
     getBulkRaw(requestParameters: GetBulkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>>;
     /**
-     * .
+     * id . , , .
      *
      */
     getBulk(requestParameters: GetBulkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto>;
     /**
-     * . .
+     * , , . total. exact=false .
      *
      */
     getBulkPreviewRaw(requestParameters: GetBulkPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogBulkPreviewDto>>;
     /**
-     * . .
+     * , , . total. exact=false .
      *
      */
     getBulkPreview(requestParameters: GetBulkPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogBulkPreviewDto>;
@@ -342,19 +371,23 @@ export declare class DialogsManagementApi extends runtime.BaseAPI {
      */
     getEventsBillingRecovery(requestParameters: GetEventsBillingRecoveryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogAiBillingRecoveryEventStatusDto>;
     /**
+     * , , requestId request_id . confirmed , declined , pending .
      *
      */
     getEventsReactionRaw(requestParameters: GetEventsReactionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MessageReactionDeliveryDto>>;
     /**
+     * , , requestId request_id . confirmed , declined , pending .
      *
      */
     getEventsReaction(requestParameters: GetEventsReactionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MessageReactionDeliveryDto>;
     /**
-     *
+     * emojis , . selected_emojis , .
+     * ,
      */
     getEventsReactionOptionsRaw(requestParameters: GetEventsReactionOptionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MessageReactionOptionsDto>>;
     /**
-     *
+     * emojis , . selected_emojis , .
+     * ,
      */
     getEventsReactionOptions(requestParameters: GetEventsReactionOptionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MessageReactionOptionsDto>;
     /**
@@ -388,12 +421,12 @@ export declare class DialogsManagementApi extends runtime.BaseAPI {
      */
     getProjectsSupportOperators(requestParameters: GetProjectsSupportOperatorsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SupportOperatorDirectoryDto>;
     /**
-     * 50 , .
+     * . 50 , .
      *
      */
     getSupportHistoryRaw(requestParameters: GetSupportHistoryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<DialogSupportChangeDto>>>;
     /**
-     * 50 , .
+     * . 50 , .
      *
      */
     getSupportHistory(requestParameters: GetSupportHistoryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<DialogSupportChangeDto>>;
@@ -428,22 +461,22 @@ export declare class DialogsManagementApi extends runtime.BaseAPI {
      */
     supportClose(requestParameters: SupportCloseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogDto>;
     /**
-     * , .
+     * . .
      *
      */
     supportHandoffRaw(requestParameters: SupportHandoffRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogDto>>;
     /**
-     * , .
+     * . .
      *
      */
     supportHandoff(requestParameters: SupportHandoffRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogDto>;
     /**
-     * . ; .
+     * . .
      *
      */
     supportReopenRaw(requestParameters: SupportReopenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogDto>>;
     /**
-     * . ; .
+     * . .
      *
      */
     supportReopen(requestParameters: SupportReopenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogDto>;
@@ -498,10 +531,12 @@ export declare class DialogsManagementApi extends runtime.BaseAPI {
      */
     updateEvents(requestParameters: UpdateEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<EditMessageResponseDto>;
     /**
+     * , Telegram-. pending request_id.
      *
      */
     updateEventsReactionRaw(requestParameters: UpdateEventsReactionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MessageReactionDeliveryDto>>;
     /**
+     * , Telegram-. pending request_id.
      *
      */
     updateEventsReaction(requestParameters: UpdateEventsReactionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MessageReactionDeliveryDto>;
@@ -576,12 +611,12 @@ export declare class DialogsManagementApi extends runtime.BaseAPI {
      */
     updateSoundMute(requestParameters: UpdateSoundMuteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogDto>;
     /**
-     * . .
+     * , user_id. group_id. user_id . .
      *
      */
     updateSupportAssignmentRaw(requestParameters: UpdateSupportAssignmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogDto>>;
     /**
-     * . .
+     * , user_id. group_id. user_id . .
      *
      */
     updateSupportAssignment(requestParameters: UpdateSupportAssignmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogDto>;
@@ -612,6 +647,22 @@ export declare const BulkCancelAcceptLanguageEnum: {
     readonly En: "en";
 };
 export type BulkCancelAcceptLanguageEnum = typeof BulkCancelAcceptLanguageEnum[keyof typeof BulkCancelAcceptLanguageEnum];
+/**
+ * @export
+ */
+export declare const BulkPreparationAcceptLanguageEnum: {
+    readonly Ru: "ru";
+    readonly En: "en";
+};
+export type BulkPreparationAcceptLanguageEnum = typeof BulkPreparationAcceptLanguageEnum[keyof typeof BulkPreparationAcceptLanguageEnum];
+/**
+ * @export
+ */
+export declare const BulkPrepareAcceptLanguageEnum: {
+    readonly Ru: "ru";
+    readonly En: "en";
+};
+export type BulkPrepareAcceptLanguageEnum = typeof BulkPrepareAcceptLanguageEnum[keyof typeof BulkPrepareAcceptLanguageEnum];
 /**
  * @export
  */
@@ -734,12 +785,12 @@ export type GetBulkPreviewOperatorResponseStatusEnum = typeof GetBulkPreviewOper
 /**
  * @export
  */
-export declare const GetBulkPreviewLeadResponseStatusEnum: {
+export declare const GetBulkPreviewContactResponseStatusEnum: {
     readonly Answered: "answered";
     readonly Unanswered: "unanswered";
     readonly NotApplicable: "not_applicable";
 };
-export type GetBulkPreviewLeadResponseStatusEnum = typeof GetBulkPreviewLeadResponseStatusEnum[keyof typeof GetBulkPreviewLeadResponseStatusEnum];
+export type GetBulkPreviewContactResponseStatusEnum = typeof GetBulkPreviewContactResponseStatusEnum[keyof typeof GetBulkPreviewContactResponseStatusEnum];
 /**
  * @export
  */

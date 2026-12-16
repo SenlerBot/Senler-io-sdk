@@ -10,7 +10,7 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import type { CabinetAiCostSummaryDto, CreateDialogDto, CreateDialogResponseDto, CurrentTestDialogDataDto, DialogAiResponseQueueDto, DialogDetailsDto, DialogMessageNoteDto, DialogMessageNoteMarkersDto, DialogNavigationResponseDto, DirectMessageDto, EventPollOptionVotersResponseDto, EventPollSnapshotRefreshResponseDto, EventReactionUsersResponseDto, GetEvents200Response, LeadConversationEventsDto, LeadConversationSummaryDto, LiveVoiceArchiveDto, MarkAllDialogsReadBoundaryResponseDto, PaginatedDialogsDto, QueryDialogsDto, SendFirstTestMessageDto, SendFirstTestMessageResponseDto, SendMessageResponseDto, UnreadCountResponseDto, UpdateDialogMessageNoteDto } from '../models/index';
+import type { CabinetAiCostSummaryDto, ContactConversationEventsDto, ContactConversationSummaryDto, CreateDialogDto, CreateDialogResponseDto, CurrentTestDialogDataDto, DialogAiResponseQueueDto, DialogDetailsDto, DialogMessageNoteDto, DialogMessageNoteMarkersDto, DialogNavigationResponseDto, DirectMessageDto, EventPollOptionVotersResponseDto, EventPollSnapshotRefreshResponseDto, EventReactionUsersResponseDto, GetEvents200Response, LiveVoiceArchiveDto, MarkAllDialogsReadBoundaryResponseDto, PaginatedDialogsDto, QueryDialogsDto, SendFirstTestMessageDto, SendFirstTestMessageResponseDto, SendMessageResponseDto, UnreadCountResponseDto, UpdateDialogMessageNoteDto } from '../models/index';
 export interface DialogsCreateRequest {
     createDialogDto: CreateDialogDto;
     acceptLanguage?: DialogsCreateAcceptLanguageEnum;
@@ -40,6 +40,17 @@ export interface GetAiCostsRequest {
 export interface GetAiResponseQueueRequest {
     id: string;
     acceptLanguage?: GetAiResponseQueueAcceptLanguageEnum;
+}
+export interface GetContactConversationRequest {
+    id: string;
+    acceptLanguage?: GetContactConversationAcceptLanguageEnum;
+}
+export interface GetContactConversationEventsRequest {
+    id: string;
+    before?: string;
+    after?: string;
+    limit?: number;
+    acceptLanguage?: GetContactConversationEventsAcceptLanguageEnum;
 }
 export interface GetEventsRequest {
     id: string;
@@ -78,17 +89,6 @@ export interface GetEventsReactionUsersRequest {
     reactionId?: string;
     emoji?: string;
     acceptLanguage?: GetEventsReactionUsersAcceptLanguageEnum;
-}
-export interface GetLeadConversationRequest {
-    id: string;
-    acceptLanguage?: GetLeadConversationAcceptLanguageEnum;
-}
-export interface GetLeadConversationEventsRequest {
-    id: string;
-    before?: string;
-    after?: string;
-    limit?: number;
-    acceptLanguage?: GetLeadConversationEventsAcceptLanguageEnum;
 }
 export interface GetLiveVoiceRequest {
     dialogId: string;
@@ -158,12 +158,12 @@ export declare class DialogsApi extends runtime.BaseAPI {
     dialogsGetById(requestParameters: DialogsGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogDetailsDto>;
     /**
      * . before limit; q.
-     * (JSON body)
+     *
      */
     dialogsListRaw(requestParameters: DialogsListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PaginatedDialogsDto>>;
     /**
      * . before limit; q.
-     * (JSON body)
+     *
      */
     dialogsList(requestParameters: DialogsListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PaginatedDialogsDto>;
     /**
@@ -207,6 +207,26 @@ export declare class DialogsApi extends runtime.BaseAPI {
      */
     getAiResponseQueue(requestParameters: GetAiResponseQueueRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogAiResponseQueueDto>;
     /**
+     * , ; .
+     *
+     */
+    getContactConversationRaw(requestParameters: GetContactConversationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactConversationSummaryDto>>;
+    /**
+     * , ; .
+     *
+     */
+    getContactConversation(requestParameters: GetContactConversationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactConversationSummaryDto>;
+    /**
+     * before , after . , .
+     *
+     */
+    getContactConversationEventsRaw(requestParameters: GetContactConversationEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactConversationEventsDto>>;
+    /**
+     * before , after . , .
+     *
+     */
+    getContactConversationEvents(requestParameters: GetContactConversationEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactConversationEventsDto>;
+    /**
      * . before/after limit; inclusive jump around_event_id; q.
      *
      */
@@ -217,55 +237,35 @@ export declare class DialogsApi extends runtime.BaseAPI {
      */
     getEvents(requestParameters: GetEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetEvents200Response>;
     /**
-     * , .
+     * ID . , text .
      *
      */
     getEventsNoteRaw(requestParameters: GetEventsNoteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogMessageNoteDto>>;
     /**
-     * , .
+     * ID . , text .
      *
      */
     getEventsNote(requestParameters: GetEventsNoteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogMessageNoteDto>;
     /**
-     * , .
+     * option_id , . , , total. .
      *
      */
     getEventsPollOptionVotersRaw(requestParameters: GetEventsPollOptionVotersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<EventPollOptionVotersResponseDto>>;
     /**
-     * , .
+     * option_id , . , , total. .
      *
      */
     getEventsPollOptionVoters(requestParameters: GetEventsPollOptionVotersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<EventPollOptionVotersResponseDto>;
     /**
-     * .
-     *
+     * , . emoji reaction_id. .
+     * ,
      */
     getEventsReactionUsersRaw(requestParameters: GetEventsReactionUsersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<EventReactionUsersResponseDto>>;
     /**
-     * .
-     *
+     * , . emoji reaction_id. .
+     * ,
      */
     getEventsReactionUsers(requestParameters: GetEventsReactionUsersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<EventReactionUsersResponseDto>;
-    /**
-     * , ; .
-     *
-     */
-    getLeadConversationRaw(requestParameters: GetLeadConversationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LeadConversationSummaryDto>>;
-    /**
-     * , ; .
-     *
-     */
-    getLeadConversation(requestParameters: GetLeadConversationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LeadConversationSummaryDto>;
-    /**
-     * before , after . , .
-     *
-     */
-    getLeadConversationEventsRaw(requestParameters: GetLeadConversationEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LeadConversationEventsDto>>;
-    /**
-     * before , after . , .
-     *
-     */
-    getLeadConversationEvents(requestParameters: GetLeadConversationEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LeadConversationEventsDto>;
     /**
      * . after , 200 .
      *
@@ -287,12 +287,12 @@ export declare class DialogsApi extends runtime.BaseAPI {
      */
     getMarkAllReadBoundary(requestParameters: GetMarkAllReadBoundaryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MarkAllDialogsReadBoundaryResponseDto>;
     /**
-     * , . .
+     * , , . event_id . event_id .
      *
      */
     getMessageNotesRaw(requestParameters: GetMessageNotesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogMessageNoteMarkersDto>>;
     /**
-     * , . .
+     * , , . event_id . event_id .
      *
      */
     getMessageNotes(requestParameters: GetMessageNotesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogMessageNoteMarkersDto>;
@@ -406,6 +406,22 @@ export type GetAiResponseQueueAcceptLanguageEnum = typeof GetAiResponseQueueAcce
 /**
  * @export
  */
+export declare const GetContactConversationAcceptLanguageEnum: {
+    readonly Ru: "ru";
+    readonly En: "en";
+};
+export type GetContactConversationAcceptLanguageEnum = typeof GetContactConversationAcceptLanguageEnum[keyof typeof GetContactConversationAcceptLanguageEnum];
+/**
+ * @export
+ */
+export declare const GetContactConversationEventsAcceptLanguageEnum: {
+    readonly Ru: "ru";
+    readonly En: "en";
+};
+export type GetContactConversationEventsAcceptLanguageEnum = typeof GetContactConversationEventsAcceptLanguageEnum[keyof typeof GetContactConversationEventsAcceptLanguageEnum];
+/**
+ * @export
+ */
 export declare const GetEventsSortByEnum: {
     readonly Relevance: "relevance";
     readonly Timestamp: "timestamp";
@@ -455,22 +471,6 @@ export declare const GetEventsReactionUsersAcceptLanguageEnum: {
     readonly En: "en";
 };
 export type GetEventsReactionUsersAcceptLanguageEnum = typeof GetEventsReactionUsersAcceptLanguageEnum[keyof typeof GetEventsReactionUsersAcceptLanguageEnum];
-/**
- * @export
- */
-export declare const GetLeadConversationAcceptLanguageEnum: {
-    readonly Ru: "ru";
-    readonly En: "en";
-};
-export type GetLeadConversationAcceptLanguageEnum = typeof GetLeadConversationAcceptLanguageEnum[keyof typeof GetLeadConversationAcceptLanguageEnum];
-/**
- * @export
- */
-export declare const GetLeadConversationEventsAcceptLanguageEnum: {
-    readonly Ru: "ru";
-    readonly En: "en";
-};
-export type GetLeadConversationEventsAcceptLanguageEnum = typeof GetLeadConversationEventsAcceptLanguageEnum[keyof typeof GetLeadConversationEventsAcceptLanguageEnum];
 /**
  * @export
  */

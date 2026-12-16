@@ -34,6 +34,13 @@ import {
     LocalizedTextDtoToJSON,
     LocalizedTextDtoToJSONTyped,
 } from './LocalizedTextDto';
+import type { AppTemplateResourceResponseDto } from './AppTemplateResourceResponseDto';
+import {
+    AppTemplateResourceResponseDtoFromJSON,
+    AppTemplateResourceResponseDtoFromJSONTyped,
+    AppTemplateResourceResponseDtoToJSON,
+    AppTemplateResourceResponseDtoToJSONTyped,
+} from './AppTemplateResourceResponseDto';
 import type { AppVersionStepVariableResponseDto } from './AppVersionStepVariableResponseDto';
 import {
     AppVersionStepVariableResponseDtoFromJSON,
@@ -48,6 +55,12 @@ import {
  * @interface AppVersionStepResponseDto
  */
 export interface AppVersionStepResponseDto {
+    /**
+     *
+     * @type {Array<AppTemplateResourceResponseDto>}
+     * @memberof AppVersionStepResponseDto
+     */
+    templateResources?: Array<AppTemplateResourceResponseDto>;
     /**
      * ID
      * @type {string}
@@ -184,6 +197,7 @@ export const AppVersionStepResponseDtoTypeEnum = {
     AssignAgentToDialog: 'assign_agent_to_dialog',
     CustomInstruction: 'custom_instruction',
     SubscriptionLinks: 'subscription_links',
+    CreateFromTemplate: 'create_from_template',
     ConfigureConsents: 'configure_consents'
 } as const;
 export type AppVersionStepResponseDtoTypeEnum = typeof AppVersionStepResponseDtoTypeEnum[keyof typeof AppVersionStepResponseDtoTypeEnum];
@@ -228,6 +242,7 @@ export function AppVersionStepResponseDtoFromJSONTyped(json: any, ignoreDiscrimi
     }
     return {
 
+        'templateResources': json['template_resources'] == null ? undefined : ((json['template_resources'] as Array<any>).map(AppTemplateResourceResponseDtoFromJSON)),
         'id': json['id'],
         'appId': json['app_id'],
         'appVersionId': json['app_version_id'],
@@ -261,6 +276,7 @@ export function AppVersionStepResponseDtoToJSONTyped(value?: AppVersionStepRespo
 
     return {
 
+        'template_resources': value['templateResources'] == null ? undefined : ((value['templateResources'] as Array<any>).map(AppTemplateResourceResponseDtoToJSON)),
         'id': value['id'],
         'app_id': value['appId'],
         'app_version_id': value['appVersionId'],

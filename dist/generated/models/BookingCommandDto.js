@@ -20,11 +20,13 @@ exports.BookingCommandDtoToJSON = BookingCommandDtoToJSON;
 exports.BookingCommandDtoToJSONTyped = BookingCommandDtoToJSONTyped;
 const BookingScheduleInputDto_1 = require("./BookingScheduleInputDto");
 const BookingResourceInputDto_1 = require("./BookingResourceInputDto");
+const BookingPositionInputDto_1 = require("./BookingPositionInputDto");
 const BookingSettingsInputDto_1 = require("./BookingSettingsInputDto");
 const BookingCatalogDeleteDto_1 = require("./BookingCatalogDeleteDto");
 const BookingCreateVisitDto_1 = require("./BookingCreateVisitDto");
 const BookingSessionInputDto_1 = require("./BookingSessionInputDto");
 const BookingChangeAppointmentDto_1 = require("./BookingChangeAppointmentDto");
+const BookingPriceChangeDto_1 = require("./BookingPriceChangeDto");
 const BookingExceptionInputDto_1 = require("./BookingExceptionInputDto");
 const BookingCreateAppointmentDto_1 = require("./BookingCreateAppointmentDto");
 const BookingCategoryInputDto_1 = require("./BookingCategoryInputDto");
@@ -50,12 +52,14 @@ function BookingCommandDtoFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
+        'pricing': json['pricing'] == null ? undefined : (0, BookingPriceChangeDto_1.BookingPriceChangeDtoFromJSON)(json['pricing']),
         'visit': json['visit'] == null ? undefined : (0, BookingCreateVisitDto_1.BookingCreateVisitDtoFromJSON)(json['visit']),
         'requestKey': json['request_key'],
         'action': (0, BookingAction_1.BookingActionFromJSON)(json['action']),
         'settings': json['settings'] == null ? undefined : (0, BookingSettingsInputDto_1.BookingSettingsInputDtoFromJSON)(json['settings']),
         'service': json['service'] == null ? undefined : (0, BookingServiceInputDto_1.BookingServiceInputDtoFromJSON)(json['service']),
         'category': json['category'] == null ? undefined : (0, BookingCategoryInputDto_1.BookingCategoryInputDtoFromJSON)(json['category']),
+        'position': json['position'] == null ? undefined : (0, BookingPositionInputDto_1.BookingPositionInputDtoFromJSON)(json['position']),
         'specialist': json['specialist'] == null ? undefined : (0, BookingSpecialistInputDto_1.BookingSpecialistInputDtoFromJSON)(json['specialist']),
         'resource': json['resource'] == null ? undefined : (0, BookingResourceInputDto_1.BookingResourceInputDtoFromJSON)(json['resource']),
         'remove': json['remove'] == null ? undefined : (0, BookingCatalogDeleteDto_1.BookingCatalogDeleteDtoFromJSON)(json['remove']),
@@ -75,12 +79,14 @@ function BookingCommandDtoToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
+        'pricing': (0, BookingPriceChangeDto_1.BookingPriceChangeDtoToJSON)(value['pricing']),
         'visit': (0, BookingCreateVisitDto_1.BookingCreateVisitDtoToJSON)(value['visit']),
         'request_key': value['requestKey'],
         'action': (0, BookingAction_1.BookingActionToJSON)(value['action']),
         'settings': (0, BookingSettingsInputDto_1.BookingSettingsInputDtoToJSON)(value['settings']),
         'service': (0, BookingServiceInputDto_1.BookingServiceInputDtoToJSON)(value['service']),
         'category': (0, BookingCategoryInputDto_1.BookingCategoryInputDtoToJSON)(value['category']),
+        'position': (0, BookingPositionInputDto_1.BookingPositionInputDtoToJSON)(value['position']),
         'specialist': (0, BookingSpecialistInputDto_1.BookingSpecialistInputDtoToJSON)(value['specialist']),
         'resource': (0, BookingResourceInputDto_1.BookingResourceInputDtoToJSON)(value['resource']),
         'remove': (0, BookingCatalogDeleteDto_1.BookingCatalogDeleteDtoToJSON)(value['remove']),

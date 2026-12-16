@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { LeadSubscriptionUtmPathDto } from './LeadSubscriptionUtmPathDto';
+import type { ContactSubscriptionUtmPathDto } from './ContactSubscriptionUtmPathDto';
 import {
-    LeadSubscriptionUtmPathDtoFromJSON,
-    LeadSubscriptionUtmPathDtoFromJSONTyped,
-    LeadSubscriptionUtmPathDtoToJSON,
-    LeadSubscriptionUtmPathDtoToJSONTyped,
-} from './LeadSubscriptionUtmPathDto';
+    ContactSubscriptionUtmPathDtoFromJSON,
+    ContactSubscriptionUtmPathDtoFromJSONTyped,
+    ContactSubscriptionUtmPathDtoToJSON,
+    ContactSubscriptionUtmPathDtoToJSONTyped,
+} from './ContactSubscriptionUtmPathDto';
 
 /**
  * FunnelStatisticsQueryDto.
@@ -53,10 +53,10 @@ export interface FunnelStatisticsQueryDto {
     to: Date;
     /**
      * UTM-
-     * @type {Array<LeadSubscriptionUtmPathDto>}
+     * @type {Array<ContactSubscriptionUtmPathDto>}
      * @memberof FunnelStatisticsQueryDto
      */
-    utmPaths?: Array<LeadSubscriptionUtmPathDto>;
+    utmPaths?: Array<ContactSubscriptionUtmPathDto>;
 }
 
 /**
@@ -82,7 +82,7 @@ export function FunnelStatisticsQueryDtoFromJSONTyped(json: any, ignoreDiscrimin
         'withoutMarkers': json['without_markers'] == null ? undefined : json['without_markers'],
         'from': (new Date(json['from'])),
         'to': (new Date(json['to'])),
-        'utmPaths': json['utm_paths'] == null ? undefined : ((json['utm_paths'] as Array<any>).map(LeadSubscriptionUtmPathDtoFromJSON)),
+        'utmPaths': json['utm_paths'] == null ? undefined : ((json['utm_paths'] as Array<any>).map(ContactSubscriptionUtmPathDtoFromJSON)),
     };
 }
 
@@ -101,6 +101,6 @@ export function FunnelStatisticsQueryDtoToJSONTyped(value?: FunnelStatisticsQuer
         'without_markers': value['withoutMarkers'],
         'from': ((value['from']).toISOString()),
         'to': ((value['to']).toISOString()),
-        'utm_paths': value['utmPaths'] == null ? undefined : ((value['utmPaths'] as Array<any>).map(LeadSubscriptionUtmPathDtoToJSON)),
+        'utm_paths': value['utmPaths'] == null ? undefined : ((value['utmPaths'] as Array<any>).map(ContactSubscriptionUtmPathDtoToJSON)),
     };
 }

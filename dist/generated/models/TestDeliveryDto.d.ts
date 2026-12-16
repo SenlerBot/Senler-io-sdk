@@ -22,11 +22,11 @@ export interface TestDeliveryDto {
      */
     channelId: string;
     /**
-     * ID ,
+     * . ID , 24 . channel_id, .
      * @type {Array<string>}
      * @memberof TestDeliveryDto
      */
-    recipientLeadIds: Array<string>;
+    contactIds: Array<string>;
 }
 /**
  * Check if a given object implements the TestDeliveryDto interface.

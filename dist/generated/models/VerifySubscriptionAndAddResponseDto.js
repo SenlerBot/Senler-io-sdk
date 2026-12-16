@@ -18,12 +18,12 @@ exports.VerifySubscriptionAndAddResponseDtoFromJSON = VerifySubscriptionAndAddRe
 exports.VerifySubscriptionAndAddResponseDtoFromJSONTyped = VerifySubscriptionAndAddResponseDtoFromJSONTyped;
 exports.VerifySubscriptionAndAddResponseDtoToJSON = VerifySubscriptionAndAddResponseDtoToJSON;
 exports.VerifySubscriptionAndAddResponseDtoToJSONTyped = VerifySubscriptionAndAddResponseDtoToJSONTyped;
-const LeadResponseDto_1 = require("./LeadResponseDto");
+const ContactResponseDto_1 = require("./ContactResponseDto");
 /**
  * Check if a given object implements the VerifySubscriptionAndAddResponseDto interface.
  */
 function instanceOfVerifySubscriptionAndAddResponseDto(value) {
-    if (!('lead' in value) || value['lead'] === undefined)
+    if (!('contact' in value) || value['contact'] === undefined)
         return false;
     if (!('isNew' in value) || value['isNew'] === undefined)
         return false;
@@ -37,7 +37,7 @@ function VerifySubscriptionAndAddResponseDtoFromJSONTyped(json, ignoreDiscrimina
         return json;
     }
     return {
-        'lead': (0, LeadResponseDto_1.LeadResponseDtoFromJSON)(json['lead']),
+        'contact': (0, ContactResponseDto_1.ContactResponseDtoFromJSON)(json['contact']),
         'isNew': json['is_new'],
     };
 }
@@ -49,7 +49,7 @@ function VerifySubscriptionAndAddResponseDtoToJSONTyped(value, ignoreDiscriminat
         return value;
     }
     return {
-        'lead': (0, LeadResponseDto_1.LeadResponseDtoToJSON)(value['lead']),
+        'contact': (0, ContactResponseDto_1.ContactResponseDtoToJSON)(value['contact']),
         'is_new': value['isNew'],
     };
 }

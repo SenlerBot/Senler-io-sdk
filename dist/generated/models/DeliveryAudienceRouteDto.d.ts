@@ -16,19 +16,19 @@
  */
 export interface DeliveryAudienceRouteDto {
     /**
-     * ID , route
+     * ID
      * @type {string}
      * @memberof DeliveryAudienceRouteDto
      */
-    leadId: string;
+    contactId: string;
     /**
-     * UUID route-
+     * UUID
      * @type {string}
      * @memberof DeliveryAudienceRouteDto
      */
     channelId: string;
     /**
-     * route-
+     *
      * @type {string}
      * @memberof DeliveryAudienceRouteDto
      */

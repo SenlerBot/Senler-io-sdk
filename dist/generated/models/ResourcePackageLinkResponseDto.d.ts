@@ -68,7 +68,7 @@ export declare const ResourcePackageLinkResponseDtoSourceSectionEnum: {
     readonly Deliveries: "deliveries";
     readonly KnowledgeBase: "knowledge_base";
     readonly ProjectVariables: "project_variables";
-    readonly LeadVariables: "lead_variables";
+    readonly ContactVariables: "contact_variables";
     readonly DialogVariables: "dialog_variables";
     readonly Segments: "segments";
     readonly Landings: "landings";

@@ -23,7 +23,7 @@ const MigrationHistoryOptionEstimate_1 = require("./MigrationHistoryOptionEstima
  * Check if a given object implements the MigrationEstimateResponseDto interface.
  */
 function instanceOfMigrationEstimateResponseDto(value) {
-    if (!('leadsCount' in value) || value['leadsCount'] === undefined)
+    if (!('contactsCount' in value) || value['contactsCount'] === undefined)
         return false;
     if (!('historyOptions' in value) || value['historyOptions'] === undefined)
         return false;
@@ -37,7 +37,7 @@ function MigrationEstimateResponseDtoFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'leadsCount': json['leads_count'],
+        'contactsCount': json['contacts_count'],
         'historyOptions': (json['history_options'].map(MigrationHistoryOptionEstimate_1.MigrationHistoryOptionEstimateFromJSON)),
     };
 }
@@ -49,7 +49,7 @@ function MigrationEstimateResponseDtoToJSONTyped(value, ignoreDiscriminator = fa
         return value;
     }
     return {
-        'leads_count': value['leadsCount'],
+        'contacts_count': value['contactsCount'],
         'history_options': (value['historyOptions'].map(MigrationHistoryOptionEstimate_1.MigrationHistoryOptionEstimateToJSON)),
     };
 }

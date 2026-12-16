@@ -46,7 +46,7 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.ProcessesListAcceptLanguageEnum = exports.ProcessesListStatusEnum = exports.ProcessesListTypeEnum = exports.ProcessesGetDownloadAcceptLanguageEnum = exports.ProcessesGetByIdAcceptLanguageEnum = exports.ProcessesDeactivateAcceptLanguageEnum = exports.ImportSenlerLeadsAcceptLanguageEnum = exports.GetResultAcceptLanguageEnum = exports.GetRealtimeTokenAcceptLanguageEnum = exports.GetImportSenlerLeadsAcceptLanguageEnum = exports.ProcessesApi = void 0;
+exports.ProcessesListAcceptLanguageEnum = exports.ProcessesListStatusEnum = exports.ProcessesListTypeEnum = exports.ProcessesGetDownloadAcceptLanguageEnum = exports.ProcessesGetByIdAcceptLanguageEnum = exports.ProcessesDeactivateAcceptLanguageEnum = exports.ImportSenlerContactsAcceptLanguageEnum = exports.GetResultAcceptLanguageEnum = exports.GetRealtimeTokenAcceptLanguageEnum = exports.GetImportSenlerContactsAcceptLanguageEnum = exports.ProcessesApi = void 0;
 const runtime = __importStar(require("../runtime"));
 const index_1 = require("../models/index");
 /**
@@ -57,9 +57,9 @@ class ProcessesApi extends runtime.BaseAPI {
      * null, .
      * Senler.ru
      */
-    async getImportSenlerLeadsRaw(requestParameters, initOverrides) {
+    async getImportSenlerContactsRaw(requestParameters, initOverrides) {
         if (requestParameters['channelId'] == null) {
-            throw new runtime.RequiredError('channelId', 'Required parameter "channelId" was null or undefined when calling getImportSenlerLeads().');
+            throw new runtime.RequiredError('channelId', 'Required parameter "channelId" was null or undefined when calling getImportSenlerContacts().');
         }
         const queryParameters = {};
         const headerParameters = {};
@@ -82,7 +82,7 @@ class ProcessesApi extends runtime.BaseAPI {
             headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
         }
         const response = await this.request({
-            path: `/api/processes/import-senler-leads/{channelId}`.replace(`{${"channelId"}}`, encodeURIComponent(String(requestParameters['channelId']))),
+            path: `/api/processes/import-senler-contacts/{channelId}`.replace(`{${"channelId"}}`, encodeURIComponent(String(requestParameters['channelId']))),
             method: 'GET',
             headers: headerParameters,
             query: queryParameters,
@@ -93,8 +93,8 @@ class ProcessesApi extends runtime.BaseAPI {
      * null, .
      * Senler.ru
      */
-    async getImportSenlerLeads(requestParameters, initOverrides) {
-        const response = await this.getImportSenlerLeadsRaw(requestParameters, initOverrides);
+    async getImportSenlerContacts(requestParameters, initOverrides) {
+        const response = await this.getImportSenlerContactsRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
@@ -189,12 +189,12 @@ class ProcessesApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * leads_import_senler VK, Telegram MAX . . .
+     * contacts_import_senler VK, Telegram MAX . . .
      * Senler.ru
      */
-    async importSenlerLeadsRaw(requestParameters, initOverrides) {
+    async importSenlerContactsRaw(requestParameters, initOverrides) {
         if (requestParameters['createSenlerImportProcessDto'] == null) {
-            throw new runtime.RequiredError('createSenlerImportProcessDto', 'Required parameter "createSenlerImportProcessDto" was null or undefined when calling importSenlerLeads().');
+            throw new runtime.RequiredError('createSenlerImportProcessDto', 'Required parameter "createSenlerImportProcessDto" was null or undefined when calling importSenlerContacts().');
         }
         const queryParameters = {};
         const headerParameters = {};
@@ -211,14 +211,14 @@ class ProcessesApi extends runtime.BaseAPI {
         }
         if (this.configuration && this.configuration.accessToken) {
             // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_leads"]);
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
         }
         if (this.configuration && this.configuration.accessToken) {
             // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_leads"]);
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
         }
         const response = await this.request({
-            path: `/api/processes/import-senler-leads`,
+            path: `/api/processes/import-senler-contacts`,
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
@@ -227,15 +227,15 @@ class ProcessesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ProcessResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * leads_import_senler VK, Telegram MAX . . .
+     * contacts_import_senler VK, Telegram MAX . . .
      * Senler.ru
      */
-    async importSenlerLeads(requestParameters, initOverrides) {
-        const response = await this.importSenlerLeadsRaw(requestParameters, initOverrides);
+    async importSenlerContacts(requestParameters, initOverrides) {
+        const response = await this.importSenlerContactsRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * pending/preparing/processing completed/failed/cancelled
+     * , , . . , , .
      *
      */
     async processesDeactivateRaw(requestParameters, initOverrides) {
@@ -271,7 +271,7 @@ class ProcessesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.SuccessMessageDtoFromJSON)(jsonValue));
     }
     /**
-     * pending/preparing/processing completed/failed/cancelled
+     * , , . . , , .
      *
      */
     async processesDeactivate(requestParameters, initOverrides) {
@@ -323,7 +323,7 @@ class ProcessesApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * .
+     * ID . url . expires_in. .
      *
      */
     async processesGetDownloadRaw(requestParameters, initOverrides) {
@@ -344,11 +344,11 @@ class ProcessesApi extends runtime.BaseAPI {
         }
         if (this.configuration && this.configuration.accessToken) {
             // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_leads"]);
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
         }
         if (this.configuration && this.configuration.accessToken) {
             // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_leads"]);
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
         }
         const response = await this.request({
             path: `/api/processes/{id}/download`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
@@ -359,7 +359,7 @@ class ProcessesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ExportDownloadResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * .
+     * ID . url . expires_in. .
      *
      */
     async processesGetDownload(requestParameters, initOverrides) {
@@ -436,7 +436,7 @@ exports.ProcessesApi = ProcessesApi;
 /**
  * @export
  */
-exports.GetImportSenlerLeadsAcceptLanguageEnum = {
+exports.GetImportSenlerContactsAcceptLanguageEnum = {
     Ru: 'ru',
     En: 'en'
 };
@@ -457,7 +457,7 @@ exports.GetResultAcceptLanguageEnum = {
 /**
  * @export
  */
-exports.ImportSenlerLeadsAcceptLanguageEnum = {
+exports.ImportSenlerContactsAcceptLanguageEnum = {
     Ru: 'ru',
     En: 'en'
 };
@@ -487,11 +487,11 @@ exports.ProcessesGetDownloadAcceptLanguageEnum = {
  */
 exports.ProcessesListTypeEnum = {
     DialogsBulkOperation: 'dialogs_bulk_operation',
-    LeadsExport: 'leads_export',
-    LeadsImport: 'leads_import',
-    LeadsImportSenler: 'leads_import_senler',
-    LeadsRefresh: 'leads_refresh',
-    LeadsSegmentOperation: 'leads_segment_operation',
+    ContactsExport: 'contacts_export',
+    ContactsImport: 'contacts_import',
+    ContactsImportSenler: 'contacts_import_senler',
+    ContactsRefresh: 'contacts_refresh',
+    ContactsSegmentOperation: 'contacts_segment_operation',
     ChannelMigration: 'channel_migration',
     ChannelMigrationBackfill: 'channel_migration_backfill',
     ChannelsTreeRefresh: 'channels_tree_refresh',

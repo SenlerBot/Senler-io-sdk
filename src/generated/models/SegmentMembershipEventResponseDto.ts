@@ -36,7 +36,7 @@ export interface SegmentMembershipEventResponseDto {
      * @type {string}
      * @memberof SegmentMembershipEventResponseDto
      */
-    leadId: string;
+    contactId: string;
     /**
      *
      * @type {string}
@@ -151,7 +151,7 @@ export type SegmentMembershipEventResponseDtoReasonEnum = typeof SegmentMembersh
 export function instanceOfSegmentMembershipEventResponseDto(value: object): value is SegmentMembershipEventResponseDto {
     if (!('eventId' in value) || value['eventId'] === undefined) return false;
     if (!('segmentId' in value) || value['segmentId'] === undefined) return false;
-    if (!('leadId' in value) || value['leadId'] === undefined) return false;
+    if (!('contactId' in value) || value['contactId'] === undefined) return false;
     if (!('eventType' in value) || value['eventType'] === undefined) return false;
     if (!('source' in value) || value['source'] === undefined) return false;
     if (!('reason' in value) || value['reason'] === undefined) return false;
@@ -177,7 +177,7 @@ export function SegmentMembershipEventResponseDtoFromJSONTyped(json: any, ignore
 
         'eventId': json['event_id'],
         'segmentId': json['segment_id'],
-        'leadId': json['lead_id'],
+        'contactId': json['contact_id'],
         'eventType': json['event_type'],
         'source': json['source'],
         'reason': json['reason'],
@@ -204,7 +204,7 @@ export function SegmentMembershipEventResponseDtoToJSONTyped(value?: SegmentMemb
 
         'event_id': value['eventId'],
         'segment_id': value['segmentId'],
-        'lead_id': value['leadId'],
+        'contact_id': value['contactId'],
         'event_type': value['eventType'],
         'source': value['source'],
         'reason': value['reason'],

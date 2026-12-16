@@ -34,6 +34,12 @@ export interface AutomationMessageButtonDto {
      */
     text: string;
     /**
+     * Telegram .
+     * @type {string}
+     * @memberof AutomationMessageButtonDto
+     */
+    telegramCallbackNotice?: string;
+    /**
      * . .
      * @type {string}
      * @memberof AutomationMessageButtonDto

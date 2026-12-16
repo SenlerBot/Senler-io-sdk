@@ -22,19 +22,19 @@ export interface CreateDialogDto {
      */
     projectId: string;
     /**
-     * ID
+     * ID , 24 . channel_id, . .
      * @type {string}
      * @memberof CreateDialogDto
      */
-    leadId?: string;
+    contactId?: string;
     /**
-     * ID ( , )
+     * UUID , .
      * @type {string}
      * @memberof CreateDialogDto
      */
     channelId?: string;
     /**
-     * , -
+     * ,
      * @type {boolean}
      * @memberof CreateDialogDto
      */

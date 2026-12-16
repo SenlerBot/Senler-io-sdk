@@ -70,7 +70,7 @@ export interface McpServerProjectCredentialStatusResponseDto {
  */
 export declare const McpServerProjectCredentialStatusResponseDtoAuthModeEnum: {
     readonly Project: "project";
-    readonly Lead: "lead";
+    readonly Contact: "contact";
 };
 export type McpServerProjectCredentialStatusResponseDtoAuthModeEnum = typeof McpServerProjectCredentialStatusResponseDtoAuthModeEnum[keyof typeof McpServerProjectCredentialStatusResponseDtoAuthModeEnum];
 /**

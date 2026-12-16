@@ -209,7 +209,7 @@ export class AgentTrainingApi extends runtime.BaseAPI {
     }
 
     /**
-     *
+     * , . ID , .
      *
      */
     async getTrainingStatusRaw(requestParameters: GetTrainingStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TrainingStatusResponseDto>> {
@@ -257,7 +257,7 @@ export class AgentTrainingApi extends runtime.BaseAPI {
     }
 
     /**
-     *
+     * , . ID , .
      *
      */
     async getTrainingStatus(requestParameters: GetTrainingStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TrainingStatusResponseDto> {
@@ -266,7 +266,7 @@ export class AgentTrainingApi extends runtime.BaseAPI {
     }
 
     /**
-     *
+     * , ID . . , API 400.
      *
      */
     async trainingCancelRaw(requestParameters: TrainingCancelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
@@ -314,7 +314,7 @@ export class AgentTrainingApi extends runtime.BaseAPI {
     }
 
     /**
-     *
+     * , ID . . , API 400.
      *
      */
     async trainingCancel(requestParameters: TrainingCancelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
@@ -322,7 +322,7 @@ export class AgentTrainingApi extends runtime.BaseAPI {
     }
 
     /**
-     * preview , , .
+     * . , , .
      *
      */
     async trainingPreviewRaw(requestParameters: TrainingPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TrainingPreviewResponseDto>> {
@@ -380,7 +380,7 @@ export class AgentTrainingApi extends runtime.BaseAPI {
     }
 
     /**
-     * preview , , .
+     * . , , .
      *
      */
     async trainingPreview(requestParameters: TrainingPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TrainingPreviewResponseDto> {
@@ -389,7 +389,7 @@ export class AgentTrainingApi extends runtime.BaseAPI {
     }
 
     /**
-     *
+     * . . , .
      *
      */
     async trainingStartRaw(requestParameters: TrainingStartRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StartTrainingResponseDto>> {
@@ -447,7 +447,7 @@ export class AgentTrainingApi extends runtime.BaseAPI {
     }
 
     /**
-     *
+     * . . , .
      *
      */
     async trainingStart(requestParameters: TrainingStartRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StartTrainingResponseDto> {

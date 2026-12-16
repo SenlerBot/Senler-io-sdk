@@ -29,7 +29,7 @@ exports.CreateResourcePackageLinkDtoSourceSectionEnum = {
     Deliveries: 'deliveries',
     KnowledgeBase: 'knowledge_base',
     ProjectVariables: 'project_variables',
-    LeadVariables: 'lead_variables',
+    ContactVariables: 'contact_variables',
     DialogVariables: 'dialog_variables',
     Segments: 'segments',
     Landings: 'landings',

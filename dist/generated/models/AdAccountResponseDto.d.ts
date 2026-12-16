@@ -16,6 +16,18 @@
  */
 export interface AdAccountResponseDto {
     /**
+     * . active.
+     * @type {string}
+     * @memberof AdAccountResponseDto
+     */
+    campaignsAccess: AdAccountResponseDtoCampaignsAccessEnum;
+    /**
+     * . .
+     * @type {string}
+     * @memberof AdAccountResponseDto
+     */
+    audiencesAccess: AdAccountResponseDtoAudiencesAccessEnum;
+    /**
      * Senler
      * @type {string}
      * @memberof AdAccountResponseDto
@@ -64,6 +76,24 @@ export interface AdAccountResponseDto {
      */
     status: string;
 }
+/**
+ * @export
+ */
+export declare const AdAccountResponseDtoCampaignsAccessEnum: {
+    readonly Active: "active";
+    readonly Expired: "expired";
+    readonly Missing: "missing";
+};
+export type AdAccountResponseDtoCampaignsAccessEnum = typeof AdAccountResponseDtoCampaignsAccessEnum[keyof typeof AdAccountResponseDtoCampaignsAccessEnum];
+/**
+ * @export
+ */
+export declare const AdAccountResponseDtoAudiencesAccessEnum: {
+    readonly Active: "active";
+    readonly Expired: "expired";
+    readonly Missing: "missing";
+};
+export type AdAccountResponseDtoAudiencesAccessEnum = typeof AdAccountResponseDtoAudiencesAccessEnum[keyof typeof AdAccountResponseDtoAudiencesAccessEnum];
 /**
  * @export
  */

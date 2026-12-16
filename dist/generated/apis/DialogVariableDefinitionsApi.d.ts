@@ -71,12 +71,12 @@ export declare class DialogVariableDefinitionsApi extends runtime.BaseAPI {
      */
     dialogVariableDefinitionsDeactivate(requestParameters: DialogVariableDefinitionsDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeleteValues200Response>;
     /**
-     * .
+     * . , , .
      *
      */
     dialogVariableDefinitionsGetByIdRaw(requestParameters: DialogVariableDefinitionsGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogVariableDefinitionResponseDto>>;
     /**
-     * .
+     * . , , .
      *
      */
     dialogVariableDefinitionsGetById(requestParameters: DialogVariableDefinitionsGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogVariableDefinitionResponseDto>;

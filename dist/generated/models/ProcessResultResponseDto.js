@@ -25,11 +25,11 @@ const ProcessResponseDtoResult_1 = require("./ProcessResponseDtoResult");
  */
 exports.ProcessResultResponseDtoTypeEnum = {
     DialogsBulkOperation: 'dialogs_bulk_operation',
-    LeadsExport: 'leads_export',
-    LeadsImport: 'leads_import',
-    LeadsImportSenler: 'leads_import_senler',
-    LeadsRefresh: 'leads_refresh',
-    LeadsSegmentOperation: 'leads_segment_operation',
+    ContactsExport: 'contacts_export',
+    ContactsImport: 'contacts_import',
+    ContactsImportSenler: 'contacts_import_senler',
+    ContactsRefresh: 'contacts_refresh',
+    ContactsSegmentOperation: 'contacts_segment_operation',
     ChannelMigration: 'channel_migration',
     ChannelMigrationBackfill: 'channel_migration_backfill',
     ChannelsTreeRefresh: 'channels_tree_refresh',

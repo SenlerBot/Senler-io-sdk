@@ -47,6 +47,13 @@ import {
     LandingPublicFeaturesBlockDtoFromJSONTyped,
     LandingPublicFeaturesBlockDtoToJSON,
 } from './LandingPublicFeaturesBlockDto';
+import type { LandingPublicFormBlockDto } from './LandingPublicFormBlockDto';
+import {
+    instanceOfLandingPublicFormBlockDto,
+    LandingPublicFormBlockDtoFromJSON,
+    LandingPublicFormBlockDtoFromJSONTyped,
+    LandingPublicFormBlockDtoToJSON,
+} from './LandingPublicFormBlockDto';
 import type { LandingPublicHtmlBlockDto } from './LandingPublicHtmlBlockDto';
 import {
     instanceOfLandingPublicHtmlBlockDto,
@@ -116,7 +123,7 @@ import {
  * : . , .
  * @export
  */
-export type LandingPublicResponseDtoBlocksInner = { type: 'app' } & LandingPublicAppBlockDto | { type: 'booking' } & LandingPublicBookingBlockDto | { type: 'button' } & LandingPublicButtonBlockDto | { type: 'cover' } & LandingPublicCoverBlockDto | { type: 'features' } & LandingPublicFeaturesBlockDto | { type: 'html' } & LandingPublicHtmlBlockDto | { type: 'image' } & LandingPublicImageBlockDto | { type: 'other' } & LandingPublicOtherBlockDto | { type: 'products' } & LandingPublicProductsBlockDto | { type: 'reviews' } & LandingPublicReviewsBlockDto | { type: 'text' } & LandingPublicTextBlockDto | { type: 'timer' } & LandingPublicTimerBlockDto | { type: 'video' } & LandingPublicVideoBlockDto | { type: 'widget' } & LandingPublicWidgetBlockDto;
+export type LandingPublicResponseDtoBlocksInner = { type: 'app' } & LandingPublicAppBlockDto | { type: 'booking' } & LandingPublicBookingBlockDto | { type: 'button' } & LandingPublicButtonBlockDto | { type: 'cover' } & LandingPublicCoverBlockDto | { type: 'features' } & LandingPublicFeaturesBlockDto | { type: 'form' } & LandingPublicFormBlockDto | { type: 'html' } & LandingPublicHtmlBlockDto | { type: 'image' } & LandingPublicImageBlockDto | { type: 'other' } & LandingPublicOtherBlockDto | { type: 'products' } & LandingPublicProductsBlockDto | { type: 'reviews' } & LandingPublicReviewsBlockDto | { type: 'text' } & LandingPublicTextBlockDto | { type: 'timer' } & LandingPublicTimerBlockDto | { type: 'video' } & LandingPublicVideoBlockDto | { type: 'widget' } & LandingPublicWidgetBlockDto;
 
 export function LandingPublicResponseDtoBlocksInnerFromJSON(json: any): LandingPublicResponseDtoBlocksInner {
     return LandingPublicResponseDtoBlocksInnerFromJSONTyped(json, false);
@@ -137,6 +144,8 @@ export function LandingPublicResponseDtoBlocksInnerFromJSONTyped(json: any, igno
             return Object.assign({}, LandingPublicCoverBlockDtoFromJSONTyped(json, true), { type: 'cover' } as const);
         case 'features':
             return Object.assign({}, LandingPublicFeaturesBlockDtoFromJSONTyped(json, true), { type: 'features' } as const);
+        case 'form':
+            return Object.assign({}, LandingPublicFormBlockDtoFromJSONTyped(json, true), { type: 'form' } as const);
         case 'html':
             return Object.assign({}, LandingPublicHtmlBlockDtoFromJSONTyped(json, true), { type: 'html' } as const);
         case 'image':
@@ -179,6 +188,8 @@ export function LandingPublicResponseDtoBlocksInnerToJSONTyped(value?: LandingPu
             return Object.assign({}, LandingPublicCoverBlockDtoToJSON(value), { type: 'cover' } as const);
         case 'features':
             return Object.assign({}, LandingPublicFeaturesBlockDtoToJSON(value), { type: 'features' } as const);
+        case 'form':
+            return Object.assign({}, LandingPublicFormBlockDtoToJSON(value), { type: 'form' } as const);
         case 'html':
             return Object.assign({}, LandingPublicHtmlBlockDtoToJSON(value), { type: 'html' } as const);
         case 'image':

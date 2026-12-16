@@ -23,7 +23,8 @@ exports.DialogSearchTopMatchDtoToJSONTyped = DialogSearchTopMatchDtoToJSONTyped;
  * @export
  */
 exports.DialogSearchTopMatchDtoSenderTypeEnum = {
-    Lead: 'lead',
+    Contact: 'contact',
+    ExternalUser: 'external_user',
     User: 'user',
     Admin: 'admin',
     App: 'app',

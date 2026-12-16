@@ -18,7 +18,7 @@ exports.AppAutomationEventRoutingDtoFromJSON = AppAutomationEventRoutingDtoFromJ
 exports.AppAutomationEventRoutingDtoFromJSONTyped = AppAutomationEventRoutingDtoFromJSONTyped;
 exports.AppAutomationEventRoutingDtoToJSON = AppAutomationEventRoutingDtoToJSON;
 exports.AppAutomationEventRoutingDtoToJSONTyped = AppAutomationEventRoutingDtoToJSONTyped;
-const AppAutomationEventRoutingDtoLeadVariableValue_1 = require("./AppAutomationEventRoutingDtoLeadVariableValue");
+const AppAutomationEventRoutingDtoContactVariableValue_1 = require("./AppAutomationEventRoutingDtoContactVariableValue");
 /**
  * Check if a given object implements the AppAutomationEventRoutingDto interface.
  */
@@ -41,8 +41,8 @@ function AppAutomationEventRoutingDtoFromJSONTyped(json, ignoreDiscriminator) {
     return {
         'dialogVariableName': json['dialog_variable_name'],
         'dialogVariableValue': json['dialog_variable_value'],
-        'leadVariableName': json['lead_variable_name'] == null ? undefined : json['lead_variable_name'],
-        'leadVariableValue': json['lead_variable_value'] == null ? undefined : (0, AppAutomationEventRoutingDtoLeadVariableValue_1.AppAutomationEventRoutingDtoLeadVariableValueFromJSON)(json['lead_variable_value']),
+        'contactVariableName': json['contact_variable_name'] == null ? undefined : json['contact_variable_name'],
+        'contactVariableValue': json['contact_variable_value'] == null ? undefined : (0, AppAutomationEventRoutingDtoContactVariableValue_1.AppAutomationEventRoutingDtoContactVariableValueFromJSON)(json['contact_variable_value']),
         'createDialogIfMissing': json['create_dialog_if_missing'],
     };
 }
@@ -56,8 +56,8 @@ function AppAutomationEventRoutingDtoToJSONTyped(value, ignoreDiscriminator = fa
     return {
         'dialog_variable_name': value['dialogVariableName'],
         'dialog_variable_value': value['dialogVariableValue'],
-        'lead_variable_name': value['leadVariableName'],
-        'lead_variable_value': (0, AppAutomationEventRoutingDtoLeadVariableValue_1.AppAutomationEventRoutingDtoLeadVariableValueToJSON)(value['leadVariableValue']),
+        'contact_variable_name': value['contactVariableName'],
+        'contact_variable_value': (0, AppAutomationEventRoutingDtoContactVariableValue_1.AppAutomationEventRoutingDtoContactVariableValueToJSON)(value['contactVariableValue']),
         'create_dialog_if_missing': value['createDialogIfMissing'],
     };
 }

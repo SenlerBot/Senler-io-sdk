@@ -38,7 +38,7 @@ export interface TariffsListRequest {
 export class TariffsApi extends runtime.BaseAPI {
 
     /**
-     * . kind, purchase_type tariff_id. , kind=credits purchase_type=one_time . display_rub display_usd . price_rub price_usd , quantity 1/10000 .
+     * . kind=credits purchase_type=one_time, tariff_id. price_rub , price_usd . quantity kind.
      *
      */
     async tariffsListRaw(requestParameters: TariffsListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PublicBillingCatalogResponseDto>> {
@@ -73,7 +73,7 @@ export class TariffsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . kind, purchase_type tariff_id. , kind=credits purchase_type=one_time . display_rub display_usd . price_rub price_usd , quantity 1/10000 .
+     * . kind=credits purchase_type=one_time, tariff_id. price_rub , price_usd . quantity kind.
      *
      */
     async tariffsList(requestParameters: TariffsListRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PublicBillingCatalogResponseDto> {

@@ -50,7 +50,8 @@ export interface DialogSearchTopMatchDto {
  * @export
  */
 export const DialogSearchTopMatchDtoSenderTypeEnum = {
-    Lead: 'lead',
+    Contact: 'contact',
+    ExternalUser: 'external_user',
     User: 'user',
     Admin: 'admin',
     App: 'app',

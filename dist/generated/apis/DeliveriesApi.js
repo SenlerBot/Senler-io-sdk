@@ -46,7 +46,7 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.UpdateScheduleAcceptLanguageEnum = exports.TestRecipientVkConfirmAcceptLanguageEnum = exports.TestRecipientLinkAcceptLanguageEnum = exports.TestAcceptLanguageEnum = exports.StartAcceptLanguageEnum = exports.GetTestRecipientsAcceptLanguageEnum = exports.GetStartPreviewAcceptLanguageEnum = exports.GetAudiencePreviewAcceptLanguageEnum = exports.GetAudiencePreviewFilterSourceEnum = exports.GetAudiencePreviewChannelTypeEnum = exports.DeliveriesUpdateAcceptLanguageEnum = exports.DeliveriesListAcceptLanguageEnum = exports.DeliveriesListTabEnum = exports.DeliveriesGetByIdAcceptLanguageEnum = exports.DeliveriesDeactivateAcceptLanguageEnum = exports.DeliveriesCreateAcceptLanguageEnum = exports.DeliveriesAttachmentsUploadUrlAcceptLanguageEnum = exports.DeliveriesAttachmentsFromUrlAcceptLanguageEnum = exports.DeliveriesAttachmentsConfirmAcceptLanguageEnum = exports.DeleteScheduleAcceptLanguageEnum = exports.CopyAcceptLanguageEnum = exports.CancelAcceptLanguageEnum = exports.DeliveriesApi = void 0;
+exports.UpdateScheduleAcceptLanguageEnum = exports.TestRecipientVkConfirmAcceptLanguageEnum = exports.TestRecipientLinkAcceptLanguageEnum = exports.TestAcceptLanguageEnum = exports.StartPrepareAcceptLanguageEnum = exports.StartPreparationAcceptLanguageEnum = exports.StartAcceptLanguageEnum = exports.GetTestRecipientsAcceptLanguageEnum = exports.GetStartPreviewAcceptLanguageEnum = exports.GetAudiencePreviewAcceptLanguageEnum = exports.GetAudiencePreviewFilterSourceEnum = exports.GetAudiencePreviewChannelTypeEnum = exports.DeliveriesUpdateAcceptLanguageEnum = exports.DeliveriesListAcceptLanguageEnum = exports.DeliveriesListTabEnum = exports.DeliveriesGetByIdAcceptLanguageEnum = exports.DeliveriesDeactivateAcceptLanguageEnum = exports.DeliveriesCreateAcceptLanguageEnum = exports.DeliveriesAttachmentsUploadUrlAcceptLanguageEnum = exports.DeliveriesAttachmentsFromUrlAcceptLanguageEnum = exports.DeliveriesAttachmentsConfirmAcceptLanguageEnum = exports.DeleteScheduleAcceptLanguageEnum = exports.CopyAcceptLanguageEnum = exports.CancelAcceptLanguageEnum = exports.DeliveriesApi = void 0;
 const runtime = __importStar(require("../runtime"));
 const index_1 = require("../models/index");
 /**
@@ -54,7 +54,7 @@ const index_1 = require("../models/index");
  */
 class DeliveriesApi extends runtime.BaseAPI {
     /**
-     * .
+     * . .
      *
      */
     async cancelRaw(requestParameters, initOverrides) {
@@ -90,7 +90,7 @@ class DeliveriesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.DeliveryResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * .
+     * . .
      *
      */
     async cancel(requestParameters, initOverrides) {
@@ -149,7 +149,7 @@ class DeliveriesApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * ready .
+     * . scheduled_at ready.
      *
      */
     async deleteScheduleRaw(requestParameters, initOverrides) {
@@ -185,7 +185,7 @@ class DeliveriesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.DeliveryResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * ready .
+     * . scheduled_at ready.
      *
      */
     async deleteSchedule(requestParameters, initOverrides) {
@@ -349,7 +349,7 @@ class DeliveriesApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * . , .
+     * . id. .
      *
      */
     async deliveriesCreateRaw(requestParameters, initOverrides) {
@@ -393,7 +393,7 @@ class DeliveriesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.DeliveryResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * . , .
+     * . id. .
      *
      */
     async deliveriesCreate(requestParameters, initOverrides) {
@@ -548,7 +548,7 @@ class DeliveriesApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * , .
+     * filters. pending_segment_id segment_id segment_is_member. . , ID filters.exclude_segment_ids ( 20). . segment_is_member=false: . . , . filters id. . , .
      *
      */
     async deliveriesUpdateRaw(requestParameters, initOverrides) {
@@ -589,7 +589,7 @@ class DeliveriesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.DeliveryResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * , .
+     * filters. pending_segment_id segment_id segment_is_member. . , ID filters.exclude_segment_ids ( 20). . segment_is_member=false: . . , . filters id. . , .
      *
      */
     async deliveriesUpdate(requestParameters, initOverrides) {
@@ -597,16 +597,19 @@ class DeliveriesApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * , , . ; filter_source=query , , . , . . .
-     * preview
+     * , . . filter_source=saved. delivery_id saved_filters, exclude_segment_ids. saved_filters , , . query . . total_unique_recipients=0 . , API .
+     *
      */
     async getAudiencePreviewRaw(requestParameters, initOverrides) {
         if (requestParameters['id'] == null) {
             throw new runtime.RequiredError('id', 'Required parameter "id" was null or undefined when calling getAudiencePreview().');
         }
         const queryParameters = {};
-        if (requestParameters['leadIds'] != null) {
-            queryParameters['lead_ids'] = requestParameters['leadIds'];
+        if (requestParameters['excludeSegmentIds'] != null) {
+            queryParameters['exclude_segment_ids'] = requestParameters['excludeSegmentIds'];
+        }
+        if (requestParameters['contactIds'] != null) {
+            queryParameters['contact_ids'] = requestParameters['contactIds'];
         }
         if (requestParameters['channelIds'] != null) {
             queryParameters['channel_ids'] = requestParameters['channelIds'];
@@ -619,6 +622,15 @@ class DeliveriesApi extends runtime.BaseAPI {
         }
         if (requestParameters['segmentIsMember'] != null) {
             queryParameters['segment_is_member'] = requestParameters['segmentIsMember'];
+        }
+        if (requestParameters['pendingSegmentId'] != null) {
+            queryParameters['pending_segment_id'] = requestParameters['pendingSegmentId'];
+        }
+        if (requestParameters['utmPaths'] != null) {
+            queryParameters['utm_paths'] = requestParameters['utmPaths'];
+        }
+        if (requestParameters['utmChannelIds'] != null) {
+            queryParameters['utm_channel_ids'] = requestParameters['utmChannelIds'];
         }
         if (requestParameters['filterSource'] != null) {
             queryParameters['filter_source'] = requestParameters['filterSource'];
@@ -657,8 +669,8 @@ class DeliveriesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.DeliveryAudiencePreviewResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * , , . ; filter_source=query , , . , . . .
-     * preview
+     * , . . filter_source=saved. delivery_id saved_filters, exclude_segment_ids. saved_filters , , . query . . total_unique_recipients=0 . , API .
+     *
      */
     async getAudiencePreview(requestParameters, initOverrides) {
         const response = await this.getAudiencePreviewRaw(requestParameters, initOverrides);
@@ -666,7 +678,7 @@ class DeliveriesApi extends runtime.BaseAPI {
     }
     /**
      * , .
-     *
+     * ,
      */
     async getStartPreviewRaw(requestParameters, initOverrides) {
         if (requestParameters['id'] == null) {
@@ -702,7 +714,7 @@ class DeliveriesApi extends runtime.BaseAPI {
     }
     /**
      * , .
-     *
+     * ,
      */
     async getStartPreview(requestParameters, initOverrides) {
         const response = await this.getStartPreviewRaw(requestParameters, initOverrides);
@@ -766,8 +778,12 @@ class DeliveriesApi extends runtime.BaseAPI {
         if (requestParameters['id'] == null) {
             throw new runtime.RequiredError('id', 'Required parameter "id" was null or undefined when calling start().');
         }
+        if (requestParameters['confirmBulkOperationDto'] == null) {
+            throw new runtime.RequiredError('confirmBulkOperationDto', 'Required parameter "confirmBulkOperationDto" was null or undefined when calling start().');
+        }
         const queryParameters = {};
         const headerParameters = {};
+        headerParameters['Content-Type'] = 'application/json';
         if (requestParameters['acceptLanguage'] != null) {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
@@ -791,6 +807,7 @@ class DeliveriesApi extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
+            body: (0, index_1.ConfirmBulkOperationDtoToJSON)(requestParameters['confirmBulkOperationDto']),
         }, initOverrides);
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.StartDeliveryResponseDtoFromJSON)(jsonValue));
     }
@@ -800,6 +817,104 @@ class DeliveriesApi extends runtime.BaseAPI {
      */
     async start(requestParameters, initOverrides) {
         const response = await this.startRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+    /**
+     * prepare_id , , . .
+     *
+     */
+    async startPreparationRaw(requestParameters, initOverrides) {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError('id', 'Required parameter "id" was null or undefined when calling startPreparation().');
+        }
+        if (requestParameters['confirmBulkOperationDto'] == null) {
+            throw new runtime.RequiredError('confirmBulkOperationDto', 'Required parameter "confirmBulkOperationDto" was null or undefined when calling startPreparation().');
+        }
+        const queryParameters = {};
+        const headerParameters = {};
+        headerParameters['Content-Type'] = 'application/json';
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_deliveries"]);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_deliveries"]);
+        }
+        const response = await this.request({
+            path: `/api/deliveries/{id}/start-preparation`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: (0, index_1.ConfirmBulkOperationDtoToJSON)(requestParameters['confirmBulkOperationDto']),
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.PreparedDeliveryStartDtoFromJSON)(jsonValue));
+    }
+    /**
+     * prepare_id , , . .
+     *
+     */
+    async startPreparation(requestParameters, initOverrides) {
+        const response = await this.startPreparationRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+    /**
+     * expected_filters , ID . {} . 409 . request_id . prepare_id, , , . . . .
+     *
+     */
+    async startPrepareRaw(requestParameters, initOverrides) {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError('id', 'Required parameter "id" was null or undefined when calling startPrepare().');
+        }
+        if (requestParameters['prepareDeliveryStartDto'] == null) {
+            throw new runtime.RequiredError('prepareDeliveryStartDto', 'Required parameter "prepareDeliveryStartDto" was null or undefined when calling startPrepare().');
+        }
+        const queryParameters = {};
+        const headerParameters = {};
+        headerParameters['Content-Type'] = 'application/json';
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_deliveries"]);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_deliveries"]);
+        }
+        const response = await this.request({
+            path: `/api/deliveries/{id}/start-prepare`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: (0, index_1.PrepareDeliveryStartDtoToJSON)(requestParameters['prepareDeliveryStartDto']),
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.PreparedDeliveryStartDtoFromJSON)(jsonValue));
+    }
+    /**
+     * expected_filters , ID . {} . 409 . request_id . prepare_id, , , . . . .
+     *
+     */
+    async startPrepare(requestParameters, initOverrides) {
+        const response = await this.startPrepareRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
@@ -950,7 +1065,7 @@ class DeliveriesApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * scheduled .
+     * . UTC scheduled_at. scheduled.
      *
      */
     async updateScheduleRaw(requestParameters, initOverrides) {
@@ -991,7 +1106,7 @@ class DeliveriesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.DeliveryResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * scheduled .
+     * . UTC scheduled_at. scheduled.
      *
      */
     async updateSchedule(requestParameters, initOverrides) {
@@ -1134,6 +1249,20 @@ exports.GetTestRecipientsAcceptLanguageEnum = {
  * @export
  */
 exports.StartAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+};
+/**
+ * @export
+ */
+exports.StartPreparationAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+};
+/**
+ * @export
+ */
+exports.StartPrepareAcceptLanguageEnum = {
     Ru: 'ru',
     En: 'en'
 };

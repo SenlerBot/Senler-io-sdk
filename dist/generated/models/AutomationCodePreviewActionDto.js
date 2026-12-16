@@ -37,7 +37,7 @@ exports.AutomationCodePreviewActionDtoKindEnum = {
  */
 exports.AutomationCodePreviewActionDtoScopeEnum = {
     Process: 'process',
-    Lead: 'lead',
+    Contact: 'contact',
     Dialog: 'dialog',
     Project: 'project'
 };

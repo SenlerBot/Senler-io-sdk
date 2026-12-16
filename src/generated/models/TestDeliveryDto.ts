@@ -26,11 +26,11 @@ export interface TestDeliveryDto {
      */
     channelId: string;
     /**
-     * ID ,
+     * . ID , 24 . channel_id, .
      * @type {Array<string>}
      * @memberof TestDeliveryDto
      */
-    recipientLeadIds: Array<string>;
+    contactIds: Array<string>;
 }
 
 /**
@@ -38,7 +38,7 @@ export interface TestDeliveryDto {
  */
 export function instanceOfTestDeliveryDto(value: object): value is TestDeliveryDto {
     if (!('channelId' in value) || value['channelId'] === undefined) return false;
-    if (!('recipientLeadIds' in value) || value['recipientLeadIds'] === undefined) return false;
+    if (!('contactIds' in value) || value['contactIds'] === undefined) return false;
     return true;
 }
 
@@ -53,7 +53,7 @@ export function TestDeliveryDtoFromJSONTyped(json: any, ignoreDiscriminator: boo
     return {
 
         'channelId': json['channel_id'],
-        'recipientLeadIds': json['recipient_lead_ids'],
+        'contactIds': json['contact_ids'],
     };
 }
 
@@ -69,6 +69,6 @@ export function TestDeliveryDtoToJSONTyped(value?: TestDeliveryDto | null, ignor
     return {
 
         'channel_id': value['channelId'],
-        'recipient_lead_ids': value['recipientLeadIds'],
+        'contact_ids': value['contactIds'],
     };
 }

@@ -38,11 +38,11 @@ export interface BookingResourceInputDto {
      */
     name: string;
     /**
-     * ,
+     * . , .
      * @type {string}
      * @memberof BookingResourceInputDto
      */
-    type: string;
+    type?: string;
     /**
      *
      * @type {number}
@@ -62,7 +62,6 @@ export interface BookingResourceInputDto {
  */
 export function instanceOfBookingResourceInputDto(value: object): value is BookingResourceInputDto {
     if (!('name' in value) || value['name'] === undefined) return false;
-    if (!('type' in value) || value['type'] === undefined) return false;
     if (!('capacity' in value) || value['capacity'] === undefined) return false;
     if (!('isEnabled' in value) || value['isEnabled'] === undefined) return false;
     return true;
@@ -81,7 +80,7 @@ export function BookingResourceInputDtoFromJSONTyped(json: any, ignoreDiscrimina
         'id': json['id'] == null ? undefined : json['id'],
         'expectedRevision': json['expected_revision'] == null ? undefined : json['expected_revision'],
         'name': json['name'],
-        'type': json['type'],
+        'type': json['type'] == null ? undefined : json['type'],
         'capacity': json['capacity'],
         'isEnabled': json['is_enabled'],
     };

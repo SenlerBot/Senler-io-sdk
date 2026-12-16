@@ -64,7 +64,7 @@ export interface DialogFirstMessageDto {
      * @type {string}
      * @memberof DialogFirstMessageDto
      */
-    leadId?: string;
+    contactId?: string;
     /**
      *
      * @type {string}
@@ -114,16 +114,16 @@ export const DialogFirstMessageDtoActionTypeEnum = {
     PollVoted: 'poll_voted',
     PollClosed: 'poll_closed',
     TypingStarted: 'typing_started',
-    LeadCreated: 'lead_created',
-    LeadUpdated: 'lead_updated',
-    LeadDeleted: 'lead_deleted',
-    LeadMerged: 'lead_merged',
-    LeadSubscribed: 'lead_subscribed',
-    LeadUnsubscribed: 'lead_unsubscribed',
+    ContactCreated: 'contact_created',
+    ContactUpdated: 'contact_updated',
+    ContactDeleted: 'contact_deleted',
+    ContactMerged: 'contact_merged',
+    ContactSubscribed: 'contact_subscribed',
+    ContactUnsubscribed: 'contact_unsubscribed',
     SegmentSubscribed: 'segment_subscribed',
-    LeadBlocked: 'lead_blocked',
-    LeadUnblocked: 'lead_unblocked',
-    LeadBlacklisted: 'lead_blacklisted',
+    ContactBlocked: 'contact_blocked',
+    ContactUnblocked: 'contact_unblocked',
+    ContactBlacklisted: 'contact_blacklisted',
     DialogStarted: 'dialog_started',
     DialogMuted: 'dialog_muted',
     DialogUnmuted: 'dialog_unmuted',
@@ -186,7 +186,7 @@ export function DialogFirstMessageDtoFromJSONTyped(json: any, ignoreDiscriminato
         'content': json['content'],
         'timestamp': (new Date(json['timestamp'])),
         'sender': json['sender'] == null ? undefined : EventSenderDtoFromJSON(json['sender']),
-        'leadId': json['lead_id'] == null ? undefined : json['lead_id'],
+        'contactId': json['contact_id'] == null ? undefined : json['contact_id'],
         'actionType': json['action_type'] == null ? undefined : json['action_type'],
         'attachments': json['attachments'] == null ? undefined : ((json['attachments'] as Array<any>).map(DialogMessageAttachmentDtoFromJSON)),
         'forwarding': json['forwarding'] == null ? undefined : EventMessageForwardingDtoFromJSON(json['forwarding']),
@@ -207,7 +207,7 @@ export function DialogFirstMessageDtoToJSONTyped(value?: DialogFirstMessageDto |
         'content': value['content'],
         'timestamp': ((value['timestamp']).toISOString()),
         'sender': EventSenderDtoToJSON(value['sender']),
-        'lead_id': value['leadId'],
+        'contact_id': value['contactId'],
         'action_type': value['actionType'],
         'attachments': value['attachments'] == null ? undefined : ((value['attachments'] as Array<any>).map(DialogMessageAttachmentDtoToJSON)),
         'forwarding': EventMessageForwardingDtoToJSON(value['forwarding']),

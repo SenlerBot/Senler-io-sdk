@@ -40,6 +40,20 @@ import {
     ChannelsTreeRefreshProcessResultDtoFromJSONTyped,
     ChannelsTreeRefreshProcessResultDtoToJSON,
 } from './ChannelsTreeRefreshProcessResultDto';
+import type { ContactsRefreshProcessResultDto } from './ContactsRefreshProcessResultDto';
+import {
+    instanceOfContactsRefreshProcessResultDto,
+    ContactsRefreshProcessResultDtoFromJSON,
+    ContactsRefreshProcessResultDtoFromJSONTyped,
+    ContactsRefreshProcessResultDtoToJSON,
+} from './ContactsRefreshProcessResultDto';
+import type { ContactsSegmentOperationProcessResultDto } from './ContactsSegmentOperationProcessResultDto';
+import {
+    instanceOfContactsSegmentOperationProcessResultDto,
+    ContactsSegmentOperationProcessResultDtoFromJSON,
+    ContactsSegmentOperationProcessResultDtoFromJSONTyped,
+    ContactsSegmentOperationProcessResultDtoToJSON,
+} from './ContactsSegmentOperationProcessResultDto';
 import type { DeliverySendProcessResultDto } from './DeliverySendProcessResultDto';
 import {
     instanceOfDeliverySendProcessResultDto,
@@ -68,20 +82,6 @@ import {
     ImportProcessResultDtoFromJSONTyped,
     ImportProcessResultDtoToJSON,
 } from './ImportProcessResultDto';
-import type { LeadsRefreshProcessResultDto } from './LeadsRefreshProcessResultDto';
-import {
-    instanceOfLeadsRefreshProcessResultDto,
-    LeadsRefreshProcessResultDtoFromJSON,
-    LeadsRefreshProcessResultDtoFromJSONTyped,
-    LeadsRefreshProcessResultDtoToJSON,
-} from './LeadsRefreshProcessResultDto';
-import type { LeadsSegmentOperationProcessResultDto } from './LeadsSegmentOperationProcessResultDto';
-import {
-    instanceOfLeadsSegmentOperationProcessResultDto,
-    LeadsSegmentOperationProcessResultDtoFromJSON,
-    LeadsSegmentOperationProcessResultDtoFromJSONTyped,
-    LeadsSegmentOperationProcessResultDtoToJSON,
-} from './LeadsSegmentOperationProcessResultDto';
 import type { ResourcePackageImportProcessResultDto } from './ResourcePackageImportProcessResultDto';
 import {
     instanceOfResourcePackageImportProcessResultDto,
@@ -95,7 +95,7 @@ import {
  *
  * @export
  */
-export type ProcessResponseDtoResult = ChannelMigrationProcessResultDto | ChannelSpacesRefreshProcessResultDto | ChannelWebhooksRefreshProcessResultDto | ChannelsTreeRefreshProcessResultDto | DeliverySendProcessResultDto | DialogBulkProcessResultDto | ExportProcessResultDto | ImportProcessResultDto | LeadsRefreshProcessResultDto | LeadsSegmentOperationProcessResultDto | ResourcePackageImportProcessResultDto;
+export type ProcessResponseDtoResult = ChannelMigrationProcessResultDto | ChannelSpacesRefreshProcessResultDto | ChannelWebhooksRefreshProcessResultDto | ChannelsTreeRefreshProcessResultDto | ContactsRefreshProcessResultDto | ContactsSegmentOperationProcessResultDto | DeliverySendProcessResultDto | DialogBulkProcessResultDto | ExportProcessResultDto | ImportProcessResultDto | ResourcePackageImportProcessResultDto;
 
 export function ProcessResponseDtoResultFromJSON(json: any): ProcessResponseDtoResult {
     return ProcessResponseDtoResultFromJSONTyped(json, false);
@@ -117,6 +117,12 @@ export function ProcessResponseDtoResultFromJSONTyped(json: any, ignoreDiscrimin
     if (instanceOfChannelsTreeRefreshProcessResultDto(json)) {
         return ChannelsTreeRefreshProcessResultDtoFromJSONTyped(json, true);
     }
+    if (instanceOfContactsRefreshProcessResultDto(json)) {
+        return ContactsRefreshProcessResultDtoFromJSONTyped(json, true);
+    }
+    if (instanceOfContactsSegmentOperationProcessResultDto(json)) {
+        return ContactsSegmentOperationProcessResultDtoFromJSONTyped(json, true);
+    }
     if (instanceOfDeliverySendProcessResultDto(json)) {
         return DeliverySendProcessResultDtoFromJSONTyped(json, true);
     }
@@ -128,12 +134,6 @@ export function ProcessResponseDtoResultFromJSONTyped(json: any, ignoreDiscrimin
     }
     if (instanceOfImportProcessResultDto(json)) {
         return ImportProcessResultDtoFromJSONTyped(json, true);
-    }
-    if (instanceOfLeadsRefreshProcessResultDto(json)) {
-        return LeadsRefreshProcessResultDtoFromJSONTyped(json, true);
-    }
-    if (instanceOfLeadsSegmentOperationProcessResultDto(json)) {
-        return LeadsSegmentOperationProcessResultDtoFromJSONTyped(json, true);
     }
     if (instanceOfResourcePackageImportProcessResultDto(json)) {
         return ResourcePackageImportProcessResultDtoFromJSONTyped(json, true);
@@ -163,6 +163,12 @@ export function ProcessResponseDtoResultToJSONTyped(value?: ProcessResponseDtoRe
     if (instanceOfChannelsTreeRefreshProcessResultDto(value)) {
         return ChannelsTreeRefreshProcessResultDtoToJSON(value as ChannelsTreeRefreshProcessResultDto);
     }
+    if (instanceOfContactsRefreshProcessResultDto(value)) {
+        return ContactsRefreshProcessResultDtoToJSON(value as ContactsRefreshProcessResultDto);
+    }
+    if (instanceOfContactsSegmentOperationProcessResultDto(value)) {
+        return ContactsSegmentOperationProcessResultDtoToJSON(value as ContactsSegmentOperationProcessResultDto);
+    }
     if (instanceOfDeliverySendProcessResultDto(value)) {
         return DeliverySendProcessResultDtoToJSON(value as DeliverySendProcessResultDto);
     }
@@ -174,12 +180,6 @@ export function ProcessResponseDtoResultToJSONTyped(value?: ProcessResponseDtoRe
     }
     if (instanceOfImportProcessResultDto(value)) {
         return ImportProcessResultDtoToJSON(value as ImportProcessResultDto);
-    }
-    if (instanceOfLeadsRefreshProcessResultDto(value)) {
-        return LeadsRefreshProcessResultDtoToJSON(value as LeadsRefreshProcessResultDto);
-    }
-    if (instanceOfLeadsSegmentOperationProcessResultDto(value)) {
-        return LeadsSegmentOperationProcessResultDtoToJSON(value as LeadsSegmentOperationProcessResultDto);
     }
     if (instanceOfResourcePackageImportProcessResultDto(value)) {
         return ResourcePackageImportProcessResultDtoToJSON(value as ResourcePackageImportProcessResultDto);

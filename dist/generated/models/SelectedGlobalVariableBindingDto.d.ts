@@ -16,7 +16,7 @@
  */
 export interface SelectedGlobalVariableBindingDto {
     /**
-     * : project, lead, dialog.
+     * : project, contact, dialog.
      * @type {string}
      * @memberof SelectedGlobalVariableBindingDto
      */
@@ -33,7 +33,7 @@ export interface SelectedGlobalVariableBindingDto {
  */
 export declare const SelectedGlobalVariableBindingDtoScopeEnum: {
     readonly Project: "project";
-    readonly Lead: "lead";
+    readonly Contact: "contact";
     readonly Dialog: "dialog";
 };
 export type SelectedGlobalVariableBindingDtoScopeEnum = typeof SelectedGlobalVariableBindingDtoScopeEnum[keyof typeof SelectedGlobalVariableBindingDtoScopeEnum];

@@ -44,13 +44,13 @@ export interface ChannelAccessDto {
      * @type {boolean}
      * @memberof ChannelAccessDto
      */
-    canViewLeads: boolean;
+    canViewContacts: boolean;
     /**
      *
      * @type {boolean}
      * @memberof ChannelAccessDto
      */
-    canManageLeads: boolean;
+    canManageContacts: boolean;
     /**
      * spaces
      * @type {boolean}

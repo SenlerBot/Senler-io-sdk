@@ -73,7 +73,7 @@ export declare const FunnelConditionDtoKindEnum: {
     readonly Delivery: "delivery";
     readonly Channel: "channel";
     readonly Platform: "platform";
-    readonly LeadSource: "lead_source";
+    readonly ContactSource: "contact_source";
     readonly CreatedAt: "created_at";
     readonly UpdatedAt: "updated_at";
     readonly HasEmail: "has_email";

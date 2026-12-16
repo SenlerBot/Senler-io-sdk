@@ -46,7 +46,7 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.VersionsStepsSubscriptionLinksAcceptLanguageEnum = exports.VersionsStepsSetDefaultAgentAcceptLanguageEnum = exports.VersionsStepsSelectRecipientAcceptLanguageEnum = exports.VersionsStepsFillVariablesAcceptLanguageEnum = exports.VersionsStepsCustomInstructionAcceptLanguageEnum = exports.VersionsStepsConfigureConsentsAcceptLanguageEnum = exports.VersionsStepsAssignAgentToDialogAcceptLanguageEnum = exports.UpdateVersionsStepsSubscriptionLinksAcceptLanguageEnum = exports.UpdateVersionsStepsSetDefaultAgentAcceptLanguageEnum = exports.UpdateVersionsStepsSelectRecipientAcceptLanguageEnum = exports.UpdateVersionsStepsReorderAcceptLanguageEnum = exports.UpdateVersionsStepsFillVariablesAcceptLanguageEnum = exports.UpdateVersionsStepsCustomInstructionAcceptLanguageEnum = exports.UpdateVersionsStepsConfigureConsentsAcceptLanguageEnum = exports.UpdateVersionsStepsAssignAgentToDialogAcceptLanguageEnum = exports.GetVersionsStepsAcceptLanguageEnum = exports.DeleteVersionsStepsAcceptLanguageEnum = exports.AppVersionStepsApi = void 0;
+exports.VersionsStepsSubscriptionLinksAcceptLanguageEnum = exports.VersionsStepsSetDefaultAgentAcceptLanguageEnum = exports.VersionsStepsSelectRecipientAcceptLanguageEnum = exports.VersionsStepsFillVariablesAcceptLanguageEnum = exports.VersionsStepsCustomInstructionAcceptLanguageEnum = exports.VersionsStepsCreateFromTemplateAcceptLanguageEnum = exports.VersionsStepsConfigureConsentsAcceptLanguageEnum = exports.VersionsStepsAssignAgentToDialogAcceptLanguageEnum = exports.UpdateVersionsStepsSubscriptionLinksAcceptLanguageEnum = exports.UpdateVersionsStepsSetDefaultAgentAcceptLanguageEnum = exports.UpdateVersionsStepsSelectRecipientAcceptLanguageEnum = exports.UpdateVersionsStepsReorderAcceptLanguageEnum = exports.UpdateVersionsStepsFillVariablesAcceptLanguageEnum = exports.UpdateVersionsStepsCustomInstructionAcceptLanguageEnum = exports.UpdateVersionsStepsCreateFromTemplateAcceptLanguageEnum = exports.UpdateVersionsStepsConfigureConsentsAcceptLanguageEnum = exports.UpdateVersionsStepsAssignAgentToDialogAcceptLanguageEnum = exports.GetVersionsStepsAcceptLanguageEnum = exports.DeleteVersionsStepsAcceptLanguageEnum = exports.AppVersionStepsApi = void 0;
 const runtime = __importStar(require("../runtime"));
 const index_1 = require("../models/index");
 /**
@@ -214,6 +214,50 @@ class AppVersionStepsApi extends runtime.BaseAPI {
      */
     async updateVersionsStepsConfigureConsents(requestParameters, initOverrides) {
         const response = await this.updateVersionsStepsConfigureConsentsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+    /**
+     * .
+     *
+     */
+    async updateVersionsStepsCreateFromTemplateRaw(requestParameters, initOverrides) {
+        if (requestParameters['appId'] == null) {
+            throw new runtime.RequiredError('appId', 'Required parameter "appId" was null or undefined when calling updateVersionsStepsCreateFromTemplate().');
+        }
+        if (requestParameters['versionId'] == null) {
+            throw new runtime.RequiredError('versionId', 'Required parameter "versionId" was null or undefined when calling updateVersionsStepsCreateFromTemplate().');
+        }
+        if (requestParameters['stepId'] == null) {
+            throw new runtime.RequiredError('stepId', 'Required parameter "stepId" was null or undefined when calling updateVersionsStepsCreateFromTemplate().');
+        }
+        if (requestParameters['updateTemplateStepDto'] == null) {
+            throw new runtime.RequiredError('updateTemplateStepDto', 'Required parameter "updateTemplateStepDto" was null or undefined when calling updateVersionsStepsCreateFromTemplate().');
+        }
+        const queryParameters = {};
+        const headerParameters = {};
+        headerParameters['Content-Type'] = 'application/json';
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
+        }
+        const response = await this.request({
+            path: `/api/apps/{appId}/versions/{versionId}/steps/{stepId}/create-from-template`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"versionId"}}`, encodeURIComponent(String(requestParameters['versionId']))).replace(`{${"stepId"}}`, encodeURIComponent(String(requestParameters['stepId']))),
+            method: 'PATCH',
+            headers: headerParameters,
+            query: queryParameters,
+            body: (0, index_1.UpdateTemplateStepDtoToJSON)(requestParameters['updateTemplateStepDto']),
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AppVersionStepResponseDtoFromJSON)(jsonValue));
+    }
+    /**
+     * .
+     *
+     */
+    async updateVersionsStepsCreateFromTemplate(requestParameters, initOverrides) {
+        const response = await this.updateVersionsStepsCreateFromTemplateRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
@@ -561,6 +605,47 @@ class AppVersionStepsApi extends runtime.BaseAPI {
     }
     /**
      * .
+     *
+     */
+    async versionsStepsCreateFromTemplateRaw(requestParameters, initOverrides) {
+        if (requestParameters['appId'] == null) {
+            throw new runtime.RequiredError('appId', 'Required parameter "appId" was null or undefined when calling versionsStepsCreateFromTemplate().');
+        }
+        if (requestParameters['versionId'] == null) {
+            throw new runtime.RequiredError('versionId', 'Required parameter "versionId" was null or undefined when calling versionsStepsCreateFromTemplate().');
+        }
+        if (requestParameters['createTemplateStepDto'] == null) {
+            throw new runtime.RequiredError('createTemplateStepDto', 'Required parameter "createTemplateStepDto" was null or undefined when calling versionsStepsCreateFromTemplate().');
+        }
+        const queryParameters = {};
+        const headerParameters = {};
+        headerParameters['Content-Type'] = 'application/json';
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
+        }
+        const response = await this.request({
+            path: `/api/apps/{appId}/versions/{versionId}/steps/create-from-template`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"versionId"}}`, encodeURIComponent(String(requestParameters['versionId']))),
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: (0, index_1.CreateTemplateStepDtoToJSON)(requestParameters['createTemplateStepDto']),
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AppVersionStepResponseDtoFromJSON)(jsonValue));
+    }
+    /**
+     * .
+     *
+     */
+    async versionsStepsCreateFromTemplate(requestParameters, initOverrides) {
+        const response = await this.versionsStepsCreateFromTemplateRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+    /**
+     * .
      * custom_instruction
      */
     async versionsStepsCustomInstructionRaw(requestParameters, initOverrides) {
@@ -601,8 +686,8 @@ class AppVersionStepsApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * .
-     * fill_variables
+     * , .
+     *
      */
     async versionsStepsFillVariablesRaw(requestParameters, initOverrides) {
         if (requestParameters['appId'] == null) {
@@ -634,8 +719,8 @@ class AppVersionStepsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AppVersionStepResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * .
-     * fill_variables
+     * , .
+     *
      */
     async versionsStepsFillVariables(requestParameters, initOverrides) {
         const response = await this.versionsStepsFillVariablesRaw(requestParameters, initOverrides);
@@ -797,6 +882,13 @@ exports.UpdateVersionsStepsConfigureConsentsAcceptLanguageEnum = {
 /**
  * @export
  */
+exports.UpdateVersionsStepsCreateFromTemplateAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+};
+/**
+ * @export
+ */
 exports.UpdateVersionsStepsCustomInstructionAcceptLanguageEnum = {
     Ru: 'ru',
     En: 'en'
@@ -847,6 +939,13 @@ exports.VersionsStepsAssignAgentToDialogAcceptLanguageEnum = {
  * @export
  */
 exports.VersionsStepsConfigureConsentsAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+};
+/**
+ * @export
+ */
+exports.VersionsStepsCreateFromTemplateAcceptLanguageEnum = {
     Ru: 'ru',
     En: 'en'
 };

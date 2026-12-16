@@ -42,7 +42,7 @@ exports.AppFunnelMetricDtoTimeModesEnum = {
 exports.AppFunnelMetricDtoIdentityEnum = {
     None: 'none',
     ExternalId: 'external_id',
-    LeadId: 'lead_id'
+    ContactId: 'contact_id'
 };
 /**
  * Check if a given object implements the AppFunnelMetricDto interface.

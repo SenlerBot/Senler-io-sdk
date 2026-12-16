@@ -100,7 +100,7 @@ export interface ServerTemplateResponseDto {
      * @type {boolean}
      * @memberof ServerTemplateResponseDto
      */
-    supportsLeadAuth: boolean;
+    supportsContactAuth: boolean;
     /**
      *
      * @type {boolean}
@@ -218,7 +218,7 @@ export function instanceOfServerTemplateResponseDto(value: object): value is Ser
     if (!('name' in value) || value['name'] === undefined) return false;
     if (!('requiresCustomUrl' in value) || value['requiresCustomUrl'] === undefined) return false;
     if (!('supportsProjectAuth' in value) || value['supportsProjectAuth'] === undefined) return false;
-    if (!('supportsLeadAuth' in value) || value['supportsLeadAuth'] === undefined) return false;
+    if (!('supportsContactAuth' in value) || value['supportsContactAuth'] === undefined) return false;
     if (!('supportsManualToken' in value) || value['supportsManualToken'] === undefined) return false;
     if (!('supportsOauth' in value) || value['supportsOauth'] === undefined) return false;
     if (!('supportsNoAuth' in value) || value['supportsNoAuth'] === undefined) return false;
@@ -252,7 +252,7 @@ export function ServerTemplateResponseDtoFromJSONTyped(json: any, ignoreDiscrimi
         'baseUrl': json['base_url'] == null ? undefined : json['base_url'],
         'requiresCustomUrl': json['requires_custom_url'],
         'supportsProjectAuth': json['supports_project_auth'],
-        'supportsLeadAuth': json['supports_lead_auth'],
+        'supportsContactAuth': json['supports_contact_auth'],
         'supportsManualToken': json['supports_manual_token'],
         'supportsOauth': json['supports_oauth'],
         'supportsNoAuth': json['supports_no_auth'],
@@ -292,7 +292,7 @@ export function ServerTemplateResponseDtoToJSONTyped(value?: ServerTemplateRespo
         'base_url': value['baseUrl'],
         'requires_custom_url': value['requiresCustomUrl'],
         'supports_project_auth': value['supportsProjectAuth'],
-        'supports_lead_auth': value['supportsLeadAuth'],
+        'supports_contact_auth': value['supportsContactAuth'],
         'supports_manual_token': value['supportsManualToken'],
         'supports_oauth': value['supportsOauth'],
         'supports_no_auth': value['supportsNoAuth'],

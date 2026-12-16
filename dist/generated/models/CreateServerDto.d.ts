@@ -22,19 +22,19 @@ export interface CreateServerDto {
      * @type {string}
      * @memberof CreateServerDto
      */
-    leadAuthHeaderName?: string;
+    contactAuthHeaderName?: string;
     /**
      * JWT, Bearer;
      * @type {string}
      * @memberof CreateServerDto
      */
-    leadAuthHeaderPrefix?: string;
+    contactAuthHeaderPrefix?: string;
     /**
      *
      * @type {boolean}
      * @memberof CreateServerDto
      */
-    leadAuthRequireVerified?: boolean;
+    contactAuthRequireVerified?: boolean;
     /**
      * MCP
      * @type {string}
@@ -118,7 +118,7 @@ export declare const CreateServerDtoCustomAuthModeEnum: {
     readonly AccessToken: "access_token";
     readonly CustomHeaders: "custom_headers";
     readonly McpOauth: "mcp_oauth";
-    readonly LeadJwt: "lead_jwt";
+    readonly ContactJwt: "contact_jwt";
 };
 export type CreateServerDtoCustomAuthModeEnum = typeof CreateServerDtoCustomAuthModeEnum[keyof typeof CreateServerDtoCustomAuthModeEnum];
 /**
@@ -126,7 +126,7 @@ export type CreateServerDtoCustomAuthModeEnum = typeof CreateServerDtoCustomAuth
  */
 export declare const CreateServerDtoAuthModeEnum: {
     readonly Project: "project";
-    readonly Lead: "lead";
+    readonly Contact: "contact";
 };
 export type CreateServerDtoAuthModeEnum = typeof CreateServerDtoAuthModeEnum[keyof typeof CreateServerDtoAuthModeEnum];
 /**

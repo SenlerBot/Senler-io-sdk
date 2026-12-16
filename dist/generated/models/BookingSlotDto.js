@@ -18,6 +18,7 @@ exports.BookingSlotDtoFromJSON = BookingSlotDtoFromJSON;
 exports.BookingSlotDtoFromJSONTyped = BookingSlotDtoFromJSONTyped;
 exports.BookingSlotDtoToJSON = BookingSlotDtoToJSON;
 exports.BookingSlotDtoToJSONTyped = BookingSlotDtoToJSONTyped;
+const BookingSlotPriceDto_1 = require("./BookingSlotPriceDto");
 /**
  * Check if a given object implements the BookingSlotDto interface.
  */
@@ -38,6 +39,8 @@ function BookingSlotDtoFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
+        'visitPrices': json['visit_prices'] == null ? undefined : (json['visit_prices'].map(BookingSlotPriceDto_1.BookingSlotPriceDtoFromJSON)),
+        'specialistIds': json['specialist_ids'] == null ? undefined : json['specialist_ids'],
         'specialistId': json['specialist_id'],
         'startsAt': (new Date(json['starts_at'])),
         'endsAt': (new Date(json['ends_at'])),
@@ -51,6 +54,8 @@ function BookingSlotDtoToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
+        'visit_prices': value['visitPrices'] == null ? undefined : (value['visitPrices'].map(BookingSlotPriceDto_1.BookingSlotPriceDtoToJSON)),
+        'specialist_ids': value['specialistIds'],
         'specialist_id': value['specialistId'],
         'starts_at': ((value['startsAt']).toISOString()),
         'ends_at': ((value['endsAt']).toISOString()),

@@ -13,11 +13,19 @@
  * Do not edit the class manually.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.AutomationBookingInputsDtoVariableValueSourceEnum = void 0;
 exports.instanceOfAutomationBookingInputsDto = instanceOfAutomationBookingInputsDto;
 exports.AutomationBookingInputsDtoFromJSON = AutomationBookingInputsDtoFromJSON;
 exports.AutomationBookingInputsDtoFromJSONTyped = AutomationBookingInputsDtoFromJSONTyped;
 exports.AutomationBookingInputsDtoToJSON = AutomationBookingInputsDtoToJSON;
 exports.AutomationBookingInputsDtoToJSONTyped = AutomationBookingInputsDtoToJSONTyped;
+/**
+ * @export
+ */
+exports.AutomationBookingInputsDtoVariableValueSourceEnum = {
+    Text: 'text',
+    CurrentRunId: 'current_run_id'
+};
 /**
  * Check if a given object implements the AutomationBookingInputsDto interface.
  */
@@ -32,6 +40,9 @@ function AutomationBookingInputsDtoFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
+        'variableName': json['variable_name'] == null ? undefined : json['variable_name'],
+        'variableValueSource': json['variable_value_source'] == null ? undefined : json['variable_value_source'],
+        'variableValue': json['variable_value'] == null ? undefined : json['variable_value'],
         'waitlistConsentStartsAt': json['waitlist_consent_starts_at'] == null ? undefined : json['waitlist_consent_starts_at'],
         'serviceId': json['service_id'] == null ? undefined : json['service_id'],
         'specialistId': json['specialist_id'] == null ? undefined : json['specialist_id'],
@@ -41,7 +52,8 @@ function AutomationBookingInputsDtoFromJSONTyped(json, ignoreDiscriminator) {
         'startsAt': json['starts_at'] == null ? undefined : json['starts_at'],
         'dateFrom': json['date_from'] == null ? undefined : json['date_from'],
         'dateTo': json['date_to'] == null ? undefined : json['date_to'],
-        'leadId': json['lead_id'] == null ? undefined : json['lead_id'],
+        'contactId': json['contact_id'] == null ? undefined : json['contact_id'],
+        'channelId': json['channel_id'] == null ? undefined : json['channel_id'],
         'clientName': json['client_name'] == null ? undefined : json['client_name'],
         'clientPhone': json['client_phone'] == null ? undefined : json['client_phone'],
         'clientEmail': json['client_email'] == null ? undefined : json['client_email'],
@@ -58,6 +70,9 @@ function AutomationBookingInputsDtoToJSONTyped(value, ignoreDiscriminator = fals
         return value;
     }
     return {
+        'variable_name': value['variableName'],
+        'variable_value_source': value['variableValueSource'],
+        'variable_value': value['variableValue'],
         'waitlist_consent_starts_at': value['waitlistConsentStartsAt'],
         'service_id': value['serviceId'],
         'specialist_id': value['specialistId'],
@@ -67,7 +82,8 @@ function AutomationBookingInputsDtoToJSONTyped(value, ignoreDiscriminator = fals
         'starts_at': value['startsAt'],
         'date_from': value['dateFrom'],
         'date_to': value['dateTo'],
-        'lead_id': value['leadId'],
+        'contact_id': value['contactId'],
+        'channel_id': value['channelId'],
         'client_name': value['clientName'],
         'client_phone': value['clientPhone'],
         'client_email': value['clientEmail'],

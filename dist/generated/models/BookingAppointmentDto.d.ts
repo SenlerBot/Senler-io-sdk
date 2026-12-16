@@ -10,6 +10,7 @@
  * Do not edit the class manually.
  */
 import type { BookingReminderDto } from './BookingReminderDto';
+import type { BookingPriceBreakdownDto } from './BookingPriceBreakdownDto';
 import type { BookingSessionDto } from './BookingSessionDto';
 import type { BookingSourceType } from './BookingSourceType';
 import type { BookingAppointmentStatus } from './BookingAppointmentStatus';
@@ -31,6 +32,12 @@ export interface BookingAppointmentDto {
      * @memberof BookingAppointmentDto
      */
     revision: number;
+    /**
+     *
+     * @type {BookingPriceBreakdownDto}
+     * @memberof BookingAppointmentDto
+     */
+    priceBreakdown?: BookingPriceBreakdownDto;
     /**
      *
      * @type {boolean}
@@ -68,11 +75,17 @@ export interface BookingAppointmentDto {
      */
     session: BookingSessionDto;
     /**
-     * ID
+     * .
      * @type {string}
      * @memberof BookingAppointmentDto
      */
-    leadId: string | null;
+    contactId: string | null;
+    /**
+     * source channel id.
+     * @type {string}
+     * @memberof BookingAppointmentDto
+     */
+    sourceChannelId: string | null;
     /**
      *
      * @type {string}

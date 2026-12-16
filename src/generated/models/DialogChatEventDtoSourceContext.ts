@@ -124,20 +124,20 @@ import {
     EventSourceWhatsAppChatContextDtoFromJSONTyped,
     EventSourceWhatsAppChatContextDtoToJSON,
 } from './EventSourceWhatsAppChatContextDto';
-import type { EventSourceWidgetLeadContextDto } from './EventSourceWidgetLeadContextDto';
+import type { EventSourceWidgetContactContextDto } from './EventSourceWidgetContactContextDto';
 import {
-    instanceOfEventSourceWidgetLeadContextDto,
-    EventSourceWidgetLeadContextDtoFromJSON,
-    EventSourceWidgetLeadContextDtoFromJSONTyped,
-    EventSourceWidgetLeadContextDtoToJSON,
-} from './EventSourceWidgetLeadContextDto';
+    instanceOfEventSourceWidgetContactContextDto,
+    EventSourceWidgetContactContextDtoFromJSON,
+    EventSourceWidgetContactContextDtoFromJSONTyped,
+    EventSourceWidgetContactContextDtoToJSON,
+} from './EventSourceWidgetContactContextDto';
 
 /**
  * @type DialogChatEventDtoSourceContext
  * kind data_*
  * @export
  */
-export type DialogChatEventDtoSourceContext = { kind: 'avito_chat' } & EventSourceAvitoChatContextDto | { kind: 'discord_channel' } & EventSourceDiscordChannelContextDto | { kind: 'discord_dm' } & EventSourceDiscordDmContextDto | { kind: 'discord_thread' } & EventSourceDiscordThreadContextDto | { kind: 'email_thread' } & EventSourceEmailThreadContextDto | { kind: 'facebook_dm' } & EventSourceFacebookDmContextDto | { kind: 'inst_dm' } & EventSourceInstDmContextDto | { kind: 'max_channel' } & EventSourceMaxChannelContextDto | { kind: 'max_chat' } & EventSourceMaxChatContextDto | { kind: 'max_dialog' } & EventSourceMaxDialogContextDto | { kind: 'streamvi_broadcast' } & EventSourceStreamviBroadcastContextDto | { kind: 'telegram_chat' } & EventSourceTelegramChatContextDto | { kind: 'telegram_topic' } & EventSourceTelegramTopicContextDto | { kind: 'vk_peer' } & EventSourceVkPeerContextDto | { kind: 'vk_wall_post_comment' } & EventSourceVkWallPostCommentContextDto | { kind: 'whatsapp_chat' } & EventSourceWhatsAppChatContextDto | { kind: 'widget_lead' } & EventSourceWidgetLeadContextDto;
+export type DialogChatEventDtoSourceContext = { kind: 'avito_chat' } & EventSourceAvitoChatContextDto | { kind: 'discord_channel' } & EventSourceDiscordChannelContextDto | { kind: 'discord_dm' } & EventSourceDiscordDmContextDto | { kind: 'discord_thread' } & EventSourceDiscordThreadContextDto | { kind: 'email_thread' } & EventSourceEmailThreadContextDto | { kind: 'facebook_dm' } & EventSourceFacebookDmContextDto | { kind: 'inst_dm' } & EventSourceInstDmContextDto | { kind: 'max_channel' } & EventSourceMaxChannelContextDto | { kind: 'max_chat' } & EventSourceMaxChatContextDto | { kind: 'max_dialog' } & EventSourceMaxDialogContextDto | { kind: 'streamvi_broadcast' } & EventSourceStreamviBroadcastContextDto | { kind: 'telegram_chat' } & EventSourceTelegramChatContextDto | { kind: 'telegram_topic' } & EventSourceTelegramTopicContextDto | { kind: 'vk_peer' } & EventSourceVkPeerContextDto | { kind: 'vk_wall_post_comment' } & EventSourceVkWallPostCommentContextDto | { kind: 'whatsapp_chat' } & EventSourceWhatsAppChatContextDto | { kind: 'widget_contact' } & EventSourceWidgetContactContextDto;
 
 export function DialogChatEventDtoSourceContextFromJSON(json: any): DialogChatEventDtoSourceContext {
     return DialogChatEventDtoSourceContextFromJSONTyped(json, false);
@@ -180,8 +180,8 @@ export function DialogChatEventDtoSourceContextFromJSONTyped(json: any, ignoreDi
             return Object.assign({}, EventSourceVkWallPostCommentContextDtoFromJSONTyped(json, true), { kind: 'vk_wall_post_comment' } as const);
         case 'whatsapp_chat':
             return Object.assign({}, EventSourceWhatsAppChatContextDtoFromJSONTyped(json, true), { kind: 'whatsapp_chat' } as const);
-        case 'widget_lead':
-            return Object.assign({}, EventSourceWidgetLeadContextDtoFromJSONTyped(json, true), { kind: 'widget_lead' } as const);
+        case 'widget_contact':
+            return Object.assign({}, EventSourceWidgetContactContextDtoFromJSONTyped(json, true), { kind: 'widget_contact' } as const);
         default:
             throw new Error(`No variant of DialogChatEventDtoSourceContext exists with 'kind=${json['kind']}'`);
     }
@@ -228,8 +228,8 @@ export function DialogChatEventDtoSourceContextToJSONTyped(value?: DialogChatEve
             return Object.assign({}, EventSourceVkWallPostCommentContextDtoToJSON(value), { kind: 'vk_wall_post_comment' } as const);
         case 'whatsapp_chat':
             return Object.assign({}, EventSourceWhatsAppChatContextDtoToJSON(value), { kind: 'whatsapp_chat' } as const);
-        case 'widget_lead':
-            return Object.assign({}, EventSourceWidgetLeadContextDtoToJSON(value), { kind: 'widget_lead' } as const);
+        case 'widget_contact':
+            return Object.assign({}, EventSourceWidgetContactContextDtoToJSON(value), { kind: 'widget_contact' } as const);
         default:
             throw new Error(`No variant of DialogChatEventDtoSourceContext exists with 'kind=${value['kind']}'`);
     }

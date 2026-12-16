@@ -24,13 +24,13 @@ export interface UpdateDeliveryDto {
      */
     name?: string;
     /**
-     * .
+     * . filters.utm_paths UTM-, filters.utm_channel_ids . filters.channel_ids. filters.exclude_segment_ids ID. . filters , .
      * @type {DeliveryAudienceFilterDto}
      * @memberof UpdateDeliveryDto
      */
     filters?: DeliveryAudienceFilterDto;
     /**
-     * . . {{lead_data.first_name}}; {{#if lead_data.first_name}}, {{lead_data.first_name}}!{{else}}!{{/if}}. , {first_name}, : , . https://senler.io/help/ru/deliveries/message; .
+     * . . {{contact_data.first_name}}. , {{#if contact_data.first_name}}, {{contact_data.first_name}}!{{else}}!{{/if}}. , {first_name}, : , . https://senler.io/help/ru/deliveries/message; .
      * @type {string}
      * @memberof UpdateDeliveryDto
      */

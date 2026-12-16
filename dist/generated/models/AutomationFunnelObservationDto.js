@@ -41,7 +41,7 @@ function instanceOfAutomationFunnelObservationDto(value) {
         return false;
     if (!('projectId' in value) || value['projectId'] === undefined)
         return false;
-    if (!('leadId' in value) || value['leadId'] === undefined)
+    if (!('contactId' in value) || value['contactId'] === undefined)
         return false;
     if (!('automationId' in value) || value['automationId'] === undefined)
         return false;
@@ -63,7 +63,8 @@ function AutomationFunnelObservationDtoFromJSONTyped(json, ignoreDiscriminator) 
     return {
         'sourceKey': json['source_key'],
         'projectId': json['project_id'],
-        'leadId': json['lead_id'],
+        'contactId': json['contact_id'],
+        'channelId': json['channel_id'] == null ? undefined : json['channel_id'],
         'automationId': json['automation_id'],
         'runId': json['run_id'],
         'taskId': json['task_id'] == null ? undefined : json['task_id'],
@@ -82,7 +83,8 @@ function AutomationFunnelObservationDtoToJSONTyped(value, ignoreDiscriminator = 
     return {
         'source_key': value['sourceKey'],
         'project_id': value['projectId'],
-        'lead_id': value['leadId'],
+        'contact_id': value['contactId'],
+        'channel_id': value['channelId'],
         'automation_id': value['automationId'],
         'run_id': value['runId'],
         'task_id': value['taskId'],

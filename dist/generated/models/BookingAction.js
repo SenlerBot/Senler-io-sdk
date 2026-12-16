@@ -24,11 +24,14 @@ exports.BookingActionToJSONTyped = BookingActionToJSONTyped;
  * @export
  */
 exports.BookingAction = {
+    PricingChange: 'pricing.change',
     SettingsUpdate: 'settings.update',
     ServiceSave: 'service.save',
     ServiceDelete: 'service.delete',
     CategorySave: 'category.save',
     CategoryDelete: 'category.delete',
+    PositionSave: 'position.save',
+    PositionDelete: 'position.delete',
     SpecialistSave: 'specialist.save',
     SpecialistDelete: 'specialist.delete',
     ResourceSave: 'resource.save',

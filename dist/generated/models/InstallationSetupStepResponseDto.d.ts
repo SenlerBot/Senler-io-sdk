@@ -13,6 +13,7 @@ import type { DefaultAssignmentResponseDto } from './DefaultAssignmentResponseDt
 import type { InstallationSetupStepStateResponseDto } from './InstallationSetupStepStateResponseDto';
 import type { LocalizedTextDto } from './LocalizedTextDto';
 import type { InstallationConsentSegmentResponseDto } from './InstallationConsentSegmentResponseDto';
+import type { InstallationTemplateDto } from './InstallationTemplateDto';
 import type { InstallationSubscriptionLinkResponseDto } from './InstallationSubscriptionLinkResponseDto';
 import type { InstallationSetupStepVariableResponseDto } from './InstallationSetupStepVariableResponseDto';
 /**
@@ -21,6 +22,12 @@ import type { InstallationSetupStepVariableResponseDto } from './InstallationSet
  * @interface InstallationSetupStepResponseDto
  */
 export interface InstallationSetupStepResponseDto {
+    /**
+     *
+     * @type {InstallationTemplateDto}
+     * @memberof InstallationSetupStepResponseDto
+     */
+    template?: InstallationTemplateDto;
     /**
      * ID
      * @type {string}
@@ -142,6 +149,7 @@ export declare const InstallationSetupStepResponseDtoTypeEnum: {
     readonly AssignAgentToDialog: "assign_agent_to_dialog";
     readonly CustomInstruction: "custom_instruction";
     readonly SubscriptionLinks: "subscription_links";
+    readonly CreateFromTemplate: "create_from_template";
     readonly ConfigureConsents: "configure_consents";
 };
 export type InstallationSetupStepResponseDtoTypeEnum = typeof InstallationSetupStepResponseDtoTypeEnum[keyof typeof InstallationSetupStepResponseDtoTypeEnum];

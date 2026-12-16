@@ -60,6 +60,13 @@ export interface SetupStepsConfigureConsentsRequest {
     acceptLanguage?: SetupStepsConfigureConsentsAcceptLanguageEnum;
 }
 
+export interface SetupStepsCreateFromTemplateRequest {
+    installationId: string;
+    stepId: string;
+    reconfigureInstallationStepDto: ReconfigureInstallationStepDto;
+    acceptLanguage?: SetupStepsCreateFromTemplateAcceptLanguageEnum;
+}
+
 export interface SetupStepsCustomInstructionRequest {
     installationId: string;
     stepId: string;
@@ -223,8 +230,69 @@ export class AppInstallationSetupApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * custom_instruction
+     * . .
+     *
+     */
+    async setupStepsCreateFromTemplateRaw(requestParameters: SetupStepsCreateFromTemplateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<InstallationSetupResponseDto>> {
+        if (requestParameters['installationId'] == null) {
+            throw new runtime.RequiredError(
+                'installationId',
+                'Required parameter "installationId" was null or undefined when calling setupStepsCreateFromTemplate().'
+            );
+        }
+
+        if (requestParameters['stepId'] == null) {
+            throw new runtime.RequiredError(
+                'stepId',
+                'Required parameter "stepId" was null or undefined when calling setupStepsCreateFromTemplate().'
+            );
+        }
+
+        if (requestParameters['reconfigureInstallationStepDto'] == null) {
+            throw new runtime.RequiredError(
+                'reconfigureInstallationStepDto',
+                'Required parameter "reconfigureInstallationStepDto" was null or undefined when calling setupStepsCreateFromTemplate().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_project_apps"]);
+        }
+
+        const response = await this.request({
+            path: `/api/project-apps/installed/{installationId}/setup/steps/{stepId}/create-from-template`.replace(`{${"installationId"}}`, encodeURIComponent(String(requestParameters['installationId']))).replace(`{${"stepId"}}`, encodeURIComponent(String(requestParameters['stepId']))),
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: ReconfigureInstallationStepDtoToJSON(requestParameters['reconfigureInstallationStepDto']),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => InstallationSetupResponseDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * . .
+     *
+     */
+    async setupStepsCreateFromTemplate(requestParameters: SetupStepsCreateFromTemplateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<InstallationSetupResponseDto> {
+        const response = await this.setupStepsCreateFromTemplateRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * . .
+     *
      */
     async setupStepsCustomInstructionRaw(requestParameters: SetupStepsCustomInstructionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<InstallationSetupResponseDto>> {
         if (requestParameters['installationId'] == null) {
@@ -275,8 +343,8 @@ export class AppInstallationSetupApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * custom_instruction
+     * . .
+     *
      */
     async setupStepsCustomInstruction(requestParameters: SetupStepsCustomInstructionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<InstallationSetupResponseDto> {
         const response = await this.setupStepsCustomInstructionRaw(requestParameters, initOverrides);
@@ -285,7 +353,7 @@ export class AppInstallationSetupApi extends runtime.BaseAPI {
 
     /**
      * .
-     * fill_variables
+     *
      */
     async setupStepsFillVariablesRaw(requestParameters: SetupStepsFillVariablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<InstallationSetupResponseDto>> {
         if (requestParameters['installationId'] == null) {
@@ -337,7 +405,7 @@ export class AppInstallationSetupApi extends runtime.BaseAPI {
 
     /**
      * .
-     * fill_variables
+     *
      */
     async setupStepsFillVariables(requestParameters: SetupStepsFillVariablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<InstallationSetupResponseDto> {
         const response = await this.setupStepsFillVariablesRaw(requestParameters, initOverrides);
@@ -345,7 +413,7 @@ export class AppInstallationSetupApi extends runtime.BaseAPI {
     }
 
     /**
-     * dialog_id lead_id. ID .
+     * dialog_id contact_id. UUID channel_id. ID .
      *
      */
     async setupStepsSelectRecipientRaw(requestParameters: SetupStepsSelectRecipientRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<InstallationSetupResponseDto>> {
@@ -397,7 +465,7 @@ export class AppInstallationSetupApi extends runtime.BaseAPI {
     }
 
     /**
-     * dialog_id lead_id. ID .
+     * dialog_id contact_id. UUID channel_id. ID .
      *
      */
     async setupStepsSelectRecipient(requestParameters: SetupStepsSelectRecipientRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<InstallationSetupResponseDto> {
@@ -545,6 +613,14 @@ export const SetupStepsConfigureConsentsAcceptLanguageEnum = {
     En: 'en'
 } as const;
 export type SetupStepsConfigureConsentsAcceptLanguageEnum = typeof SetupStepsConfigureConsentsAcceptLanguageEnum[keyof typeof SetupStepsConfigureConsentsAcceptLanguageEnum];
+/**
+ * @export
+ */
+export const SetupStepsCreateFromTemplateAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+} as const;
+export type SetupStepsCreateFromTemplateAcceptLanguageEnum = typeof SetupStepsCreateFromTemplateAcceptLanguageEnum[keyof typeof SetupStepsCreateFromTemplateAcceptLanguageEnum];
 /**
  * @export
  */

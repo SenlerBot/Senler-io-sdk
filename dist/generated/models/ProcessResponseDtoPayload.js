@@ -21,12 +21,12 @@ const ChannelMigrationPayloadDto_1 = require("./ChannelMigrationPayloadDto");
 const ChannelSpacesRefreshPayloadDto_1 = require("./ChannelSpacesRefreshPayloadDto");
 const ChannelWebhooksRefreshPayloadDto_1 = require("./ChannelWebhooksRefreshPayloadDto");
 const ChannelsTreeRefreshPayloadDto_1 = require("./ChannelsTreeRefreshPayloadDto");
+const ContactsRefreshPayloadDto_1 = require("./ContactsRefreshPayloadDto");
+const ContactsSegmentOperationPayloadDto_1 = require("./ContactsSegmentOperationPayloadDto");
 const DeliverySendPayloadDto_1 = require("./DeliverySendPayloadDto");
 const DialogBulkProcessPayloadDto_1 = require("./DialogBulkProcessPayloadDto");
-const ExportLeadsPayloadDto_1 = require("./ExportLeadsPayloadDto");
-const ImportLeadsPayloadDto_1 = require("./ImportLeadsPayloadDto");
-const LeadsRefreshPayloadDto_1 = require("./LeadsRefreshPayloadDto");
-const LeadsSegmentOperationPayloadDto_1 = require("./LeadsSegmentOperationPayloadDto");
+const ExportContactsPayloadDto_1 = require("./ExportContactsPayloadDto");
+const ImportContactsPayloadDto_1 = require("./ImportContactsPayloadDto");
 const ResourcePackageImportPayloadDto_1 = require("./ResourcePackageImportPayloadDto");
 function ProcessResponseDtoPayloadFromJSON(json) {
     return ProcessResponseDtoPayloadFromJSONTyped(json, false);
@@ -47,23 +47,23 @@ function ProcessResponseDtoPayloadFromJSONTyped(json, ignoreDiscriminator) {
     if ((0, ChannelsTreeRefreshPayloadDto_1.instanceOfChannelsTreeRefreshPayloadDto)(json)) {
         return (0, ChannelsTreeRefreshPayloadDto_1.ChannelsTreeRefreshPayloadDtoFromJSONTyped)(json, true);
     }
+    if ((0, ContactsRefreshPayloadDto_1.instanceOfContactsRefreshPayloadDto)(json)) {
+        return (0, ContactsRefreshPayloadDto_1.ContactsRefreshPayloadDtoFromJSONTyped)(json, true);
+    }
+    if ((0, ContactsSegmentOperationPayloadDto_1.instanceOfContactsSegmentOperationPayloadDto)(json)) {
+        return (0, ContactsSegmentOperationPayloadDto_1.ContactsSegmentOperationPayloadDtoFromJSONTyped)(json, true);
+    }
     if ((0, DeliverySendPayloadDto_1.instanceOfDeliverySendPayloadDto)(json)) {
         return (0, DeliverySendPayloadDto_1.DeliverySendPayloadDtoFromJSONTyped)(json, true);
     }
     if ((0, DialogBulkProcessPayloadDto_1.instanceOfDialogBulkProcessPayloadDto)(json)) {
         return (0, DialogBulkProcessPayloadDto_1.DialogBulkProcessPayloadDtoFromJSONTyped)(json, true);
     }
-    if ((0, ExportLeadsPayloadDto_1.instanceOfExportLeadsPayloadDto)(json)) {
-        return (0, ExportLeadsPayloadDto_1.ExportLeadsPayloadDtoFromJSONTyped)(json, true);
+    if ((0, ExportContactsPayloadDto_1.instanceOfExportContactsPayloadDto)(json)) {
+        return (0, ExportContactsPayloadDto_1.ExportContactsPayloadDtoFromJSONTyped)(json, true);
     }
-    if ((0, ImportLeadsPayloadDto_1.instanceOfImportLeadsPayloadDto)(json)) {
-        return (0, ImportLeadsPayloadDto_1.ImportLeadsPayloadDtoFromJSONTyped)(json, true);
-    }
-    if ((0, LeadsRefreshPayloadDto_1.instanceOfLeadsRefreshPayloadDto)(json)) {
-        return (0, LeadsRefreshPayloadDto_1.LeadsRefreshPayloadDtoFromJSONTyped)(json, true);
-    }
-    if ((0, LeadsSegmentOperationPayloadDto_1.instanceOfLeadsSegmentOperationPayloadDto)(json)) {
-        return (0, LeadsSegmentOperationPayloadDto_1.LeadsSegmentOperationPayloadDtoFromJSONTyped)(json, true);
+    if ((0, ImportContactsPayloadDto_1.instanceOfImportContactsPayloadDto)(json)) {
+        return (0, ImportContactsPayloadDto_1.ImportContactsPayloadDtoFromJSONTyped)(json, true);
     }
     if ((0, ResourcePackageImportPayloadDto_1.instanceOfResourcePackageImportPayloadDto)(json)) {
         return (0, ResourcePackageImportPayloadDto_1.ResourcePackageImportPayloadDtoFromJSONTyped)(json, true);
@@ -89,23 +89,23 @@ function ProcessResponseDtoPayloadToJSONTyped(value, ignoreDiscriminator = false
     if ((0, ChannelsTreeRefreshPayloadDto_1.instanceOfChannelsTreeRefreshPayloadDto)(value)) {
         return (0, ChannelsTreeRefreshPayloadDto_1.ChannelsTreeRefreshPayloadDtoToJSON)(value);
     }
+    if ((0, ContactsRefreshPayloadDto_1.instanceOfContactsRefreshPayloadDto)(value)) {
+        return (0, ContactsRefreshPayloadDto_1.ContactsRefreshPayloadDtoToJSON)(value);
+    }
+    if ((0, ContactsSegmentOperationPayloadDto_1.instanceOfContactsSegmentOperationPayloadDto)(value)) {
+        return (0, ContactsSegmentOperationPayloadDto_1.ContactsSegmentOperationPayloadDtoToJSON)(value);
+    }
     if ((0, DeliverySendPayloadDto_1.instanceOfDeliverySendPayloadDto)(value)) {
         return (0, DeliverySendPayloadDto_1.DeliverySendPayloadDtoToJSON)(value);
     }
     if ((0, DialogBulkProcessPayloadDto_1.instanceOfDialogBulkProcessPayloadDto)(value)) {
         return (0, DialogBulkProcessPayloadDto_1.DialogBulkProcessPayloadDtoToJSON)(value);
     }
-    if ((0, ExportLeadsPayloadDto_1.instanceOfExportLeadsPayloadDto)(value)) {
-        return (0, ExportLeadsPayloadDto_1.ExportLeadsPayloadDtoToJSON)(value);
+    if ((0, ExportContactsPayloadDto_1.instanceOfExportContactsPayloadDto)(value)) {
+        return (0, ExportContactsPayloadDto_1.ExportContactsPayloadDtoToJSON)(value);
     }
-    if ((0, ImportLeadsPayloadDto_1.instanceOfImportLeadsPayloadDto)(value)) {
-        return (0, ImportLeadsPayloadDto_1.ImportLeadsPayloadDtoToJSON)(value);
-    }
-    if ((0, LeadsRefreshPayloadDto_1.instanceOfLeadsRefreshPayloadDto)(value)) {
-        return (0, LeadsRefreshPayloadDto_1.LeadsRefreshPayloadDtoToJSON)(value);
-    }
-    if ((0, LeadsSegmentOperationPayloadDto_1.instanceOfLeadsSegmentOperationPayloadDto)(value)) {
-        return (0, LeadsSegmentOperationPayloadDto_1.LeadsSegmentOperationPayloadDtoToJSON)(value);
+    if ((0, ImportContactsPayloadDto_1.instanceOfImportContactsPayloadDto)(value)) {
+        return (0, ImportContactsPayloadDto_1.ImportContactsPayloadDtoToJSON)(value);
     }
     if ((0, ResourcePackageImportPayloadDto_1.instanceOfResourcePackageImportPayloadDto)(value)) {
         return (0, ResourcePackageImportPayloadDto_1.ResourcePackageImportPayloadDtoToJSON)(value);

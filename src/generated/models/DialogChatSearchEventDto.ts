@@ -287,13 +287,13 @@ export interface DialogChatSearchEventDto {
      * @type {string}
      * @memberof DialogChatSearchEventDto
      */
-    leadId?: string;
+    contactId?: string;
     /**
-     * ;
+     * ID
      * @type {string}
      * @memberof DialogChatSearchEventDto
      */
-    dialogLeadId?: string;
+    dialogContactId?: string;
     /**
      *
      * @type {string}
@@ -534,7 +534,7 @@ export type DialogChatSearchEventDtoPlatformTypeEnum = typeof DialogChatSearchEv
 export const DialogChatSearchEventDtoTargetTypeEnum = {
     Message: 'message',
     Interaction: 'interaction',
-    Lead: 'lead',
+    Contact: 'contact',
     Segment: 'segment',
     Dialog: 'dialog',
     Chat: 'chat',
@@ -568,16 +568,16 @@ export const DialogChatSearchEventDtoActionTypeEnum = {
     LikeRemoved: 'like_removed',
     PollAnswerChanged: 'poll_answer_changed',
     PollVoted: 'poll_voted',
-    LeadCreated: 'lead_created',
-    LeadUpdated: 'lead_updated',
-    LeadDeleted: 'lead_deleted',
-    LeadMerged: 'lead_merged',
-    LeadSubscribed: 'lead_subscribed',
-    LeadUnsubscribed: 'lead_unsubscribed',
+    ContactCreated: 'contact_created',
+    ContactUpdated: 'contact_updated',
+    ContactDeleted: 'contact_deleted',
+    ContactMerged: 'contact_merged',
+    ContactSubscribed: 'contact_subscribed',
+    ContactUnsubscribed: 'contact_unsubscribed',
     SegmentSubscribed: 'segment_subscribed',
-    LeadBlocked: 'lead_blocked',
-    LeadUnblocked: 'lead_unblocked',
-    LeadBlacklisted: 'lead_blacklisted',
+    ContactBlocked: 'contact_blocked',
+    ContactUnblocked: 'contact_unblocked',
+    ContactBlacklisted: 'contact_blacklisted',
     DialogStarted: 'dialog_started',
     DialogMuted: 'dialog_muted',
     DialogUnmuted: 'dialog_unmuted',
@@ -646,8 +646,8 @@ export function DialogChatSearchEventDtoFromJSONTyped(json: any, ignoreDiscrimin
         'projectId': json['project_id'] == null ? undefined : json['project_id'],
         'agentId': json['agent_id'] == null ? undefined : json['agent_id'],
         'appId': json['app_id'] == null ? undefined : json['app_id'],
-        'leadId': json['lead_id'] == null ? undefined : json['lead_id'],
-        'dialogLeadId': json['dialog_lead_id'] == null ? undefined : json['dialog_lead_id'],
+        'contactId': json['contact_id'] == null ? undefined : json['contact_id'],
+        'dialogContactId': json['dialog_contact_id'] == null ? undefined : json['dialog_contact_id'],
         'targetType': json['target_type'],
         'targetId': json['target_id'] == null ? undefined : json['target_id'],
         'externalMessageId': json['external_message_id'] == null ? undefined : json['external_message_id'],
@@ -708,8 +708,8 @@ export function DialogChatSearchEventDtoToJSONTyped(value?: DialogChatSearchEven
         'project_id': value['projectId'],
         'agent_id': value['agentId'],
         'app_id': value['appId'],
-        'lead_id': value['leadId'],
-        'dialog_lead_id': value['dialogLeadId'],
+        'contact_id': value['contactId'],
+        'dialog_contact_id': value['dialogContactId'],
         'target_type': value['targetType'],
         'target_id': value['targetId'],
         'external_message_id': value['externalMessageId'],

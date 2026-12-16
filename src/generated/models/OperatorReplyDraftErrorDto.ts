@@ -41,11 +41,11 @@ export interface OperatorReplyDraftErrorDto {
      */
     name: OperatorReplyDraftErrorCode;
     /**
-     * . .
-     * @type {OperatorReplyDraftErrorCode}
+     * . data.code.
+     * @type {string}
      * @memberof OperatorReplyDraftErrorDto
      */
-    msg: OperatorReplyDraftErrorCode;
+    msg: string;
     /**
      *
      * @type {OperatorReplyDraftErrorDataDto}
@@ -77,7 +77,7 @@ export function OperatorReplyDraftErrorDtoFromJSONTyped(json: any, ignoreDiscrim
     return {
 
         'name': OperatorReplyDraftErrorCodeFromJSON(json['name']),
-        'msg': OperatorReplyDraftErrorCodeFromJSON(json['msg']),
+        'msg': json['msg'],
         'data': OperatorReplyDraftErrorDataDtoFromJSON(json['data']),
     };
 }
@@ -94,7 +94,7 @@ export function OperatorReplyDraftErrorDtoToJSONTyped(value?: OperatorReplyDraft
     return {
 
         'name': OperatorReplyDraftErrorCodeToJSON(value['name']),
-        'msg': OperatorReplyDraftErrorCodeToJSON(value['msg']),
+        'msg': value['msg'],
         'data': OperatorReplyDraftErrorDataDtoToJSON(value['data']),
     };
 }

@@ -19,6 +19,7 @@ export declare const AutomationBookingOperation: {
     readonly Availability: "availability";
     readonly Sessions: "sessions";
     readonly Appointments: "appointments";
+    readonly SetVariable: "set_variable";
     readonly Create: "create";
     readonly Move: "move";
     readonly Cancel: "cancel";

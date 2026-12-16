@@ -59,25 +59,25 @@ export interface StatisticsSummaryDto {
      * @type {StatisticsMetricDeltaDto}
      * @memberof StatisticsSummaryDto
      */
-    newLeads: StatisticsMetricDeltaDto;
+    newContacts: StatisticsMetricDeltaDto;
     /**
      * ,
      * @type {StatisticsMetricDeltaDto}
      * @memberof StatisticsSummaryDto
      */
-    leadSubscriptions: StatisticsMetricDeltaDto;
+    contactSubscriptions: StatisticsMetricDeltaDto;
     /**
      * ,
      * @type {StatisticsMetricDeltaDto}
      * @memberof StatisticsSummaryDto
      */
-    leadUnsubscriptions: StatisticsMetricDeltaDto;
+    contactUnsubscriptions: StatisticsMetricDeltaDto;
     /**
      * :
      * @type {StatisticsMetricDeltaDto}
      * @memberof StatisticsSummaryDto
      */
-    leadNetGrowth: StatisticsMetricDeltaDto;
+    contactNetGrowth: StatisticsMetricDeltaDto;
     /**
      * ,
      * @type {StatisticsMetricDeltaDto}

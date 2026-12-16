@@ -41,7 +41,7 @@ function instanceOfTrafficMarkStatisticsTreeNodeDto(value) {
         return false;
     if (!('subscriptions' in value) || value['subscriptions'] === undefined)
         return false;
-    if (!('uniqueLeads' in value) || value['uniqueLeads'] === undefined)
+    if (!('uniqueContacts' in value) || value['uniqueContacts'] === undefined)
         return false;
     if (!('hasChildren' in value) || value['hasChildren'] === undefined)
         return false;
@@ -59,7 +59,7 @@ function TrafficMarkStatisticsTreeNodeDtoFromJSONTyped(json, ignoreDiscriminator
         'level': json['level'],
         'value': json['value'],
         'subscriptions': json['subscriptions'],
-        'uniqueLeads': json['unique_leads'],
+        'uniqueContacts': json['unique_contacts'],
         'hasChildren': json['has_children'],
     };
 }
@@ -75,7 +75,7 @@ function TrafficMarkStatisticsTreeNodeDtoToJSONTyped(value, ignoreDiscriminator 
         'level': value['level'],
         'value': value['value'],
         'subscriptions': value['subscriptions'],
-        'unique_leads': value['uniqueLeads'],
+        'unique_contacts': value['uniqueContacts'],
         'has_children': value['hasChildren'],
     };
 }

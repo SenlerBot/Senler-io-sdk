@@ -10,13 +10,27 @@
  * Do not edit the class manually.
  */
 import type { BookingSessionDto } from './BookingSessionDto';
+import type { BookingBusyIntervalDto } from './BookingBusyIntervalDto';
 import type { BookingExceptionDto } from './BookingExceptionDto';
+import type { BookingBusyResourceDto } from './BookingBusyResourceDto';
 /**
  * BookingCalendarDto.
  * @export
  * @interface BookingCalendarDto
  */
 export interface BookingCalendarDto {
+    /**
+     * , . .
+     * @type {Array<BookingBusyResourceDto>}
+     * @memberof BookingCalendarDto
+     */
+    resourceBusy?: Array<BookingBusyResourceDto>;
+    /**
+     * . .
+     * @type {Array<BookingBusyIntervalDto>}
+     * @memberof BookingCalendarDto
+     */
+    busy?: Array<BookingBusyIntervalDto>;
     /**
      *
      * @type {Array<BookingSessionDto>}

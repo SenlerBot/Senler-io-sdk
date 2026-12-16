@@ -17,9 +17,9 @@ import * as runtime from '../runtime';
 import type {
   CabinetStatisticsAiResponseToolsResponseDto,
   CabinetStatisticsCommunicationsResponseDto,
+  CabinetStatisticsContactSubscriptionEventsResponseDto,
+  CabinetStatisticsContactsResponseDto,
   CabinetStatisticsCostsResponseDto,
-  CabinetStatisticsLeadSubscriptionEventsResponseDto,
-  CabinetStatisticsLeadsResponseDto,
   CabinetStatisticsOverviewResponseDto,
   ErrorResponse,
   LiveVoiceStatisticsDto,
@@ -29,12 +29,12 @@ import {
     CabinetStatisticsAiResponseToolsResponseDtoToJSON,
     CabinetStatisticsCommunicationsResponseDtoFromJSON,
     CabinetStatisticsCommunicationsResponseDtoToJSON,
+    CabinetStatisticsContactSubscriptionEventsResponseDtoFromJSON,
+    CabinetStatisticsContactSubscriptionEventsResponseDtoToJSON,
+    CabinetStatisticsContactsResponseDtoFromJSON,
+    CabinetStatisticsContactsResponseDtoToJSON,
     CabinetStatisticsCostsResponseDtoFromJSON,
     CabinetStatisticsCostsResponseDtoToJSON,
-    CabinetStatisticsLeadSubscriptionEventsResponseDtoFromJSON,
-    CabinetStatisticsLeadSubscriptionEventsResponseDtoToJSON,
-    CabinetStatisticsLeadsResponseDtoFromJSON,
-    CabinetStatisticsLeadsResponseDtoToJSON,
     CabinetStatisticsOverviewResponseDtoFromJSON,
     CabinetStatisticsOverviewResponseDtoToJSON,
     ErrorResponseFromJSON,
@@ -50,6 +50,17 @@ export interface GetCommunicationsRequest {
     operatorUserId?: string;
     timezone?: string;
     acceptLanguage?: GetCommunicationsAcceptLanguageEnum;
+}
+
+export interface GetContactsSubscriptionEventsRequest {
+    period: GetContactsSubscriptionEventsPeriodEnum;
+    projectId: string;
+    channelId?: string;
+    operatorUserId?: string;
+    timezone?: string;
+    limit?: number;
+    cursor?: string;
+    acceptLanguage?: GetContactsSubscriptionEventsAcceptLanguageEnum;
 }
 
 export interface GetCostsRequest {
@@ -71,26 +82,6 @@ export interface GetCostsAiResponseToolsRequest {
     acceptLanguage?: GetCostsAiResponseToolsAcceptLanguageEnum;
 }
 
-export interface GetLeadsRequest {
-    period: GetLeadsPeriodEnum;
-    projectId: string;
-    channelId?: string;
-    operatorUserId?: string;
-    timezone?: string;
-    acceptLanguage?: GetLeadsAcceptLanguageEnum;
-}
-
-export interface GetLeadsSubscriptionEventsRequest {
-    period: GetLeadsSubscriptionEventsPeriodEnum;
-    projectId: string;
-    channelId?: string;
-    operatorUserId?: string;
-    timezone?: string;
-    limit?: number;
-    cursor?: string;
-    acceptLanguage?: GetLeadsSubscriptionEventsAcceptLanguageEnum;
-}
-
 export interface GetOverviewRequest {
     period: GetOverviewPeriodEnum;
     projectId: string;
@@ -98,6 +89,15 @@ export interface GetOverviewRequest {
     operatorUserId?: string;
     timezone?: string;
     acceptLanguage?: GetOverviewAcceptLanguageEnum;
+}
+
+export interface StatisticsGetContactsRequest {
+    period: StatisticsGetContactsPeriodEnum;
+    projectId: string;
+    channelId?: string;
+    operatorUserId?: string;
+    timezone?: string;
+    acceptLanguage?: StatisticsGetContactsAcceptLanguageEnum;
 }
 
 export interface StatisticsGetLiveVoiceRequest {
@@ -195,6 +195,98 @@ export class StatisticsApi extends runtime.BaseAPI {
      */
     async getCommunications(requestParameters: GetCommunicationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CabinetStatisticsCommunicationsResponseDto> {
         const response = await this.getCommunicationsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * cursor-.
+     *
+     */
+    async getContactsSubscriptionEventsRaw(requestParameters: GetContactsSubscriptionEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CabinetStatisticsContactSubscriptionEventsResponseDto>> {
+        if (requestParameters['period'] == null) {
+            throw new runtime.RequiredError(
+                'period',
+                'Required parameter "period" was null or undefined when calling getContactsSubscriptionEvents().'
+            );
+        }
+
+        if (requestParameters['projectId'] == null) {
+            throw new runtime.RequiredError(
+                'projectId',
+                'Required parameter "projectId" was null or undefined when calling getContactsSubscriptionEvents().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['period'] != null) {
+            queryParameters['period'] = requestParameters['period'];
+        }
+
+        if (requestParameters['projectId'] != null) {
+            queryParameters['project_id'] = requestParameters['projectId'];
+        }
+
+        if (requestParameters['channelId'] != null) {
+            queryParameters['channel_id'] = requestParameters['channelId'];
+        }
+
+        if (requestParameters['operatorUserId'] != null) {
+            queryParameters['operator_user_id'] = requestParameters['operatorUserId'];
+        }
+
+        if (requestParameters['timezone'] != null) {
+            queryParameters['timezone'] = requestParameters['timezone'];
+        }
+
+        if (requestParameters['limit'] != null) {
+            queryParameters['limit'] = requestParameters['limit'];
+        }
+
+        if (requestParameters['cursor'] != null) {
+            queryParameters['cursor'] = requestParameters['cursor'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
+        }
+
+        const response = await this.request({
+            path: `/api/analytics/contacts/subscription-events`,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => CabinetStatisticsContactSubscriptionEventsResponseDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * cursor-.
+     *
+     */
+    async getContactsSubscriptionEvents(requestParameters: GetContactsSubscriptionEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CabinetStatisticsContactSubscriptionEventsResponseDto> {
+        const response = await this.getContactsSubscriptionEventsRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -371,182 +463,6 @@ export class StatisticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
-     */
-    async getLeadsRaw(requestParameters: GetLeadsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CabinetStatisticsLeadsResponseDto>> {
-        if (requestParameters['period'] == null) {
-            throw new runtime.RequiredError(
-                'period',
-                'Required parameter "period" was null or undefined when calling getLeads().'
-            );
-        }
-
-        if (requestParameters['projectId'] == null) {
-            throw new runtime.RequiredError(
-                'projectId',
-                'Required parameter "projectId" was null or undefined when calling getLeads().'
-            );
-        }
-
-        const queryParameters: any = {};
-
-        if (requestParameters['period'] != null) {
-            queryParameters['period'] = requestParameters['period'];
-        }
-
-        if (requestParameters['projectId'] != null) {
-            queryParameters['project_id'] = requestParameters['projectId'];
-        }
-
-        if (requestParameters['channelId'] != null) {
-            queryParameters['channel_id'] = requestParameters['channelId'];
-        }
-
-        if (requestParameters['operatorUserId'] != null) {
-            queryParameters['operator_user_id'] = requestParameters['operatorUserId'];
-        }
-
-        if (requestParameters['timezone'] != null) {
-            queryParameters['timezone'] = requestParameters['timezone'];
-        }
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        if (requestParameters['acceptLanguage'] != null) {
-            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
-        const response = await this.request({
-            path: `/api/analytics/leads`,
-            method: 'GET',
-            headers: headerParameters,
-            query: queryParameters,
-        }, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => CabinetStatisticsLeadsResponseDtoFromJSON(jsonValue));
-    }
-
-    /**
-     * , .
-     *
-     */
-    async getLeads(requestParameters: GetLeadsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CabinetStatisticsLeadsResponseDto> {
-        const response = await this.getLeadsRaw(requestParameters, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * cursor-.
-     *
-     */
-    async getLeadsSubscriptionEventsRaw(requestParameters: GetLeadsSubscriptionEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CabinetStatisticsLeadSubscriptionEventsResponseDto>> {
-        if (requestParameters['period'] == null) {
-            throw new runtime.RequiredError(
-                'period',
-                'Required parameter "period" was null or undefined when calling getLeadsSubscriptionEvents().'
-            );
-        }
-
-        if (requestParameters['projectId'] == null) {
-            throw new runtime.RequiredError(
-                'projectId',
-                'Required parameter "projectId" was null or undefined when calling getLeadsSubscriptionEvents().'
-            );
-        }
-
-        const queryParameters: any = {};
-
-        if (requestParameters['period'] != null) {
-            queryParameters['period'] = requestParameters['period'];
-        }
-
-        if (requestParameters['projectId'] != null) {
-            queryParameters['project_id'] = requestParameters['projectId'];
-        }
-
-        if (requestParameters['channelId'] != null) {
-            queryParameters['channel_id'] = requestParameters['channelId'];
-        }
-
-        if (requestParameters['operatorUserId'] != null) {
-            queryParameters['operator_user_id'] = requestParameters['operatorUserId'];
-        }
-
-        if (requestParameters['timezone'] != null) {
-            queryParameters['timezone'] = requestParameters['timezone'];
-        }
-
-        if (requestParameters['limit'] != null) {
-            queryParameters['limit'] = requestParameters['limit'];
-        }
-
-        if (requestParameters['cursor'] != null) {
-            queryParameters['cursor'] = requestParameters['cursor'];
-        }
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        if (requestParameters['acceptLanguage'] != null) {
-            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
-        const response = await this.request({
-            path: `/api/analytics/leads/subscription-events`,
-            method: 'GET',
-            headers: headerParameters,
-            query: queryParameters,
-        }, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => CabinetStatisticsLeadSubscriptionEventsResponseDtoFromJSON(jsonValue));
-    }
-
-    /**
-     * cursor-.
-     *
-     */
-    async getLeadsSubscriptionEvents(requestParameters: GetLeadsSubscriptionEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CabinetStatisticsLeadSubscriptionEventsResponseDto> {
-        const response = await this.getLeadsSubscriptionEventsRaw(requestParameters, initOverrides);
-        return await response.value();
-    }
-
-    /**
      * , . AI- summary.ai_response_costs.average_direct_credits_per_response.
      *
      */
@@ -627,6 +543,90 @@ export class StatisticsApi extends runtime.BaseAPI {
      */
     async getOverview(requestParameters: GetOverviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CabinetStatisticsOverviewResponseDto> {
         const response = await this.getOverviewRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * , .
+     *
+     */
+    async statisticsGetContactsRaw(requestParameters: StatisticsGetContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CabinetStatisticsContactsResponseDto>> {
+        if (requestParameters['period'] == null) {
+            throw new runtime.RequiredError(
+                'period',
+                'Required parameter "period" was null or undefined when calling statisticsGetContacts().'
+            );
+        }
+
+        if (requestParameters['projectId'] == null) {
+            throw new runtime.RequiredError(
+                'projectId',
+                'Required parameter "projectId" was null or undefined when calling statisticsGetContacts().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['period'] != null) {
+            queryParameters['period'] = requestParameters['period'];
+        }
+
+        if (requestParameters['projectId'] != null) {
+            queryParameters['project_id'] = requestParameters['projectId'];
+        }
+
+        if (requestParameters['channelId'] != null) {
+            queryParameters['channel_id'] = requestParameters['channelId'];
+        }
+
+        if (requestParameters['operatorUserId'] != null) {
+            queryParameters['operator_user_id'] = requestParameters['operatorUserId'];
+        }
+
+        if (requestParameters['timezone'] != null) {
+            queryParameters['timezone'] = requestParameters['timezone'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
+        }
+
+        const response = await this.request({
+            path: `/api/analytics/contacts`,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => CabinetStatisticsContactsResponseDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * , .
+     *
+     */
+    async statisticsGetContacts(requestParameters: StatisticsGetContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CabinetStatisticsContactsResponseDto> {
+        const response = await this.statisticsGetContactsRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -737,6 +737,24 @@ export type GetCommunicationsAcceptLanguageEnum = typeof GetCommunicationsAccept
 /**
  * @export
  */
+export const GetContactsSubscriptionEventsPeriodEnum = {
+    _24h: '24h',
+    _7d: '7d',
+    _30d: '30d',
+    _90d: '90d'
+} as const;
+export type GetContactsSubscriptionEventsPeriodEnum = typeof GetContactsSubscriptionEventsPeriodEnum[keyof typeof GetContactsSubscriptionEventsPeriodEnum];
+/**
+ * @export
+ */
+export const GetContactsSubscriptionEventsAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+} as const;
+export type GetContactsSubscriptionEventsAcceptLanguageEnum = typeof GetContactsSubscriptionEventsAcceptLanguageEnum[keyof typeof GetContactsSubscriptionEventsAcceptLanguageEnum];
+/**
+ * @export
+ */
 export const GetCostsPeriodEnum = {
     _24h: '24h',
     _7d: '7d',
@@ -773,42 +791,6 @@ export type GetCostsAiResponseToolsAcceptLanguageEnum = typeof GetCostsAiRespons
 /**
  * @export
  */
-export const GetLeadsPeriodEnum = {
-    _24h: '24h',
-    _7d: '7d',
-    _30d: '30d',
-    _90d: '90d'
-} as const;
-export type GetLeadsPeriodEnum = typeof GetLeadsPeriodEnum[keyof typeof GetLeadsPeriodEnum];
-/**
- * @export
- */
-export const GetLeadsAcceptLanguageEnum = {
-    Ru: 'ru',
-    En: 'en'
-} as const;
-export type GetLeadsAcceptLanguageEnum = typeof GetLeadsAcceptLanguageEnum[keyof typeof GetLeadsAcceptLanguageEnum];
-/**
- * @export
- */
-export const GetLeadsSubscriptionEventsPeriodEnum = {
-    _24h: '24h',
-    _7d: '7d',
-    _30d: '30d',
-    _90d: '90d'
-} as const;
-export type GetLeadsSubscriptionEventsPeriodEnum = typeof GetLeadsSubscriptionEventsPeriodEnum[keyof typeof GetLeadsSubscriptionEventsPeriodEnum];
-/**
- * @export
- */
-export const GetLeadsSubscriptionEventsAcceptLanguageEnum = {
-    Ru: 'ru',
-    En: 'en'
-} as const;
-export type GetLeadsSubscriptionEventsAcceptLanguageEnum = typeof GetLeadsSubscriptionEventsAcceptLanguageEnum[keyof typeof GetLeadsSubscriptionEventsAcceptLanguageEnum];
-/**
- * @export
- */
 export const GetOverviewPeriodEnum = {
     _24h: '24h',
     _7d: '7d',
@@ -824,6 +806,24 @@ export const GetOverviewAcceptLanguageEnum = {
     En: 'en'
 } as const;
 export type GetOverviewAcceptLanguageEnum = typeof GetOverviewAcceptLanguageEnum[keyof typeof GetOverviewAcceptLanguageEnum];
+/**
+ * @export
+ */
+export const StatisticsGetContactsPeriodEnum = {
+    _24h: '24h',
+    _7d: '7d',
+    _30d: '30d',
+    _90d: '90d'
+} as const;
+export type StatisticsGetContactsPeriodEnum = typeof StatisticsGetContactsPeriodEnum[keyof typeof StatisticsGetContactsPeriodEnum];
+/**
+ * @export
+ */
+export const StatisticsGetContactsAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+} as const;
+export type StatisticsGetContactsAcceptLanguageEnum = typeof StatisticsGetContactsAcceptLanguageEnum[keyof typeof StatisticsGetContactsAcceptLanguageEnum];
 /**
  * @export
  */

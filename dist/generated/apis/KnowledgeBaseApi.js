@@ -46,8 +46,8 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.TablesSheetSessionAcceptLanguageEnum = exports.TablesRowsQueryAcceptLanguageEnum = exports.TablesRowsMoveAcceptLanguageEnum = exports.TablesRowsInsertAcceptLanguageEnum = exports.TablesRowsAcceptLanguageEnum = exports.TablesRangeUnmergeAcceptLanguageEnum = exports.TablesRangeMoveAcceptLanguageEnum = exports.TablesRangeMergeAcceptLanguageEnum = exports.TablesRangeCopyAcceptLanguageEnum = exports.TablesRangeClearAcceptLanguageEnum = exports.TablesColumnsMoveAcceptLanguageEnum = exports.TablesColumnsInsertAcceptLanguageEnum = exports.TablesAcceptLanguageEnum = exports.KnowledgeBaseGetFilesAcceptLanguageEnum = exports.KnowledgeBaseDeleteFilesAcceptLanguageEnum = exports.GetTablesSchemaAcceptLanguageEnum = exports.GetTablesRangeAcceptLanguageEnum = exports.GetTablesRangeValueModeEnum = exports.GetTablesAcceptLanguageEnum = exports.GetSearchAcceptLanguageEnum = exports.GetSearchSearchModeEnum = exports.GetSearchResourceTypeEnum = exports.GetResourcesResolveAcceptLanguageEnum = exports.GetResourcesAcceptLanguageEnum = exports.GetImageRecognitionRunsAcceptLanguageEnum = exports.GetImageContextsExportAcceptLanguageEnum = exports.GetArchiveImportsContentAcceptLanguageEnum = exports.GetArchiveImportsContentImageRecognitionModeEnum = exports.GetArchiveImportsContentLocaleEnum = exports.GetArchiveImportsContentDuplicateResolutionEnum = exports.GetArchiveImports2AcceptLanguageEnum = exports.GetArchiveImportsAcceptLanguageEnum = exports.FoldersAcceptLanguageEnum = exports.FilesUploadImageRecognitionModeEnum = exports.FilesUploadLocaleEnum = exports.FilesUploadAcceptLanguageEnum = exports.FilesRecognitionEstimateLocaleEnum = exports.FilesRecognitionEstimateAcceptLanguageEnum = exports.FilesFromUrlAcceptLanguageEnum = exports.FilesAcceptLanguageEnum = exports.DeleteTablesRowsAcceptLanguageEnum = exports.DeleteTablesColumnsAcceptLanguageEnum = exports.DeleteTablesAcceptLanguageEnum = exports.DeleteFoldersAcceptLanguageEnum = exports.DeleteArchiveImportsAcceptLanguageEnum = exports.ArchiveImportsImageRecognitionModeEnum = exports.ArchiveImportsDuplicateResolutionEnum = exports.ArchiveImportsLocaleEnum = exports.ArchiveImportsAcceptLanguageEnum = exports.KnowledgeBaseApi = void 0;
-exports.UpdateTablesRowsVisibilityAcceptLanguageEnum = exports.UpdateTablesRowsResizeAcceptLanguageEnum = exports.UpdateTablesRangeFormatAcceptLanguageEnum = exports.UpdateTablesRangeBordersAcceptLanguageEnum = exports.UpdateTablesRangeAcceptLanguageEnum = exports.UpdateTablesColumnsVisibilityAcceptLanguageEnum = exports.UpdateTablesColumnsResizeAcceptLanguageEnum = exports.UpdateTablesCellsAcceptLanguageEnum = exports.UpdateTablesAcceptLanguageEnum = exports.UpdateFoldersAcceptLanguageEnum = exports.UpdateFilesAcceptLanguageEnum = exports.UpdateArchiveImportsResolutionAcceptLanguageEnum = exports.TablesUploadAcceptLanguageEnum = void 0;
+exports.TablesRowsQueryAcceptLanguageEnum = exports.TablesRowsMoveAcceptLanguageEnum = exports.TablesRowsInsertAcceptLanguageEnum = exports.TablesRowsAcceptLanguageEnum = exports.TablesRangeUnmergeAcceptLanguageEnum = exports.TablesRangeMoveAcceptLanguageEnum = exports.TablesRangeMergeAcceptLanguageEnum = exports.TablesRangeCopyAcceptLanguageEnum = exports.TablesRangeClearAcceptLanguageEnum = exports.TablesColumnsMoveAcceptLanguageEnum = exports.TablesColumnsInsertAcceptLanguageEnum = exports.TablesAcceptLanguageEnum = exports.KnowledgeBaseGetFilesAcceptLanguageEnum = exports.KnowledgeBaseDeleteFilesAcceptLanguageEnum = exports.GetTablesSchemaAcceptLanguageEnum = exports.GetTablesRangeAcceptLanguageEnum = exports.GetTablesRangeValueModeEnum = exports.GetTablesAcceptLanguageEnum = exports.GetTableReferencesAcceptLanguageEnum = exports.GetSearchAcceptLanguageEnum = exports.GetSearchSearchModeEnum = exports.GetSearchResourceTypeEnum = exports.GetResourcesResolveAcceptLanguageEnum = exports.GetResourcesAcceptLanguageEnum = exports.GetImageRecognitionRunsAcceptLanguageEnum = exports.GetImageContextsExportAcceptLanguageEnum = exports.GetArchiveImportsContentAcceptLanguageEnum = exports.GetArchiveImportsContentImageRecognitionModeEnum = exports.GetArchiveImportsContentLocaleEnum = exports.GetArchiveImportsContentDuplicateResolutionEnum = exports.GetArchiveImports2AcceptLanguageEnum = exports.GetArchiveImportsAcceptLanguageEnum = exports.FoldersAcceptLanguageEnum = exports.FilesUploadImageRecognitionModeEnum = exports.FilesUploadLocaleEnum = exports.FilesUploadAcceptLanguageEnum = exports.FilesRecognitionEstimateLocaleEnum = exports.FilesRecognitionEstimateAcceptLanguageEnum = exports.FilesFromUrlAcceptLanguageEnum = exports.FilesAcceptLanguageEnum = exports.DeleteTablesRowsAcceptLanguageEnum = exports.DeleteTablesColumnsAcceptLanguageEnum = exports.DeleteTablesAcceptLanguageEnum = exports.DeleteFoldersAcceptLanguageEnum = exports.DeleteArchiveImportsAcceptLanguageEnum = exports.ArchiveImportsImageRecognitionModeEnum = exports.ArchiveImportsDuplicateResolutionEnum = exports.ArchiveImportsLocaleEnum = exports.ArchiveImportsAcceptLanguageEnum = exports.KnowledgeBaseApi = void 0;
+exports.UpdateTablesRowsVisibilityAcceptLanguageEnum = exports.UpdateTablesRowsResizeAcceptLanguageEnum = exports.UpdateTablesRangeFormatAcceptLanguageEnum = exports.UpdateTablesRangeBordersAcceptLanguageEnum = exports.UpdateTablesRangeAcceptLanguageEnum = exports.UpdateTablesColumnsVisibilityAcceptLanguageEnum = exports.UpdateTablesColumnsResizeAcceptLanguageEnum = exports.UpdateTablesCellsAcceptLanguageEnum = exports.UpdateTablesAcceptLanguageEnum = exports.UpdateFoldersAcceptLanguageEnum = exports.UpdateFilesAcceptLanguageEnum = exports.UpdateArchiveImportsResolutionAcceptLanguageEnum = exports.TablesUploadAcceptLanguageEnum = exports.TablesSheetSessionAcceptLanguageEnum = void 0;
 const runtime = __importStar(require("../runtime"));
 const index_1 = require("../models/index");
 /**
@@ -55,7 +55,7 @@ const index_1 = require("../models/index");
  */
 class KnowledgeBaseApi extends runtime.BaseAPI {
     /**
-     * , HTTP-.
+     * . ID . Idempotency-Key.
      * ZIP-
      */
     async archiveImportsRaw(requestParameters, initOverrides) {
@@ -140,7 +140,7 @@ class KnowledgeBaseApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.KnowledgeArchiveImportOperationResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * , HTTP-.
+     * . ID . Idempotency-Key.
      * ZIP-
      */
     async archiveImports(requestParameters, initOverrides) {
@@ -148,8 +148,8 @@ class KnowledgeBaseApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * ZIP .
-     * ,
+     * , . ZIP .
+     * ZIP-
      */
     async deleteArchiveImportsRaw(requestParameters, initOverrides) {
         if (requestParameters['operationId'] == null) {
@@ -193,8 +193,8 @@ class KnowledgeBaseApi extends runtime.BaseAPI {
         return new runtime.VoidApiResponse(response);
     }
     /**
-     * ZIP .
-     * ,
+     * , . ZIP .
+     * ZIP-
      */
     async deleteArchiveImports(requestParameters, initOverrides) {
         await this.deleteArchiveImportsRaw(requestParameters, initOverrides);
@@ -757,7 +757,7 @@ class KnowledgeBaseApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * , . include_result=true.
+     * operationId , . include_result=true.
      * ZIP-
      */
     async getArchiveImports2Raw(requestParameters, initOverrides) {
@@ -802,7 +802,7 @@ class KnowledgeBaseApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.KnowledgeArchiveImportOperationResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * , . include_result=true.
+     * operationId , . include_result=true.
      * ZIP-
      */
     async getArchiveImports2(requestParameters, initOverrides) {
@@ -1108,7 +1108,7 @@ class KnowledgeBaseApi extends runtime.BaseAPI {
     }
     /**
      * , .
-     *
+     * ,
      */
     async getSearchRaw(requestParameters, initOverrides) {
         if (requestParameters['projectId'] == null) {
@@ -1168,10 +1168,63 @@ class KnowledgeBaseApi extends runtime.BaseAPI {
     }
     /**
      * , .
-     *
+     * ,
      */
     async getSearch(requestParameters, initOverrides) {
         const response = await this.getSearchRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+    /**
+     * .
+     *
+     */
+    async getTableReferencesRaw(requestParameters, initOverrides) {
+        if (requestParameters['projectId'] == null) {
+            throw new runtime.RequiredError('projectId', 'Required parameter "projectId" was null or undefined when calling getTableReferences().');
+        }
+        const queryParameters = {};
+        if (requestParameters['projectId'] != null) {
+            queryParameters['project_id'] = requestParameters['projectId'];
+        }
+        if (requestParameters['search'] != null) {
+            queryParameters['search'] = requestParameters['search'];
+        }
+        if (requestParameters['ids'] != null) {
+            queryParameters['ids'] = requestParameters['ids'];
+        }
+        const headerParameters = {};
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
+        }
+        const response = await this.request({
+            path: `/api/knowledge-base/table-references`,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(index_1.ProjectReferenceDtoFromJSON));
+    }
+    /**
+     * .
+     *
+     */
+    async getTableReferences(requestParameters, initOverrides) {
+        const response = await this.getTableReferencesRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
@@ -1278,8 +1331,8 @@ class KnowledgeBaseApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * , . .
-     * workbook
+     * . ID, , , .
+     *
      */
     async getTablesSchemaRaw(requestParameters, initOverrides) {
         if (requestParameters['id'] == null) {
@@ -1314,8 +1367,8 @@ class KnowledgeBaseApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.KnowledgeTableSchemaResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * , . .
-     * workbook
+     * . ID, , , .
+     *
      */
     async getTablesSchema(requestParameters, initOverrides) {
         const response = await this.getTablesSchemaRaw(requestParameters, initOverrides);
@@ -1945,7 +1998,7 @@ class KnowledgeBaseApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * , . equals/contains, columns group_by, , limit offset. total . group_by rows : groups values/count total_groups. , . ; .
+     * , (equals) (contains). . , . total . group_by rows, groups total_groups.
      *
      */
     async tablesRowsQueryRaw(requestParameters, initOverrides) {
@@ -1986,7 +2039,7 @@ class KnowledgeBaseApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.KnowledgeTableRowsResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * , . equals/contains, columns group_by, , limit offset. total . group_by rows : groups values/count total_groups. , . ; .
+     * , (equals) (contains). . , . total . group_by rows, groups total_groups.
      *
      */
     async tablesRowsQuery(requestParameters, initOverrides) {
@@ -2174,7 +2227,7 @@ class KnowledgeBaseApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * , , .
+     * , , . , ID folder_id.
      *
      */
     async updateFilesRaw(requestParameters, initOverrides) {
@@ -2215,7 +2268,7 @@ class KnowledgeBaseApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.KnowledgeFileResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * , , .
+     * , , . , ID folder_id.
      *
      */
     async updateFiles(requestParameters, initOverrides) {
@@ -2223,7 +2276,7 @@ class KnowledgeBaseApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * , .
+     * . , ID parent_folder_id.
      *
      */
     async updateFoldersRaw(requestParameters, initOverrides) {
@@ -2264,7 +2317,7 @@ class KnowledgeBaseApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.KnowledgeFolderResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * , .
+     * . , ID parent_folder_id.
      *
      */
     async updateFolders(requestParameters, initOverrides) {
@@ -2930,6 +2983,13 @@ exports.GetSearchSearchModeEnum = {
  * @export
  */
 exports.GetSearchAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+};
+/**
+ * @export
+ */
+exports.GetTableReferencesAcceptLanguageEnum = {
     Ru: 'ru',
     En: 'en'
 };

@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { FunnelHistoryLeadDto } from './FunnelHistoryLeadDto';
+import type { FunnelHistoryContactDto } from './FunnelHistoryContactDto';
 import {
-    FunnelHistoryLeadDtoFromJSON,
-    FunnelHistoryLeadDtoFromJSONTyped,
-    FunnelHistoryLeadDtoToJSON,
-    FunnelHistoryLeadDtoToJSONTyped,
-} from './FunnelHistoryLeadDto';
+    FunnelHistoryContactDtoFromJSON,
+    FunnelHistoryContactDtoFromJSONTyped,
+    FunnelHistoryContactDtoToJSON,
+    FunnelHistoryContactDtoToJSONTyped,
+} from './FunnelHistoryContactDto';
 
 /**
  * FunnelHistoryItemDto.
@@ -34,17 +34,23 @@ export interface FunnelHistoryItemDto {
      */
     id: string;
     /**
-     * ID ,
+     * , .
      * @type {string}
      * @memberof FunnelHistoryItemDto
      */
-    leadId: string;
+    channelId: string | null;
     /**
-     * ; null,
-     * @type {FunnelHistoryLeadDto}
+     * ,
+     * @type {string}
      * @memberof FunnelHistoryItemDto
      */
-    lead: FunnelHistoryLeadDto | null;
+    contactId?: string;
+    /**
+     * . null
+     * @type {FunnelHistoryContactDto}
+     * @memberof FunnelHistoryItemDto
+     */
+    contact: FunnelHistoryContactDto | null;
     /**
      *
      * @type {Date}
@@ -108,8 +114,8 @@ export type FunnelHistoryItemDtoReasonEnum = typeof FunnelHistoryItemDtoReasonEn
  */
 export function instanceOfFunnelHistoryItemDto(value: object): value is FunnelHistoryItemDto {
     if (!('id' in value) || value['id'] === undefined) return false;
-    if (!('leadId' in value) || value['leadId'] === undefined) return false;
-    if (!('lead' in value) || value['lead'] === undefined) return false;
+    if (!('channelId' in value) || value['channelId'] === undefined) return false;
+    if (!('contact' in value) || value['contact'] === undefined) return false;
     if (!('occurredAt' in value) || value['occurredAt'] === undefined) return false;
     if (!('fromStageName' in value) || value['fromStageName'] === undefined) return false;
     if (!('toStageName' in value) || value['toStageName'] === undefined) return false;
@@ -131,8 +137,9 @@ export function FunnelHistoryItemDtoFromJSONTyped(json: any, ignoreDiscriminator
     return {
 
         'id': json['id'],
-        'leadId': json['lead_id'],
-        'lead': FunnelHistoryLeadDtoFromJSON(json['lead']),
+        'channelId': json['channel_id'],
+        'contactId': json['contact_id'] == null ? undefined : json['contact_id'],
+        'contact': FunnelHistoryContactDtoFromJSON(json['contact']),
         'occurredAt': (new Date(json['occurred_at'])),
         'fromStageName': json['from_stage_name'],
         'toStageName': json['to_stage_name'],
@@ -155,8 +162,9 @@ export function FunnelHistoryItemDtoToJSONTyped(value?: FunnelHistoryItemDto | n
     return {
 
         'id': value['id'],
-        'lead_id': value['leadId'],
-        'lead': FunnelHistoryLeadDtoToJSON(value['lead']),
+        'channel_id': value['channelId'],
+        'contact_id': value['contactId'],
+        'contact': FunnelHistoryContactDtoToJSON(value['contact']),
         'occurred_at': ((value['occurredAt']).toISOString()),
         'from_stage_name': value['fromStageName'],
         'to_stage_name': value['toStageName'],

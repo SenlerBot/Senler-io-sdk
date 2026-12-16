@@ -33,7 +33,7 @@ function TestAutomationRunDtoFromJSONTyped(json, ignoreDiscriminator) {
     }
     return {
         'triggerNodeId': json['trigger_node_id'] == null ? undefined : json['trigger_node_id'],
-        'leadId': json['lead_id'] == null ? undefined : json['lead_id'],
+        'contactId': json['contact_id'] == null ? undefined : json['contact_id'],
         'dialogId': json['dialog_id'] == null ? undefined : json['dialog_id'],
         'sourceMessageId': json['source_message_id'] == null ? undefined : json['source_message_id'],
         'channelId': json['channel_id'] == null ? undefined : json['channel_id'],
@@ -49,7 +49,7 @@ function TestAutomationRunDtoToJSONTyped(value, ignoreDiscriminator = false) {
     }
     return {
         'trigger_node_id': value['triggerNodeId'],
-        'lead_id': value['leadId'],
+        'contact_id': value['contactId'],
         'dialog_id': value['dialogId'],
         'source_message_id': value['sourceMessageId'],
         'channel_id': value['channelId'],

@@ -51,7 +51,7 @@ function instanceOfAutomationRunResponseDto(value) {
         return false;
     if (!('paused' in value) || value['paused'] === undefined)
         return false;
-    if (!('leadId' in value) || value['leadId'] === undefined)
+    if (!('contactId' in value) || value['contactId'] === undefined)
         return false;
     if (!('dialogId' in value) || value['dialogId'] === undefined)
         return false;
@@ -88,7 +88,7 @@ function AutomationRunResponseDtoFromJSONTyped(json, ignoreDiscriminator) {
         'status': json['status'],
         'manualPaused': json['manual_paused'],
         'paused': json['paused'],
-        'leadId': json['lead_id'],
+        'contactId': json['contact_id'],
         'dialogId': json['dialog_id'],
         'channelId': json['channel_id'],
         'dialog': (0, AutomationRunDialogDto_1.AutomationRunDialogDtoFromJSON)(json['dialog']),
@@ -116,7 +116,7 @@ function AutomationRunResponseDtoToJSONTyped(value, ignoreDiscriminator = false)
         'status': value['status'],
         'manual_paused': value['manualPaused'],
         'paused': value['paused'],
-        'lead_id': value['leadId'],
+        'contact_id': value['contactId'],
         'dialog_id': value['dialogId'],
         'channel_id': value['channelId'],
         'dialog': (0, AutomationRunDialogDto_1.AutomationRunDialogDtoToJSON)(value['dialog']),

@@ -13,13 +13,19 @@ import type { FunnelRuleDto } from './FunnelRuleDto';
 import type { EventFunnelAutomationDto } from './EventFunnelAutomationDto';
 import type { EventFunnelPreviousStageDto } from './EventFunnelPreviousStageDto';
 import type { FunnelMarkerSnapshotDto } from './FunnelMarkerSnapshotDto';
-import type { LeadSubscriptionUtmDto } from './LeadSubscriptionUtmDto';
+import type { ContactSubscriptionUtmDto } from './ContactSubscriptionUtmDto';
 /**
  * EventFunnelDto.
  * @export
  * @interface EventFunnelDto
  */
 export interface EventFunnelDto {
+    /**
+     * ,
+     * @type {string}
+     * @memberof EventFunnelDto
+     */
+    contactId?: string;
     /**
      * : markers
      * @type {Array<FunnelMarkerSnapshotDto>}
@@ -148,10 +154,10 @@ export interface EventFunnelDto {
     rule: FunnelRuleDto | null;
     /**
      * UTM
-     * @type {LeadSubscriptionUtmDto}
+     * @type {ContactSubscriptionUtmDto}
      * @memberof EventFunnelDto
      */
-    entryUtm: LeadSubscriptionUtmDto;
+    entryUtm: ContactSubscriptionUtmDto;
     /**
      * ,
      * @type {Array<EventFunnelPreviousStageDto>}

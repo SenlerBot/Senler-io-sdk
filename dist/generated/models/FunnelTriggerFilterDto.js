@@ -23,7 +23,7 @@ exports.FunnelTriggerFilterDtoToJSONTyped = FunnelTriggerFilterDtoToJSONTyped;
  * @export
  */
 exports.FunnelTriggerFilterDtoTriggerEnum = {
-    LeadCreated: 'lead_created',
+    ContactCreated: 'contact_created',
     SubscriptionChanged: 'subscription_changed',
     BlacklistChanged: 'blacklist_changed',
     BlockedChanged: 'blocked_changed',

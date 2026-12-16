@@ -28,11 +28,17 @@ export interface SubmitRecipientStepDto {
      */
     dialogId?: string;
     /**
-     * ID select_recipient. lead_id, dialog_id.
+     * ID , 24 . channel_id, .
      * @type {string}
      * @memberof SubmitRecipientStepDto
      */
-    leadId?: string;
+    contactId?: string;
+    /**
+     *
+     * @type {string}
+     * @memberof SubmitRecipientStepDto
+     */
+    channelId?: string;
 }
 /**
  * Check if a given object implements the SubmitRecipientStepDto interface.

@@ -53,32 +53,32 @@ export interface UpdateInstalledAppToolsInstancesPrivateDataRequest {
  */
 export declare class AgentInstalledAppToolsApi extends runtime.BaseAPI {
     /**
-     * .
+     * . , .
      *
      */
     deleteInstalledAppToolsInstancesRaw(requestParameters: DeleteInstalledAppToolsInstancesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AgentInstalledAppToolsGroupDto>>>;
     /**
-     * .
+     * . , .
      *
      */
     deleteInstalledAppToolsInstances(requestParameters: DeleteInstalledAppToolsInstancesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AgentInstalledAppToolsGroupDto>>;
     /**
-     * .
-     * write-only
+     * (private_data) , . has_private_data=false. , setup_required.
+     *
      */
     deleteInstalledAppToolsInstancesPrivateDataRaw(requestParameters: DeleteInstalledAppToolsInstancesPrivateDataRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AgentInstalledAppToolsGroupDto>>>;
     /**
-     * .
-     * write-only
+     * (private_data) , . has_private_data=false. , setup_required.
+     *
      */
     deleteInstalledAppToolsInstancesPrivateData(requestParameters: DeleteInstalledAppToolsInstancesPrivateDataRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AgentInstalledAppToolsGroupDto>>;
     /**
-     * .
+     * . . , .
      *
      */
     installedAppToolsInstancesRaw(requestParameters: InstalledAppToolsInstancesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AgentInstalledAppToolsGroupDto>>>;
     /**
-     * .
+     * . . , .
      *
      */
     installedAppToolsInstances(requestParameters: InstalledAppToolsInstancesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AgentInstalledAppToolsGroupDto>>;
@@ -93,13 +93,13 @@ export declare class AgentInstalledAppToolsApi extends runtime.BaseAPI {
      */
     updateInstalledAppToolsInstances(requestParameters: UpdateInstalledAppToolsInstancesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AgentInstalledAppToolsGroupDto>>;
     /**
-     * .
-     * write-only
+     * private_data . has_private_data , .
+     *
      */
     updateInstalledAppToolsInstancesPrivateDataRaw(requestParameters: UpdateInstalledAppToolsInstancesPrivateDataRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AgentInstalledAppToolsGroupDto>>>;
     /**
-     * .
-     * write-only
+     * private_data . has_private_data , .
+     *
      */
     updateInstalledAppToolsInstancesPrivateData(requestParameters: UpdateInstalledAppToolsInstancesPrivateDataRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AgentInstalledAppToolsGroupDto>>;
 }

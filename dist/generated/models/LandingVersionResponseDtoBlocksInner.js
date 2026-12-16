@@ -22,6 +22,7 @@ const LandingBookingBlockResponseDto_1 = require("./LandingBookingBlockResponseD
 const LandingButtonBlockResponseDto_1 = require("./LandingButtonBlockResponseDto");
 const LandingCoverBlockResponseDto_1 = require("./LandingCoverBlockResponseDto");
 const LandingFeaturesBlockResponseDto_1 = require("./LandingFeaturesBlockResponseDto");
+const LandingFormBlockResponseDto_1 = require("./LandingFormBlockResponseDto");
 const LandingHtmlBlockResponseDto_1 = require("./LandingHtmlBlockResponseDto");
 const LandingImageBlockResponseDto_1 = require("./LandingImageBlockResponseDto");
 const LandingOtherBlockResponseDto_1 = require("./LandingOtherBlockResponseDto");
@@ -49,6 +50,8 @@ function LandingVersionResponseDtoBlocksInnerFromJSONTyped(json, ignoreDiscrimin
             return Object.assign({}, (0, LandingCoverBlockResponseDto_1.LandingCoverBlockResponseDtoFromJSONTyped)(json, true), { type: 'cover' });
         case 'features':
             return Object.assign({}, (0, LandingFeaturesBlockResponseDto_1.LandingFeaturesBlockResponseDtoFromJSONTyped)(json, true), { type: 'features' });
+        case 'form':
+            return Object.assign({}, (0, LandingFormBlockResponseDto_1.LandingFormBlockResponseDtoFromJSONTyped)(json, true), { type: 'form' });
         case 'html':
             return Object.assign({}, (0, LandingHtmlBlockResponseDto_1.LandingHtmlBlockResponseDtoFromJSONTyped)(json, true), { type: 'html' });
         case 'image':
@@ -89,6 +92,8 @@ function LandingVersionResponseDtoBlocksInnerToJSONTyped(value, ignoreDiscrimina
             return Object.assign({}, (0, LandingCoverBlockResponseDto_1.LandingCoverBlockResponseDtoToJSON)(value), { type: 'cover' });
         case 'features':
             return Object.assign({}, (0, LandingFeaturesBlockResponseDto_1.LandingFeaturesBlockResponseDtoToJSON)(value), { type: 'features' });
+        case 'form':
+            return Object.assign({}, (0, LandingFormBlockResponseDto_1.LandingFormBlockResponseDtoToJSON)(value), { type: 'form' });
         case 'html':
             return Object.assign({}, (0, LandingHtmlBlockResponseDto_1.LandingHtmlBlockResponseDtoToJSON)(value), { type: 'html' });
         case 'image':

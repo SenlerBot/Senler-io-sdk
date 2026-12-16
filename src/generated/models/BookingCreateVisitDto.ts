@@ -13,6 +13,28 @@
  */
 
 import { mapValues } from '../runtime';
+import type { BookingExpectedPriceDto } from './BookingExpectedPriceDto';
+import {
+    BookingExpectedPriceDtoFromJSON,
+    BookingExpectedPriceDtoFromJSONTyped,
+    BookingExpectedPriceDtoToJSON,
+    BookingExpectedPriceDtoToJSONTyped,
+} from './BookingExpectedPriceDto';
+import type { BookingManualDiscountDto } from './BookingManualDiscountDto';
+import {
+    BookingManualDiscountDtoFromJSON,
+    BookingManualDiscountDtoFromJSONTyped,
+    BookingManualDiscountDtoToJSON,
+    BookingManualDiscountDtoToJSONTyped,
+} from './BookingManualDiscountDto';
+import type { BookingServiceDiscountDto } from './BookingServiceDiscountDto';
+import {
+    BookingServiceDiscountDtoFromJSON,
+    BookingServiceDiscountDtoFromJSONTyped,
+    BookingServiceDiscountDtoToJSON,
+    BookingServiceDiscountDtoToJSONTyped,
+} from './BookingServiceDiscountDto';
+
 /**
  * BookingCreateVisitDto.
  * @export
@@ -20,11 +42,41 @@ import { mapValues } from '../runtime';
  */
 export interface BookingCreateVisitDto {
     /**
-     * ID ;
+     *
      * @type {string}
      * @memberof BookingCreateVisitDto
      */
-    leadId?: string;
+    promoCode?: string;
+    /**
+     *
+     * @type {BookingManualDiscountDto}
+     * @memberof BookingCreateVisitDto
+     */
+    manualDiscount?: BookingManualDiscountDto;
+    /**
+     * . .
+     * @type {Array<BookingServiceDiscountDto>}
+     * @memberof BookingCreateVisitDto
+     */
+    serviceDiscounts?: Array<BookingServiceDiscountDto>;
+    /**
+     * . .
+     * @type {Array<BookingExpectedPriceDto>}
+     * @memberof BookingCreateVisitDto
+     */
+    expectedPrices?: Array<BookingExpectedPriceDto>;
+    /**
+     * ID , 24 . channel_id, . .
+     * @type {string}
+     * @memberof BookingCreateVisitDto
+     */
+    contactId?: string;
+    /**
+     * .
+     * @type {string}
+     * @memberof BookingCreateVisitDto
+     */
+    channelId?: string;
     /**
      *
      * @type {string}
@@ -56,11 +108,17 @@ export interface BookingCreateVisitDto {
      */
     serviceIds: Array<string>;
     /**
-     *
+     * specialist_id . ID . .
+     * @type {Array<string>}
+     * @memberof BookingCreateVisitDto
+     */
+    specialistIds?: Array<string>;
+    /**
+     * , specialist_ids
      * @type {string}
      * @memberof BookingCreateVisitDto
      */
-    specialistId: string;
+    specialistId?: string;
     /**
      *
      * @type {Date}
@@ -78,7 +136,6 @@ export function instanceOfBookingCreateVisitDto(value: object): value is Booking
     if (!('clientEmail' in value) || value['clientEmail'] === undefined) return false;
     if (!('comment' in value) || value['comment'] === undefined) return false;
     if (!('serviceIds' in value) || value['serviceIds'] === undefined) return false;
-    if (!('specialistId' in value) || value['specialistId'] === undefined) return false;
     if (!('startsAt' in value) || value['startsAt'] === undefined) return false;
     return true;
 }
@@ -93,13 +150,19 @@ export function BookingCreateVisitDtoFromJSONTyped(json: any, ignoreDiscriminato
     }
     return {
 
-        'leadId': json['lead_id'] == null ? undefined : json['lead_id'],
+        'promoCode': json['promo_code'] == null ? undefined : json['promo_code'],
+        'manualDiscount': json['manual_discount'] == null ? undefined : BookingManualDiscountDtoFromJSON(json['manual_discount']),
+        'serviceDiscounts': json['service_discounts'] == null ? undefined : ((json['service_discounts'] as Array<any>).map(BookingServiceDiscountDtoFromJSON)),
+        'expectedPrices': json['expected_prices'] == null ? undefined : ((json['expected_prices'] as Array<any>).map(BookingExpectedPriceDtoFromJSON)),
+        'contactId': json['contact_id'] == null ? undefined : json['contact_id'],
+        'channelId': json['channel_id'] == null ? undefined : json['channel_id'],
         'clientName': json['client_name'],
         'clientPhone': json['client_phone'],
         'clientEmail': json['client_email'],
         'comment': json['comment'],
         'serviceIds': json['service_ids'],
-        'specialistId': json['specialist_id'],
+        'specialistIds': json['specialist_ids'] == null ? undefined : json['specialist_ids'],
+        'specialistId': json['specialist_id'] == null ? undefined : json['specialist_id'],
         'startsAt': (new Date(json['starts_at'])),
     };
 }
@@ -115,12 +178,18 @@ export function BookingCreateVisitDtoToJSONTyped(value?: BookingCreateVisitDto |
 
     return {
 
-        'lead_id': value['leadId'],
+        'promo_code': value['promoCode'],
+        'manual_discount': BookingManualDiscountDtoToJSON(value['manualDiscount']),
+        'service_discounts': value['serviceDiscounts'] == null ? undefined : ((value['serviceDiscounts'] as Array<any>).map(BookingServiceDiscountDtoToJSON)),
+        'expected_prices': value['expectedPrices'] == null ? undefined : ((value['expectedPrices'] as Array<any>).map(BookingExpectedPriceDtoToJSON)),
+        'contact_id': value['contactId'],
+        'channel_id': value['channelId'],
         'client_name': value['clientName'],
         'client_phone': value['clientPhone'],
         'client_email': value['clientEmail'],
         'comment': value['comment'],
         'service_ids': value['serviceIds'],
+        'specialist_ids': value['specialistIds'],
         'specialist_id': value['specialistId'],
         'starts_at': ((value['startsAt']).toISOString()),
     };

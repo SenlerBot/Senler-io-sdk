@@ -18,6 +18,7 @@ exports.BookingChangeAppointmentDtoFromJSON = BookingChangeAppointmentDtoFromJSO
 exports.BookingChangeAppointmentDtoFromJSONTyped = BookingChangeAppointmentDtoFromJSONTyped;
 exports.BookingChangeAppointmentDtoToJSON = BookingChangeAppointmentDtoToJSON;
 exports.BookingChangeAppointmentDtoToJSONTyped = BookingChangeAppointmentDtoToJSONTyped;
+const BookingExpectedPriceDto_1 = require("./BookingExpectedPriceDto");
 const BookingAppointmentStatus_1 = require("./BookingAppointmentStatus");
 /**
  * Check if a given object implements the BookingChangeAppointmentDto interface.
@@ -37,10 +38,14 @@ function BookingChangeAppointmentDtoFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
+        'sessionId': json['session_id'] == null ? undefined : json['session_id'],
+        'expectedSessionRevision': json['expected_session_revision'] == null ? undefined : json['expected_session_revision'],
+        'specialistIds': json['specialist_ids'] == null ? undefined : json['specialist_ids'],
+        'visitRevisions': json['visit_revisions'] == null ? undefined : json['visit_revisions'],
+        'recalculatePrice': json['recalculate_price'] == null ? undefined : (0, BookingExpectedPriceDto_1.BookingExpectedPriceDtoFromJSON)(json['recalculate_price']),
         'waitlistConsentStartsAt': json['waitlist_consent_starts_at'] == null ? undefined : (new Date(json['waitlist_consent_starts_at'])),
         'id': json['id'],
         'expectedRevision': json['expected_revision'],
-        'sessionId': json['session_id'] == null ? undefined : json['session_id'],
         'specialistId': json['specialist_id'] == null ? undefined : json['specialist_id'],
         'startsAt': json['starts_at'] == null ? undefined : (new Date(json['starts_at'])),
         'status': json['status'] == null ? undefined : (0, BookingAppointmentStatus_1.BookingAppointmentStatusFromJSON)(json['status']),
@@ -55,10 +60,14 @@ function BookingChangeAppointmentDtoToJSONTyped(value, ignoreDiscriminator = fal
         return value;
     }
     return {
+        'session_id': value['sessionId'],
+        'expected_session_revision': value['expectedSessionRevision'],
+        'specialist_ids': value['specialistIds'],
+        'visit_revisions': value['visitRevisions'],
+        'recalculate_price': (0, BookingExpectedPriceDto_1.BookingExpectedPriceDtoToJSON)(value['recalculatePrice']),
         'waitlist_consent_starts_at': value['waitlistConsentStartsAt'] == null ? undefined : ((value['waitlistConsentStartsAt']).toISOString()),
         'id': value['id'],
         'expected_revision': value['expectedRevision'],
-        'session_id': value['sessionId'],
         'specialist_id': value['specialistId'],
         'starts_at': value['startsAt'] == null ? undefined : ((value['startsAt']).toISOString()),
         'status': (0, BookingAppointmentStatus_1.BookingAppointmentStatusToJSON)(value['status']),

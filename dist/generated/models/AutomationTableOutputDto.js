@@ -24,7 +24,7 @@ exports.AutomationTableOutputDtoToJSONTyped = AutomationTableOutputDtoToJSONType
  */
 exports.AutomationTableOutputDtoVariableScopeEnum = {
     Run: 'run',
-    Lead: 'lead',
+    Contact: 'contact',
     Dialog: 'dialog',
     Project: 'project'
 };

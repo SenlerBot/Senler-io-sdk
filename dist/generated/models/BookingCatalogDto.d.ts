@@ -12,6 +12,7 @@
 import type { BookingCategoryDto } from './BookingCategoryDto';
 import type { BookingScheduleDto } from './BookingScheduleDto';
 import type { BookingCurrencyDto } from './BookingCurrencyDto';
+import type { BookingPositionDto } from './BookingPositionDto';
 import type { BookingSeriesDto } from './BookingSeriesDto';
 import type { BookingSettingsDto } from './BookingSettingsDto';
 import type { BookingSpecialistDto } from './BookingSpecialistDto';
@@ -29,6 +30,12 @@ export interface BookingCatalogDto {
      * @memberof BookingCatalogDto
      */
     categories: Array<BookingCategoryDto>;
+    /**
+     *
+     * @type {Array<BookingPositionDto>}
+     * @memberof BookingCatalogDto
+     */
+    positions: Array<BookingPositionDto>;
     /**
      *
      * @type {BookingSettingsDto}

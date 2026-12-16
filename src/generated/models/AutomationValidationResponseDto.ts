@@ -28,6 +28,12 @@ import {
  */
 export interface AutomationValidationResponseDto {
     /**
+     * . expected_draft_revision.
+     * @type {number}
+     * @memberof AutomationValidationResponseDto
+     */
+    draftRevision: number;
+    /**
      * .
      * @type {boolean}
      * @memberof AutomationValidationResponseDto
@@ -51,6 +57,7 @@ export interface AutomationValidationResponseDto {
  * Check if a given object implements the AutomationValidationResponseDto interface.
  */
 export function instanceOfAutomationValidationResponseDto(value: object): value is AutomationValidationResponseDto {
+    if (!('draftRevision' in value) || value['draftRevision'] === undefined) return false;
     if (!('valid' in value) || value['valid'] === undefined) return false;
     if (!('errors' in value) || value['errors'] === undefined) return false;
     if (!('warnings' in value) || value['warnings'] === undefined) return false;
@@ -67,6 +74,7 @@ export function AutomationValidationResponseDtoFromJSONTyped(json: any, ignoreDi
     }
     return {
 
+        'draftRevision': json['draft_revision'],
         'valid': json['valid'],
         'errors': ((json['errors'] as Array<any>).map(AutomationValidationIssueDtoFromJSON)),
         'warnings': ((json['warnings'] as Array<any>).map(AutomationValidationIssueDtoFromJSON)),
@@ -84,6 +92,7 @@ export function AutomationValidationResponseDtoToJSONTyped(value?: AutomationVal
 
     return {
 
+        'draft_revision': value['draftRevision'],
         'valid': value['valid'],
         'errors': ((value['errors'] as Array<any>).map(AutomationValidationIssueDtoToJSON)),
         'warnings': ((value['warnings'] as Array<any>).map(AutomationValidationIssueDtoToJSON)),

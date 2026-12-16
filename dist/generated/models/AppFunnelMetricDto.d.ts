@@ -77,7 +77,7 @@ export type AppFunnelMetricDtoTimeModesEnum = typeof AppFunnelMetricDtoTimeModes
 export declare const AppFunnelMetricDtoIdentityEnum: {
     readonly None: "none";
     readonly ExternalId: "external_id";
-    readonly LeadId: "lead_id";
+    readonly ContactId: "contact_id";
 };
 export type AppFunnelMetricDtoIdentityEnum = typeof AppFunnelMetricDtoIdentityEnum[keyof typeof AppFunnelMetricDtoIdentityEnum];
 /**

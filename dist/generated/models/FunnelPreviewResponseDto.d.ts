@@ -9,7 +9,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { FunnelPreviewLeadDto } from './FunnelPreviewLeadDto';
+import type { FunnelPreviewContactDto } from './FunnelPreviewContactDto';
 /**
  * FunnelPreviewResponseDto.
  * @export
@@ -18,10 +18,10 @@ import type { FunnelPreviewLeadDto } from './FunnelPreviewLeadDto';
 export interface FunnelPreviewResponseDto {
     /**
      * 50
-     * @type {Array<FunnelPreviewLeadDto>}
+     * @type {Array<FunnelPreviewContactDto>}
      * @memberof FunnelPreviewResponseDto
      */
-    leads: Array<FunnelPreviewLeadDto>;
+    contacts: Array<FunnelPreviewContactDto>;
     /**
      * ;
      * @type {boolean}

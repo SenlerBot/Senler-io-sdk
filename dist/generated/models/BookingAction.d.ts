@@ -14,11 +14,14 @@
  * @export
  */
 export declare const BookingAction: {
+    readonly PricingChange: "pricing.change";
     readonly SettingsUpdate: "settings.update";
     readonly ServiceSave: "service.save";
     readonly ServiceDelete: "service.delete";
     readonly CategorySave: "category.save";
     readonly CategoryDelete: "category.delete";
+    readonly PositionSave: "position.save";
+    readonly PositionDelete: "position.delete";
     readonly SpecialistSave: "specialist.save";
     readonly SpecialistDelete: "specialist.delete";
     readonly ResourceSave: "resource.save";

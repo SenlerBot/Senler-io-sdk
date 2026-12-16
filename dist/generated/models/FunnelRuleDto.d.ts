@@ -82,7 +82,7 @@ export interface FunnelRuleDto {
  * @export
  */
 export declare const FunnelRuleDtoTriggerEnum: {
-    readonly LeadCreated: "lead_created";
+    readonly ContactCreated: "contact_created";
     readonly SubscriptionChanged: "subscription_changed";
     readonly BlacklistChanged: "blacklist_changed";
     readonly BlockedChanged: "blocked_changed";
@@ -106,7 +106,7 @@ export type FunnelRuleDtoTriggerEnum = typeof FunnelRuleDtoTriggerEnum[keyof typ
  * @export
  */
 export declare const FunnelRuleDtoTriggersEnum: {
-    readonly LeadCreated: "lead_created";
+    readonly ContactCreated: "contact_created";
     readonly SubscriptionChanged: "subscription_changed";
     readonly BlacklistChanged: "blacklist_changed";
     readonly BlockedChanged: "blocked_changed";

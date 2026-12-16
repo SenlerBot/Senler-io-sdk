@@ -25,7 +25,7 @@ import type { EventSourceTelegramTopicContextDto } from './EventSourceTelegramTo
 import type { EventSourceVkPeerContextDto } from './EventSourceVkPeerContextDto';
 import type { EventSourceVkWallPostCommentContextDto } from './EventSourceVkWallPostCommentContextDto';
 import type { EventSourceWhatsAppChatContextDto } from './EventSourceWhatsAppChatContextDto';
-import type { EventSourceWidgetLeadContextDto } from './EventSourceWidgetLeadContextDto';
+import type { EventSourceWidgetContactContextDto } from './EventSourceWidgetContactContextDto';
 /**
  * @type DialogChatEventDtoSourceContext
  * kind data_*
@@ -64,8 +64,8 @@ export type DialogChatEventDtoSourceContext = {
 } & EventSourceVkWallPostCommentContextDto | {
     kind: 'whatsapp_chat';
 } & EventSourceWhatsAppChatContextDto | {
-    kind: 'widget_lead';
-} & EventSourceWidgetLeadContextDto;
+    kind: 'widget_contact';
+} & EventSourceWidgetContactContextDto;
 export declare function DialogChatEventDtoSourceContextFromJSON(json: any): DialogChatEventDtoSourceContext;
 export declare function DialogChatEventDtoSourceContextFromJSONTyped(json: any, ignoreDiscriminator: boolean): DialogChatEventDtoSourceContext;
 export declare function DialogChatEventDtoSourceContextToJSON(json: any): any;

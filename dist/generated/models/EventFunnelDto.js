@@ -23,7 +23,7 @@ const FunnelRuleDto_1 = require("./FunnelRuleDto");
 const EventFunnelAutomationDto_1 = require("./EventFunnelAutomationDto");
 const EventFunnelPreviousStageDto_1 = require("./EventFunnelPreviousStageDto");
 const FunnelMarkerSnapshotDto_1 = require("./FunnelMarkerSnapshotDto");
-const LeadSubscriptionUtmDto_1 = require("./LeadSubscriptionUtmDto");
+const ContactSubscriptionUtmDto_1 = require("./ContactSubscriptionUtmDto");
 /**
  * @export
  */
@@ -78,6 +78,7 @@ function EventFunnelDtoFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
+        'contactId': json['contact_id'] == null ? undefined : json['contact_id'],
         'markers': json['markers'] == null ? undefined : (json['markers'].map(FunnelMarkerSnapshotDto_1.FunnelMarkerSnapshotDtoFromJSON)),
         'fromMarkers': json['from_markers'] == null ? undefined : (json['from_markers'].map(FunnelMarkerSnapshotDto_1.FunnelMarkerSnapshotDtoFromJSON)),
         'addedMarkers': json['added_markers'] == null ? undefined : (json['added_markers'].map(FunnelMarkerSnapshotDto_1.FunnelMarkerSnapshotDtoFromJSON)),
@@ -99,7 +100,7 @@ function EventFunnelDtoFromJSONTyped(json, ignoreDiscriminator) {
         'sourceKey': json['source_key'],
         'sourceEventId': json['source_event_id'],
         'rule': (0, FunnelRuleDto_1.FunnelRuleDtoFromJSON)(json['rule']),
-        'entryUtm': (0, LeadSubscriptionUtmDto_1.LeadSubscriptionUtmDtoFromJSON)(json['entry_utm']),
+        'entryUtm': (0, ContactSubscriptionUtmDto_1.ContactSubscriptionUtmDtoFromJSON)(json['entry_utm']),
         'previousStages': json['previous_stages'] == null ? undefined : (json['previous_stages'].map(EventFunnelPreviousStageDto_1.EventFunnelPreviousStageDtoFromJSON)),
     };
 }
@@ -111,6 +112,7 @@ function EventFunnelDtoToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
+        'contact_id': value['contactId'],
         'markers': value['markers'] == null ? undefined : (value['markers'].map(FunnelMarkerSnapshotDto_1.FunnelMarkerSnapshotDtoToJSON)),
         'from_markers': value['fromMarkers'] == null ? undefined : (value['fromMarkers'].map(FunnelMarkerSnapshotDto_1.FunnelMarkerSnapshotDtoToJSON)),
         'added_markers': value['addedMarkers'] == null ? undefined : (value['addedMarkers'].map(FunnelMarkerSnapshotDto_1.FunnelMarkerSnapshotDtoToJSON)),
@@ -132,7 +134,7 @@ function EventFunnelDtoToJSONTyped(value, ignoreDiscriminator = false) {
         'source_key': value['sourceKey'],
         'source_event_id': value['sourceEventId'],
         'rule': (0, FunnelRuleDto_1.FunnelRuleDtoToJSON)(value['rule']),
-        'entry_utm': (0, LeadSubscriptionUtmDto_1.LeadSubscriptionUtmDtoToJSON)(value['entryUtm']),
+        'entry_utm': (0, ContactSubscriptionUtmDto_1.ContactSubscriptionUtmDtoToJSON)(value['entryUtm']),
         'previous_stages': value['previousStages'] == null ? undefined : (value['previousStages'].map(EventFunnelPreviousStageDto_1.EventFunnelPreviousStageDtoToJSON)),
     };
 }

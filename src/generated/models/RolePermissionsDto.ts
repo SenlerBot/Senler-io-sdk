@@ -120,13 +120,13 @@ export interface RolePermissionsDto {
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
-    canViewLeads: boolean;
+    canViewContacts: boolean;
     /**
      * ( )
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
-    canManageLeads: boolean;
+    canManageContacts: boolean;
     /**
      *
      * @type {boolean}
@@ -389,8 +389,8 @@ export function instanceOfRolePermissionsDto(value: object): value is RolePermis
     if (!('canManageDeliveries' in value) || value['canManageDeliveries'] === undefined) return false;
     if (!('canViewSpaces' in value) || value['canViewSpaces'] === undefined) return false;
     if (!('canManageSpaces' in value) || value['canManageSpaces'] === undefined) return false;
-    if (!('canViewLeads' in value) || value['canViewLeads'] === undefined) return false;
-    if (!('canManageLeads' in value) || value['canManageLeads'] === undefined) return false;
+    if (!('canViewContacts' in value) || value['canViewContacts'] === undefined) return false;
+    if (!('canManageContacts' in value) || value['canManageContacts'] === undefined) return false;
     if (!('canViewSegments' in value) || value['canViewSegments'] === undefined) return false;
     if (!('canManageSegments' in value) || value['canManageSegments'] === undefined) return false;
     if (!('canViewLandings' in value) || value['canViewLandings'] === undefined) return false;
@@ -460,8 +460,8 @@ export function RolePermissionsDtoFromJSONTyped(json: any, ignoreDiscriminator: 
         'canManageDeliveries': json['can_manage_deliveries'],
         'canViewSpaces': json['can_view_spaces'],
         'canManageSpaces': json['can_manage_spaces'],
-        'canViewLeads': json['can_view_leads'],
-        'canManageLeads': json['can_manage_leads'],
+        'canViewContacts': json['can_view_contacts'],
+        'canManageContacts': json['can_manage_contacts'],
         'canViewSegments': json['can_view_segments'],
         'canManageSegments': json['can_manage_segments'],
         'canViewLandings': json['can_view_landings'],
@@ -532,8 +532,8 @@ export function RolePermissionsDtoToJSONTyped(value?: RolePermissionsDto | null,
         'can_manage_deliveries': value['canManageDeliveries'],
         'can_view_spaces': value['canViewSpaces'],
         'can_manage_spaces': value['canManageSpaces'],
-        'can_view_leads': value['canViewLeads'],
-        'can_manage_leads': value['canManageLeads'],
+        'can_view_contacts': value['canViewContacts'],
+        'can_manage_contacts': value['canManageContacts'],
         'can_view_segments': value['canViewSegments'],
         'can_manage_segments': value['canManageSegments'],
         'can_view_landings': value['canViewLandings'],

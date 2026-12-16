@@ -16,7 +16,7 @@
  */
 export interface ImportCoverImageDto {
     /**
-     * HTTP(S) URL , storage_url . url attachment_id. ; PUT .
+     * HTTP(S) URL , storage_url . url attachment_id. PUT .
      * @type {string}
      * @memberof ImportCoverImageDto
      */
@@ -28,7 +28,7 @@ export interface ImportCoverImageDto {
      */
     attachmentId?: string;
     /**
-     * . MIME-, .
+     * . .
      * @type {string}
      * @memberof ImportCoverImageDto
      */

@@ -33,7 +33,7 @@ const EventSourceTelegramTopicContextDto_1 = require("./EventSourceTelegramTopic
 const EventSourceVkPeerContextDto_1 = require("./EventSourceVkPeerContextDto");
 const EventSourceVkWallPostCommentContextDto_1 = require("./EventSourceVkWallPostCommentContextDto");
 const EventSourceWhatsAppChatContextDto_1 = require("./EventSourceWhatsAppChatContextDto");
-const EventSourceWidgetLeadContextDto_1 = require("./EventSourceWidgetLeadContextDto");
+const EventSourceWidgetContactContextDto_1 = require("./EventSourceWidgetContactContextDto");
 function DialogChatEventDtoSourceContextFromJSON(json) {
     return DialogChatEventDtoSourceContextFromJSONTyped(json, false);
 }
@@ -74,8 +74,8 @@ function DialogChatEventDtoSourceContextFromJSONTyped(json, ignoreDiscriminator)
             return Object.assign({}, (0, EventSourceVkWallPostCommentContextDto_1.EventSourceVkWallPostCommentContextDtoFromJSONTyped)(json, true), { kind: 'vk_wall_post_comment' });
         case 'whatsapp_chat':
             return Object.assign({}, (0, EventSourceWhatsAppChatContextDto_1.EventSourceWhatsAppChatContextDtoFromJSONTyped)(json, true), { kind: 'whatsapp_chat' });
-        case 'widget_lead':
-            return Object.assign({}, (0, EventSourceWidgetLeadContextDto_1.EventSourceWidgetLeadContextDtoFromJSONTyped)(json, true), { kind: 'widget_lead' });
+        case 'widget_contact':
+            return Object.assign({}, (0, EventSourceWidgetContactContextDto_1.EventSourceWidgetContactContextDtoFromJSONTyped)(json, true), { kind: 'widget_contact' });
         default:
             throw new Error(`No variant of DialogChatEventDtoSourceContext exists with 'kind=${json['kind']}'`);
     }
@@ -120,8 +120,8 @@ function DialogChatEventDtoSourceContextToJSONTyped(value, ignoreDiscriminator =
             return Object.assign({}, (0, EventSourceVkWallPostCommentContextDto_1.EventSourceVkWallPostCommentContextDtoToJSON)(value), { kind: 'vk_wall_post_comment' });
         case 'whatsapp_chat':
             return Object.assign({}, (0, EventSourceWhatsAppChatContextDto_1.EventSourceWhatsAppChatContextDtoToJSON)(value), { kind: 'whatsapp_chat' });
-        case 'widget_lead':
-            return Object.assign({}, (0, EventSourceWidgetLeadContextDto_1.EventSourceWidgetLeadContextDtoToJSON)(value), { kind: 'widget_lead' });
+        case 'widget_contact':
+            return Object.assign({}, (0, EventSourceWidgetContactContextDto_1.EventSourceWidgetContactContextDtoToJSON)(value), { kind: 'widget_contact' });
         default:
             throw new Error(`No variant of DialogChatEventDtoSourceContext exists with 'kind=${value['kind']}'`);
     }

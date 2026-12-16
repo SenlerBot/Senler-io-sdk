@@ -65,6 +65,7 @@ export const LandingVariantInitialContentDtoTypeEnum = {
     Widget: 'widget',
     App: 'app',
     Booking: 'booking',
+    Form: 'form',
     Other: 'other'
 } as const;
 export type LandingVariantInitialContentDtoTypeEnum = typeof LandingVariantInitialContentDtoTypeEnum[keyof typeof LandingVariantInitialContentDtoTypeEnum];

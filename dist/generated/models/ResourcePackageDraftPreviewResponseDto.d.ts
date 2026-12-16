@@ -62,7 +62,7 @@ export declare const ResourcePackageDraftPreviewResponseDtoRootResourceTypeEnum:
     readonly Agent: "agent";
     readonly Delivery: "delivery";
     readonly ProjectVariable: "project_variable";
-    readonly LeadVariableDefinition: "lead_variable_definition";
+    readonly ContactVariableDefinition: "contact_variable_definition";
     readonly DialogVariableDefinition: "dialog_variable_definition";
     readonly Segment: "segment";
     readonly SegmentConsentDocument: "segment_consent_document";

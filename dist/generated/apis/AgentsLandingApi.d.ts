@@ -10,7 +10,7 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import type { AgentLandingLinksResponseDto, ConfirmS3UploadDto, DeleteLandingBlockDto, GetLandingAssetUploadUrlDto, ImportImageDto, LandingAssetUploadResponseDto, LandingBlockDeleteMutationResponseDto, LandingBlockOrderMutationResponseDto, LandingPersonalizationMutationResponseDto, LandingPreviewResponseDto, LandingPublicationValidationDto, LandingPublicationsListResponseDto, LandingRealtimeFocusResponseDto, LandingResponseDto, LandingStatisticsReportDto, MoveLandingBlockDto, MutateAgentLandingPersonalizationDto, PreviewAnonymousLandingDto, PreviewLeadLandingDto, S3UploadUrlResponseDto, UpdateLandingDraftDto, UpdateLandingRealtimeFocusDto } from '../models/index';
+import type { AgentLandingLinksResponseDto, ConfirmS3UploadDto, DeleteLandingBlockDto, GetLandingAssetUploadUrlDto, ImportImageDto, LandingAssetUploadResponseDto, LandingBlockDeleteMutationResponseDto, LandingBlockOrderMutationResponseDto, LandingPersonalizationMutationResponseDto, LandingPreviewResponseDto, LandingPublicationValidationDto, LandingPublicationsListResponseDto, LandingPublicationsPageResponseDto, LandingRealtimeFocusResponseDto, LandingResponseDto, LandingStatisticsReportDto, MoveLandingBlockDto, MutateAgentLandingPersonalizationDto, PreviewAnonymousLandingDto, PreviewContactLandingDto, S3UploadUrlResponseDto, UpdateLandingDraftDto, UpdateLandingRealtimeFocusDto } from '../models/index';
 export interface DeleteLandingBlocksRequest {
     agentId: string;
     blockId: string;
@@ -29,6 +29,13 @@ export interface GetLandingPublicationValidationRequest {
 export interface GetLandingPublicationsRequest {
     agentId: string;
     acceptLanguage?: GetLandingPublicationsAcceptLanguageEnum;
+}
+export interface GetLandingPublicationsPageRequest {
+    agentId: string;
+    kind?: GetLandingPublicationsPageKindEnum;
+    limit?: number;
+    cursor?: string;
+    acceptLanguage?: GetLandingPublicationsPageAcceptLanguageEnum;
 }
 export interface GetLandingShareLinksRequest {
     agentId: string;
@@ -72,10 +79,10 @@ export interface LandingPreviewRequest {
     previewAnonymousLandingDto: PreviewAnonymousLandingDto;
     acceptLanguage?: LandingPreviewAcceptLanguageEnum;
 }
-export interface LandingPreviewLeadRequest {
+export interface LandingPreviewContactRequest {
     agentId: string;
-    previewLeadLandingDto: PreviewLeadLandingDto;
-    acceptLanguage?: LandingPreviewLeadAcceptLanguageEnum;
+    previewContactLandingDto: PreviewContactLandingDto;
+    acceptLanguage?: LandingPreviewContactAcceptLanguageEnum;
 }
 export interface UpdateLandingDraftRequest {
     agentId: string;
@@ -134,6 +141,16 @@ export declare class AgentsLandingApi extends runtime.BaseAPI {
      */
     getLandingPublications(requestParameters: GetLandingPublicationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingPublicationsListResponseDto>;
     /**
+     * 10 . kind=app_release. next_cursor cursor .
+     *
+     */
+    getLandingPublicationsPageRaw(requestParameters: GetLandingPublicationsPageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingPublicationsPageResponseDto>>;
+    /**
+     * 10 . kind=app_release. next_cursor cursor .
+     *
+     */
+    getLandingPublicationsPage(requestParameters: GetLandingPublicationsPageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingPublicationsPageResponseDto>;
+    /**
      * : . state next_action, . prepare_landing AgentsUser ensureAcquisition, publish_agent . AgentsUser getSubscriptionLinks. VK, Telegram MAX.
      *
      */
@@ -164,13 +181,13 @@ export declare class AgentsLandingApi extends runtime.BaseAPI {
      */
     landingAssetsConfirm(requestParameters: LandingAssetsConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingAssetUploadResponseDto>;
     /**
-     * PNG, JPEG WebP 10 , 8000 40 . url , , . .
-     * URL attachment_id
+     * url attachment_id PNG, JPEG, WebP PDF 10 . . PDF url , . , . 8000 40 . .
+     * PDF URL attachment_id
      */
     landingAssetsFromUrlRaw(requestParameters: LandingAssetsFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingAssetUploadResponseDto>>;
     /**
-     * PNG, JPEG WebP 10 , 8000 40 . url , , . .
-     * URL attachment_id
+     * url attachment_id PNG, JPEG, WebP PDF 10 . . PDF url , . , . 8000 40 . .
+     * PDF URL attachment_id
      */
     landingAssetsFromUrl(requestParameters: LandingAssetsFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingAssetUploadResponseDto>;
     /**
@@ -217,12 +234,12 @@ export declare class AgentsLandingApi extends runtime.BaseAPI {
      * input_data ; . - . A/B-; .
      *
      */
-    landingPreviewLeadRaw(requestParameters: LandingPreviewLeadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingPreviewResponseDto>>;
+    landingPreviewContactRaw(requestParameters: LandingPreviewContactRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingPreviewResponseDto>>;
     /**
      * input_data ; . - . A/B-; .
      *
      */
-    landingPreviewLead(requestParameters: LandingPreviewLeadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingPreviewResponseDto>;
+    landingPreviewContact(requestParameters: LandingPreviewContactRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingPreviewResponseDto>;
     /**
      * settings expected_settings_revision; . .
      *
@@ -276,6 +293,22 @@ export declare const GetLandingPublicationsAcceptLanguageEnum: {
     readonly En: "en";
 };
 export type GetLandingPublicationsAcceptLanguageEnum = typeof GetLandingPublicationsAcceptLanguageEnum[keyof typeof GetLandingPublicationsAcceptLanguageEnum];
+/**
+ * @export
+ */
+export declare const GetLandingPublicationsPageKindEnum: {
+    readonly Published: "published";
+    readonly AppRelease: "app_release";
+};
+export type GetLandingPublicationsPageKindEnum = typeof GetLandingPublicationsPageKindEnum[keyof typeof GetLandingPublicationsPageKindEnum];
+/**
+ * @export
+ */
+export declare const GetLandingPublicationsPageAcceptLanguageEnum: {
+    readonly Ru: "ru";
+    readonly En: "en";
+};
+export type GetLandingPublicationsPageAcceptLanguageEnum = typeof GetLandingPublicationsPageAcceptLanguageEnum[keyof typeof GetLandingPublicationsPageAcceptLanguageEnum];
 /**
  * @export
  */
@@ -352,11 +385,11 @@ export type LandingPreviewAcceptLanguageEnum = typeof LandingPreviewAcceptLangua
 /**
  * @export
  */
-export declare const LandingPreviewLeadAcceptLanguageEnum: {
+export declare const LandingPreviewContactAcceptLanguageEnum: {
     readonly Ru: "ru";
     readonly En: "en";
 };
-export type LandingPreviewLeadAcceptLanguageEnum = typeof LandingPreviewLeadAcceptLanguageEnum[keyof typeof LandingPreviewLeadAcceptLanguageEnum];
+export type LandingPreviewContactAcceptLanguageEnum = typeof LandingPreviewContactAcceptLanguageEnum[keyof typeof LandingPreviewContactAcceptLanguageEnum];
 /**
  * @export
  */

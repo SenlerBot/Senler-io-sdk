@@ -44,7 +44,8 @@ export interface DialogSearchTopMatchDto {
  * @export
  */
 export declare const DialogSearchTopMatchDtoSenderTypeEnum: {
-    readonly Lead: "lead";
+    readonly Contact: "contact";
+    readonly ExternalUser: "external_user";
     readonly User: "user";
     readonly Admin: "admin";
     readonly App: "app";

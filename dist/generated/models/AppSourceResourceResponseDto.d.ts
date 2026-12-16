@@ -73,7 +73,7 @@ export declare const AppSourceResourceResponseDtoTypeEnum: {
     readonly KnowledgeTable: "knowledge_table";
     readonly Metric: "metric";
     readonly ProjectVariable: "project_variable";
-    readonly LeadVariableDefinition: "lead_variable_definition";
+    readonly ContactVariableDefinition: "contact_variable_definition";
     readonly DialogVariableDefinition: "dialog_variable_definition";
 };
 export type AppSourceResourceResponseDtoTypeEnum = typeof AppSourceResourceResponseDtoTypeEnum[keyof typeof AppSourceResourceResponseDtoTypeEnum];

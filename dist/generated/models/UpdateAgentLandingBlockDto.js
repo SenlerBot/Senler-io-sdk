@@ -37,6 +37,7 @@ exports.UpdateAgentLandingBlockDtoTypeEnum = {
     Widget: 'widget',
     App: 'app',
     Booking: 'booking',
+    Form: 'form',
     Other: 'other'
 };
 /**

@@ -55,12 +55,12 @@ export interface GetActiveForTrainingRequest {
  */
 export declare class DataSourcesApi extends runtime.BaseAPI {
     /**
-     *
+     * URL . URL, id. name , config . .
      *
      */
     bindWebsiteRaw(requestParameters: BindWebsiteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DataSourceResponseDto>>;
     /**
-     *
+     * URL . URL, id. name , config . .
      *
      */
     bindWebsite(requestParameters: BindWebsiteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DataSourceResponseDto>;
@@ -75,72 +75,72 @@ export declare class DataSourcesApi extends runtime.BaseAPI {
      */
     dataSourcesCreate(requestParameters: DataSourcesCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DataSourceResponseDto>;
     /**
-     *
+     * ID . ID.
      *
      */
     dataSourcesDeactivateRaw(requestParameters: DataSourcesDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
     /**
-     *
+     * ID . ID.
      *
      */
     dataSourcesDeactivate(requestParameters: DataSourcesDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
     /**
-     *
+     * , .
      * ID
      */
     dataSourcesGetByIdRaw(requestParameters: DataSourcesGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DataSourceResponseDto>>;
     /**
-     *
+     * , .
      * ID
      */
     dataSourcesGetById(requestParameters: DataSourcesGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DataSourceResponseDto>;
     /**
-     *
+     * , . .
      *
      */
     dataSourcesListRaw(requestParameters: DataSourcesListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<DataSourceResponseDto>>>;
     /**
-     *
+     * , . .
      *
      */
     dataSourcesList(requestParameters: DataSourcesListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<DataSourceResponseDto>>;
     /**
-     *
+     * . , is_enabled_for_training=false. config .
      *
      */
     dataSourcesUpdateRaw(requestParameters: DataSourcesUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DataSourceResponseDto>>;
     /**
-     *
+     * . , is_enabled_for_training=false. config .
      *
      */
     dataSourcesUpdate(requestParameters: DataSourcesUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DataSourceResponseDto>;
     /**
-     *
+     * ID .
      *
      */
     dataSourcesUpdateRestoreRaw(requestParameters: DataSourcesUpdateRestoreRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DataSourceResponseDto>>;
     /**
-     *
+     * ID .
      *
      */
     dataSourcesUpdateRestore(requestParameters: DataSourcesUpdateRestoreRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DataSourceResponseDto>;
     /**
-     *
+     * , , .
      *
      */
     dataSourcesValidateRaw(requestParameters: DataSourcesValidateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ValidateDataSourceResultDto>>;
     /**
-     *
+     * , , .
      *
      */
     dataSourcesValidate(requestParameters: DataSourcesValidateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ValidateDataSourceResultDto>;
     /**
-     * ,
+     * , . is_active=true is_enabled_for_training=true.
      *
      */
     getActiveForTrainingRaw(requestParameters: GetActiveForTrainingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<DataSourceResponseDto>>>;
     /**
-     * ,
+     * , . is_active=true is_enabled_for_training=true.
      *
      */
     getActiveForTraining(requestParameters: GetActiveForTrainingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<DataSourceResponseDto>>;

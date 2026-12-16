@@ -38,11 +38,11 @@ export interface CreateDateVariableDto {
      */
     agentInstruction?: string;
     /**
-     * value.
-     * @type {Date}
+     * ISO 8601. (mixed type)
+     * @type {{ [key: string]: any; }}
      * @memberof CreateDateVariableDto
      */
-    value: Date;
+    value: { [key: string]: any; };
 }
 
 /**
@@ -67,7 +67,7 @@ export function CreateDateVariableDtoFromJSONTyped(json: any, ignoreDiscriminato
         'name': json['name'],
         'description': json['description'] == null ? undefined : json['description'],
         'agentInstruction': json['agent_instruction'] == null ? undefined : json['agent_instruction'],
-        'value': (new Date(json['value'])),
+        'value': json['value'],
     };
 }
 
@@ -85,6 +85,6 @@ export function CreateDateVariableDtoToJSONTyped(value?: CreateDateVariableDto |
         'name': value['name'],
         'description': value['description'],
         'agent_instruction': value['agentInstruction'],
-        'value': ((value['value']).toISOString()),
+        'value': value['value'],
     };
 }

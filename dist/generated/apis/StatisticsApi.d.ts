@@ -10,7 +10,7 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import type { CabinetStatisticsAiResponseToolsResponseDto, CabinetStatisticsCommunicationsResponseDto, CabinetStatisticsCostsResponseDto, CabinetStatisticsLeadSubscriptionEventsResponseDto, CabinetStatisticsLeadsResponseDto, CabinetStatisticsOverviewResponseDto, LiveVoiceStatisticsDto } from '../models/index';
+import type { CabinetStatisticsAiResponseToolsResponseDto, CabinetStatisticsCommunicationsResponseDto, CabinetStatisticsContactSubscriptionEventsResponseDto, CabinetStatisticsContactsResponseDto, CabinetStatisticsCostsResponseDto, CabinetStatisticsOverviewResponseDto, LiveVoiceStatisticsDto } from '../models/index';
 export interface GetCommunicationsRequest {
     period: GetCommunicationsPeriodEnum;
     projectId: string;
@@ -18,6 +18,16 @@ export interface GetCommunicationsRequest {
     operatorUserId?: string;
     timezone?: string;
     acceptLanguage?: GetCommunicationsAcceptLanguageEnum;
+}
+export interface GetContactsSubscriptionEventsRequest {
+    period: GetContactsSubscriptionEventsPeriodEnum;
+    projectId: string;
+    channelId?: string;
+    operatorUserId?: string;
+    timezone?: string;
+    limit?: number;
+    cursor?: string;
+    acceptLanguage?: GetContactsSubscriptionEventsAcceptLanguageEnum;
 }
 export interface GetCostsRequest {
     period: GetCostsPeriodEnum;
@@ -36,24 +46,6 @@ export interface GetCostsAiResponseToolsRequest {
     offset?: number;
     acceptLanguage?: GetCostsAiResponseToolsAcceptLanguageEnum;
 }
-export interface GetLeadsRequest {
-    period: GetLeadsPeriodEnum;
-    projectId: string;
-    channelId?: string;
-    operatorUserId?: string;
-    timezone?: string;
-    acceptLanguage?: GetLeadsAcceptLanguageEnum;
-}
-export interface GetLeadsSubscriptionEventsRequest {
-    period: GetLeadsSubscriptionEventsPeriodEnum;
-    projectId: string;
-    channelId?: string;
-    operatorUserId?: string;
-    timezone?: string;
-    limit?: number;
-    cursor?: string;
-    acceptLanguage?: GetLeadsSubscriptionEventsAcceptLanguageEnum;
-}
 export interface GetOverviewRequest {
     period: GetOverviewPeriodEnum;
     projectId: string;
@@ -61,6 +53,14 @@ export interface GetOverviewRequest {
     operatorUserId?: string;
     timezone?: string;
     acceptLanguage?: GetOverviewAcceptLanguageEnum;
+}
+export interface StatisticsGetContactsRequest {
+    period: StatisticsGetContactsPeriodEnum;
+    projectId: string;
+    channelId?: string;
+    operatorUserId?: string;
+    timezone?: string;
+    acceptLanguage?: StatisticsGetContactsAcceptLanguageEnum;
 }
 export interface StatisticsGetLiveVoiceRequest {
     period: StatisticsGetLiveVoicePeriodEnum;
@@ -85,6 +85,16 @@ export declare class StatisticsApi extends runtime.BaseAPI {
      */
     getCommunications(requestParameters: GetCommunicationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CabinetStatisticsCommunicationsResponseDto>;
     /**
+     * cursor-.
+     *
+     */
+    getContactsSubscriptionEventsRaw(requestParameters: GetContactsSubscriptionEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CabinetStatisticsContactSubscriptionEventsResponseDto>>;
+    /**
+     * cursor-.
+     *
+     */
+    getContactsSubscriptionEvents(requestParameters: GetContactsSubscriptionEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CabinetStatisticsContactSubscriptionEventsResponseDto>;
+    /**
      * , , . AI- cost-; . project_currency_cost event-time credit_rate, . GET /api/billing/projects/:projectId/credit-usage-summary.
      *
      */
@@ -105,26 +115,6 @@ export declare class StatisticsApi extends runtime.BaseAPI {
      */
     getCostsAiResponseTools(requestParameters: GetCostsAiResponseToolsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CabinetStatisticsAiResponseToolsResponseDto>;
     /**
-     * , .
-     *
-     */
-    getLeadsRaw(requestParameters: GetLeadsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CabinetStatisticsLeadsResponseDto>>;
-    /**
-     * , .
-     *
-     */
-    getLeads(requestParameters: GetLeadsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CabinetStatisticsLeadsResponseDto>;
-    /**
-     * cursor-.
-     *
-     */
-    getLeadsSubscriptionEventsRaw(requestParameters: GetLeadsSubscriptionEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CabinetStatisticsLeadSubscriptionEventsResponseDto>>;
-    /**
-     * cursor-.
-     *
-     */
-    getLeadsSubscriptionEvents(requestParameters: GetLeadsSubscriptionEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CabinetStatisticsLeadSubscriptionEventsResponseDto>;
-    /**
      * , . AI- summary.ai_response_costs.average_direct_credits_per_response.
      *
      */
@@ -134,6 +124,16 @@ export declare class StatisticsApi extends runtime.BaseAPI {
      *
      */
     getOverview(requestParameters: GetOverviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CabinetStatisticsOverviewResponseDto>;
+    /**
+     * , .
+     *
+     */
+    statisticsGetContactsRaw(requestParameters: StatisticsGetContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CabinetStatisticsContactsResponseDto>>;
+    /**
+     * , .
+     *
+     */
+    statisticsGetContacts(requestParameters: StatisticsGetContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CabinetStatisticsContactsResponseDto>;
     /**
      * . . AI-.
      *
@@ -163,6 +163,24 @@ export declare const GetCommunicationsAcceptLanguageEnum: {
     readonly En: "en";
 };
 export type GetCommunicationsAcceptLanguageEnum = typeof GetCommunicationsAcceptLanguageEnum[keyof typeof GetCommunicationsAcceptLanguageEnum];
+/**
+ * @export
+ */
+export declare const GetContactsSubscriptionEventsPeriodEnum: {
+    readonly _24h: "24h";
+    readonly _7d: "7d";
+    readonly _30d: "30d";
+    readonly _90d: "90d";
+};
+export type GetContactsSubscriptionEventsPeriodEnum = typeof GetContactsSubscriptionEventsPeriodEnum[keyof typeof GetContactsSubscriptionEventsPeriodEnum];
+/**
+ * @export
+ */
+export declare const GetContactsSubscriptionEventsAcceptLanguageEnum: {
+    readonly Ru: "ru";
+    readonly En: "en";
+};
+export type GetContactsSubscriptionEventsAcceptLanguageEnum = typeof GetContactsSubscriptionEventsAcceptLanguageEnum[keyof typeof GetContactsSubscriptionEventsAcceptLanguageEnum];
 /**
  * @export
  */
@@ -202,42 +220,6 @@ export type GetCostsAiResponseToolsAcceptLanguageEnum = typeof GetCostsAiRespons
 /**
  * @export
  */
-export declare const GetLeadsPeriodEnum: {
-    readonly _24h: "24h";
-    readonly _7d: "7d";
-    readonly _30d: "30d";
-    readonly _90d: "90d";
-};
-export type GetLeadsPeriodEnum = typeof GetLeadsPeriodEnum[keyof typeof GetLeadsPeriodEnum];
-/**
- * @export
- */
-export declare const GetLeadsAcceptLanguageEnum: {
-    readonly Ru: "ru";
-    readonly En: "en";
-};
-export type GetLeadsAcceptLanguageEnum = typeof GetLeadsAcceptLanguageEnum[keyof typeof GetLeadsAcceptLanguageEnum];
-/**
- * @export
- */
-export declare const GetLeadsSubscriptionEventsPeriodEnum: {
-    readonly _24h: "24h";
-    readonly _7d: "7d";
-    readonly _30d: "30d";
-    readonly _90d: "90d";
-};
-export type GetLeadsSubscriptionEventsPeriodEnum = typeof GetLeadsSubscriptionEventsPeriodEnum[keyof typeof GetLeadsSubscriptionEventsPeriodEnum];
-/**
- * @export
- */
-export declare const GetLeadsSubscriptionEventsAcceptLanguageEnum: {
-    readonly Ru: "ru";
-    readonly En: "en";
-};
-export type GetLeadsSubscriptionEventsAcceptLanguageEnum = typeof GetLeadsSubscriptionEventsAcceptLanguageEnum[keyof typeof GetLeadsSubscriptionEventsAcceptLanguageEnum];
-/**
- * @export
- */
 export declare const GetOverviewPeriodEnum: {
     readonly _24h: "24h";
     readonly _7d: "7d";
@@ -253,6 +235,24 @@ export declare const GetOverviewAcceptLanguageEnum: {
     readonly En: "en";
 };
 export type GetOverviewAcceptLanguageEnum = typeof GetOverviewAcceptLanguageEnum[keyof typeof GetOverviewAcceptLanguageEnum];
+/**
+ * @export
+ */
+export declare const StatisticsGetContactsPeriodEnum: {
+    readonly _24h: "24h";
+    readonly _7d: "7d";
+    readonly _30d: "30d";
+    readonly _90d: "90d";
+};
+export type StatisticsGetContactsPeriodEnum = typeof StatisticsGetContactsPeriodEnum[keyof typeof StatisticsGetContactsPeriodEnum];
+/**
+ * @export
+ */
+export declare const StatisticsGetContactsAcceptLanguageEnum: {
+    readonly Ru: "ru";
+    readonly En: "en";
+};
+export type StatisticsGetContactsAcceptLanguageEnum = typeof StatisticsGetContactsAcceptLanguageEnum[keyof typeof StatisticsGetContactsAcceptLanguageEnum];
 /**
  * @export
  */

@@ -23,7 +23,7 @@ exports.DialogDisplayInfoDtoToJSONTyped = DialogDisplayInfoDtoToJSONTyped;
  * @export
  */
 exports.DialogDisplayInfoDtoSourceTypeEnum = {
-    Lead: 'lead',
+    Contact: 'contact',
     GroupChat: 'group_chat',
     Agent: 'agent',
     Comment: 'comment',

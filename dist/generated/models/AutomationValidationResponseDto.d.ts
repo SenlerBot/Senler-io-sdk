@@ -17,6 +17,12 @@ import type { AutomationValidationIssueDto } from './AutomationValidationIssueDt
  */
 export interface AutomationValidationResponseDto {
     /**
+     * . expected_draft_revision.
+     * @type {number}
+     * @memberof AutomationValidationResponseDto
+     */
+    draftRevision: number;
+    /**
      * .
      * @type {boolean}
      * @memberof AutomationValidationResponseDto

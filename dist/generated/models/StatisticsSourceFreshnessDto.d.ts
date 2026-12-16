@@ -39,7 +39,7 @@ export interface StatisticsSourceFreshnessDto {
  */
 export declare const StatisticsSourceFreshnessDtoSourceEnum: {
     readonly Activity: "activity";
-    readonly LeadBase: "lead_base";
+    readonly ContactBase: "contact_base";
     readonly DialogState: "dialog_state";
     readonly AiCosts: "ai_costs";
 };

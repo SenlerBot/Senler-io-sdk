@@ -56,7 +56,8 @@ export interface TypingSenderDto {
  * @export
  */
 export declare const TypingSenderDtoTypeEnum: {
-    readonly Lead: "lead";
+    readonly Contact: "contact";
+    readonly ExternalUser: "external_user";
     readonly User: "user";
     readonly Admin: "admin";
     readonly App: "app";

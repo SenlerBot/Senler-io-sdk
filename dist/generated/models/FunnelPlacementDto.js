@@ -22,7 +22,7 @@ exports.FunnelPlacementDtoToJSONTyped = FunnelPlacementDtoToJSONTyped;
  * Check if a given object implements the FunnelPlacementDto interface.
  */
 function instanceOfFunnelPlacementDto(value) {
-    if (!('leadId' in value) || value['leadId'] === undefined)
+    if (!('contactId' in value) || value['contactId'] === undefined)
         return false;
     if (!('expectedStageId' in value) || value['expectedStageId'] === undefined)
         return false;
@@ -40,7 +40,7 @@ function FunnelPlacementDtoFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'leadId': json['lead_id'],
+        'contactId': json['contact_id'],
         'expectedStageId': json['expected_stage_id'],
         'expectedTransitionId': json['expected_transition_id'],
         'expectedRevision': json['expected_revision'],
@@ -55,7 +55,7 @@ function FunnelPlacementDtoToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'lead_id': value['leadId'],
+        'contact_id': value['contactId'],
         'expected_stage_id': value['expectedStageId'],
         'expected_transition_id': value['expectedTransitionId'],
         'expected_revision': value['expectedRevision'],

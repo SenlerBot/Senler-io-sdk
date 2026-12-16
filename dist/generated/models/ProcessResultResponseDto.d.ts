@@ -46,11 +46,11 @@ export interface ProcessResultResponseDto {
  */
 export declare const ProcessResultResponseDtoTypeEnum: {
     readonly DialogsBulkOperation: "dialogs_bulk_operation";
-    readonly LeadsExport: "leads_export";
-    readonly LeadsImport: "leads_import";
-    readonly LeadsImportSenler: "leads_import_senler";
-    readonly LeadsRefresh: "leads_refresh";
-    readonly LeadsSegmentOperation: "leads_segment_operation";
+    readonly ContactsExport: "contacts_export";
+    readonly ContactsImport: "contacts_import";
+    readonly ContactsImportSenler: "contacts_import_senler";
+    readonly ContactsRefresh: "contacts_refresh";
+    readonly ContactsSegmentOperation: "contacts_segment_operation";
     readonly ChannelMigration: "channel_migration";
     readonly ChannelMigrationBackfill: "channel_migration_backfill";
     readonly ChannelsTreeRefresh: "channels_tree_refresh";

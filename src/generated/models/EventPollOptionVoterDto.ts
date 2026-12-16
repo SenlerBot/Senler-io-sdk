@@ -38,7 +38,7 @@ export interface EventPollOptionVoterDto {
      * @type {string}
      * @memberof EventPollOptionVoterDto
      */
-    leadId?: string;
+    contactId?: string;
     /**
      * URL ,
      * @type {string}
@@ -84,7 +84,7 @@ export function EventPollOptionVoterDtoFromJSONTyped(json: any, ignoreDiscrimina
     return {
 
         'voterId': json['voter_id'],
-        'leadId': json['lead_id'] == null ? undefined : json['lead_id'],
+        'contactId': json['contact_id'] == null ? undefined : json['contact_id'],
         'platformProfileUrl': json['platform_profile_url'] == null ? undefined : json['platform_profile_url'],
         'eventId': json['event_id'] == null ? undefined : json['event_id'],
         'sender': json['sender'] == null ? undefined : EventSenderDtoFromJSON(json['sender']),
@@ -104,7 +104,7 @@ export function EventPollOptionVoterDtoToJSONTyped(value?: EventPollOptionVoterD
     return {
 
         'voter_id': value['voterId'],
-        'lead_id': value['leadId'],
+        'contact_id': value['contactId'],
         'platform_profile_url': value['platformProfileUrl'],
         'event_id': value['eventId'],
         'sender': EventSenderDtoToJSON(value['sender']),

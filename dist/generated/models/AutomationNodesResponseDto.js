@@ -19,8 +19,8 @@ exports.AutomationNodesResponseDtoFromJSON = AutomationNodesResponseDtoFromJSON;
 exports.AutomationNodesResponseDtoFromJSONTyped = AutomationNodesResponseDtoFromJSONTyped;
 exports.AutomationNodesResponseDtoToJSON = AutomationNodesResponseDtoToJSON;
 exports.AutomationNodesResponseDtoToJSONTyped = AutomationNodesResponseDtoToJSONTyped;
+const AutomationSelectedNodeDto_1 = require("./AutomationSelectedNodeDto");
 const AutomationEdgeResponseDto_1 = require("./AutomationEdgeResponseDto");
-const AutomationNodeResponseDto_1 = require("./AutomationNodeResponseDto");
 /**
  * @export
  */
@@ -57,7 +57,7 @@ function AutomationNodesResponseDtoFromJSONTyped(json, ignoreDiscriminator) {
         'view': json['view'],
         'revision': json['revision'],
         'versionId': json['version_id'],
-        'nodes': (json['nodes'].map(AutomationNodeResponseDto_1.AutomationNodeResponseDtoFromJSON)),
+        'nodes': (json['nodes'].map(AutomationSelectedNodeDto_1.AutomationSelectedNodeDtoFromJSON)),
         'missingNodeIds': json['missing_node_ids'],
         'edges': json['edges'] == null ? undefined : (json['edges'].map(AutomationEdgeResponseDto_1.AutomationEdgeResponseDtoFromJSON)),
         'edgesNextCursor': json['edges_next_cursor'],
@@ -74,7 +74,7 @@ function AutomationNodesResponseDtoToJSONTyped(value, ignoreDiscriminator = fals
         'view': value['view'],
         'revision': value['revision'],
         'version_id': value['versionId'],
-        'nodes': (value['nodes'].map(AutomationNodeResponseDto_1.AutomationNodeResponseDtoToJSON)),
+        'nodes': (value['nodes'].map(AutomationSelectedNodeDto_1.AutomationSelectedNodeDtoToJSON)),
         'missing_node_ids': value['missingNodeIds'],
         'edges': value['edges'] == null ? undefined : (value['edges'].map(AutomationEdgeResponseDto_1.AutomationEdgeResponseDtoToJSON)),
         'edges_next_cursor': value['edgesNextCursor'],

@@ -16,11 +16,11 @@
  */
 export interface AttachmentSendToSelfRequestDto {
     /**
-     * ID ,
+     * ID , 24 . channel_id, .
      * @type {string}
      * @memberof AttachmentSendToSelfRequestDto
      */
-    recipientLeadId: string;
+    contactId: string;
 }
 /**
  * Check if a given object implements the AttachmentSendToSelfRequestDto interface.

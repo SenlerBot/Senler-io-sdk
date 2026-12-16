@@ -46,7 +46,7 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.StatisticsGetLiveVoiceAcceptLanguageEnum = exports.StatisticsGetLiveVoicePeriodEnum = exports.GetOverviewAcceptLanguageEnum = exports.GetOverviewPeriodEnum = exports.GetLeadsSubscriptionEventsAcceptLanguageEnum = exports.GetLeadsSubscriptionEventsPeriodEnum = exports.GetLeadsAcceptLanguageEnum = exports.GetLeadsPeriodEnum = exports.GetCostsAiResponseToolsAcceptLanguageEnum = exports.GetCostsAiResponseToolsPeriodEnum = exports.GetCostsAcceptLanguageEnum = exports.GetCostsPeriodEnum = exports.GetCommunicationsAcceptLanguageEnum = exports.GetCommunicationsPeriodEnum = exports.StatisticsApi = void 0;
+exports.StatisticsGetLiveVoiceAcceptLanguageEnum = exports.StatisticsGetLiveVoicePeriodEnum = exports.StatisticsGetContactsAcceptLanguageEnum = exports.StatisticsGetContactsPeriodEnum = exports.GetOverviewAcceptLanguageEnum = exports.GetOverviewPeriodEnum = exports.GetCostsAiResponseToolsAcceptLanguageEnum = exports.GetCostsAiResponseToolsPeriodEnum = exports.GetCostsAcceptLanguageEnum = exports.GetCostsPeriodEnum = exports.GetContactsSubscriptionEventsAcceptLanguageEnum = exports.GetContactsSubscriptionEventsPeriodEnum = exports.GetCommunicationsAcceptLanguageEnum = exports.GetCommunicationsPeriodEnum = exports.StatisticsApi = void 0;
 const runtime = __importStar(require("../runtime"));
 const index_1 = require("../models/index");
 /**
@@ -113,6 +113,74 @@ class StatisticsApi extends runtime.BaseAPI {
      */
     async getCommunications(requestParameters, initOverrides) {
         const response = await this.getCommunicationsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+    /**
+     * cursor-.
+     *
+     */
+    async getContactsSubscriptionEventsRaw(requestParameters, initOverrides) {
+        if (requestParameters['period'] == null) {
+            throw new runtime.RequiredError('period', 'Required parameter "period" was null or undefined when calling getContactsSubscriptionEvents().');
+        }
+        if (requestParameters['projectId'] == null) {
+            throw new runtime.RequiredError('projectId', 'Required parameter "projectId" was null or undefined when calling getContactsSubscriptionEvents().');
+        }
+        const queryParameters = {};
+        if (requestParameters['period'] != null) {
+            queryParameters['period'] = requestParameters['period'];
+        }
+        if (requestParameters['projectId'] != null) {
+            queryParameters['project_id'] = requestParameters['projectId'];
+        }
+        if (requestParameters['channelId'] != null) {
+            queryParameters['channel_id'] = requestParameters['channelId'];
+        }
+        if (requestParameters['operatorUserId'] != null) {
+            queryParameters['operator_user_id'] = requestParameters['operatorUserId'];
+        }
+        if (requestParameters['timezone'] != null) {
+            queryParameters['timezone'] = requestParameters['timezone'];
+        }
+        if (requestParameters['limit'] != null) {
+            queryParameters['limit'] = requestParameters['limit'];
+        }
+        if (requestParameters['cursor'] != null) {
+            queryParameters['cursor'] = requestParameters['cursor'];
+        }
+        const headerParameters = {};
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
+        }
+        const response = await this.request({
+            path: `/api/analytics/contacts/subscription-events`,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.CabinetStatisticsContactSubscriptionEventsResponseDtoFromJSON)(jsonValue));
+    }
+    /**
+     * cursor-.
+     *
+     */
+    async getContactsSubscriptionEvents(requestParameters, initOverrides) {
+        const response = await this.getContactsSubscriptionEventsRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
@@ -243,136 +311,6 @@ class StatisticsApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * , .
-     *
-     */
-    async getLeadsRaw(requestParameters, initOverrides) {
-        if (requestParameters['period'] == null) {
-            throw new runtime.RequiredError('period', 'Required parameter "period" was null or undefined when calling getLeads().');
-        }
-        if (requestParameters['projectId'] == null) {
-            throw new runtime.RequiredError('projectId', 'Required parameter "projectId" was null or undefined when calling getLeads().');
-        }
-        const queryParameters = {};
-        if (requestParameters['period'] != null) {
-            queryParameters['period'] = requestParameters['period'];
-        }
-        if (requestParameters['projectId'] != null) {
-            queryParameters['project_id'] = requestParameters['projectId'];
-        }
-        if (requestParameters['channelId'] != null) {
-            queryParameters['channel_id'] = requestParameters['channelId'];
-        }
-        if (requestParameters['operatorUserId'] != null) {
-            queryParameters['operator_user_id'] = requestParameters['operatorUserId'];
-        }
-        if (requestParameters['timezone'] != null) {
-            queryParameters['timezone'] = requestParameters['timezone'];
-        }
-        const headerParameters = {};
-        if (requestParameters['acceptLanguage'] != null) {
-            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-        const response = await this.request({
-            path: `/api/analytics/leads`,
-            method: 'GET',
-            headers: headerParameters,
-            query: queryParameters,
-        }, initOverrides);
-        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.CabinetStatisticsLeadsResponseDtoFromJSON)(jsonValue));
-    }
-    /**
-     * , .
-     *
-     */
-    async getLeads(requestParameters, initOverrides) {
-        const response = await this.getLeadsRaw(requestParameters, initOverrides);
-        return await response.value();
-    }
-    /**
-     * cursor-.
-     *
-     */
-    async getLeadsSubscriptionEventsRaw(requestParameters, initOverrides) {
-        if (requestParameters['period'] == null) {
-            throw new runtime.RequiredError('period', 'Required parameter "period" was null or undefined when calling getLeadsSubscriptionEvents().');
-        }
-        if (requestParameters['projectId'] == null) {
-            throw new runtime.RequiredError('projectId', 'Required parameter "projectId" was null or undefined when calling getLeadsSubscriptionEvents().');
-        }
-        const queryParameters = {};
-        if (requestParameters['period'] != null) {
-            queryParameters['period'] = requestParameters['period'];
-        }
-        if (requestParameters['projectId'] != null) {
-            queryParameters['project_id'] = requestParameters['projectId'];
-        }
-        if (requestParameters['channelId'] != null) {
-            queryParameters['channel_id'] = requestParameters['channelId'];
-        }
-        if (requestParameters['operatorUserId'] != null) {
-            queryParameters['operator_user_id'] = requestParameters['operatorUserId'];
-        }
-        if (requestParameters['timezone'] != null) {
-            queryParameters['timezone'] = requestParameters['timezone'];
-        }
-        if (requestParameters['limit'] != null) {
-            queryParameters['limit'] = requestParameters['limit'];
-        }
-        if (requestParameters['cursor'] != null) {
-            queryParameters['cursor'] = requestParameters['cursor'];
-        }
-        const headerParameters = {};
-        if (requestParameters['acceptLanguage'] != null) {
-            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-        const response = await this.request({
-            path: `/api/analytics/leads/subscription-events`,
-            method: 'GET',
-            headers: headerParameters,
-            query: queryParameters,
-        }, initOverrides);
-        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.CabinetStatisticsLeadSubscriptionEventsResponseDtoFromJSON)(jsonValue));
-    }
-    /**
-     * cursor-.
-     *
-     */
-    async getLeadsSubscriptionEvents(requestParameters, initOverrides) {
-        const response = await this.getLeadsSubscriptionEventsRaw(requestParameters, initOverrides);
-        return await response.value();
-    }
-    /**
      * , . AI- summary.ai_response_costs.average_direct_credits_per_response.
      *
      */
@@ -432,6 +370,68 @@ class StatisticsApi extends runtime.BaseAPI {
      */
     async getOverview(requestParameters, initOverrides) {
         const response = await this.getOverviewRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+    /**
+     * , .
+     *
+     */
+    async statisticsGetContactsRaw(requestParameters, initOverrides) {
+        if (requestParameters['period'] == null) {
+            throw new runtime.RequiredError('period', 'Required parameter "period" was null or undefined when calling statisticsGetContacts().');
+        }
+        if (requestParameters['projectId'] == null) {
+            throw new runtime.RequiredError('projectId', 'Required parameter "projectId" was null or undefined when calling statisticsGetContacts().');
+        }
+        const queryParameters = {};
+        if (requestParameters['period'] != null) {
+            queryParameters['period'] = requestParameters['period'];
+        }
+        if (requestParameters['projectId'] != null) {
+            queryParameters['project_id'] = requestParameters['projectId'];
+        }
+        if (requestParameters['channelId'] != null) {
+            queryParameters['channel_id'] = requestParameters['channelId'];
+        }
+        if (requestParameters['operatorUserId'] != null) {
+            queryParameters['operator_user_id'] = requestParameters['operatorUserId'];
+        }
+        if (requestParameters['timezone'] != null) {
+            queryParameters['timezone'] = requestParameters['timezone'];
+        }
+        const headerParameters = {};
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
+        }
+        const response = await this.request({
+            path: `/api/analytics/contacts`,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.CabinetStatisticsContactsResponseDtoFromJSON)(jsonValue));
+    }
+    /**
+     * , .
+     *
+     */
+    async statisticsGetContacts(requestParameters, initOverrides) {
+        const response = await this.statisticsGetContactsRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
@@ -517,6 +517,22 @@ exports.GetCommunicationsAcceptLanguageEnum = {
 /**
  * @export
  */
+exports.GetContactsSubscriptionEventsPeriodEnum = {
+    _24h: '24h',
+    _7d: '7d',
+    _30d: '30d',
+    _90d: '90d'
+};
+/**
+ * @export
+ */
+exports.GetContactsSubscriptionEventsAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+};
+/**
+ * @export
+ */
 exports.GetCostsPeriodEnum = {
     _24h: '24h',
     _7d: '7d',
@@ -549,38 +565,6 @@ exports.GetCostsAiResponseToolsAcceptLanguageEnum = {
 /**
  * @export
  */
-exports.GetLeadsPeriodEnum = {
-    _24h: '24h',
-    _7d: '7d',
-    _30d: '30d',
-    _90d: '90d'
-};
-/**
- * @export
- */
-exports.GetLeadsAcceptLanguageEnum = {
-    Ru: 'ru',
-    En: 'en'
-};
-/**
- * @export
- */
-exports.GetLeadsSubscriptionEventsPeriodEnum = {
-    _24h: '24h',
-    _7d: '7d',
-    _30d: '30d',
-    _90d: '90d'
-};
-/**
- * @export
- */
-exports.GetLeadsSubscriptionEventsAcceptLanguageEnum = {
-    Ru: 'ru',
-    En: 'en'
-};
-/**
- * @export
- */
 exports.GetOverviewPeriodEnum = {
     _24h: '24h',
     _7d: '7d',
@@ -591,6 +575,22 @@ exports.GetOverviewPeriodEnum = {
  * @export
  */
 exports.GetOverviewAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+};
+/**
+ * @export
+ */
+exports.StatisticsGetContactsPeriodEnum = {
+    _24h: '24h',
+    _7d: '7d',
+    _30d: '30d',
+    _90d: '90d'
+};
+/**
+ * @export
+ */
+exports.StatisticsGetContactsAcceptLanguageEnum = {
     Ru: 'ru',
     En: 'en'
 };

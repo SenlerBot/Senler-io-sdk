@@ -774,7 +774,7 @@ export class ChannelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * () token . email- token : email credentials reconnect flow.
+     * Senler ID . , . email- .
      *
      */
     async deleteTokensRaw(requestParameters: DeleteTokensRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SuccessResponseDto>> {
@@ -829,7 +829,7 @@ export class ChannelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * () token . email- token : email credentials reconnect flow.
+     * Senler ID . , . email- .
      *
      */
     async deleteTokens(requestParameters: DeleteTokensRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuccessResponseDto> {
@@ -1375,8 +1375,8 @@ export class ChannelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * is_paused. .
-     * /
+     * , . . channel.is_paused. , .
+     *
      */
     async pauseRaw(requestParameters: PauseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<UpdateChannelResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -1423,8 +1423,8 @@ export class ChannelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * is_paused. .
-     * /
+     * , . . channel.is_paused. , .
+     *
      */
     async pause(requestParameters: PauseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UpdateChannelResponseDto> {
         const response = await this.pauseRaw(requestParameters, initOverrides);

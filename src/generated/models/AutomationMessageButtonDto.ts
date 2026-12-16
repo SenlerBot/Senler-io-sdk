@@ -38,6 +38,12 @@ export interface AutomationMessageButtonDto {
      */
     text: string;
     /**
+     * Telegram .
+     * @type {string}
+     * @memberof AutomationMessageButtonDto
+     */
+    telegramCallbackNotice?: string;
+    /**
      * . .
      * @type {string}
      * @memberof AutomationMessageButtonDto
@@ -102,6 +108,7 @@ export function AutomationMessageButtonDtoFromJSONTyped(json: any, ignoreDiscrim
         'buttonId': json['button_id'],
         'type': json['type'],
         'text': json['text'],
+        'telegramCallbackNotice': json['telegram_callback_notice'] == null ? undefined : json['telegram_callback_notice'],
         'appearance': json['appearance'] == null ? undefined : json['appearance'],
         'row': json['row'] == null ? undefined : json['row'],
         'url': json['url'] == null ? undefined : json['url'],
@@ -122,6 +129,7 @@ export function AutomationMessageButtonDtoToJSONTyped(value?: AutomationMessageB
         'button_id': value['buttonId'],
         'type': value['type'],
         'text': value['text'],
+        'telegram_callback_notice': value['telegramCallbackNotice'],
         'appearance': value['appearance'],
         'row': value['row'],
         'url': value['url'],

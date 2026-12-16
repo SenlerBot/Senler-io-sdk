@@ -10,7 +10,7 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import type { CreateLandingSubscriptionContextDto, ExecuteLandingAppActionDto, LandingAcquisitionIdentityDto, LandingAppAuthorizationDto, LandingAppFrameDto, LandingAppRequestDto, LandingAppResultDto, LandingBotSubscriptionLinkResponseDto, LandingDomainMutationResultDto, LandingDomainResolutionDto, LandingLaunchContextResponseDto, LandingMiniAppLaunchResponseDto, LandingPublicAnalyticsDto, LandingPublicCatalogResponseDto, LandingPublicResponseDto, LandingResolvedResponseDto, LandingRuntimeTokensDto, LandingSdkNavigationResponseDto, LandingSdkSubscriptionRequestDto, LandingSdkSubscriptionResponseDto, LandingSubscriptionRequestDto, LandingSubscriptionResponseDto, LandingSubscriptionStatusResponseDto, LandingUnsubscriptionRequestDto, LandingVariablesDto, RecordLandingVariantEventDto, RenewLandingRuntimeContextDto, ResolveLandingDto, ResolveLandingVariablesRequestDto } from '../models/index';
+import type { CreateLandingSubscriptionContextDto, ExecuteLandingAppActionDto, LandingAcquisitionIdentityDto, LandingAppAuthorizationDto, LandingAppFrameDto, LandingAppRequestDto, LandingAppResultDto, LandingBotSubscriptionLinkResponseDto, LandingDomainMutationResultDto, LandingDomainResolutionDto, LandingFormReceiptDto, LandingFormSubmitDto, LandingLaunchContextResponseDto, LandingMiniAppLaunchResponseDto, LandingPublicAnalyticsDto, LandingPublicCatalogResponseDto, LandingPublicResponseDto, LandingResolvedResponseDto, LandingRuntimeTokensDto, LandingSdkNavigationResponseDto, LandingSdkSubscriptionRequestDto, LandingSdkSubscriptionResponseDto, LandingSubscriptionRequestDto, LandingSubscriptionResponseDto, LandingSubscriptionStatusResponseDto, LandingUnsubscriptionRequestDto, LandingVariablesDto, RecordLandingVariantEventDto, RenewLandingRuntimeContextDto, ResolveLandingDto, ResolveLandingVariablesRequestDto } from '../models/index';
 export interface GetLandingsRequest {
     landingPublicId: string;
     acceptLanguage?: GetLandingsAcceptLanguageEnum;
@@ -64,6 +64,12 @@ export interface LandingsContextRenewRequest {
     landingPublicId: string;
     renewLandingRuntimeContextDto: RenewLandingRuntimeContextDto;
     acceptLanguage?: LandingsContextRenewAcceptLanguageEnum;
+}
+export interface LandingsFormsRequest {
+    landingPublicId: string;
+    blockId: string;
+    landingFormSubmitDto: LandingFormSubmitDto;
+    acceptLanguage?: LandingsFormsAcceptLanguageEnum;
 }
 export interface LandingsLaunchBotSubscriptionLinkRequest {
     token: string;
@@ -224,13 +230,25 @@ export declare class LandingsPublicApi extends runtime.BaseAPI {
      */
     landingsAppsFrame(requestParameters: LandingsAppsFrameRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingAppFrameDto>;
     /**
+     * , .
      *
      */
     landingsContextRenewRaw(requestParameters: LandingsContextRenewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingRuntimeTokensDto>>;
     /**
+     * , .
      *
      */
     landingsContextRenew(requestParameters: LandingsContextRenewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingRuntimeTokensDto>;
+    /**
+     * -. operation_id.
+     *
+     */
+    landingsFormsRaw(requestParameters: LandingsFormsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingFormReceiptDto>>;
+    /**
+     * -. operation_id.
+     *
+     */
+    landingsForms(requestParameters: LandingsFormsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingFormReceiptDto>;
     /**
      * UTM , start ID.
      * Telegram- MAX-
@@ -420,6 +438,14 @@ export declare const LandingsContextRenewAcceptLanguageEnum: {
     readonly En: "en";
 };
 export type LandingsContextRenewAcceptLanguageEnum = typeof LandingsContextRenewAcceptLanguageEnum[keyof typeof LandingsContextRenewAcceptLanguageEnum];
+/**
+ * @export
+ */
+export declare const LandingsFormsAcceptLanguageEnum: {
+    readonly Ru: "ru";
+    readonly En: "en";
+};
+export type LandingsFormsAcceptLanguageEnum = typeof LandingsFormsAcceptLanguageEnum[keyof typeof LandingsFormsAcceptLanguageEnum];
 /**
  * @export
  */

@@ -24,7 +24,7 @@ export interface ChannelMigrationProcessResultDto {
      * @type {number}
      * @memberof ChannelMigrationProcessResultDto
      */
-    leadsCopied: number;
+    contactsCopied: number;
     /**
      *
      * @type {number}
@@ -55,7 +55,7 @@ export interface ChannelMigrationProcessResultDto {
  * Check if a given object implements the ChannelMigrationProcessResultDto interface.
  */
 export function instanceOfChannelMigrationProcessResultDto(value: object): value is ChannelMigrationProcessResultDto {
-    if (!('leadsCopied' in value) || value['leadsCopied'] === undefined) return false;
+    if (!('contactsCopied' in value) || value['contactsCopied'] === undefined) return false;
     if (!('dialogsCopied' in value) || value['dialogsCopied'] === undefined) return false;
     if (!('eventsCopied' in value) || value['eventsCopied'] === undefined) return false;
     return true;
@@ -71,7 +71,7 @@ export function ChannelMigrationProcessResultDtoFromJSONTyped(json: any, ignoreD
     }
     return {
 
-        'leadsCopied': json['leads_copied'],
+        'contactsCopied': json['contacts_copied'],
         'dialogsCopied': json['dialogs_copied'],
         'eventsCopied': json['events_copied'],
         'historyDeferred': json['history_deferred'] == null ? undefined : json['history_deferred'],
@@ -90,7 +90,7 @@ export function ChannelMigrationProcessResultDtoToJSONTyped(value?: ChannelMigra
 
     return {
 
-        'leads_copied': value['leadsCopied'],
+        'contacts_copied': value['contactsCopied'],
         'dialogs_copied': value['dialogsCopied'],
         'events_copied': value['eventsCopied'],
         'history_deferred': value['historyDeferred'],

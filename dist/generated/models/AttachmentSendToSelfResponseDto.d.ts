@@ -22,11 +22,17 @@ export interface AttachmentSendToSelfResponseDto {
      */
     success: boolean;
     /**
-     * ID ,
+     * ID
      * @type {string}
      * @memberof AttachmentSendToSelfResponseDto
      */
-    recipientLeadId: string;
+    contactId: string;
+    /**
+     *
+     * @type {string}
+     * @memberof AttachmentSendToSelfResponseDto
+     */
+    channelId: string;
     /**
      * ID
      * @type {string}

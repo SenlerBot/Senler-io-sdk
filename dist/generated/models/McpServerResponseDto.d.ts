@@ -37,37 +37,37 @@ export interface McpServerResponseDto {
      * @type {string}
      * @memberof McpServerResponseDto
      */
-    leadAuthHeaderName?: string;
+    contactAuthHeaderName?: string;
     /**
      *
      * @type {string}
      * @memberof McpServerResponseDto
      */
-    leadAuthHeaderPrefix?: string;
+    contactAuthHeaderPrefix?: string;
     /**
      *
      * @type {boolean}
      * @memberof McpServerResponseDto
      */
-    leadAuthRequireVerified?: boolean;
+    contactAuthRequireVerified?: boolean;
     /**
      * PEM ES256 JWT
      * @type {string}
      * @memberof McpServerResponseDto
      */
-    leadAuthPublicKey?: string;
+    contactAuthPublicKey?: string;
     /**
      * JWT (iss)
      * @type {string}
      * @memberof McpServerResponseDto
      */
-    leadAuthIssuer?: string;
+    contactAuthIssuer?: string;
     /**
      * JWT (aud)
      * @type {string}
      * @memberof McpServerResponseDto
      */
-    leadAuthAudience?: string;
+    contactAuthAudience?: string;
     /**
      * UUID MCP
      * @type {string}
@@ -253,7 +253,7 @@ export declare const McpServerResponseDtoCustomAuthModeEnum: {
     readonly AccessToken: "access_token";
     readonly CustomHeaders: "custom_headers";
     readonly McpOauth: "mcp_oauth";
-    readonly LeadJwt: "lead_jwt";
+    readonly ContactJwt: "contact_jwt";
 };
 export type McpServerResponseDtoCustomAuthModeEnum = typeof McpServerResponseDtoCustomAuthModeEnum[keyof typeof McpServerResponseDtoCustomAuthModeEnum];
 /**
@@ -261,7 +261,7 @@ export type McpServerResponseDtoCustomAuthModeEnum = typeof McpServerResponseDto
  */
 export declare const McpServerResponseDtoAuthModeEnum: {
     readonly Project: "project";
-    readonly Lead: "lead";
+    readonly Contact: "contact";
 };
 export type McpServerResponseDtoAuthModeEnum = typeof McpServerResponseDtoAuthModeEnum[keyof typeof McpServerResponseDtoAuthModeEnum];
 /**

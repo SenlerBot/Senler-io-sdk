@@ -9,7 +9,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { LeadResponseDto } from './LeadResponseDto';
+import type { ContactResponseDto } from './ContactResponseDto';
 /**
  * VerifySubscriptionAndAddResponseDto.
  * @export
@@ -18,10 +18,10 @@ import type { LeadResponseDto } from './LeadResponseDto';
 export interface VerifySubscriptionAndAddResponseDto {
     /**
      *
-     * @type {LeadResponseDto}
+     * @type {ContactResponseDto}
      * @memberof VerifySubscriptionAndAddResponseDto
      */
-    lead: LeadResponseDto;
+    contact: ContactResponseDto;
     /**
      * (true) (false)
      * @type {boolean}

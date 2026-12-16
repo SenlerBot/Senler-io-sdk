@@ -50,12 +50,6 @@ export interface BookingSpecialistDto {
      */
     displayName: string;
     /**
-     *
-     * @type {string}
-     * @memberof BookingSpecialistDto
-     */
-    position: string;
-    /**
      * ;
      * @type {string}
      * @memberof BookingSpecialistDto
@@ -73,6 +67,18 @@ export interface BookingSpecialistDto {
      * @memberof BookingSpecialistDto
      */
     isActive: boolean;
+    /**
+     * ID
+     * @type {string}
+     * @memberof BookingSpecialistDto
+     */
+    positionId: string | null;
+    /**
+     *
+     * @type {string}
+     * @memberof BookingSpecialistDto
+     */
+    position: string;
 }
 
 /**
@@ -82,10 +88,11 @@ export function instanceOfBookingSpecialistDto(value: object): value is BookingS
     if (!('id' in value) || value['id'] === undefined) return false;
     if (!('revision' in value) || value['revision'] === undefined) return false;
     if (!('displayName' in value) || value['displayName'] === undefined) return false;
-    if (!('position' in value) || value['position'] === undefined) return false;
     if (!('projectMemberId' in value) || value['projectMemberId'] === undefined) return false;
     if (!('serviceIds' in value) || value['serviceIds'] === undefined) return false;
     if (!('isActive' in value) || value['isActive'] === undefined) return false;
+    if (!('positionId' in value) || value['positionId'] === undefined) return false;
+    if (!('position' in value) || value['position'] === undefined) return false;
     return true;
 }
 
@@ -104,10 +111,11 @@ export function BookingSpecialistDtoFromJSONTyped(json: any, ignoreDiscriminator
         'description': json['description'] == null ? undefined : json['description'],
         'photoUrl': json['photo_url'] == null ? undefined : json['photo_url'],
         'displayName': json['display_name'],
-        'position': json['position'],
         'projectMemberId': json['project_member_id'],
         'serviceIds': json['service_ids'],
         'isActive': json['is_active'],
+        'positionId': json['position_id'],
+        'position': json['position'],
     };
 }
 
@@ -127,9 +135,10 @@ export function BookingSpecialistDtoToJSONTyped(value?: BookingSpecialistDto | n
         'description': value['description'],
         'photo_url': value['photoUrl'],
         'display_name': value['displayName'],
-        'position': value['position'],
         'project_member_id': value['projectMemberId'],
         'service_ids': value['serviceIds'],
         'is_active': value['isActive'],
+        'position_id': value['positionId'],
+        'position': value['position'],
     };
 }

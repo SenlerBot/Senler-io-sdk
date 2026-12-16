@@ -10,7 +10,7 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import type { IncomingStorageCleanupPreviewDto, IncomingStoragePolicyDto, StorageFileDeleteResponseDto, StorageFilesListResponseDto, StorageOrphanedDeleteResponseDto, StorageStatsResponseDto, UpdateIncomingStoragePolicyDto } from '../models/index';
+import type { IncomingStorageCleanupPreviewDto, IncomingStoragePolicyDto, ProjectReferenceDto, StorageFileDeleteResponseDto, StorageFilesListResponseDto, StorageOrphanedDeleteResponseDto, StorageStatsResponseDto, UpdateIncomingStoragePolicyDto } from '../models/index';
 export interface DeleteFilesRequest {
     fileId: string;
     acceptLanguage?: DeleteFilesAcceptLanguageEnum;
@@ -18,6 +18,12 @@ export interface DeleteFilesRequest {
 export interface DeleteOrphanedRequest {
     projectId: string;
     acceptLanguage?: DeleteOrphanedAcceptLanguageEnum;
+}
+export interface GetFileReferencesRequest {
+    projectId: string;
+    search?: string;
+    ids?: string;
+    acceptLanguage?: GetFileReferencesAcceptLanguageEnum;
 }
 export interface GetFilesRequest {
     projectId: string;
@@ -61,15 +67,25 @@ export declare class StorageApi extends runtime.BaseAPI {
      */
     deleteFiles(requestParameters: DeleteFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StorageFileDeleteResponseDto>;
     /**
-     * pending/uploaded/confirmed ( )
+     * pending, uploaded confirmed . . .
      *
      */
     deleteOrphanedRaw(requestParameters: DeleteOrphanedRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StorageOrphanedDeleteResponseDto>>;
     /**
-     * pending/uploaded/confirmed ( )
+     * pending, uploaded confirmed . . .
      *
      */
     deleteOrphaned(requestParameters: DeleteOrphanedRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StorageOrphanedDeleteResponseDto>;
+    /**
+     * .
+     * ID
+     */
+    getFileReferencesRaw(requestParameters: GetFileReferencesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<ProjectReferenceDto>>>;
+    /**
+     * .
+     * ID
+     */
+    getFileReferences(requestParameters: GetFileReferencesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<ProjectReferenceDto>>;
     /**
      *
      *
@@ -102,12 +118,12 @@ export declare class StorageApi extends runtime.BaseAPI {
     getIncomingPolicyPreview(requestParameters: GetIncomingPolicyPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<IncomingStorageCleanupPreviewDto>;
     /**
      * , , . , .
-     *
+     * ,
      */
     getStatsRaw(requestParameters: GetStatsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StorageStatsResponseDto>>;
     /**
      * , , . , .
-     *
+     * ,
      */
     getStats(requestParameters: GetStatsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StorageStatsResponseDto>;
     /**
@@ -137,6 +153,14 @@ export declare const DeleteOrphanedAcceptLanguageEnum: {
     readonly En: "en";
 };
 export type DeleteOrphanedAcceptLanguageEnum = typeof DeleteOrphanedAcceptLanguageEnum[keyof typeof DeleteOrphanedAcceptLanguageEnum];
+/**
+ * @export
+ */
+export declare const GetFileReferencesAcceptLanguageEnum: {
+    readonly Ru: "ru";
+    readonly En: "en";
+};
+export type GetFileReferencesAcceptLanguageEnum = typeof GetFileReferencesAcceptLanguageEnum[keyof typeof GetFileReferencesAcceptLanguageEnum];
 /**
  * @export
  */

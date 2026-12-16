@@ -22,7 +22,7 @@ exports.ChannelMigrationProcessResultDtoToJSONTyped = ChannelMigrationProcessRes
  * Check if a given object implements the ChannelMigrationProcessResultDto interface.
  */
 function instanceOfChannelMigrationProcessResultDto(value) {
-    if (!('leadsCopied' in value) || value['leadsCopied'] === undefined)
+    if (!('contactsCopied' in value) || value['contactsCopied'] === undefined)
         return false;
     if (!('dialogsCopied' in value) || value['dialogsCopied'] === undefined)
         return false;
@@ -38,7 +38,7 @@ function ChannelMigrationProcessResultDtoFromJSONTyped(json, ignoreDiscriminator
         return json;
     }
     return {
-        'leadsCopied': json['leads_copied'],
+        'contactsCopied': json['contacts_copied'],
         'dialogsCopied': json['dialogs_copied'],
         'eventsCopied': json['events_copied'],
         'historyDeferred': json['history_deferred'] == null ? undefined : json['history_deferred'],
@@ -53,7 +53,7 @@ function ChannelMigrationProcessResultDtoToJSONTyped(value, ignoreDiscriminator 
         return value;
     }
     return {
-        'leads_copied': value['leadsCopied'],
+        'contacts_copied': value['contactsCopied'],
         'dialogs_copied': value['dialogsCopied'],
         'events_copied': value['eventsCopied'],
         'history_deferred': value['historyDeferred'],
