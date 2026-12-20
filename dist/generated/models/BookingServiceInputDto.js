@@ -19,6 +19,7 @@ exports.BookingServiceInputDtoFromJSONTyped = BookingServiceInputDtoFromJSONType
 exports.BookingServiceInputDtoToJSON = BookingServiceInputDtoToJSON;
 exports.BookingServiceInputDtoToJSONTyped = BookingServiceInputDtoToJSONTyped;
 const BookingServiceType_1 = require("./BookingServiceType");
+const BookingServicePriceDto_1 = require("./BookingServicePriceDto");
 /**
  * Check if a given object implements the BookingServiceInputDto interface.
  */
@@ -59,7 +60,8 @@ function BookingServiceInputDtoFromJSONTyped(json, ignoreDiscriminator) {
     return {
         'id': json['id'] == null ? undefined : json['id'],
         'expectedRevision': json['expected_revision'] == null ? undefined : json['expected_revision'],
-        'photoUrl': json['photo_url'] == null ? undefined : json['photo_url'],
+        'prices': json['prices'] == null ? undefined : (json['prices'].map(BookingServicePriceDto_1.BookingServicePriceDtoFromJSON)),
+        'photoUrl': json['photo_url'],
         'specialistIds': json['specialist_ids'] == null ? undefined : json['specialist_ids'],
         'description': json['description'] == null ? undefined : json['description'],
         'name': json['name'],
@@ -87,6 +89,7 @@ function BookingServiceInputDtoToJSONTyped(value, ignoreDiscriminator = false) {
     return {
         'id': value['id'],
         'expected_revision': value['expectedRevision'],
+        'prices': value['prices'] == null ? undefined : (value['prices'].map(BookingServicePriceDto_1.BookingServicePriceDtoToJSON)),
         'photo_url': value['photoUrl'],
         'specialist_ids': value['specialistIds'],
         'description': value['description'],

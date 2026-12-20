@@ -26,6 +26,11 @@ export interface AccessInvitationsInvitationsRequest {
     createInvitationDto: CreateInvitationDto;
     acceptLanguage?: AccessInvitationsInvitationsAcceptLanguageEnum;
 }
+export interface InvitationsResendRequest {
+    projectId: string;
+    invitationId: string;
+    acceptLanguage?: InvitationsResendAcceptLanguageEnum;
+}
 /**
  *
  */
@@ -60,6 +65,16 @@ export declare class AccessInvitationsApi extends runtime.BaseAPI {
      *
      */
     accessInvitationsInvitations(requestParameters: AccessInvitationsInvitationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<InvitationCreatedResponseDto>;
+    /**
+     * ID 4 . can_manage_bookings.
+     *
+     */
+    invitationsResendRaw(requestParameters: InvitationsResendRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<InvitationCreatedResponseDto>>;
+    /**
+     * ID 4 . can_manage_bookings.
+     *
+     */
+    invitationsResend(requestParameters: InvitationsResendRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<InvitationCreatedResponseDto>;
 }
 /**
  * @export
@@ -85,3 +100,11 @@ export declare const AccessInvitationsInvitationsAcceptLanguageEnum: {
     readonly En: "en";
 };
 export type AccessInvitationsInvitationsAcceptLanguageEnum = typeof AccessInvitationsInvitationsAcceptLanguageEnum[keyof typeof AccessInvitationsInvitationsAcceptLanguageEnum];
+/**
+ * @export
+ */
+export declare const InvitationsResendAcceptLanguageEnum: {
+    readonly Ru: "ru";
+    readonly En: "en";
+};
+export type InvitationsResendAcceptLanguageEnum = typeof InvitationsResendAcceptLanguageEnum[keyof typeof InvitationsResendAcceptLanguageEnum];

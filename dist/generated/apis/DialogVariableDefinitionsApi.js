@@ -156,7 +156,7 @@ class DialogVariableDefinitionsApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * .
+     * . , , .
      *
      */
     async dialogVariableDefinitionsGetByIdRaw(requestParameters, initOverrides) {
@@ -201,7 +201,7 @@ class DialogVariableDefinitionsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.DialogVariableDefinitionResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * .
+     * . , , .
      *
      */
     async dialogVariableDefinitionsGetById(requestParameters, initOverrides) {

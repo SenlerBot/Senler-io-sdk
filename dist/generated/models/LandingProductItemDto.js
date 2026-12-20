@@ -35,7 +35,7 @@ function LandingProductItemDtoFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'button': json['button'] == null ? undefined : (0, LandingProductBookingButtonDto_1.LandingProductBookingButtonDtoFromJSON)(json['button']),
+        'button': json['button'] == null ? json['button'] : (0, LandingProductBookingButtonDto_1.LandingProductBookingButtonDtoFromJSON)(json['button']),
         'id': json['id'],
         'name': json['name'] == null ? undefined : json['name'],
         'category': json['category'] == null ? undefined : json['category'],

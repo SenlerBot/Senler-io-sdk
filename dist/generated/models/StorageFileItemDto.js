@@ -133,12 +133,12 @@ function StorageFileItemDtoFromJSONTyped(json, ignoreDiscriminator) {
         'storageSource': json['storage_source'] == null ? undefined : json['storage_source'],
         'ownerType': json['owner_type'] == null ? undefined : json['owner_type'],
         'ownerId': json['owner_id'] == null ? undefined : json['owner_id'],
-        'dialogId': json['dialog_id'] == null ? undefined : json['dialog_id'],
+        'dialogId': json['dialog_id'],
         'dialogTitle': json['dialog_title'] == null ? undefined : json['dialog_title'],
         'channelId': json['channel_id'] == null ? undefined : json['channel_id'],
-        'eventId': json['event_id'] == null ? undefined : json['event_id'],
+        'eventId': json['event_id'],
         'createdAt': (new Date(json['created_at'])),
-        'usedAt': json['used_at'] == null ? undefined : (new Date(json['used_at'])),
+        'usedAt': json['used_at'] == null ? json['used_at'] : (new Date(json['used_at'])),
     };
 }
 function StorageFileItemDtoToJSON(json) {
@@ -167,6 +167,6 @@ function StorageFileItemDtoToJSONTyped(value, ignoreDiscriminator = false) {
         'channel_id': value['channelId'],
         'event_id': value['eventId'],
         'created_at': ((value['createdAt']).toISOString()),
-        'used_at': value['usedAt'] == null ? undefined : (value['usedAt'].toISOString()),
+        'used_at': value['usedAt'] == null ? value['usedAt'] : (value['usedAt'].toISOString()),
     };
 }

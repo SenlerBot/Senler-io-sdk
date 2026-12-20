@@ -134,9 +134,9 @@ export function ChannelMigrationBackfillDtoFromJSONTyped(json: any, ignoreDiscri
         'oldChannelId': json['old_channel_id'] == null ? undefined : json['old_channel_id'],
         'oldProjectId': json['old_project_id'] == null ? undefined : json['old_project_id'],
         'initialHistoryOption': json['initial_history_option'] == null ? undefined : json['initial_history_option'],
-        'initialHistoryCutoffDate': json['initial_history_cutoff_date'] == null ? undefined : (new Date(json['initial_history_cutoff_date'])),
-        'availableUntil': json['available_until'] == null ? undefined : (new Date(json['available_until'])),
-        'processId': json['process_id'] == null ? undefined : json['process_id'],
+        'initialHistoryCutoffDate': json['initial_history_cutoff_date'] == null ? json['initial_history_cutoff_date'] : (new Date(json['initial_history_cutoff_date'])),
+        'availableUntil': json['available_until'] == null ? json['available_until'] : (new Date(json['available_until'])),
+        'processId': json['process_id'],
         'unavailableReason': json['unavailable_reason'] == null ? undefined : json['unavailable_reason'],
     };
 }
@@ -158,8 +158,8 @@ export function ChannelMigrationBackfillDtoToJSONTyped(value?: ChannelMigrationB
         'old_channel_id': value['oldChannelId'],
         'old_project_id': value['oldProjectId'],
         'initial_history_option': value['initialHistoryOption'],
-        'initial_history_cutoff_date': value['initialHistoryCutoffDate'] == null ? undefined : ((value['initialHistoryCutoffDate'] as any).toISOString()),
-        'available_until': value['availableUntil'] == null ? undefined : ((value['availableUntil'] as any).toISOString()),
+        'initial_history_cutoff_date': value['initialHistoryCutoffDate'] == null ? value['initialHistoryCutoffDate'] : ((value['initialHistoryCutoffDate'] as any).toISOString()),
+        'available_until': value['availableUntil'] == null ? value['availableUntil'] : ((value['availableUntil'] as any).toISOString()),
         'process_id': value['processId'],
         'unavailable_reason': value['unavailableReason'],
     };

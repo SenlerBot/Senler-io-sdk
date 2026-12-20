@@ -10,7 +10,7 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import type { ConfirmS3UploadDto, CreateSegmentConsentDocumentDto, CreateSegmentDto, GetSegmentConsentDocumentUploadUrlDto, LeadResponseDto, S3UploadUrlResponseDto, SegmentConsentDocumentResponseDto, SegmentConsentDocumentUploadResponseDto, SegmentConsentDocumentVersionsListResponseDto, SegmentConsentDocumentsListResponseDto, SegmentConsentTemplatesListResponseDto, SegmentMembershipEventsListResponseDto, SegmentReferencesListResponseDto, SegmentResponseDto, SegmentSubscriptionLinksResponseDto, SegmentsListResponseDto, UpdateSegmentConsentDocumentDto, UpdateSegmentDto } from '../models/index';
+import type { ConfirmS3UploadDto, ContactResponseDto, CreateSegmentConsentDocumentDto, CreateSegmentDto, GetSegmentConsentDocumentUploadUrlDto, S3UploadUrlResponseDto, SegmentConsentDocumentResponseDto, SegmentConsentDocumentUploadResponseDto, SegmentConsentDocumentVersionsListResponseDto, SegmentConsentDocumentsListResponseDto, SegmentConsentTemplatesListResponseDto, SegmentMembershipEventsListResponseDto, SegmentReferencesListResponseDto, SegmentResponseDto, SegmentSubscriptionLinksResponseDto, SegmentsListResponseDto, UpdateSegmentConsentDocumentDto, UpdateSegmentDto } from '../models/index';
 export interface ConsentDocumentsRequest {
     projectId: string;
     createSegmentConsentDocumentDto: CreateSegmentConsentDocumentDto;
@@ -26,14 +26,19 @@ export interface ConsentDocumentsAssetsUploadUrlRequest {
     getSegmentConsentDocumentUploadUrlDto: GetSegmentConsentDocumentUploadUrlDto;
     acceptLanguage?: ConsentDocumentsAssetsUploadUrlAcceptLanguageEnum;
 }
+export interface ContactsRequest {
+    id: string;
+    contactId: string;
+    acceptLanguage?: ContactsAcceptLanguageEnum;
+}
 export interface DeleteConsentDocumentsRequest {
     documentId: string;
     acceptLanguage?: DeleteConsentDocumentsAcceptLanguageEnum;
 }
-export interface DeleteLeadsRequest {
+export interface DeleteContactsRequest {
     id: string;
-    leadId: string;
-    acceptLanguage?: DeleteLeadsAcceptLanguageEnum;
+    contactId: string;
+    acceptLanguage?: DeleteContactsAcceptLanguageEnum;
 }
 export interface GetConsentDocumentsRequest {
     projectId: string;
@@ -64,11 +69,6 @@ export interface GetReferencesRequest {
 export interface GetSubscriptionLinksRequest {
     id: string;
     acceptLanguage?: GetSubscriptionLinksAcceptLanguageEnum;
-}
-export interface LeadsRequest {
-    id: string;
-    leadId: string;
-    acceptLanguage?: LeadsAcceptLanguageEnum;
 }
 export interface SegmentsCreateRequest {
     projectId: string;
@@ -136,6 +136,16 @@ export declare class SegmentsApi extends runtime.BaseAPI {
      */
     consentDocumentsAssetsUploadUrl(requestParameters: ConsentDocumentsAssetsUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<S3UploadUrlResponseDto>;
     /**
+     * manual. . .
+     *
+     */
+    contactsRaw(requestParameters: ContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactResponseDto>>;
+    /**
+     * manual. . .
+     *
+     */
+    contacts(requestParameters: ContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactResponseDto>;
+    /**
      * deleted_at. .
      *
      */
@@ -146,15 +156,15 @@ export declare class SegmentsApi extends runtime.BaseAPI {
      */
     deleteConsentDocuments(requestParameters: DeleteConsentDocumentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SegmentConsentDocumentResponseDto>;
     /**
-     * manual.
+     * id contact_id. . . (manual).
      *
      */
-    deleteLeadsRaw(requestParameters: DeleteLeadsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LeadResponseDto>>;
+    deleteContactsRaw(requestParameters: DeleteContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactResponseDto>>;
     /**
-     * manual.
+     * id contact_id. . . (manual).
      *
      */
-    deleteLeads(requestParameters: DeleteLeadsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LeadResponseDto>;
+    deleteContacts(requestParameters: DeleteContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactResponseDto>;
     /**
      * .
      *
@@ -206,13 +216,13 @@ export declare class SegmentsApi extends runtime.BaseAPI {
      */
     getMembershipEvents(requestParameters: GetMembershipEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SegmentMembershipEventsListResponseDto>;
     /**
-     * , .
-     *
+     * . .
+     * ID
      */
     getReferencesRaw(requestParameters: GetReferencesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SegmentReferencesListResponseDto>>;
     /**
-     * , .
-     *
+     * . .
+     * ID
      */
     getReferences(requestParameters: GetReferencesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SegmentReferencesListResponseDto>;
     /**
@@ -226,16 +236,6 @@ export declare class SegmentsApi extends runtime.BaseAPI {
      */
     getSubscriptionLinks(requestParameters: GetSubscriptionLinksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SegmentSubscriptionLinksResponseDto>;
     /**
-     * manual.
-     *
-     */
-    leadsRaw(requestParameters: LeadsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LeadResponseDto>>;
-    /**
-     * manual.
-     *
-     */
-    leads(requestParameters: LeadsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LeadResponseDto>;
-    /**
      * . ; .
      *
      */
@@ -246,12 +246,12 @@ export declare class SegmentsApi extends runtime.BaseAPI {
      */
     segmentsCreate(requestParameters: SegmentsCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SegmentResponseDto>;
     /**
-     * deleted_at .
+     * .
      *
      */
     segmentsDeactivateRaw(requestParameters: SegmentsDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SegmentResponseDto>>;
     /**
-     * deleted_at .
+     * .
      *
      */
     segmentsDeactivate(requestParameters: SegmentsDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SegmentResponseDto>;
@@ -269,12 +269,12 @@ export declare class SegmentsApi extends runtime.BaseAPI {
      * , .
      *
      */
-    segmentsGetMembersRaw(requestParameters: SegmentsGetMembersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<LeadResponseDto>>>;
+    segmentsGetMembersRaw(requestParameters: SegmentsGetMembersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<ContactResponseDto>>>;
     /**
      * , .
      *
      */
-    segmentsGetMembers(requestParameters: SegmentsGetMembersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<LeadResponseDto>>;
+    segmentsGetMembers(requestParameters: SegmentsGetMembersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<ContactResponseDto>>;
     /**
      * . .
      *
@@ -333,6 +333,14 @@ export type ConsentDocumentsAssetsUploadUrlAcceptLanguageEnum = typeof ConsentDo
 /**
  * @export
  */
+export declare const ContactsAcceptLanguageEnum: {
+    readonly Ru: "ru";
+    readonly En: "en";
+};
+export type ContactsAcceptLanguageEnum = typeof ContactsAcceptLanguageEnum[keyof typeof ContactsAcceptLanguageEnum];
+/**
+ * @export
+ */
 export declare const DeleteConsentDocumentsAcceptLanguageEnum: {
     readonly Ru: "ru";
     readonly En: "en";
@@ -341,11 +349,11 @@ export type DeleteConsentDocumentsAcceptLanguageEnum = typeof DeleteConsentDocum
 /**
  * @export
  */
-export declare const DeleteLeadsAcceptLanguageEnum: {
+export declare const DeleteContactsAcceptLanguageEnum: {
     readonly Ru: "ru";
     readonly En: "en";
 };
-export type DeleteLeadsAcceptLanguageEnum = typeof DeleteLeadsAcceptLanguageEnum[keyof typeof DeleteLeadsAcceptLanguageEnum];
+export type DeleteContactsAcceptLanguageEnum = typeof DeleteContactsAcceptLanguageEnum[keyof typeof DeleteContactsAcceptLanguageEnum];
 /**
  * @export
  */
@@ -410,14 +418,6 @@ export declare const GetSubscriptionLinksAcceptLanguageEnum: {
     readonly En: "en";
 };
 export type GetSubscriptionLinksAcceptLanguageEnum = typeof GetSubscriptionLinksAcceptLanguageEnum[keyof typeof GetSubscriptionLinksAcceptLanguageEnum];
-/**
- * @export
- */
-export declare const LeadsAcceptLanguageEnum: {
-    readonly Ru: "ru";
-    readonly En: "en";
-};
-export type LeadsAcceptLanguageEnum = typeof LeadsAcceptLanguageEnum[keyof typeof LeadsAcceptLanguageEnum];
 /**
  * @export
  */

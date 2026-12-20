@@ -107,7 +107,7 @@ export type ResourcePackageImportProcessResultDtoStatusEnum = typeof ResourcePac
 export declare const ResourcePackageImportProcessResultDtoStageEnum: {
     readonly Planned: "planned";
     readonly ProjectVariables: "project_variables";
-    readonly LeadVariables: "lead_variables";
+    readonly ContactVariables: "contact_variables";
     readonly DialogVariables: "dialog_variables";
     readonly MetricDefinitions: "metric_definitions";
     readonly Segments: "segments";

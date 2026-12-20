@@ -9,7 +9,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { LeadSubscriptionUtmPathDto } from './LeadSubscriptionUtmPathDto';
+import type { ContactSubscriptionUtmPathDto } from './ContactSubscriptionUtmPathDto';
 /**
  * FunnelStatisticsQueryDto.
  * @export
@@ -42,10 +42,10 @@ export interface FunnelStatisticsQueryDto {
     to: Date;
     /**
      * UTM-
-     * @type {Array<LeadSubscriptionUtmPathDto>}
+     * @type {Array<ContactSubscriptionUtmPathDto>}
      * @memberof FunnelStatisticsQueryDto
      */
-    utmPaths?: Array<LeadSubscriptionUtmPathDto>;
+    utmPaths?: Array<ContactSubscriptionUtmPathDto>;
 }
 /**
  * Check if a given object implements the FunnelStatisticsQueryDto interface.

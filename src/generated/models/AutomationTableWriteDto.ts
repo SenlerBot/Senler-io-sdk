@@ -80,7 +80,7 @@ export type AutomationTableWriteDtoValueSourceEnum = typeof AutomationTableWrite
  */
 export const AutomationTableWriteDtoVariableScopeEnum = {
     Run: 'run',
-    Lead: 'lead',
+    Contact: 'contact',
     Dialog: 'dialog',
     Project: 'project'
 } as const;
@@ -108,7 +108,7 @@ export function AutomationTableWriteDtoFromJSONTyped(json: any, ignoreDiscrimina
         'columnIndex': json['column_index'],
         'columnHeader': json['column_header'] == null ? undefined : json['column_header'],
         'valueSource': json['value_source'] == null ? undefined : json['value_source'],
-        'value': json['value'] == null ? undefined : AutomationTableWriteDtoValueFromJSON(json['value']),
+        'value': json['value'] == null ? json['value'] : AutomationTableWriteDtoValueFromJSON(json['value']),
         'variableScope': json['variable_scope'] == null ? undefined : json['variable_scope'],
         'variableName': json['variable_name'] == null ? undefined : json['variable_name'],
     };

@@ -100,7 +100,7 @@ export interface ServerTemplateResponseDto {
      * @type {boolean}
      * @memberof ServerTemplateResponseDto
      */
-    supportsLeadAuth: boolean;
+    supportsContactAuth: boolean;
     /**
      *
      * @type {boolean}
@@ -218,7 +218,7 @@ export function instanceOfServerTemplateResponseDto(value: object): value is Ser
     if (!('name' in value) || value['name'] === undefined) return false;
     if (!('requiresCustomUrl' in value) || value['requiresCustomUrl'] === undefined) return false;
     if (!('supportsProjectAuth' in value) || value['supportsProjectAuth'] === undefined) return false;
-    if (!('supportsLeadAuth' in value) || value['supportsLeadAuth'] === undefined) return false;
+    if (!('supportsContactAuth' in value) || value['supportsContactAuth'] === undefined) return false;
     if (!('supportsManualToken' in value) || value['supportsManualToken'] === undefined) return false;
     if (!('supportsOauth' in value) || value['supportsOauth'] === undefined) return false;
     if (!('supportsNoAuth' in value) || value['supportsNoAuth'] === undefined) return false;
@@ -245,20 +245,20 @@ export function ServerTemplateResponseDtoFromJSONTyped(json: any, ignoreDiscrimi
 
         'id': json['id'],
         'name': json['name'],
-        'description': json['description'] == null ? undefined : json['description'],
-        'avatarUrl': json['avatar_url'] == null ? undefined : json['avatar_url'],
-        'bannerUrl': json['banner_url'] == null ? undefined : json['banner_url'],
-        'authProviderKey': json['auth_provider_key'] == null ? undefined : json['auth_provider_key'],
-        'baseUrl': json['base_url'] == null ? undefined : json['base_url'],
+        'description': json['description'],
+        'avatarUrl': json['avatar_url'],
+        'bannerUrl': json['banner_url'],
+        'authProviderKey': json['auth_provider_key'],
+        'baseUrl': json['base_url'],
         'requiresCustomUrl': json['requires_custom_url'],
         'supportsProjectAuth': json['supports_project_auth'],
-        'supportsLeadAuth': json['supports_lead_auth'],
+        'supportsContactAuth': json['supports_contact_auth'],
         'supportsManualToken': json['supports_manual_token'],
         'supportsOauth': json['supports_oauth'],
         'supportsNoAuth': json['supports_no_auth'],
         'isPrivate': json['is_private'],
         'allowedProjectIds': json['allowed_project_ids'] == null ? undefined : json['allowed_project_ids'],
-        'toolPolicy': json['tool_policy'] == null ? undefined : McpServerTemplateToolPolicyDtoFromJSON(json['tool_policy']),
+        'toolPolicy': json['tool_policy'] == null ? json['tool_policy'] : McpServerTemplateToolPolicyDtoFromJSON(json['tool_policy']),
         'manualAuthHeaders': json['manual_auth_headers'] == null ? undefined : ((json['manual_auth_headers'] as Array<any>).map(McpServerTemplateManualAuthHeaderDtoFromJSON)),
         'availableQueryParams': json['available_query_params'] == null ? undefined : json['available_query_params'],
         'defaultQueryParams': json['default_query_params'] == null ? undefined : json['default_query_params'],
@@ -292,7 +292,7 @@ export function ServerTemplateResponseDtoToJSONTyped(value?: ServerTemplateRespo
         'base_url': value['baseUrl'],
         'requires_custom_url': value['requiresCustomUrl'],
         'supports_project_auth': value['supportsProjectAuth'],
-        'supports_lead_auth': value['supportsLeadAuth'],
+        'supports_contact_auth': value['supportsContactAuth'],
         'supports_manual_token': value['supportsManualToken'],
         'supports_oauth': value['supportsOauth'],
         'supports_no_auth': value['supportsNoAuth'],

@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { AutomationSelectedNodeDto } from './AutomationSelectedNodeDto';
+import {
+    AutomationSelectedNodeDtoFromJSON,
+    AutomationSelectedNodeDtoFromJSONTyped,
+    AutomationSelectedNodeDtoToJSON,
+    AutomationSelectedNodeDtoToJSONTyped,
+} from './AutomationSelectedNodeDto';
 import type { AutomationEdgeResponseDto } from './AutomationEdgeResponseDto';
 import {
     AutomationEdgeResponseDtoFromJSON,
@@ -20,13 +27,6 @@ import {
     AutomationEdgeResponseDtoToJSON,
     AutomationEdgeResponseDtoToJSONTyped,
 } from './AutomationEdgeResponseDto';
-import type { AutomationNodeResponseDto } from './AutomationNodeResponseDto';
-import {
-    AutomationNodeResponseDtoFromJSON,
-    AutomationNodeResponseDtoFromJSONTyped,
-    AutomationNodeResponseDtoToJSON,
-    AutomationNodeResponseDtoToJSONTyped,
-} from './AutomationNodeResponseDto';
 
 /**
  * AutomationNodesResponseDto.
@@ -54,10 +54,10 @@ export interface AutomationNodesResponseDto {
     versionId: string | null;
     /**
      * .
-     * @type {Array<AutomationNodeResponseDto>}
+     * @type {Array<AutomationSelectedNodeDto>}
      * @memberof AutomationNodesResponseDto
      */
-    nodes: Array<AutomationNodeResponseDto>;
+    nodes: Array<AutomationSelectedNodeDto>;
     /**
      * ID, .
      * @type {Array<string>}
@@ -115,7 +115,7 @@ export function AutomationNodesResponseDtoFromJSONTyped(json: any, ignoreDiscrim
         'view': json['view'],
         'revision': json['revision'],
         'versionId': json['version_id'],
-        'nodes': ((json['nodes'] as Array<any>).map(AutomationNodeResponseDtoFromJSON)),
+        'nodes': ((json['nodes'] as Array<any>).map(AutomationSelectedNodeDtoFromJSON)),
         'missingNodeIds': json['missing_node_ids'],
         'edges': json['edges'] == null ? undefined : ((json['edges'] as Array<any>).map(AutomationEdgeResponseDtoFromJSON)),
         'edgesNextCursor': json['edges_next_cursor'],
@@ -136,7 +136,7 @@ export function AutomationNodesResponseDtoToJSONTyped(value?: AutomationNodesRes
         'view': value['view'],
         'revision': value['revision'],
         'version_id': value['versionId'],
-        'nodes': ((value['nodes'] as Array<any>).map(AutomationNodeResponseDtoToJSON)),
+        'nodes': ((value['nodes'] as Array<any>).map(AutomationSelectedNodeDtoToJSON)),
         'missing_node_ids': value['missingNodeIds'],
         'edges': value['edges'] == null ? undefined : ((value['edges'] as Array<any>).map(AutomationEdgeResponseDtoToJSON)),
         'edges_next_cursor': value['edgesNextCursor'],

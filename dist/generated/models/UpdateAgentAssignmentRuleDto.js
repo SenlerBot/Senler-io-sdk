@@ -41,9 +41,9 @@ function UpdateAgentAssignmentRuleDtoFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'agentId': json['agent_id'] == null ? undefined : json['agent_id'],
+        'agentId': json['agent_id'],
         'isActive': json['is_active'] == null ? undefined : json['is_active'],
-        'dialogScope': json['dialog_scope'] == null ? undefined : json['dialog_scope'],
+        'dialogScope': json['dialog_scope'],
     };
 }
 function UpdateAgentAssignmentRuleDtoToJSON(json) {

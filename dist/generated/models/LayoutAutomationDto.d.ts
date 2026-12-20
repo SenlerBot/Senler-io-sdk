@@ -22,7 +22,7 @@ export interface LayoutAutomationDto {
      */
     operationId: string;
     /**
-     * getGraph. .
+     * , . .
      * @type {number}
      * @memberof LayoutAutomationDto
      */

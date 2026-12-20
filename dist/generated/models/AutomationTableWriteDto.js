@@ -32,7 +32,7 @@ exports.AutomationTableWriteDtoValueSourceEnum = {
  */
 exports.AutomationTableWriteDtoVariableScopeEnum = {
     Run: 'run',
-    Lead: 'lead',
+    Contact: 'contact',
     Dialog: 'dialog',
     Project: 'project'
 };
@@ -55,7 +55,7 @@ function AutomationTableWriteDtoFromJSONTyped(json, ignoreDiscriminator) {
         'columnIndex': json['column_index'],
         'columnHeader': json['column_header'] == null ? undefined : json['column_header'],
         'valueSource': json['value_source'] == null ? undefined : json['value_source'],
-        'value': json['value'] == null ? undefined : (0, AutomationTableWriteDtoValue_1.AutomationTableWriteDtoValueFromJSON)(json['value']),
+        'value': json['value'] == null ? json['value'] : (0, AutomationTableWriteDtoValue_1.AutomationTableWriteDtoValueFromJSON)(json['value']),
         'variableScope': json['variable_scope'] == null ? undefined : json['variable_scope'],
         'variableName': json['variable_name'] == null ? undefined : json['variable_name'],
     };

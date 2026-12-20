@@ -34,9 +34,9 @@ function UpdateAppDocumentationPageDtoFromJSONTyped(json, ignoreDiscriminator) {
     }
     return {
         'pageSlug': json['page_slug'] == null ? undefined : json['page_slug'],
-        'folderId': json['folder_id'] == null ? undefined : json['folder_id'],
-        'ru': json['ru'] == null ? undefined : (0, AppDocumentationPageVariantInputDto_1.AppDocumentationPageVariantInputDtoFromJSON)(json['ru']),
-        'en': json['en'] == null ? undefined : (0, AppDocumentationPageVariantInputDto_1.AppDocumentationPageVariantInputDtoFromJSON)(json['en']),
+        'folderId': json['folder_id'],
+        'ru': json['ru'] == null ? json['ru'] : (0, AppDocumentationPageVariantInputDto_1.AppDocumentationPageVariantInputDtoFromJSON)(json['ru']),
+        'en': json['en'] == null ? json['en'] : (0, AppDocumentationPageVariantInputDto_1.AppDocumentationPageVariantInputDtoFromJSON)(json['en']),
     };
 }
 function UpdateAppDocumentationPageDtoToJSON(json) {

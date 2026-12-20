@@ -83,7 +83,7 @@ export interface DialogBulkProcessPayloadDto {
      */
     automationId?: string;
     /**
-     *
+     * , . . .
      * @type {boolean}
      * @memberof DialogBulkProcessPayloadDto
      */

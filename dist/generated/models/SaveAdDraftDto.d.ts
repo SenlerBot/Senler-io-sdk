@@ -17,6 +17,18 @@ import type { AdPlacementDto } from './AdPlacementDto';
  */
 export interface SaveAdDraftDto {
     /**
+     * . .
+     * @type {number}
+     * @memberof SaveAdDraftDto
+     */
+    plannedBudgetMinor?: number;
+    /**
+     * . .
+     * @type {string}
+     * @memberof SaveAdDraftDto
+     */
+    plannedCurrency?: string;
+    /**
      *
      * @type {string}
      * @memberof SaveAdDraftDto

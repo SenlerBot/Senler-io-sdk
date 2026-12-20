@@ -65,7 +65,7 @@ export interface CabinetAiCostSummaryDto {
      */
     total: CabinetAiCostAmountDto;
     /**
-     * . ; legacy-
+     * . , legacy-
      * @type {Array<CabinetAiCostComponentDto>}
      * @memberof CabinetAiCostSummaryDto
      */

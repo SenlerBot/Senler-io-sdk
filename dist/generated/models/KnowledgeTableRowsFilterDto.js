@@ -35,7 +35,7 @@ function KnowledgeTableRowsFilterDtoFromJSONTyped(json, ignoreDiscriminator) {
     }
     return {
         'column': json['column'],
-        'equals': json['equals'] == null ? undefined : json['equals'],
+        'equals': json['equals'],
         'contains': json['contains'] == null ? undefined : json['contains'],
     };
 }

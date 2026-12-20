@@ -24,7 +24,7 @@ exports.AutomationNodeWaitingClientsDtoToJSONTyped = AutomationNodeWaitingClient
 function instanceOfAutomationNodeWaitingClientsDto(value) {
     if (!('nodeId' in value) || value['nodeId'] === undefined)
         return false;
-    if (!('leadCount' in value) || value['leadCount'] === undefined)
+    if (!('contactCount' in value) || value['contactCount'] === undefined)
         return false;
     return true;
 }
@@ -37,7 +37,7 @@ function AutomationNodeWaitingClientsDtoFromJSONTyped(json, ignoreDiscriminator)
     }
     return {
         'nodeId': json['node_id'],
-        'leadCount': json['lead_count'],
+        'contactCount': json['contact_count'],
     };
 }
 function AutomationNodeWaitingClientsDtoToJSON(json) {
@@ -49,6 +49,6 @@ function AutomationNodeWaitingClientsDtoToJSONTyped(value, ignoreDiscriminator =
     }
     return {
         'node_id': value['nodeId'],
-        'lead_count': value['leadCount'],
+        'contact_count': value['contactCount'],
     };
 }

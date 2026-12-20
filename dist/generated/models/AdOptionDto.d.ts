@@ -20,6 +20,12 @@ export interface AdOptionDto {
      * @type {string}
      * @memberof AdOptionDto
      */
+    previewUrl?: string;
+    /**
+     *
+     * @type {string}
+     * @memberof AdOptionDto
+     */
     id: string;
     /**
      *

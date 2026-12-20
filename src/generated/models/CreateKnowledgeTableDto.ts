@@ -59,7 +59,7 @@ export function CreateKnowledgeTableDtoFromJSONTyped(json: any, ignoreDiscrimina
     return {
 
         'projectId': json['project_id'],
-        'folderId': json['folder_id'] == null ? undefined : json['folder_id'],
+        'folderId': json['folder_id'],
         'name': json['name'],
     };
 }

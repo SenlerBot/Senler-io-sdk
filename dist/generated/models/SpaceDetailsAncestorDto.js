@@ -78,7 +78,7 @@ function SpaceDetailsAncestorDtoFromJSONTyped(json, ignoreDiscriminator) {
     }
     return {
         'id': json['id'],
-        'title': json['title'] == null ? undefined : json['title'],
+        'title': json['title'],
         'kind': json['kind'],
         'platformType': json['platform_type'],
     };

@@ -93,7 +93,7 @@ export function ConfigureFunnelAppElementDtoFromJSONTyped(json: any, ignoreDiscr
     }
     return {
 
-        'analyticsBinding': json['analytics_binding'] == null ? undefined : FunnelAnalyticsBindingDtoFromJSON(json['analytics_binding']),
+        'analyticsBinding': json['analytics_binding'] == null ? json['analytics_binding'] : FunnelAnalyticsBindingDtoFromJSON(json['analytics_binding']),
         'dataSourceKey': json['data_source_key'],
         '_configuration': json['configuration'],
         'identityBinding': FunnelIdentityBindingDtoFromJSON(json['identity_binding']),

@@ -16,19 +16,19 @@
  */
 export interface AutomationTriggerTestConditionResponseDto {
     /**
-     * : bot_started, chat_member_added, chat_member_removed, message_created, reaction_added, reaction_removed, like_added, like_removed, lead_blacklisted, dialog_closed, dialog_operator_assigned, dialog_operator_unassigned, dialog_snoozed, segment_subscribed, app_event_received, booking_changed, payment_received, telegram_post_stars.
+     * : bot_started, chat_member_added, chat_member_removed, message_created, reaction_added, reaction_removed, like_added, like_removed, contact_blacklisted, vk_message_allow, landing_form_submitted, dialog_closed, dialog_operator_assigned, dialog_operator_unassigned, dialog_snoozed, segment_subscribed, app_event_received, booking_changed, payment_received, telegram_post_stars.
      * @type {string}
      * @memberof AutomationTriggerTestConditionResponseDto
      */
     eventType: AutomationTriggerTestConditionResponseDtoEventTypeEnum;
     /**
-     * : any, lead, operator, agent.
+     * : contact_or_operator, any, contact, operator, agent.
      * @type {string}
      * @memberof AutomationTriggerTestConditionResponseDto
      */
     messageSender: AutomationTriggerTestConditionResponseDtoMessageSenderEnum | null;
     /**
-     * : any, contains_any, start_payload_prefix, empty, equals, starts_with, contains.
+     * : any, contains_any, exact, start_payload_prefix, empty, equals, starts_with, contains.
      * @type {string}
      * @memberof AutomationTriggerTestConditionResponseDto
      */
@@ -88,7 +88,7 @@ export interface AutomationTriggerTestConditionResponseDto {
      */
     startParameterVariableName: string | null;
     /**
-     * : run, lead, dialog, project.
+     * : run, contact, dialog, project.
      * @type {string}
      * @memberof AutomationTriggerTestConditionResponseDto
      */
@@ -100,7 +100,7 @@ export interface AutomationTriggerTestConditionResponseDto {
      */
     incomingMessageVariableName: string | null;
     /**
-     * : run, lead, dialog, project.
+     * : run, contact, dialog, project.
      * @type {string}
      * @memberof AutomationTriggerTestConditionResponseDto
      */
@@ -112,7 +112,7 @@ export interface AutomationTriggerTestConditionResponseDto {
      */
     incomingAttachmentsVariableName: string | null;
     /**
-     * : run, lead, dialog, project.
+     * : run, contact, dialog, project.
      * @type {string}
      * @memberof AutomationTriggerTestConditionResponseDto
      */
@@ -130,7 +130,9 @@ export declare const AutomationTriggerTestConditionResponseDtoEventTypeEnum: {
     readonly ReactionRemoved: "reaction_removed";
     readonly LikeAdded: "like_added";
     readonly LikeRemoved: "like_removed";
-    readonly LeadBlacklisted: "lead_blacklisted";
+    readonly ContactBlacklisted: "contact_blacklisted";
+    readonly VkMessageAllow: "vk_message_allow";
+    readonly LandingFormSubmitted: "landing_form_submitted";
     readonly DialogClosed: "dialog_closed";
     readonly DialogOperatorAssigned: "dialog_operator_assigned";
     readonly DialogOperatorUnassigned: "dialog_operator_unassigned";
@@ -146,8 +148,9 @@ export type AutomationTriggerTestConditionResponseDtoEventTypeEnum = typeof Auto
  * @export
  */
 export declare const AutomationTriggerTestConditionResponseDtoMessageSenderEnum: {
+    readonly ContactOrOperator: "contact_or_operator";
     readonly Any: "any";
-    readonly Lead: "lead";
+    readonly Contact: "contact";
     readonly Operator: "operator";
     readonly Agent: "agent";
 };
@@ -158,6 +161,7 @@ export type AutomationTriggerTestConditionResponseDtoMessageSenderEnum = typeof 
 export declare const AutomationTriggerTestConditionResponseDtoMessageMatchModeEnum: {
     readonly Any: "any";
     readonly ContainsAny: "contains_any";
+    readonly Exact: "exact";
     readonly StartPayloadPrefix: "start_payload_prefix";
     readonly Empty: "empty";
     readonly Equals: "equals";
@@ -188,7 +192,7 @@ export type AutomationTriggerTestConditionResponseDtoRunReentryModeEnum = typeof
  */
 export declare const AutomationTriggerTestConditionResponseDtoStartParameterVariableScopeEnum: {
     readonly Run: "run";
-    readonly Lead: "lead";
+    readonly Contact: "contact";
     readonly Dialog: "dialog";
     readonly Project: "project";
 };
@@ -198,7 +202,7 @@ export type AutomationTriggerTestConditionResponseDtoStartParameterVariableScope
  */
 export declare const AutomationTriggerTestConditionResponseDtoIncomingMessageVariableScopeEnum: {
     readonly Run: "run";
-    readonly Lead: "lead";
+    readonly Contact: "contact";
     readonly Dialog: "dialog";
     readonly Project: "project";
 };
@@ -208,7 +212,7 @@ export type AutomationTriggerTestConditionResponseDtoIncomingMessageVariableScop
  */
 export declare const AutomationTriggerTestConditionResponseDtoIncomingAttachmentsVariableScopeEnum: {
     readonly Run: "run";
-    readonly Lead: "lead";
+    readonly Contact: "contact";
     readonly Dialog: "dialog";
     readonly Project: "project";
 };

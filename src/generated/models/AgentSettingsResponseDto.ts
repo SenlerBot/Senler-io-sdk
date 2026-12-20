@@ -536,7 +536,7 @@ export interface AgentSettingsResponseDto {
      * @type {boolean}
      * @memberof AgentSettingsResponseDto
      */
-    enableLeadBlocking: boolean;
+    enableContactBlocking: boolean;
     /**
      * . false , ; metrics_collection_enabled=true. , true enable_user_message=false. enable_preliminary_response. AI- .
      * @type {boolean}
@@ -946,7 +946,7 @@ export function instanceOfAgentSettingsResponseDto(value: object): value is Agen
     if (!('enableChart' in value) || value['enableChart'] === undefined) return false;
     if (!('enableWebSearch' in value) || value['enableWebSearch'] === undefined) return false;
     if (!('enableSupportScheduleContext' in value) || value['enableSupportScheduleContext'] === undefined) return false;
-    if (!('enableLeadBlocking' in value) || value['enableLeadBlocking'] === undefined) return false;
+    if (!('enableContactBlocking' in value) || value['enableContactBlocking'] === undefined) return false;
     if (!('enableAiResponse' in value) || value['enableAiResponse'] === undefined) return false;
     if (!('cancelPendingResponseOnProjectOperatorMessage' in value) || value['cancelPendingResponseOnProjectOperatorMessage'] === undefined) return false;
     if (!('cancelPendingResponseOnAutomationMessage' in value) || value['cancelPendingResponseOnAutomationMessage'] === undefined) return false;
@@ -993,17 +993,17 @@ export function AgentSettingsResponseDtoFromJSONTyped(json: any, ignoreDiscrimin
     return {
 
         'enableLiveVoice': json['enable_live_voice'],
-        'liveVoiceModelId': json['live_voice_model_id'] == null ? undefined : json['live_voice_model_id'],
+        'liveVoiceModelId': json['live_voice_model_id'],
         'liveVoiceVoice': json['live_voice_voice'],
         'liveVoiceCommentary': json['live_voice_commentary'],
         'liveVoiceInterruptions': json['live_voice_interruptions'],
         'dialogContextMode': json['dialog_context_mode'],
         'id': json['id'],
         'name': json['name'],
-        'avatarUrl': json['avatar_url'] == null ? undefined : json['avatar_url'],
+        'avatarUrl': json['avatar_url'],
         'agentType': json['agent_type'],
         'serverBindingMode': json['server_binding_mode'],
-        'mcpServerListId': json['mcp_server_list_id'] == null ? undefined : json['mcp_server_list_id'],
+        'mcpServerListId': json['mcp_server_list_id'],
         'serverList': json['serverList'] == null ? undefined : AgentMcpServerListResponseDtoFromJSON(json['serverList']),
         'mcpServerIds': json['mcp_server_ids'] == null ? undefined : json['mcp_server_ids'],
         'servers': json['servers'] == null ? undefined : ((json['servers'] as Array<any>).map(McpServerResponseDtoFromJSON)),
@@ -1011,13 +1011,13 @@ export function AgentSettingsResponseDtoFromJSONTyped(json: any, ignoreDiscrimin
         'knowledgeBaseSources': json['knowledge_base_sources'] == null ? undefined : ((json['knowledge_base_sources'] as Array<any>).map(KnowledgeBaseSourceBindingDtoFromJSON)),
         'projectId': json['project_id'],
         'meta': json['meta'] == null ? undefined : json['meta'],
-        'appOrigin': json['app_origin'] == null ? undefined : AgentAppOriginDtoFromJSON(json['app_origin']),
+        'appOrigin': json['app_origin'] == null ? json['app_origin'] : AgentAppOriginDtoFromJSON(json['app_origin']),
         'isActive': json['is_active'],
-        'selectedModelId': json['selected_model_id'] == null ? undefined : json['selected_model_id'],
+        'selectedModelId': json['selected_model_id'],
         'enableModelFallback': json['enable_model_fallback'] == null ? undefined : json['enable_model_fallback'],
         'ruModelsOnly': json['ru_models_only'] == null ? undefined : json['ru_models_only'],
-        'metricsModelId': json['metrics_model_id'] == null ? undefined : json['metrics_model_id'],
-        'selectedModel': json['selected_model'] == null ? undefined : AgentSelectedModelSummaryDtoFromJSON(json['selected_model']),
+        'metricsModelId': json['metrics_model_id'],
+        'selectedModel': json['selected_model'] == null ? json['selected_model'] : AgentSelectedModelSummaryDtoFromJSON(json['selected_model']),
         'metricsCollectionEnabled': json['metrics_collection_enabled'],
         'useDefaultEventMetrics': json['use_default_event_metrics'],
         'useDefaultDiscussionMetrics': json['use_default_discussion_metrics'],
@@ -1029,16 +1029,16 @@ export function AgentSettingsResponseDtoFromJSONTyped(json: any, ignoreDiscrimin
         'keywordCaseSensitive': json['keyword_case_sensitive'],
         'startButtonCaseSensitive': json['start_button_case_sensitive'],
         'startButtonValues': json['start_button_values'] == null ? null : json['start_button_values'],
-        'keywordAssignmentRole': json['keyword_assignment_role'] == null ? undefined : json['keyword_assignment_role'],
-        'keywordDialogScope': json['keyword_dialog_scope'] == null ? undefined : json['keyword_dialog_scope'],
-        'keywordChannelIds': json['keyword_channel_ids'] == null ? undefined : json['keyword_channel_ids'],
+        'keywordAssignmentRole': json['keyword_assignment_role'],
+        'keywordDialogScope': json['keyword_dialog_scope'],
+        'keywordChannelIds': json['keyword_channel_ids'],
         'autoAssignmentMode': json['auto_assignment_mode'],
-        'autoAssignmentChannelIds': json['auto_assignment_channel_ids'] == null ? undefined : json['auto_assignment_channel_ids'],
-        'autoAssignmentDialogScope': json['auto_assignment_dialog_scope'] == null ? undefined : json['auto_assignment_dialog_scope'],
+        'autoAssignmentChannelIds': json['auto_assignment_channel_ids'],
+        'autoAssignmentDialogScope': json['auto_assignment_dialog_scope'],
         'autoAssignmentRole': json['auto_assignment_role'],
         'preparationStage': AgentPreparationStageFromJSON(json['preparation_stage']),
-        'wizardCurrentStep': json['wizard_current_step'] == null ? undefined : WizardStepFromJSON(json['wizard_current_step']),
-        'wizardUpdatedAt': json['wizard_updated_at'] == null ? undefined : (new Date(json['wizard_updated_at'])),
+        'wizardCurrentStep': json['wizard_current_step'] == null ? json['wizard_current_step'] : WizardStepFromJSON(json['wizard_current_step']),
+        'wizardUpdatedAt': json['wizard_updated_at'] == null ? json['wizard_updated_at'] : (new Date(json['wizard_updated_at'])),
         'wizardTrainingModeSelected': TrainingModeFromJSON(json['wizard_training_mode_selected']),
         'wizardWebsiteSourceIds': json['wizard_website_source_ids'],
         'wizardChannelIds': json['wizard_channel_ids'],
@@ -1049,20 +1049,20 @@ export function AgentSettingsResponseDtoFromJSONTyped(json: any, ignoreDiscrimin
         'enableWidgetPageActions': json['enable_widget_page_actions'],
         'enableCustomAttachments': json['enable_custom_attachments'],
         'enableImageGeneration': json['enable_image_generation'],
-        'imageGenerationModelId': json['image_generation_model_id'] == null ? undefined : json['image_generation_model_id'],
+        'imageGenerationModelId': json['image_generation_model_id'],
         'enableAudioGeneration': json['enable_audio_generation'],
-        'audioGenerationModelId': json['audio_generation_model_id'] == null ? undefined : json['audio_generation_model_id'],
+        'audioGenerationModelId': json['audio_generation_model_id'],
         'enableVoiceCloning': json['enable_voice_cloning'],
-        'voiceCloningModelId': json['voice_cloning_model_id'] == null ? undefined : json['voice_cloning_model_id'],
+        'voiceCloningModelId': json['voice_cloning_model_id'],
         'enableSpeechRecognition': json['enable_speech_recognition'],
-        'speechRecognitionModelId': json['speech_recognition_model_id'] == null ? undefined : json['speech_recognition_model_id'],
+        'speechRecognitionModelId': json['speech_recognition_model_id'],
         'enableImageRecognition': json['enable_image_recognition'],
-        'imageRecognitionModelId': json['image_recognition_model_id'] == null ? undefined : json['image_recognition_model_id'],
+        'imageRecognitionModelId': json['image_recognition_model_id'],
         'enableQrCode': json['enable_qr_code'],
         'enableChart': json['enable_chart'],
         'enableWebSearch': json['enable_web_search'],
         'enableSupportScheduleContext': json['enable_support_schedule_context'],
-        'enableLeadBlocking': json['enable_lead_blocking'],
+        'enableContactBlocking': json['enable_contact_blocking'],
         'enableAiResponse': json['enable_ai_response'],
         'cancelPendingResponseOnProjectOperatorMessage': json['cancel_pending_response_on_project_operator_message'],
         'cancelPendingResponseOnAutomationMessage': json['cancel_pending_response_on_automation_message'],
@@ -1155,7 +1155,7 @@ export function AgentSettingsResponseDtoToJSONTyped(value?: AgentSettingsRespons
         'auto_assignment_role': value['autoAssignmentRole'],
         'preparation_stage': AgentPreparationStageToJSON(value['preparationStage']),
         'wizard_current_step': WizardStepToJSON(value['wizardCurrentStep']),
-        'wizard_updated_at': value['wizardUpdatedAt'] == null ? undefined : ((value['wizardUpdatedAt'] as any).toISOString()),
+        'wizard_updated_at': value['wizardUpdatedAt'] == null ? value['wizardUpdatedAt'] : ((value['wizardUpdatedAt'] as any).toISOString()),
         'wizard_training_mode_selected': TrainingModeToJSON(value['wizardTrainingModeSelected']),
         'wizard_website_source_ids': value['wizardWebsiteSourceIds'],
         'wizard_channel_ids': value['wizardChannelIds'],
@@ -1179,7 +1179,7 @@ export function AgentSettingsResponseDtoToJSONTyped(value?: AgentSettingsRespons
         'enable_chart': value['enableChart'],
         'enable_web_search': value['enableWebSearch'],
         'enable_support_schedule_context': value['enableSupportScheduleContext'],
-        'enable_lead_blocking': value['enableLeadBlocking'],
+        'enable_contact_blocking': value['enableContactBlocking'],
         'enable_ai_response': value['enableAiResponse'],
         'cancel_pending_response_on_project_operator_message': value['cancelPendingResponseOnProjectOperatorMessage'],
         'cancel_pending_response_on_automation_message': value['cancelPendingResponseOnAutomationMessage'],

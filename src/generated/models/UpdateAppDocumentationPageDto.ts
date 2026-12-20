@@ -71,9 +71,9 @@ export function UpdateAppDocumentationPageDtoFromJSONTyped(json: any, ignoreDisc
     return {
 
         'pageSlug': json['page_slug'] == null ? undefined : json['page_slug'],
-        'folderId': json['folder_id'] == null ? undefined : json['folder_id'],
-        'ru': json['ru'] == null ? undefined : AppDocumentationPageVariantInputDtoFromJSON(json['ru']),
-        'en': json['en'] == null ? undefined : AppDocumentationPageVariantInputDtoFromJSON(json['en']),
+        'folderId': json['folder_id'],
+        'ru': json['ru'] == null ? json['ru'] : AppDocumentationPageVariantInputDtoFromJSON(json['ru']),
+        'en': json['en'] == null ? json['en'] : AppDocumentationPageVariantInputDtoFromJSON(json['en']),
     };
 }
 

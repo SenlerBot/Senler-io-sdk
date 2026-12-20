@@ -62,7 +62,7 @@ export function UpdateAgentModelDtoFromJSONTyped(json: any, ignoreDiscriminator:
     }
     return {
 
-        'selectedModelId': json['selected_model_id'] == null ? undefined : json['selected_model_id'],
+        'selectedModelId': json['selected_model_id'],
         'enableModelFallback': json['enable_model_fallback'] == null ? undefined : json['enable_model_fallback'],
         'ruModelsOnly': json['ru_models_only'] == null ? undefined : json['ru_models_only'],
         'confirmModelChange': json['confirm_model_change'] == null ? undefined : json['confirm_model_change'],

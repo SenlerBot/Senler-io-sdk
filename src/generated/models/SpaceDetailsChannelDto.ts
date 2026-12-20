@@ -97,10 +97,10 @@ export function SpaceDetailsChannelDtoFromJSONTyped(json: any, ignoreDiscriminat
     return {
 
         'id': json['id'],
-        'name': json['name'] == null ? undefined : json['name'],
-        'type': json['type'] == null ? undefined : json['type'],
-        'externalId': json['external_id'] == null ? undefined : json['external_id'],
-        'avatarUrl': json['avatar_url'] == null ? undefined : json['avatar_url'],
+        'name': json['name'],
+        'type': json['type'],
+        'externalId': json['external_id'],
+        'avatarUrl': json['avatar_url'],
         'isPaused': json['is_paused'],
     };
 }

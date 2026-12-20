@@ -166,7 +166,7 @@ export function InvitationListItemDtoFromJSONTyped(json: any, ignoreDiscriminato
         'resolvedAt': json['resolved_at'] == null ? undefined : json['resolved_at'],
         'invitedBy': InvitationInviterDtoFromJSON(json['invited_by']),
         'invitedUser': json['invited_user'] == null ? undefined : InvitationInviterDtoFromJSON(json['invited_user']),
-        'resendAvailableAt': json['resend_available_at'] == null ? undefined : (new Date(json['resend_available_at'])),
+        'resendAvailableAt': json['resend_available_at'] == null ? json['resend_available_at'] : (new Date(json['resend_available_at'])),
     };
 }
 
@@ -194,6 +194,6 @@ export function InvitationListItemDtoToJSONTyped(value?: InvitationListItemDto |
         'resolved_at': value['resolvedAt'],
         'invited_by': InvitationInviterDtoToJSON(value['invitedBy']),
         'invited_user': InvitationInviterDtoToJSON(value['invitedUser']),
-        'resend_available_at': value['resendAvailableAt'] == null ? undefined : ((value['resendAvailableAt'] as any).toISOString()),
+        'resend_available_at': value['resendAvailableAt'] == null ? value['resendAvailableAt'] : ((value['resendAvailableAt'] as any).toISOString()),
     };
 }

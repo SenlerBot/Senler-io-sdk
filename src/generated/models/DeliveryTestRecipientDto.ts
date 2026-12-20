@@ -24,7 +24,13 @@ export interface DeliveryTestRecipientDto {
      * @type {string}
      * @memberof DeliveryTestRecipientDto
      */
-    leadId: string;
+    contactId: string;
+    /**
+     * UUID
+     * @type {string}
+     * @memberof DeliveryTestRecipientDto
+     */
+    channelId: string;
     /**
      *
      * @type {string}
@@ -55,7 +61,8 @@ export interface DeliveryTestRecipientDto {
  * Check if a given object implements the DeliveryTestRecipientDto interface.
  */
 export function instanceOfDeliveryTestRecipientDto(value: object): value is DeliveryTestRecipientDto {
-    if (!('leadId' in value) || value['leadId'] === undefined) return false;
+    if (!('contactId' in value) || value['contactId'] === undefined) return false;
+    if (!('channelId' in value) || value['channelId'] === undefined) return false;
     if (!('displayName' in value) || value['displayName'] === undefined) return false;
     if (!('isCurrentUser' in value) || value['isCurrentUser'] === undefined) return false;
     return true;
@@ -71,10 +78,11 @@ export function DeliveryTestRecipientDtoFromJSONTyped(json: any, ignoreDiscrimin
     }
     return {
 
-        'leadId': json['lead_id'],
+        'contactId': json['contact_id'],
+        'channelId': json['channel_id'],
         'displayName': json['display_name'],
         'username': json['username'] == null ? undefined : json['username'],
-        'avatarUrl': json['avatar_url'] == null ? undefined : json['avatar_url'],
+        'avatarUrl': json['avatar_url'],
         'isCurrentUser': json['is_current_user'],
     };
 }
@@ -90,7 +98,8 @@ export function DeliveryTestRecipientDtoToJSONTyped(value?: DeliveryTestRecipien
 
     return {
 
-        'lead_id': value['leadId'],
+        'contact_id': value['contactId'],
+        'channel_id': value['channelId'],
         'display_name': value['displayName'],
         'username': value['username'],
         'avatar_url': value['avatarUrl'],

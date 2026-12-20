@@ -119,7 +119,7 @@ export type ResourcePackageImportProcessResultDtoStatusEnum = typeof ResourcePac
 export const ResourcePackageImportProcessResultDtoStageEnum = {
     Planned: 'planned',
     ProjectVariables: 'project_variables',
-    LeadVariables: 'lead_variables',
+    ContactVariables: 'contact_variables',
     DialogVariables: 'dialog_variables',
     MetricDefinitions: 'metric_definitions',
     Segments: 'segments',
@@ -171,7 +171,7 @@ export function ResourcePackageImportProcessResultDtoFromJSONTyped(json: any, ig
         'targetProjectId': json['target_project_id'],
         'status': json['status'],
         'stage': json['stage'],
-        'rootResourceId': json['root_resource_id'] == null ? undefined : json['root_resource_id'],
+        'rootResourceId': json['root_resource_id'],
         'idMap': json['id_map'],
         'created': ((json['created'] as Array<any>).map(ResourcePackagePlanItemDtoFromJSON)),
         'skipped': ((json['skipped'] as Array<any>).map(ResourcePackagePlanItemDtoFromJSON)),

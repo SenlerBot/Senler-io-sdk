@@ -30,7 +30,7 @@ export interface AutomationNodeWaitingClientsDto {
      * @type {number}
      * @memberof AutomationNodeWaitingClientsDto
      */
-    leadCount: number;
+    contactCount: number;
 }
 
 /**
@@ -38,7 +38,7 @@ export interface AutomationNodeWaitingClientsDto {
  */
 export function instanceOfAutomationNodeWaitingClientsDto(value: object): value is AutomationNodeWaitingClientsDto {
     if (!('nodeId' in value) || value['nodeId'] === undefined) return false;
-    if (!('leadCount' in value) || value['leadCount'] === undefined) return false;
+    if (!('contactCount' in value) || value['contactCount'] === undefined) return false;
     return true;
 }
 
@@ -53,7 +53,7 @@ export function AutomationNodeWaitingClientsDtoFromJSONTyped(json: any, ignoreDi
     return {
 
         'nodeId': json['node_id'],
-        'leadCount': json['lead_count'],
+        'contactCount': json['contact_count'],
     };
 }
 
@@ -69,6 +69,6 @@ export function AutomationNodeWaitingClientsDtoToJSONTyped(value?: AutomationNod
     return {
 
         'node_id': value['nodeId'],
-        'lead_count': value['leadCount'],
+        'contact_count': value['contactCount'],
     };
 }

@@ -64,9 +64,9 @@ export function AssignmentRuleChannelDtoFromJSONTyped(json: any, ignoreDiscrimin
     return {
 
         'id': json['id'],
-        'name': json['name'] == null ? undefined : json['name'],
-        'type': json['type'] == null ? undefined : json['type'],
-        'avatarUrl': json['avatar_url'] == null ? undefined : json['avatar_url'],
+        'name': json['name'],
+        'type': json['type'],
+        'avatarUrl': json['avatar_url'],
     };
 }
 

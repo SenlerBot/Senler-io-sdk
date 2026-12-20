@@ -477,7 +477,7 @@ export class AppVersionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
+     * . , . .
      *
      */
     async versionsPublishRaw(requestParameters: VersionsPublishRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppVersionResponseDto>> {
@@ -519,7 +519,7 @@ export class AppVersionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
+     * . , . .
      *
      */
     async versionsPublish(requestParameters: VersionsPublishRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVersionResponseDto> {

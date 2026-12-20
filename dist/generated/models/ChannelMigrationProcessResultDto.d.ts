@@ -16,11 +16,11 @@
  */
 export interface ChannelMigrationProcessResultDto {
     /**
-     *
+     * ,
      * @type {number}
      * @memberof ChannelMigrationProcessResultDto
      */
-    leadsCopied: number;
+    contactsCopied: number;
     /**
      *
      * @type {number}

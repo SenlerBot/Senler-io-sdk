@@ -44,6 +44,7 @@ import type {
   MoveKnowledgeTableRangeDto,
   MoveKnowledgeTableRowsDto,
   PaginatedKnowledgeBaseSearchResponseDto,
+  ProjectReferenceDto,
   QueryKnowledgeTableRowsDto,
   ResizeKnowledgeTableColumnsDto,
   ResizeKnowledgeTableRowsDto,
@@ -117,6 +118,8 @@ import {
     MoveKnowledgeTableRowsDtoToJSON,
     PaginatedKnowledgeBaseSearchResponseDtoFromJSON,
     PaginatedKnowledgeBaseSearchResponseDtoToJSON,
+    ProjectReferenceDtoFromJSON,
+    ProjectReferenceDtoToJSON,
     QueryKnowledgeTableRowsDtoFromJSON,
     QueryKnowledgeTableRowsDtoToJSON,
     ResizeKnowledgeTableColumnsDtoFromJSON,
@@ -265,8 +268,16 @@ export interface GetResourcesRequest {
     projectId: string;
     limit?: number;
     cursor?: string;
-    parentFolderId?: string | null;
+    parentFolderId?: string;
     acceptLanguage?: GetResourcesAcceptLanguageEnum;
+}
+
+export interface GetResourcesMetadataRequest {
+    projectId: string;
+    folderIds?: Array<string>;
+    fileIds?: Array<string>;
+    tableIds?: Array<string>;
+    acceptLanguage?: GetResourcesMetadataAcceptLanguageEnum;
 }
 
 export interface GetResourcesResolveRequest {
@@ -280,12 +291,22 @@ export interface GetResourcesResolveRequest {
 export interface GetSearchRequest {
     projectId: string;
     query: string;
-    folderId?: string | null;
+    folderId?: string;
     resourceType?: GetSearchResourceTypeEnum;
     searchMode?: GetSearchSearchModeEnum;
     limit?: number;
     page?: number;
     acceptLanguage?: GetSearchAcceptLanguageEnum;
+}
+
+export interface GetTableReferencesRequest {
+    projectId: string;
+    search?: string;
+    ids?: Set<string>;
+    isActive?: boolean;
+    limit?: number;
+    afterId?: string;
+    acceptLanguage?: GetTableReferencesAcceptLanguageEnum;
 }
 
 export interface GetTablesRequest {
@@ -482,7 +503,7 @@ export interface UpdateTablesRowsVisibilityRequest {
 export class KnowledgeBaseApi extends runtime.BaseAPI {
 
     /**
-     * , HTTP-.
+     * . ID . Idempotency-Key.
      * ZIP-
      */
     async archiveImportsRaw(requestParameters: ArchiveImportsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeArchiveImportOperationResponseDto>> {
@@ -600,7 +621,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * , HTTP-.
+     * . ID . Idempotency-Key.
      * ZIP-
      */
     async archiveImports(requestParameters: ArchiveImportsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeArchiveImportOperationResponseDto> {
@@ -609,8 +630,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * ZIP .
-     * ,
+     * , . ZIP .
+     * ZIP-
      */
     async deleteArchiveImportsRaw(requestParameters: DeleteArchiveImportsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
         if (requestParameters['operationId'] == null) {
@@ -672,8 +693,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * ZIP .
-     * ,
+     * , . ZIP .
+     * ZIP-
      */
     async deleteArchiveImports(requestParameters: DeleteArchiveImportsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.deleteArchiveImportsRaw(requestParameters, initOverrides);
@@ -1420,7 +1441,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . include_result=true.
+     * operationId , . include_result=true.
      * ZIP-
      */
     async getArchiveImports2Raw(requestParameters: GetArchiveImports2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeArchiveImportOperationResponseDto>> {
@@ -1483,7 +1504,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . include_result=true.
+     * operationId , . include_result=true.
      * ZIP-
      */
     async getArchiveImports2(requestParameters: GetArchiveImports2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeArchiveImportOperationResponseDto> {
@@ -1822,6 +1843,79 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
+     * ID. , .
+     * ,
+     */
+    async getResourcesMetadataRaw(requestParameters: GetResourcesMetadataRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeResourceListResponseDto>> {
+        if (requestParameters['projectId'] == null) {
+            throw new runtime.RequiredError(
+                'projectId',
+                'Required parameter "projectId" was null or undefined when calling getResourcesMetadata().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['projectId'] != null) {
+            queryParameters['project_id'] = requestParameters['projectId'];
+        }
+
+        if (requestParameters['folderIds'] != null) {
+            queryParameters['folder_ids'] = requestParameters['folderIds'];
+        }
+
+        if (requestParameters['fileIds'] != null) {
+            queryParameters['file_ids'] = requestParameters['fileIds'];
+        }
+
+        if (requestParameters['tableIds'] != null) {
+            queryParameters['table_ids'] = requestParameters['tableIds'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
+        }
+
+        const response = await this.request({
+            path: `/api/knowledge-base/resources/metadata`,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => KnowledgeResourceListResponseDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * ID. , .
+     * ,
+     */
+    async getResourcesMetadata(requestParameters: GetResourcesMetadataRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeResourceListResponseDto> {
+        const response = await this.getResourcesMetadataRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * , ID .
      *
      */
@@ -1896,7 +1990,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
 
     /**
      * , .
-     *
+     * ,
      */
     async getSearchRaw(requestParameters: GetSearchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PaginatedKnowledgeBaseSearchResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1979,10 +2073,91 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
 
     /**
      * , .
-     *
+     * ,
      */
     async getSearch(requestParameters: GetSearchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PaginatedKnowledgeBaseSearchResponseDto> {
         const response = await this.getSearchRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * .
+     *
+     */
+    async getTableReferencesRaw(requestParameters: GetTableReferencesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<ProjectReferenceDto>>> {
+        if (requestParameters['projectId'] == null) {
+            throw new runtime.RequiredError(
+                'projectId',
+                'Required parameter "projectId" was null or undefined when calling getTableReferences().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['projectId'] != null) {
+            queryParameters['project_id'] = requestParameters['projectId'];
+        }
+
+        if (requestParameters['search'] != null) {
+            queryParameters['search'] = requestParameters['search'];
+        }
+
+        if (requestParameters['ids'] != null) {
+            queryParameters['ids'] = requestParameters['ids'];
+        }
+
+        if (requestParameters['isActive'] != null) {
+            queryParameters['is_active'] = requestParameters['isActive'];
+        }
+
+        if (requestParameters['limit'] != null) {
+            queryParameters['limit'] = requestParameters['limit'];
+        }
+
+        if (requestParameters['afterId'] != null) {
+            queryParameters['after_id'] = requestParameters['afterId'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
+        }
+
+        const response = await this.request({
+            path: `/api/knowledge-base/table-references`,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(ProjectReferenceDtoFromJSON));
+    }
+
+    /**
+     * .
+     *
+     */
+    async getTableReferences(requestParameters: GetTableReferencesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<ProjectReferenceDto>> {
+        const response = await this.getTableReferencesRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -2124,8 +2299,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . .
-     * workbook
+     * . ID, , , .
+     *
      */
     async getTablesSchemaRaw(requestParameters: GetTablesSchemaRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableSchemaResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -2172,8 +2347,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . .
-     * workbook
+     * . ID, , , .
+     *
      */
     async getTablesSchema(requestParameters: GetTablesSchemaRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableSchemaResponseDto> {
         const response = await this.getTablesSchemaRaw(requestParameters, initOverrides);
@@ -3024,7 +3199,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . equals/contains, columns group_by, , limit offset. total . group_by rows : groups values/count total_groups. , . ; .
+     * , (equals) (contains). . , . total . group_by rows, groups total_groups.
      *
      */
     async tablesRowsQueryRaw(requestParameters: TablesRowsQueryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableRowsResponseDto>> {
@@ -3082,7 +3257,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . equals/contains, columns group_by, , limit offset. total . group_by rows : groups values/count total_groups. , . ; .
+     * , (equals) (contains). . , . total . group_by rows, groups total_groups.
      *
      */
     async tablesRowsQuery(requestParameters: TablesRowsQueryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableRowsResponseDto> {
@@ -3331,7 +3506,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , .
+     * , , . , ID folder_id.
      *
      */
     async updateFilesRaw(requestParameters: UpdateFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeFileResponseDto>> {
@@ -3389,7 +3564,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , .
+     * , , . , ID folder_id.
      *
      */
     async updateFiles(requestParameters: UpdateFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeFileResponseDto> {
@@ -3398,7 +3573,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
+     * . , ID parent_folder_id.
      *
      */
     async updateFoldersRaw(requestParameters: UpdateFoldersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeFolderResponseDto>> {
@@ -3456,7 +3631,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
+     * . , ID parent_folder_id.
      *
      */
     async updateFolders(requestParameters: UpdateFoldersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeFolderResponseDto> {
@@ -4288,6 +4463,14 @@ export type GetResourcesAcceptLanguageEnum = typeof GetResourcesAcceptLanguageEn
 /**
  * @export
  */
+export const GetResourcesMetadataAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+} as const;
+export type GetResourcesMetadataAcceptLanguageEnum = typeof GetResourcesMetadataAcceptLanguageEnum[keyof typeof GetResourcesMetadataAcceptLanguageEnum];
+/**
+ * @export
+ */
 export const GetResourcesResolveAcceptLanguageEnum = {
     Ru: 'ru',
     En: 'en'
@@ -4318,6 +4501,14 @@ export const GetSearchAcceptLanguageEnum = {
     En: 'en'
 } as const;
 export type GetSearchAcceptLanguageEnum = typeof GetSearchAcceptLanguageEnum[keyof typeof GetSearchAcceptLanguageEnum];
+/**
+ * @export
+ */
+export const GetTableReferencesAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+} as const;
+export type GetTableReferencesAcceptLanguageEnum = typeof GetTableReferencesAcceptLanguageEnum[keyof typeof GetTableReferencesAcceptLanguageEnum];
 /**
  * @export
  */

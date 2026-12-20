@@ -44,7 +44,7 @@ function DeliveryAudienceRecipientDtoFromJSONTyped(json, ignoreDiscriminator) {
         'recipientKey': json['recipient_key'],
         'displayName': json['display_name'],
         'username': json['username'] == null ? undefined : json['username'],
-        'avatarUrl': json['avatar_url'] == null ? undefined : json['avatar_url'],
+        'avatarUrl': json['avatar_url'],
         'selectedRoute': (0, DeliveryAudienceRouteDto_1.DeliveryAudienceRouteDtoFromJSON)(json['selected_route']),
         'routes': (json['routes'].map(DeliveryAudienceRouteDto_1.DeliveryAudienceRouteDtoFromJSON)),
     };

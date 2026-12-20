@@ -83,7 +83,7 @@ export interface McpServerProjectCredentialStatusResponseDto {
  */
 export const McpServerProjectCredentialStatusResponseDtoAuthModeEnum = {
     Project: 'project',
-    Lead: 'lead'
+    Contact: 'contact'
 } as const;
 export type McpServerProjectCredentialStatusResponseDtoAuthModeEnum = typeof McpServerProjectCredentialStatusResponseDtoAuthModeEnum[keyof typeof McpServerProjectCredentialStatusResponseDtoAuthModeEnum];
 
@@ -129,12 +129,12 @@ export function McpServerProjectCredentialStatusResponseDtoFromJSONTyped(json: a
 
         'mcpServerId': json['mcp_server_id'],
         'authMode': json['auth_mode'],
-        'connectedAuthMethod': json['connected_auth_method'] == null ? undefined : json['connected_auth_method'],
+        'connectedAuthMethod': json['connected_auth_method'],
         'hasProjectCredential': json['has_project_credential'],
-        'credentialValidationStatus': json['credential_validation_status'] == null ? undefined : json['credential_validation_status'],
-        'credentialValidationError': json['credential_validation_error'] == null ? undefined : json['credential_validation_error'],
-        'credentialValidatedAt': json['credential_validated_at'] == null ? undefined : (new Date(json['credential_validated_at'])),
-        'connectedIdentity': json['connected_identity'] == null ? undefined : McpCredentialConnectedIdentityDtoFromJSON(json['connected_identity']),
+        'credentialValidationStatus': json['credential_validation_status'],
+        'credentialValidationError': json['credential_validation_error'],
+        'credentialValidatedAt': json['credential_validated_at'] == null ? json['credential_validated_at'] : (new Date(json['credential_validated_at'])),
+        'connectedIdentity': json['connected_identity'] == null ? json['connected_identity'] : McpCredentialConnectedIdentityDtoFromJSON(json['connected_identity']),
     };
 }
 
@@ -155,7 +155,7 @@ export function McpServerProjectCredentialStatusResponseDtoToJSONTyped(value?: M
         'has_project_credential': value['hasProjectCredential'],
         'credential_validation_status': value['credentialValidationStatus'],
         'credential_validation_error': value['credentialValidationError'],
-        'credential_validated_at': value['credentialValidatedAt'] == null ? undefined : ((value['credentialValidatedAt'] as any).toISOString()),
+        'credential_validated_at': value['credentialValidatedAt'] == null ? value['credentialValidatedAt'] : ((value['credentialValidatedAt'] as any).toISOString()),
         'connected_identity': McpCredentialConnectedIdentityDtoToJSON(value['connectedIdentity']),
     };
 }

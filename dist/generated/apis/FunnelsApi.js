@@ -46,7 +46,7 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.UpdateFunnelsAcceptLanguageEnum = exports.UpdateFunnelAppElementsConfigurationAcceptLanguageEnum = exports.UpdateFunnelAppElementsAcceptLanguageEnum = exports.GetFunnelsUtmTreeAcceptLanguageEnum = exports.GetFunnelsStagesHistoryAcceptLanguageEnum = exports.GetFunnelsOptionsAcceptLanguageEnum = exports.GetFunnelsConditionOptionsAcceptLanguageEnum = exports.GetFunnelsConditionOptionsKindEnum = exports.GetFunnels2AcceptLanguageEnum = exports.GetFunnelsAcceptLanguageEnum = exports.GetFunnelAppElementsSummaryAcceptLanguageEnum = exports.GetFunnelAppElementsSummaryModeEnum = exports.GetFunnelAppElementsReportAcceptLanguageEnum = exports.GetFunnelAppElementsReportModeEnum = exports.GetFunnelAppElementsAvailableAcceptLanguageEnum = exports.GetFunnelAppElements2AcceptLanguageEnum = exports.GetFunnelAppElementsAcceptLanguageEnum = exports.FunnelsStatisticsAcceptLanguageEnum = exports.FunnelsPreviewLeadsAcceptLanguageEnum = exports.FunnelsPlaceLeadsAcceptLanguageEnum = exports.FunnelsAcceptLanguageEnum = exports.FunnelAppElementsImportAcceptLanguageEnum = exports.FunnelAppElementsImportModeEnum = exports.FunnelAppElementsAdvertisingAcceptLanguageEnum = exports.FunnelAppElementsAcceptLanguageEnum = exports.DeleteFunnelsStagesAcceptLanguageEnum = exports.DeleteFunnelsAcceptLanguageEnum = exports.DeleteFunnelAppElementsAcceptLanguageEnum = exports.FunnelsApi = void 0;
+exports.UpdateFunnelsAcceptLanguageEnum = exports.UpdateFunnelAppElementsConfigurationAcceptLanguageEnum = exports.UpdateFunnelAppElementsAcceptLanguageEnum = exports.GetFunnelsUtmTreeAcceptLanguageEnum = exports.GetFunnelsStagesHistoryAcceptLanguageEnum = exports.GetFunnelsOptionsAcceptLanguageEnum = exports.GetFunnelsConditionOptionsAcceptLanguageEnum = exports.GetFunnelsConditionOptionsKindEnum = exports.GetFunnels2AcceptLanguageEnum = exports.GetFunnelsAcceptLanguageEnum = exports.GetFunnelAppElementsSummaryAcceptLanguageEnum = exports.GetFunnelAppElementsSummaryModeEnum = exports.GetFunnelAppElementsReportAcceptLanguageEnum = exports.GetFunnelAppElementsReportModeEnum = exports.GetFunnelAppElementsAvailableAcceptLanguageEnum = exports.GetFunnelAppElements2AcceptLanguageEnum = exports.GetFunnelAppElementsAcceptLanguageEnum = exports.FunnelsStatisticsAcceptLanguageEnum = exports.FunnelsPreviewContactsAcceptLanguageEnum = exports.FunnelsPlaceContactsAcceptLanguageEnum = exports.FunnelsAcceptLanguageEnum = exports.FunnelAppElementsImportAcceptLanguageEnum = exports.FunnelAppElementsImportModeEnum = exports.FunnelAppElementsAdvertisingAcceptLanguageEnum = exports.FunnelAppElementsAcceptLanguageEnum = exports.DeleteFunnelsStagesAcceptLanguageEnum = exports.DeleteFunnelsAcceptLanguageEnum = exports.DeleteFunnelAppElementsAcceptLanguageEnum = exports.FunnelsApi = void 0;
 const runtime = __importStar(require("../runtime"));
 const index_1 = require("../models/index");
 /**
@@ -456,18 +456,18 @@ class FunnelsApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * , . , .
+     * , . , . can_manage_contacts . , .
      *
      */
-    async funnelsPlaceLeadsRaw(requestParameters, initOverrides) {
+    async funnelsPlaceContactsRaw(requestParameters, initOverrides) {
         if (requestParameters['projectId'] == null) {
-            throw new runtime.RequiredError('projectId', 'Required parameter "projectId" was null or undefined when calling funnelsPlaceLeads().');
+            throw new runtime.RequiredError('projectId', 'Required parameter "projectId" was null or undefined when calling funnelsPlaceContacts().');
         }
         if (requestParameters['id'] == null) {
-            throw new runtime.RequiredError('id', 'Required parameter "id" was null or undefined when calling funnelsPlaceLeads().');
+            throw new runtime.RequiredError('id', 'Required parameter "id" was null or undefined when calling funnelsPlaceContacts().');
         }
-        if (requestParameters['placeFunnelLeadsDto'] == null) {
-            throw new runtime.RequiredError('placeFunnelLeadsDto', 'Required parameter "placeFunnelLeadsDto" was null or undefined when calling funnelsPlaceLeads().');
+        if (requestParameters['placeFunnelContactsDto'] == null) {
+            throw new runtime.RequiredError('placeFunnelContactsDto', 'Required parameter "placeFunnelContactsDto" was null or undefined when calling funnelsPlaceContacts().');
         }
         const queryParameters = {};
         if (requestParameters['projectId'] != null) {
@@ -487,42 +487,42 @@ class FunnelsApi extends runtime.BaseAPI {
         }
         if (this.configuration && this.configuration.accessToken) {
             // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_leads"]);
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
         }
         if (this.configuration && this.configuration.accessToken) {
             // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_leads"]);
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
         }
         const response = await this.request({
-            path: `/api/funnels/{id}/place-leads`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
+            path: `/api/funnels/{id}/place-contacts`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: (0, index_1.PlaceFunnelLeadsDtoToJSON)(requestParameters['placeFunnelLeadsDto']),
+            body: (0, index_1.PlaceFunnelContactsDtoToJSON)(requestParameters['placeFunnelContactsDto']),
         }, initOverrides);
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.FunnelPlacementResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * , . , .
+     * , . , . can_manage_contacts . , .
      *
      */
-    async funnelsPlaceLeads(requestParameters, initOverrides) {
-        const response = await this.funnelsPlaceLeadsRaw(requestParameters, initOverrides);
+    async funnelsPlaceContacts(requestParameters, initOverrides) {
+        const response = await this.funnelsPlaceContactsRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
      * . .
      *
      */
-    async funnelsPreviewLeadsRaw(requestParameters, initOverrides) {
+    async funnelsPreviewContactsRaw(requestParameters, initOverrides) {
         if (requestParameters['projectId'] == null) {
-            throw new runtime.RequiredError('projectId', 'Required parameter "projectId" was null or undefined when calling funnelsPreviewLeads().');
+            throw new runtime.RequiredError('projectId', 'Required parameter "projectId" was null or undefined when calling funnelsPreviewContacts().');
         }
         if (requestParameters['id'] == null) {
-            throw new runtime.RequiredError('id', 'Required parameter "id" was null or undefined when calling funnelsPreviewLeads().');
+            throw new runtime.RequiredError('id', 'Required parameter "id" was null or undefined when calling funnelsPreviewContacts().');
         }
         if (requestParameters['funnelPreviewQueryDto'] == null) {
-            throw new runtime.RequiredError('funnelPreviewQueryDto', 'Required parameter "funnelPreviewQueryDto" was null or undefined when calling funnelsPreviewLeads().');
+            throw new runtime.RequiredError('funnelPreviewQueryDto', 'Required parameter "funnelPreviewQueryDto" was null or undefined when calling funnelsPreviewContacts().');
         }
         const queryParameters = {};
         if (requestParameters['projectId'] != null) {
@@ -549,7 +549,7 @@ class FunnelsApi extends runtime.BaseAPI {
             headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
         }
         const response = await this.request({
-            path: `/api/funnels/{id}/preview-leads`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
+            path: `/api/funnels/{id}/preview-contacts`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
@@ -561,8 +561,8 @@ class FunnelsApi extends runtime.BaseAPI {
      * . .
      *
      */
-    async funnelsPreviewLeads(requestParameters, initOverrides) {
-        const response = await this.funnelsPreviewLeadsRaw(requestParameters, initOverrides);
+    async funnelsPreviewContacts(requestParameters, initOverrides) {
+        const response = await this.funnelsPreviewContactsRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
@@ -1250,7 +1250,7 @@ class FunnelsApi extends runtime.BaseAPI {
             headers: headerParameters,
             query: queryParameters,
         }, initOverrides);
-        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LeadSubscriptionUtmTreeResponseDtoFromJSON)(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ContactSubscriptionUtmTreeResponseDtoFromJSON)(jsonValue));
     }
     /**
      * UTM , , .
@@ -1493,14 +1493,14 @@ exports.FunnelsAcceptLanguageEnum = {
 /**
  * @export
  */
-exports.FunnelsPlaceLeadsAcceptLanguageEnum = {
+exports.FunnelsPlaceContactsAcceptLanguageEnum = {
     Ru: 'ru',
     En: 'en'
 };
 /**
  * @export
  */
-exports.FunnelsPreviewLeadsAcceptLanguageEnum = {
+exports.FunnelsPreviewContactsAcceptLanguageEnum = {
     Ru: 'ru',
     En: 'en'
 };
@@ -1590,7 +1590,7 @@ exports.GetFunnelsConditionOptionsKindEnum = {
     EventMetric: 'event_metric',
     Channel: 'channel',
     Platform: 'platform',
-    LeadSource: 'lead_source',
+    ContactSource: 'contact_source',
     CreatedAt: 'created_at',
     UpdatedAt: 'updated_at',
     HasEmail: 'has_email',

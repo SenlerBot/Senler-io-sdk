@@ -52,6 +52,36 @@ export interface DeliveryChannelCountsDto {
      */
     readUnconfirmed: number;
     /**
+     * ,
+     * @type {number}
+     * @memberof DeliveryChannelCountsDto
+     */
+    clicked: number;
+    /**
+     * ,
+     * @type {number}
+     * @memberof DeliveryChannelCountsDto
+     */
+    clicks: number;
+    /**
+     * ,
+     * @type {number}
+     * @memberof DeliveryChannelCountsDto
+     */
+    unsubscribed: number;
+    /**
+     *
+     * @type {number}
+     * @memberof DeliveryChannelCountsDto
+     */
+    withLinks: number;
+    /**
+     *
+     * @type {number}
+     * @memberof DeliveryChannelCountsDto
+     */
+    withUnsubscribe: number;
+    /**
      *
      * @type {number}
      * @memberof DeliveryChannelCountsDto

@@ -313,7 +313,7 @@ export class AppDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
+     * . , .
      *
      */
     async deleteDocumentationFoldersRaw(requestParameters: DeleteDocumentationFoldersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
@@ -355,7 +355,7 @@ export class AppDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
+     * . , .
      *
      */
     async deleteDocumentationFolders(requestParameters: DeleteDocumentationFoldersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {

@@ -54,6 +54,7 @@ export declare const AgentLandingVariantInitialContentDtoTypeEnum: {
     readonly Widget: "widget";
     readonly App: "app";
     readonly Booking: "booking";
+    readonly Form: "form";
     readonly Other: "other";
 };
 export type AgentLandingVariantInitialContentDtoTypeEnum = typeof AgentLandingVariantInitialContentDtoTypeEnum[keyof typeof AgentLandingVariantInitialContentDtoTypeEnum];

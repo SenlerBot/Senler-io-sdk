@@ -58,7 +58,7 @@ function CreateAgentLandingActionBlockDtoFromJSONTyped(json, ignoreDiscriminator
         'payload': json['payload'],
         'afterBlockId': json['after_block_id'] == null ? undefined : json['after_block_id'],
         'beforeBlockId': json['before_block_id'] == null ? undefined : json['before_block_id'],
-        'action': json['action'] == null ? undefined : (0, AgentLandingVariantInitialContentDtoAction_1.AgentLandingVariantInitialContentDtoActionFromJSON)(json['action']),
+        'action': json['action'] == null ? json['action'] : (0, AgentLandingVariantInitialContentDtoAction_1.AgentLandingVariantInitialContentDtoActionFromJSON)(json['action']),
     };
 }
 function CreateAgentLandingActionBlockDtoToJSON(json) {

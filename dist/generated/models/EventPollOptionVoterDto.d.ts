@@ -27,7 +27,7 @@ export interface EventPollOptionVoterDto {
      * @type {string}
      * @memberof EventPollOptionVoterDto
      */
-    leadId?: string;
+    contactId?: string;
     /**
      * URL ,
      * @type {string}

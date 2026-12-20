@@ -145,7 +145,7 @@ class SupportOperatorsApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * , , .
+     * , . , , .
      *
      */
     async getSupportOperatorsAutoAssignmentRaw(requestParameters, initOverrides) {
@@ -181,7 +181,7 @@ class SupportOperatorsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.SupportAutoAssignmentSettingsDtoFromJSON)(jsonValue));
     }
     /**
-     * , , .
+     * , . , , .
      *
      */
     async getSupportOperatorsAutoAssignment(requestParameters, initOverrides) {

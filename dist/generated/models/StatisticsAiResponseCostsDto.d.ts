@@ -23,7 +23,7 @@ import type { StatisticsAiResponseCancelledGenerationsDto } from './StatisticsAi
  */
 export interface StatisticsAiResponseCostsDto {
     /**
-     * : ready ; freshness ; backfilling ; unavailable . ready, , null
+     * . include_previous_ai_costs=false, , previous_value change_percent null. : ready ; freshness ; backfilling ; unavailable . ready, , null
      * @type {string}
      * @memberof StatisticsAiResponseCostsDto
      */
@@ -59,7 +59,7 @@ export interface StatisticsAiResponseCostsDto {
      */
     cancelledGenerations: StatisticsAiResponseCancelledGenerationsDto;
     /**
-     * . cost- ; project_currency_cost . reasoning_tokens cached_input_tokens
+     * . ; project_currency_cost . reasoning_tokens cached_input_tokens
      * @type {StatisticsAiResponseBreakdownDto}
      * @memberof StatisticsAiResponseCostsDto
      */

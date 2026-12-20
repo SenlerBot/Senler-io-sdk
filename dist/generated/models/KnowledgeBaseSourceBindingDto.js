@@ -69,7 +69,7 @@ function KnowledgeBaseSourceBindingDtoFromJSONTyped(json, ignoreDiscriminator) {
     return {
         'sourceType': json['source_type'],
         'sourceId': json['source_id'],
-        'permissions': json['permissions'] == null ? undefined : json['permissions'],
+        'permissions': json['permissions'],
     };
 }
 function KnowledgeBaseSourceBindingDtoToJSON(json) {

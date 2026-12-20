@@ -43,7 +43,7 @@ exports.AutomationTableFilterDtoValueSourceEnum = {
  */
 exports.AutomationTableFilterDtoVariableScopeEnum = {
     Run: 'run',
-    Lead: 'lead',
+    Contact: 'contact',
     Dialog: 'dialog',
     Project: 'project'
 };
@@ -82,7 +82,7 @@ function AutomationTableFilterDtoFromJSONTyped(json, ignoreDiscriminator) {
         'columnHeader': json['column_header'] == null ? undefined : json['column_header'],
         'operator': json['operator'],
         'valueSource': json['value_source'] == null ? undefined : json['value_source'],
-        'value': json['value'] == null ? undefined : (0, AutomationTableFilterDtoValue_1.AutomationTableFilterDtoValueFromJSON)(json['value']),
+        'value': json['value'] == null ? json['value'] : (0, AutomationTableFilterDtoValue_1.AutomationTableFilterDtoValueFromJSON)(json['value']),
         'variableScope': json['variable_scope'] == null ? undefined : json['variable_scope'],
         'variableName': json['variable_name'] == null ? undefined : json['variable_name'],
         'variableType': json['variable_type'] == null ? undefined : json['variable_type'],

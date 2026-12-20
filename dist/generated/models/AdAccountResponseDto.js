@@ -13,12 +13,28 @@
  * Do not edit the class manually.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.AdAccountResponseDtoPlatformEnum = void 0;
+exports.AdAccountResponseDtoPlatformEnum = exports.AdAccountResponseDtoAudiencesAccessEnum = exports.AdAccountResponseDtoCampaignsAccessEnum = void 0;
 exports.instanceOfAdAccountResponseDto = instanceOfAdAccountResponseDto;
 exports.AdAccountResponseDtoFromJSON = AdAccountResponseDtoFromJSON;
 exports.AdAccountResponseDtoFromJSONTyped = AdAccountResponseDtoFromJSONTyped;
 exports.AdAccountResponseDtoToJSON = AdAccountResponseDtoToJSON;
 exports.AdAccountResponseDtoToJSONTyped = AdAccountResponseDtoToJSONTyped;
+/**
+ * @export
+ */
+exports.AdAccountResponseDtoCampaignsAccessEnum = {
+    Active: 'active',
+    Expired: 'expired',
+    Missing: 'missing'
+};
+/**
+ * @export
+ */
+exports.AdAccountResponseDtoAudiencesAccessEnum = {
+    Active: 'active',
+    Expired: 'expired',
+    Missing: 'missing'
+};
 /**
  * @export
  */
@@ -30,6 +46,10 @@ exports.AdAccountResponseDtoPlatformEnum = {
  * Check if a given object implements the AdAccountResponseDto interface.
  */
 function instanceOfAdAccountResponseDto(value) {
+    if (!('campaignsAccess' in value) || value['campaignsAccess'] === undefined)
+        return false;
+    if (!('audiencesAccess' in value) || value['audiencesAccess'] === undefined)
+        return false;
     if (!('id' in value) || value['id'] === undefined)
         return false;
     if (!('platform' in value) || value['platform'] === undefined)
@@ -54,6 +74,9 @@ function AdAccountResponseDtoFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
+        'campaignsAccess': json['campaigns_access'],
+        'audiencesAccess': json['audiences_access'],
+        'audiencesConnectionId': json['audiences_connection_id'] == null ? undefined : json['audiences_connection_id'],
         'id': json['_id'],
         'platform': json['platform'],
         'externalAccountId': json['external_account_id'],
@@ -72,6 +95,9 @@ function AdAccountResponseDtoToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
+        'campaigns_access': value['campaignsAccess'],
+        'audiences_access': value['audiencesAccess'],
+        'audiences_connection_id': value['audiencesConnectionId'],
         '_id': value['id'],
         'platform': value['platform'],
         'external_account_id': value['externalAccountId'],

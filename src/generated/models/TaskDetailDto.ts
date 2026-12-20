@@ -151,7 +151,7 @@ export function TaskDetailDtoFromJSONTyped(json: any, ignoreDiscriminator: boole
         'itemsProcessed': json['itemsProcessed'],
         'itemsTotal': json['itemsTotal'] == null ? undefined : json['itemsTotal'],
         'websitePages': json['websitePages'] == null ? undefined : ((json['websitePages'] as Array<any>).map(TrainingWebsitePageSummaryDtoFromJSON)),
-        'error': json['error'] == null ? undefined : json['error'],
+        'error': json['error'],
         'createdAt': json['createdAt'] == null ? undefined : json['createdAt'],
         'completedAt': json['completedAt'] == null ? undefined : json['completedAt'],
     };

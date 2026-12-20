@@ -72,7 +72,7 @@ function PaymentSettingsResponseDtoFromJSONTyped(json, ignoreDiscriminator) {
         'description': json['description'],
         'createdAt': (new Date(json['created_at'])),
         'updatedAt': (new Date(json['updated_at'])),
-        'paySystem': json['pay_system'] == null ? undefined : (0, PaySystemResponseDto_1.PaySystemResponseDtoFromJSON)(json['pay_system']),
+        'paySystem': json['pay_system'] == null ? json['pay_system'] : (0, PaySystemResponseDto_1.PaySystemResponseDtoFromJSON)(json['pay_system']),
     };
 }
 function PaymentSettingsResponseDtoToJSON(json) {

@@ -126,7 +126,7 @@ export function LandingSettingsInputDtoFromJSONTyped(json: any, ignoreDiscrimina
 
         'sdkPermissions': json['sdk_permissions'] == null ? undefined : LandingSdkPermissionsDtoFromJSON(json['sdk_permissions']),
         'customCss': json['custom_css'] == null ? undefined : json['custom_css'],
-        'visitorName': json['visitor_name'] == null ? undefined : json['visitor_name'],
+        'visitorName': json['visitor_name'],
         'language': json['language'],
         'listVisible': json['list_visible'],
         'theme': LandingThemeFromJSON(json['theme']),

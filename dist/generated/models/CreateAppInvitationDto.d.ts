@@ -17,7 +17,7 @@ import type { AppRole } from './AppRole';
  */
 export interface CreateAppInvitationDto {
     /**
-     * UUID . email.
+     * UUID . user_id email.
      * @type {string}
      * @memberof CreateAppInvitationDto
      */

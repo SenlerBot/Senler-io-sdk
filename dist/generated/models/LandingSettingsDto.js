@@ -56,7 +56,7 @@ function LandingSettingsDtoFromJSONTyped(json, ignoreDiscriminator) {
     return {
         'sdkPermissions': json['sdk_permissions'] == null ? undefined : (0, LandingSdkPermissionsDto_1.LandingSdkPermissionsDtoFromJSON)(json['sdk_permissions']),
         'customCss': json['custom_css'] == null ? undefined : json['custom_css'],
-        'visitorName': json['visitor_name'] == null ? undefined : json['visitor_name'],
+        'visitorName': json['visitor_name'],
         'language': json['language'],
         'listVisible': json['list_visible'],
         'theme': (0, LandingTheme_1.LandingThemeFromJSON)(json['theme']),

@@ -24,7 +24,7 @@ exports.AutomationVariableDestinationDtoToJSONTyped = AutomationVariableDestinat
  */
 exports.AutomationVariableDestinationDtoVariableScopeEnum = {
     Run: 'run',
-    Lead: 'lead',
+    Contact: 'contact',
     Dialog: 'dialog',
     Project: 'project'
 };

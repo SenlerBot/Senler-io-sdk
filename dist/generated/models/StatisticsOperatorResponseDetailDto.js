@@ -44,10 +44,10 @@ function StatisticsOperatorResponseDetailDtoFromJSONTyped(json, ignoreDiscrimina
     }
     return {
         'operatorUserId': json['operator_user_id'],
-        'operatorEmail': json['operator_email'] == null ? undefined : json['operator_email'],
-        'operatorFirstName': json['operator_first_name'] == null ? undefined : json['operator_first_name'],
-        'operatorLastName': json['operator_last_name'] == null ? undefined : json['operator_last_name'],
-        'operatorAvatarUrl': json['operator_avatar_url'] == null ? undefined : json['operator_avatar_url'],
+        'operatorEmail': json['operator_email'],
+        'operatorFirstName': json['operator_first_name'],
+        'operatorLastName': json['operator_last_name'],
+        'operatorAvatarUrl': json['operator_avatar_url'],
         'summary': (0, StatisticsOperatorResponseDistributionDto_1.StatisticsOperatorResponseDistributionDtoFromJSON)(json['summary']),
         'timeSeries': (json['time_series'].map(StatisticsOperatorResponseTimeSeriesPointDto_1.StatisticsOperatorResponseTimeSeriesPointDtoFromJSON)),
         'channels': (json['channels'].map(StatisticsOperatorResponseChannelDto_1.StatisticsOperatorResponseChannelDtoFromJSON)),

@@ -11,6 +11,10 @@
  */
 import * as runtime from '../runtime';
 import type { CreateMcpServerListUserDto, CreateServerBodyDto, CreateServerResponseDto, CustomMcpOAuthStatusResponseDto, ExportServersResponseDto, GetServerResponseDto, ImportServersResponseDto, ImportServersUserDto, McpServerListResponseDto, McpServerListsResponseDto, McpServerProjectCredentialStatusResponseDto, PaginatedKnowledgeBaseSearchResponseDto, PaginatedServersResponseDto, StartCustomMcpOAuthDto, StartCustomMcpOAuthResponseDto, UpdateMcpServerListDto, UpdateServerBodyDto, UpdateServerResponseDto, UpsertProjectCredentialDto } from '../models/index';
+export interface ImportRequest {
+    importServersUserDto: ImportServersUserDto;
+    acceptLanguage?: ImportAcceptLanguageEnum;
+}
 export interface CustomOauthStartRequest {
     projectId: string;
     id: string;
@@ -97,10 +101,6 @@ export interface McpServersGetByIdRequest {
     id: string;
     acceptLanguage?: McpServersGetByIdAcceptLanguageEnum;
 }
-export interface McpServersImportRequest {
-    importServersUserDto: ImportServersUserDto;
-    acceptLanguage?: McpServersImportAcceptLanguageEnum;
-}
 export interface McpServersListRequest {
     projectId: string;
     page?: number;
@@ -148,6 +148,16 @@ export interface UpdateListsRestoreRequest {
  */
 export declare class MCPServersApi extends runtime.BaseAPI {
     /**
+     * MCP .
+     * MCP
+     */
+    _importRaw(requestParameters: ImportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ImportServersResponseDto>>;
+    /**
+     * MCP .
+     * MCP
+     */
+    _import(requestParameters: ImportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ImportServersResponseDto>;
+    /**
      * OAuth- MCP URL .
      * OAuth MCP
      */
@@ -158,23 +168,23 @@ export declare class MCPServersApi extends runtime.BaseAPI {
      */
     customOauthStart(requestParameters: CustomOauthStartRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StartCustomMcpOAuthResponseDto>;
     /**
-     * .
-     * MCP
+     * , . MCP- .
+     * MCP-
      */
     deleteListsRaw(requestParameters: DeleteListsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
     /**
-     * .
-     * MCP
+     * , . MCP- .
+     * MCP-
      */
     deleteLists(requestParameters: DeleteListsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
     /**
-     * MCP .
-     * MCP
+     * , . MCP- .
+     * MCP-
      */
     deleteListsServersRaw(requestParameters: DeleteListsServersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<McpServerListResponseDto>>;
     /**
-     * MCP .
-     * MCP
+     * , . MCP- .
+     * MCP-
      */
     deleteListsServers(requestParameters: DeleteListsServersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<McpServerListResponseDto>;
     /**
@@ -311,16 +321,6 @@ export declare class MCPServersApi extends runtime.BaseAPI {
      * MCP .
      * MCP
      */
-    mcpServersImportRaw(requestParameters: McpServersImportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ImportServersResponseDto>>;
-    /**
-     * MCP .
-     * MCP
-     */
-    mcpServersImport(requestParameters: McpServersImportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ImportServersResponseDto>;
-    /**
-     * MCP .
-     * MCP
-     */
     mcpServersListRaw(requestParameters: McpServersListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PaginatedServersResponseDto>>;
     /**
      * MCP .
@@ -388,6 +388,14 @@ export declare class MCPServersApi extends runtime.BaseAPI {
      */
     updateListsRestore(requestParameters: UpdateListsRestoreRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<McpServerListResponseDto>;
 }
+/**
+ * @export
+ */
+export declare const ImportAcceptLanguageEnum: {
+    readonly Ru: "ru";
+    readonly En: "en";
+};
+export type ImportAcceptLanguageEnum = typeof ImportAcceptLanguageEnum[keyof typeof ImportAcceptLanguageEnum];
 /**
  * @export
  */
@@ -516,14 +524,6 @@ export declare const McpServersGetByIdAcceptLanguageEnum: {
     readonly En: "en";
 };
 export type McpServersGetByIdAcceptLanguageEnum = typeof McpServersGetByIdAcceptLanguageEnum[keyof typeof McpServersGetByIdAcceptLanguageEnum];
-/**
- * @export
- */
-export declare const McpServersImportAcceptLanguageEnum: {
-    readonly Ru: "ru";
-    readonly En: "en";
-};
-export type McpServersImportAcceptLanguageEnum = typeof McpServersImportAcceptLanguageEnum[keyof typeof McpServersImportAcceptLanguageEnum];
 /**
  * @export
  */

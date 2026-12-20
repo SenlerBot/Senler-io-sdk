@@ -74,7 +74,7 @@ export function UpdateCustomInstructionStepDtoFromJSONTyped(json: any, ignoreDis
         'title': LocalizedTextDtoFromJSON(json['title']),
         'isRequired': json['is_required'] == null ? undefined : json['is_required'],
         'order': json['order'] == null ? undefined : json['order'],
-        'description': json['description'] == null ? undefined : LocalizedTextDtoFromJSON(json['description']),
+        'description': json['description'] == null ? json['description'] : LocalizedTextDtoFromJSON(json['description']),
     };
 }
 

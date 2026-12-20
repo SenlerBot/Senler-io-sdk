@@ -52,8 +52,8 @@ function AppToolsSettingsResponseDtoFromJSONTyped(json, ignoreDiscriminator) {
         'enabled': json['enabled'],
         'mode': json['mode'],
         'manualTools': (json['manual_tools'].map(AppManualToolResponseDto_1.AppManualToolResponseDtoFromJSON)),
-        'mcpServerUrl': json['mcp_server_url'] == null ? undefined : json['mcp_server_url'],
-        'mcpAuthHeaderName': json['mcp_auth_header_name'] == null ? undefined : json['mcp_auth_header_name'],
+        'mcpServerUrl': json['mcp_server_url'],
+        'mcpAuthHeaderName': json['mcp_auth_header_name'],
         'hasMcpAuthHeader': json['has_mcp_auth_header'],
     };
 }

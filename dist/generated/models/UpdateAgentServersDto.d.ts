@@ -22,11 +22,11 @@ export interface UpdateAgentServersDto {
      */
     serverBindingMode?: UpdateAgentServersDtoServerBindingModeEnum;
     /**
-     * ID MCP- server_binding_mode = "senler_list"
+     * UUID senler_list. null.
      * @type {string}
      * @memberof UpdateAgentServersDto
      */
-    mcpServerListId?: string;
+    mcpServerListId?: string | null;
     /**
      * ID provider_direct senler_direct
      * @type {Array<string>}

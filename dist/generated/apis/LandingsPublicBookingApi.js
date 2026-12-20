@@ -46,7 +46,7 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.BookingSessionsAcceptLanguageEnum = exports.BookingRestartAcceptLanguageEnum = exports.BookingOperationsResultAcceptLanguageEnum = exports.BookingNotificationsOptionsAcceptLanguageEnum = exports.BookingNotificationsConnectAcceptLanguageEnum = exports.BookingCatalogAcceptLanguageEnum = exports.BookingAvailabilityDaysAcceptLanguageEnum = exports.BookingAvailabilityAcceptLanguageEnum = exports.BookingAppointmentsAcceptLanguageEnum = exports.LandingsPublicBookingApi = void 0;
+exports.BookingSessionsAcceptLanguageEnum = exports.BookingRestartAcceptLanguageEnum = exports.BookingQuoteAcceptLanguageEnum = exports.BookingOperationsResultAcceptLanguageEnum = exports.BookingNotificationsOptionsAcceptLanguageEnum = exports.BookingNotificationsConnectAcceptLanguageEnum = exports.BookingCatalogAcceptLanguageEnum = exports.BookingAvailabilityDaysAcceptLanguageEnum = exports.BookingAvailabilityAcceptLanguageEnum = exports.BookingAppointmentsAcceptLanguageEnum = exports.LandingsPublicBookingApi = void 0;
 const runtime = __importStar(require("../runtime"));
 const index_1 = require("../models/index");
 /**
@@ -295,6 +295,40 @@ class LandingsPublicBookingApi extends runtime.BaseAPI {
      * . .
      *
      */
+    async bookingQuoteRaw(requestParameters, initOverrides) {
+        if (requestParameters['landingPublicId'] == null) {
+            throw new runtime.RequiredError('landingPublicId', 'Required parameter "landingPublicId" was null or undefined when calling bookingQuote().');
+        }
+        if (requestParameters['landingBookingQuoteInputDto'] == null) {
+            throw new runtime.RequiredError('landingBookingQuoteInputDto', 'Required parameter "landingBookingQuoteInputDto" was null or undefined when calling bookingQuote().');
+        }
+        const queryParameters = {};
+        const headerParameters = {};
+        headerParameters['Content-Type'] = 'application/json';
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+        const response = await this.request({
+            path: `/api/public/landings/{landingPublicId}/booking/quote`.replace(`{${"landingPublicId"}}`, encodeURIComponent(String(requestParameters['landingPublicId']))),
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: (0, index_1.LandingBookingQuoteInputDtoToJSON)(requestParameters['landingBookingQuoteInputDto']),
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingBookingQuoteDtoFromJSON)(jsonValue));
+    }
+    /**
+     * . .
+     *
+     */
+    async bookingQuote(requestParameters, initOverrides) {
+        const response = await this.bookingQuoteRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+    /**
+     * . .
+     *
+     */
     async bookingRestartRaw(requestParameters, initOverrides) {
         if (requestParameters['landingPublicId'] == null) {
             throw new runtime.RequiredError('landingPublicId', 'Required parameter "landingPublicId" was null or undefined when calling bookingRestart().');
@@ -407,6 +441,13 @@ exports.BookingNotificationsOptionsAcceptLanguageEnum = {
  * @export
  */
 exports.BookingOperationsResultAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+};
+/**
+ * @export
+ */
+exports.BookingQuoteAcceptLanguageEnum = {
     Ru: 'ru',
     En: 'en'
 };

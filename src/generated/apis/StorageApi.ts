@@ -18,6 +18,7 @@ import type {
   ErrorResponse,
   IncomingStorageCleanupPreviewDto,
   IncomingStoragePolicyDto,
+  ProjectReferenceDto,
   StorageFileDeleteResponseDto,
   StorageFilesListResponseDto,
   StorageOrphanedDeleteResponseDto,
@@ -31,6 +32,8 @@ import {
     IncomingStorageCleanupPreviewDtoToJSON,
     IncomingStoragePolicyDtoFromJSON,
     IncomingStoragePolicyDtoToJSON,
+    ProjectReferenceDtoFromJSON,
+    ProjectReferenceDtoToJSON,
     StorageFileDeleteResponseDtoFromJSON,
     StorageFileDeleteResponseDtoToJSON,
     StorageFilesListResponseDtoFromJSON,
@@ -51,6 +54,13 @@ export interface DeleteFilesRequest {
 export interface DeleteOrphanedRequest {
     projectId: string;
     acceptLanguage?: DeleteOrphanedAcceptLanguageEnum;
+}
+
+export interface GetFileReferencesRequest {
+    projectId: string;
+    search?: string;
+    ids?: string;
+    acceptLanguage?: GetFileReferencesAcceptLanguageEnum;
 }
 
 export interface GetFilesRequest {
@@ -148,7 +158,7 @@ export class StorageApi extends runtime.BaseAPI {
     }
 
     /**
-     * pending/uploaded/confirmed ( )
+     * pending, uploaded confirmed . . .
      *
      */
     async deleteOrphanedRaw(requestParameters: DeleteOrphanedRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StorageOrphanedDeleteResponseDto>> {
@@ -200,11 +210,80 @@ export class StorageApi extends runtime.BaseAPI {
     }
 
     /**
-     * pending/uploaded/confirmed ( )
+     * pending, uploaded confirmed . . .
      *
      */
     async deleteOrphaned(requestParameters: DeleteOrphanedRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StorageOrphanedDeleteResponseDto> {
         const response = await this.deleteOrphanedRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * .
+     * ID
+     */
+    async getFileReferencesRaw(requestParameters: GetFileReferencesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<ProjectReferenceDto>>> {
+        if (requestParameters['projectId'] == null) {
+            throw new runtime.RequiredError(
+                'projectId',
+                'Required parameter "projectId" was null or undefined when calling getFileReferences().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['projectId'] != null) {
+            queryParameters['project_id'] = requestParameters['projectId'];
+        }
+
+        if (requestParameters['search'] != null) {
+            queryParameters['search'] = requestParameters['search'];
+        }
+
+        if (requestParameters['ids'] != null) {
+            queryParameters['ids'] = requestParameters['ids'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
+        }
+
+        const response = await this.request({
+            path: `/api/storage/file-references`,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(ProjectReferenceDtoFromJSON));
+    }
+
+    /**
+     * .
+     * ID
+     */
+    async getFileReferences(requestParameters: GetFileReferencesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<ProjectReferenceDto>> {
+        const response = await this.getFileReferencesRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -417,7 +496,7 @@ export class StorageApi extends runtime.BaseAPI {
 
     /**
      * , , . , .
-     *
+     * ,
      */
     async getStatsRaw(requestParameters: GetStatsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StorageStatsResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -469,7 +548,7 @@ export class StorageApi extends runtime.BaseAPI {
 
     /**
      * , , . , .
-     *
+     * ,
      */
     async getStats(requestParameters: GetStatsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StorageStatsResponseDto> {
         const response = await this.getStatsRaw(requestParameters, initOverrides);
@@ -565,6 +644,14 @@ export const DeleteOrphanedAcceptLanguageEnum = {
     En: 'en'
 } as const;
 export type DeleteOrphanedAcceptLanguageEnum = typeof DeleteOrphanedAcceptLanguageEnum[keyof typeof DeleteOrphanedAcceptLanguageEnum];
+/**
+ * @export
+ */
+export const GetFileReferencesAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+} as const;
+export type GetFileReferencesAcceptLanguageEnum = typeof GetFileReferencesAcceptLanguageEnum[keyof typeof GetFileReferencesAcceptLanguageEnum];
 /**
  * @export
  */

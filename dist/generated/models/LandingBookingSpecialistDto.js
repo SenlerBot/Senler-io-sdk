@@ -44,7 +44,7 @@ function LandingBookingSpecialistDtoFromJSONTyped(json, ignoreDiscriminator) {
         'displayName': json['display_name'],
         'position': json['position'],
         'description': json['description'] == null ? undefined : json['description'],
-        'photoUrl': json['photo_url'] == null ? undefined : json['photo_url'],
+        'photoUrl': json['photo_url'],
         'serviceIds': json['service_ids'],
     };
 }

@@ -16,7 +16,9 @@
 import * as runtime from '../runtime';
 import type {
   AssignAgentToDialogDto,
+  BulkPreparationViewDto,
   CloseDialogDto,
+  ConfirmBulkOperationDto,
   CreateDialogBulkOperationDto,
   DeleteMessageResponseDto,
   DialogAiBillingRecoveryBulkRetryResponseDto,
@@ -35,6 +37,7 @@ import type {
   HandoffDialogDto,
   MessageReactionDeliveryDto,
   MessageReactionOptionsDto,
+  PreparedDialogOperationDto,
   ProcessResponseDto,
   RetryDialogAiBillingRecoveryDto,
   SetAutoAssignDisabledDto,
@@ -48,8 +51,12 @@ import type {
 import {
     AssignAgentToDialogDtoFromJSON,
     AssignAgentToDialogDtoToJSON,
+    BulkPreparationViewDtoFromJSON,
+    BulkPreparationViewDtoToJSON,
     CloseDialogDtoFromJSON,
     CloseDialogDtoToJSON,
+    ConfirmBulkOperationDtoFromJSON,
+    ConfirmBulkOperationDtoToJSON,
     CreateDialogBulkOperationDtoFromJSON,
     CreateDialogBulkOperationDtoToJSON,
     DeleteMessageResponseDtoFromJSON,
@@ -86,6 +93,8 @@ import {
     MessageReactionDeliveryDtoToJSON,
     MessageReactionOptionsDtoFromJSON,
     MessageReactionOptionsDtoToJSON,
+    PreparedDialogOperationDtoFromJSON,
+    PreparedDialogOperationDtoToJSON,
     ProcessResponseDtoFromJSON,
     ProcessResponseDtoToJSON,
     RetryDialogAiBillingRecoveryDtoFromJSON,
@@ -107,13 +116,23 @@ import {
 } from '../models/index';
 
 export interface BulkRequest {
-    createDialogBulkOperationDto: CreateDialogBulkOperationDto;
+    confirmBulkOperationDto: ConfirmBulkOperationDto;
     acceptLanguage?: BulkAcceptLanguageEnum;
 }
 
 export interface BulkCancelRequest {
     id: string;
     acceptLanguage?: BulkCancelAcceptLanguageEnum;
+}
+
+export interface BulkPreparationRequest {
+    confirmBulkOperationDto: ConfirmBulkOperationDto;
+    acceptLanguage?: BulkPreparationAcceptLanguageEnum;
+}
+
+export interface BulkPrepareRequest {
+    createDialogBulkOperationDto: CreateDialogBulkOperationDto;
+    acceptLanguage?: BulkPrepareAcceptLanguageEnum;
 }
 
 export interface DeleteAgentRequest {
@@ -173,12 +192,13 @@ export interface GetBulkPreviewRequest {
     testAutomationId?: string;
     testAutomationTriggerNodeId?: string;
     testAutomationTriggerSessionId?: string;
-    leadId?: Array<string>;
+    contactId?: string;
+    contactIds?: Array<string>;
     dialogIds?: Array<string>;
     selectionRef?: string;
     status?: GetBulkPreviewStatusEnum;
     operatorResponseStatus?: GetBulkPreviewOperatorResponseStatusEnum;
-    leadResponseStatus?: GetBulkPreviewLeadResponseStatusEnum;
+    contactResponseStatus?: GetBulkPreviewContactResponseStatusEnum;
     operatorAssignment?: GetBulkPreviewOperatorAssignmentEnum;
     operatorUserId?: string;
     dialogType?: GetBulkPreviewDialogTypeEnum;
@@ -186,7 +206,7 @@ export interface GetBulkPreviewRequest {
     spaceId?: Array<string>;
     spaceIds?: Array<string>;
     hasChannel?: boolean;
-    hasLead?: boolean;
+    hasContact?: boolean;
     hasEvents?: boolean;
     hasMessageNotes?: boolean;
     isTest?: boolean;
@@ -369,10 +389,10 @@ export class DialogsManagementApi extends runtime.BaseAPI {
      *
      */
     async bulkRaw(requestParameters: BulkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>> {
-        if (requestParameters['createDialogBulkOperationDto'] == null) {
+        if (requestParameters['confirmBulkOperationDto'] == null) {
             throw new runtime.RequiredError(
-                'createDialogBulkOperationDto',
-                'Required parameter "createDialogBulkOperationDto" was null or undefined when calling bulk().'
+                'confirmBulkOperationDto',
+                'Required parameter "confirmBulkOperationDto" was null or undefined when calling bulk().'
             );
         }
 
@@ -396,7 +416,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: CreateDialogBulkOperationDtoToJSON(requestParameters['createDialogBulkOperationDto']),
+            body: ConfirmBulkOperationDtoToJSON(requestParameters['confirmBulkOperationDto']),
         }, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => ProcessResponseDtoFromJSON(jsonValue));
@@ -412,7 +432,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
+     * , ID . . .
      *
      */
     async bulkCancelRaw(requestParameters: BulkCancelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>> {
@@ -447,11 +467,105 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
+     * , ID . . .
      *
      */
     async bulkCancel(requestParameters: BulkCancelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto> {
         const response = await this.bulkCancelRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * prepare_id , . , . ready=true total . confirmation_path .
+     *
+     */
+    async bulkPreparationRaw(requestParameters: BulkPreparationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PreparedDialogOperationDto>> {
+        if (requestParameters['confirmBulkOperationDto'] == null) {
+            throw new runtime.RequiredError(
+                'confirmBulkOperationDto',
+                'Required parameter "confirmBulkOperationDto" was null or undefined when calling bulkPreparation().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialogs"]);
+        }
+
+        const response = await this.request({
+            path: `/api/dialogs/bulk/preparation`,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: ConfirmBulkOperationDtoToJSON(requestParameters['confirmBulkOperationDto']),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => PreparedDialogOperationDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * prepare_id , . , . ready=true total . confirmation_path .
+     *
+     */
+    async bulkPreparation(requestParameters: BulkPreparationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PreparedDialogOperationDto> {
+        const response = await this.bulkPreparationRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * . prepare_id confirmation_path .
+     *
+     */
+    async bulkPrepareRaw(requestParameters: BulkPrepareRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BulkPreparationViewDto>> {
+        if (requestParameters['createDialogBulkOperationDto'] == null) {
+            throw new runtime.RequiredError(
+                'createDialogBulkOperationDto',
+                'Required parameter "createDialogBulkOperationDto" was null or undefined when calling bulkPrepare().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialogs"]);
+        }
+
+        const response = await this.request({
+            path: `/api/dialogs/bulk/prepare`,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: CreateDialogBulkOperationDtoToJSON(requestParameters['createDialogBulkOperationDto']),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => BulkPreparationViewDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * . prepare_id confirmation_path .
+     *
+     */
+    async bulkPrepare(requestParameters: BulkPrepareRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BulkPreparationViewDto> {
+        const response = await this.bulkPrepareRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -524,7 +638,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * .  ** :** - **Telegram**: 48 ( + ) - **VK**: 24 ( ) - **MAX**: 24 ( ) - **Discord**: ( ) - **Widget**: ( )  **:** - (is_deleted=true) - ( ) - Centrifugo  ** :** HTTP 202 , . GET /api/events/{eventId}: message_interactions.platform_delete.state pending ( ), succeeded ( ), failed ( error/reason) not_required ( ). . , DELETE.
+     * .  ** :** - **Telegram**: 48 ( + ) - **VK**: 24 ( ) - **MAX**: . Senler . 24 . - **Discord**: ( ) - **Widget**: ( )  **:** - (is_deleted=true) - ( ) - Centrifugo  ** :** HTTP 202 , . GET /api/events/{eventId}: message_interactions.platform_delete.state pending ( ), succeeded ( ), failed ( error/reason) not_required ( ). . , DELETE.
      *
      */
     async deleteEventsRaw(requestParameters: DeleteEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeleteMessageResponseDto>> {
@@ -579,7 +693,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * .  ** :** - **Telegram**: 48 ( + ) - **VK**: 24 ( ) - **MAX**: 24 ( ) - **Discord**: ( ) - **Widget**: ( )  **:** - (is_deleted=true) - ( ) - Centrifugo  ** :** HTTP 202 , . GET /api/events/{eventId}: message_interactions.platform_delete.state pending ( ), succeeded ( ), failed ( error/reason) not_required ( ). . , DELETE.
+     * .  ** :** - **Telegram**: 48 ( + ) - **VK**: 24 ( ) - **MAX**: . Senler . 24 . - **Discord**: ( ) - **Widget**: ( )  **:** - (is_deleted=true) - ( ) - Centrifugo  ** :** HTTP 202 , . GET /api/events/{eventId}: message_interactions.platform_delete.state pending ( ), succeeded ( ), failed ( error/reason) not_required ( ). . , DELETE.
      *
      */
     async deleteEvents(requestParameters: DeleteEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeleteMessageResponseDto> {
@@ -773,7 +887,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
+     * id . , , .
      *
      */
     async getBulkRaw(requestParameters: GetBulkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>> {
@@ -808,7 +922,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
+     * id . , , .
      *
      */
     async getBulk(requestParameters: GetBulkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto> {
@@ -817,7 +931,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
+     * , , . total. exact=false .
      *
      */
     async getBulkPreviewRaw(requestParameters: GetBulkPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogBulkPreviewDto>> {
@@ -924,8 +1038,12 @@ export class DialogsManagementApi extends runtime.BaseAPI {
             queryParameters['test_automation_trigger_session_id'] = requestParameters['testAutomationTriggerSessionId'];
         }
 
-        if (requestParameters['leadId'] != null) {
-            queryParameters['lead_id'] = requestParameters['leadId'];
+        if (requestParameters['contactId'] != null) {
+            queryParameters['contact_id'] = requestParameters['contactId'];
+        }
+
+        if (requestParameters['contactIds'] != null) {
+            queryParameters['contact_ids'] = requestParameters['contactIds'];
         }
 
         if (requestParameters['dialogIds'] != null) {
@@ -944,8 +1062,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
             queryParameters['operator_response_status'] = requestParameters['operatorResponseStatus'];
         }
 
-        if (requestParameters['leadResponseStatus'] != null) {
-            queryParameters['lead_response_status'] = requestParameters['leadResponseStatus'];
+        if (requestParameters['contactResponseStatus'] != null) {
+            queryParameters['contact_response_status'] = requestParameters['contactResponseStatus'];
         }
 
         if (requestParameters['operatorAssignment'] != null) {
@@ -976,8 +1094,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
             queryParameters['has_channel'] = requestParameters['hasChannel'];
         }
 
-        if (requestParameters['hasLead'] != null) {
-            queryParameters['has_lead'] = requestParameters['hasLead'];
+        if (requestParameters['hasContact'] != null) {
+            queryParameters['has_contact'] = requestParameters['hasContact'];
         }
 
         if (requestParameters['hasEvents'] != null) {
@@ -1046,7 +1164,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
+     * , , . total. exact=false .
      *
      */
     async getBulkPreview(requestParameters: GetBulkPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogBulkPreviewDto> {
@@ -1183,6 +1301,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
+     * , , requestId request_id . confirmed , declined , pending .
      *
      */
     async getEventsReactionRaw(requestParameters: GetEventsReactionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MessageReactionDeliveryDto>> {
@@ -1244,6 +1363,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
+     * , , requestId request_id . confirmed , declined , pending .
      *
      */
     async getEventsReaction(requestParameters: GetEventsReactionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MessageReactionDeliveryDto> {
@@ -1252,7 +1372,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     *
+     * emojis , . selected_emojis , .
+     * ,
      */
     async getEventsReactionOptionsRaw(requestParameters: GetEventsReactionOptionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MessageReactionOptionsDto>> {
         if (requestParameters['dialogId'] == null) {
@@ -1306,7 +1427,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     *
+     * emojis , . selected_emojis , .
+     * ,
      */
     async getEventsReactionOptions(requestParameters: GetEventsReactionOptionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MessageReactionOptionsDto> {
         const response = await this.getEventsReactionOptionsRaw(requestParameters, initOverrides);
@@ -1485,7 +1607,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * 50 , .
+     * . 50 , .
      *
      */
     async getSupportHistoryRaw(requestParameters: GetSupportHistoryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<DialogSupportChangeDto>>> {
@@ -1533,7 +1655,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * 50 , .
+     * . 50 , .
      *
      */
     async getSupportHistory(requestParameters: GetSupportHistoryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<DialogSupportChangeDto>> {
@@ -1733,7 +1855,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
+     * . .
      *
      */
     async supportHandoffRaw(requestParameters: SupportHandoffRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogDto>> {
@@ -1791,7 +1913,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
+     * . .
      *
      */
     async supportHandoff(requestParameters: SupportHandoffRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogDto> {
@@ -1800,7 +1922,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * . ; .
+     * . .
      *
      */
     async supportReopenRaw(requestParameters: SupportReopenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogDto>> {
@@ -1848,7 +1970,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * . ; .
+     * . .
      *
      */
     async supportReopen(requestParameters: SupportReopenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogDto> {
@@ -2189,6 +2311,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
+     * , Telegram-. pending request_id.
      *
      */
     async updateEventsReactionRaw(requestParameters: UpdateEventsReactionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MessageReactionDeliveryDto>> {
@@ -2253,6 +2376,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
+     * , Telegram-. pending request_id.
      *
      */
     async updateEventsReaction(requestParameters: UpdateEventsReactionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MessageReactionDeliveryDto> {
@@ -2694,7 +2818,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
+     * , user_id. group_id. user_id . .
      *
      */
     async updateSupportAssignmentRaw(requestParameters: UpdateSupportAssignmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogDto>> {
@@ -2752,7 +2876,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
+     * , user_id. group_id. user_id . .
      *
      */
     async updateSupportAssignment(requestParameters: UpdateSupportAssignmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogDto> {
@@ -2835,6 +2959,22 @@ export const BulkCancelAcceptLanguageEnum = {
     En: 'en'
 } as const;
 export type BulkCancelAcceptLanguageEnum = typeof BulkCancelAcceptLanguageEnum[keyof typeof BulkCancelAcceptLanguageEnum];
+/**
+ * @export
+ */
+export const BulkPreparationAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+} as const;
+export type BulkPreparationAcceptLanguageEnum = typeof BulkPreparationAcceptLanguageEnum[keyof typeof BulkPreparationAcceptLanguageEnum];
+/**
+ * @export
+ */
+export const BulkPrepareAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+} as const;
+export type BulkPrepareAcceptLanguageEnum = typeof BulkPrepareAcceptLanguageEnum[keyof typeof BulkPrepareAcceptLanguageEnum];
 /**
  * @export
  */
@@ -2957,12 +3097,12 @@ export type GetBulkPreviewOperatorResponseStatusEnum = typeof GetBulkPreviewOper
 /**
  * @export
  */
-export const GetBulkPreviewLeadResponseStatusEnum = {
+export const GetBulkPreviewContactResponseStatusEnum = {
     Answered: 'answered',
     Unanswered: 'unanswered',
     NotApplicable: 'not_applicable'
 } as const;
-export type GetBulkPreviewLeadResponseStatusEnum = typeof GetBulkPreviewLeadResponseStatusEnum[keyof typeof GetBulkPreviewLeadResponseStatusEnum];
+export type GetBulkPreviewContactResponseStatusEnum = typeof GetBulkPreviewContactResponseStatusEnum[keyof typeof GetBulkPreviewContactResponseStatusEnum];
 /**
  * @export
  */

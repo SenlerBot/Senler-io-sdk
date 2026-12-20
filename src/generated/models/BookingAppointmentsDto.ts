@@ -34,6 +34,12 @@ export interface BookingAppointmentsDto {
      */
     items: Array<BookingAppointmentDto>;
     /**
+     * include_first_date null,
+     * @type {Date}
+     * @memberof BookingAppointmentsDto
+     */
+    firstDate?: Date | null;
+    /**
      * before_id ; null
      * @type {string}
      * @memberof BookingAppointmentsDto
@@ -61,6 +67,7 @@ export function BookingAppointmentsDtoFromJSONTyped(json: any, ignoreDiscriminat
     return {
 
         'items': ((json['items'] as Array<any>).map(BookingAppointmentDtoFromJSON)),
+        'firstDate': json['first_date'] == null ? json['first_date'] : (new Date(json['first_date'])),
         'nextBeforeId': json['next_before_id'],
     };
 }
@@ -77,6 +84,7 @@ export function BookingAppointmentsDtoToJSONTyped(value?: BookingAppointmentsDto
     return {
 
         'items': ((value['items'] as Array<any>).map(BookingAppointmentDtoToJSON)),
+        'first_date': value['firstDate'] == null ? value['firstDate'] : ((value['firstDate'] as any).toISOString().substring(0,10)),
         'next_before_id': value['nextBeforeId'],
     };
 }

@@ -74,8 +74,8 @@ function DialogDtoReplyTargetFromJSONTyped(json, ignoreDiscriminator) {
             return Object.assign({}, (0, DialogVkWallPostCommentsReplyTargetDto_1.DialogVkWallPostCommentsReplyTargetDtoFromJSONTyped)(json, true), { kind: 'vk_wall_post_comments' });
         case 'whatsapp_chat':
             return Object.assign({}, (0, DialogWhatsAppChatReplyTargetDto_1.DialogWhatsAppChatReplyTargetDtoFromJSONTyped)(json, true), { kind: 'whatsapp_chat' });
-        case 'widget_lead':
-            return Object.assign({}, (0, DialogWidgetReplyTargetDto_1.DialogWidgetReplyTargetDtoFromJSONTyped)(json, true), { kind: 'widget_lead' });
+        case 'widget_contact':
+            return Object.assign({}, (0, DialogWidgetReplyTargetDto_1.DialogWidgetReplyTargetDtoFromJSONTyped)(json, true), { kind: 'widget_contact' });
         default:
             throw new Error(`No variant of DialogDtoReplyTarget exists with 'kind=${json['kind']}'`);
     }
@@ -120,8 +120,8 @@ function DialogDtoReplyTargetToJSONTyped(value, ignoreDiscriminator = false) {
             return Object.assign({}, (0, DialogVkWallPostCommentsReplyTargetDto_1.DialogVkWallPostCommentsReplyTargetDtoToJSON)(value), { kind: 'vk_wall_post_comments' });
         case 'whatsapp_chat':
             return Object.assign({}, (0, DialogWhatsAppChatReplyTargetDto_1.DialogWhatsAppChatReplyTargetDtoToJSON)(value), { kind: 'whatsapp_chat' });
-        case 'widget_lead':
-            return Object.assign({}, (0, DialogWidgetReplyTargetDto_1.DialogWidgetReplyTargetDtoToJSON)(value), { kind: 'widget_lead' });
+        case 'widget_contact':
+            return Object.assign({}, (0, DialogWidgetReplyTargetDto_1.DialogWidgetReplyTargetDtoToJSON)(value), { kind: 'widget_contact' });
         default:
             throw new Error(`No variant of DialogDtoReplyTarget exists with 'kind=${value['kind']}'`);
     }

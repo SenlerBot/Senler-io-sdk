@@ -55,7 +55,7 @@ const index_1 = require("../models/index");
  */
 class AnalyticsApi extends runtime.BaseAPI {
     /**
-     * . ; AI.
+     * . pausing. paused , .
      *
      */
     async analysisJobsPauseRaw(requestParameters, initOverrides) {
@@ -93,7 +93,7 @@ class AnalyticsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AnalysisJobDtoFromJSON)(jsonValue));
     }
     /**
-     * . ; AI.
+     * . pausing. paused , .
      *
      */
     async analysisJobsPause(requestParameters, initOverrides) {
@@ -101,7 +101,7 @@ class AnalyticsApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * . ; AI.
+     * . max_credits .
      *
      */
     async analysisJobsResumeRaw(requestParameters, initOverrides) {
@@ -139,7 +139,7 @@ class AnalyticsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AnalysisJobDtoFromJSON)(jsonValue));
     }
     /**
-     * . ; AI.
+     * . max_credits .
      *
      */
     async analysisJobsResume(requestParameters, initOverrides) {
@@ -285,6 +285,7 @@ class AnalyticsApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
+     * .
      * ,
      */
     async getAgentMetricsCoverageRaw(requestParameters, initOverrides) {
@@ -323,6 +324,7 @@ class AnalyticsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AgentMetricsCoverageDtoFromJSON)(jsonValue));
     }
     /**
+     * .
      * ,
      */
     async getAgentMetricsCoverage(requestParameters, initOverrides) {
@@ -330,8 +332,8 @@ class AnalyticsApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * . , .
-     * L1:
+     * agentId. . , .
+     *
      */
     async getAgentsTopMetricsRaw(requestParameters, initOverrides) {
         if (requestParameters['agentId'] == null) {
@@ -393,15 +395,15 @@ class AnalyticsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.DrillDownByAgentResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * . , .
-     * L1:
+     * agentId. . , .
+     *
      */
     async getAgentsTopMetrics(requestParameters, initOverrides) {
         const response = await this.getAgentsTopMetricsRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * . ; AI.
+     * job_id , .
      *
      */
     async getAnalysisJobsRaw(requestParameters, initOverrides) {
@@ -446,7 +448,7 @@ class AnalyticsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AnalysisJobDtoFromJSON)(jsonValue));
     }
     /**
-     * . ; AI.
+     * job_id , .
      *
      */
     async getAnalysisJobs(requestParameters, initOverrides) {
@@ -551,7 +553,7 @@ class AnalyticsApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * . ; AI.
+     * . , , null.
      *
      */
     async getAnalysisJobsLatestRaw(requestParameters, initOverrides) {
@@ -596,7 +598,7 @@ class AnalyticsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AnalysisJobDtoFromJSON)(jsonValue));
     }
     /**
-     * . ; AI.
+     * . , , null.
      *
      */
     async getAnalysisJobsLatest(requestParameters, initOverrides) {
@@ -1053,8 +1055,8 @@ class AnalyticsApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * . , .
-     * L1:
+     * metricId , . , .
+     *
      */
     async getMetricsTopAgentsRaw(requestParameters, initOverrides) {
         if (requestParameters['metricId'] == null) {
@@ -1116,16 +1118,16 @@ class AnalyticsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.DrillDownByMetricResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * . , .
-     * L1:
+     * metricId , . , .
+     *
      */
     async getMetricsTopAgents(requestParameters, initOverrides) {
         const response = await this.getMetricsTopAgentsRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * .
-     * ID
+     * . ID items[].id -.
+     * - ID
      */
     async getSummarizeRaw(requestParameters, initOverrides) {
         if (requestParameters['id'] == null) {
@@ -1160,8 +1162,8 @@ class AnalyticsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.SummarizationResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * .
-     * ID
+     * . ID items[].id -.
+     * - ID
      */
     async getSummarize(requestParameters, initOverrides) {
         const response = await this.getSummarizeRaw(requestParameters, initOverrides);
@@ -1169,7 +1171,7 @@ class AnalyticsApi extends runtime.BaseAPI {
     }
     /**
      * . .
-     *
+     * -
      */
     async getSummarizeEstimateRaw(requestParameters, initOverrides) {
         if (requestParameters['projectId'] == null) {
@@ -1211,15 +1213,15 @@ class AnalyticsApi extends runtime.BaseAPI {
     }
     /**
      * . .
-     *
+     * -
      */
     async getSummarizeEstimate(requestParameters, initOverrides) {
         const response = await this.getSummarizeEstimateRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * .
-     *
+     * , . 10 . offset.
+     * -
      */
     async getSummarizeHistoryRaw(requestParameters, initOverrides) {
         if (requestParameters['projectId'] == null) {
@@ -1263,16 +1265,16 @@ class AnalyticsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.SummarizationHistoryResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * .
-     *
+     * , . 10 . offset.
+     * -
      */
     async getSummarizeHistory(requestParameters, initOverrides) {
         const response = await this.getSummarizeHistoryRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * .
-     *
+     * . , null.
+     * -
      */
     async getSummarizeLatestRaw(requestParameters, initOverrides) {
         if (requestParameters['projectId'] == null) {
@@ -1310,8 +1312,8 @@ class AnalyticsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.SummarizationResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * .
-     *
+     * . , null.
+     * -
      */
     async getSummarizeLatest(requestParameters, initOverrides) {
         const response = await this.getSummarizeLatestRaw(requestParameters, initOverrides);
@@ -1365,8 +1367,8 @@ class AnalyticsApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * . score, -3 .
-     * L0:
+     * (top=worst) (score). top=best . .
+     *
      */
     async getTopAgentsRaw(requestParameters, initOverrides) {
         if (requestParameters['projectId'] == null) {
@@ -1428,16 +1430,16 @@ class AnalyticsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.TopAgentsResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * . score, -3 .
-     * L0:
+     * (top=worst) (score). top=best . .
+     *
      */
     async getTopAgents(requestParameters, initOverrides) {
         const response = await this.getTopAgentsRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * . (anomaly/trend/normative) /.
-     * L0:
+     * , . (top=worst), top=best .
+     *
      */
     async getTopMetricsRaw(requestParameters, initOverrides) {
         if (requestParameters['projectId'] == null) {
@@ -1499,16 +1501,16 @@ class AnalyticsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.TopMetricsResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * . (anomaly/trend/normative) /.
-     * L0:
+     * , . (top=worst), top=best .
+     *
      */
     async getTopMetrics(requestParameters, initOverrides) {
         const response = await this.getTopMetricsRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * AI- . model_id . .
-     *
+     * - id . (model_id), (max_credits) (operation_id).
+     * -
      */
     async summarizeRaw(requestParameters, initOverrides) {
         if (requestParameters['generateSummarizationRequestDto'] == null) {
@@ -1545,8 +1547,8 @@ class AnalyticsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AnalysisJobDtoFromJSON)(jsonValue));
     }
     /**
-     * AI- . model_id . .
-     *
+     * - id . (model_id), (max_credits) (operation_id).
+     * -
      */
     async summarize(requestParameters, initOverrides) {
         const response = await this.summarizeRaw(requestParameters, initOverrides);

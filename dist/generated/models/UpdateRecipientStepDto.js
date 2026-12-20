@@ -40,7 +40,7 @@ function UpdateRecipientStepDtoFromJSONTyped(json, ignoreDiscriminator) {
         'title': (0, LocalizedTextDto_1.LocalizedTextDtoFromJSON)(json['title']),
         'isRequired': json['is_required'] == null ? undefined : json['is_required'],
         'order': json['order'] == null ? undefined : json['order'],
-        'description': json['description'] == null ? undefined : (0, LocalizedTextDto_1.LocalizedTextDtoFromJSON)(json['description']),
+        'description': json['description'] == null ? json['description'] : (0, LocalizedTextDto_1.LocalizedTextDtoFromJSON)(json['description']),
         'transferPreviousRecipient': json['transfer_previous_recipient'] == null ? undefined : json['transfer_previous_recipient'],
         'variableName': json['variable_name'],
     };

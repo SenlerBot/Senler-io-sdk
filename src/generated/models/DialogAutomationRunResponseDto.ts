@@ -82,11 +82,11 @@ export interface DialogAutomationRunResponseDto {
      */
     paused: boolean;
     /**
-     * lead id.
+     * .
      * @type {string}
      * @memberof DialogAutomationRunResponseDto
      */
-    leadId: string | null;
+    contactId: string | null;
     /**
      * dialog id.
      * @type {string}
@@ -175,7 +175,7 @@ export function instanceOfDialogAutomationRunResponseDto(value: object): value i
     if (!('status' in value) || value['status'] === undefined) return false;
     if (!('manualPaused' in value) || value['manualPaused'] === undefined) return false;
     if (!('paused' in value) || value['paused'] === undefined) return false;
-    if (!('leadId' in value) || value['leadId'] === undefined) return false;
+    if (!('contactId' in value) || value['contactId'] === undefined) return false;
     if (!('dialogId' in value) || value['dialogId'] === undefined) return false;
     if (!('channelId' in value) || value['channelId'] === undefined) return false;
     if (!('isTest' in value) || value['isTest'] === undefined) return false;
@@ -208,7 +208,7 @@ export function DialogAutomationRunResponseDtoFromJSONTyped(json: any, ignoreDis
         'status': json['status'],
         'manualPaused': json['manual_paused'],
         'paused': json['paused'],
-        'leadId': json['lead_id'],
+        'contactId': json['contact_id'],
         'dialogId': json['dialog_id'],
         'channelId': json['channel_id'],
         'isTest': json['is_test'],
@@ -242,7 +242,7 @@ export function DialogAutomationRunResponseDtoToJSONTyped(value?: DialogAutomati
         'status': value['status'],
         'manual_paused': value['manualPaused'],
         'paused': value['paused'],
-        'lead_id': value['leadId'],
+        'contact_id': value['contactId'],
         'dialog_id': value['dialogId'],
         'channel_id': value['channelId'],
         'is_test': value['isTest'],

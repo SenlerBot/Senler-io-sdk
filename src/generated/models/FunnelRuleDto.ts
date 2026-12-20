@@ -101,7 +101,7 @@ export interface FunnelRuleDto {
  * @export
  */
 export const FunnelRuleDtoTriggerEnum = {
-    LeadCreated: 'lead_created',
+    ContactCreated: 'contact_created',
     SubscriptionChanged: 'subscription_changed',
     BlacklistChanged: 'blacklist_changed',
     BlockedChanged: 'blocked_changed',
@@ -112,7 +112,7 @@ export const FunnelRuleDtoTriggerEnum = {
     AgentResponded: 'agent_responded',
     MetricExtracted: 'metric_extracted',
     DeliveryChanged: 'delivery_changed',
-    LeadChanged: 'lead_changed',
+    ContactChanged: 'contact_changed',
     SegmentChanged: 'segment_changed',
     AgentAssignment: 'agent_assignment',
     Event: 'event',
@@ -126,7 +126,7 @@ export type FunnelRuleDtoTriggerEnum = typeof FunnelRuleDtoTriggerEnum[keyof typ
  * @export
  */
 export const FunnelRuleDtoTriggersEnum = {
-    LeadCreated: 'lead_created',
+    ContactCreated: 'contact_created',
     SubscriptionChanged: 'subscription_changed',
     BlacklistChanged: 'blacklist_changed',
     BlockedChanged: 'blocked_changed',
@@ -137,7 +137,7 @@ export const FunnelRuleDtoTriggersEnum = {
     AgentResponded: 'agent_responded',
     MetricExtracted: 'metric_extracted',
     DeliveryChanged: 'delivery_changed',
-    LeadChanged: 'lead_changed',
+    ContactChanged: 'contact_changed',
     SegmentChanged: 'segment_changed',
     AgentAssignment: 'agent_assignment',
     Event: 'event',

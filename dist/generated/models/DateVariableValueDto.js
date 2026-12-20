@@ -34,7 +34,7 @@ function DateVariableValueDtoFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'value': (new Date(json['value'])),
+        'value': json['value'],
     };
 }
 function DateVariableValueDtoToJSON(json) {
@@ -45,6 +45,6 @@ function DateVariableValueDtoToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'value': ((value['value']).toISOString()),
+        'value': value['value'],
     };
 }

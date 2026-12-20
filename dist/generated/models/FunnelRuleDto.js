@@ -25,7 +25,7 @@ const FunnelConditionDto_1 = require("./FunnelConditionDto");
  * @export
  */
 exports.FunnelRuleDtoTriggerEnum = {
-    LeadCreated: 'lead_created',
+    ContactCreated: 'contact_created',
     SubscriptionChanged: 'subscription_changed',
     BlacklistChanged: 'blacklist_changed',
     BlockedChanged: 'blocked_changed',
@@ -36,7 +36,7 @@ exports.FunnelRuleDtoTriggerEnum = {
     AgentResponded: 'agent_responded',
     MetricExtracted: 'metric_extracted',
     DeliveryChanged: 'delivery_changed',
-    LeadChanged: 'lead_changed',
+    ContactChanged: 'contact_changed',
     SegmentChanged: 'segment_changed',
     AgentAssignment: 'agent_assignment',
     Event: 'event',
@@ -48,7 +48,7 @@ exports.FunnelRuleDtoTriggerEnum = {
  * @export
  */
 exports.FunnelRuleDtoTriggersEnum = {
-    LeadCreated: 'lead_created',
+    ContactCreated: 'contact_created',
     SubscriptionChanged: 'subscription_changed',
     BlacklistChanged: 'blacklist_changed',
     BlockedChanged: 'blocked_changed',
@@ -59,7 +59,7 @@ exports.FunnelRuleDtoTriggersEnum = {
     AgentResponded: 'agent_responded',
     MetricExtracted: 'metric_extracted',
     DeliveryChanged: 'delivery_changed',
-    LeadChanged: 'lead_changed',
+    ContactChanged: 'contact_changed',
     SegmentChanged: 'segment_changed',
     AgentAssignment: 'agent_assignment',
     Event: 'event',

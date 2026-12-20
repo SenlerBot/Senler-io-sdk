@@ -48,7 +48,7 @@ function UpdateSummarizationSettingsRequestDtoFromJSONTyped(json, ignoreDiscrimi
         'autoSummarizationEnabled': json['auto_summarization_enabled'] == null ? undefined : json['auto_summarization_enabled'],
         'autoSummarizationPeriod': json['auto_summarization_period'] == null ? undefined : json['auto_summarization_period'],
         'autoSummarizationCron': json['auto_summarization_cron'] == null ? undefined : json['auto_summarization_cron'],
-        'summarizationModelId': json['summarization_model_id'] == null ? undefined : json['summarization_model_id'],
+        'summarizationModelId': json['summarization_model_id'],
     };
 }
 function UpdateSummarizationSettingsRequestDtoToJSON(json) {

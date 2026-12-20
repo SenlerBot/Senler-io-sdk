@@ -52,7 +52,7 @@ export function SetLandingTelegramMiniAppDtoFromJSONTyped(json: any, ignoreDiscr
     return {
 
         'channelId': json['channel_id'],
-        'shortName': json['short_name'] == null ? undefined : json['short_name'],
+        'shortName': json['short_name'],
     };
 }
 

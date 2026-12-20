@@ -40,7 +40,7 @@ function SavePaymentSettingsResponseDtoFromJSONTyped(json, ignoreDiscriminator) 
     return {
         'settings': (0, PaymentSettingsResponseDto_1.PaymentSettingsResponseDtoFromJSON)(json['settings']),
         'converted': json['converted'],
-        'transaction': json['transaction'] == null ? undefined : (0, BillingTransactionDto_1.BillingTransactionDtoFromJSON)(json['transaction']),
+        'transaction': json['transaction'] == null ? json['transaction'] : (0, BillingTransactionDto_1.BillingTransactionDtoFromJSON)(json['transaction']),
     };
 }
 function SavePaymentSettingsResponseDtoToJSON(json) {

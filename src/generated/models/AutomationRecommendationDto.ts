@@ -93,7 +93,7 @@ export function AutomationRecommendationDtoFromJSONTyped(json: any, ignoreDiscri
 
         'automationId': json['automation_id'],
         'automationName': json['automation_name'],
-        'nodeId': json['node_id'] == null ? undefined : json['node_id'],
+        'nodeId': json['node_id'],
         'issues': json['issues'],
         'suggestions': json['suggestions'],
         'priority': json['priority'],

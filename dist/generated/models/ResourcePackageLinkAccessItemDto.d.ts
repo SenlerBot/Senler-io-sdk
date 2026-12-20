@@ -115,7 +115,7 @@ export declare const ResourcePackageLinkAccessItemDtoRootResourceTypeEnum: {
     readonly Agent: "agent";
     readonly Delivery: "delivery";
     readonly ProjectVariable: "project_variable";
-    readonly LeadVariableDefinition: "lead_variable_definition";
+    readonly ContactVariableDefinition: "contact_variable_definition";
     readonly DialogVariableDefinition: "dialog_variable_definition";
     readonly Segment: "segment";
     readonly SegmentConsentDocument: "segment_consent_document";
@@ -139,7 +139,7 @@ export declare const ResourcePackageLinkAccessItemDtoSourceSectionEnum: {
     readonly Deliveries: "deliveries";
     readonly KnowledgeBase: "knowledge_base";
     readonly ProjectVariables: "project_variables";
-    readonly LeadVariables: "lead_variables";
+    readonly ContactVariables: "contact_variables";
     readonly DialogVariables: "dialog_variables";
     readonly Segments: "segments";
     readonly Landings: "landings";

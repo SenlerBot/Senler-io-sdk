@@ -34,12 +34,12 @@ function UpdateAgentDraftWizardDtoFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'wizardCurrentStep': json['wizard_current_step'] == null ? undefined : (0, WizardStep_1.WizardStepFromJSON)(json['wizard_current_step']),
-        'wizardUpdatedAt': json['wizard_updated_at'] == null ? undefined : (new Date(json['wizard_updated_at'])),
-        'wizardWebsiteSourceIds': json['wizard_website_source_ids'] == null ? undefined : json['wizard_website_source_ids'],
-        'wizardChannelIds': json['wizard_channel_ids'] == null ? undefined : json['wizard_channel_ids'],
+        'wizardCurrentStep': json['wizard_current_step'] == null ? json['wizard_current_step'] : (0, WizardStep_1.WizardStepFromJSON)(json['wizard_current_step']),
+        'wizardUpdatedAt': json['wizard_updated_at'] == null ? json['wizard_updated_at'] : (new Date(json['wizard_updated_at'])),
+        'wizardWebsiteSourceIds': json['wizard_website_source_ids'],
+        'wizardChannelIds': json['wizard_channel_ids'],
         'wizardHistoryDepthDays': json['wizard_history_depth_days'] == null ? undefined : json['wizard_history_depth_days'],
-        'wizardTrainingModeSelected': json['wizard_training_mode_selected'] == null ? undefined : (0, TrainingMode_1.TrainingModeFromJSON)(json['wizard_training_mode_selected']),
+        'wizardTrainingModeSelected': json['wizard_training_mode_selected'] == null ? json['wizard_training_mode_selected'] : (0, TrainingMode_1.TrainingModeFromJSON)(json['wizard_training_mode_selected']),
     };
 }
 function UpdateAgentDraftWizardDtoToJSON(json) {
@@ -51,7 +51,7 @@ function UpdateAgentDraftWizardDtoToJSONTyped(value, ignoreDiscriminator = false
     }
     return {
         'wizard_current_step': (0, WizardStep_1.WizardStepToJSON)(value['wizardCurrentStep']),
-        'wizard_updated_at': value['wizardUpdatedAt'] == null ? undefined : (value['wizardUpdatedAt'].toISOString()),
+        'wizard_updated_at': value['wizardUpdatedAt'] == null ? value['wizardUpdatedAt'] : (value['wizardUpdatedAt'].toISOString()),
         'wizard_website_source_ids': value['wizardWebsiteSourceIds'],
         'wizard_channel_ids': value['wizardChannelIds'],
         'wizard_history_depth_days': value['wizardHistoryDepthDays'],

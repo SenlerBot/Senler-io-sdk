@@ -19,7 +19,7 @@ exports.CreateExportProcessDtoFromJSON = CreateExportProcessDtoFromJSON;
 exports.CreateExportProcessDtoFromJSONTyped = CreateExportProcessDtoFromJSONTyped;
 exports.CreateExportProcessDtoToJSON = CreateExportProcessDtoToJSON;
 exports.CreateExportProcessDtoToJSONTyped = CreateExportProcessDtoToJSONTyped;
-const LeadsFilterDto_1 = require("./LeadsFilterDto");
+const ContactsFilterDto_1 = require("./ContactsFilterDto");
 /**
  * @export
  */
@@ -55,7 +55,7 @@ function CreateExportProcessDtoFromJSONTyped(json, ignoreDiscriminator) {
     }
     return {
         'projectId': json['project_id'],
-        'filters': json['filters'] == null ? undefined : (0, LeadsFilterDto_1.LeadsFilterDtoFromJSON)(json['filters']),
+        'filters': json['filters'] == null ? undefined : (0, ContactsFilterDto_1.ContactsFilterDtoFromJSON)(json['filters']),
         'format': json['format'],
         'encoding': json['encoding'],
     };
@@ -69,7 +69,7 @@ function CreateExportProcessDtoToJSONTyped(value, ignoreDiscriminator = false) {
     }
     return {
         'project_id': value['projectId'],
-        'filters': (0, LeadsFilterDto_1.LeadsFilterDtoToJSON)(value['filters']),
+        'filters': (0, ContactsFilterDto_1.ContactsFilterDtoToJSON)(value['filters']),
         'format': value['format'],
         'encoding': value['encoding'],
     };

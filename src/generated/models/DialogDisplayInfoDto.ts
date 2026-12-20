@@ -50,7 +50,7 @@ export interface DialogDisplayInfoDto {
  * @export
  */
 export const DialogDisplayInfoDtoSourceTypeEnum = {
-    Lead: 'lead',
+    Contact: 'contact',
     GroupChat: 'group_chat',
     Agent: 'agent',
     Comment: 'comment',
@@ -101,7 +101,7 @@ export function DialogDisplayInfoDtoFromJSONTyped(json: any, ignoreDiscriminator
     return {
 
         'name': json['name'],
-        'avatarUrl': json['avatar_url'] == null ? undefined : json['avatar_url'],
+        'avatarUrl': json['avatar_url'],
         'sourceType': json['source_type'],
         'platformType': json['platform_type'],
     };

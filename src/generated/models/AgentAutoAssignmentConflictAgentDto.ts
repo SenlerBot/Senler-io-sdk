@@ -67,7 +67,7 @@ export function AgentAutoAssignmentConflictAgentDtoFromJSONTyped(json: any, igno
 
         'id': json['id'],
         'name': json['name'],
-        'avatarUrl': json['avatar_url'] == null ? undefined : json['avatar_url'],
+        'avatarUrl': json['avatar_url'],
         'isActive': json['is_active'],
     };
 }

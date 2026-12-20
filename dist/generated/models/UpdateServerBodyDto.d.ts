@@ -22,19 +22,19 @@ export interface UpdateServerBodyDto {
      * @type {string}
      * @memberof UpdateServerBodyDto
      */
-    leadAuthHeaderName?: string;
+    contactAuthHeaderName?: string;
     /**
      * JWT, Bearer;
      * @type {string}
      * @memberof UpdateServerBodyDto
      */
-    leadAuthHeaderPrefix?: string;
+    contactAuthHeaderPrefix?: string;
     /**
      *
      * @type {boolean}
      * @memberof UpdateServerBodyDto
      */
-    leadAuthRequireVerified?: boolean;
+    contactAuthRequireVerified?: boolean;
     /**
      * MCP
      * @type {string}
@@ -106,7 +106,7 @@ export declare const UpdateServerBodyDtoCustomAuthModeEnum: {
     readonly AccessToken: "access_token";
     readonly CustomHeaders: "custom_headers";
     readonly McpOauth: "mcp_oauth";
-    readonly LeadJwt: "lead_jwt";
+    readonly ContactJwt: "contact_jwt";
 };
 export type UpdateServerBodyDtoCustomAuthModeEnum = typeof UpdateServerBodyDtoCustomAuthModeEnum[keyof typeof UpdateServerBodyDtoCustomAuthModeEnum];
 /**
@@ -114,7 +114,7 @@ export type UpdateServerBodyDtoCustomAuthModeEnum = typeof UpdateServerBodyDtoCu
  */
 export declare const UpdateServerBodyDtoAuthModeEnum: {
     readonly Project: "project";
-    readonly Lead: "lead";
+    readonly Contact: "contact";
 };
 export type UpdateServerBodyDtoAuthModeEnum = typeof UpdateServerBodyDtoAuthModeEnum[keyof typeof UpdateServerBodyDtoAuthModeEnum];
 /**

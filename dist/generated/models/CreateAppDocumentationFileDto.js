@@ -57,7 +57,7 @@ function CreateAppDocumentationFileDtoFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'folderId': json['folder_id'] == null ? undefined : json['folder_id'],
+        'folderId': json['folder_id'],
         'title': json['title'],
         'fileKind': json['file_kind'] == null ? undefined : json['file_kind'],
         'content': json['content'],

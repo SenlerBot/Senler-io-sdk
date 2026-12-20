@@ -45,11 +45,11 @@ function PendingSegmentResponseDtoFromJSONTyped(json, ignoreDiscriminator) {
         'segmentId': json['segment_id'],
         'source': json['source'],
         'reason': json['reason'],
-        'sourceChannelId': json['source_channel_id'] == null ? undefined : json['source_channel_id'],
-        'sourcePayload': json['source_payload'] == null ? undefined : json['source_payload'],
+        'sourceChannelId': json['source_channel_id'],
+        'sourcePayload': json['source_payload'],
         'requestedAt': (new Date(json['requested_at'])),
         'lastRequestedAt': (new Date(json['last_requested_at'])),
-        'lastPromptedAt': json['last_prompted_at'] == null ? undefined : (new Date(json['last_prompted_at'])),
+        'lastPromptedAt': json['last_prompted_at'] == null ? json['last_prompted_at'] : (new Date(json['last_prompted_at'])),
     };
 }
 function PendingSegmentResponseDtoToJSON(json) {
@@ -67,6 +67,6 @@ function PendingSegmentResponseDtoToJSONTyped(value, ignoreDiscriminator = false
         'source_payload': value['sourcePayload'],
         'requested_at': ((value['requestedAt']).toISOString()),
         'last_requested_at': ((value['lastRequestedAt']).toISOString()),
-        'last_prompted_at': value['lastPromptedAt'] == null ? undefined : (value['lastPromptedAt'].toISOString()),
+        'last_prompted_at': value['lastPromptedAt'] == null ? value['lastPromptedAt'] : (value['lastPromptedAt'].toISOString()),
     };
 }

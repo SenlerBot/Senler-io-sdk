@@ -23,11 +23,17 @@ export interface PublishAutomationDto {
      */
     expectedDraftRevision: number;
     /**
-     * .
+     * . end_branch_node_ids.
      * @type {Array<AutomationMigrationMappingDto>}
      * @memberof PublishAutomationDto
      */
     migrations?: Array<AutomationMigrationMappingDto>;
+    /**
+     * UUID , . , migrations. .
+     * @type {Set<string>}
+     * @memberof PublishAutomationDto
+     */
+    endBranchNodeIds?: Set<string>;
 }
 /**
  * Check if a given object implements the PublishAutomationDto interface.

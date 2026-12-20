@@ -121,8 +121,8 @@ function WidgetAttachmentDtoFromJSONTyped(json, ignoreDiscriminator) {
         'errorCode': json['error_code'] == null ? undefined : json['error_code'],
         'deliveryStatus': json['delivery_status'] == null ? undefined : json['delivery_status'],
         'deliveryStage': json['delivery_stage'] == null ? undefined : json['delivery_stage'],
-        'deliveryErrorMessageForUser': json['delivery_error_message_for_user'] == null ? undefined : (0, WidgetAttachmentDtoDeliveryErrorMessageForUser_1.WidgetAttachmentDtoDeliveryErrorMessageForUserFromJSON)(json['delivery_error_message_for_user']),
-        'deliveryErrorDebug': json['delivery_error_debug'] == null ? undefined : (0, WidgetAttachmentDtoDeliveryErrorDebug_1.WidgetAttachmentDtoDeliveryErrorDebugFromJSON)(json['delivery_error_debug']),
+        'deliveryErrorMessageForUser': json['delivery_error_message_for_user'] == null ? json['delivery_error_message_for_user'] : (0, WidgetAttachmentDtoDeliveryErrorMessageForUser_1.WidgetAttachmentDtoDeliveryErrorMessageForUserFromJSON)(json['delivery_error_message_for_user']),
+        'deliveryErrorDebug': json['delivery_error_debug'] == null ? json['delivery_error_debug'] : (0, WidgetAttachmentDtoDeliveryErrorDebug_1.WidgetAttachmentDtoDeliveryErrorDebugFromJSON)(json['delivery_error_debug']),
     };
 }
 function WidgetAttachmentDtoToJSON(json) {

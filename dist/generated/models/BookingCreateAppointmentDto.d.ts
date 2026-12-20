@@ -9,6 +9,9 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import type { BookingExpectedPriceDto } from './BookingExpectedPriceDto';
+import type { BookingManualDiscountDto } from './BookingManualDiscountDto';
+import type { BookingServiceDiscountDto } from './BookingServiceDiscountDto';
 /**
  * BookingCreateAppointmentDto.
  * @export
@@ -16,17 +19,47 @@
  */
 export interface BookingCreateAppointmentDto {
     /**
-     * , . .
-     * @type {Date}
+     *
+     * @type {string}
      * @memberof BookingCreateAppointmentDto
      */
-    waitlistConsentStartsAt?: Date;
+    promoCode?: string;
+    /**
+     *
+     * @type {BookingManualDiscountDto}
+     * @memberof BookingCreateAppointmentDto
+     */
+    manualDiscount?: BookingManualDiscountDto;
+    /**
+     * . .
+     * @type {Array<BookingServiceDiscountDto>}
+     * @memberof BookingCreateAppointmentDto
+     */
+    serviceDiscounts?: Array<BookingServiceDiscountDto>;
+    /**
+     * . .
+     * @type {Array<BookingExpectedPriceDto>}
+     * @memberof BookingCreateAppointmentDto
+     */
+    expectedPrices?: Array<BookingExpectedPriceDto>;
     /**
      * ID
      * @type {string}
      * @memberof BookingCreateAppointmentDto
      */
     sessionId?: string;
+    /**
+     * . session_changed.
+     * @type {number}
+     * @memberof BookingCreateAppointmentDto
+     */
+    expectedSessionRevision?: number;
+    /**
+     * , . .
+     * @type {Date}
+     * @memberof BookingCreateAppointmentDto
+     */
+    waitlistConsentStartsAt?: Date;
     /**
      * ID
      * @type {string}
@@ -46,11 +79,17 @@ export interface BookingCreateAppointmentDto {
      */
     startsAt?: Date;
     /**
-     * ID ;
+     * ID , 24 . channel_id, . .
      * @type {string}
      * @memberof BookingCreateAppointmentDto
      */
-    leadId?: string;
+    contactId?: string;
+    /**
+     * .
+     * @type {string}
+     * @memberof BookingCreateAppointmentDto
+     */
+    channelId?: string;
     /**
      *
      * @type {string}

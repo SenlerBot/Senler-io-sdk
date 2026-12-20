@@ -145,7 +145,7 @@ class AccessApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * ,
+     * , memberId.
      *
      */
     async accessGetMembers2Raw(requestParameters, initOverrides) {
@@ -184,7 +184,7 @@ class AccessApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.GetProjectMemberResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * ,
+     * , memberId.
      *
      */
     async accessGetMembers2(requestParameters, initOverrides) {

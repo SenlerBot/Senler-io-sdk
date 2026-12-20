@@ -61,7 +61,7 @@ function AppInvitationListItemDtoFromJSONTyped(json, ignoreDiscriminator) {
         'resolvedAt': json['resolved_at'] == null ? undefined : json['resolved_at'],
         'invitedBy': (0, AppMemberUserDto_1.AppMemberUserDtoFromJSON)(json['invited_by']),
         'invitedUser': json['invited_user'] == null ? undefined : (0, AppMemberUserDto_1.AppMemberUserDtoFromJSON)(json['invited_user']),
-        'resendAvailableAt': json['resend_available_at'] == null ? undefined : json['resend_available_at'],
+        'resendAvailableAt': json['resend_available_at'],
     };
 }
 function AppInvitationListItemDtoToJSON(json) {

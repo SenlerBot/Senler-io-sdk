@@ -91,7 +91,7 @@ function TariffSubscriptionDtoFromJSONTyped(json, ignoreDiscriminator) {
         'dateEnd': (new Date(json['date_end'])),
         'autoRenewEnabled': json['auto_renew_enabled'],
         'autoPurchaseEnabled': json['auto_purchase_enabled'],
-        'autoPurchaseAddonId': json['auto_purchase_addon_id'] == null ? undefined : json['auto_purchase_addon_id'],
+        'autoPurchaseAddonId': json['auto_purchase_addon_id'],
     };
 }
 function TariffSubscriptionDtoToJSON(json) {

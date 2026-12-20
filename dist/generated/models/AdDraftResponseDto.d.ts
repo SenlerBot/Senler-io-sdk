@@ -18,6 +18,18 @@ import type { AdPlacementDto } from './AdPlacementDto';
 export interface AdDraftResponseDto {
     /**
      *
+     * @type {number}
+     * @memberof AdDraftResponseDto
+     */
+    plannedBudgetMinor?: number;
+    /**
+     *
+     * @type {string}
+     * @memberof AdDraftResponseDto
+     */
+    plannedCurrency?: string;
+    /**
+     *
      * @type {string}
      * @memberof AdDraftResponseDto
      */

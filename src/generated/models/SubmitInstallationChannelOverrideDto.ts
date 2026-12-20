@@ -70,7 +70,7 @@ export function SubmitInstallationChannelOverrideDtoFromJSONTyped(json: any, ign
     return {
 
         'channelId': json['channel_id'],
-        'agentId': json['agent_id'] == null ? undefined : json['agent_id'],
+        'agentId': json['agent_id'],
         'dialogScope': json['dialog_scope'] == null ? undefined : json['dialog_scope'],
     };
 }

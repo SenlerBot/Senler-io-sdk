@@ -20,6 +20,24 @@ import { mapValues } from '../runtime';
  */
 export interface AdAccountResponseDto {
     /**
+     * . active.
+     * @type {string}
+     * @memberof AdAccountResponseDto
+     */
+    campaignsAccess: AdAccountResponseDtoCampaignsAccessEnum;
+    /**
+     * . .
+     * @type {string}
+     * @memberof AdAccountResponseDto
+     */
+    audiencesAccess: AdAccountResponseDtoAudiencesAccessEnum;
+    /**
+     *
+     * @type {string}
+     * @memberof AdAccountResponseDto
+     */
+    audiencesConnectionId?: string;
+    /**
      * Senler
      * @type {string}
      * @memberof AdAccountResponseDto
@@ -73,6 +91,26 @@ export interface AdAccountResponseDto {
 /**
  * @export
  */
+export const AdAccountResponseDtoCampaignsAccessEnum = {
+    Active: 'active',
+    Expired: 'expired',
+    Missing: 'missing'
+} as const;
+export type AdAccountResponseDtoCampaignsAccessEnum = typeof AdAccountResponseDtoCampaignsAccessEnum[keyof typeof AdAccountResponseDtoCampaignsAccessEnum];
+
+/**
+ * @export
+ */
+export const AdAccountResponseDtoAudiencesAccessEnum = {
+    Active: 'active',
+    Expired: 'expired',
+    Missing: 'missing'
+} as const;
+export type AdAccountResponseDtoAudiencesAccessEnum = typeof AdAccountResponseDtoAudiencesAccessEnum[keyof typeof AdAccountResponseDtoAudiencesAccessEnum];
+
+/**
+ * @export
+ */
 export const AdAccountResponseDtoPlatformEnum = {
     VkAds: 'vk_ads',
     YandexDirect: 'yandex_direct'
@@ -84,6 +122,8 @@ export type AdAccountResponseDtoPlatformEnum = typeof AdAccountResponseDtoPlatfo
  * Check if a given object implements the AdAccountResponseDto interface.
  */
 export function instanceOfAdAccountResponseDto(value: object): value is AdAccountResponseDto {
+    if (!('campaignsAccess' in value) || value['campaignsAccess'] === undefined) return false;
+    if (!('audiencesAccess' in value) || value['audiencesAccess'] === undefined) return false;
     if (!('id' in value) || value['id'] === undefined) return false;
     if (!('platform' in value) || value['platform'] === undefined) return false;
     if (!('externalAccountId' in value) || value['externalAccountId'] === undefined) return false;
@@ -104,6 +144,9 @@ export function AdAccountResponseDtoFromJSONTyped(json: any, ignoreDiscriminator
     }
     return {
 
+        'campaignsAccess': json['campaigns_access'],
+        'audiencesAccess': json['audiences_access'],
+        'audiencesConnectionId': json['audiences_connection_id'] == null ? undefined : json['audiences_connection_id'],
         'id': json['_id'],
         'platform': json['platform'],
         'externalAccountId': json['external_account_id'],
@@ -126,6 +169,9 @@ export function AdAccountResponseDtoToJSONTyped(value?: AdAccountResponseDto | n
 
     return {
 
+        'campaigns_access': value['campaignsAccess'],
+        'audiences_access': value['audiencesAccess'],
+        'audiences_connection_id': value['audiencesConnectionId'],
         '_id': value['id'],
         'platform': value['platform'],
         'external_account_id': value['externalAccountId'],

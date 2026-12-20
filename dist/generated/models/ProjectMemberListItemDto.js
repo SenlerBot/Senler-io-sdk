@@ -71,7 +71,7 @@ function ProjectMemberListItemDtoFromJSONTyped(json, ignoreDiscriminator) {
         'channelsCount': json['channelsCount'],
         'isActive': json['isActive'],
         'createdAt': (new Date(json['createdAt'])),
-        'invitedBy': json['invitedBy'] == null ? undefined : json['invitedBy'],
+        'invitedBy': json['invitedBy'],
     };
 }
 function ProjectMemberListItemDtoToJSON(json) {

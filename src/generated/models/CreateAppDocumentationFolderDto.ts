@@ -51,7 +51,7 @@ export function CreateAppDocumentationFolderDtoFromJSONTyped(json: any, ignoreDi
     }
     return {
 
-        'parentFolderId': json['parent_folder_id'] == null ? undefined : json['parent_folder_id'],
+        'parentFolderId': json['parent_folder_id'],
         'name': json['name'],
     };
 }

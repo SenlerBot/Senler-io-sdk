@@ -16,11 +16,11 @@
  */
 export interface FunnelPlacementDto {
     /**
-     * ID
+     * ID , 24 . channel_id, .
      * @type {string}
      * @memberof FunnelPlacementDto
      */
-    leadId: string;
+    contactId: string;
     /**
      * , ; null,
      * @type {string}
@@ -40,7 +40,7 @@ export interface FunnelPlacementDto {
      */
     expectedRevision: number;
     /**
-     * preview-leads; null, . expected_revision
+     * preview-contacts; null, . expected_revision
      * @type {number}
      * @memberof FunnelPlacementDto
      */

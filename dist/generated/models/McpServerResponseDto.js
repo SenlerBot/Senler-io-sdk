@@ -37,14 +37,14 @@ exports.McpServerResponseDtoCustomAuthModeEnum = {
     AccessToken: 'access_token',
     CustomHeaders: 'custom_headers',
     McpOauth: 'mcp_oauth',
-    LeadJwt: 'lead_jwt'
+    ContactJwt: 'contact_jwt'
 };
 /**
  * @export
  */
 exports.McpServerResponseDtoAuthModeEnum = {
     Project: 'project',
-    Lead: 'lead'
+    Contact: 'contact'
 };
 /**
  * @export
@@ -94,39 +94,39 @@ function McpServerResponseDtoFromJSONTyped(json, ignoreDiscriminator) {
     }
     return {
         'senlerDynamicToolLoadingEnabled': json['senler_dynamic_tool_loading_enabled'] == null ? undefined : json['senler_dynamic_tool_loading_enabled'],
-        'senlerToolSearchLanguage': json['senler_tool_search_language'] == null ? undefined : json['senler_tool_search_language'],
-        'leadAuthHeaderName': json['lead_auth_header_name'] == null ? undefined : json['lead_auth_header_name'],
-        'leadAuthHeaderPrefix': json['lead_auth_header_prefix'] == null ? undefined : json['lead_auth_header_prefix'],
-        'leadAuthRequireVerified': json['lead_auth_require_verified'] == null ? undefined : json['lead_auth_require_verified'],
-        'leadAuthPublicKey': json['lead_auth_public_key'] == null ? undefined : json['lead_auth_public_key'],
-        'leadAuthIssuer': json['lead_auth_issuer'] == null ? undefined : json['lead_auth_issuer'],
-        'leadAuthAudience': json['lead_auth_audience'] == null ? undefined : json['lead_auth_audience'],
+        'senlerToolSearchLanguage': json['senler_tool_search_language'],
+        'contactAuthHeaderName': json['contact_auth_header_name'] == null ? undefined : json['contact_auth_header_name'],
+        'contactAuthHeaderPrefix': json['contact_auth_header_prefix'] == null ? undefined : json['contact_auth_header_prefix'],
+        'contactAuthRequireVerified': json['contact_auth_require_verified'] == null ? undefined : json['contact_auth_require_verified'],
+        'contactAuthPublicKey': json['contact_auth_public_key'] == null ? undefined : json['contact_auth_public_key'],
+        'contactAuthIssuer': json['contact_auth_issuer'] == null ? undefined : json['contact_auth_issuer'],
+        'contactAuthAudience': json['contact_auth_audience'] == null ? undefined : json['contact_auth_audience'],
         'id': json['id'],
         'name': json['name'] == null ? undefined : json['name'],
-        'templateName': json['template_name'] == null ? undefined : json['template_name'],
+        'templateName': json['template_name'],
         'url': json['url'],
-        'description': json['description'] == null ? undefined : json['description'],
-        'avatarUrl': json['avatar_url'] == null ? undefined : json['avatar_url'],
+        'description': json['description'],
+        'avatarUrl': json['avatar_url'],
         'hasAuthToken': json['has_auth_token'],
         'customAuthMode': json['custom_auth_mode'] == null ? undefined : json['custom_auth_mode'],
         'isInstalled': json['is_installed'],
         'authMode': json['auth_mode'],
-        'projectConnectedAuthMethod': json['project_connected_auth_method'] == null ? undefined : json['project_connected_auth_method'],
-        'supportsProjectManualCredential': json['supports_project_manual_credential'] == null ? undefined : json['supports_project_manual_credential'],
+        'projectConnectedAuthMethod': json['project_connected_auth_method'],
+        'supportsProjectManualCredential': json['supports_project_manual_credential'],
         'manualAuthHeaders': json['manual_auth_headers'] == null ? undefined : (json['manual_auth_headers'].map(McpServerTemplateManualAuthHeaderDto_1.McpServerTemplateManualAuthHeaderDtoFromJSON)),
-        'supportsProjectOauthCredential': json['supports_project_oauth_credential'] == null ? undefined : json['supports_project_oauth_credential'],
+        'supportsProjectOauthCredential': json['supports_project_oauth_credential'],
         'hasProjectCredential': json['has_project_credential'] == null ? undefined : json['has_project_credential'],
-        'projectCredentialValidationStatus': json['project_credential_validation_status'] == null ? undefined : json['project_credential_validation_status'],
-        'projectCredentialValidationError': json['project_credential_validation_error'] == null ? undefined : json['project_credential_validation_error'],
-        'projectCredentialValidatedAt': json['project_credential_validated_at'] == null ? undefined : (new Date(json['project_credential_validated_at'])),
-        'projectCredentialConnectedIdentity': json['project_credential_connected_identity'] == null ? undefined : (0, McpCredentialConnectedIdentityDto_1.McpCredentialConnectedIdentityDtoFromJSON)(json['project_credential_connected_identity']),
+        'projectCredentialValidationStatus': json['project_credential_validation_status'],
+        'projectCredentialValidationError': json['project_credential_validation_error'],
+        'projectCredentialValidatedAt': json['project_credential_validated_at'] == null ? json['project_credential_validated_at'] : (new Date(json['project_credential_validated_at'])),
+        'projectCredentialConnectedIdentity': json['project_credential_connected_identity'] == null ? json['project_credential_connected_identity'] : (0, McpCredentialConnectedIdentityDto_1.McpCredentialConnectedIdentityDtoFromJSON)(json['project_credential_connected_identity']),
         'meta': json['meta'] == null ? undefined : (0, McpServerResponseDtoMeta_1.McpServerResponseDtoMetaFromJSON)(json['meta']),
-        'customQueryParams': json['custom_query_params'] == null ? undefined : json['custom_query_params'],
+        'customQueryParams': json['custom_query_params'],
         'hasKnowledgeBase': json['has_knowledge_base'] == null ? undefined : json['has_knowledge_base'],
         'knowledgeBaseCount': json['knowledge_base_count'] == null ? undefined : json['knowledge_base_count'],
         'isActive': json['is_active'],
         'projectId': json['project_id'],
-        'appId': json['app_id'] == null ? undefined : json['app_id'],
+        'appId': json['app_id'],
         'createdAt': (new Date(json['created_at'])),
         'updatedAt': (new Date(json['updated_at'])),
     };
@@ -139,12 +139,12 @@ function McpServerResponseDtoToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'lead_auth_header_name': value['leadAuthHeaderName'],
-        'lead_auth_header_prefix': value['leadAuthHeaderPrefix'],
-        'lead_auth_require_verified': value['leadAuthRequireVerified'],
-        'lead_auth_public_key': value['leadAuthPublicKey'],
-        'lead_auth_issuer': value['leadAuthIssuer'],
-        'lead_auth_audience': value['leadAuthAudience'],
+        'contact_auth_header_name': value['contactAuthHeaderName'],
+        'contact_auth_header_prefix': value['contactAuthHeaderPrefix'],
+        'contact_auth_require_verified': value['contactAuthRequireVerified'],
+        'contact_auth_public_key': value['contactAuthPublicKey'],
+        'contact_auth_issuer': value['contactAuthIssuer'],
+        'contact_auth_audience': value['contactAuthAudience'],
         'id': value['id'],
         'name': value['name'],
         'template_name': value['templateName'],
@@ -162,7 +162,7 @@ function McpServerResponseDtoToJSONTyped(value, ignoreDiscriminator = false) {
         'has_project_credential': value['hasProjectCredential'],
         'project_credential_validation_status': value['projectCredentialValidationStatus'],
         'project_credential_validation_error': value['projectCredentialValidationError'],
-        'project_credential_validated_at': value['projectCredentialValidatedAt'] == null ? undefined : (value['projectCredentialValidatedAt'].toISOString()),
+        'project_credential_validated_at': value['projectCredentialValidatedAt'] == null ? value['projectCredentialValidatedAt'] : (value['projectCredentialValidatedAt'].toISOString()),
         'project_credential_connected_identity': (0, McpCredentialConnectedIdentityDto_1.McpCredentialConnectedIdentityDtoToJSON)(value['projectCredentialConnectedIdentity']),
         'meta': (0, McpServerResponseDtoMeta_1.McpServerResponseDtoMetaToJSON)(value['meta']),
         'custom_query_params': value['customQueryParams'],

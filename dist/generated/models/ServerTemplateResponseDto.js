@@ -41,7 +41,7 @@ function instanceOfServerTemplateResponseDto(value) {
         return false;
     if (!('supportsProjectAuth' in value) || value['supportsProjectAuth'] === undefined)
         return false;
-    if (!('supportsLeadAuth' in value) || value['supportsLeadAuth'] === undefined)
+    if (!('supportsContactAuth' in value) || value['supportsContactAuth'] === undefined)
         return false;
     if (!('supportsManualToken' in value) || value['supportsManualToken'] === undefined)
         return false;
@@ -77,20 +77,20 @@ function ServerTemplateResponseDtoFromJSONTyped(json, ignoreDiscriminator) {
     return {
         'id': json['id'],
         'name': json['name'],
-        'description': json['description'] == null ? undefined : json['description'],
-        'avatarUrl': json['avatar_url'] == null ? undefined : json['avatar_url'],
-        'bannerUrl': json['banner_url'] == null ? undefined : json['banner_url'],
-        'authProviderKey': json['auth_provider_key'] == null ? undefined : json['auth_provider_key'],
-        'baseUrl': json['base_url'] == null ? undefined : json['base_url'],
+        'description': json['description'],
+        'avatarUrl': json['avatar_url'],
+        'bannerUrl': json['banner_url'],
+        'authProviderKey': json['auth_provider_key'],
+        'baseUrl': json['base_url'],
         'requiresCustomUrl': json['requires_custom_url'],
         'supportsProjectAuth': json['supports_project_auth'],
-        'supportsLeadAuth': json['supports_lead_auth'],
+        'supportsContactAuth': json['supports_contact_auth'],
         'supportsManualToken': json['supports_manual_token'],
         'supportsOauth': json['supports_oauth'],
         'supportsNoAuth': json['supports_no_auth'],
         'isPrivate': json['is_private'],
         'allowedProjectIds': json['allowed_project_ids'] == null ? undefined : json['allowed_project_ids'],
-        'toolPolicy': json['tool_policy'] == null ? undefined : (0, McpServerTemplateToolPolicyDto_1.McpServerTemplateToolPolicyDtoFromJSON)(json['tool_policy']),
+        'toolPolicy': json['tool_policy'] == null ? json['tool_policy'] : (0, McpServerTemplateToolPolicyDto_1.McpServerTemplateToolPolicyDtoFromJSON)(json['tool_policy']),
         'manualAuthHeaders': json['manual_auth_headers'] == null ? undefined : (json['manual_auth_headers'].map(McpServerTemplateManualAuthHeaderDto_1.McpServerTemplateManualAuthHeaderDtoFromJSON)),
         'availableQueryParams': json['available_query_params'] == null ? undefined : json['available_query_params'],
         'defaultQueryParams': json['default_query_params'] == null ? undefined : json['default_query_params'],
@@ -120,7 +120,7 @@ function ServerTemplateResponseDtoToJSONTyped(value, ignoreDiscriminator = false
         'base_url': value['baseUrl'],
         'requires_custom_url': value['requiresCustomUrl'],
         'supports_project_auth': value['supportsProjectAuth'],
-        'supports_lead_auth': value['supportsLeadAuth'],
+        'supports_contact_auth': value['supportsContactAuth'],
         'supports_manual_token': value['supportsManualToken'],
         'supports_oauth': value['supportsOauth'],
         'supports_no_auth': value['supportsNoAuth'],

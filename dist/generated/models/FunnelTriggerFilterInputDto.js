@@ -30,7 +30,7 @@ exports.FunnelTriggerFilterInputDtoRoleEnum = {
  * @export
  */
 exports.FunnelTriggerFilterInputDtoTriggerEnum = {
-    LeadCreated: 'lead_created',
+    ContactCreated: 'contact_created',
     SubscriptionChanged: 'subscription_changed',
     BlacklistChanged: 'blacklist_changed',
     BlockedChanged: 'blocked_changed',

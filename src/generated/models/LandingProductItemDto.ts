@@ -89,7 +89,7 @@ export function LandingProductItemDtoFromJSONTyped(json: any, ignoreDiscriminato
     }
     return {
 
-        'button': json['button'] == null ? undefined : LandingProductBookingButtonDtoFromJSON(json['button']),
+        'button': json['button'] == null ? json['button'] : LandingProductBookingButtonDtoFromJSON(json['button']),
         'id': json['id'],
         'name': json['name'] == null ? undefined : json['name'],
         'category': json['category'] == null ? undefined : json['category'],

@@ -107,7 +107,7 @@ export const FunnelConditionInputDtoKindEnum = {
     EventMetric: 'event_metric',
     Channel: 'channel',
     Platform: 'platform',
-    LeadSource: 'lead_source',
+    ContactSource: 'contact_source',
     CreatedAt: 'created_at',
     UpdatedAt: 'updated_at',
     HasEmail: 'has_email',

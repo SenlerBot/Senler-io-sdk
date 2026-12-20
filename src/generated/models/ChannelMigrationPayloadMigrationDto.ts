@@ -111,9 +111,9 @@ export function ChannelMigrationPayloadMigrationDtoFromJSONTyped(json: any, igno
         'oldProjectId': json['old_project_id'],
         'newProjectId': json['new_project_id'],
         'historyOption': json['history_option'],
-        'historyCutoffDate': json['history_cutoff_date'] == null ? undefined : (new Date(json['history_cutoff_date'])),
+        'historyCutoffDate': json['history_cutoff_date'] == null ? json['history_cutoff_date'] : (new Date(json['history_cutoff_date'])),
         'migrationLinkId': json['migration_link_id'] == null ? undefined : json['migration_link_id'],
-        'finishNowRequestedAt': json['finish_now_requested_at'] == null ? undefined : (new Date(json['finish_now_requested_at'])),
+        'finishNowRequestedAt': json['finish_now_requested_at'] == null ? json['finish_now_requested_at'] : (new Date(json['finish_now_requested_at'])),
     };
 }
 
@@ -133,8 +133,8 @@ export function ChannelMigrationPayloadMigrationDtoToJSONTyped(value?: ChannelMi
         'old_project_id': value['oldProjectId'],
         'new_project_id': value['newProjectId'],
         'history_option': value['historyOption'],
-        'history_cutoff_date': value['historyCutoffDate'] == null ? undefined : ((value['historyCutoffDate'] as any).toISOString()),
+        'history_cutoff_date': value['historyCutoffDate'] == null ? value['historyCutoffDate'] : ((value['historyCutoffDate'] as any).toISOString()),
         'migration_link_id': value['migrationLinkId'],
-        'finish_now_requested_at': value['finishNowRequestedAt'] == null ? undefined : ((value['finishNowRequestedAt'] as any).toISOString()),
+        'finish_now_requested_at': value['finishNowRequestedAt'] == null ? value['finishNowRequestedAt'] : ((value['finishNowRequestedAt'] as any).toISOString()),
     };
 }

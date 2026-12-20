@@ -41,11 +41,11 @@ export interface UpsertExternalUserMcpCredentialDto {
      */
     mcpServerId: string;
     /**
-     * ID . , .
+     * ID , 24 . channel_id, .
      * @type {string}
      * @memberof UpsertExternalUserMcpCredentialDto
      */
-    leadId?: string;
+    contactId?: string;
     /**
      * MCP
      * @type {string}

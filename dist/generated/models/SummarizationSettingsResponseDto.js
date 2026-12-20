@@ -54,7 +54,7 @@ function SummarizationSettingsResponseDtoFromJSONTyped(json, ignoreDiscriminator
         'autoSummarizationEnabled': json['auto_summarization_enabled'],
         'autoSummarizationPeriod': json['auto_summarization_period'],
         'autoSummarizationCron': json['auto_summarization_cron'],
-        'summarizationModelId': json['summarization_model_id'] == null ? undefined : json['summarization_model_id'],
+        'summarizationModelId': json['summarization_model_id'],
         'lastAutoSummarizationAt': json['last_auto_summarization_at'] == null ? undefined : json['last_auto_summarization_at'],
     };
 }

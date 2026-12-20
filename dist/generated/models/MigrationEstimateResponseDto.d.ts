@@ -17,11 +17,11 @@ import type { MigrationHistoryOptionEstimate } from './MigrationHistoryOptionEst
  */
 export interface MigrationEstimateResponseDto {
     /**
-     * ( )
+     * . ID . . , , .
      * @type {number}
      * @memberof MigrationEstimateResponseDto
      */
-    leadsCount: number;
+    contactsCount: number;
     /**
      * .
      * @type {Array<MigrationHistoryOptionEstimate>}

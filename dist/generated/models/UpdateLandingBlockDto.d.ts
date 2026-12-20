@@ -66,6 +66,7 @@ export declare const UpdateLandingBlockDtoTypeEnum: {
     readonly Widget: "widget";
     readonly App: "app";
     readonly Booking: "booking";
+    readonly Form: "form";
     readonly Other: "other";
 };
 export type UpdateLandingBlockDtoTypeEnum = typeof UpdateLandingBlockDtoTypeEnum[keyof typeof UpdateLandingBlockDtoTypeEnum];

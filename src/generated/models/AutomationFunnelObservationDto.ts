@@ -32,11 +32,17 @@ export interface AutomationFunnelObservationDto {
      */
     projectId: string;
     /**
-     * ,
+     * ID
      * @type {string}
      * @memberof AutomationFunnelObservationDto
      */
-    leadId: string;
+    contactId: string;
+    /**
+     *
+     * @type {string}
+     * @memberof AutomationFunnelObservationDto
+     */
+    channelId?: string;
     /**
      *
      * @type {string}
@@ -99,7 +105,7 @@ export type AutomationFunnelObservationDtoStatusEnum = typeof AutomationFunnelOb
 export function instanceOfAutomationFunnelObservationDto(value: object): value is AutomationFunnelObservationDto {
     if (!('sourceKey' in value) || value['sourceKey'] === undefined) return false;
     if (!('projectId' in value) || value['projectId'] === undefined) return false;
-    if (!('leadId' in value) || value['leadId'] === undefined) return false;
+    if (!('contactId' in value) || value['contactId'] === undefined) return false;
     if (!('automationId' in value) || value['automationId'] === undefined) return false;
     if (!('runId' in value) || value['runId'] === undefined) return false;
     if (!('status' in value) || value['status'] === undefined) return false;
@@ -119,7 +125,8 @@ export function AutomationFunnelObservationDtoFromJSONTyped(json: any, ignoreDis
 
         'sourceKey': json['source_key'],
         'projectId': json['project_id'],
-        'leadId': json['lead_id'],
+        'contactId': json['contact_id'],
+        'channelId': json['channel_id'] == null ? undefined : json['channel_id'],
         'automationId': json['automation_id'],
         'runId': json['run_id'],
         'taskId': json['task_id'] == null ? undefined : json['task_id'],
@@ -142,7 +149,8 @@ export function AutomationFunnelObservationDtoToJSONTyped(value?: AutomationFunn
 
         'source_key': value['sourceKey'],
         'project_id': value['projectId'],
-        'lead_id': value['leadId'],
+        'contact_id': value['contactId'],
+        'channel_id': value['channelId'],
         'automation_id': value['automationId'],
         'run_id': value['runId'],
         'task_id': value['taskId'],

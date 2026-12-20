@@ -9,6 +9,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import type { ContactSubscriptionUtmPathDto } from './ContactSubscriptionUtmPathDto';
 /**
  * DeliveryAudienceFilterDto.
  * @export
@@ -16,11 +17,17 @@
  */
 export interface DeliveryAudienceFilterDto {
     /**
-     * ID (ObjectId, , 50 ). , ID
+     *
      * @type {Array<string>}
      * @memberof DeliveryAudienceFilterDto
      */
-    leadIds?: Array<string>;
+    excludeSegmentIds?: Array<string>;
+    /**
+     * , . ID , 24 . channel_id, .
+     * @type {Array<string>}
+     * @memberof DeliveryAudienceFilterDto
+     */
+    contactIds?: Array<string>;
     /**
      * UUID .
      * @type {Array<string>}
@@ -45,6 +52,24 @@ export interface DeliveryAudienceFilterDto {
      * @memberof DeliveryAudienceFilterDto
      */
     segmentIsMember?: boolean;
+    /**
+     * ,
+     * @type {Array<string>}
+     * @memberof DeliveryAudienceFilterDto
+     */
+    pendingSegmentId?: Array<string>;
+    /**
+     * UTM- . . .
+     * @type {Array<ContactSubscriptionUtmPathDto>}
+     * @memberof DeliveryAudienceFilterDto
+     */
+    utmPaths?: Array<ContactSubscriptionUtmPathDto>;
+    /**
+     * utm_paths. .
+     * @type {Array<string>}
+     * @memberof DeliveryAudienceFilterDto
+     */
+    utmChannelIds?: Array<string>;
 }
 /**
  * @export

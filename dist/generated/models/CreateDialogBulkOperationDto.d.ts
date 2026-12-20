@@ -83,7 +83,7 @@ export interface CreateDialogBulkOperationDto {
      */
     automationId?: string;
     /**
-     *
+     * , . . .
      * @type {boolean}
      * @memberof CreateDialogBulkOperationDto
      */

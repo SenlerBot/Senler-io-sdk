@@ -43,7 +43,7 @@ function UpdateEmailChannelDtoFromJSONTyped(json, ignoreDiscriminator) {
         'smtpHost': json['smtp_host'] == null ? undefined : json['smtp_host'],
         'smtpPort': json['smtp_port'] == null ? undefined : json['smtp_port'],
         'tls': json['tls'] == null ? undefined : json['tls'],
-        'sendFrom': json['send_from'] == null ? undefined : json['send_from'],
+        'sendFrom': json['send_from'],
         'filters': json['filters'] == null ? undefined : (json['filters'].map(EmailChannelFilterDto_1.EmailChannelFilterDtoFromJSON)),
         'avatarUrl': json['avatar_url'] == null ? undefined : json['avatar_url'],
     };

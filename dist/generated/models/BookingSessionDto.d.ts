@@ -96,6 +96,24 @@ export interface BookingSessionDto {
      */
     waitlistAutoPromote?: boolean;
     /**
+     *
+     * @type {string}
+     * @memberof BookingSessionDto
+     */
+    clientName?: string;
+    /**
+     * ,
+     * @type {boolean}
+     * @memberof BookingSessionDto
+     */
+    hasPending?: boolean;
+    /**
+     *
+     * @type {number}
+     * @memberof BookingSessionDto
+     */
+    bufferMinutes?: number;
+    /**
      * ,
      * @type {string}
      * @memberof BookingSessionDto

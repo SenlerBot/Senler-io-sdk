@@ -35,8 +35,8 @@ function AuditActorDtoFromJSONTyped(json, ignoreDiscriminator) {
     }
     return {
         'id': json['id'],
-        'name': json['name'] == null ? undefined : json['name'],
-        'avatarUrl': json['avatar_url'] == null ? undefined : json['avatar_url'],
+        'name': json['name'],
+        'avatarUrl': json['avatar_url'],
     };
 }
 function AuditActorDtoToJSON(json) {

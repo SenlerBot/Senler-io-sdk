@@ -16,11 +16,17 @@
  */
 export interface TestDeliveryRecipientResultDto {
     /**
-     * ID ,
+     * ID
      * @type {string}
      * @memberof TestDeliveryRecipientResultDto
      */
-    recipientLeadId: string;
+    contactId: string;
+    /**
+     * UUID
+     * @type {string}
+     * @memberof TestDeliveryRecipientResultDto
+     */
+    channelId: string;
     /**
      * ID
      * @type {string}

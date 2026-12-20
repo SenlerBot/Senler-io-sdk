@@ -45,7 +45,7 @@ export interface StatisticsCommunicationsSummaryDto {
      * @type {StatisticsMetricDeltaDto}
      * @memberof StatisticsCommunicationsSummaryDto
      */
-    leadMessages: StatisticsMetricDeltaDto;
+    contactMessages: StatisticsMetricDeltaDto;
     /**
      * , AI-; AI-
      * @type {StatisticsMetricDeltaDto}
@@ -119,7 +119,7 @@ export interface StatisticsCommunicationsSummaryDto {
  */
 export function instanceOfStatisticsCommunicationsSummaryDto(value: object): value is StatisticsCommunicationsSummaryDto {
     if (!('messagesTotal' in value) || value['messagesTotal'] === undefined) return false;
-    if (!('leadMessages' in value) || value['leadMessages'] === undefined) return false;
+    if (!('contactMessages' in value) || value['contactMessages'] === undefined) return false;
     if (!('aiMessages' in value) || value['aiMessages'] === undefined) return false;
     if (!('operatorMessages' in value) || value['operatorMessages'] === undefined) return false;
     if (!('newDialogs' in value) || value['newDialogs'] === undefined) return false;
@@ -145,7 +145,7 @@ export function StatisticsCommunicationsSummaryDtoFromJSONTyped(json: any, ignor
     return {
 
         'messagesTotal': StatisticsMetricDeltaDtoFromJSON(json['messages_total']),
-        'leadMessages': StatisticsMetricDeltaDtoFromJSON(json['lead_messages']),
+        'contactMessages': StatisticsMetricDeltaDtoFromJSON(json['contact_messages']),
         'aiMessages': StatisticsMetricDeltaDtoFromJSON(json['ai_messages']),
         'operatorMessages': StatisticsMetricDeltaDtoFromJSON(json['operator_messages']),
         'newDialogs': StatisticsMetricDeltaDtoFromJSON(json['new_dialogs']),
@@ -172,7 +172,7 @@ export function StatisticsCommunicationsSummaryDtoToJSONTyped(value?: Statistics
     return {
 
         'messages_total': StatisticsMetricDeltaDtoToJSON(value['messagesTotal']),
-        'lead_messages': StatisticsMetricDeltaDtoToJSON(value['leadMessages']),
+        'contact_messages': StatisticsMetricDeltaDtoToJSON(value['contactMessages']),
         'ai_messages': StatisticsMetricDeltaDtoToJSON(value['aiMessages']),
         'operator_messages': StatisticsMetricDeltaDtoToJSON(value['operatorMessages']),
         'new_dialogs': StatisticsMetricDeltaDtoToJSON(value['newDialogs']),

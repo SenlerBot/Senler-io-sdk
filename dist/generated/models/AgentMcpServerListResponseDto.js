@@ -45,7 +45,7 @@ function AgentMcpServerListResponseDtoFromJSONTyped(json, ignoreDiscriminator) {
     return {
         'id': json['id'],
         'name': json['name'],
-        'description': json['description'] == null ? undefined : json['description'],
+        'description': json['description'],
         'servers': (json['servers'].map(ServerListMemberDto_1.ServerListMemberDtoFromJSON)),
         'serverCount': json['server_count'] == null ? undefined : json['server_count'],
         'meta': json['meta'] == null ? undefined : json['meta'],

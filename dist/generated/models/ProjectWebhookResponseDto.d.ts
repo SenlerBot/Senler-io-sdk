@@ -41,7 +41,25 @@ export interface ProjectWebhookResponseDto {
      */
     kind: ProjectWebhookResponseDtoKindEnum;
     /**
-     * URL HTTP; null Hermes
+     * MCP Events
+     * @type {Date}
+     * @memberof ProjectWebhookResponseDto
+     */
+    mcpExpiresAt?: Date;
+    /**
+     * MCP Events
+     * @type {string}
+     * @memberof ProjectWebhookResponseDto
+     */
+    mcpChannelId?: string;
+    /**
+     * MCP Events
+     * @type {string}
+     * @memberof ProjectWebhookResponseDto
+     */
+    mcpSegmentId?: string;
+    /**
+     * URL HTTP;
      * @type {string}
      * @memberof ProjectWebhookResponseDto
      */
@@ -101,6 +119,7 @@ export interface ProjectWebhookResponseDto {
 export declare const ProjectWebhookResponseDtoKindEnum: {
     readonly Http: "http";
     readonly Hermes: "hermes";
+    readonly McpEvents: "mcp_events";
 };
 export type ProjectWebhookResponseDtoKindEnum = typeof ProjectWebhookResponseDtoKindEnum[keyof typeof ProjectWebhookResponseDtoKindEnum];
 /**
@@ -111,9 +130,9 @@ export declare const ProjectWebhookResponseDtoEventsEnum: {
     readonly MessageAllow: "message_allow";
     readonly MessageNew: "message_new";
     readonly ButtonClicked: "button_clicked";
-    readonly LeadCreated: "lead_created";
-    readonly LeadUnsubscribed: "lead_unsubscribed";
-    readonly LeadBlocked: "lead_blocked";
+    readonly ContactCreated: "contact_created";
+    readonly ContactUnsubscribed: "contact_unsubscribed";
+    readonly ContactBlocked: "contact_blocked";
     readonly SegmentSubscribed: "segment_subscribed";
     readonly SegmentUnsubscribed: "segment_unsubscribed";
     readonly MessageUndelivered: "message_undelivered";

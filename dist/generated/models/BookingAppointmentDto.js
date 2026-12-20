@@ -19,6 +19,7 @@ exports.BookingAppointmentDtoFromJSONTyped = BookingAppointmentDtoFromJSONTyped;
 exports.BookingAppointmentDtoToJSON = BookingAppointmentDtoToJSON;
 exports.BookingAppointmentDtoToJSONTyped = BookingAppointmentDtoToJSONTyped;
 const BookingReminderDto_1 = require("./BookingReminderDto");
+const BookingPriceBreakdownDto_1 = require("./BookingPriceBreakdownDto");
 const BookingSessionDto_1 = require("./BookingSessionDto");
 const BookingSourceType_1 = require("./BookingSourceType");
 const BookingAppointmentStatus_1 = require("./BookingAppointmentStatus");
@@ -36,7 +37,9 @@ function instanceOfBookingAppointmentDto(value) {
         return false;
     if (!('session' in value) || value['session'] === undefined)
         return false;
-    if (!('leadId' in value) || value['leadId'] === undefined)
+    if (!('contactId' in value) || value['contactId'] === undefined)
+        return false;
+    if (!('sourceChannelId' in value) || value['sourceChannelId'] === undefined)
         return false;
     if (!('clientName' in value) || value['clientName'] === undefined)
         return false;
@@ -70,13 +73,15 @@ function BookingAppointmentDtoFromJSONTyped(json, ignoreDiscriminator) {
     return {
         'id': json['id'],
         'revision': json['revision'],
+        'priceBreakdown': json['price_breakdown'] == null ? undefined : (0, BookingPriceBreakdownDto_1.BookingPriceBreakdownDtoFromJSON)(json['price_breakdown']),
         'waitlistAutoPromote': json['waitlist_auto_promote'],
         'waitlistConsentStartsAt': (json['waitlist_consent_starts_at'] == null ? null : new Date(json['waitlist_consent_starts_at'])),
-        'visitId': json['visit_id'] == null ? undefined : json['visit_id'],
-        'visitPosition': json['visit_position'] == null ? undefined : json['visit_position'],
+        'visitId': json['visit_id'],
+        'visitPosition': json['visit_position'],
         'reminder': json['reminder'] == null ? undefined : (0, BookingReminderDto_1.BookingReminderDtoFromJSON)(json['reminder']),
         'session': (0, BookingSessionDto_1.BookingSessionDtoFromJSON)(json['session']),
-        'leadId': json['lead_id'],
+        'contactId': json['contact_id'],
+        'sourceChannelId': json['source_channel_id'],
         'clientName': json['client_name'],
         'clientPhone': json['client_phone'],
         'clientEmail': json['client_email'],
@@ -99,13 +104,15 @@ function BookingAppointmentDtoToJSONTyped(value, ignoreDiscriminator = false) {
     return {
         'id': value['id'],
         'revision': value['revision'],
+        'price_breakdown': (0, BookingPriceBreakdownDto_1.BookingPriceBreakdownDtoToJSON)(value['priceBreakdown']),
         'waitlist_auto_promote': value['waitlistAutoPromote'],
         'waitlist_consent_starts_at': (value['waitlistConsentStartsAt'] == null ? null : value['waitlistConsentStartsAt'].toISOString()),
         'visit_id': value['visitId'],
         'visit_position': value['visitPosition'],
         'reminder': (0, BookingReminderDto_1.BookingReminderDtoToJSON)(value['reminder']),
         'session': (0, BookingSessionDto_1.BookingSessionDtoToJSON)(value['session']),
-        'lead_id': value['leadId'],
+        'contact_id': value['contactId'],
+        'source_channel_id': value['sourceChannelId'],
         'client_name': value['clientName'],
         'client_phone': value['clientPhone'],
         'client_email': value['clientEmail'],

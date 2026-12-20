@@ -567,7 +567,7 @@ export class AgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
+     * , .
      *
      */
     async deleteAgentsDraftRaw(requestParameters: DeleteAgentsDraftRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
@@ -615,7 +615,7 @@ export class AgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
+     * , .
      *
      */
     async deleteAgentsDraft(requestParameters: DeleteAgentsDraftRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
@@ -1483,7 +1483,7 @@ export class AgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * ; . AgentsUser_getDraftInstruction; , . . expected_updated_at : ; , updated_at , 409 . append_if_missing replace_exact; replace_all . : , , markdown AgentInstructionReferences_resolve . replace_exact; . append_if_missing . replace_all . , ; . . , . : , . . ; .
+     * ; . AgentsUser_getDraftInstruction; , . . expected_updated_at : ; , updated_at , 409 . append_if_missing replace_exact; replace_all . : , , markdown AgentInstructionReferences_resolve . ID {{contact_data.id}}, ID {{contact_data.channel_id}}, ID {{contact_data.external_user_id}}. replace_exact; . append_if_missing . replace_all . , ; . . , . : , . . ; .
      * : ,
      */
     async updateAgentsDraftInstructionRaw(requestParameters: UpdateAgentsDraftInstructionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PatchAgentInstructionResponseDto>> {
@@ -1541,7 +1541,7 @@ export class AgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * ; . AgentsUser_getDraftInstruction; , . . expected_updated_at : ; , updated_at , 409 . append_if_missing replace_exact; replace_all . : , , markdown AgentInstructionReferences_resolve . replace_exact; . append_if_missing . replace_all . , ; . . , . : , . . ; .
+     * ; . AgentsUser_getDraftInstruction; , . . expected_updated_at : ; , updated_at , 409 . append_if_missing replace_exact; replace_all . : , , markdown AgentInstructionReferences_resolve . ID {{contact_data.id}}, ID {{contact_data.channel_id}}, ID {{contact_data.external_user_id}}. replace_exact; . append_if_missing . replace_all . , ; . . , . : , . . ; .
      * : ,
      */
     async updateAgentsDraftInstruction(requestParameters: UpdateAgentsDraftInstructionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PatchAgentInstructionResponseDto> {

@@ -20,11 +20,11 @@ import { mapValues } from '../runtime';
  */
 export interface FunnelPlacementDto {
     /**
-     * ID
+     * ID , 24 . channel_id, .
      * @type {string}
      * @memberof FunnelPlacementDto
      */
-    leadId: string;
+    contactId: string;
     /**
      * , ; null,
      * @type {string}
@@ -44,7 +44,7 @@ export interface FunnelPlacementDto {
      */
     expectedRevision: number;
     /**
-     * preview-leads; null, . expected_revision
+     * preview-contacts; null, . expected_revision
      * @type {number}
      * @memberof FunnelPlacementDto
      */
@@ -55,7 +55,7 @@ export interface FunnelPlacementDto {
  * Check if a given object implements the FunnelPlacementDto interface.
  */
 export function instanceOfFunnelPlacementDto(value: object): value is FunnelPlacementDto {
-    if (!('leadId' in value) || value['leadId'] === undefined) return false;
+    if (!('contactId' in value) || value['contactId'] === undefined) return false;
     if (!('expectedStageId' in value) || value['expectedStageId'] === undefined) return false;
     if (!('expectedTransitionId' in value) || value['expectedTransitionId'] === undefined) return false;
     if (!('expectedRevision' in value) || value['expectedRevision'] === undefined) return false;
@@ -72,11 +72,11 @@ export function FunnelPlacementDtoFromJSONTyped(json: any, ignoreDiscriminator: 
     }
     return {
 
-        'leadId': json['lead_id'],
+        'contactId': json['contact_id'],
         'expectedStageId': json['expected_stage_id'],
         'expectedTransitionId': json['expected_transition_id'],
         'expectedRevision': json['expected_revision'],
-        'expectedParticipationRevision': json['expected_participation_revision'] == null ? undefined : json['expected_participation_revision'],
+        'expectedParticipationRevision': json['expected_participation_revision'],
     };
 }
 
@@ -91,7 +91,7 @@ export function FunnelPlacementDtoToJSONTyped(value?: FunnelPlacementDto | null,
 
     return {
 
-        'lead_id': value['leadId'],
+        'contact_id': value['contactId'],
         'expected_stage_id': value['expectedStageId'],
         'expected_transition_id': value['expectedTransitionId'],
         'expected_revision': value['expectedRevision'],

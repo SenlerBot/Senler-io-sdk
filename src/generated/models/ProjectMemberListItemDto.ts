@@ -177,7 +177,7 @@ export function ProjectMemberListItemDtoFromJSONTyped(json: any, ignoreDiscrimin
         'channelsCount': json['channelsCount'],
         'isActive': json['isActive'],
         'createdAt': (new Date(json['createdAt'])),
-        'invitedBy': json['invitedBy'] == null ? undefined : json['invitedBy'],
+        'invitedBy': json['invitedBy'],
     };
 }
 

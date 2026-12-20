@@ -136,7 +136,7 @@ export function KnowledgeTableSheetSessionResponseDtoFromJSONTyped(json: any, ig
 
         'tableId': json['table_id'],
         'projectId': json['project_id'],
-        'appId': json['app_id'] == null ? undefined : json['app_id'],
+        'appId': json['app_id'],
         'tableName': json['table_name'],
         'role': json['role'],
         'canEdit': json['can_edit'],

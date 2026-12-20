@@ -37,7 +37,7 @@ function ResourcePackageImportParamsDtoFromJSONTyped(json, ignoreDiscriminator) 
         'resourcePackageActivate': json['resource_package_activate'] == null ? undefined : json['resource_package_activate'],
         'channelIds': json['channel_ids'] == null ? undefined : json['channel_ids'],
         'resourcePackageId': json['resource_package_id'],
-        'resourcePackageLinkId': json['resource_package_link_id'] == null ? undefined : json['resource_package_link_id'],
+        'resourcePackageLinkId': json['resource_package_link_id'],
         'name': json['name'] == null ? undefined : json['name'],
     };
 }

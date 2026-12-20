@@ -20,7 +20,7 @@ import { mapValues } from '../runtime';
  */
 export interface ImportProjectKnowledgeImageDto {
     /**
-     * HTTP(S) URL , storage_url . url attachment_id. ; PUT .
+     * HTTP(S) URL , storage_url . url attachment_id. PUT .
      * @type {string}
      * @memberof ImportProjectKnowledgeImageDto
      */
@@ -32,7 +32,7 @@ export interface ImportProjectKnowledgeImageDto {
      */
     attachmentId?: string;
     /**
-     * . MIME-, .
+     * . .
      * @type {string}
      * @memberof ImportProjectKnowledgeImageDto
      */
@@ -119,7 +119,7 @@ export function ImportProjectKnowledgeImageDtoFromJSONTyped(json: any, ignoreDis
         'attachmentId': json['attachment_id'] == null ? undefined : json['attachment_id'],
         'fileName': json['file_name'] == null ? undefined : json['file_name'],
         'idempotencyKey': json['idempotency_key'] == null ? undefined : json['idempotency_key'],
-        'folderId': json['folder_id'] == null ? undefined : json['folder_id'],
+        'folderId': json['folder_id'],
         'title': json['title'] == null ? undefined : json['title'],
         'locale': json['locale'] == null ? undefined : json['locale'],
         'imageRecognitionMode': json['image_recognition_mode'] == null ? undefined : json['image_recognition_mode'],

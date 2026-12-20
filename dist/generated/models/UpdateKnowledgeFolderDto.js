@@ -32,7 +32,7 @@ function UpdateKnowledgeFolderDtoFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'parentFolderId': json['parent_folder_id'] == null ? undefined : json['parent_folder_id'],
+        'parentFolderId': json['parent_folder_id'],
         'name': json['name'] == null ? undefined : json['name'],
         'isActive': json['is_active'] == null ? undefined : json['is_active'],
     };

@@ -67,107 +67,109 @@ export interface SpacesRefreshRequest {
     id: string;
     acceptLanguage?: SpacesRefreshAcceptLanguageEnum;
 }
-export interface SpacesUpdateProjectOperatorRequest {
-    id: string;
-    updateSpaceProjectOperatorDto: UpdateSpaceProjectOperatorDto;
-    acceptLanguage?: SpacesUpdateProjectOperatorAcceptLanguageEnum;
-}
 export interface TreeRefreshRequest {
     createChannelsTreeRefreshProcessDto: CreateChannelsTreeRefreshProcessDto;
     acceptLanguage?: TreeRefreshAcceptLanguageEnum;
+}
+export interface UpdateProjectOperatorRequest {
+    id: string;
+    updateSpaceProjectOperatorDto: UpdateSpaceProjectOperatorDto;
+    acceptLanguage?: UpdateProjectOperatorAcceptLanguageEnum;
 }
 /**
  *
  */
 export declare class SpacesApi extends runtime.BaseAPI {
     /**
-     * refresh metadata spaces .
-     * refresh spaces
+     * , . . ID .
+     *
      */
     channelRefreshRaw(requestParameters: ChannelRefreshRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>>;
     /**
-     * refresh metadata spaces .
-     * refresh spaces
+     * , . . ID .
+     *
      */
     channelRefresh(requestParameters: ChannelRefreshRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto>;
     /**
-     * : .
-     * spaces
+     * channel_id channel_type . , (count).
+     *
      */
     getSectionsRaw(requestParameters: GetSectionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ChannelSpaceSectionsResponseDto>>;
     /**
-     * : .
-     * spaces
+     * channel_id channel_type . , (count).
+     *
      */
     getSections(requestParameters: GetSectionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ChannelSpaceSectionsResponseDto>;
     /**
+     * Telegram- .
      * Telegram-
      */
     getTelegramPostLinkChannelRaw(requestParameters: GetTelegramPostLinkChannelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CheckTelegramPostChannelResponseDto>>;
     /**
+     * Telegram- .
      * Telegram-
      */
     getTelegramPostLinkChannel(requestParameters: GetTelegramPostLinkChannelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CheckTelegramPostChannelResponseDto>;
     /**
-     * spaces cursor- . query channel_id. parent_space_id spaces . q tree- prunes , ancestors drill-down.
-     * spaces
+     * . channel_id . , parent_space_id. q, next_cursor cursor.
+     *
      */
     getTreeNodesRaw(requestParameters: GetTreeNodesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SpacesTreeNodesResponseDto>>;
     /**
-     * spaces cursor- . query channel_id. parent_space_id spaces . q tree- prunes , ancestors drill-down.
-     * spaces
+     * . channel_id . , parent_space_id. q, next_cursor cursor.
+     *
      */
     getTreeNodes(requestParameters: GetTreeNodesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SpacesTreeNodesResponseDto>;
     /**
-     * cursor-. . q tree- ancestors .
-     * spaces
+     * . spaces_count . q . next_cursor cursor.
+     *
      */
     getTreeRootRaw(requestParameters: GetTreeRootRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SpacesTreeRootResponseDto>>;
     /**
-     * cursor-. . q tree- ancestors .
-     * spaces
+     * . spaces_count . q . next_cursor cursor.
+     *
      */
     getTreeRoot(requestParameters: GetTreeRootRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SpacesTreeRootResponseDto>;
     /**
-     * space , breadcrumb ancestors .
-     * space
+     * ID. . channel , , ancestors .
+     * ID
      */
     spacesGetByIdRaw(requestParameters: SpacesGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SpaceDetailsResponseDto>>;
     /**
-     * space , breadcrumb ancestors .
-     * space
+     * ID. . channel , , ancestors .
+     * ID
      */
     spacesGetById(requestParameters: SpacesGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SpaceDetailsResponseDto>;
     /**
-     * metadata space , process.
-     * metadata space
+     * , VK, space. refreshed , . skipped reason.
+     *
      */
     spacesRefreshRaw(requestParameters: SpacesRefreshRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RefreshSpaceResponseDto>>;
     /**
-     * metadata space , process.
-     * metadata space
+     * , VK, space. refreshed , . skipped reason.
+     *
      */
     spacesRefresh(requestParameters: SpacesRefreshRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<RefreshSpaceResponseDto>;
     /**
-     * , .
+     * , . , . ID .
      *
-     */
-    spacesUpdateProjectOperatorRaw(requestParameters: SpacesUpdateProjectOperatorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SpaceDetailsResponseDto>>;
-    /**
-     * , .
-     *
-     */
-    spacesUpdateProjectOperator(requestParameters: SpacesUpdateProjectOperatorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SpaceDetailsResponseDto>;
-    /**
-     * root spaces. , GET /api/spaces/tree/root.
-     * refresh spaces
      */
     treeRefreshRaw(requestParameters: TreeRefreshRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>>;
     /**
-     * root spaces. , GET /api/spaces/tree/root.
-     * refresh spaces
+     * , . , . ID .
+     *
      */
     treeRefresh(requestParameters: TreeRefreshRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto>;
+    /**
+     * , .
+     *
+     */
+    updateProjectOperatorRaw(requestParameters: UpdateProjectOperatorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SpaceDetailsResponseDto>>;
+    /**
+     * , .
+     *
+     */
+    updateProjectOperator(requestParameters: UpdateProjectOperatorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SpaceDetailsResponseDto>;
 }
 /**
  * @export
@@ -297,16 +299,16 @@ export type SpacesRefreshAcceptLanguageEnum = typeof SpacesRefreshAcceptLanguage
 /**
  * @export
  */
-export declare const SpacesUpdateProjectOperatorAcceptLanguageEnum: {
-    readonly Ru: "ru";
-    readonly En: "en";
-};
-export type SpacesUpdateProjectOperatorAcceptLanguageEnum = typeof SpacesUpdateProjectOperatorAcceptLanguageEnum[keyof typeof SpacesUpdateProjectOperatorAcceptLanguageEnum];
-/**
- * @export
- */
 export declare const TreeRefreshAcceptLanguageEnum: {
     readonly Ru: "ru";
     readonly En: "en";
 };
 export type TreeRefreshAcceptLanguageEnum = typeof TreeRefreshAcceptLanguageEnum[keyof typeof TreeRefreshAcceptLanguageEnum];
+/**
+ * @export
+ */
+export declare const UpdateProjectOperatorAcceptLanguageEnum: {
+    readonly Ru: "ru";
+    readonly En: "en";
+};
+export type UpdateProjectOperatorAcceptLanguageEnum = typeof UpdateProjectOperatorAcceptLanguageEnum[keyof typeof UpdateProjectOperatorAcceptLanguageEnum];

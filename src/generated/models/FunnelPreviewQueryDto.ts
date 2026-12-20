@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { LeadsFilterDto } from './LeadsFilterDto';
+import type { ContactsFilterDto } from './ContactsFilterDto';
 import {
-    LeadsFilterDtoFromJSON,
-    LeadsFilterDtoFromJSONTyped,
-    LeadsFilterDtoToJSON,
-    LeadsFilterDtoToJSONTyped,
-} from './LeadsFilterDto';
+    ContactsFilterDtoFromJSON,
+    ContactsFilterDtoFromJSONTyped,
+    ContactsFilterDtoToJSON,
+    ContactsFilterDtoToJSONTyped,
+} from './ContactsFilterDto';
 
 /**
  * FunnelPreviewQueryDto.
@@ -41,10 +41,10 @@ export interface FunnelPreviewQueryDto {
     stageId: string | null;
     /**
      *
-     * @type {LeadsFilterDto}
+     * @type {ContactsFilterDto}
      * @memberof FunnelPreviewQueryDto
      */
-    filters: LeadsFilterDto;
+    filters: ContactsFilterDto;
 }
 
 /**
@@ -68,7 +68,7 @@ export function FunnelPreviewQueryDtoFromJSONTyped(json: any, ignoreDiscriminato
 
         'includeCurrentStage': json['include_current_stage'] == null ? undefined : json['include_current_stage'],
         'stageId': json['stage_id'],
-        'filters': LeadsFilterDtoFromJSON(json['filters']),
+        'filters': ContactsFilterDtoFromJSON(json['filters']),
     };
 }
 
@@ -85,6 +85,6 @@ export function FunnelPreviewQueryDtoToJSONTyped(value?: FunnelPreviewQueryDto |
 
         'include_current_stage': value['includeCurrentStage'],
         'stage_id': value['stageId'],
-        'filters': LeadsFilterDtoToJSON(value['filters']),
+        'filters': ContactsFilterDtoToJSON(value['filters']),
     };
 }

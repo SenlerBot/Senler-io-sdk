@@ -82,13 +82,13 @@ export interface DialogDto {
      * @type {string}
      * @memberof DialogDto
      */
-    leadResponseStatus: DialogDtoLeadResponseStatusEnum;
+    contactResponseStatus: DialogDtoContactResponseStatusEnum;
     /**
      *
      * @type {Date}
      * @memberof DialogDto
      */
-    leadWaitingSince?: Date;
+    contactWaitingSince?: Date;
     /**
      *
      * @type {string}
@@ -220,7 +220,7 @@ export interface DialogDto {
      * @type {Date}
      * @memberof DialogDto
      */
-    lastLeadMessageAt?: Date;
+    lastContactMessageAt?: Date;
     /**
      *
      * @type {Date}
@@ -334,13 +334,13 @@ export interface DialogDto {
      * @type {number}
      * @memberof DialogDto
      */
-    leadUnreadCount: number;
+    contactUnreadCount: number;
     /**
-     * ID primary lead,
+     * ID . channel_id.
      * @type {string}
      * @memberof DialogDto
      */
-    primaryLeadId?: string;
+    primaryContactId?: string;
     /**
      *
      * @type {DialogDisplayInfoDto}
@@ -353,6 +353,12 @@ export interface DialogDto {
      * @memberof DialogDto
      */
     streamviBroadcast?: StreamViBroadcastDto;
+    /**
+     * MAX. , .
+     * @type {boolean}
+     * @memberof DialogDto
+     */
+    maxBotCanReadMessages?: boolean;
     /**
      * AI-
      * @type {string}
@@ -446,12 +452,12 @@ export type DialogDtoOperatorResponseStatusEnum = typeof DialogDtoOperatorRespon
 /**
  * @export
  */
-export declare const DialogDtoLeadResponseStatusEnum: {
+export declare const DialogDtoContactResponseStatusEnum: {
     readonly Answered: "answered";
     readonly Unanswered: "unanswered";
     readonly NotApplicable: "not_applicable";
 };
-export type DialogDtoLeadResponseStatusEnum = typeof DialogDtoLeadResponseStatusEnum[keyof typeof DialogDtoLeadResponseStatusEnum];
+export type DialogDtoContactResponseStatusEnum = typeof DialogDtoContactResponseStatusEnum[keyof typeof DialogDtoContactResponseStatusEnum];
 /**
  * @export
  */

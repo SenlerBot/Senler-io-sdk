@@ -69,13 +69,13 @@ function UpsertExternalUserMcpCredentialDtoFromJSONTyped(json, ignoreDiscriminat
         'channelId': json['channel_id'],
         'externalUserId': json['external_user_id'],
         'mcpServerId': json['mcp_server_id'],
-        'leadId': json['lead_id'] == null ? undefined : json['lead_id'],
+        'contactId': json['contact_id'] == null ? undefined : json['contact_id'],
         'credentialType': json['credential_type'],
         'secretPayload': json['secret_payload'],
         'sourceSessionId': json['source_session_id'] == null ? undefined : json['source_session_id'],
         'authMethod': json['auth_method'],
         'expiresAt': json['expires_at'] == null ? undefined : json['expires_at'],
-        'connectedIdentity': json['connected_identity'] == null ? undefined : (0, McpCredentialConnectedIdentityDto_1.McpCredentialConnectedIdentityDtoFromJSON)(json['connected_identity']),
+        'connectedIdentity': json['connected_identity'] == null ? json['connected_identity'] : (0, McpCredentialConnectedIdentityDto_1.McpCredentialConnectedIdentityDtoFromJSON)(json['connected_identity']),
     };
 }
 function UpsertExternalUserMcpCredentialDtoToJSON(json) {
@@ -90,7 +90,7 @@ function UpsertExternalUserMcpCredentialDtoToJSONTyped(value, ignoreDiscriminato
         'channel_id': value['channelId'],
         'external_user_id': value['externalUserId'],
         'mcp_server_id': value['mcpServerId'],
-        'lead_id': value['leadId'],
+        'contact_id': value['contactId'],
         'credential_type': value['credentialType'],
         'secret_payload': value['secretPayload'],
         'source_session_id': value['sourceSessionId'],

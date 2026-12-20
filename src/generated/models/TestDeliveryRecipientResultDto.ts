@@ -20,11 +20,17 @@ import { mapValues } from '../runtime';
  */
 export interface TestDeliveryRecipientResultDto {
     /**
-     * ID ,
+     * ID
      * @type {string}
      * @memberof TestDeliveryRecipientResultDto
      */
-    recipientLeadId: string;
+    contactId: string;
+    /**
+     * UUID
+     * @type {string}
+     * @memberof TestDeliveryRecipientResultDto
+     */
+    channelId: string;
     /**
      * ID
      * @type {string}
@@ -43,7 +49,8 @@ export interface TestDeliveryRecipientResultDto {
  * Check if a given object implements the TestDeliveryRecipientResultDto interface.
  */
 export function instanceOfTestDeliveryRecipientResultDto(value: object): value is TestDeliveryRecipientResultDto {
-    if (!('recipientLeadId' in value) || value['recipientLeadId'] === undefined) return false;
+    if (!('contactId' in value) || value['contactId'] === undefined) return false;
+    if (!('channelId' in value) || value['channelId'] === undefined) return false;
     if (!('dialogId' in value) || value['dialogId'] === undefined) return false;
     if (!('eventId' in value) || value['eventId'] === undefined) return false;
     return true;
@@ -59,7 +66,8 @@ export function TestDeliveryRecipientResultDtoFromJSONTyped(json: any, ignoreDis
     }
     return {
 
-        'recipientLeadId': json['recipient_lead_id'],
+        'contactId': json['contact_id'],
+        'channelId': json['channel_id'],
         'dialogId': json['dialog_id'],
         'eventId': json['event_id'],
     };
@@ -76,7 +84,8 @@ export function TestDeliveryRecipientResultDtoToJSONTyped(value?: TestDeliveryRe
 
     return {
 
-        'recipient_lead_id': value['recipientLeadId'],
+        'contact_id': value['contactId'],
+        'channel_id': value['channelId'],
         'dialog_id': value['dialogId'],
         'event_id': value['eventId'],
     };

@@ -26,7 +26,7 @@ export interface StatisticsNullableProjectMoneyMetricDeltaDto {
      */
     value: number | null;
     /**
-     * ; null, , (/); : 1.25 = 125
+     * . null, (/); : 1.25 = 125
      * @type {number}
      * @memberof StatisticsNullableProjectMoneyMetricDeltaDto
      */

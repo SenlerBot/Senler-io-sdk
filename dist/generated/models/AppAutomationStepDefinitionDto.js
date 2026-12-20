@@ -121,7 +121,7 @@ function AppAutomationStepDefinitionDtoFromJSONTyped(json, ignoreDiscriminator) 
         'configurable': json['configurable'],
         'configurationPresentation': json['configuration_presentation'],
         'iconPreset': json['icon_preset'],
-        'iconAssetKey': json['icon_asset_key'] == null ? undefined : json['icon_asset_key'],
+        'iconAssetKey': json['icon_asset_key'],
     };
 }
 function AppAutomationStepDefinitionDtoToJSON(json) {

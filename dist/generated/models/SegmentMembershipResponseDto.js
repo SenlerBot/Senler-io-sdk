@@ -38,11 +38,11 @@ function SegmentMembershipResponseDtoFromJSONTyped(json, ignoreDiscriminator) {
     return {
         'segmentId': json['segment_id'],
         'isMember': json['is_member'],
-        'subscribedAt': json['subscribed_at'] == null ? undefined : (new Date(json['subscribed_at'])),
-        'unsubscribedAt': json['unsubscribed_at'] == null ? undefined : (new Date(json['unsubscribed_at'])),
-        'source': json['source'] == null ? undefined : json['source'],
-        'sourceChannelId': json['source_channel_id'] == null ? undefined : json['source_channel_id'],
-        'sourcePayload': json['source_payload'] == null ? undefined : json['source_payload'],
+        'subscribedAt': json['subscribed_at'] == null ? json['subscribed_at'] : (new Date(json['subscribed_at'])),
+        'unsubscribedAt': json['unsubscribed_at'] == null ? json['unsubscribed_at'] : (new Date(json['unsubscribed_at'])),
+        'source': json['source'],
+        'sourceChannelId': json['source_channel_id'],
+        'sourcePayload': json['source_payload'],
     };
 }
 function SegmentMembershipResponseDtoToJSON(json) {
@@ -55,8 +55,8 @@ function SegmentMembershipResponseDtoToJSONTyped(value, ignoreDiscriminator = fa
     return {
         'segment_id': value['segmentId'],
         'is_member': value['isMember'],
-        'subscribed_at': value['subscribedAt'] == null ? undefined : (value['subscribedAt'].toISOString()),
-        'unsubscribed_at': value['unsubscribedAt'] == null ? undefined : (value['unsubscribedAt'].toISOString()),
+        'subscribed_at': value['subscribedAt'] == null ? value['subscribedAt'] : (value['subscribedAt'].toISOString()),
+        'unsubscribed_at': value['unsubscribedAt'] == null ? value['unsubscribedAt'] : (value['unsubscribedAt'].toISOString()),
         'source': value['source'],
         'source_channel_id': value['sourceChannelId'],
         'source_payload': value['sourcePayload'],

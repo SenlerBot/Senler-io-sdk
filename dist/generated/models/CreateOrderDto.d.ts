@@ -46,7 +46,7 @@ export interface CreateOrderDto {
      */
     useBalance?: boolean;
     /**
-     * ID ( billing_invoice)
+     * UUID . order_type = billing_invoice. .
      * @type {string}
      * @memberof CreateOrderDto
      */

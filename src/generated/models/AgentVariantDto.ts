@@ -116,7 +116,7 @@ export function AgentVariantDtoFromJSONTyped(json: any, ignoreDiscriminator: boo
         'instruction': json['instruction'],
         'agentType': json['agent_type'] == null ? undefined : json['agent_type'],
         'variantIndex': json['variant_index'] == null ? undefined : json['variant_index'],
-        'selectedModelId': json['selected_model_id'] == null ? undefined : json['selected_model_id'],
+        'selectedModelId': json['selected_model_id'],
         'meta': json['meta'] == null ? undefined : json['meta'],
         'aiConfidenceScore': json['ai_confidence_score'] == null ? undefined : json['ai_confidence_score'],
         'aiReasoning': json['ai_reasoning'] == null ? undefined : json['ai_reasoning'],

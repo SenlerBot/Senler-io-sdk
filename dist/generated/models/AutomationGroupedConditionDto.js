@@ -32,6 +32,7 @@ exports.AutomationGroupedConditionDtoTypeEnum = {
     ConditionAgent: 'condition.agent',
     ConditionOperatorAssignment: 'condition.operator_assignment',
     ConditionChannelType: 'condition.channel_type',
+    ConditionContactChannelState: 'condition.contact_channel_state',
     ConditionTableRow: 'condition.table_row'
 };
 /**

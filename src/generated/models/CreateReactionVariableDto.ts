@@ -74,7 +74,7 @@ export function CreateReactionVariableDtoFromJSONTyped(json: any, ignoreDiscrimi
         'name': json['name'],
         'description': json['description'] == null ? undefined : json['description'],
         'agentInstruction': json['agent_instruction'] == null ? undefined : json['agent_instruction'],
-        'value': json['value'] == null ? undefined : ReactionValueDtoFromJSON(json['value']),
+        'value': json['value'] == null ? json['value'] : ReactionValueDtoFromJSON(json['value']),
     };
 }
 

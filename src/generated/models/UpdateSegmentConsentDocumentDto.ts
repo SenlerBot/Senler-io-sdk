@@ -63,9 +63,9 @@ export function UpdateSegmentConsentDocumentDtoFromJSONTyped(json: any, ignoreDi
     return {
 
         'name': json['name'] == null ? undefined : json['name'],
-        'description': json['description'] == null ? undefined : json['description'],
-        'fileUrl': json['file_url'] == null ? undefined : json['file_url'],
-        'content': json['content'] == null ? undefined : json['content'],
+        'description': json['description'],
+        'fileUrl': json['file_url'],
+        'content': json['content'],
     };
 }
 

@@ -26,7 +26,7 @@ export interface StatisticsNullableCreditsMetricDeltaDto {
      */
     value: number | null;
     /**
-     * ; null, , ; 1 = 10000 ; : 12.5 = 125000
+     * . null, ; 1 = 10000 ; : 12.5 = 125000
      * @type {number}
      * @memberof StatisticsNullableCreditsMetricDeltaDto
      */

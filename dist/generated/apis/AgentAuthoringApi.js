@@ -399,7 +399,7 @@ class AgentAuthoringApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * .
+     * . .
      *
      */
     async updateDraftContextRaw(requestParameters, initOverrides) {
@@ -440,7 +440,7 @@ class AgentAuthoringApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AgentDraftSettingsResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * .
+     * . .
      *
      */
     async updateDraftContext(requestParameters, initOverrides) {
@@ -1206,7 +1206,7 @@ exports.GetInstructionReferenceResourceTypeEnum = {
     KnowledgeFolder: 'knowledge_folder',
     KnowledgeTable: 'knowledge_table',
     ProjectVariable: 'project_variable',
-    LeadVariable: 'lead_variable',
+    ContactVariable: 'contact_variable',
     DialogVariable: 'dialog_variable',
     Segment: 'segment',
     FunnelStage: 'funnel_stage',

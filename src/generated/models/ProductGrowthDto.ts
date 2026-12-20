@@ -67,7 +67,7 @@ export const ProductGrowthDtoEntityTypeEnum = {
     Landing: 'landing',
     Segment: 'segment',
     Funnel: 'funnel',
-    Lead: 'lead',
+    Contact: 'contact',
     Dialog: 'dialog',
     KnowledgeFile: 'knowledge_file',
     Plugin: 'plugin',

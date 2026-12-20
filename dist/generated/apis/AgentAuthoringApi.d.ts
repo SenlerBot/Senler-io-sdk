@@ -200,12 +200,12 @@ export declare class AgentAuthoringApi extends runtime.BaseAPI {
      */
     updateDraftCapabilities(requestParameters: UpdateDraftCapabilitiesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDraftSettingsResponseDto>;
     /**
-     * .
+     * . .
      *
      */
     updateDraftContextRaw(requestParameters: UpdateDraftContextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentDraftSettingsResponseDto>>;
     /**
-     * .
+     * . .
      *
      */
     updateDraftContext(requestParameters: UpdateDraftContextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDraftSettingsResponseDto>;
@@ -392,7 +392,7 @@ export declare const GetInstructionReferenceResourceTypeEnum: {
     readonly KnowledgeFolder: "knowledge_folder";
     readonly KnowledgeTable: "knowledge_table";
     readonly ProjectVariable: "project_variable";
-    readonly LeadVariable: "lead_variable";
+    readonly ContactVariable: "contact_variable";
     readonly DialogVariable: "dialog_variable";
     readonly Segment: "segment";
     readonly FunnelStage: "funnel_stage";

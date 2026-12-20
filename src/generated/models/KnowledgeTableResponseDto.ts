@@ -156,7 +156,7 @@ export function KnowledgeTableResponseDtoFromJSONTyped(json: any, ignoreDiscrimi
     return {
 
         'id': json['id'],
-        'projectId': json['project_id'] == null ? undefined : json['project_id'],
+        'projectId': json['project_id'],
         'ownerType': json['owner_type'],
         'ownerId': json['owner_id'],
         'appId': json['app_id'],

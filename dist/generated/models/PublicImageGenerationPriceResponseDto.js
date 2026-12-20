@@ -45,7 +45,8 @@ exports.PublicImageGenerationPriceResponseDtoResolutionTierEnum = {
     _05k: '0.5k',
     _1k: '1k',
     _2k: '2k',
-    _4k: '4k'
+    _4k: '4k',
+    _8k: '8k'
 };
 /**
  * Check if a given object implements the PublicImageGenerationPriceResponseDto interface.

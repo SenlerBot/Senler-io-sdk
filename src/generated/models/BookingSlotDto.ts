@@ -13,12 +13,32 @@
  */
 
 import { mapValues } from '../runtime';
+import type { BookingSlotPriceDto } from './BookingSlotPriceDto';
+import {
+    BookingSlotPriceDtoFromJSON,
+    BookingSlotPriceDtoFromJSONTyped,
+    BookingSlotPriceDtoToJSON,
+    BookingSlotPriceDtoToJSONTyped,
+} from './BookingSlotPriceDto';
+
 /**
  * BookingSlotDto.
  * @export
  * @interface BookingSlotDto
  */
 export interface BookingSlotDto {
+    /**
+     * . , .
+     * @type {Array<BookingSlotPriceDto>}
+     * @memberof BookingSlotDto
+     */
+    visitPrices?: Array<BookingSlotPriceDto>;
+    /**
+     *
+     * @type {Array<string>}
+     * @memberof BookingSlotDto
+     */
+    specialistIds?: Array<string>;
     /**
      * ID
      * @type {string}
@@ -59,6 +79,8 @@ export function BookingSlotDtoFromJSONTyped(json: any, ignoreDiscriminator: bool
     }
     return {
 
+        'visitPrices': json['visit_prices'] == null ? undefined : ((json['visit_prices'] as Array<any>).map(BookingSlotPriceDtoFromJSON)),
+        'specialistIds': json['specialist_ids'] == null ? undefined : json['specialist_ids'],
         'specialistId': json['specialist_id'],
         'startsAt': (new Date(json['starts_at'])),
         'endsAt': (new Date(json['ends_at'])),
@@ -76,6 +98,8 @@ export function BookingSlotDtoToJSONTyped(value?: BookingSlotDto | null, ignoreD
 
     return {
 
+        'visit_prices': value['visitPrices'] == null ? undefined : ((value['visitPrices'] as Array<any>).map(BookingSlotPriceDtoToJSON)),
+        'specialist_ids': value['specialistIds'],
         'specialist_id': value['specialistId'],
         'starts_at': ((value['startsAt']).toISOString()),
         'ends_at': ((value['endsAt']).toISOString()),

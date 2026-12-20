@@ -53,7 +53,7 @@ function AppVersionStepVariableResponseDtoFromJSONTyped(json, ignoreDiscriminato
         'label': (0, LocalizedTextDto_1.LocalizedTextDtoFromJSON)(json['label']),
         'description': json['description'] == null ? undefined : (0, LocalizedTextDto_1.LocalizedTextDtoFromJSON)(json['description']),
         'isRequired': json['is_required'],
-        'exampleValue': json['example_value'] == null ? undefined : json['example_value'],
+        'exampleValue': json['example_value'],
     };
 }
 function AppVersionStepVariableResponseDtoToJSON(json) {

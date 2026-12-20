@@ -87,7 +87,7 @@ export function StatisticsSegmentMembershipBreakdownDtoFromJSONTyped(json: any, 
     return {
 
         'segmentId': json['segment_id'],
-        'segmentName': json['segment_name'] == null ? undefined : json['segment_name'],
+        'segmentName': json['segment_name'],
         'agentId': json['agent_id'],
         'deletedAt': (json['deleted_at'] == null ? null : new Date(json['deleted_at'])),
         'subscriptions': json['subscriptions'],

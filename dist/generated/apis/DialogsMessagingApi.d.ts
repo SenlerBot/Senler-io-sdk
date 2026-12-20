@@ -46,12 +46,12 @@ export declare class DialogsMessagingApi extends runtime.BaseAPI {
      */
     buttonClick(requestParameters: ButtonClickRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ButtonClickResponseDto>;
     /**
-     * .
+     * content. . user_id .
      *
      */
     interveneRaw(requestParameters: InterveneRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogChatEventDto>>;
     /**
-     * .
+     * content. . user_id .
      *
      */
     intervene(requestParameters: InterveneRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogChatEventDto>;

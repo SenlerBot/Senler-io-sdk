@@ -20,18 +20,17 @@ import { mapValues } from '../runtime';
  */
 export interface ReplyTargetWidgetDataDto {
     /**
-     * ID widget-,
+     * ID
      * @type {string}
      * @memberof ReplyTargetWidgetDataDto
      */
-    leadId: string;
+    contactId?: string;
 }
 
 /**
  * Check if a given object implements the ReplyTargetWidgetDataDto interface.
  */
 export function instanceOfReplyTargetWidgetDataDto(value: object): value is ReplyTargetWidgetDataDto {
-    if (!('leadId' in value) || value['leadId'] === undefined) return false;
     return true;
 }
 
@@ -45,7 +44,7 @@ export function ReplyTargetWidgetDataDtoFromJSONTyped(json: any, ignoreDiscrimin
     }
     return {
 
-        'leadId': json['lead_id'],
+        'contactId': json['contact_id'] == null ? undefined : json['contact_id'],
     };
 }
 
@@ -60,6 +59,6 @@ export function ReplyTargetWidgetDataDtoToJSONTyped(value?: ReplyTargetWidgetDat
 
     return {
 
-        'lead_id': value['leadId'],
+        'contact_id': value['contactId'],
     };
 }

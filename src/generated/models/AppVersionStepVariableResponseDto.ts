@@ -101,7 +101,7 @@ export function AppVersionStepVariableResponseDtoFromJSONTyped(json: any, ignore
         'label': LocalizedTextDtoFromJSON(json['label']),
         'description': json['description'] == null ? undefined : LocalizedTextDtoFromJSON(json['description']),
         'isRequired': json['is_required'],
-        'exampleValue': json['example_value'] == null ? undefined : json['example_value'],
+        'exampleValue': json['example_value'],
     };
 }
 

@@ -54,7 +54,7 @@ export declare const ProductGrowthDtoEntityTypeEnum: {
     readonly Landing: "landing";
     readonly Segment: "segment";
     readonly Funnel: "funnel";
-    readonly Lead: "lead";
+    readonly Contact: "contact";
     readonly Dialog: "dialog";
     readonly KnowledgeFile: "knowledge_file";
     readonly Plugin: "plugin";

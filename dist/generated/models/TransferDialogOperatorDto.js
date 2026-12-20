@@ -32,8 +32,8 @@ function TransferDialogOperatorDtoFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'groupId': json['group_id'] == null ? undefined : json['group_id'],
-        'userId': json['user_id'] == null ? undefined : json['user_id'],
+        'groupId': json['group_id'],
+        'userId': json['user_id'],
     };
 }
 function TransferDialogOperatorDtoToJSON(json) {

@@ -65,11 +65,11 @@ function ExternalUserMcpCredentialStatusDtoFromJSONTyped(json, ignoreDiscriminat
         'mcpServerId': json['mcp_server_id'],
         'hasCredential': json['has_credential'],
         'authMethod': json['auth_method'] == null ? undefined : json['auth_method'],
-        'expiresAt': json['expires_at'] == null ? undefined : (new Date(json['expires_at'])),
-        'validationStatus': json['validation_status'] == null ? undefined : json['validation_status'],
-        'validationError': json['validation_error'] == null ? undefined : json['validation_error'],
-        'validatedAt': json['validated_at'] == null ? undefined : (new Date(json['validated_at'])),
-        'connectedIdentity': json['connected_identity'] == null ? undefined : (0, McpCredentialConnectedIdentityDto_1.McpCredentialConnectedIdentityDtoFromJSON)(json['connected_identity']),
+        'expiresAt': json['expires_at'] == null ? json['expires_at'] : (new Date(json['expires_at'])),
+        'validationStatus': json['validation_status'],
+        'validationError': json['validation_error'],
+        'validatedAt': json['validated_at'] == null ? json['validated_at'] : (new Date(json['validated_at'])),
+        'connectedIdentity': json['connected_identity'] == null ? json['connected_identity'] : (0, McpCredentialConnectedIdentityDto_1.McpCredentialConnectedIdentityDtoFromJSON)(json['connected_identity']),
     };
 }
 function ExternalUserMcpCredentialStatusDtoToJSON(json) {
@@ -86,10 +86,10 @@ function ExternalUserMcpCredentialStatusDtoToJSONTyped(value, ignoreDiscriminato
         'mcp_server_id': value['mcpServerId'],
         'has_credential': value['hasCredential'],
         'auth_method': value['authMethod'],
-        'expires_at': value['expiresAt'] == null ? undefined : (value['expiresAt'].toISOString()),
+        'expires_at': value['expiresAt'] == null ? value['expiresAt'] : (value['expiresAt'].toISOString()),
         'validation_status': value['validationStatus'],
         'validation_error': value['validationError'],
-        'validated_at': value['validatedAt'] == null ? undefined : (value['validatedAt'].toISOString()),
+        'validated_at': value['validatedAt'] == null ? value['validatedAt'] : (value['validatedAt'].toISOString()),
         'connected_identity': (0, McpCredentialConnectedIdentityDto_1.McpCredentialConnectedIdentityDtoToJSON)(value['connectedIdentity']),
     };
 }

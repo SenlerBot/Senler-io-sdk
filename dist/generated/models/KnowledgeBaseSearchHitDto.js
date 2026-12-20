@@ -56,12 +56,12 @@ function KnowledgeBaseSearchHitDtoFromJSONTyped(json, ignoreDiscriminator) {
         'title': json['title'],
         'isActive': json['is_active'],
         'updatedAt': (new Date(json['updated_at'])),
-        'snippet': json['snippet'] == null ? undefined : json['snippet'],
-        'score': json['score'] == null ? undefined : json['score'],
+        'snippet': json['snippet'],
+        'score': json['score'],
         'matchedFields': json['matched_fields'] == null ? undefined : json['matched_fields'],
-        'appId': json['app_id'] == null ? undefined : json['app_id'],
-        'documentationLocale': json['documentation_locale'] == null ? undefined : json['documentation_locale'],
-        'documentationPageId': json['documentation_page_id'] == null ? undefined : json['documentation_page_id'],
+        'appId': json['app_id'],
+        'documentationLocale': json['documentation_locale'],
+        'documentationPageId': json['documentation_page_id'],
     };
 }
 function KnowledgeBaseSearchHitDtoToJSON(json) {

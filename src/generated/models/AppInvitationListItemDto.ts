@@ -159,7 +159,7 @@ export function AppInvitationListItemDtoFromJSONTyped(json: any, ignoreDiscrimin
         'resolvedAt': json['resolved_at'] == null ? undefined : json['resolved_at'],
         'invitedBy': AppMemberUserDtoFromJSON(json['invited_by']),
         'invitedUser': json['invited_user'] == null ? undefined : AppMemberUserDtoFromJSON(json['invited_user']),
-        'resendAvailableAt': json['resend_available_at'] == null ? undefined : json['resend_available_at'],
+        'resendAvailableAt': json['resend_available_at'],
     };
 }
 

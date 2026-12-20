@@ -45,7 +45,7 @@ function MetricsLogEvaluationDtoFromJSONTyped(json, ignoreDiscriminator) {
     }
     return {
         'status': json['status'],
-        'deviationFromNorm': json['deviation_from_norm'] == null ? undefined : json['deviation_from_norm'],
+        'deviationFromNorm': json['deviation_from_norm'],
     };
 }
 function MetricsLogEvaluationDtoToJSON(json) {

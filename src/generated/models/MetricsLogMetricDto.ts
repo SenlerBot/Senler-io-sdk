@@ -130,8 +130,8 @@ export function MetricsLogMetricDtoFromJSONTyped(json: any, ignoreDiscriminator:
         'name': json['name'],
         'valueType': json['value_type'],
         'metricType': json['metric_type'],
-        'direction': json['direction'] == null ? undefined : json['direction'],
-        'norm': json['norm'] == null ? undefined : json['norm'],
+        'direction': json['direction'],
+        'norm': json['norm'],
         'isAnalyzable': json['is_analyzable'],
     };
 }

@@ -45,7 +45,7 @@ function WidgetEventStatusSendingDtoFromJSONTyped(json, ignoreDiscriminator) {
     }
     return {
         'status': json['status'] == null ? undefined : json['status'],
-        'errorUserMessage': json['error_user_message'] == null ? undefined : (0, WidgetEventStatusSendingDtoErrorUserMessage_1.WidgetEventStatusSendingDtoErrorUserMessageFromJSON)(json['error_user_message']),
+        'errorUserMessage': json['error_user_message'] == null ? json['error_user_message'] : (0, WidgetEventStatusSendingDtoErrorUserMessage_1.WidgetEventStatusSendingDtoErrorUserMessageFromJSON)(json['error_user_message']),
     };
 }
 function WidgetEventStatusSendingDtoToJSON(json) {

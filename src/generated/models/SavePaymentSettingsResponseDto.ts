@@ -75,7 +75,7 @@ export function SavePaymentSettingsResponseDtoFromJSONTyped(json: any, ignoreDis
 
         'settings': PaymentSettingsResponseDtoFromJSON(json['settings']),
         'converted': json['converted'],
-        'transaction': json['transaction'] == null ? undefined : BillingTransactionDtoFromJSON(json['transaction']),
+        'transaction': json['transaction'] == null ? json['transaction'] : BillingTransactionDtoFromJSON(json['transaction']),
     };
 }
 

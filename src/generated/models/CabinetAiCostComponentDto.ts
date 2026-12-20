@@ -60,6 +60,7 @@ export const CabinetAiCostComponentDtoKindEnum = {
     ImageGeneration: 'image_generation',
     AudioGeneration: 'audio_generation',
     MetricsAndSummaries: 'metrics_and_summaries',
+    HostedTools: 'hosted_tools',
     CancelledGenerations: 'cancelled_generations',
     Other: 'other'
 } as const;

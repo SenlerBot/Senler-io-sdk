@@ -39,7 +39,7 @@ function InstallationConsentSelectionResponseDtoFromJSONTyped(json, ignoreDiscri
         'documentId': json['document_id'],
         'version': json['version'],
         'sort': json['sort'] == null ? undefined : json['sort'],
-        'documentName': json['document_name'] == null ? undefined : json['document_name'],
+        'documentName': json['document_name'],
     };
 }
 function InstallationConsentSelectionResponseDtoToJSON(json) {

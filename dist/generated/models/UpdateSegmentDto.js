@@ -37,7 +37,7 @@ function UpdateSegmentDtoFromJSONTyped(json, ignoreDiscriminator) {
         'suppressAgentResponseOnSubscription': json['suppress_agent_response_on_subscription'] == null ? undefined : json['suppress_agent_response_on_subscription'],
         'name': json['name'] == null ? undefined : json['name'],
         'requiredConsents': json['required_consents'] == null ? undefined : (json['required_consents'].map(SegmentRequiredConsentDto_1.SegmentRequiredConsentDtoFromJSON)),
-        'consentPromptText': json['consent_prompt_text'] == null ? undefined : json['consent_prompt_text'],
+        'consentPromptText': json['consent_prompt_text'],
     };
 }
 function UpdateSegmentDtoToJSON(json) {

@@ -27,6 +27,13 @@ import {
     DialogDtoReplyTargetToJSON,
     DialogDtoReplyTargetToJSONTyped,
 } from './DialogDtoReplyTarget';
+import type { DialogContactDto } from './DialogContactDto';
+import {
+    DialogContactDtoFromJSON,
+    DialogContactDtoFromJSONTyped,
+    DialogContactDtoToJSON,
+    DialogContactDtoToJSONTyped,
+} from './DialogContactDto';
 import type { DialogDisplayInfoDto } from './DialogDisplayInfoDto';
 import {
     DialogDisplayInfoDtoFromJSON,
@@ -41,13 +48,6 @@ import {
     AiResponseActivityDtoToJSON,
     AiResponseActivityDtoToJSONTyped,
 } from './AiResponseActivityDto';
-import type { DialogLeadDto } from './DialogLeadDto';
-import {
-    DialogLeadDtoFromJSON,
-    DialogLeadDtoFromJSONTyped,
-    DialogLeadDtoToJSON,
-    DialogLeadDtoToJSONTyped,
-} from './DialogLeadDto';
 import type { DialogDtoDialogAgentsInner } from './DialogDtoDialogAgentsInner';
 import {
     DialogDtoDialogAgentsInnerFromJSON,
@@ -170,13 +170,13 @@ export interface DialogDetailsDto {
      * @type {string}
      * @memberof DialogDetailsDto
      */
-    leadResponseStatus: DialogDetailsDtoLeadResponseStatusEnum;
+    contactResponseStatus: DialogDetailsDtoContactResponseStatusEnum;
     /**
      *
      * @type {Date}
      * @memberof DialogDetailsDto
      */
-    leadWaitingSince?: Date;
+    contactWaitingSince?: Date;
     /**
      *
      * @type {string}
@@ -308,7 +308,7 @@ export interface DialogDetailsDto {
      * @type {Date}
      * @memberof DialogDetailsDto
      */
-    lastLeadMessageAt?: Date;
+    lastContactMessageAt?: Date;
     /**
      *
      * @type {Date}
@@ -422,13 +422,13 @@ export interface DialogDetailsDto {
      * @type {number}
      * @memberof DialogDetailsDto
      */
-    leadUnreadCount: number;
+    contactUnreadCount: number;
     /**
-     * ID primary lead,
+     * ID . channel_id.
      * @type {string}
      * @memberof DialogDetailsDto
      */
-    primaryLeadId?: string;
+    primaryContactId?: string;
     /**
      *
      * @type {DialogDisplayInfoDto}
@@ -441,6 +441,12 @@ export interface DialogDetailsDto {
      * @memberof DialogDetailsDto
      */
     streamviBroadcast?: StreamViBroadcastDto;
+    /**
+     * MAX. , .
+     * @type {boolean}
+     * @memberof DialogDetailsDto
+     */
+    maxBotCanReadMessages?: boolean;
     /**
      * AI-
      * @type {string}
@@ -520,11 +526,11 @@ export interface DialogDetailsDto {
      */
     access: DialogAccessDto;
     /**
-     * ( VK/TG )
-     * @type {DialogLeadDto}
+     * Telegram
+     * @type {DialogContactDto}
      * @memberof DialogDetailsDto
      */
-    lead?: DialogLeadDto | null;
+    contact?: DialogContactDto | null;
     /**
      *
      * @type {DialogChannelInfoDto}
@@ -568,12 +574,12 @@ export type DialogDetailsDtoOperatorResponseStatusEnum = typeof DialogDetailsDto
 /**
  * @export
  */
-export const DialogDetailsDtoLeadResponseStatusEnum = {
+export const DialogDetailsDtoContactResponseStatusEnum = {
     Answered: 'answered',
     Unanswered: 'unanswered',
     NotApplicable: 'not_applicable'
 } as const;
-export type DialogDetailsDtoLeadResponseStatusEnum = typeof DialogDetailsDtoLeadResponseStatusEnum[keyof typeof DialogDetailsDtoLeadResponseStatusEnum];
+export type DialogDetailsDtoContactResponseStatusEnum = typeof DialogDetailsDtoContactResponseStatusEnum[keyof typeof DialogDetailsDtoContactResponseStatusEnum];
 
 /**
  * @export
@@ -615,7 +621,7 @@ export function instanceOfDialogDetailsDto(value: object): value is DialogDetail
     if (!('hasMessageNotes' in value) || value['hasMessageNotes'] === undefined) return false;
     if (!('status' in value) || value['status'] === undefined) return false;
     if (!('operatorResponseStatus' in value) || value['operatorResponseStatus'] === undefined) return false;
-    if (!('leadResponseStatus' in value) || value['leadResponseStatus'] === undefined) return false;
+    if (!('contactResponseStatus' in value) || value['contactResponseStatus'] === undefined) return false;
     if (!('dialogType' in value) || value['dialogType'] === undefined) return false;
     if (!('tags' in value) || value['tags'] === undefined) return false;
     if (!('durationSeconds' in value) || value['durationSeconds'] === undefined) return false;
@@ -626,7 +632,7 @@ export function instanceOfDialogDetailsDto(value: object): value is DialogDetail
     if (!('totalEvents' in value) || value['totalEvents'] === undefined) return false;
     if (!('messagesCount' in value) || value['messagesCount'] === undefined) return false;
     if (!('operatorUnreadCount' in value) || value['operatorUnreadCount'] === undefined) return false;
-    if (!('leadUnreadCount' in value) || value['leadUnreadCount'] === undefined) return false;
+    if (!('contactUnreadCount' in value) || value['contactUnreadCount'] === undefined) return false;
     if (!('isSoundMuted' in value) || value['isSoundMuted'] === undefined) return false;
     if (!('access' in value) || value['access'] === undefined) return false;
     return true;
@@ -651,14 +657,14 @@ export function DialogDetailsDtoFromJSONTyped(json: any, ignoreDiscriminator: bo
         'status': json['status'],
         'operatorResponseStatus': json['operator_response_status'],
         'operatorWaitingSince': json['operator_waiting_since'] == null ? undefined : (new Date(json['operator_waiting_since'])),
-        'leadResponseStatus': json['lead_response_status'],
-        'leadWaitingSince': json['lead_waiting_since'] == null ? undefined : (new Date(json['lead_waiting_since'])),
+        'contactResponseStatus': json['contact_response_status'],
+        'contactWaitingSince': json['contact_waiting_since'] == null ? undefined : (new Date(json['contact_waiting_since'])),
         'dialogType': json['dialog_type'],
         'externalDialogId': json['external_dialog_id'] == null ? undefined : json['external_dialog_id'],
-        'spaceId': json['space_id'] == null ? undefined : json['space_id'],
+        'spaceId': json['space_id'],
         'spaceIds': json['space_ids'] == null ? undefined : json['space_ids'],
         'tags': json['tags'],
-        'priority': json['priority'] == null ? undefined : json['priority'],
+        'priority': json['priority'],
         'trafficSource': json['traffic_source'] == null ? undefined : json['traffic_source'],
         'trafficMedium': json['traffic_medium'] == null ? undefined : json['traffic_medium'],
         'deviceType': json['device_type'] == null ? undefined : json['device_type'],
@@ -672,9 +678,9 @@ export function DialogDetailsDtoFromJSONTyped(json: any, ignoreDiscriminator: bo
         'activeConversationSegmentOpenedAt': json['active_conversation_segment_opened_at'] == null ? undefined : (new Date(json['active_conversation_segment_opened_at'])),
         'activeSupportFirstResponseAt': json['active_support_first_response_at'] == null ? undefined : (new Date(json['active_support_first_response_at'])),
         'activeSupportWaitingSince': json['active_support_waiting_since'] == null ? undefined : (new Date(json['active_support_waiting_since'])),
-        'activeSupportSlaWarningAt': json['active_support_sla_warning_at'] == null ? undefined : (new Date(json['active_support_sla_warning_at'])),
-        'activeSupportSlaBreachAt': json['active_support_sla_breach_at'] == null ? undefined : (new Date(json['active_support_sla_breach_at'])),
-        'lastLeadMessageAt': json['last_lead_message_at'] == null ? undefined : (new Date(json['last_lead_message_at'])),
+        'activeSupportSlaWarningAt': json['active_support_sla_warning_at'] == null ? json['active_support_sla_warning_at'] : (new Date(json['active_support_sla_warning_at'])),
+        'activeSupportSlaBreachAt': json['active_support_sla_breach_at'] == null ? json['active_support_sla_breach_at'] : (new Date(json['active_support_sla_breach_at'])),
+        'lastContactMessageAt': json['last_contact_message_at'] == null ? undefined : (new Date(json['last_contact_message_at'])),
         'lastOperatorMessageAt': json['last_operator_message_at'] == null ? undefined : (new Date(json['last_operator_message_at'])),
         'startedAt': (new Date(json['started_at'])),
         'completedAt': json['completed_at'] == null ? undefined : (new Date(json['completed_at'])),
@@ -693,10 +699,11 @@ export function DialogDetailsDtoFromJSONTyped(json: any, ignoreDiscriminator: bo
         'operatorReadRevision': json['operator_read_revision'] == null ? undefined : json['operator_read_revision'],
         'operatorReadEventId': json['operator_read_event_id'] == null ? undefined : json['operator_read_event_id'],
         'operatorReadEventTimestamp': json['operator_read_event_timestamp'] == null ? undefined : (new Date(json['operator_read_event_timestamp'])),
-        'leadUnreadCount': json['lead_unread_count'],
-        'primaryLeadId': json['primary_lead_id'] == null ? undefined : json['primary_lead_id'],
+        'contactUnreadCount': json['contact_unread_count'],
+        'primaryContactId': json['primary_contact_id'] == null ? undefined : json['primary_contact_id'],
         'displayInfo': json['display_info'] == null ? undefined : DialogDisplayInfoDtoFromJSON(json['display_info']),
         'streamviBroadcast': json['streamvi_broadcast'] == null ? undefined : StreamViBroadcastDtoFromJSON(json['streamvi_broadcast']),
+        'maxBotCanReadMessages': json['max_bot_can_read_messages'] == null ? undefined : json['max_bot_can_read_messages'],
         'summary': json['summary'] == null ? undefined : json['summary'],
         'summaryGeneratedAt': json['summary_generated_at'] == null ? undefined : (new Date(json['summary_generated_at'])),
         'replyTarget': json['reply_target'] == null ? undefined : DialogDtoReplyTargetFromJSON(json['reply_target']),
@@ -704,14 +711,14 @@ export function DialogDetailsDtoFromJSONTyped(json: any, ignoreDiscriminator: bo
         'lastMessage': json['last_message'] == null ? undefined : DialogLastMessageDtoFromJSON(json['last_message']),
         'serviceActor': json['service_actor'] == null ? undefined : EventSenderDtoFromJSON(json['service_actor']),
         'operatorAssignment': json['operator_assignment'] == null ? undefined : DialogOperatorAssignmentDtoFromJSON(json['operator_assignment']),
-        'supportGroupId': json['support_group_id'] == null ? undefined : json['support_group_id'],
-        'snoozedUntil': json['snoozed_until'] == null ? undefined : (new Date(json['snoozed_until'])),
+        'supportGroupId': json['support_group_id'],
+        'snoozedUntil': json['snoozed_until'] == null ? json['snoozed_until'] : (new Date(json['snoozed_until'])),
         'humanHandoff': json['human_handoff'] == null ? undefined : json['human_handoff'],
         'operatorAssignmentSource': json['operator_assignment_source'] == null ? undefined : json['operator_assignment_source'],
         'isSoundMuted': json['is_sound_muted'],
         'access': DialogAccessDtoFromJSON(json['access']),
-        'lead': json['lead'] == null ? undefined : DialogLeadDtoFromJSON(json['lead']),
-        'channel': json['channel'] == null ? undefined : DialogChannelInfoDtoFromJSON(json['channel']),
+        'contact': json['contact'] == null ? json['contact'] : DialogContactDtoFromJSON(json['contact']),
+        'channel': json['channel'] == null ? json['channel'] : DialogChannelInfoDtoFromJSON(json['channel']),
         'currentTyping': json['current_typing'] == null ? undefined : ((json['current_typing'] as Array<any>).map(DialogCurrentTypingDtoFromJSON)),
         'currentAiActivity': json['current_ai_activity'] == null ? undefined : AiResponseActivityDtoFromJSON(json['current_ai_activity']),
     };
@@ -737,8 +744,8 @@ export function DialogDetailsDtoToJSONTyped(value?: Omit<DialogDetailsDto, 'test
         'status': value['status'],
         'operator_response_status': value['operatorResponseStatus'],
         'operator_waiting_since': value['operatorWaitingSince'] == null ? undefined : ((value['operatorWaitingSince']).toISOString()),
-        'lead_response_status': value['leadResponseStatus'],
-        'lead_waiting_since': value['leadWaitingSince'] == null ? undefined : ((value['leadWaitingSince']).toISOString()),
+        'contact_response_status': value['contactResponseStatus'],
+        'contact_waiting_since': value['contactWaitingSince'] == null ? undefined : ((value['contactWaitingSince']).toISOString()),
         'dialog_type': value['dialogType'],
         'external_dialog_id': value['externalDialogId'],
         'space_id': value['spaceId'],
@@ -758,9 +765,9 @@ export function DialogDetailsDtoToJSONTyped(value?: Omit<DialogDetailsDto, 'test
         'active_conversation_segment_opened_at': value['activeConversationSegmentOpenedAt'] == null ? undefined : ((value['activeConversationSegmentOpenedAt']).toISOString()),
         'active_support_first_response_at': value['activeSupportFirstResponseAt'] == null ? undefined : ((value['activeSupportFirstResponseAt']).toISOString()),
         'active_support_waiting_since': value['activeSupportWaitingSince'] == null ? undefined : ((value['activeSupportWaitingSince']).toISOString()),
-        'active_support_sla_warning_at': value['activeSupportSlaWarningAt'] == null ? undefined : ((value['activeSupportSlaWarningAt'] as any).toISOString()),
-        'active_support_sla_breach_at': value['activeSupportSlaBreachAt'] == null ? undefined : ((value['activeSupportSlaBreachAt'] as any).toISOString()),
-        'last_lead_message_at': value['lastLeadMessageAt'] == null ? undefined : ((value['lastLeadMessageAt']).toISOString()),
+        'active_support_sla_warning_at': value['activeSupportSlaWarningAt'] == null ? value['activeSupportSlaWarningAt'] : ((value['activeSupportSlaWarningAt'] as any).toISOString()),
+        'active_support_sla_breach_at': value['activeSupportSlaBreachAt'] == null ? value['activeSupportSlaBreachAt'] : ((value['activeSupportSlaBreachAt'] as any).toISOString()),
+        'last_contact_message_at': value['lastContactMessageAt'] == null ? undefined : ((value['lastContactMessageAt']).toISOString()),
         'last_operator_message_at': value['lastOperatorMessageAt'] == null ? undefined : ((value['lastOperatorMessageAt']).toISOString()),
         'started_at': ((value['startedAt']).toISOString()),
         'completed_at': value['completedAt'] == null ? undefined : ((value['completedAt']).toISOString()),
@@ -778,10 +785,11 @@ export function DialogDetailsDtoToJSONTyped(value?: Omit<DialogDetailsDto, 'test
         'operator_read_revision': value['operatorReadRevision'],
         'operator_read_event_id': value['operatorReadEventId'],
         'operator_read_event_timestamp': value['operatorReadEventTimestamp'] == null ? undefined : ((value['operatorReadEventTimestamp']).toISOString()),
-        'lead_unread_count': value['leadUnreadCount'],
-        'primary_lead_id': value['primaryLeadId'],
+        'contact_unread_count': value['contactUnreadCount'],
+        'primary_contact_id': value['primaryContactId'],
         'display_info': DialogDisplayInfoDtoToJSON(value['displayInfo']),
         'streamvi_broadcast': StreamViBroadcastDtoToJSON(value['streamviBroadcast']),
+        'max_bot_can_read_messages': value['maxBotCanReadMessages'],
         'summary': value['summary'],
         'summary_generated_at': value['summaryGeneratedAt'] == null ? undefined : ((value['summaryGeneratedAt']).toISOString()),
         'reply_target': DialogDtoReplyTargetToJSON(value['replyTarget']),
@@ -790,12 +798,12 @@ export function DialogDetailsDtoToJSONTyped(value?: Omit<DialogDetailsDto, 'test
         'service_actor': EventSenderDtoToJSON(value['serviceActor']),
         'operator_assignment': DialogOperatorAssignmentDtoToJSON(value['operatorAssignment']),
         'support_group_id': value['supportGroupId'],
-        'snoozed_until': value['snoozedUntil'] == null ? undefined : ((value['snoozedUntil'] as any).toISOString()),
+        'snoozed_until': value['snoozedUntil'] == null ? value['snoozedUntil'] : ((value['snoozedUntil'] as any).toISOString()),
         'human_handoff': value['humanHandoff'],
         'operator_assignment_source': value['operatorAssignmentSource'],
         'is_sound_muted': value['isSoundMuted'],
         'access': DialogAccessDtoToJSON(value['access']),
-        'lead': DialogLeadDtoToJSON(value['lead']),
+        'contact': DialogContactDtoToJSON(value['contact']),
         'channel': DialogChannelInfoDtoToJSON(value['channel']),
         'current_typing': value['currentTyping'] == null ? undefined : ((value['currentTyping'] as Array<any>).map(DialogCurrentTypingDtoToJSON)),
         'current_ai_activity': AiResponseActivityDtoToJSON(value['currentAiActivity']),

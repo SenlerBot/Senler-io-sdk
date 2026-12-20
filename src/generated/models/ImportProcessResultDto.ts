@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { LeadTableIssueDto } from './LeadTableIssueDto';
+import type { ContactTableIssueDto } from './ContactTableIssueDto';
 import {
-    LeadTableIssueDtoFromJSON,
-    LeadTableIssueDtoFromJSONTyped,
-    LeadTableIssueDtoToJSON,
-    LeadTableIssueDtoToJSONTyped,
-} from './LeadTableIssueDto';
+    ContactTableIssueDtoFromJSON,
+    ContactTableIssueDtoFromJSONTyped,
+    ContactTableIssueDtoToJSON,
+    ContactTableIssueDtoToJSONTyped,
+} from './ContactTableIssueDto';
 
 /**
  * ImportProcessResultDto.
@@ -29,24 +29,24 @@ import {
 export interface ImportProcessResultDto {
     /**
      * ;
-     * @type {Array<LeadTableIssueDto>}
+     * @type {Array<ContactTableIssueDto>}
      * @memberof ImportProcessResultDto
      */
-    fileErrors?: Array<LeadTableIssueDto>;
+    fileErrors?: Array<ContactTableIssueDto>;
     /**
-     *
+     * . Senler.ru .
      * @type {number}
      * @memberof ImportProcessResultDto
      */
     skipped?: number;
     /**
-     * ()
+     * . Senler.ru , .
      * @type {number}
      * @memberof ImportProcessResultDto
      */
     imported: number;
     /**
-     *
+     * . Senler.ru 0.
      * @type {number}
      * @memberof ImportProcessResultDto
      */
@@ -85,7 +85,7 @@ export function ImportProcessResultDtoFromJSONTyped(json: any, ignoreDiscriminat
     }
     return {
 
-        'fileErrors': json['file_errors'] == null ? undefined : ((json['file_errors'] as Array<any>).map(LeadTableIssueDtoFromJSON)),
+        'fileErrors': json['file_errors'] == null ? undefined : ((json['file_errors'] as Array<any>).map(ContactTableIssueDtoFromJSON)),
         'skipped': json['skipped'] == null ? undefined : json['skipped'],
         'imported': json['imported'],
         'updated': json['updated'],
@@ -105,7 +105,7 @@ export function ImportProcessResultDtoToJSONTyped(value?: ImportProcessResultDto
 
     return {
 
-        'file_errors': value['fileErrors'] == null ? undefined : ((value['fileErrors'] as Array<any>).map(LeadTableIssueDtoToJSON)),
+        'file_errors': value['fileErrors'] == null ? undefined : ((value['fileErrors'] as Array<any>).map(ContactTableIssueDtoToJSON)),
         'skipped': value['skipped'],
         'imported': value['imported'],
         'updated': value['updated'],

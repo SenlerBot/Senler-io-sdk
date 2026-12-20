@@ -56,7 +56,7 @@ export interface MemberChannelDto {
      * @type {boolean}
      * @memberof MemberChannelDto
      */
-    canViewLeads: boolean;
+    canViewContacts: boolean;
     /**
      *
      * @type {boolean}
@@ -68,7 +68,7 @@ export interface MemberChannelDto {
      * @type {boolean}
      * @memberof MemberChannelDto
      */
-    canManageLeads: boolean;
+    canManageContacts: boolean;
     /**
      *
      * @type {boolean}

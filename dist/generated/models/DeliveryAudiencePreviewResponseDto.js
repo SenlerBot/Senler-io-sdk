@@ -40,6 +40,8 @@ exports.DeliveryAudiencePreviewResponseDtoAudienceScopeEnum = {
  * Check if a given object implements the DeliveryAudiencePreviewResponseDto interface.
  */
 function instanceOfDeliveryAudiencePreviewResponseDto(value) {
+    if (!('deliveryId' in value) || value['deliveryId'] === undefined)
+        return false;
     if (!('filters' in value) || value['filters'] === undefined)
         return false;
     if (!('savedFilters' in value) || value['savedFilters'] === undefined)
@@ -64,6 +66,7 @@ function DeliveryAudiencePreviewResponseDtoFromJSONTyped(json, ignoreDiscriminat
         return json;
     }
     return {
+        'deliveryId': json['delivery_id'],
         'filters': (0, DeliveryAudienceFilterDto_1.DeliveryAudienceFilterDtoFromJSON)(json['filters']),
         'savedFilters': (0, DeliveryAudienceFilterDto_1.DeliveryAudienceFilterDtoFromJSON)(json['saved_filters']),
         'filterSource': json['filter_source'],
@@ -81,6 +84,7 @@ function DeliveryAudiencePreviewResponseDtoToJSONTyped(value, ignoreDiscriminato
         return value;
     }
     return {
+        'delivery_id': value['deliveryId'],
         'filters': (0, DeliveryAudienceFilterDto_1.DeliveryAudienceFilterDtoToJSON)(value['filters']),
         'saved_filters': (0, DeliveryAudienceFilterDto_1.DeliveryAudienceFilterDtoToJSON)(value['savedFilters']),
         'filter_source': value['filterSource'],

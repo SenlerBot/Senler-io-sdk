@@ -317,7 +317,7 @@ class AgentsApi extends runtime.BaseAPI {
         await this.deleteAgentsRaw(requestParameters, initOverrides);
     }
     /**
-     * .
+     * , .
      *
      */
     async deleteAgentsDraftRaw(requestParameters, initOverrides) {
@@ -353,7 +353,7 @@ class AgentsApi extends runtime.BaseAPI {
         return new runtime.VoidApiResponse(response);
     }
     /**
-     * .
+     * , .
      *
      */
     async deleteAgentsDraft(requestParameters, initOverrides) {
@@ -1018,7 +1018,7 @@ class AgentsApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * ; . AgentsUser_getDraftInstruction; , . . expected_updated_at : ; , updated_at , 409 . append_if_missing replace_exact; replace_all . : , , markdown AgentInstructionReferences_resolve . replace_exact; . append_if_missing . replace_all . , ; . . , . : , . . ; .
+     * ; . AgentsUser_getDraftInstruction; , . . expected_updated_at : ; , updated_at , 409 . append_if_missing replace_exact; replace_all . : , , markdown AgentInstructionReferences_resolve . ID {{contact_data.id}}, ID {{contact_data.channel_id}}, ID {{contact_data.external_user_id}}. replace_exact; . append_if_missing . replace_all . , ; . . , . : , . . ; .
      * : ,
      */
     async updateAgentsDraftInstructionRaw(requestParameters, initOverrides) {
@@ -1059,7 +1059,7 @@ class AgentsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.PatchAgentInstructionResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * ; . AgentsUser_getDraftInstruction; , . . expected_updated_at : ; , updated_at , 409 . append_if_missing replace_exact; replace_all . : , , markdown AgentInstructionReferences_resolve . replace_exact; . append_if_missing . replace_all . , ; . . , . : , . . ; .
+     * ; . AgentsUser_getDraftInstruction; , . . expected_updated_at : ; , updated_at , 409 . append_if_missing replace_exact; replace_all . : , , markdown AgentInstructionReferences_resolve . ID {{contact_data.id}}, ID {{contact_data.channel_id}}, ID {{contact_data.external_user_id}}. replace_exact; . append_if_missing . replace_all . , ; . . , . : , . . ; .
      * : ,
      */
     async updateAgentsDraftInstruction(requestParameters, initOverrides) {

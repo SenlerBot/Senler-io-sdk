@@ -24,7 +24,7 @@ exports.AllCustomVariableBindingDtoToJSONTyped = AllCustomVariableBindingDtoToJS
  */
 exports.AllCustomVariableBindingDtoScopeEnum = {
     Project: 'project',
-    Lead: 'lead',
+    Contact: 'contact',
     Dialog: 'dialog'
 };
 /**

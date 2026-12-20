@@ -148,7 +148,7 @@ export function AutomationPaymentTestSampleDtoFromJSONTyped(json: any, ignoreDis
         'invoicePayload': json['invoice_payload'] == null ? undefined : json['invoice_payload'],
         'invoiceId': json['invoice_id'] == null ? undefined : json['invoice_id'],
         'issuingNodeId': json['issuing_node_id'] == null ? undefined : json['issuing_node_id'],
-        'orderData': json['order_data'] == null ? undefined : AutomationPaymentTestSampleDtoOrderDataFromJSON(json['order_data']),
+        'orderData': json['order_data'] == null ? json['order_data'] : AutomationPaymentTestSampleDtoOrderDataFromJSON(json['order_data']),
     };
 }
 

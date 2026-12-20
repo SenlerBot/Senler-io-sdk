@@ -51,6 +51,16 @@ function instanceOfDeliveryChannelCountsDto(value) {
         return false;
     if (!('readUnconfirmed' in value) || value['readUnconfirmed'] === undefined)
         return false;
+    if (!('clicked' in value) || value['clicked'] === undefined)
+        return false;
+    if (!('clicks' in value) || value['clicks'] === undefined)
+        return false;
+    if (!('unsubscribed' in value) || value['unsubscribed'] === undefined)
+        return false;
+    if (!('withLinks' in value) || value['withLinks'] === undefined)
+        return false;
+    if (!('withUnsubscribe' in value) || value['withUnsubscribe'] === undefined)
+        return false;
     if (!('failed' in value) || value['failed'] === undefined)
         return false;
     if (!('notSent' in value) || value['notSent'] === undefined)
@@ -75,6 +85,11 @@ function DeliveryChannelCountsDtoFromJSONTyped(json, ignoreDiscriminator) {
         'pendingDelivery': json['pending_delivery'],
         'read': json['read'],
         'readUnconfirmed': json['read_unconfirmed'],
+        'clicked': json['clicked'],
+        'clicks': json['clicks'],
+        'unsubscribed': json['unsubscribed'],
+        'withLinks': json['with_links'],
+        'withUnsubscribe': json['with_unsubscribe'],
         'failed': json['failed'],
         'notSent': json['not_sent'],
         'channelId': json['channel_id'],
@@ -95,6 +110,11 @@ function DeliveryChannelCountsDtoToJSONTyped(value, ignoreDiscriminator = false)
         'pending_delivery': value['pendingDelivery'],
         'read': value['read'],
         'read_unconfirmed': value['readUnconfirmed'],
+        'clicked': value['clicked'],
+        'clicks': value['clicks'],
+        'unsubscribed': value['unsubscribed'],
+        'with_links': value['withLinks'],
+        'with_unsubscribe': value['withUnsubscribe'],
         'failed': value['failed'],
         'not_sent': value['notSent'],
         'channel_id': value['channelId'],

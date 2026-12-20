@@ -98,11 +98,11 @@ function AgentListItemDtoFromJSONTyped(json, ignoreDiscriminator) {
     return {
         'id': json['id'],
         'name': json['name'],
-        'avatarUrl': json['avatar_url'] == null ? undefined : json['avatar_url'],
+        'avatarUrl': json['avatar_url'],
         'agentType': json['agent_type'],
         'projectId': json['project_id'],
         'meta': json['meta'] == null ? undefined : json['meta'],
-        'appOrigin': json['app_origin'] == null ? undefined : (0, AgentAppOriginDto_1.AgentAppOriginDtoFromJSON)(json['app_origin']),
+        'appOrigin': json['app_origin'] == null ? json['app_origin'] : (0, AgentAppOriginDto_1.AgentAppOriginDtoFromJSON)(json['app_origin']),
         'isActive': json['is_active'],
         'triggerKeywords': json['trigger_keywords'],
         'startButtonMatchMode': json['start_button_match_mode'],
@@ -112,7 +112,7 @@ function AgentListItemDtoFromJSONTyped(json, ignoreDiscriminator) {
         'startButtonValues': json['start_button_values'] == null ? null : json['start_button_values'],
         'autoAssignmentMode': json['auto_assignment_mode'],
         'preparationStage': (0, AgentPreparationStage_1.AgentPreparationStageFromJSON)(json['preparation_stage']),
-        'wizardCurrentStep': json['wizard_current_step'] == null ? undefined : (0, WizardStep_1.WizardStepFromJSON)(json['wizard_current_step']),
+        'wizardCurrentStep': json['wizard_current_step'] == null ? json['wizard_current_step'] : (0, WizardStep_1.WizardStepFromJSON)(json['wizard_current_step']),
         'createdAt': (new Date(json['created_at'])),
         'updatedAt': (new Date(json['updated_at'])),
     };

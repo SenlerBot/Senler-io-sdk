@@ -16,7 +16,7 @@
  */
 export interface LandingConditionDto {
     /**
-     * : lead, project, dialog, traffic, segment, funnel.
+     * : contact, project, dialog, traffic, segment, funnel.
      * @type {string}
      * @memberof LandingConditionDto
      */
@@ -52,7 +52,7 @@ export interface LandingConditionDto {
  * @export
  */
 export declare const LandingConditionDtoSourceEnum: {
-    readonly Lead: "lead";
+    readonly Contact: "contact";
     readonly Project: "project";
     readonly Dialog: "dialog";
     readonly Traffic: "traffic";

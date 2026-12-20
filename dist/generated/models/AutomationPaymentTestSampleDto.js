@@ -70,7 +70,7 @@ function AutomationPaymentTestSampleDtoFromJSONTyped(json, ignoreDiscriminator) 
         'invoicePayload': json['invoice_payload'] == null ? undefined : json['invoice_payload'],
         'invoiceId': json['invoice_id'] == null ? undefined : json['invoice_id'],
         'issuingNodeId': json['issuing_node_id'] == null ? undefined : json['issuing_node_id'],
-        'orderData': json['order_data'] == null ? undefined : (0, AutomationPaymentTestSampleDtoOrderData_1.AutomationPaymentTestSampleDtoOrderDataFromJSON)(json['order_data']),
+        'orderData': json['order_data'] == null ? json['order_data'] : (0, AutomationPaymentTestSampleDtoOrderData_1.AutomationPaymentTestSampleDtoOrderDataFromJSON)(json['order_data']),
     };
 }
 function AutomationPaymentTestSampleDtoToJSON(json) {

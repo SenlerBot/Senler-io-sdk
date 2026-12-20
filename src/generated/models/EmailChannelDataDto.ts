@@ -150,7 +150,7 @@ export function EmailChannelDataDtoFromJSONTyped(json: any, ignoreDiscriminator:
 
         'emailAddress': json['email_address'] == null ? undefined : json['email_address'],
         'login': json['login'] == null ? undefined : json['login'],
-        'sendFrom': json['send_from'] == null ? undefined : json['send_from'],
+        'sendFrom': json['send_from'],
         'filters': json['filters'] == null ? undefined : ((json['filters'] as Array<any>).map(EmailChannelFilterDtoFromJSON)),
         'provider': json['provider'] == null ? undefined : json['provider'],
         'imapHost': json['imap_host'] == null ? undefined : json['imap_host'],

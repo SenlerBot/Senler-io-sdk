@@ -33,6 +33,18 @@ export interface OperatorReplyDraftErrorDataDto {
      * @memberof OperatorReplyDraftErrorDataDto
      */
     code: OperatorReplyDraftErrorCode;
+    /**
+     * HTTP- .
+     * @type {string}
+     * @memberof OperatorReplyDraftErrorDataDto
+     */
+    requestId?: string;
+    /**
+     * .
+     * @type {string}
+     * @memberof OperatorReplyDraftErrorDataDto
+     */
+    errorId?: string;
 }
 
 
@@ -56,6 +68,8 @@ export function OperatorReplyDraftErrorDataDtoFromJSONTyped(json: any, ignoreDis
     return {
 
         'code': OperatorReplyDraftErrorCodeFromJSON(json['code']),
+        'requestId': json['request_id'] == null ? undefined : json['request_id'],
+        'errorId': json['error_id'] == null ? undefined : json['error_id'],
     };
 }
 
@@ -71,5 +85,7 @@ export function OperatorReplyDraftErrorDataDtoToJSONTyped(value?: OperatorReplyD
     return {
 
         'code': OperatorReplyDraftErrorCodeToJSON(value['code']),
+        'request_id': value['requestId'],
+        'error_id': value['errorId'],
     };
 }

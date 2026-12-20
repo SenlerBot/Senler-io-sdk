@@ -100,7 +100,7 @@ export function UpdateFillVariablesStepDtoFromJSONTyped(json: any, ignoreDiscrim
         'title': LocalizedTextDtoFromJSON(json['title']),
         'isRequired': json['is_required'] == null ? undefined : json['is_required'],
         'order': json['order'] == null ? undefined : json['order'],
-        'description': json['description'] == null ? undefined : LocalizedTextDtoFromJSON(json['description']),
+        'description': json['description'] == null ? json['description'] : LocalizedTextDtoFromJSON(json['description']),
         'variables': json['variables'] == null ? undefined : ((json['variables'] as Array<any>).map(StepVariableBindingWithoutExampleDtoFromJSON)),
         'examples': json['examples'] == null ? undefined : FillVariablesExamplesDtoFromJSON(json['examples']),
     };

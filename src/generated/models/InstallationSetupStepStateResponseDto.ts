@@ -82,10 +82,10 @@ export function InstallationSetupStepStateResponseDtoFromJSONTyped(json: any, ig
     return {
 
         'status': json['status'],
-        'submittedData': json['submitted_data'] == null ? undefined : json['submitted_data'],
-        'result': json['result'] == null ? undefined : json['result'],
-        'completedAt': json['completed_at'] == null ? undefined : (new Date(json['completed_at'])),
-        'skippedAt': json['skipped_at'] == null ? undefined : (new Date(json['skipped_at'])),
+        'submittedData': json['submitted_data'],
+        'result': json['result'],
+        'completedAt': json['completed_at'] == null ? json['completed_at'] : (new Date(json['completed_at'])),
+        'skippedAt': json['skipped_at'] == null ? json['skipped_at'] : (new Date(json['skipped_at'])),
     };
 }
 
@@ -103,7 +103,7 @@ export function InstallationSetupStepStateResponseDtoToJSONTyped(value?: Install
         'status': value['status'],
         'submitted_data': value['submittedData'],
         'result': value['result'],
-        'completed_at': value['completedAt'] == null ? undefined : ((value['completedAt'] as any).toISOString()),
-        'skipped_at': value['skippedAt'] == null ? undefined : ((value['skippedAt'] as any).toISOString()),
+        'completed_at': value['completedAt'] == null ? value['completedAt'] : ((value['completedAt'] as any).toISOString()),
+        'skipped_at': value['skippedAt'] == null ? value['skippedAt'] : ((value['skippedAt'] as any).toISOString()),
     };
 }

@@ -28,7 +28,7 @@ import {
  */
 export interface CreateInvitationDto {
     /**
-     * UUID ( ID). email.
+     * UUID . user_id email.
      * @type {string}
      * @memberof CreateInvitationDto
      */

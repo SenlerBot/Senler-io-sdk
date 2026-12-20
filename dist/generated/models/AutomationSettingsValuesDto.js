@@ -50,10 +50,10 @@ function AutomationSettingsValuesDtoFromJSONTyped(json, ignoreDiscriminator) {
     }
     return {
         'name': json['name'] == null ? undefined : json['name'],
-        'description': json['description'] == null ? undefined : json['description'],
+        'description': json['description'],
         'channelTypes': json['channel_types'] == null ? undefined : new Set(json['channel_types']),
         'widgetPublicNameEnabled': json['widget_public_name_enabled'] == null ? undefined : json['widget_public_name_enabled'],
-        'widgetPublicName': json['widget_public_name'] == null ? undefined : json['widget_public_name'],
+        'widgetPublicName': json['widget_public_name'],
     };
 }
 function AutomationSettingsValuesDtoToJSON(json) {

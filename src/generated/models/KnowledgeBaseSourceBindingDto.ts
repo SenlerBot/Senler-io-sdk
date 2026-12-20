@@ -96,7 +96,7 @@ export function KnowledgeBaseSourceBindingDtoFromJSONTyped(json: any, ignoreDisc
 
         'sourceType': json['source_type'],
         'sourceId': json['source_id'],
-        'permissions': json['permissions'] == null ? undefined : json['permissions'],
+        'permissions': json['permissions'],
     };
 }
 

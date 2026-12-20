@@ -68,7 +68,7 @@ export function ServerListMemberDtoFromJSONTyped(json: any, ignoreDiscriminator:
         'id': json['id'],
         'name': json['name'],
         'url': json['url'],
-        'description': json['description'] == null ? undefined : json['description'],
+        'description': json['description'],
     };
 }
 

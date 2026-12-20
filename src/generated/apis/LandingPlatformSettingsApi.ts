@@ -196,7 +196,7 @@ export interface VkAppTargetRequest {
 export class LandingPlatformSettingsApi extends runtime.BaseAPI {
 
     /**
-     * .
+     * Telegram .
      * Telegram
      */
     async deleteTelegramMenuButtonRaw(requestParameters: DeleteTelegramMenuButtonRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingTelegramMenuButtonResponseDto>> {
@@ -244,7 +244,7 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
+     * Telegram .
      * Telegram
      */
     async deleteTelegramMenuButton(requestParameters: DeleteTelegramMenuButtonRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingTelegramMenuButtonResponseDto> {
@@ -761,7 +761,7 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Telegram- .
+     * Telegram , .
      * Telegram-
      */
     async telegramMenuButtonCheckRaw(requestParameters: TelegramMenuButtonCheckRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingTelegramMenuButtonResponseDto>> {
@@ -823,7 +823,7 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Telegram- .
+     * Telegram , .
      * Telegram-
      */
     async telegramMenuButtonCheck(requestParameters: TelegramMenuButtonCheckRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingTelegramMenuButtonResponseDto> {
@@ -975,7 +975,7 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
 
     /**
      * .
-     *
+     * Telegram-
      */
     async updateTelegramMenuButtonBannerGridRaw(requestParameters: UpdateTelegramMenuButtonBannerGridRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingTelegramMenuButtonResponseDto>> {
         if (requestParameters['channelId'] == null) {
@@ -1033,7 +1033,7 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
 
     /**
      * .
-     *
+     * Telegram-
      */
     async updateTelegramMenuButtonBannerGrid(requestParameters: UpdateTelegramMenuButtonBannerGridRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingTelegramMenuButtonResponseDto> {
         const response = await this.updateTelegramMenuButtonBannerGridRaw(requestParameters, initOverrides);
@@ -1042,7 +1042,7 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
 
     /**
      * .
-     *
+     * Telegram-
      */
     async updateTelegramMenuButtonIconListRaw(requestParameters: UpdateTelegramMenuButtonIconListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingTelegramMenuButtonResponseDto>> {
         if (requestParameters['channelId'] == null) {
@@ -1100,7 +1100,7 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
 
     /**
      * .
-     *
+     * Telegram-
      */
     async updateTelegramMenuButtonIconList(requestParameters: UpdateTelegramMenuButtonIconListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingTelegramMenuButtonResponseDto> {
         const response = await this.updateTelegramMenuButtonIconListRaw(requestParameters, initOverrides);
@@ -1108,8 +1108,8 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Telegram-. .
+     * Telegram-
      */
     async updateTelegramMenuButtonLandingRaw(requestParameters: UpdateTelegramMenuButtonLandingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingTelegramMenuButtonResponseDto>> {
         if (requestParameters['channelId'] == null) {
@@ -1173,8 +1173,8 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Telegram-. .
+     * Telegram-
      */
     async updateTelegramMenuButtonLanding(requestParameters: UpdateTelegramMenuButtonLandingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingTelegramMenuButtonResponseDto> {
         const response = await this.updateTelegramMenuButtonLandingRaw(requestParameters, initOverrides);
@@ -1183,7 +1183,7 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
 
     /**
      * .
-     *
+     * Telegram-
      */
     async updateTelegramMenuButtonListRaw(requestParameters: UpdateTelegramMenuButtonListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingTelegramMenuButtonResponseDto>> {
         if (requestParameters['channelId'] == null) {
@@ -1241,7 +1241,7 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
 
     /**
      * .
-     *
+     * Telegram-
      */
     async updateTelegramMenuButtonList(requestParameters: UpdateTelegramMenuButtonListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingTelegramMenuButtonResponseDto> {
         const response = await this.updateTelegramMenuButtonListRaw(requestParameters, initOverrides);

@@ -90,7 +90,7 @@ function EventSenderProfileDtoFromJSONTyped(json, ignoreDiscriminator) {
         'username': json['username'] == null ? undefined : json['username'],
         'avatarUrl': json['avatar_url'] == null ? undefined : json['avatar_url'],
         'platformType': json['platform_type'] == null ? undefined : json['platform_type'],
-        'operatorNotes': json['operator_notes'] == null ? undefined : json['operator_notes'],
+        'operatorNotes': json['operator_notes'],
         'spaceKind': json['space_kind'] == null ? undefined : json['space_kind'],
         'spaceType': json['space_type'] == null ? undefined : json['space_type'],
         'sourceUrl': json['source_url'] == null ? undefined : json['source_url'],

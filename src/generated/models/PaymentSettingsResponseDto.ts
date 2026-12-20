@@ -156,7 +156,7 @@ export function PaymentSettingsResponseDtoFromJSONTyped(json: any, ignoreDiscrim
         'description': json['description'],
         'createdAt': (new Date(json['created_at'])),
         'updatedAt': (new Date(json['updated_at'])),
-        'paySystem': json['pay_system'] == null ? undefined : PaySystemResponseDtoFromJSON(json['pay_system']),
+        'paySystem': json['pay_system'] == null ? json['pay_system'] : PaySystemResponseDtoFromJSON(json['pay_system']),
     };
 }
 

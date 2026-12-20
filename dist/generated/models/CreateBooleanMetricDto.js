@@ -55,13 +55,13 @@ function CreateBooleanMetricDtoFromJSONTyped(json, ignoreDiscriminator) {
         'name': json['name'],
         'description': json['description'] == null ? undefined : json['description'],
         'aiExtractionPrompt': json['ai_extraction_prompt'],
-        'agentTypes': json['agent_types'] == null ? undefined : json['agent_types'],
+        'agentTypes': json['agent_types'],
         'isAnalyzable': json['is_analyzable'] == null ? undefined : json['is_analyzable'],
         'measurementScope': json['measurement_scope'] == null ? undefined : json['measurement_scope'],
-        'discussionRole': json['discussion_role'] == null ? undefined : json['discussion_role'],
+        'discussionRole': json['discussion_role'],
         'norm': json['norm'] == null ? undefined : json['norm'],
         'projectId': json['project_id'] == null ? undefined : json['project_id'],
-        'exampleValue': json['example_value'] == null ? undefined : json['example_value'],
+        'exampleValue': json['example_value'],
         'booleanValidation': json['boolean_validation'] == null ? undefined : (0, BooleanValidationDto_1.BooleanValidationDtoFromJSON)(json['boolean_validation']),
     };
 }

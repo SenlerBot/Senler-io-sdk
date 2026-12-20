@@ -113,6 +113,24 @@ export interface BookingSessionDto {
      */
     waitlistAutoPromote?: boolean;
     /**
+     *
+     * @type {string}
+     * @memberof BookingSessionDto
+     */
+    clientName?: string;
+    /**
+     * ,
+     * @type {boolean}
+     * @memberof BookingSessionDto
+     */
+    hasPending?: boolean;
+    /**
+     *
+     * @type {number}
+     * @memberof BookingSessionDto
+     */
+    bufferMinutes?: number;
+    /**
      * ,
      * @type {string}
      * @memberof BookingSessionDto
@@ -239,8 +257,11 @@ export function BookingSessionDtoFromJSONTyped(json: any, ignoreDiscriminator: b
         'onlineEnabled': json['online_enabled'],
         'waitlistEnabled': json['waitlist_enabled'],
         'waitlistAutoPromote': json['waitlist_auto_promote'] == null ? undefined : json['waitlist_auto_promote'],
+        'clientName': json['client_name'] == null ? undefined : json['client_name'],
+        'hasPending': json['has_pending'] == null ? undefined : json['has_pending'],
+        'bufferMinutes': json['buffer_minutes'] == null ? undefined : json['buffer_minutes'],
         'specialistName': json['specialist_name'] == null ? undefined : json['specialist_name'],
-        'specialistPhotoUrl': json['specialist_photo_url'] == null ? undefined : json['specialist_photo_url'],
+        'specialistPhotoUrl': json['specialist_photo_url'],
         'resourceName': json['resource_name'] == null ? undefined : json['resource_name'],
         'seriesId': json['series_id'],
         'type': BookingServiceTypeFromJSON(json['type']),
@@ -278,6 +299,9 @@ export function BookingSessionDtoToJSONTyped(value?: BookingSessionDto | null, i
         'online_enabled': value['onlineEnabled'],
         'waitlist_enabled': value['waitlistEnabled'],
         'waitlist_auto_promote': value['waitlistAutoPromote'],
+        'client_name': value['clientName'],
+        'has_pending': value['hasPending'],
+        'buffer_minutes': value['bufferMinutes'],
         'specialist_name': value['specialistName'],
         'specialist_photo_url': value['specialistPhotoUrl'],
         'resource_name': value['resourceName'],

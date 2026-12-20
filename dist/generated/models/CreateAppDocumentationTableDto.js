@@ -44,7 +44,7 @@ function CreateAppDocumentationTableDtoFromJSONTyped(json, ignoreDiscriminator) 
         return json;
     }
     return {
-        'folderId': json['folder_id'] == null ? undefined : json['folder_id'],
+        'folderId': json['folder_id'],
         'name': json['name'],
         'locale': json['locale'],
     };

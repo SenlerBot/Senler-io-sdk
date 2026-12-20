@@ -116,25 +116,25 @@ export interface PermissionsDto {
      * @type {boolean}
      * @memberof PermissionsDto
      */
-    canViewLeads: boolean;
+    canViewContacts: boolean;
     /**
      * , ,
      * @type {boolean}
      * @memberof PermissionsDto
      */
-    canManageLeads: boolean;
+    canManageContacts: boolean;
     /**
      *
      * @type {boolean}
      * @memberof PermissionsDto
      */
-    canViewLeadVariables: boolean;
+    canViewContactVariables: boolean;
     /**
      *
      * @type {boolean}
      * @memberof PermissionsDto
      */
-    canManageLeadVariables: boolean;
+    canManageContactVariables: boolean;
     /**
      *
      * @type {boolean}

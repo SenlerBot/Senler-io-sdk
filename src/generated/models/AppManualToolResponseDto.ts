@@ -176,7 +176,7 @@ export function AppManualToolResponseDtoFromJSONTyped(json: any, ignoreDiscrimin
         'name': json['name'],
         'displayName': AppToolDisplayNameDtoFromJSON(json['display_name']),
         'displayDescription': AppToolDisplayDescriptionDtoFromJSON(json['display_description']),
-        'responseDescription': json['response_description'] == null ? undefined : AppToolDisplayDescriptionDtoFromJSON(json['response_description']),
+        'responseDescription': json['response_description'] == null ? json['response_description'] : AppToolDisplayDescriptionDtoFromJSON(json['response_description']),
         'agentDescriptionOverride': json['agent_description_override'],
         'endpointUrl': json['endpoint_url'],
         'parameters': ((json['parameters'] as Array<any>).map(AppToolParameterDtoFromJSON)),

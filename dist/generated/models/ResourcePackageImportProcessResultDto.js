@@ -35,7 +35,7 @@ exports.ResourcePackageImportProcessResultDtoStatusEnum = {
 exports.ResourcePackageImportProcessResultDtoStageEnum = {
     Planned: 'planned',
     ProjectVariables: 'project_variables',
-    LeadVariables: 'lead_variables',
+    ContactVariables: 'contact_variables',
     DialogVariables: 'dialog_variables',
     MetricDefinitions: 'metric_definitions',
     Segments: 'segments',
@@ -91,7 +91,7 @@ function ResourcePackageImportProcessResultDtoFromJSONTyped(json, ignoreDiscrimi
         'targetProjectId': json['target_project_id'],
         'status': json['status'],
         'stage': json['stage'],
-        'rootResourceId': json['root_resource_id'] == null ? undefined : json['root_resource_id'],
+        'rootResourceId': json['root_resource_id'],
         'idMap': json['id_map'],
         'created': (json['created'].map(ResourcePackagePlanItemDto_1.ResourcePackagePlanItemDtoFromJSON)),
         'skipped': (json['skipped'].map(ResourcePackagePlanItemDto_1.ResourcePackagePlanItemDtoFromJSON)),

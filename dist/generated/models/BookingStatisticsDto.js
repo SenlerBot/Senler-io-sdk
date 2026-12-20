@@ -25,6 +25,10 @@ const BookingCurrencyStatisticDto_1 = require("./BookingCurrencyStatisticDto");
 function instanceOfBookingStatisticsDto(value) {
     if (!('appointments' in value) || value['appointments'] === undefined)
         return false;
+    if (!('completedVisits' in value) || value['completedVisits'] === undefined)
+        return false;
+    if (!('completedServices' in value) || value['completedServices'] === undefined)
+        return false;
     if (!('completedSeats' in value) || value['completedSeats'] === undefined)
         return false;
     if (!('cancelled' in value) || value['cancelled'] === undefined)
@@ -50,6 +54,8 @@ function BookingStatisticsDtoFromJSONTyped(json, ignoreDiscriminator) {
     }
     return {
         'appointments': json['appointments'],
+        'completedVisits': json['completed_visits'],
+        'completedServices': json['completed_services'],
         'completedSeats': json['completed_seats'],
         'cancelled': json['cancelled'],
         'noShowSeats': json['no_show_seats'],
@@ -68,6 +74,8 @@ function BookingStatisticsDtoToJSONTyped(value, ignoreDiscriminator = false) {
     }
     return {
         'appointments': value['appointments'],
+        'completed_visits': value['completedVisits'],
+        'completed_services': value['completedServices'],
         'completed_seats': value['completedSeats'],
         'cancelled': value['cancelled'],
         'no_show_seats': value['noShowSeats'],

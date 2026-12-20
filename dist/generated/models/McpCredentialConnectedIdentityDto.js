@@ -47,10 +47,10 @@ function McpCredentialConnectedIdentityDtoFromJSONTyped(json, ignoreDiscriminato
     }
     return {
         'type': json['type'],
-        'name': json['name'] == null ? undefined : json['name'],
-        'externalId': json['external_id'] == null ? undefined : json['external_id'],
-        'avatarUrl': json['avatar_url'] == null ? undefined : json['avatar_url'],
-        'provider': json['provider'] == null ? undefined : json['provider'],
+        'name': json['name'],
+        'externalId': json['external_id'],
+        'avatarUrl': json['avatar_url'],
+        'provider': json['provider'],
     };
 }
 function McpCredentialConnectedIdentityDtoToJSON(json) {

@@ -26,7 +26,7 @@ export interface AutomationMigrationMappingDto {
      */
     fromNodeId: string;
     /**
-     * UUID $end .
+     * UUID . ID end_branch_node_ids .
      * @type {string}
      * @memberof AutomationMigrationMappingDto
      */

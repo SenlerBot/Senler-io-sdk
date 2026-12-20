@@ -26,11 +26,11 @@ export interface UpdateAgentServersDto {
      */
     serverBindingMode?: UpdateAgentServersDtoServerBindingModeEnum;
     /**
-     * ID MCP- server_binding_mode = "senler_list"
+     * UUID senler_list. null.
      * @type {string}
      * @memberof UpdateAgentServersDto
      */
-    mcpServerListId?: string;
+    mcpServerListId?: string | null;
     /**
      * ID provider_direct senler_direct
      * @type {Array<string>}
@@ -70,7 +70,7 @@ export function UpdateAgentServersDtoFromJSONTyped(json: any, ignoreDiscriminato
     return {
 
         'serverBindingMode': json['server_binding_mode'] == null ? undefined : json['server_binding_mode'],
-        'mcpServerListId': json['mcp_server_list_id'] == null ? undefined : json['mcp_server_list_id'],
+        'mcpServerListId': json['mcp_server_list_id'],
         'mcpServerIds': json['mcp_server_ids'] == null ? undefined : json['mcp_server_ids'],
     };
 }

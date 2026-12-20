@@ -9,7 +9,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { LeadsFilterDto } from './LeadsFilterDto';
+import type { ContactsFilterDto } from './ContactsFilterDto';
 /**
  * FunnelPreviewQueryDto.
  * @export
@@ -30,10 +30,10 @@ export interface FunnelPreviewQueryDto {
     stageId: string | null;
     /**
      *
-     * @type {LeadsFilterDto}
+     * @type {ContactsFilterDto}
      * @memberof FunnelPreviewQueryDto
      */
-    filters: LeadsFilterDto;
+    filters: ContactsFilterDto;
 }
 /**
  * Check if a given object implements the FunnelPreviewQueryDto interface.

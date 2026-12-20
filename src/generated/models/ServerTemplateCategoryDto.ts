@@ -75,7 +75,7 @@ export function ServerTemplateCategoryDtoFromJSONTyped(json: any, ignoreDiscrimi
         'id': json['id'],
         'slug': json['slug'],
         'name': json['name'],
-        'icon': json['icon'] == null ? undefined : json['icon'],
+        'icon': json['icon'],
         'orderNum': json['order_num'],
     };
 }

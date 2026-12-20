@@ -17,9 +17,11 @@ import * as runtime from '../runtime';
 import type {
   AdAcceptedDto,
   AdAccountResponseDto,
+  AdAudiencePageDto,
   AdAudienceResponseDto,
   AdBotLinkDto,
   AdCampaignMetricsDto,
+  AdDraftPageDto,
   AdDraftResponseDto,
   AdFormatResponseDto,
   AdObjectPageDto,
@@ -34,12 +36,16 @@ import {
     AdAcceptedDtoToJSON,
     AdAccountResponseDtoFromJSON,
     AdAccountResponseDtoToJSON,
+    AdAudiencePageDtoFromJSON,
+    AdAudiencePageDtoToJSON,
     AdAudienceResponseDtoFromJSON,
     AdAudienceResponseDtoToJSON,
     AdBotLinkDtoFromJSON,
     AdBotLinkDtoToJSON,
     AdCampaignMetricsDtoFromJSON,
     AdCampaignMetricsDtoToJSON,
+    AdDraftPageDtoFromJSON,
+    AdDraftPageDtoToJSON,
     AdDraftResponseDtoFromJSON,
     AdDraftResponseDtoToJSON,
     AdFormatResponseDtoFromJSON,
@@ -80,17 +86,30 @@ export interface GetAccountsOptionsRequest {
     resource: GetAccountsOptionsResourceEnum;
     id: string;
     offset?: number;
+    search?: string;
     segmentId?: string;
     acceptLanguage?: GetAccountsOptionsAcceptLanguageEnum;
 }
 
 export interface GetAudiencesRequest {
     projectId: string;
+    accountId?: string;
+    segmentId?: string;
+    search?: string;
+    after?: string;
     acceptLanguage?: GetAudiencesAcceptLanguageEnum;
+}
+
+export interface GetAudiences2Request {
+    projectId: string;
+    id: string;
+    acceptLanguage?: GetAudiences2AcceptLanguageEnum;
 }
 
 export interface GetDraftsRequest {
     projectId: string;
+    search?: string;
+    after?: string;
     acceptLanguage?: GetDraftsAcceptLanguageEnum;
 }
 
@@ -115,10 +134,11 @@ export interface GetOauthCallbackRequest {
 
 export interface GetObjectsRequest {
     projectId: string;
+    search?: string;
+    after?: string;
     accountId?: string;
     kind?: GetObjectsKindEnum;
     parentId?: string;
-    after?: string;
     acceptLanguage?: GetObjectsAcceptLanguageEnum;
 }
 
@@ -237,7 +257,7 @@ export class AdvertisingApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
+     * . , total_budget_minor 190 weekly_budget_minor . . end_date=null.
      *
      */
     async draftsRaw(requestParameters: DraftsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AdDraftResponseDto>> {
@@ -299,7 +319,7 @@ export class AdvertisingApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
+     * . , total_budget_minor 190 weekly_budget_minor . . end_date=null.
      *
      */
     async drafts(requestParameters: DraftsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdDraftResponseDto> {
@@ -308,7 +328,7 @@ export class AdvertisingApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
+     * , . campaigns_access = active. audiences_access = active.
      *
      */
     async getAccountsRaw(requestParameters: GetAccountsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AdAccountResponseDto>>> {
@@ -360,7 +380,7 @@ export class AdvertisingApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
+     * , . campaigns_access = active. audiences_access = active.
      *
      */
     async getAccounts(requestParameters: GetAccountsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AdAccountResponseDto>> {
@@ -369,7 +389,7 @@ export class AdvertisingApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , .
+     * (search ), , , , , .
      *
      */
     async getAccountsOptionsRaw(requestParameters: GetAccountsOptionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AdOptionDto>>> {
@@ -402,6 +422,10 @@ export class AdvertisingApi extends runtime.BaseAPI {
 
         if (requestParameters['offset'] != null) {
             queryParameters['offset'] = requestParameters['offset'];
+        }
+
+        if (requestParameters['search'] != null) {
+            queryParameters['search'] = requestParameters['search'];
         }
 
         if (requestParameters['segmentId'] != null) {
@@ -447,7 +471,7 @@ export class AdvertisingApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , .
+     * (search ), , , , , .
      *
      */
     async getAccountsOptions(requestParameters: GetAccountsOptionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AdOptionDto>> {
@@ -459,7 +483,7 @@ export class AdvertisingApi extends runtime.BaseAPI {
      * Senler .
      *
      */
-    async getAudiencesRaw(requestParameters: GetAudiencesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AdAudienceResponseDto>>> {
+    async getAudiencesRaw(requestParameters: GetAudiencesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AdAudiencePageDto>> {
         if (requestParameters['projectId'] == null) {
             throw new runtime.RequiredError(
                 'projectId',
@@ -471,6 +495,22 @@ export class AdvertisingApi extends runtime.BaseAPI {
 
         if (requestParameters['projectId'] != null) {
             queryParameters['project_id'] = requestParameters['projectId'];
+        }
+
+        if (requestParameters['accountId'] != null) {
+            queryParameters['account_id'] = requestParameters['accountId'];
+        }
+
+        if (requestParameters['segmentId'] != null) {
+            queryParameters['segment_id'] = requestParameters['segmentId'];
+        }
+
+        if (requestParameters['search'] != null) {
+            queryParameters['search'] = requestParameters['search'];
+        }
+
+        if (requestParameters['after'] != null) {
+            queryParameters['after'] = requestParameters['after'];
         }
 
         const headerParameters: runtime.HTTPHeaders = {};
@@ -504,14 +544,14 @@ export class AdvertisingApi extends runtime.BaseAPI {
             query: queryParameters,
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(AdAudienceResponseDtoFromJSON));
+        return new runtime.JSONApiResponse(response, (jsonValue) => AdAudiencePageDtoFromJSON(jsonValue));
     }
 
     /**
      * Senler .
      *
      */
-    async getAudiences(requestParameters: GetAudiencesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AdAudienceResponseDto>> {
+    async getAudiences(requestParameters: GetAudiencesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdAudiencePageDto> {
         const response = await this.getAudiencesRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -520,11 +560,18 @@ export class AdvertisingApi extends runtime.BaseAPI {
      * .
      *
      */
-    async getDraftsRaw(requestParameters: GetDraftsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AdDraftResponseDto>>> {
+    async getAudiences2Raw(requestParameters: GetAudiences2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AdAudienceResponseDto>> {
         if (requestParameters['projectId'] == null) {
             throw new runtime.RequiredError(
                 'projectId',
-                'Required parameter "projectId" was null or undefined when calling getDrafts().'
+                'Required parameter "projectId" was null or undefined when calling getAudiences2().'
+            );
+        }
+
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError(
+                'id',
+                'Required parameter "id" was null or undefined when calling getAudiences2().'
             );
         }
 
@@ -559,20 +606,89 @@ export class AdvertisingApi extends runtime.BaseAPI {
         }
 
         const response = await this.request({
-            path: `/api/advertising/drafts`,
+            path: `/api/advertising/audiences/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
             headers: headerParameters,
             query: queryParameters,
         }, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(AdDraftResponseDtoFromJSON));
+        return new runtime.JSONApiResponse(response, (jsonValue) => AdAudienceResponseDtoFromJSON(jsonValue));
     }
 
     /**
      * .
      *
      */
-    async getDrafts(requestParameters: GetDraftsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AdDraftResponseDto>> {
+    async getAudiences2(requestParameters: GetAudiences2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdAudienceResponseDto> {
+        const response = await this.getAudiences2Raw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * .
+     *
+     */
+    async getDraftsRaw(requestParameters: GetDraftsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AdDraftPageDto>> {
+        if (requestParameters['projectId'] == null) {
+            throw new runtime.RequiredError(
+                'projectId',
+                'Required parameter "projectId" was null or undefined when calling getDrafts().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['projectId'] != null) {
+            queryParameters['project_id'] = requestParameters['projectId'];
+        }
+
+        if (requestParameters['search'] != null) {
+            queryParameters['search'] = requestParameters['search'];
+        }
+
+        if (requestParameters['after'] != null) {
+            queryParameters['after'] = requestParameters['after'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
+        }
+
+        const response = await this.request({
+            path: `/api/advertising/drafts`,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => AdDraftPageDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * .
+     *
+     */
+    async getDrafts(requestParameters: GetDraftsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdDraftPageDto> {
         const response = await this.getDraftsRaw(requestParameters, initOverrides);
         return await response.value();
     }
@@ -786,6 +902,14 @@ export class AdvertisingApi extends runtime.BaseAPI {
             queryParameters['project_id'] = requestParameters['projectId'];
         }
 
+        if (requestParameters['search'] != null) {
+            queryParameters['search'] = requestParameters['search'];
+        }
+
+        if (requestParameters['after'] != null) {
+            queryParameters['after'] = requestParameters['after'];
+        }
+
         if (requestParameters['accountId'] != null) {
             queryParameters['account_id'] = requestParameters['accountId'];
         }
@@ -796,10 +920,6 @@ export class AdvertisingApi extends runtime.BaseAPI {
 
         if (requestParameters['parentId'] != null) {
             queryParameters['parent_id'] = requestParameters['parentId'];
-        }
-
-        if (requestParameters['after'] != null) {
-            queryParameters['after'] = requestParameters['after'];
         }
 
         const headerParameters: runtime.HTTPHeaders = {};
@@ -1335,9 +1455,12 @@ export type GetAccountsAcceptLanguageEnum = typeof GetAccountsAcceptLanguageEnum
  */
 export const GetAccountsOptionsResourceEnum = {
     Packages: 'packages',
-    LeadForms: 'lead_forms',
     Feeds: 'feeds',
-    Targets: 'targets'
+    Targets: 'targets',
+    Regions: 'regions',
+    Images: 'images',
+    Goals: 'goals',
+    Counters: 'counters'
 } as const;
 export type GetAccountsOptionsResourceEnum = typeof GetAccountsOptionsResourceEnum[keyof typeof GetAccountsOptionsResourceEnum];
 /**
@@ -1356,6 +1479,14 @@ export const GetAudiencesAcceptLanguageEnum = {
     En: 'en'
 } as const;
 export type GetAudiencesAcceptLanguageEnum = typeof GetAudiencesAcceptLanguageEnum[keyof typeof GetAudiencesAcceptLanguageEnum];
+/**
+ * @export
+ */
+export const GetAudiences2AcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+} as const;
+export type GetAudiences2AcceptLanguageEnum = typeof GetAudiences2AcceptLanguageEnum[keyof typeof GetAudiences2AcceptLanguageEnum];
 /**
  * @export
  */

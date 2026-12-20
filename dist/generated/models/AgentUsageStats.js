@@ -46,7 +46,7 @@ function AgentUsageStatsFromJSONTyped(json, ignoreDiscriminator) {
     return {
         'agentId': json['agent_id'],
         'agentName': json['agent_name'] == null ? undefined : json['agent_name'],
-        'agentAvatarUrl': json['agent_avatar_url'] == null ? undefined : json['agent_avatar_url'],
+        'agentAvatarUrl': json['agent_avatar_url'],
         'eventsCount': json['events_count'],
         'dialogsCount': json['dialogs_count'],
         'providerCost': json['provider_cost'],

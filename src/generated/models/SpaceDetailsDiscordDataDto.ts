@@ -102,7 +102,7 @@ export function SpaceDetailsDiscordDataDtoFromJSONTyped(json: any, ignoreDiscrim
         'categoryId': json['category_id'] == null ? undefined : json['category_id'],
         'channelId': json['channel_id'] == null ? undefined : json['channel_id'],
         'threadId': json['thread_id'] == null ? undefined : json['thread_id'],
-        'guildIconHash': json['guild_icon_hash'] == null ? undefined : json['guild_icon_hash'],
+        'guildIconHash': json['guild_icon_hash'],
         'channelTypeCode': json['channel_type_code'] == null ? undefined : json['channel_type_code'],
         'nsfw': json['nsfw'] == null ? undefined : json['nsfw'],
         'archived': json['archived'] == null ? undefined : json['archived'],

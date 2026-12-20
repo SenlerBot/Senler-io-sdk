@@ -56,7 +56,7 @@ function CreateLandingActionBlockDtoFromJSONTyped(json, ignoreDiscriminator) {
         'type': json['type'],
         'isVisible': json['is_visible'],
         'payload': json['payload'],
-        'action': json['action'] == null ? undefined : (0, LandingVariantInitialContentDtoAction_1.LandingVariantInitialContentDtoActionFromJSON)(json['action']),
+        'action': json['action'] == null ? json['action'] : (0, LandingVariantInitialContentDtoAction_1.LandingVariantInitialContentDtoActionFromJSON)(json['action']),
         'afterBlockId': json['after_block_id'] == null ? undefined : json['after_block_id'],
         'beforeBlockId': json['before_block_id'] == null ? undefined : json['before_block_id'],
     };

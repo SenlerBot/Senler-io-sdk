@@ -142,9 +142,9 @@ export function MetricsLogItemDtoFromJSONTyped(json: any, ignoreDiscriminator: b
         'agent': MetricsLogAgentDtoFromJSON(json['agent']),
         'metric': MetricsLogMetricDtoFromJSON(json['metric']),
         'value': json['value'],
-        'numericValue': json['numeric_value'] == null ? undefined : json['numeric_value'],
+        'numericValue': json['numeric_value'],
         'confidenceScore': json['confidence_score'],
-        'evaluation': json['evaluation'] == null ? undefined : MetricsLogEvaluationDtoFromJSON(json['evaluation']),
+        'evaluation': json['evaluation'] == null ? json['evaluation'] : MetricsLogEvaluationDtoFromJSON(json['evaluation']),
         'channelId': json['channel_id'],
     };
 }

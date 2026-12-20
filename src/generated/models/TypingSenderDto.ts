@@ -62,7 +62,8 @@ export interface TypingSenderDto {
  * @export
  */
 export const TypingSenderDtoTypeEnum = {
-    Lead: 'lead',
+    Contact: 'contact',
+    ExternalUser: 'external_user',
     User: 'user',
     Admin: 'admin',
     App: 'app',

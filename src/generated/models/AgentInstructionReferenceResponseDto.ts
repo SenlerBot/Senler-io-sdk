@@ -20,7 +20,7 @@ import { mapValues } from '../runtime';
  */
 export interface AgentInstructionReferenceResponseDto {
     /**
-     * : knowledge_file, knowledge_folder, knowledge_table, project_variable, lead_variable, dialog_variable, segment, funnel_stage, plugin_tool, plugin_event, mcp_server.
+     * : knowledge_file, knowledge_folder, knowledge_table, project_variable, contact_variable, dialog_variable, segment, funnel_stage, plugin_tool, plugin_event, mcp_server.
      * @type {string}
      * @memberof AgentInstructionReferenceResponseDto
      */
@@ -54,7 +54,7 @@ export const AgentInstructionReferenceResponseDtoResourceTypeEnum = {
     KnowledgeFolder: 'knowledge_folder',
     KnowledgeTable: 'knowledge_table',
     ProjectVariable: 'project_variable',
-    LeadVariable: 'lead_variable',
+    ContactVariable: 'contact_variable',
     DialogVariable: 'dialog_variable',
     Segment: 'segment',
     FunnelStage: 'funnel_stage',

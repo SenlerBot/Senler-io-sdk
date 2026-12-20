@@ -45,8 +45,8 @@ export interface HistoryScanRequest {
 export class ChannelsHistoryApi extends runtime.BaseAPI {
 
     /**
-     * coverage/status : , , .
-     * scan
+     * ID , (history_covered_from history_covered_to), , .
+     *
      */
     async getHistoryScanRaw(requestParameters: GetHistoryScanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ChannelHistoryScanResponseDto>> {
         if (requestParameters['channelId'] == null) {
@@ -93,8 +93,8 @@ export class ChannelsHistoryApi extends runtime.BaseAPI {
     }
 
     /**
-     * coverage/status : , , .
-     * scan
+     * ID , (history_covered_from history_covered_to), , .
+     *
      */
     async getHistoryScan(requestParameters: GetHistoryScanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ChannelHistoryScanResponseDto> {
         const response = await this.getHistoryScanRaw(requestParameters, initOverrides);
@@ -102,8 +102,8 @@ export class ChannelsHistoryApi extends runtime.BaseAPI {
     }
 
     /**
-     * depth_days. Telegram bot token Widget realtime-only .
-     * scan
+     * depth_days ( 30) . Telegram-, , history_supported=false.
+     *
      */
     async historyScanRaw(requestParameters: HistoryScanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ChannelHistoryScanResponseDto>> {
         if (requestParameters['channelId'] == null) {
@@ -160,8 +160,8 @@ export class ChannelsHistoryApi extends runtime.BaseAPI {
     }
 
     /**
-     * depth_days. Telegram bot token Widget realtime-only .
-     * scan
+     * depth_days ( 30) . Telegram-, , history_supported=false.
+     *
      */
     async historyScan(requestParameters: HistoryScanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ChannelHistoryScanResponseDto> {
         const response = await this.historyScanRaw(requestParameters, initOverrides);

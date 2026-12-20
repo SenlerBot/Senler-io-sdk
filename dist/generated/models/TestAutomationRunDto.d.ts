@@ -22,13 +22,19 @@ export interface TestAutomationRunDto {
      */
     triggerNodeId?: string;
     /**
-     * contextual-. lead_id, dialog_id. .
+     * UUID . .
      * @type {string}
      * @memberof TestAutomationRunDto
      */
-    leadId?: string | null;
+    targetEntryId?: string;
     /**
-     * contextual-. lead_id channel_id, .
+     * ID , 24 . channel_id, .
+     * @type {string}
+     * @memberof TestAutomationRunDto
+     */
+    contactId?: string;
+    /**
+     * contextual-. contact_id channel_id, .
      * @type {string}
      * @memberof TestAutomationRunDto
      */
@@ -40,7 +46,7 @@ export interface TestAutomationRunDto {
      */
     sourceMessageId?: string | null;
     /**
-     * . channel_id .
+     * UUID contact_id. . channel_id API . , .
      * @type {string}
      * @memberof TestAutomationRunDto
      */

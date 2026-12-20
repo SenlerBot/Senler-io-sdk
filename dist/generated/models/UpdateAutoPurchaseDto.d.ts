@@ -22,7 +22,7 @@ export interface UpdateAutoPurchaseDto {
      */
     enabled: boolean;
     /**
-     * ID ( enabled=true)
+     * UUID . enabled = true UUID. enabled = false null.
      * @type {string}
      * @memberof UpdateAutoPurchaseDto
      */

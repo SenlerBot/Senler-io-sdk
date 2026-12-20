@@ -71,6 +71,24 @@ export interface AutomationTaskResponseDto {
      */
     nodeName: string | null;
     /**
+     * , .
+     * @type {string}
+     * @memberof AutomationTaskResponseDto
+     */
+    nameAtExecution?: string;
+    /**
+     * ID .
+     * @type {boolean}
+     * @memberof AutomationTaskResponseDto
+     */
+    nodeRemoved?: boolean;
+    /**
+     * .
+     * @type {string}
+     * @memberof AutomationTaskResponseDto
+     */
+    nodeType?: AutomationTaskResponseDtoNodeTypeEnum;
+    /**
      * , claim .
      * @type {string}
      * @memberof AutomationTaskResponseDto
@@ -154,6 +172,72 @@ export interface AutomationTaskResponseDto {
 /**
  * @export
  */
+export const AutomationTaskResponseDtoNodeTypeEnum = {
+    TriggerBirthday: 'trigger.birthday',
+    TriggerStart: 'trigger.start',
+    TriggerStartButton: 'trigger.start_button',
+    TriggerMembershipJoined: 'trigger.membership_joined',
+    TriggerIncomingMessage: 'trigger.incoming_message',
+    TriggerSegmentEntered: 'trigger.segment_entered',
+    TriggerEvent: 'trigger.event',
+    TriggerMessageEvent: 'trigger.message_event',
+    TriggerDialogEvent: 'trigger.dialog_event',
+    TriggerContactEvent: 'trigger.contact_event',
+    TriggerAppEvent: 'trigger.app_event',
+    TriggerLandingForm: 'trigger.landing_form',
+    TriggerBooking: 'trigger.booking',
+    TriggerPaymentReceived: 'trigger.payment_received',
+    TriggerTelegramPostStars: 'trigger.telegram_post_stars',
+    ConditionGroup: 'condition.group',
+    ConditionVariable: 'condition.variable',
+    ConditionAi: 'condition.ai',
+    ConditionDateTime: 'condition.date_time',
+    ConditionSegment: 'condition.segment',
+    ConditionFunnelStage: 'condition.funnel_stage',
+    ConditionAutomation: 'condition.automation',
+    ConditionAgent: 'condition.agent',
+    ConditionOperatorAssignment: 'condition.operator_assignment',
+    ConditionChannelType: 'condition.channel_type',
+    ConditionContactChannelState: 'condition.contact_channel_state',
+    ConditionTableRow: 'condition.table_row',
+    BranchRandom: 'branch.random',
+    ActionSetVariable: 'action.set_variable',
+    ActionMessage: 'action.message',
+    ActionDeleteMessage: 'action.delete_message',
+    ActionPoll: 'action.poll',
+    ActionVkGallery: 'action.vk_gallery',
+    ActionTelegramWidget: 'action.telegram_widget',
+    ActionTelegramInvoice: 'action.telegram_invoice',
+    ActionTyping: 'action.typing',
+    ActionRequestPhone: 'action.request_phone',
+    ActionRequestLocation: 'action.request_location',
+    ActionExternalKeyboard: 'action.external_keyboard',
+    ActionActivity: 'action.activity',
+    ActionTelegramCallbackNotice: 'action.telegram_callback_notice',
+    ActionAgentRequest: 'action.agent_request',
+    ActionAddSegment: 'action.add_segment',
+    ActionMoveFunnelStage: 'action.move_funnel_stage',
+    ActionRemoveSegment: 'action.remove_segment',
+    ActionAddAutomation: 'action.add_automation',
+    ActionRemoveAutomation: 'action.remove_automation',
+    ActionAssignAgent: 'action.assign_agent',
+    ActionUnassignAgent: 'action.unassign_agent',
+    ActionHandoffToOperator: 'action.handoff_to_operator',
+    ActionTableWrite: 'action.table_write',
+    ActionHttp: 'action.http',
+    ActionCode: 'action.code',
+    ActionApp: 'action.app',
+    ActionBooking: 'action.booking',
+    ControlWait: 'control.wait',
+    ControlStopRun: 'control.stop_run',
+    ControlLoop: 'control.loop',
+    ControlReturn: 'control.return'
+} as const;
+export type AutomationTaskResponseDtoNodeTypeEnum = typeof AutomationTaskResponseDtoNodeTypeEnum[keyof typeof AutomationTaskResponseDtoNodeTypeEnum];
+
+/**
+ * @export
+ */
 export const AutomationTaskResponseDtoStatusEnum = {
     Queued: 'queued',
     Processing: 'processing',
@@ -217,13 +301,16 @@ export function AutomationTaskResponseDtoFromJSONTyped(json: any, ignoreDiscrimi
         'id': json['id'],
         'nodeId': json['node_id'],
         'nodeName': json['node_name'],
+        'nameAtExecution': json['name_at_execution'] == null ? undefined : json['name_at_execution'],
+        'nodeRemoved': json['node_removed'] == null ? undefined : json['node_removed'],
+        'nodeType': json['node_type'] == null ? undefined : json['node_type'],
         'versionId': json['version_id'],
         'status': json['status'],
         'waitKind': json['wait_kind'],
         'attempt': json['attempt'],
         'maxAttempts': json['max_attempts'],
         'availableAt': (new Date(json['available_at'])),
-        'errorMessage': json['error_message'] == null ? undefined : json['error_message'],
+        'errorMessage': json['error_message'],
         'errorDetails': json['error_details'] == null ? undefined : json['error_details'],
         'createdAt': (new Date(json['created_at'])),
         'updatedAt': (new Date(json['updated_at'])),
@@ -250,6 +337,9 @@ export function AutomationTaskResponseDtoToJSONTyped(value?: AutomationTaskRespo
         'id': value['id'],
         'node_id': value['nodeId'],
         'node_name': value['nodeName'],
+        'name_at_execution': value['nameAtExecution'],
+        'node_removed': value['nodeRemoved'],
+        'node_type': value['nodeType'],
         'version_id': value['versionId'],
         'status': value['status'],
         'wait_kind': value['waitKind'],

@@ -31,7 +31,7 @@ exports.EmitAppAutomationEventResponseDtoStatusEnum = {
  */
 exports.EmitAppAutomationEventResponseDtoRouteEnum = {
     DealDialog: 'deal_dialog',
-    LeadDialog: 'lead_dialog',
+    ContactDialog: 'contact_dialog',
     CreatedDialog: 'created_dialog',
     Unresolved: 'unresolved'
 };

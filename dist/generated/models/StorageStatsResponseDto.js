@@ -87,7 +87,7 @@ function StorageStatsResponseDtoFromJSONTyped(json, ignoreDiscriminator) {
         'availableSizeFormatted': json['available_size_formatted'],
         'usagePercent': json['usage_percent'],
         'isOverLimit': json['is_over_limit'],
-        'tariff': json['tariff'] == null ? undefined : (0, StorageTariffDto_1.StorageTariffDtoFromJSON)(json['tariff']),
+        'tariff': json['tariff'] == null ? json['tariff'] : (0, StorageTariffDto_1.StorageTariffDtoFromJSON)(json['tariff']),
         'usedFiles': json['used_files'],
         'usedSize': json['used_size'],
         'usedSizeFormatted': json['used_size_formatted'],

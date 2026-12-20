@@ -221,7 +221,7 @@ export class SupportOperatorsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , .
+     * , . , , .
      *
      */
     async getSupportOperatorsAutoAssignmentRaw(requestParameters: GetSupportOperatorsAutoAssignmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SupportAutoAssignmentSettingsDto>> {
@@ -269,7 +269,7 @@ export class SupportOperatorsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , .
+     * , . , , .
      *
      */
     async getSupportOperatorsAutoAssignment(requestParameters: GetSupportOperatorsAutoAssignmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SupportAutoAssignmentSettingsDto> {

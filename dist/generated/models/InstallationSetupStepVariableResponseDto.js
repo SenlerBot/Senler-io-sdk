@@ -69,8 +69,8 @@ function InstallationSetupStepVariableResponseDtoFromJSONTyped(json, ignoreDiscr
         'label': (0, LocalizedTextDto_1.LocalizedTextDtoFromJSON)(json['label']),
         'description': json['description'] == null ? undefined : (0, LocalizedTextDto_1.LocalizedTextDtoFromJSON)(json['description']),
         'isRequired': json['is_required'],
-        'exampleValue': json['example_value'] == null ? undefined : json['example_value'],
-        'currentValue': json['current_value'] == null ? undefined : json['current_value'],
+        'exampleValue': json['example_value'],
+        'currentValue': json['current_value'],
     };
 }
 function InstallationSetupStepVariableResponseDtoToJSON(json) {

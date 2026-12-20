@@ -56,6 +56,18 @@ export interface AutomationTransitionEventResponseDto {
      */
     buttonTextSnapshot: string | null;
     /**
+     * .
+     * @type {string}
+     * @memberof AutomationTransitionEventResponseDto
+     */
+    branchName?: string;
+    /**
+     * .
+     * @type {string}
+     * @memberof AutomationTransitionEventResponseDto
+     */
+    bookingOperation?: string;
+    /**
      * ID , .
      * @type {string}
      * @memberof AutomationTransitionEventResponseDto
@@ -73,6 +85,12 @@ export interface AutomationTransitionEventResponseDto {
      * @memberof AutomationTransitionEventResponseDto
      */
     outcome: AutomationTransitionEventResponseDtoOutcomeEnum;
+    /**
+     * , .
+     * @type {string}
+     * @memberof AutomationTransitionEventResponseDto
+     */
+    rejectionReason?: AutomationTransitionEventResponseDtoRejectionReasonEnum;
     /**
      * created at.
      * @type {Date}
@@ -92,6 +110,14 @@ export const AutomationTransitionEventResponseDtoOutcomeEnum = {
     Rejected: 'rejected'
 } as const;
 export type AutomationTransitionEventResponseDtoOutcomeEnum = typeof AutomationTransitionEventResponseDtoOutcomeEnum[keyof typeof AutomationTransitionEventResponseDtoOutcomeEnum];
+
+/**
+ * @export
+ */
+export const AutomationTransitionEventResponseDtoRejectionReasonEnum = {
+    ButtonRemoved: 'button_removed'
+} as const;
+export type AutomationTransitionEventResponseDtoRejectionReasonEnum = typeof AutomationTransitionEventResponseDtoRejectionReasonEnum[keyof typeof AutomationTransitionEventResponseDtoRejectionReasonEnum];
 
 
 /**
@@ -127,9 +153,12 @@ export function AutomationTransitionEventResponseDtoFromJSONTyped(json: any, ign
         'sourcePort': json['source_port'],
         'buttonId': json['button_id'],
         'buttonTextSnapshot': json['button_text_snapshot'],
+        'branchName': json['branch_name'] == null ? undefined : json['branch_name'],
+        'bookingOperation': json['booking_operation'] == null ? undefined : json['booking_operation'],
         'sourceEventId': json['source_event_id'],
         'targetNodeIds': json['target_node_ids'],
         'outcome': json['outcome'],
+        'rejectionReason': json['rejection_reason'] == null ? undefined : json['rejection_reason'],
         'createdAt': (new Date(json['created_at'])),
     };
 }
@@ -151,9 +180,12 @@ export function AutomationTransitionEventResponseDtoToJSONTyped(value?: Automati
         'source_port': value['sourcePort'],
         'button_id': value['buttonId'],
         'button_text_snapshot': value['buttonTextSnapshot'],
+        'branch_name': value['branchName'],
+        'booking_operation': value['bookingOperation'],
         'source_event_id': value['sourceEventId'],
         'target_node_ids': value['targetNodeIds'],
         'outcome': value['outcome'],
+        'rejection_reason': value['rejectionReason'],
         'created_at': ((value['createdAt']).toISOString()),
     };
 }

@@ -46,7 +46,7 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.SetupStepsSubscriptionLinksAcceptLanguageEnum = exports.SetupStepsSetDefaultAgentAcceptLanguageEnum = exports.SetupStepsSelectRecipientAcceptLanguageEnum = exports.SetupStepsFillVariablesAcceptLanguageEnum = exports.SetupStepsCustomInstructionAcceptLanguageEnum = exports.SetupStepsConfigureConsentsAcceptLanguageEnum = exports.SetupStepsAssignAgentToDialogAcceptLanguageEnum = exports.AppInstallationSetupApi = void 0;
+exports.SetupStepsSubscriptionLinksAcceptLanguageEnum = exports.SetupStepsSetDefaultAgentAcceptLanguageEnum = exports.SetupStepsSelectRecipientAcceptLanguageEnum = exports.SetupStepsFillVariablesAcceptLanguageEnum = exports.SetupStepsCustomInstructionAcceptLanguageEnum = exports.SetupStepsCreateFromTemplateAcceptLanguageEnum = exports.SetupStepsConfigureConsentsAcceptLanguageEnum = exports.SetupStepsAssignAgentToDialogAcceptLanguageEnum = exports.AppInstallationSetupApi = void 0;
 const runtime = __importStar(require("../runtime"));
 const index_1 = require("../models/index");
 /**
@@ -136,8 +136,49 @@ class AppInstallationSetupApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * .
-     * custom_instruction
+     * . .
+     *
+     */
+    async setupStepsCreateFromTemplateRaw(requestParameters, initOverrides) {
+        if (requestParameters['installationId'] == null) {
+            throw new runtime.RequiredError('installationId', 'Required parameter "installationId" was null or undefined when calling setupStepsCreateFromTemplate().');
+        }
+        if (requestParameters['stepId'] == null) {
+            throw new runtime.RequiredError('stepId', 'Required parameter "stepId" was null or undefined when calling setupStepsCreateFromTemplate().');
+        }
+        if (requestParameters['reconfigureInstallationStepDto'] == null) {
+            throw new runtime.RequiredError('reconfigureInstallationStepDto', 'Required parameter "reconfigureInstallationStepDto" was null or undefined when calling setupStepsCreateFromTemplate().');
+        }
+        const queryParameters = {};
+        const headerParameters = {};
+        headerParameters['Content-Type'] = 'application/json';
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_project_apps"]);
+        }
+        const response = await this.request({
+            path: `/api/project-apps/installed/{installationId}/setup/steps/{stepId}/create-from-template`.replace(`{${"installationId"}}`, encodeURIComponent(String(requestParameters['installationId']))).replace(`{${"stepId"}}`, encodeURIComponent(String(requestParameters['stepId']))),
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: (0, index_1.ReconfigureInstallationStepDtoToJSON)(requestParameters['reconfigureInstallationStepDto']),
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.InstallationSetupResponseDtoFromJSON)(jsonValue));
+    }
+    /**
+     * . .
+     *
+     */
+    async setupStepsCreateFromTemplate(requestParameters, initOverrides) {
+        const response = await this.setupStepsCreateFromTemplateRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+    /**
+     * . .
+     *
      */
     async setupStepsCustomInstructionRaw(requestParameters, initOverrides) {
         if (requestParameters['installationId'] == null) {
@@ -169,8 +210,8 @@ class AppInstallationSetupApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.InstallationSetupResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * .
-     * custom_instruction
+     * . .
+     *
      */
     async setupStepsCustomInstruction(requestParameters, initOverrides) {
         const response = await this.setupStepsCustomInstructionRaw(requestParameters, initOverrides);
@@ -178,7 +219,7 @@ class AppInstallationSetupApi extends runtime.BaseAPI {
     }
     /**
      * .
-     * fill_variables
+     *
      */
     async setupStepsFillVariablesRaw(requestParameters, initOverrides) {
         if (requestParameters['installationId'] == null) {
@@ -211,14 +252,14 @@ class AppInstallationSetupApi extends runtime.BaseAPI {
     }
     /**
      * .
-     * fill_variables
+     *
      */
     async setupStepsFillVariables(requestParameters, initOverrides) {
         const response = await this.setupStepsFillVariablesRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * dialog_id lead_id. ID .
+     * dialog_id contact_id. UUID channel_id. ID .
      *
      */
     async setupStepsSelectRecipientRaw(requestParameters, initOverrides) {
@@ -251,7 +292,7 @@ class AppInstallationSetupApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.InstallationSetupResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * dialog_id lead_id. ID .
+     * dialog_id contact_id. UUID channel_id. ID .
      *
      */
     async setupStepsSelectRecipient(requestParameters, initOverrides) {
@@ -353,6 +394,13 @@ exports.SetupStepsAssignAgentToDialogAcceptLanguageEnum = {
  * @export
  */
 exports.SetupStepsConfigureConsentsAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+};
+/**
+ * @export
+ */
+exports.SetupStepsCreateFromTemplateAcceptLanguageEnum = {
     Ru: 'ru',
     En: 'en'
 };

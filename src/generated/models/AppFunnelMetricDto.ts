@@ -92,7 +92,7 @@ export type AppFunnelMetricDtoTimeModesEnum = typeof AppFunnelMetricDtoTimeModes
 export const AppFunnelMetricDtoIdentityEnum = {
     None: 'none',
     ExternalId: 'external_id',
-    LeadId: 'lead_id'
+    ContactId: 'contact_id'
 } as const;
 export type AppFunnelMetricDtoIdentityEnum = typeof AppFunnelMetricDtoIdentityEnum[keyof typeof AppFunnelMetricDtoIdentityEnum];
 

@@ -10,7 +10,7 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import type { AppendTypedKnowledgeTableRowsDto, ClearKnowledgeTableRangeDto, CopyKnowledgeTableRangeDto, CreateKnowledgeFileDto, CreateKnowledgeFolderDto, CreateKnowledgeTableDto, FormatKnowledgeTableRangeDto, ImportProjectKnowledgeImageDto, InsertKnowledgeTableColumnsDto, InsertKnowledgeTableRowsDto, KnowledgeArchiveImportOperationResponseDto, KnowledgeFileResponseDto, KnowledgeFolderResponseDto, KnowledgeImageRecognitionEstimateResponseDto, KnowledgeImageRecognitionRunResponseDto, KnowledgeResourceListResponseDto, KnowledgeResourcesResponseDto, KnowledgeTableMutationResponseDto, KnowledgeTableRangeResponseDto, KnowledgeTableResponseDto, KnowledgeTableRowsResponseDto, KnowledgeTableSchemaResponseDto, KnowledgeTableSheetSessionResponseDto, MergeKnowledgeTableCellsDto, MoveKnowledgeTableColumnsDto, MoveKnowledgeTableRangeDto, MoveKnowledgeTableRowsDto, PaginatedKnowledgeBaseSearchResponseDto, QueryKnowledgeTableRowsDto, ResizeKnowledgeTableColumnsDto, ResizeKnowledgeTableRowsDto, ResolveKnowledgeArchiveImportConflictDto, SetKnowledgeTableColumnsVisibilityDto, SetKnowledgeTableRangeBordersDto, SetKnowledgeTableRowsVisibilityDto, UnmergeKnowledgeTableCellsDto, UpdateKnowledgeFileDto, UpdateKnowledgeFolderDto, UpdateKnowledgeTableDto, UpdateTypedKnowledgeTableCellsDto, WriteTypedKnowledgeTableRangeDto } from '../models/index';
+import type { AppendTypedKnowledgeTableRowsDto, ClearKnowledgeTableRangeDto, CopyKnowledgeTableRangeDto, CreateKnowledgeFileDto, CreateKnowledgeFolderDto, CreateKnowledgeTableDto, FormatKnowledgeTableRangeDto, ImportProjectKnowledgeImageDto, InsertKnowledgeTableColumnsDto, InsertKnowledgeTableRowsDto, KnowledgeArchiveImportOperationResponseDto, KnowledgeFileResponseDto, KnowledgeFolderResponseDto, KnowledgeImageRecognitionEstimateResponseDto, KnowledgeImageRecognitionRunResponseDto, KnowledgeResourceListResponseDto, KnowledgeResourcesResponseDto, KnowledgeTableMutationResponseDto, KnowledgeTableRangeResponseDto, KnowledgeTableResponseDto, KnowledgeTableRowsResponseDto, KnowledgeTableSchemaResponseDto, KnowledgeTableSheetSessionResponseDto, MergeKnowledgeTableCellsDto, MoveKnowledgeTableColumnsDto, MoveKnowledgeTableRangeDto, MoveKnowledgeTableRowsDto, PaginatedKnowledgeBaseSearchResponseDto, ProjectReferenceDto, QueryKnowledgeTableRowsDto, ResizeKnowledgeTableColumnsDto, ResizeKnowledgeTableRowsDto, ResolveKnowledgeArchiveImportConflictDto, SetKnowledgeTableColumnsVisibilityDto, SetKnowledgeTableRangeBordersDto, SetKnowledgeTableRowsVisibilityDto, UnmergeKnowledgeTableCellsDto, UpdateKnowledgeFileDto, UpdateKnowledgeFolderDto, UpdateKnowledgeTableDto, UpdateTypedKnowledgeTableCellsDto, WriteTypedKnowledgeTableRangeDto } from '../models/index';
 export interface ArchiveImportsRequest {
     projectId: string;
     idempotencyKey: string;
@@ -115,8 +115,15 @@ export interface GetResourcesRequest {
     projectId: string;
     limit?: number;
     cursor?: string;
-    parentFolderId?: string | null;
+    parentFolderId?: string;
     acceptLanguage?: GetResourcesAcceptLanguageEnum;
+}
+export interface GetResourcesMetadataRequest {
+    projectId: string;
+    folderIds?: Array<string>;
+    fileIds?: Array<string>;
+    tableIds?: Array<string>;
+    acceptLanguage?: GetResourcesMetadataAcceptLanguageEnum;
 }
 export interface GetResourcesResolveRequest {
     projectId: string;
@@ -128,12 +135,21 @@ export interface GetResourcesResolveRequest {
 export interface GetSearchRequest {
     projectId: string;
     query: string;
-    folderId?: string | null;
+    folderId?: string;
     resourceType?: GetSearchResourceTypeEnum;
     searchMode?: GetSearchSearchModeEnum;
     limit?: number;
     page?: number;
     acceptLanguage?: GetSearchAcceptLanguageEnum;
+}
+export interface GetTableReferencesRequest {
+    projectId: string;
+    search?: string;
+    ids?: Set<string>;
+    isActive?: boolean;
+    limit?: number;
+    afterId?: string;
+    acceptLanguage?: GetTableReferencesAcceptLanguageEnum;
 }
 export interface GetTablesRequest {
     id: string;
@@ -297,23 +313,23 @@ export interface UpdateTablesRowsVisibilityRequest {
  */
 export declare class KnowledgeBaseApi extends runtime.BaseAPI {
     /**
-     * , HTTP-.
+     * . ID . Idempotency-Key.
      * ZIP-
      */
     archiveImportsRaw(requestParameters: ArchiveImportsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeArchiveImportOperationResponseDto>>;
     /**
-     * , HTTP-.
+     * . ID . Idempotency-Key.
      * ZIP-
      */
     archiveImports(requestParameters: ArchiveImportsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeArchiveImportOperationResponseDto>;
     /**
-     * ZIP .
-     * ,
+     * , . ZIP .
+     * ZIP-
      */
     deleteArchiveImportsRaw(requestParameters: DeleteArchiveImportsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
     /**
-     * ZIP .
-     * ,
+     * , . ZIP .
+     * ZIP-
      */
     deleteArchiveImports(requestParameters: DeleteArchiveImportsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
     /**
@@ -417,12 +433,12 @@ export declare class KnowledgeBaseApi extends runtime.BaseAPI {
      */
     getArchiveImports(requestParameters: GetArchiveImportsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeArchiveImportOperationResponseDto>;
     /**
-     * , . include_result=true.
+     * operationId , . include_result=true.
      * ZIP-
      */
     getArchiveImports2Raw(requestParameters: GetArchiveImports2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeArchiveImportOperationResponseDto>>;
     /**
-     * , . include_result=true.
+     * operationId , . include_result=true.
      * ZIP-
      */
     getArchiveImports2(requestParameters: GetArchiveImports2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeArchiveImportOperationResponseDto>;
@@ -467,6 +483,16 @@ export declare class KnowledgeBaseApi extends runtime.BaseAPI {
      */
     getResources(requestParameters: GetResourcesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeResourceListResponseDto>;
     /**
+     * ID. , .
+     * ,
+     */
+    getResourcesMetadataRaw(requestParameters: GetResourcesMetadataRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeResourceListResponseDto>>;
+    /**
+     * ID. , .
+     * ,
+     */
+    getResourcesMetadata(requestParameters: GetResourcesMetadataRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeResourceListResponseDto>;
+    /**
      * , ID .
      *
      */
@@ -478,14 +504,24 @@ export declare class KnowledgeBaseApi extends runtime.BaseAPI {
     getResourcesResolve(requestParameters: GetResourcesResolveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeResourcesResponseDto>;
     /**
      * , .
-     *
+     * ,
      */
     getSearchRaw(requestParameters: GetSearchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PaginatedKnowledgeBaseSearchResponseDto>>;
     /**
      * , .
-     *
+     * ,
      */
     getSearch(requestParameters: GetSearchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PaginatedKnowledgeBaseSearchResponseDto>;
+    /**
+     * .
+     *
+     */
+    getTableReferencesRaw(requestParameters: GetTableReferencesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<ProjectReferenceDto>>>;
+    /**
+     * .
+     *
+     */
+    getTableReferences(requestParameters: GetTableReferencesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<ProjectReferenceDto>>;
     /**
      * .
      *
@@ -507,13 +543,13 @@ export declare class KnowledgeBaseApi extends runtime.BaseAPI {
      */
     getTablesRange(requestParameters: GetTablesRangeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableRangeResponseDto>;
     /**
-     * , . .
-     * workbook
+     * . ID, , , .
+     *
      */
     getTablesSchemaRaw(requestParameters: GetTablesSchemaRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableSchemaResponseDto>>;
     /**
-     * , . .
-     * workbook
+     * . ID, , , .
+     *
      */
     getTablesSchema(requestParameters: GetTablesSchemaRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableSchemaResponseDto>;
     /**
@@ -647,12 +683,12 @@ export declare class KnowledgeBaseApi extends runtime.BaseAPI {
      */
     tablesRowsMove(requestParameters: TablesRowsMoveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableMutationResponseDto>;
     /**
-     * , . equals/contains, columns group_by, , limit offset. total . group_by rows : groups values/count total_groups. , . ; .
+     * , (equals) (contains). . , . total . group_by rows, groups total_groups.
      *
      */
     tablesRowsQueryRaw(requestParameters: TablesRowsQueryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableRowsResponseDto>>;
     /**
-     * , . equals/contains, columns group_by, , limit offset. total . group_by rows : groups values/count total_groups. , . ; .
+     * , (equals) (contains). . , . total . group_by rows, groups total_groups.
      *
      */
     tablesRowsQuery(requestParameters: TablesRowsQueryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableRowsResponseDto>;
@@ -687,22 +723,22 @@ export declare class KnowledgeBaseApi extends runtime.BaseAPI {
      */
     updateArchiveImportsResolution(requestParameters: UpdateArchiveImportsResolutionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeArchiveImportOperationResponseDto>;
     /**
-     * , , .
+     * , , . , ID folder_id.
      *
      */
     updateFilesRaw(requestParameters: UpdateFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeFileResponseDto>>;
     /**
-     * , , .
+     * , , . , ID folder_id.
      *
      */
     updateFiles(requestParameters: UpdateFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeFileResponseDto>;
     /**
-     * , .
+     * . , ID parent_folder_id.
      *
      */
     updateFoldersRaw(requestParameters: UpdateFoldersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeFolderResponseDto>>;
     /**
-     * , .
+     * . , ID parent_folder_id.
      *
      */
     updateFolders(requestParameters: UpdateFoldersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeFolderResponseDto>;
@@ -1016,6 +1052,14 @@ export type GetResourcesAcceptLanguageEnum = typeof GetResourcesAcceptLanguageEn
 /**
  * @export
  */
+export declare const GetResourcesMetadataAcceptLanguageEnum: {
+    readonly Ru: "ru";
+    readonly En: "en";
+};
+export type GetResourcesMetadataAcceptLanguageEnum = typeof GetResourcesMetadataAcceptLanguageEnum[keyof typeof GetResourcesMetadataAcceptLanguageEnum];
+/**
+ * @export
+ */
 export declare const GetResourcesResolveAcceptLanguageEnum: {
     readonly Ru: "ru";
     readonly En: "en";
@@ -1046,6 +1090,14 @@ export declare const GetSearchAcceptLanguageEnum: {
     readonly En: "en";
 };
 export type GetSearchAcceptLanguageEnum = typeof GetSearchAcceptLanguageEnum[keyof typeof GetSearchAcceptLanguageEnum];
+/**
+ * @export
+ */
+export declare const GetTableReferencesAcceptLanguageEnum: {
+    readonly Ru: "ru";
+    readonly En: "en";
+};
+export type GetTableReferencesAcceptLanguageEnum = typeof GetTableReferencesAcceptLanguageEnum[keyof typeof GetTableReferencesAcceptLanguageEnum];
 /**
  * @export
  */

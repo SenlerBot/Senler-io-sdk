@@ -956,7 +956,7 @@ export class ProjectWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * test: true, disabled. event_type ; test. HTTP 2xx , . response_body, .
+     * test: true, disabled. event_type test. HTTP- contact_id , channel_id dialog_id null. test: true . HTTP 2xx . response_body .
      *
      */
     async projectWebhooksTestRaw(requestParameters: ProjectWebhooksTestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<WebhookTestResponseDto>> {
@@ -1012,7 +1012,7 @@ export class ProjectWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * test: true, disabled. event_type ; test. HTTP 2xx , . response_body, .
+     * test: true, disabled. event_type test. HTTP- contact_id , channel_id dialog_id null. test: true . HTTP 2xx . response_body .
      *
      */
     async projectWebhooksTest(requestParameters: ProjectWebhooksTestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<WebhookTestResponseDto> {

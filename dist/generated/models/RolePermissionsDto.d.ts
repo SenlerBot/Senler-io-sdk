@@ -116,13 +116,13 @@ export interface RolePermissionsDto {
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
-    canViewLeads: boolean;
+    canViewContacts: boolean;
     /**
      * ( )
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
-    canManageLeads: boolean;
+    canManageContacts: boolean;
     /**
      *
      * @type {boolean}

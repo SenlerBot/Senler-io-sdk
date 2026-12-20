@@ -50,8 +50,8 @@ export function LandingContactDtoFromJSONTyped(json: any, ignoreDiscriminator: b
     }
     return {
 
-        'phone': json['phone'] == null ? undefined : json['phone'],
-        'email': json['email'] == null ? undefined : json['email'],
+        'phone': json['phone'],
+        'email': json['email'],
     };
 }
 

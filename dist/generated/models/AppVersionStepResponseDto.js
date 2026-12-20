@@ -22,6 +22,7 @@ exports.AppVersionStepResponseDtoToJSONTyped = AppVersionStepResponseDtoToJSONTy
 const DefaultAssignmentResponseDto_1 = require("./DefaultAssignmentResponseDto");
 const AppVersionSubscriptionLinkDto_1 = require("./AppVersionSubscriptionLinkDto");
 const LocalizedTextDto_1 = require("./LocalizedTextDto");
+const AppTemplateResourceResponseDto_1 = require("./AppTemplateResourceResponseDto");
 const AppVersionStepVariableResponseDto_1 = require("./AppVersionStepVariableResponseDto");
 /**
  * @export
@@ -40,6 +41,7 @@ exports.AppVersionStepResponseDtoTypeEnum = {
     AssignAgentToDialog: 'assign_agent_to_dialog',
     CustomInstruction: 'custom_instruction',
     SubscriptionLinks: 'subscription_links',
+    CreateFromTemplate: 'create_from_template',
     ConfigureConsents: 'configure_consents'
 };
 /**
@@ -89,6 +91,7 @@ function AppVersionStepResponseDtoFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
+        'templateResources': json['template_resources'] == null ? undefined : (json['template_resources'].map(AppTemplateResourceResponseDto_1.AppTemplateResourceResponseDtoFromJSON)),
         'id': json['id'],
         'appId': json['app_id'],
         'appVersionId': json['app_version_id'],
@@ -98,10 +101,10 @@ function AppVersionStepResponseDtoFromJSONTyped(json, ignoreDiscriminator) {
         'title': (0, LocalizedTextDto_1.LocalizedTextDtoFromJSON)(json['title']),
         'description': json['description'] == null ? undefined : (0, LocalizedTextDto_1.LocalizedTextDtoFromJSON)(json['description']),
         'isRequired': json['is_required'],
-        'agentResourceId': json['agent_resource_id'] == null ? undefined : json['agent_resource_id'],
-        'segmentResourceId': json['segment_resource_id'] == null ? undefined : json['segment_resource_id'],
+        'agentResourceId': json['agent_resource_id'],
+        'segmentResourceId': json['segment_resource_id'],
         'transferPreviousRecipient': json['transfer_previous_recipient'] == null ? undefined : json['transfer_previous_recipient'],
-        'role': json['role'] == null ? undefined : json['role'],
+        'role': json['role'],
         'variables': (json['variables'].map(AppVersionStepVariableResponseDto_1.AppVersionStepVariableResponseDtoFromJSON)),
         'defaultAssignment': json['default_assignment'] == null ? undefined : (0, DefaultAssignmentResponseDto_1.DefaultAssignmentResponseDtoFromJSON)(json['default_assignment']),
         'subscriptionLinks': (json['subscription_links'].map(AppVersionSubscriptionLinkDto_1.AppVersionSubscriptionLinkDtoFromJSON)),
@@ -118,6 +121,7 @@ function AppVersionStepResponseDtoToJSONTyped(value, ignoreDiscriminator = false
         return value;
     }
     return {
+        'template_resources': value['templateResources'] == null ? undefined : (value['templateResources'].map(AppTemplateResourceResponseDto_1.AppTemplateResourceResponseDtoToJSON)),
         'id': value['id'],
         'app_id': value['appId'],
         'app_version_id': value['appVersionId'],

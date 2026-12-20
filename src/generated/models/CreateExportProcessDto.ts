@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { LeadsFilterDto } from './LeadsFilterDto';
+import type { ContactsFilterDto } from './ContactsFilterDto';
 import {
-    LeadsFilterDtoFromJSON,
-    LeadsFilterDtoFromJSONTyped,
-    LeadsFilterDtoToJSON,
-    LeadsFilterDtoToJSONTyped,
-} from './LeadsFilterDto';
+    ContactsFilterDtoFromJSON,
+    ContactsFilterDtoFromJSONTyped,
+    ContactsFilterDtoToJSON,
+    ContactsFilterDtoToJSONTyped,
+} from './ContactsFilterDto';
 
 /**
  * CreateExportProcessDto.
@@ -35,10 +35,10 @@ export interface CreateExportProcessDto {
     projectId: string;
     /**
      *
-     * @type {LeadsFilterDto}
+     * @type {ContactsFilterDto}
      * @memberof CreateExportProcessDto
      */
-    filters?: LeadsFilterDto;
+    filters?: ContactsFilterDto;
     /**
      * (txt - ID, csv - )
      * @type {string}
@@ -94,7 +94,7 @@ export function CreateExportProcessDtoFromJSONTyped(json: any, ignoreDiscriminat
     return {
 
         'projectId': json['project_id'],
-        'filters': json['filters'] == null ? undefined : LeadsFilterDtoFromJSON(json['filters']),
+        'filters': json['filters'] == null ? undefined : ContactsFilterDtoFromJSON(json['filters']),
         'format': json['format'],
         'encoding': json['encoding'],
     };
@@ -112,7 +112,7 @@ export function CreateExportProcessDtoToJSONTyped(value?: CreateExportProcessDto
     return {
 
         'project_id': value['projectId'],
-        'filters': LeadsFilterDtoToJSON(value['filters']),
+        'filters': ContactsFilterDtoToJSON(value['filters']),
         'format': value['format'],
         'encoding': value['encoding'],
     };

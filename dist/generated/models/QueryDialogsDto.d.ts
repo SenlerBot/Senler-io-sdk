@@ -136,11 +136,17 @@ export interface QueryDialogsDto {
      */
     testAutomationTriggerSessionId?: string;
     /**
-     * ID (ObjectId, , 20 )
+     * ID , 24 . channel_id, . UUID channel_id.
+     * @type {string}
+     * @memberof QueryDialogsDto
+     */
+    contactId?: string;
+    /**
+     * 20 . ID , 24 . channel_id, .
      * @type {Array<string>}
      * @memberof QueryDialogsDto
      */
-    leadId?: Array<string>;
+    contactIds?: Array<string>;
     /**
      * ID (ObjectId, , 100 )
      * @type {Array<string>}
@@ -170,7 +176,7 @@ export interface QueryDialogsDto {
      * @type {string}
      * @memberof QueryDialogsDto
      */
-    leadResponseStatus?: QueryDialogsDtoLeadResponseStatusEnum;
+    contactResponseStatus?: QueryDialogsDtoContactResponseStatusEnum;
     /**
      * : me - , none -
      * @type {string}
@@ -218,7 +224,7 @@ export interface QueryDialogsDto {
      * @type {boolean}
      * @memberof QueryDialogsDto
      */
-    hasLead?: boolean;
+    hasContact?: boolean;
     /**
      * : true - , false -
      * @type {boolean}
@@ -319,12 +325,12 @@ export type QueryDialogsDtoOperatorResponseStatusEnum = typeof QueryDialogsDtoOp
 /**
  * @export
  */
-export declare const QueryDialogsDtoLeadResponseStatusEnum: {
+export declare const QueryDialogsDtoContactResponseStatusEnum: {
     readonly Answered: "answered";
     readonly Unanswered: "unanswered";
     readonly NotApplicable: "not_applicable";
 };
-export type QueryDialogsDtoLeadResponseStatusEnum = typeof QueryDialogsDtoLeadResponseStatusEnum[keyof typeof QueryDialogsDtoLeadResponseStatusEnum];
+export type QueryDialogsDtoContactResponseStatusEnum = typeof QueryDialogsDtoContactResponseStatusEnum[keyof typeof QueryDialogsDtoContactResponseStatusEnum];
 /**
  * @export
  */

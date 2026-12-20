@@ -602,7 +602,7 @@ class ProjectWebhooksApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * test: true, disabled. event_type ; test. HTTP 2xx , . response_body, .
+     * test: true, disabled. event_type test. HTTP- contact_id , channel_id dialog_id null. test: true . HTTP 2xx . response_body .
      *
      */
     async projectWebhooksTestRaw(requestParameters, initOverrides) {
@@ -638,7 +638,7 @@ class ProjectWebhooksApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.WebhookTestResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * test: true, disabled. event_type ; test. HTTP 2xx , . response_body, .
+     * test: true, disabled. event_type test. HTTP- contact_id , channel_id dialog_id null. test: true . HTTP 2xx . response_body .
      *
      */
     async projectWebhooksTest(requestParameters, initOverrides) {

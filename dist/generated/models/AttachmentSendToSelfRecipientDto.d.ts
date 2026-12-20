@@ -20,7 +20,13 @@ export interface AttachmentSendToSelfRecipientDto {
      * @type {string}
      * @memberof AttachmentSendToSelfRecipientDto
      */
-    leadId: string;
+    contactId: string;
+    /**
+     *
+     * @type {string}
+     * @memberof AttachmentSendToSelfRecipientDto
+     */
+    channelId: string;
     /**
      *
      * @type {string}

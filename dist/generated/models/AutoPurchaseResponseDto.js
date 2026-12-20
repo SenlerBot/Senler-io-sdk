@@ -35,7 +35,7 @@ function AutoPurchaseResponseDtoFromJSONTyped(json, ignoreDiscriminator) {
     }
     return {
         'autoPurchaseEnabled': json['auto_purchase_enabled'],
-        'autoPurchaseAddonId': json['auto_purchase_addon_id'] == null ? undefined : json['auto_purchase_addon_id'],
+        'autoPurchaseAddonId': json['auto_purchase_addon_id'],
     };
 }
 function AutoPurchaseResponseDtoToJSON(json) {

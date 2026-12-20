@@ -105,11 +105,11 @@ export function AgentAppOriginDtoFromJSONTyped(json: any, ignoreDiscriminator: b
 
         'appId': json['app_id'],
         'appName': json['app_name'],
-        'appIconUrl': json['app_icon_url'] == null ? undefined : json['app_icon_url'],
-        'installationId': json['installation_id'] == null ? undefined : json['installation_id'],
-        'installationStatus': json['installation_status'] == null ? undefined : json['installation_status'],
-        'installedVersion': json['installed_version'] == null ? undefined : json['installed_version'],
-        'installedAt': json['installed_at'] == null ? undefined : (new Date(json['installed_at'])),
+        'appIconUrl': json['app_icon_url'],
+        'installationId': json['installation_id'],
+        'installationStatus': json['installation_status'],
+        'installedVersion': json['installed_version'],
+        'installedAt': json['installed_at'] == null ? json['installed_at'] : (new Date(json['installed_at'])),
         'settingsViewAllowed': json['settings_view_allowed'],
     };
 }
@@ -131,7 +131,7 @@ export function AgentAppOriginDtoToJSONTyped(value?: AgentAppOriginDto | null, i
         'installation_id': value['installationId'],
         'installation_status': value['installationStatus'],
         'installed_version': value['installedVersion'],
-        'installed_at': value['installedAt'] == null ? undefined : ((value['installedAt'] as any).toISOString()),
+        'installed_at': value['installedAt'] == null ? value['installedAt'] : ((value['installedAt'] as any).toISOString()),
         'settings_view_allowed': value['settingsViewAllowed'],
     };
 }

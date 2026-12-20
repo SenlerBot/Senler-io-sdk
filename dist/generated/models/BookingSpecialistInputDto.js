@@ -24,8 +24,6 @@ exports.BookingSpecialistInputDtoToJSONTyped = BookingSpecialistInputDtoToJSONTy
 function instanceOfBookingSpecialistInputDto(value) {
     if (!('displayName' in value) || value['displayName'] === undefined)
         return false;
-    if (!('position' in value) || value['position'] === undefined)
-        return false;
     if (!('projectMemberId' in value) || value['projectMemberId'] === undefined)
         return false;
     if (!('serviceIds' in value) || value['serviceIds'] === undefined)
@@ -45,9 +43,10 @@ function BookingSpecialistInputDtoFromJSONTyped(json, ignoreDiscriminator) {
         'id': json['id'] == null ? undefined : json['id'],
         'expectedRevision': json['expected_revision'] == null ? undefined : json['expected_revision'],
         'description': json['description'] == null ? undefined : json['description'],
-        'photoUrl': json['photo_url'] == null ? undefined : json['photo_url'],
+        'photoUrl': json['photo_url'],
         'displayName': json['display_name'],
-        'position': json['position'],
+        'positionId': json['position_id'],
+        'position': json['position'] == null ? undefined : json['position'],
         'projectMemberId': json['project_member_id'],
         'serviceIds': json['service_ids'],
         'isActive': json['is_active'],
@@ -66,6 +65,7 @@ function BookingSpecialistInputDtoToJSONTyped(value, ignoreDiscriminator = false
         'description': value['description'],
         'photo_url': value['photoUrl'],
         'display_name': value['displayName'],
+        'position_id': value['positionId'],
         'position': value['position'],
         'project_member_id': value['projectMemberId'],
         'service_ids': value['serviceIds'],

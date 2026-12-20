@@ -112,10 +112,10 @@ export function StatisticsOperatorResponseBreakdownDtoFromJSONTyped(json: any, i
     return {
 
         'operatorUserId': json['operator_user_id'],
-        'operatorEmail': json['operator_email'] == null ? undefined : json['operator_email'],
-        'operatorFirstName': json['operator_first_name'] == null ? undefined : json['operator_first_name'],
-        'operatorLastName': json['operator_last_name'] == null ? undefined : json['operator_last_name'],
-        'operatorAvatarUrl': json['operator_avatar_url'] == null ? undefined : json['operator_avatar_url'],
+        'operatorEmail': json['operator_email'],
+        'operatorFirstName': json['operator_first_name'],
+        'operatorLastName': json['operator_last_name'],
+        'operatorAvatarUrl': json['operator_avatar_url'],
         'firstResponsesCount': json['first_responses_count'],
         'responsesCount': json['responses_count'],
         'averageFirstResponseTimeSeconds': json['average_first_response_time_seconds'],

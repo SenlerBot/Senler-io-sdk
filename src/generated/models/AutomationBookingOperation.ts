@@ -23,6 +23,7 @@ export const AutomationBookingOperation = {
     Availability: 'availability',
     Sessions: 'sessions',
     Appointments: 'appointments',
+    SetVariable: 'set_variable',
     Create: 'create',
     Move: 'move',
     Cancel: 'cancel',

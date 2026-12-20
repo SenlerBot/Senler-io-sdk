@@ -19,6 +19,7 @@ exports.StatisticsAiResponseBreakdownDtoFromJSONTyped = StatisticsAiResponseBrea
 exports.StatisticsAiResponseBreakdownDtoToJSON = StatisticsAiResponseBreakdownDtoToJSON;
 exports.StatisticsAiResponseBreakdownDtoToJSONTyped = StatisticsAiResponseBreakdownDtoToJSONTyped;
 const StatisticsAiResponseRecognitionBreakdownDto_1 = require("./StatisticsAiResponseRecognitionBreakdownDto");
+const StatisticsAiResponseHostedToolsDto_1 = require("./StatisticsAiResponseHostedToolsDto");
 const StatisticsAiResponseAgentReplyBreakdownDto_1 = require("./StatisticsAiResponseAgentReplyBreakdownDto");
 const StatisticsAiResponseAnalyticsBreakdownDto_1 = require("./StatisticsAiResponseAnalyticsBreakdownDto");
 const StatisticsAiResponseMaterialGenerationBreakdownDto_1 = require("./StatisticsAiResponseMaterialGenerationBreakdownDto");
@@ -34,6 +35,8 @@ function instanceOfStatisticsAiResponseBreakdownDto(value) {
         return false;
     if (!('analytics' in value) || value['analytics'] === undefined)
         return false;
+    if (!('hostedTools' in value) || value['hostedTools'] === undefined)
+        return false;
     return true;
 }
 function StatisticsAiResponseBreakdownDtoFromJSON(json) {
@@ -48,6 +51,7 @@ function StatisticsAiResponseBreakdownDtoFromJSONTyped(json, ignoreDiscriminator
         'recognition': (0, StatisticsAiResponseRecognitionBreakdownDto_1.StatisticsAiResponseRecognitionBreakdownDtoFromJSON)(json['recognition']),
         'materialGeneration': (0, StatisticsAiResponseMaterialGenerationBreakdownDto_1.StatisticsAiResponseMaterialGenerationBreakdownDtoFromJSON)(json['material_generation']),
         'analytics': (0, StatisticsAiResponseAnalyticsBreakdownDto_1.StatisticsAiResponseAnalyticsBreakdownDtoFromJSON)(json['analytics']),
+        'hostedTools': (0, StatisticsAiResponseHostedToolsDto_1.StatisticsAiResponseHostedToolsDtoFromJSON)(json['hosted_tools']),
     };
 }
 function StatisticsAiResponseBreakdownDtoToJSON(json) {
@@ -62,5 +66,6 @@ function StatisticsAiResponseBreakdownDtoToJSONTyped(value, ignoreDiscriminator 
         'recognition': (0, StatisticsAiResponseRecognitionBreakdownDto_1.StatisticsAiResponseRecognitionBreakdownDtoToJSON)(value['recognition']),
         'material_generation': (0, StatisticsAiResponseMaterialGenerationBreakdownDto_1.StatisticsAiResponseMaterialGenerationBreakdownDtoToJSON)(value['materialGeneration']),
         'analytics': (0, StatisticsAiResponseAnalyticsBreakdownDto_1.StatisticsAiResponseAnalyticsBreakdownDtoToJSON)(value['analytics']),
+        'hosted_tools': (0, StatisticsAiResponseHostedToolsDto_1.StatisticsAiResponseHostedToolsDtoToJSON)(value['hostedTools']),
     };
 }

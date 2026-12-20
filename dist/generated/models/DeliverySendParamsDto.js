@@ -38,7 +38,7 @@ function DeliverySendParamsDtoFromJSONTyped(json, ignoreDiscriminator) {
     return {
         'deliveryId': json['delivery_id'],
         'deliveryRunId': json['delivery_run_id'],
-        'actorUserId': json['actor_user_id'] == null ? undefined : json['actor_user_id'],
+        'actorUserId': json['actor_user_id'],
     };
 }
 function DeliverySendParamsDtoToJSON(json) {

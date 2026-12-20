@@ -60,7 +60,7 @@ export function MetricsLogAgentDtoFromJSONTyped(json: any, ignoreDiscriminator: 
 
         'id': json['id'],
         'name': json['name'],
-        'avatarUrl': json['avatar_url'] == null ? undefined : json['avatar_url'],
+        'avatarUrl': json['avatar_url'],
     };
 }
 

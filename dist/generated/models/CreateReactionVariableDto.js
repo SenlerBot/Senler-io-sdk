@@ -38,7 +38,7 @@ function CreateReactionVariableDtoFromJSONTyped(json, ignoreDiscriminator) {
         'name': json['name'],
         'description': json['description'] == null ? undefined : json['description'],
         'agentInstruction': json['agent_instruction'] == null ? undefined : json['agent_instruction'],
-        'value': json['value'] == null ? undefined : (0, ReactionValueDto_1.ReactionValueDtoFromJSON)(json['value']),
+        'value': json['value'] == null ? json['value'] : (0, ReactionValueDto_1.ReactionValueDtoFromJSON)(json['value']),
     };
 }
 function CreateReactionVariableDtoToJSON(json) {

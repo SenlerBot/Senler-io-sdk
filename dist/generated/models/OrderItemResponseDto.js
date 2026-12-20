@@ -93,9 +93,9 @@ function OrderItemResponseDtoFromJSONTyped(json, ignoreDiscriminator) {
         'currency': json['currency'],
         'status': json['status'],
         'activationStatus': json['activation_status'],
-        'activationError': json['activation_error'] == null ? undefined : json['activation_error'],
-        'processingStartedAt': json['processing_started_at'] == null ? undefined : (new Date(json['processing_started_at'])),
-        'billingInvoiceId': json['billing_invoice_id'] == null ? undefined : json['billing_invoice_id'],
+        'activationError': json['activation_error'],
+        'processingStartedAt': json['processing_started_at'] == null ? json['processing_started_at'] : (new Date(json['processing_started_at'])),
+        'billingInvoiceId': json['billing_invoice_id'],
         'createdAt': (new Date(json['created_at'])),
     };
 }
@@ -116,7 +116,7 @@ function OrderItemResponseDtoToJSONTyped(value, ignoreDiscriminator = false) {
         'status': value['status'],
         'activation_status': value['activationStatus'],
         'activation_error': value['activationError'],
-        'processing_started_at': value['processingStartedAt'] == null ? undefined : (value['processingStartedAt'].toISOString()),
+        'processing_started_at': value['processingStartedAt'] == null ? value['processingStartedAt'] : (value['processingStartedAt'].toISOString()),
         'billing_invoice_id': value['billingInvoiceId'],
         'created_at': ((value['createdAt']).toISOString()),
     };

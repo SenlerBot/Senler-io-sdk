@@ -315,7 +315,7 @@ export interface UpdateSummarizeSettingsRequest {
 export class AnalyticsApi extends runtime.BaseAPI {
 
     /**
-     * . ; AI.
+     * . pausing. paused , .
      *
      */
     async analysisJobsPauseRaw(requestParameters: AnalysisJobsPauseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AnalysisJobDto>> {
@@ -366,7 +366,7 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . ; AI.
+     * . pausing. paused , .
      *
      */
     async analysisJobsPause(requestParameters: AnalysisJobsPauseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AnalysisJobDto> {
@@ -375,7 +375,7 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . ; AI.
+     * . max_credits .
      *
      */
     async analysisJobsResumeRaw(requestParameters: AnalysisJobsResumeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AnalysisJobDto>> {
@@ -426,7 +426,7 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . ; AI.
+     * . max_credits .
      *
      */
     async analysisJobsResume(requestParameters: AnalysisJobsResumeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AnalysisJobDto> {
@@ -615,6 +615,7 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
+     * .
      * ,
      */
     async getAgentMetricsCoverageRaw(requestParameters: GetAgentMetricsCoverageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentMetricsCoverageDto>> {
@@ -666,6 +667,7 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
+     * .
      * ,
      */
     async getAgentMetricsCoverage(requestParameters: GetAgentMetricsCoverageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentMetricsCoverageDto> {
@@ -674,8 +676,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , .
-     * L1:
+     * agentId. . , .
+     *
      */
     async getAgentsTopMetricsRaw(requestParameters: GetAgentsTopMetricsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DrillDownByAgentResponseDto>> {
         if (requestParameters['agentId'] == null) {
@@ -761,8 +763,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , .
-     * L1:
+     * agentId. . , .
+     *
      */
     async getAgentsTopMetrics(requestParameters: GetAgentsTopMetricsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DrillDownByAgentResponseDto> {
         const response = await this.getAgentsTopMetricsRaw(requestParameters, initOverrides);
@@ -770,7 +772,7 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . ; AI.
+     * job_id , .
      *
      */
     async getAnalysisJobsRaw(requestParameters: GetAnalysisJobsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AnalysisJobDto>> {
@@ -833,7 +835,7 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . ; AI.
+     * job_id , .
      *
      */
     async getAnalysisJobs(requestParameters: GetAnalysisJobsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AnalysisJobDto> {
@@ -968,7 +970,7 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . ; AI.
+     * . , , null.
      *
      */
     async getAnalysisJobsLatestRaw(requestParameters: GetAnalysisJobsLatestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AnalysisJobDto>> {
@@ -1031,7 +1033,7 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . ; AI.
+     * . , , null.
      *
      */
     async getAnalysisJobsLatest(requestParameters: GetAnalysisJobsLatestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AnalysisJobDto> {
@@ -1645,8 +1647,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , .
-     * L1:
+     * metricId , . , .
+     *
      */
     async getMetricsTopAgentsRaw(requestParameters: GetMetricsTopAgentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DrillDownByMetricResponseDto>> {
         if (requestParameters['metricId'] == null) {
@@ -1732,8 +1734,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , .
-     * L1:
+     * metricId , . , .
+     *
      */
     async getMetricsTopAgents(requestParameters: GetMetricsTopAgentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DrillDownByMetricResponseDto> {
         const response = await this.getMetricsTopAgentsRaw(requestParameters, initOverrides);
@@ -1741,8 +1743,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * ID
+     * . ID items[].id -.
+     * - ID
      */
     async getSummarizeRaw(requestParameters: GetSummarizeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SummarizationResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -1789,8 +1791,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * ID
+     * . ID items[].id -.
+     * - ID
      */
     async getSummarize(requestParameters: GetSummarizeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SummarizationResponseDto> {
         const response = await this.getSummarizeRaw(requestParameters, initOverrides);
@@ -1799,7 +1801,7 @@ export class AnalyticsApi extends runtime.BaseAPI {
 
     /**
      * . .
-     *
+     * -
      */
     async getSummarizeEstimateRaw(requestParameters: GetSummarizeEstimateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<EstimateSummarizationResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1855,7 +1857,7 @@ export class AnalyticsApi extends runtime.BaseAPI {
 
     /**
      * . .
-     *
+     * -
      */
     async getSummarizeEstimate(requestParameters: GetSummarizeEstimateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<EstimateSummarizationResponseDto> {
         const response = await this.getSummarizeEstimateRaw(requestParameters, initOverrides);
@@ -1863,8 +1865,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * , . 10 . offset.
+     * -
      */
     async getSummarizeHistoryRaw(requestParameters: GetSummarizeHistoryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SummarizationHistoryResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1923,8 +1925,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * , . 10 . offset.
+     * -
      */
     async getSummarizeHistory(requestParameters: GetSummarizeHistoryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SummarizationHistoryResponseDto> {
         const response = await this.getSummarizeHistoryRaw(requestParameters, initOverrides);
@@ -1932,8 +1934,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * . , null.
+     * -
      */
     async getSummarizeLatestRaw(requestParameters: GetSummarizeLatestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SummarizationResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1984,8 +1986,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * . , null.
+     * -
      */
     async getSummarizeLatest(requestParameters: GetSummarizeLatestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SummarizationResponseDto> {
         const response = await this.getSummarizeLatestRaw(requestParameters, initOverrides);
@@ -2054,8 +2056,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . score, -3 .
-     * L0:
+     * (top=worst) (score). top=best . .
+     *
      */
     async getTopAgentsRaw(requestParameters: GetTopAgentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TopAgentsResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -2138,8 +2140,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . score, -3 .
-     * L0:
+     * (top=worst) (score). top=best . .
+     *
      */
     async getTopAgents(requestParameters: GetTopAgentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TopAgentsResponseDto> {
         const response = await this.getTopAgentsRaw(requestParameters, initOverrides);
@@ -2147,8 +2149,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . (anomaly/trend/normative) /.
-     * L0:
+     * , . (top=worst), top=best .
+     *
      */
     async getTopMetricsRaw(requestParameters: GetTopMetricsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TopMetricsResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -2231,8 +2233,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . (anomaly/trend/normative) /.
-     * L0:
+     * , . (top=worst), top=best .
+     *
      */
     async getTopMetrics(requestParameters: GetTopMetricsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TopMetricsResponseDto> {
         const response = await this.getTopMetricsRaw(requestParameters, initOverrides);
@@ -2240,8 +2242,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * AI- . model_id . .
-     *
+     * - id . (model_id), (max_credits) (operation_id).
+     * -
      */
     async summarizeRaw(requestParameters: SummarizeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AnalysisJobDto>> {
         if (requestParameters['generateSummarizationRequestDto'] == null) {
@@ -2291,8 +2293,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * AI- . model_id . .
-     *
+     * - id . (model_id), (max_credits) (operation_id).
+     * -
      */
     async summarize(requestParameters: SummarizeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AnalysisJobDto> {
         const response = await this.summarizeRaw(requestParameters, initOverrides);

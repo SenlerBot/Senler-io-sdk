@@ -682,7 +682,7 @@ class ProjectVariablesApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     *
+     * . , API .
      *
      */
     async projectVariablesDeactivateRaw(requestParameters, initOverrides) {
@@ -724,7 +724,7 @@ class ProjectVariablesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ProjectVariablesDeactivate200ResponseFromJSON)(jsonValue));
     }
     /**
-     *
+     * . , API .
      *
      */
     async projectVariablesDeactivate(requestParameters, initOverrides) {
@@ -732,7 +732,7 @@ class ProjectVariablesApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     *
+     * , , . app_id.
      *
      */
     async projectVariablesGetByIdRaw(requestParameters, initOverrides) {
@@ -777,7 +777,7 @@ class ProjectVariablesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ProjectVariableResponseDtoFromJSON)(jsonValue));
     }
     /**
-     *
+     * , , . app_id.
      *
      */
     async projectVariablesGetById(requestParameters, initOverrides) {
@@ -841,6 +841,7 @@ class ProjectVariablesApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
+     * .
      *
      */
     async reactionRaw(requestParameters, initOverrides) {
@@ -884,6 +885,7 @@ class ProjectVariablesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ProjectVariableResponseDtoFromJSON)(jsonValue));
     }
     /**
+     * .
      *
      */
     async reaction(requestParameters, initOverrides) {
@@ -1108,8 +1110,8 @@ class ProjectVariablesApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * .
-     * array
+     * array. value .
+     *
      */
     async updateTypeArrayRaw(requestParameters, initOverrides) {
         if (requestParameters['projectId'] == null) {
@@ -1118,8 +1120,8 @@ class ProjectVariablesApi extends runtime.BaseAPI {
         if (requestParameters['name'] == null) {
             throw new runtime.RequiredError('name', 'Required parameter "name" was null or undefined when calling updateTypeArray().');
         }
-        if (requestParameters['arrayVariableValueDto'] == null) {
-            throw new runtime.RequiredError('arrayVariableValueDto', 'Required parameter "arrayVariableValueDto" was null or undefined when calling updateTypeArray().');
+        if (requestParameters['replaceArrayVariableDto'] == null) {
+            throw new runtime.RequiredError('replaceArrayVariableDto', 'Required parameter "replaceArrayVariableDto" was null or undefined when calling updateTypeArray().');
         }
         const queryParameters = {};
         if (requestParameters['projectId'] != null) {
@@ -1150,21 +1152,21 @@ class ProjectVariablesApi extends runtime.BaseAPI {
             method: 'PUT',
             headers: headerParameters,
             query: queryParameters,
-            body: (0, index_1.ArrayVariableValueDtoToJSON)(requestParameters['arrayVariableValueDto']),
+            body: (0, index_1.ReplaceArrayVariableDtoToJSON)(requestParameters['replaceArrayVariableDto']),
         }, initOverrides);
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ProjectVariableResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * .
-     * array
+     * array. value .
+     *
      */
     async updateTypeArray(requestParameters, initOverrides) {
         const response = await this.updateTypeArrayRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * .
-     * boolean
+     * (boolean). true false value.
+     *
      */
     async updateTypeBooleanRaw(requestParameters, initOverrides) {
         if (requestParameters['projectId'] == null) {
@@ -1173,8 +1175,8 @@ class ProjectVariablesApi extends runtime.BaseAPI {
         if (requestParameters['name'] == null) {
             throw new runtime.RequiredError('name', 'Required parameter "name" was null or undefined when calling updateTypeBoolean().');
         }
-        if (requestParameters['booleanVariableValueDto'] == null) {
-            throw new runtime.RequiredError('booleanVariableValueDto', 'Required parameter "booleanVariableValueDto" was null or undefined when calling updateTypeBoolean().');
+        if (requestParameters['replaceBooleanVariableDto'] == null) {
+            throw new runtime.RequiredError('replaceBooleanVariableDto', 'Required parameter "replaceBooleanVariableDto" was null or undefined when calling updateTypeBoolean().');
         }
         const queryParameters = {};
         if (requestParameters['projectId'] != null) {
@@ -1205,21 +1207,21 @@ class ProjectVariablesApi extends runtime.BaseAPI {
             method: 'PUT',
             headers: headerParameters,
             query: queryParameters,
-            body: (0, index_1.BooleanVariableValueDtoToJSON)(requestParameters['booleanVariableValueDto']),
+            body: (0, index_1.ReplaceBooleanVariableDtoToJSON)(requestParameters['replaceBooleanVariableDto']),
         }, initOverrides);
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ProjectVariableResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * .
-     * boolean
+     * (boolean). true false value.
+     *
      */
     async updateTypeBoolean(requestParameters, initOverrides) {
         const response = await this.updateTypeBooleanRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * .
-     * date
+     * date. value ISO 8601.
+     *
      */
     async updateTypeDateRaw(requestParameters, initOverrides) {
         if (requestParameters['projectId'] == null) {
@@ -1228,8 +1230,8 @@ class ProjectVariablesApi extends runtime.BaseAPI {
         if (requestParameters['name'] == null) {
             throw new runtime.RequiredError('name', 'Required parameter "name" was null or undefined when calling updateTypeDate().');
         }
-        if (requestParameters['dateVariableValueDto'] == null) {
-            throw new runtime.RequiredError('dateVariableValueDto', 'Required parameter "dateVariableValueDto" was null or undefined when calling updateTypeDate().');
+        if (requestParameters['replaceDateVariableDto'] == null) {
+            throw new runtime.RequiredError('replaceDateVariableDto', 'Required parameter "replaceDateVariableDto" was null or undefined when calling updateTypeDate().');
         }
         const queryParameters = {};
         if (requestParameters['projectId'] != null) {
@@ -1260,21 +1262,21 @@ class ProjectVariablesApi extends runtime.BaseAPI {
             method: 'PUT',
             headers: headerParameters,
             query: queryParameters,
-            body: (0, index_1.DateVariableValueDtoToJSON)(requestParameters['dateVariableValueDto']),
+            body: (0, index_1.ReplaceDateVariableDtoToJSON)(requestParameters['replaceDateVariableDto']),
         }, initOverrides);
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ProjectVariableResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * .
-     * date
+     * date. value ISO 8601.
+     *
      */
     async updateTypeDate(requestParameters, initOverrides) {
         const response = await this.updateTypeDateRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * JSON- .
-     * json -
+     * json value .
+     * JSON ()
      */
     async updateTypeJsonArrayRaw(requestParameters, initOverrides) {
         if (requestParameters['projectId'] == null) {
@@ -1283,8 +1285,8 @@ class ProjectVariablesApi extends runtime.BaseAPI {
         if (requestParameters['name'] == null) {
             throw new runtime.RequiredError('name', 'Required parameter "name" was null or undefined when calling updateTypeJsonArray().');
         }
-        if (requestParameters['arrayVariableValueDto'] == null) {
-            throw new runtime.RequiredError('arrayVariableValueDto', 'Required parameter "arrayVariableValueDto" was null or undefined when calling updateTypeJsonArray().');
+        if (requestParameters['replaceArrayVariableDto'] == null) {
+            throw new runtime.RequiredError('replaceArrayVariableDto', 'Required parameter "replaceArrayVariableDto" was null or undefined when calling updateTypeJsonArray().');
         }
         const queryParameters = {};
         if (requestParameters['projectId'] != null) {
@@ -1315,21 +1317,21 @@ class ProjectVariablesApi extends runtime.BaseAPI {
             method: 'PUT',
             headers: headerParameters,
             query: queryParameters,
-            body: (0, index_1.ArrayVariableValueDtoToJSON)(requestParameters['arrayVariableValueDto']),
+            body: (0, index_1.ReplaceArrayVariableDtoToJSON)(requestParameters['replaceArrayVariableDto']),
         }, initOverrides);
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ProjectVariableResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * JSON- .
-     * json -
+     * json value .
+     * JSON ()
      */
     async updateTypeJsonArray(requestParameters, initOverrides) {
         const response = await this.updateTypeJsonArrayRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * JSON- .
-     * json
+     * json true false value.
+     * JSON ( )
      */
     async updateTypeJsonBooleanRaw(requestParameters, initOverrides) {
         if (requestParameters['projectId'] == null) {
@@ -1338,8 +1340,8 @@ class ProjectVariablesApi extends runtime.BaseAPI {
         if (requestParameters['name'] == null) {
             throw new runtime.RequiredError('name', 'Required parameter "name" was null or undefined when calling updateTypeJsonBoolean().');
         }
-        if (requestParameters['booleanVariableValueDto'] == null) {
-            throw new runtime.RequiredError('booleanVariableValueDto', 'Required parameter "booleanVariableValueDto" was null or undefined when calling updateTypeJsonBoolean().');
+        if (requestParameters['replaceBooleanVariableDto'] == null) {
+            throw new runtime.RequiredError('replaceBooleanVariableDto', 'Required parameter "replaceBooleanVariableDto" was null or undefined when calling updateTypeJsonBoolean().');
         }
         const queryParameters = {};
         if (requestParameters['projectId'] != null) {
@@ -1370,21 +1372,21 @@ class ProjectVariablesApi extends runtime.BaseAPI {
             method: 'PUT',
             headers: headerParameters,
             query: queryParameters,
-            body: (0, index_1.BooleanVariableValueDtoToJSON)(requestParameters['booleanVariableValueDto']),
+            body: (0, index_1.ReplaceBooleanVariableDtoToJSON)(requestParameters['replaceBooleanVariableDto']),
         }, initOverrides);
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ProjectVariableResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * JSON- .
-     * json
+     * json true false value.
+     * JSON ( )
      */
     async updateTypeJsonBoolean(requestParameters, initOverrides) {
         const response = await this.updateTypeJsonBooleanRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * JSON- null.
-     * json null
+     * json null. .
+     * JSON (null)
      */
     async updateTypeJsonNullRaw(requestParameters, initOverrides) {
         if (requestParameters['projectId'] == null) {
@@ -1398,6 +1400,7 @@ class ProjectVariablesApi extends runtime.BaseAPI {
             queryParameters['project_id'] = requestParameters['projectId'];
         }
         const headerParameters = {};
+        headerParameters['Content-Type'] = 'application/json';
         if (requestParameters['acceptLanguage'] != null) {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
@@ -1421,20 +1424,21 @@ class ProjectVariablesApi extends runtime.BaseAPI {
             method: 'PUT',
             headers: headerParameters,
             query: queryParameters,
+            body: (0, index_1.UpdateVariableMetadataDtoToJSON)(requestParameters['updateVariableMetadataDto']),
         }, initOverrides);
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ProjectVariableResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * JSON- null.
-     * json null
+     * json null. .
+     * JSON (null)
      */
     async updateTypeJsonNull(requestParameters, initOverrides) {
         const response = await this.updateTypeJsonNullRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * JSON- .
-     * json
+     * json value.
+     * JSON ()
      */
     async updateTypeJsonNumberRaw(requestParameters, initOverrides) {
         if (requestParameters['projectId'] == null) {
@@ -1443,8 +1447,8 @@ class ProjectVariablesApi extends runtime.BaseAPI {
         if (requestParameters['name'] == null) {
             throw new runtime.RequiredError('name', 'Required parameter "name" was null or undefined when calling updateTypeJsonNumber().');
         }
-        if (requestParameters['numberVariableValueDto'] == null) {
-            throw new runtime.RequiredError('numberVariableValueDto', 'Required parameter "numberVariableValueDto" was null or undefined when calling updateTypeJsonNumber().');
+        if (requestParameters['replaceNumberVariableDto'] == null) {
+            throw new runtime.RequiredError('replaceNumberVariableDto', 'Required parameter "replaceNumberVariableDto" was null or undefined when calling updateTypeJsonNumber().');
         }
         const queryParameters = {};
         if (requestParameters['projectId'] != null) {
@@ -1475,21 +1479,21 @@ class ProjectVariablesApi extends runtime.BaseAPI {
             method: 'PUT',
             headers: headerParameters,
             query: queryParameters,
-            body: (0, index_1.NumberVariableValueDtoToJSON)(requestParameters['numberVariableValueDto']),
+            body: (0, index_1.ReplaceNumberVariableDtoToJSON)(requestParameters['replaceNumberVariableDto']),
         }, initOverrides);
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ProjectVariableResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * JSON- .
-     * json
+     * json value.
+     * JSON ()
      */
     async updateTypeJsonNumber(requestParameters, initOverrides) {
         const response = await this.updateTypeJsonNumberRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * JSON- .
-     * json -
+     * json value .
+     * JSON ()
      */
     async updateTypeJsonObjectRaw(requestParameters, initOverrides) {
         if (requestParameters['projectId'] == null) {
@@ -1498,8 +1502,8 @@ class ProjectVariablesApi extends runtime.BaseAPI {
         if (requestParameters['name'] == null) {
             throw new runtime.RequiredError('name', 'Required parameter "name" was null or undefined when calling updateTypeJsonObject().');
         }
-        if (requestParameters['objectVariableValueDto'] == null) {
-            throw new runtime.RequiredError('objectVariableValueDto', 'Required parameter "objectVariableValueDto" was null or undefined when calling updateTypeJsonObject().');
+        if (requestParameters['replaceObjectVariableDto'] == null) {
+            throw new runtime.RequiredError('replaceObjectVariableDto', 'Required parameter "replaceObjectVariableDto" was null or undefined when calling updateTypeJsonObject().');
         }
         const queryParameters = {};
         if (requestParameters['projectId'] != null) {
@@ -1530,21 +1534,21 @@ class ProjectVariablesApi extends runtime.BaseAPI {
             method: 'PUT',
             headers: headerParameters,
             query: queryParameters,
-            body: (0, index_1.ObjectVariableValueDtoToJSON)(requestParameters['objectVariableValueDto']),
+            body: (0, index_1.ReplaceObjectVariableDtoToJSON)(requestParameters['replaceObjectVariableDto']),
         }, initOverrides);
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ProjectVariableResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * JSON- .
-     * json -
+     * json value .
+     * JSON ()
      */
     async updateTypeJsonObject(requestParameters, initOverrides) {
         const response = await this.updateTypeJsonObjectRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * JSON- .
-     * json
+     * json value.
+     * JSON ()
      */
     async updateTypeJsonStringRaw(requestParameters, initOverrides) {
         if (requestParameters['projectId'] == null) {
@@ -1553,8 +1557,8 @@ class ProjectVariablesApi extends runtime.BaseAPI {
         if (requestParameters['name'] == null) {
             throw new runtime.RequiredError('name', 'Required parameter "name" was null or undefined when calling updateTypeJsonString().');
         }
-        if (requestParameters['stringVariableValueDto'] == null) {
-            throw new runtime.RequiredError('stringVariableValueDto', 'Required parameter "stringVariableValueDto" was null or undefined when calling updateTypeJsonString().');
+        if (requestParameters['replaceStringVariableDto'] == null) {
+            throw new runtime.RequiredError('replaceStringVariableDto', 'Required parameter "replaceStringVariableDto" was null or undefined when calling updateTypeJsonString().');
         }
         const queryParameters = {};
         if (requestParameters['projectId'] != null) {
@@ -1585,21 +1589,21 @@ class ProjectVariablesApi extends runtime.BaseAPI {
             method: 'PUT',
             headers: headerParameters,
             query: queryParameters,
-            body: (0, index_1.StringVariableValueDtoToJSON)(requestParameters['stringVariableValueDto']),
+            body: (0, index_1.ReplaceStringVariableDtoToJSON)(requestParameters['replaceStringVariableDto']),
         }, initOverrides);
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ProjectVariableResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * JSON- .
-     * json
+     * json value.
+     * JSON ()
      */
     async updateTypeJsonString(requestParameters, initOverrides) {
         const response = await this.updateTypeJsonStringRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * .
-     * number
+     * (number). value.
+     *
      */
     async updateTypeNumberRaw(requestParameters, initOverrides) {
         if (requestParameters['projectId'] == null) {
@@ -1608,8 +1612,8 @@ class ProjectVariablesApi extends runtime.BaseAPI {
         if (requestParameters['name'] == null) {
             throw new runtime.RequiredError('name', 'Required parameter "name" was null or undefined when calling updateTypeNumber().');
         }
-        if (requestParameters['numberVariableValueDto'] == null) {
-            throw new runtime.RequiredError('numberVariableValueDto', 'Required parameter "numberVariableValueDto" was null or undefined when calling updateTypeNumber().');
+        if (requestParameters['replaceNumberVariableDto'] == null) {
+            throw new runtime.RequiredError('replaceNumberVariableDto', 'Required parameter "replaceNumberVariableDto" was null or undefined when calling updateTypeNumber().');
         }
         const queryParameters = {};
         if (requestParameters['projectId'] != null) {
@@ -1640,21 +1644,21 @@ class ProjectVariablesApi extends runtime.BaseAPI {
             method: 'PUT',
             headers: headerParameters,
             query: queryParameters,
-            body: (0, index_1.NumberVariableValueDtoToJSON)(requestParameters['numberVariableValueDto']),
+            body: (0, index_1.ReplaceNumberVariableDtoToJSON)(requestParameters['replaceNumberVariableDto']),
         }, initOverrides);
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ProjectVariableResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * .
-     * number
+     * (number). value.
+     *
      */
     async updateTypeNumber(requestParameters, initOverrides) {
         const response = await this.updateTypeNumberRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * .
-     * object
+     * object. value .
+     *
      */
     async updateTypeObjectRaw(requestParameters, initOverrides) {
         if (requestParameters['projectId'] == null) {
@@ -1663,8 +1667,8 @@ class ProjectVariablesApi extends runtime.BaseAPI {
         if (requestParameters['name'] == null) {
             throw new runtime.RequiredError('name', 'Required parameter "name" was null or undefined when calling updateTypeObject().');
         }
-        if (requestParameters['objectVariableValueDto'] == null) {
-            throw new runtime.RequiredError('objectVariableValueDto', 'Required parameter "objectVariableValueDto" was null or undefined when calling updateTypeObject().');
+        if (requestParameters['replaceObjectVariableDto'] == null) {
+            throw new runtime.RequiredError('replaceObjectVariableDto', 'Required parameter "replaceObjectVariableDto" was null or undefined when calling updateTypeObject().');
         }
         const queryParameters = {};
         if (requestParameters['projectId'] != null) {
@@ -1695,19 +1699,20 @@ class ProjectVariablesApi extends runtime.BaseAPI {
             method: 'PUT',
             headers: headerParameters,
             query: queryParameters,
-            body: (0, index_1.ObjectVariableValueDtoToJSON)(requestParameters['objectVariableValueDto']),
+            body: (0, index_1.ReplaceObjectVariableDtoToJSON)(requestParameters['replaceObjectVariableDto']),
         }, initOverrides);
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ProjectVariableResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * .
-     * object
+     * object. value .
+     *
      */
     async updateTypeObject(requestParameters, initOverrides) {
         const response = await this.updateTypeObjectRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
+     * reaction. value null.
      *
      */
     async updateTypeReactionRaw(requestParameters, initOverrides) {
@@ -1717,8 +1722,8 @@ class ProjectVariablesApi extends runtime.BaseAPI {
         if (requestParameters['name'] == null) {
             throw new runtime.RequiredError('name', 'Required parameter "name" was null or undefined when calling updateTypeReaction().');
         }
-        if (requestParameters['reactionVariableValueDto'] == null) {
-            throw new runtime.RequiredError('reactionVariableValueDto', 'Required parameter "reactionVariableValueDto" was null or undefined when calling updateTypeReaction().');
+        if (requestParameters['replaceReactionVariableDto'] == null) {
+            throw new runtime.RequiredError('replaceReactionVariableDto', 'Required parameter "replaceReactionVariableDto" was null or undefined when calling updateTypeReaction().');
         }
         const queryParameters = {};
         if (requestParameters['projectId'] != null) {
@@ -1749,11 +1754,12 @@ class ProjectVariablesApi extends runtime.BaseAPI {
             method: 'PUT',
             headers: headerParameters,
             query: queryParameters,
-            body: (0, index_1.ReactionVariableValueDtoToJSON)(requestParameters['reactionVariableValueDto']),
+            body: (0, index_1.ReplaceReactionVariableDtoToJSON)(requestParameters['replaceReactionVariableDto']),
         }, initOverrides);
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ProjectVariableResponseDtoFromJSON)(jsonValue));
     }
     /**
+     * reaction. value null.
      *
      */
     async updateTypeReaction(requestParameters, initOverrides) {
@@ -1761,8 +1767,8 @@ class ProjectVariablesApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * .
-     * string
+     * (string). value.
+     *
      */
     async updateTypeStringRaw(requestParameters, initOverrides) {
         if (requestParameters['projectId'] == null) {
@@ -1771,8 +1777,8 @@ class ProjectVariablesApi extends runtime.BaseAPI {
         if (requestParameters['name'] == null) {
             throw new runtime.RequiredError('name', 'Required parameter "name" was null or undefined when calling updateTypeString().');
         }
-        if (requestParameters['stringVariableValueDto'] == null) {
-            throw new runtime.RequiredError('stringVariableValueDto', 'Required parameter "stringVariableValueDto" was null or undefined when calling updateTypeString().');
+        if (requestParameters['replaceStringVariableDto'] == null) {
+            throw new runtime.RequiredError('replaceStringVariableDto', 'Required parameter "replaceStringVariableDto" was null or undefined when calling updateTypeString().');
         }
         const queryParameters = {};
         if (requestParameters['projectId'] != null) {
@@ -1803,13 +1809,13 @@ class ProjectVariablesApi extends runtime.BaseAPI {
             method: 'PUT',
             headers: headerParameters,
             query: queryParameters,
-            body: (0, index_1.StringVariableValueDtoToJSON)(requestParameters['stringVariableValueDto']),
+            body: (0, index_1.ReplaceStringVariableDtoToJSON)(requestParameters['replaceStringVariableDto']),
         }, initOverrides);
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ProjectVariableResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * .
-     * string
+     * (string). value.
+     *
      */
     async updateTypeString(requestParameters, initOverrides) {
         const response = await this.updateTypeStringRaw(requestParameters, initOverrides);
@@ -2141,6 +2147,7 @@ class ProjectVariablesApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
+     * . null .
      *
      */
     async updateValueReactionRaw(requestParameters, initOverrides) {
@@ -2187,6 +2194,7 @@ class ProjectVariablesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ProjectVariableResponseDtoFromJSON)(jsonValue));
     }
     /**
+     * . null .
      *
      */
     async updateValueReaction(requestParameters, initOverrides) {

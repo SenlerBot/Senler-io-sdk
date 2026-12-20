@@ -53,6 +53,8 @@ function instanceOfProjectResponseDto(value) {
         return false;
     if (!('isActive' in value) || value['isActive'] === undefined)
         return false;
+    if (!('hermesEnabled' in value) || value['hermesEnabled'] === undefined)
+        return false;
     if (!('createdAt' in value) || value['createdAt'] === undefined)
         return false;
     if (!('updatedAt' in value) || value['updatedAt'] === undefined)
@@ -70,17 +72,18 @@ function ProjectResponseDtoFromJSONTyped(json, ignoreDiscriminator) {
         'id': json['id'],
         'publicId': json['public_id'],
         'name': json['name'],
-        'description': json['description'] == null ? undefined : json['description'],
-        'avatarUrl': json['avatar_url'] == null ? undefined : json['avatar_url'],
-        'source': json['source'] == null ? undefined : json['source'],
-        'senlerChannelId': json['senler_channel_id'] == null ? undefined : json['senler_channel_id'],
-        'primaryChannelId': json['primary_channel_id'] == null ? undefined : json['primary_channel_id'],
-        'ownerUserId': json['owner_user_id'] == null ? undefined : json['owner_user_id'],
+        'description': json['description'],
+        'avatarUrl': json['avatar_url'],
+        'source': json['source'],
+        'senlerChannelId': json['senler_channel_id'],
+        'primaryChannelId': json['primary_channel_id'],
+        'ownerUserId': json['owner_user_id'],
         'defaultLanguage': json['default_language'],
         'timezone': json['timezone'],
         'attachmentUploadLimitMb': json['attachment_upload_limit_mb'],
         'attachmentUploadLimitsByChannelMb': json['attachment_upload_limits_by_channel_mb'] == null ? undefined : (0, ProjectAttachmentUploadLimitsByChannelDto_1.ProjectAttachmentUploadLimitsByChannelDtoFromJSON)(json['attachment_upload_limits_by_channel_mb']),
         'isActive': json['is_active'],
+        'hermesEnabled': json['hermes_enabled'],
         'meta': json['meta'] == null ? undefined : (0, ProjectMetaDto_1.ProjectMetaDtoFromJSON)(json['meta']),
         'createdAt': (new Date(json['created_at'])),
         'updatedAt': (new Date(json['updated_at'])),
@@ -108,6 +111,7 @@ function ProjectResponseDtoToJSONTyped(value, ignoreDiscriminator = false) {
         'attachment_upload_limit_mb': value['attachmentUploadLimitMb'],
         'attachment_upload_limits_by_channel_mb': (0, ProjectAttachmentUploadLimitsByChannelDto_1.ProjectAttachmentUploadLimitsByChannelDtoToJSON)(value['attachmentUploadLimitsByChannelMb']),
         'is_active': value['isActive'],
+        'hermes_enabled': value['hermesEnabled'],
         'meta': (0, ProjectMetaDto_1.ProjectMetaDtoToJSON)(value['meta']),
         'created_at': ((value['createdAt']).toISOString()),
         'updated_at': ((value['updatedAt']).toISOString()),

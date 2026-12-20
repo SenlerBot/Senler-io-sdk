@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime';
+import type { AutomationCallEntryDto } from './AutomationCallEntryDto';
+import {
+    AutomationCallEntryDtoFromJSON,
+    AutomationCallEntryDtoFromJSONTyped,
+    AutomationCallEntryDtoToJSON,
+    AutomationCallEntryDtoToJSONTyped,
+} from './AutomationCallEntryDto';
+
 /**
  * AutomationOptionDto.
  * @export
@@ -103,6 +111,12 @@ export interface AutomationOptionDto {
      * @memberof AutomationOptionDto
      */
     returnsResult: boolean;
+    /**
+     * ID.
+     * @type {Array<AutomationCallEntryDto>}
+     * @memberof AutomationOptionDto
+     */
+    callEntryPoints?: Array<AutomationCallEntryDto>;
 }
 
 
@@ -190,6 +204,7 @@ export function AutomationOptionDtoFromJSONTyped(json: any, ignoreDiscriminator:
         'isReadOnly': json['is_read_only'],
         'publishedVersionId': json['published_version_id'],
         'returnsResult': json['returns_result'],
+        'callEntryPoints': json['call_entry_points'] == null ? undefined : ((json['call_entry_points'] as Array<any>).map(AutomationCallEntryDtoFromJSON)),
     };
 }
 
@@ -218,5 +233,6 @@ export function AutomationOptionDtoToJSONTyped(value?: AutomationOptionDto | nul
         'is_read_only': value['isReadOnly'],
         'published_version_id': value['publishedVersionId'],
         'returns_result': value['returnsResult'],
+        'call_entry_points': value['callEntryPoints'] == null ? undefined : ((value['callEntryPoints'] as Array<any>).map(AutomationCallEntryDtoToJSON)),
     };
 }

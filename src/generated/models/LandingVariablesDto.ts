@@ -30,7 +30,7 @@ export interface LandingVariablesDto {
      * @type {{ [key: string]: any; }}
      * @memberof LandingVariablesDto
      */
-    lead: { [key: string]: any; };
+    contact: { [key: string]: any; };
 }
 
 /**
@@ -38,7 +38,7 @@ export interface LandingVariablesDto {
  */
 export function instanceOfLandingVariablesDto(value: object): value is LandingVariablesDto {
     if (!('project' in value) || value['project'] === undefined) return false;
-    if (!('lead' in value) || value['lead'] === undefined) return false;
+    if (!('contact' in value) || value['contact'] === undefined) return false;
     return true;
 }
 
@@ -53,7 +53,7 @@ export function LandingVariablesDtoFromJSONTyped(json: any, ignoreDiscriminator:
     return {
 
         'project': json['project'],
-        'lead': json['lead'],
+        'contact': json['contact'],
     };
 }
 
@@ -69,6 +69,6 @@ export function LandingVariablesDtoToJSONTyped(value?: LandingVariablesDto | nul
     return {
 
         'project': value['project'],
-        'lead': value['lead'],
+        'contact': value['contact'],
     };
 }

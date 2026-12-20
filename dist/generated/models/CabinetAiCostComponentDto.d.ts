@@ -47,6 +47,7 @@ export declare const CabinetAiCostComponentDtoKindEnum: {
     readonly ImageGeneration: "image_generation";
     readonly AudioGeneration: "audio_generation";
     readonly MetricsAndSummaries: "metrics_and_summaries";
+    readonly HostedTools: "hosted_tools";
     readonly CancelledGenerations: "cancelled_generations";
     readonly Other: "other";
 };

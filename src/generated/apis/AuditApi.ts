@@ -218,7 +218,7 @@ export const AuditListEntityTypeEnum = {
     KnowledgeFile: 'knowledge_file',
     KnowledgeTable: 'knowledge_table',
     ProjectVariable: 'project_variable',
-    LeadVariableDefinition: 'lead_variable_definition',
+    ContactVariableDefinition: 'contact_variable_definition',
     DialogVariableDefinition: 'dialog_variable_definition',
     Segment: 'segment',
     SegmentConsentDocument: 'segment_consent_document',

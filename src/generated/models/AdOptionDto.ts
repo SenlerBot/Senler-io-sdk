@@ -24,6 +24,12 @@ export interface AdOptionDto {
      * @type {string}
      * @memberof AdOptionDto
      */
+    previewUrl?: string;
+    /**
+     *
+     * @type {string}
+     * @memberof AdOptionDto
+     */
     id: string;
     /**
      *
@@ -52,6 +58,7 @@ export function AdOptionDtoFromJSONTyped(json: any, ignoreDiscriminator: boolean
     }
     return {
 
+        'previewUrl': json['preview_url'] == null ? undefined : json['preview_url'],
         'id': json['id'],
         'name': json['name'],
     };
@@ -68,6 +75,7 @@ export function AdOptionDtoToJSONTyped(value?: AdOptionDto | null, ignoreDiscrim
 
     return {
 
+        'preview_url': value['previewUrl'],
         'id': value['id'],
         'name': value['name'],
     };

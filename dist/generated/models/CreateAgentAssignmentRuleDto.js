@@ -50,12 +50,12 @@ function CreateAgentAssignmentRuleDtoFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'channelId': json['channel_id'] == null ? undefined : json['channel_id'],
-        'segmentId': json['segment_id'] == null ? undefined : json['segment_id'],
-        'agentId': json['agent_id'] == null ? undefined : json['agent_id'],
+        'channelId': json['channel_id'],
+        'segmentId': json['segment_id'],
+        'agentId': json['agent_id'],
         'isActive': json['is_active'] == null ? undefined : json['is_active'],
         'role': json['role'],
-        'dialogScope': json['dialog_scope'] == null ? undefined : json['dialog_scope'],
+        'dialogScope': json['dialog_scope'],
     };
 }
 function CreateAgentAssignmentRuleDtoToJSON(json) {

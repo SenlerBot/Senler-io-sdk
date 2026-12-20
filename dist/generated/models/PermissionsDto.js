@@ -54,13 +54,13 @@ function instanceOfPermissionsDto(value) {
         return false;
     if (!('canManageSpaces' in value) || value['canManageSpaces'] === undefined)
         return false;
-    if (!('canViewLeads' in value) || value['canViewLeads'] === undefined)
+    if (!('canViewContacts' in value) || value['canViewContacts'] === undefined)
         return false;
-    if (!('canManageLeads' in value) || value['canManageLeads'] === undefined)
+    if (!('canManageContacts' in value) || value['canManageContacts'] === undefined)
         return false;
-    if (!('canViewLeadVariables' in value) || value['canViewLeadVariables'] === undefined)
+    if (!('canViewContactVariables' in value) || value['canViewContactVariables'] === undefined)
         return false;
-    if (!('canManageLeadVariables' in value) || value['canManageLeadVariables'] === undefined)
+    if (!('canManageContactVariables' in value) || value['canManageContactVariables'] === undefined)
         return false;
     if (!('canViewDialogVariables' in value) || value['canViewDialogVariables'] === undefined)
         return false;
@@ -170,10 +170,10 @@ function PermissionsDtoFromJSONTyped(json, ignoreDiscriminator) {
         'canManageDeliveries': json['can_manage_deliveries'],
         'canViewSpaces': json['can_view_spaces'],
         'canManageSpaces': json['can_manage_spaces'],
-        'canViewLeads': json['can_view_leads'],
-        'canManageLeads': json['can_manage_leads'],
-        'canViewLeadVariables': json['can_view_lead_variables'],
-        'canManageLeadVariables': json['can_manage_lead_variables'],
+        'canViewContacts': json['can_view_contacts'],
+        'canManageContacts': json['can_manage_contacts'],
+        'canViewContactVariables': json['can_view_contact_variables'],
+        'canManageContactVariables': json['can_manage_contact_variables'],
         'canViewDialogVariables': json['can_view_dialog_variables'],
         'canManageDialogVariables': json['can_manage_dialog_variables'],
         'canViewSegments': json['can_view_segments'],
@@ -241,10 +241,10 @@ function PermissionsDtoToJSONTyped(value, ignoreDiscriminator = false) {
         'can_manage_deliveries': value['canManageDeliveries'],
         'can_view_spaces': value['canViewSpaces'],
         'can_manage_spaces': value['canManageSpaces'],
-        'can_view_leads': value['canViewLeads'],
-        'can_manage_leads': value['canManageLeads'],
-        'can_view_lead_variables': value['canViewLeadVariables'],
-        'can_manage_lead_variables': value['canManageLeadVariables'],
+        'can_view_contacts': value['canViewContacts'],
+        'can_manage_contacts': value['canManageContacts'],
+        'can_view_contact_variables': value['canViewContactVariables'],
+        'can_manage_contact_variables': value['canManageContactVariables'],
         'can_view_dialog_variables': value['canViewDialogVariables'],
         'can_manage_dialog_variables': value['canManageDialogVariables'],
         'can_view_segments': value['canViewSegments'],

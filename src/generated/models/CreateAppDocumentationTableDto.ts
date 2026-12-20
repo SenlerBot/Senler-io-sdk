@@ -69,7 +69,7 @@ export function CreateAppDocumentationTableDtoFromJSONTyped(json: any, ignoreDis
     }
     return {
 
-        'folderId': json['folder_id'] == null ? undefined : json['folder_id'],
+        'folderId': json['folder_id'],
         'name': json['name'],
         'locale': json['locale'],
     };

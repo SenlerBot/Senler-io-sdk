@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime';
+import type { ContactSubscriptionUtmPathDto } from './ContactSubscriptionUtmPathDto';
+import {
+    ContactSubscriptionUtmPathDtoFromJSON,
+    ContactSubscriptionUtmPathDtoFromJSONTyped,
+    ContactSubscriptionUtmPathDtoToJSON,
+    ContactSubscriptionUtmPathDtoToJSONTyped,
+} from './ContactSubscriptionUtmPathDto';
+
 /**
  * DeliveryAudienceFilterDto.
  * @export
@@ -20,11 +28,17 @@ import { mapValues } from '../runtime';
  */
 export interface DeliveryAudienceFilterDto {
     /**
-     * ID (ObjectId, , 50 ). , ID
+     *
      * @type {Array<string>}
      * @memberof DeliveryAudienceFilterDto
      */
-    leadIds?: Array<string>;
+    excludeSegmentIds?: Array<string>;
+    /**
+     * , . ID , 24 . channel_id, .
+     * @type {Array<string>}
+     * @memberof DeliveryAudienceFilterDto
+     */
+    contactIds?: Array<string>;
     /**
      * UUID .
      * @type {Array<string>}
@@ -49,6 +63,24 @@ export interface DeliveryAudienceFilterDto {
      * @memberof DeliveryAudienceFilterDto
      */
     segmentIsMember?: boolean;
+    /**
+     * ,
+     * @type {Array<string>}
+     * @memberof DeliveryAudienceFilterDto
+     */
+    pendingSegmentId?: Array<string>;
+    /**
+     * UTM- . . .
+     * @type {Array<ContactSubscriptionUtmPathDto>}
+     * @memberof DeliveryAudienceFilterDto
+     */
+    utmPaths?: Array<ContactSubscriptionUtmPathDto>;
+    /**
+     * utm_paths. .
+     * @type {Array<string>}
+     * @memberof DeliveryAudienceFilterDto
+     */
+    utmChannelIds?: Array<string>;
 }
 
 
@@ -88,11 +120,15 @@ export function DeliveryAudienceFilterDtoFromJSONTyped(json: any, ignoreDiscrimi
     }
     return {
 
-        'leadIds': json['lead_ids'] == null ? undefined : json['lead_ids'],
+        'excludeSegmentIds': json['exclude_segment_ids'] == null ? undefined : json['exclude_segment_ids'],
+        'contactIds': json['contact_ids'] == null ? undefined : json['contact_ids'],
         'channelIds': json['channel_ids'] == null ? undefined : json['channel_ids'],
         'channelType': json['channel_type'] == null ? undefined : json['channel_type'],
         'segmentId': json['segment_id'] == null ? undefined : json['segment_id'],
         'segmentIsMember': json['segment_is_member'] == null ? undefined : json['segment_is_member'],
+        'pendingSegmentId': json['pending_segment_id'] == null ? undefined : json['pending_segment_id'],
+        'utmPaths': json['utm_paths'] == null ? undefined : ((json['utm_paths'] as Array<any>).map(ContactSubscriptionUtmPathDtoFromJSON)),
+        'utmChannelIds': json['utm_channel_ids'] == null ? undefined : json['utm_channel_ids'],
     };
 }
 
@@ -107,10 +143,14 @@ export function DeliveryAudienceFilterDtoToJSONTyped(value?: DeliveryAudienceFil
 
     return {
 
-        'lead_ids': value['leadIds'],
+        'exclude_segment_ids': value['excludeSegmentIds'],
+        'contact_ids': value['contactIds'],
         'channel_ids': value['channelIds'],
         'channel_type': value['channelType'],
         'segment_id': value['segmentId'],
         'segment_is_member': value['segmentIsMember'],
+        'pending_segment_id': value['pendingSegmentId'],
+        'utm_paths': value['utmPaths'] == null ? undefined : ((value['utmPaths'] as Array<any>).map(ContactSubscriptionUtmPathDtoToJSON)),
+        'utm_channel_ids': value['utmChannelIds'],
     };
 }

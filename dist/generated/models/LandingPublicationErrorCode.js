@@ -36,6 +36,8 @@ exports.LandingPublicationErrorCode = {
     AppConfigurationRequired: 'app_configuration_required',
     AppConfigurationInvalid: 'app_configuration_invalid',
     ActionIdDuplicate: 'action_id_duplicate',
+    FormVariableMissing: 'form_variable_missing',
+    FormVariableType: 'form_variable_type',
     SegmentUnavailable: 'segment_unavailable',
     ChannelUnavailable: 'channel_unavailable',
     ManagedSegmentMissing: 'managed_segment_missing',

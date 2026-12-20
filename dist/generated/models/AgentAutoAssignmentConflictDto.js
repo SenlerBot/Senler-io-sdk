@@ -69,9 +69,9 @@ function AgentAutoAssignmentConflictDtoFromJSONTyped(json, ignoreDiscriminator) 
         'ruleId': json['rule_id'],
         'role': json['role'],
         'currentAgent': (0, AgentAutoAssignmentConflictAgentDto_1.AgentAutoAssignmentConflictAgentDtoFromJSON)(json['current_agent']),
-        'channel': json['channel'] == null ? undefined : (0, AgentAutoAssignmentConflictChannelDto_1.AgentAutoAssignmentConflictChannelDtoFromJSON)(json['channel']),
+        'channel': json['channel'] == null ? json['channel'] : (0, AgentAutoAssignmentConflictChannelDto_1.AgentAutoAssignmentConflictChannelDtoFromJSON)(json['channel']),
         'affectedChannelIds': json['affected_channel_ids'] == null ? undefined : json['affected_channel_ids'],
-        'dialogScope': json['dialog_scope'] == null ? undefined : json['dialog_scope'],
+        'dialogScope': json['dialog_scope'],
     };
 }
 function AgentAutoAssignmentConflictDtoToJSON(json) {

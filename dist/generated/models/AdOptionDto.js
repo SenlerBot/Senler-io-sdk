@@ -36,6 +36,7 @@ function AdOptionDtoFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
+        'previewUrl': json['preview_url'] == null ? undefined : json['preview_url'],
         'id': json['id'],
         'name': json['name'],
     };
@@ -48,6 +49,7 @@ function AdOptionDtoToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
+        'preview_url': value['previewUrl'],
         'id': value['id'],
         'name': value['name'],
     };

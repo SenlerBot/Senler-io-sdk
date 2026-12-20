@@ -32,7 +32,6 @@ function UpdateAgentContextDtoFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'channelId': json['channel_id'] == null ? undefined : json['channel_id'],
         'meta': json['meta'] == null ? undefined : json['meta'],
     };
 }
@@ -44,7 +43,6 @@ function UpdateAgentContextDtoToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
-        'channel_id': value['channelId'],
         'meta': value['meta'],
     };
 }

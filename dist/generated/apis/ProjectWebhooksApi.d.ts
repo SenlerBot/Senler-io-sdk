@@ -239,12 +239,12 @@ export declare class ProjectWebhooksApi extends runtime.BaseAPI {
      */
     projectWebhooksList(requestParameters: ProjectWebhooksListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<ProjectWebhookResponseDto>>;
     /**
-     * test: true, disabled. event_type ; test. HTTP 2xx , . response_body, .
+     * test: true, disabled. event_type test. HTTP- contact_id , channel_id dialog_id null. test: true . HTTP 2xx . response_body .
      *
      */
     projectWebhooksTestRaw(requestParameters: ProjectWebhooksTestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<WebhookTestResponseDto>>;
     /**
-     * test: true, disabled. event_type ; test. HTTP 2xx , . response_body, .
+     * test: true, disabled. event_type test. HTTP- contact_id , channel_id dialog_id null. test: true . HTTP 2xx . response_body .
      *
      */
     projectWebhooksTest(requestParameters: ProjectWebhooksTestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<WebhookTestResponseDto>;

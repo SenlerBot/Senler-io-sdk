@@ -155,7 +155,7 @@ export function TrainingPreviewResponseDtoFromJSONTyped(json: any, ignoreDiscrim
         'maxHistoryDepthDays': json['max_history_depth_days'],
         'historyScanAvailable': json['history_scan_available'],
         'historyScanRecommended': json['history_scan_recommended'],
-        'historyScanDisabledReason': json['history_scan_disabled_reason'] == null ? undefined : json['history_scan_disabled_reason'],
+        'historyScanDisabledReason': json['history_scan_disabled_reason'],
         'dataVolume': TrainingDataVolumeEstimateDtoFromJSON(json['data_volume']),
         'channels': ((json['channels'] as Array<any>).map(TrainingChannelHistoryPreviewDtoFromJSON)),
         'estimate': TrainingPreviewEstimateDtoFromJSON(json['estimate']),

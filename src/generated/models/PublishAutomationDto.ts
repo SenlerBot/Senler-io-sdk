@@ -34,11 +34,17 @@ export interface PublishAutomationDto {
      */
     expectedDraftRevision: number;
     /**
-     * .
+     * . end_branch_node_ids.
      * @type {Array<AutomationMigrationMappingDto>}
      * @memberof PublishAutomationDto
      */
     migrations?: Array<AutomationMigrationMappingDto>;
+    /**
+     * UUID , . , migrations. .
+     * @type {Set<string>}
+     * @memberof PublishAutomationDto
+     */
+    endBranchNodeIds?: Set<string>;
 }
 
 /**
@@ -61,6 +67,7 @@ export function PublishAutomationDtoFromJSONTyped(json: any, ignoreDiscriminator
 
         'expectedDraftRevision': json['expected_draft_revision'],
         'migrations': json['migrations'] == null ? undefined : ((json['migrations'] as Array<any>).map(AutomationMigrationMappingDtoFromJSON)),
+        'endBranchNodeIds': json['end_branch_node_ids'] == null ? undefined : new Set(json['end_branch_node_ids']),
     };
 }
 
@@ -77,5 +84,6 @@ export function PublishAutomationDtoToJSONTyped(value?: PublishAutomationDto | n
 
         'expected_draft_revision': value['expectedDraftRevision'],
         'migrations': value['migrations'] == null ? undefined : ((value['migrations'] as Array<any>).map(AutomationMigrationMappingDtoToJSON)),
+        'end_branch_node_ids': value['endBranchNodeIds'] == null ? undefined : Array.from(value['endBranchNodeIds'] as Set<any>),
     };
 }

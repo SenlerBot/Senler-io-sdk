@@ -28,11 +28,11 @@ import {
  */
 export interface MigrationEstimateResponseDto {
     /**
-     * ( )
+     * . ID . . , , .
      * @type {number}
      * @memberof MigrationEstimateResponseDto
      */
-    leadsCount: number;
+    contactsCount: number;
     /**
      * .
      * @type {Array<MigrationHistoryOptionEstimate>}
@@ -45,7 +45,7 @@ export interface MigrationEstimateResponseDto {
  * Check if a given object implements the MigrationEstimateResponseDto interface.
  */
 export function instanceOfMigrationEstimateResponseDto(value: object): value is MigrationEstimateResponseDto {
-    if (!('leadsCount' in value) || value['leadsCount'] === undefined) return false;
+    if (!('contactsCount' in value) || value['contactsCount'] === undefined) return false;
     if (!('historyOptions' in value) || value['historyOptions'] === undefined) return false;
     return true;
 }
@@ -60,7 +60,7 @@ export function MigrationEstimateResponseDtoFromJSONTyped(json: any, ignoreDiscr
     }
     return {
 
-        'leadsCount': json['leads_count'],
+        'contactsCount': json['contacts_count'],
         'historyOptions': ((json['history_options'] as Array<any>).map(MigrationHistoryOptionEstimateFromJSON)),
     };
 }
@@ -76,7 +76,7 @@ export function MigrationEstimateResponseDtoToJSONTyped(value?: MigrationEstimat
 
     return {
 
-        'leads_count': value['leadsCount'],
+        'contacts_count': value['contactsCount'],
         'history_options': ((value['historyOptions'] as Array<any>).map(MigrationHistoryOptionEstimateToJSON)),
     };
 }

@@ -26,11 +26,11 @@ export interface MigrationBackfillEstimateResponseDto {
      */
     available: boolean;
     /**
-     * , /
+     *
      * @type {number}
      * @memberof MigrationBackfillEstimateResponseDto
      */
-    leads: number;
+    contacts: number;
     /**
      *
      * @type {number}
@@ -62,7 +62,7 @@ export interface MigrationBackfillEstimateResponseDto {
  */
 export function instanceOfMigrationBackfillEstimateResponseDto(value: object): value is MigrationBackfillEstimateResponseDto {
     if (!('available' in value) || value['available'] === undefined) return false;
-    if (!('leads' in value) || value['leads'] === undefined) return false;
+    if (!('contacts' in value) || value['contacts'] === undefined) return false;
     if (!('dialogs' in value) || value['dialogs'] === undefined) return false;
     if (!('events' in value) || value['events'] === undefined) return false;
     if (!('estimatedSeconds' in value) || value['estimatedSeconds'] === undefined) return false;
@@ -80,7 +80,7 @@ export function MigrationBackfillEstimateResponseDtoFromJSONTyped(json: any, ign
     return {
 
         'available': json['available'],
-        'leads': json['leads'],
+        'contacts': json['contacts'],
         'dialogs': json['dialogs'],
         'events': json['events'],
         'estimatedSeconds': json['estimated_seconds'],
@@ -100,7 +100,7 @@ export function MigrationBackfillEstimateResponseDtoToJSONTyped(value?: Migratio
     return {
 
         'available': value['available'],
-        'leads': value['leads'],
+        'contacts': value['contacts'],
         'dialogs': value['dialogs'],
         'events': value['events'],
         'estimated_seconds': value['estimatedSeconds'],

@@ -19,6 +19,7 @@ exports.AutomationOptionDtoFromJSON = AutomationOptionDtoFromJSON;
 exports.AutomationOptionDtoFromJSONTyped = AutomationOptionDtoFromJSONTyped;
 exports.AutomationOptionDtoToJSON = AutomationOptionDtoToJSON;
 exports.AutomationOptionDtoToJSONTyped = AutomationOptionDtoToJSONTyped;
+const AutomationCallEntryDto_1 = require("./AutomationCallEntryDto");
 /**
  * @export
  */
@@ -107,6 +108,7 @@ function AutomationOptionDtoFromJSONTyped(json, ignoreDiscriminator) {
         'isReadOnly': json['is_read_only'],
         'publishedVersionId': json['published_version_id'],
         'returnsResult': json['returns_result'],
+        'callEntryPoints': json['call_entry_points'] == null ? undefined : (json['call_entry_points'].map(AutomationCallEntryDto_1.AutomationCallEntryDtoFromJSON)),
     };
 }
 function AutomationOptionDtoToJSON(json) {
@@ -131,5 +133,6 @@ function AutomationOptionDtoToJSONTyped(value, ignoreDiscriminator = false) {
         'is_read_only': value['isReadOnly'],
         'published_version_id': value['publishedVersionId'],
         'returns_result': value['returnsResult'],
+        'call_entry_points': value['callEntryPoints'] == null ? undefined : (value['callEntryPoints'].map(AutomationCallEntryDto_1.AutomationCallEntryDtoToJSON)),
     };
 }

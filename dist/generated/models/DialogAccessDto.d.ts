@@ -26,7 +26,7 @@ export interface DialogAccessDto {
      * @type {boolean}
      * @memberof DialogAccessDto
      */
-    canManageLeads: boolean;
+    canManageContacts: boolean;
     /**
      *
      * @type {boolean}

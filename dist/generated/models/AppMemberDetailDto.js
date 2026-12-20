@@ -57,7 +57,7 @@ function AppMemberDetailDtoFromJSONTyped(json, ignoreDiscriminator) {
         'role': (0, AppRole_1.AppRoleFromJSON)(json['role']),
         'isActive': json['is_active'],
         'createdAt': json['created_at'],
-        'invitedBy': json['invited_by'] == null ? undefined : json['invited_by'],
+        'invitedBy': json['invited_by'],
         'user': (0, AppMemberUserDto_1.AppMemberUserDtoFromJSON)(json['user']),
         'permissions': (0, AppMemberPermissionsDto_1.AppMemberPermissionsDtoFromJSON)(json['permissions']),
     };

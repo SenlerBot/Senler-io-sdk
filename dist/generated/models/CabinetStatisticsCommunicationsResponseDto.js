@@ -66,7 +66,7 @@ function CabinetStatisticsCommunicationsResponseDtoFromJSONTyped(json, ignoreDis
         'summary': (0, StatisticsCommunicationsSummaryDto_1.StatisticsCommunicationsSummaryDtoFromJSON)(json['summary']),
         'charts': (0, StatisticsCommunicationsChartsDto_1.StatisticsCommunicationsChartsDtoFromJSON)(json['charts']),
         'operators': (json['operators'].map(StatisticsOperatorResponseBreakdownDto_1.StatisticsOperatorResponseBreakdownDtoFromJSON)),
-        'operatorDetail': json['operator_detail'] == null ? undefined : (0, StatisticsOperatorResponseDetailDto_1.StatisticsOperatorResponseDetailDtoFromJSON)(json['operator_detail']),
+        'operatorDetail': json['operator_detail'] == null ? json['operator_detail'] : (0, StatisticsOperatorResponseDetailDto_1.StatisticsOperatorResponseDetailDtoFromJSON)(json['operator_detail']),
     };
 }
 function CabinetStatisticsCommunicationsResponseDtoToJSON(json) {

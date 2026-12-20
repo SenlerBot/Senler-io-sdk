@@ -89,7 +89,7 @@ export function DeliveryAudienceRecipientDtoFromJSONTyped(json: any, ignoreDiscr
         'recipientKey': json['recipient_key'],
         'displayName': json['display_name'],
         'username': json['username'] == null ? undefined : json['username'],
-        'avatarUrl': json['avatar_url'] == null ? undefined : json['avatar_url'],
+        'avatarUrl': json['avatar_url'],
         'selectedRoute': DeliveryAudienceRouteDtoFromJSON(json['selected_route']),
         'routes': ((json['routes'] as Array<any>).map(DeliveryAudienceRouteDtoFromJSON)),
     };

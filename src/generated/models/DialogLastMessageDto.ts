@@ -64,7 +64,7 @@ export interface DialogLastMessageDto {
      * @type {string}
      * @memberof DialogLastMessageDto
      */
-    leadId?: string;
+    contactId?: string;
     /**
      *
      * @type {Date}
@@ -130,16 +130,16 @@ export const DialogLastMessageDtoActionTypeEnum = {
     PollVoted: 'poll_voted',
     PollClosed: 'poll_closed',
     TypingStarted: 'typing_started',
-    LeadCreated: 'lead_created',
-    LeadUpdated: 'lead_updated',
-    LeadDeleted: 'lead_deleted',
-    LeadMerged: 'lead_merged',
-    LeadSubscribed: 'lead_subscribed',
-    LeadUnsubscribed: 'lead_unsubscribed',
+    ContactCreated: 'contact_created',
+    ContactUpdated: 'contact_updated',
+    ContactDeleted: 'contact_deleted',
+    ContactMerged: 'contact_merged',
+    ContactSubscribed: 'contact_subscribed',
+    ContactUnsubscribed: 'contact_unsubscribed',
     SegmentSubscribed: 'segment_subscribed',
-    LeadBlocked: 'lead_blocked',
-    LeadUnblocked: 'lead_unblocked',
-    LeadBlacklisted: 'lead_blacklisted',
+    ContactBlocked: 'contact_blocked',
+    ContactUnblocked: 'contact_unblocked',
+    ContactBlacklisted: 'contact_blacklisted',
     DialogStarted: 'dialog_started',
     DialogMuted: 'dialog_muted',
     DialogUnmuted: 'dialog_unmuted',
@@ -202,7 +202,7 @@ export function DialogLastMessageDtoFromJSONTyped(json: any, ignoreDiscriminator
         'content': json['content'],
         'sendState': json['send_state'] == null ? undefined : json['send_state'],
         'sender': json['sender'] == null ? undefined : EventSenderDtoFromJSON(json['sender']),
-        'leadId': json['lead_id'] == null ? undefined : json['lead_id'],
+        'contactId': json['contact_id'] == null ? undefined : json['contact_id'],
         'timestamp': (new Date(json['timestamp'])),
         'actionType': json['action_type'] == null ? undefined : json['action_type'],
         'attachments': json['attachments'] == null ? undefined : ((json['attachments'] as Array<any>).map(DialogMessageAttachmentDtoFromJSON)),
@@ -224,7 +224,7 @@ export function DialogLastMessageDtoToJSONTyped(value?: DialogLastMessageDto | n
         'content': value['content'],
         'send_state': value['sendState'],
         'sender': EventSenderDtoToJSON(value['sender']),
-        'lead_id': value['leadId'],
+        'contact_id': value['contactId'],
         'timestamp': ((value['timestamp']).toISOString()),
         'action_type': value['actionType'],
         'attachments': value['attachments'] == null ? undefined : ((value['attachments'] as Array<any>).map(DialogMessageAttachmentDtoToJSON)),

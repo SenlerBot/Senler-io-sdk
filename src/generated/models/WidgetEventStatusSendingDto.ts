@@ -73,7 +73,7 @@ export function WidgetEventStatusSendingDtoFromJSONTyped(json: any, ignoreDiscri
     return {
 
         'status': json['status'] == null ? undefined : json['status'],
-        'errorUserMessage': json['error_user_message'] == null ? undefined : WidgetEventStatusSendingDtoErrorUserMessageFromJSON(json['error_user_message']),
+        'errorUserMessage': json['error_user_message'] == null ? json['error_user_message'] : WidgetEventStatusSendingDtoErrorUserMessageFromJSON(json['error_user_message']),
     };
 }
 

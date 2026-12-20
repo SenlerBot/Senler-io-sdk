@@ -76,7 +76,7 @@ export function MetricsLogSummaryDtoFromJSONTyped(json: any, ignoreDiscriminator
         'uniqueMetrics': json['unique_metrics'],
         'uniqueAgents': json['unique_agents'],
         'uniqueDialogs': json['unique_dialogs'],
-        'avgNumericValue': json['avg_numeric_value'] == null ? undefined : json['avg_numeric_value'],
+        'avgNumericValue': json['avg_numeric_value'],
     };
 }
 

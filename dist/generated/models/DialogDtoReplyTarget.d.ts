@@ -64,7 +64,7 @@ export type DialogDtoReplyTarget = {
 } & DialogVkWallPostCommentsReplyTargetDto | {
     kind: 'whatsapp_chat';
 } & DialogWhatsAppChatReplyTargetDto | {
-    kind: 'widget_lead';
+    kind: 'widget_contact';
 } & DialogWidgetReplyTargetDto;
 export declare function DialogDtoReplyTargetFromJSON(json: any): DialogDtoReplyTarget;
 export declare function DialogDtoReplyTargetFromJSONTyped(json: any, ignoreDiscriminator: boolean): DialogDtoReplyTarget;

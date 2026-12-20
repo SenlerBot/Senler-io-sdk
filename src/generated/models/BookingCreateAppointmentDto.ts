@@ -13,6 +13,28 @@
  */
 
 import { mapValues } from '../runtime';
+import type { BookingExpectedPriceDto } from './BookingExpectedPriceDto';
+import {
+    BookingExpectedPriceDtoFromJSON,
+    BookingExpectedPriceDtoFromJSONTyped,
+    BookingExpectedPriceDtoToJSON,
+    BookingExpectedPriceDtoToJSONTyped,
+} from './BookingExpectedPriceDto';
+import type { BookingManualDiscountDto } from './BookingManualDiscountDto';
+import {
+    BookingManualDiscountDtoFromJSON,
+    BookingManualDiscountDtoFromJSONTyped,
+    BookingManualDiscountDtoToJSON,
+    BookingManualDiscountDtoToJSONTyped,
+} from './BookingManualDiscountDto';
+import type { BookingServiceDiscountDto } from './BookingServiceDiscountDto';
+import {
+    BookingServiceDiscountDtoFromJSON,
+    BookingServiceDiscountDtoFromJSONTyped,
+    BookingServiceDiscountDtoToJSON,
+    BookingServiceDiscountDtoToJSONTyped,
+} from './BookingServiceDiscountDto';
+
 /**
  * BookingCreateAppointmentDto.
  * @export
@@ -20,17 +42,47 @@ import { mapValues } from '../runtime';
  */
 export interface BookingCreateAppointmentDto {
     /**
-     * , . .
-     * @type {Date}
+     *
+     * @type {string}
      * @memberof BookingCreateAppointmentDto
      */
-    waitlistConsentStartsAt?: Date;
+    promoCode?: string;
+    /**
+     *
+     * @type {BookingManualDiscountDto}
+     * @memberof BookingCreateAppointmentDto
+     */
+    manualDiscount?: BookingManualDiscountDto;
+    /**
+     * . .
+     * @type {Array<BookingServiceDiscountDto>}
+     * @memberof BookingCreateAppointmentDto
+     */
+    serviceDiscounts?: Array<BookingServiceDiscountDto>;
+    /**
+     * . .
+     * @type {Array<BookingExpectedPriceDto>}
+     * @memberof BookingCreateAppointmentDto
+     */
+    expectedPrices?: Array<BookingExpectedPriceDto>;
     /**
      * ID
      * @type {string}
      * @memberof BookingCreateAppointmentDto
      */
     sessionId?: string;
+    /**
+     * . session_changed.
+     * @type {number}
+     * @memberof BookingCreateAppointmentDto
+     */
+    expectedSessionRevision?: number;
+    /**
+     * , . .
+     * @type {Date}
+     * @memberof BookingCreateAppointmentDto
+     */
+    waitlistConsentStartsAt?: Date;
     /**
      * ID
      * @type {string}
@@ -50,11 +102,17 @@ export interface BookingCreateAppointmentDto {
      */
     startsAt?: Date;
     /**
-     * ID ;
+     * ID , 24 . channel_id, . .
      * @type {string}
      * @memberof BookingCreateAppointmentDto
      */
-    leadId?: string;
+    contactId?: string;
+    /**
+     * .
+     * @type {string}
+     * @memberof BookingCreateAppointmentDto
+     */
+    channelId?: string;
     /**
      *
      * @type {string}
@@ -116,12 +174,18 @@ export function BookingCreateAppointmentDtoFromJSONTyped(json: any, ignoreDiscri
     }
     return {
 
-        'waitlistConsentStartsAt': json['waitlist_consent_starts_at'] == null ? undefined : (new Date(json['waitlist_consent_starts_at'])),
+        'promoCode': json['promo_code'] == null ? undefined : json['promo_code'],
+        'manualDiscount': json['manual_discount'] == null ? undefined : BookingManualDiscountDtoFromJSON(json['manual_discount']),
+        'serviceDiscounts': json['service_discounts'] == null ? undefined : ((json['service_discounts'] as Array<any>).map(BookingServiceDiscountDtoFromJSON)),
+        'expectedPrices': json['expected_prices'] == null ? undefined : ((json['expected_prices'] as Array<any>).map(BookingExpectedPriceDtoFromJSON)),
         'sessionId': json['session_id'] == null ? undefined : json['session_id'],
+        'expectedSessionRevision': json['expected_session_revision'] == null ? undefined : json['expected_session_revision'],
+        'waitlistConsentStartsAt': json['waitlist_consent_starts_at'] == null ? undefined : (new Date(json['waitlist_consent_starts_at'])),
         'serviceId': json['service_id'] == null ? undefined : json['service_id'],
         'specialistId': json['specialist_id'] == null ? undefined : json['specialist_id'],
         'startsAt': json['starts_at'] == null ? undefined : (new Date(json['starts_at'])),
-        'leadId': json['lead_id'] == null ? undefined : json['lead_id'],
+        'contactId': json['contact_id'] == null ? undefined : json['contact_id'],
+        'channelId': json['channel_id'] == null ? undefined : json['channel_id'],
         'clientName': json['client_name'],
         'clientPhone': json['client_phone'],
         'clientEmail': json['client_email'],
@@ -142,12 +206,18 @@ export function BookingCreateAppointmentDtoToJSONTyped(value?: BookingCreateAppo
 
     return {
 
-        'waitlist_consent_starts_at': value['waitlistConsentStartsAt'] == null ? undefined : ((value['waitlistConsentStartsAt']).toISOString()),
+        'promo_code': value['promoCode'],
+        'manual_discount': BookingManualDiscountDtoToJSON(value['manualDiscount']),
+        'service_discounts': value['serviceDiscounts'] == null ? undefined : ((value['serviceDiscounts'] as Array<any>).map(BookingServiceDiscountDtoToJSON)),
+        'expected_prices': value['expectedPrices'] == null ? undefined : ((value['expectedPrices'] as Array<any>).map(BookingExpectedPriceDtoToJSON)),
         'session_id': value['sessionId'],
+        'expected_session_revision': value['expectedSessionRevision'],
+        'waitlist_consent_starts_at': value['waitlistConsentStartsAt'] == null ? undefined : ((value['waitlistConsentStartsAt']).toISOString()),
         'service_id': value['serviceId'],
         'specialist_id': value['specialistId'],
         'starts_at': value['startsAt'] == null ? undefined : ((value['startsAt']).toISOString()),
-        'lead_id': value['leadId'],
+        'contact_id': value['contactId'],
+        'channel_id': value['channelId'],
         'client_name': value['clientName'],
         'client_phone': value['clientPhone'],
         'client_email': value['clientEmail'],

@@ -104,7 +104,7 @@ export type FunnelRuleResponseDtoMatchEnum = typeof FunnelRuleResponseDtoMatchEn
  * @export
  */
 export const FunnelRuleResponseDtoTriggersEnum = {
-    LeadCreated: 'lead_created',
+    ContactCreated: 'contact_created',
     SubscriptionChanged: 'subscription_changed',
     BlacklistChanged: 'blacklist_changed',
     BlockedChanged: 'blocked_changed',

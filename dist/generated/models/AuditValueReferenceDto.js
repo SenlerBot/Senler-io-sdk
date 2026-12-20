@@ -73,8 +73,8 @@ function AuditValueReferenceDtoFromJSONTyped(json, ignoreDiscriminator) {
         'id': json['id'],
         'entityType': json['entity_type'],
         'label': json['label'],
-        'avatarUrl': json['avatar_url'] == null ? undefined : json['avatar_url'],
-        'secondaryLabel': json['secondary_label'] == null ? undefined : json['secondary_label'],
+        'avatarUrl': json['avatar_url'],
+        'secondaryLabel': json['secondary_label'],
         'isMissing': json['is_missing'],
     };
 }

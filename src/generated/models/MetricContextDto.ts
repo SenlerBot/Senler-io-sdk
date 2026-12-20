@@ -75,7 +75,7 @@ export function MetricContextDtoFromJSONTyped(json: any, ignoreDiscriminator: bo
         'metricId': json['metric_id'],
         'metricKey': json['metric_key'],
         'metricName': json['metric_name'],
-        'description': json['description'] == null ? undefined : json['description'],
+        'description': json['description'],
         'valueType': json['value_type'],
     };
 }

@@ -32,11 +32,17 @@ export interface SubmitRecipientStepDto {
      */
     dialogId?: string;
     /**
-     * ID select_recipient. lead_id, dialog_id.
+     * ID , 24 . channel_id, .
      * @type {string}
      * @memberof SubmitRecipientStepDto
      */
-    leadId?: string;
+    contactId?: string;
+    /**
+     *
+     * @type {string}
+     * @memberof SubmitRecipientStepDto
+     */
+    channelId?: string;
 }
 
 /**
@@ -58,7 +64,8 @@ export function SubmitRecipientStepDtoFromJSONTyped(json: any, ignoreDiscriminat
 
         'reconfigure': json['reconfigure'] == null ? undefined : json['reconfigure'],
         'dialogId': json['dialog_id'] == null ? undefined : json['dialog_id'],
-        'leadId': json['lead_id'] == null ? undefined : json['lead_id'],
+        'contactId': json['contact_id'] == null ? undefined : json['contact_id'],
+        'channelId': json['channel_id'] == null ? undefined : json['channel_id'],
     };
 }
 
@@ -75,6 +82,7 @@ export function SubmitRecipientStepDtoToJSONTyped(value?: SubmitRecipientStepDto
 
         'reconfigure': value['reconfigure'],
         'dialog_id': value['dialogId'],
-        'lead_id': value['leadId'],
+        'contact_id': value['contactId'],
+        'channel_id': value['channelId'],
     };
 }

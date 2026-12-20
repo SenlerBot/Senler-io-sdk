@@ -20,8 +20,8 @@ exports.CabinetStatisticsOverviewResponseDtoFromJSONTyped = CabinetStatisticsOve
 exports.CabinetStatisticsOverviewResponseDtoToJSON = CabinetStatisticsOverviewResponseDtoToJSON;
 exports.CabinetStatisticsOverviewResponseDtoToJSONTyped = CabinetStatisticsOverviewResponseDtoToJSONTyped;
 const StatisticsBalanceForecastDto_1 = require("./StatisticsBalanceForecastDto");
-const StatisticsLeadBaseDto_1 = require("./StatisticsLeadBaseDto");
 const StatisticsSummaryDto_1 = require("./StatisticsSummaryDto");
+const StatisticsContactBaseDto_1 = require("./StatisticsContactBaseDto");
 const StatisticsSourceFreshnessDto_1 = require("./StatisticsSourceFreshnessDto");
 /**
  * @export
@@ -46,7 +46,7 @@ function instanceOfCabinetStatisticsOverviewResponseDto(value) {
         return false;
     if (!('balanceForecast' in value) || value['balanceForecast'] === undefined)
         return false;
-    if (!('leadBase' in value) || value['leadBase'] === undefined)
+    if (!('contactBase' in value) || value['contactBase'] === undefined)
         return false;
     return true;
 }
@@ -64,7 +64,7 @@ function CabinetStatisticsOverviewResponseDtoFromJSONTyped(json, ignoreDiscrimin
         'granularity': json['granularity'],
         'summary': (0, StatisticsSummaryDto_1.StatisticsSummaryDtoFromJSON)(json['summary']),
         'balanceForecast': (0, StatisticsBalanceForecastDto_1.StatisticsBalanceForecastDtoFromJSON)(json['balance_forecast']),
-        'leadBase': (0, StatisticsLeadBaseDto_1.StatisticsLeadBaseDtoFromJSON)(json['lead_base']),
+        'contactBase': (0, StatisticsContactBaseDto_1.StatisticsContactBaseDtoFromJSON)(json['contact_base']),
     };
 }
 function CabinetStatisticsOverviewResponseDtoToJSON(json) {
@@ -81,6 +81,6 @@ function CabinetStatisticsOverviewResponseDtoToJSONTyped(value, ignoreDiscrimina
         'granularity': value['granularity'],
         'summary': (0, StatisticsSummaryDto_1.StatisticsSummaryDtoToJSON)(value['summary']),
         'balance_forecast': (0, StatisticsBalanceForecastDto_1.StatisticsBalanceForecastDtoToJSON)(value['balanceForecast']),
-        'lead_base': (0, StatisticsLeadBaseDto_1.StatisticsLeadBaseDtoToJSON)(value['leadBase']),
+        'contact_base': (0, StatisticsContactBaseDto_1.StatisticsContactBaseDtoToJSON)(value['contactBase']),
     };
 }

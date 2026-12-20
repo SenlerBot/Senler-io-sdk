@@ -62,7 +62,7 @@ function CreateDefaultAgentStepDtoFromJSONTyped(json, ignoreDiscriminator) {
         'description': json['description'] == null ? undefined : (0, LocalizedTextDto_1.LocalizedTextDtoFromJSON)(json['description']),
         'isRequired': json['is_required'] == null ? undefined : json['is_required'],
         'order': json['order'] == null ? undefined : json['order'],
-        'agentResourceId': json['agent_resource_id'] == null ? undefined : json['agent_resource_id'],
+        'agentResourceId': json['agent_resource_id'],
         'role': json['role'],
         'defaultAssignment': (0, DefaultAssignmentDto_1.DefaultAssignmentDtoFromJSON)(json['default_assignment']),
     };

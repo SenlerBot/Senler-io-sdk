@@ -108,7 +108,7 @@ export function McpServerListResponseDtoFromJSONTyped(json: any, ignoreDiscrimin
 
         'id': json['id'],
         'name': json['name'],
-        'description': json['description'] == null ? undefined : json['description'],
+        'description': json['description'],
         'servers': ((json['servers'] as Array<any>).map(ServerListMemberDtoFromJSON)),
         'mcpServerIds': json['mcp_server_ids'],
         'serverCount': json['server_count'] == null ? undefined : json['server_count'],

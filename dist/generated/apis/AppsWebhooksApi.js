@@ -389,7 +389,7 @@ class AppsWebhooksApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * URL, JSON- . .
+     * URL, JSON- . . event_type=test, contact_id , channel_id dialog_id null.
      *
      */
     async getWebhooksTestPreviewRaw(requestParameters, initOverrides) {
@@ -417,7 +417,7 @@ class AppsWebhooksApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.WebhookTestPreviewDtoFromJSON)(jsonValue));
     }
     /**
-     * URL, JSON- . .
+     * URL, JSON- . . event_type=test, contact_id , channel_id dialog_id null.
      *
      */
     async getWebhooksTestPreview(requestParameters, initOverrides) {
@@ -674,7 +674,7 @@ class AppsWebhooksApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * URL .
+     * event_type=test contact_id URL .
      *
      */
     async webhooksTestRaw(requestParameters, initOverrides) {
@@ -702,7 +702,7 @@ class AppsWebhooksApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.WebhookTestResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * URL .
+     * event_type=test contact_id URL .
      *
      */
     async webhooksTest(requestParameters, initOverrides) {

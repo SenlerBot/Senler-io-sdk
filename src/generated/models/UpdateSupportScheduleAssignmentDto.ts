@@ -88,12 +88,12 @@ export function UpdateSupportScheduleAssignmentDtoFromJSONTyped(json: any, ignor
 
         'isVacation': json['is_vacation'] == null ? undefined : json['is_vacation'],
         'isDayOff': json['is_day_off'] == null ? undefined : json['is_day_off'],
-        'groupIds': json['group_ids'] == null ? undefined : json['group_ids'],
+        'groupIds': json['group_ids'],
         'startsAt': json['starts_at'] == null ? undefined : (new Date(json['starts_at'])),
         'endsAt': json['ends_at'] == null ? undefined : (new Date(json['ends_at'])),
         'projectMemberId': json['project_member_id'] == null ? undefined : json['project_member_id'],
-        'shiftId': json['shift_id'] == null ? undefined : json['shift_id'],
-        'note': json['note'] == null ? undefined : json['note'],
+        'shiftId': json['shift_id'],
+        'note': json['note'],
     };
 }
 

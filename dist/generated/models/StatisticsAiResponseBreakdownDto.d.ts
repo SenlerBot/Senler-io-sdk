@@ -10,6 +10,7 @@
  * Do not edit the class manually.
  */
 import type { StatisticsAiResponseRecognitionBreakdownDto } from './StatisticsAiResponseRecognitionBreakdownDto';
+import type { StatisticsAiResponseHostedToolsDto } from './StatisticsAiResponseHostedToolsDto';
 import type { StatisticsAiResponseAgentReplyBreakdownDto } from './StatisticsAiResponseAgentReplyBreakdownDto';
 import type { StatisticsAiResponseAnalyticsBreakdownDto } from './StatisticsAiResponseAnalyticsBreakdownDto';
 import type { StatisticsAiResponseMaterialGenerationBreakdownDto } from './StatisticsAiResponseMaterialGenerationBreakdownDto';
@@ -43,6 +44,12 @@ export interface StatisticsAiResponseBreakdownDto {
      * @memberof StatisticsAiResponseBreakdownDto
      */
     analytics: StatisticsAiResponseAnalyticsBreakdownDto;
+    /**
+     * ,
+     * @type {StatisticsAiResponseHostedToolsDto}
+     * @memberof StatisticsAiResponseBreakdownDto
+     */
+    hostedTools: StatisticsAiResponseHostedToolsDto;
 }
 /**
  * Check if a given object implements the StatisticsAiResponseBreakdownDto interface.

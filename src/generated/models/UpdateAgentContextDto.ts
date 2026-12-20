@@ -20,12 +20,6 @@ import { mapValues } from '../runtime';
  */
 export interface UpdateAgentContextDto {
     /**
-     * ID (UUID)
-     * @type {string}
-     * @memberof UpdateAgentContextDto
-     */
-    channelId?: string;
-    /**
      * .
      * @type {{ [key: string]: any; }}
      * @memberof UpdateAgentContextDto
@@ -50,7 +44,6 @@ export function UpdateAgentContextDtoFromJSONTyped(json: any, ignoreDiscriminato
     }
     return {
 
-        'channelId': json['channel_id'] == null ? undefined : json['channel_id'],
         'meta': json['meta'] == null ? undefined : json['meta'],
     };
 }
@@ -66,7 +59,6 @@ export function UpdateAgentContextDtoToJSONTyped(value?: UpdateAgentContextDto |
 
     return {
 
-        'channel_id': value['channelId'],
         'meta': value['meta'],
     };
 }

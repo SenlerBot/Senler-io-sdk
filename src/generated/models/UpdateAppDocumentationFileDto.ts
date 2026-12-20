@@ -85,7 +85,7 @@ export function UpdateAppDocumentationFileDtoFromJSONTyped(json: any, ignoreDisc
     }
     return {
 
-        'folderId': json['folder_id'] == null ? undefined : json['folder_id'],
+        'folderId': json['folder_id'],
         'title': json['title'] == null ? undefined : json['title'],
         'content': json['content'] == null ? undefined : json['content'],
         'isActive': json['is_active'] == null ? undefined : json['is_active'],

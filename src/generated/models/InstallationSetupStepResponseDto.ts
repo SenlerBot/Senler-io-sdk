@@ -41,6 +41,13 @@ import {
     InstallationConsentSegmentResponseDtoToJSON,
     InstallationConsentSegmentResponseDtoToJSONTyped,
 } from './InstallationConsentSegmentResponseDto';
+import type { InstallationTemplateDto } from './InstallationTemplateDto';
+import {
+    InstallationTemplateDtoFromJSON,
+    InstallationTemplateDtoFromJSONTyped,
+    InstallationTemplateDtoToJSON,
+    InstallationTemplateDtoToJSONTyped,
+} from './InstallationTemplateDto';
 import type { InstallationSubscriptionLinkResponseDto } from './InstallationSubscriptionLinkResponseDto';
 import {
     InstallationSubscriptionLinkResponseDtoFromJSON,
@@ -62,6 +69,12 @@ import {
  * @interface InstallationSetupStepResponseDto
  */
 export interface InstallationSetupStepResponseDto {
+    /**
+     *
+     * @type {InstallationTemplateDto}
+     * @memberof InstallationSetupStepResponseDto
+     */
+    template?: InstallationTemplateDto;
     /**
      * ID
      * @type {string}
@@ -186,6 +199,7 @@ export const InstallationSetupStepResponseDtoTypeEnum = {
     AssignAgentToDialog: 'assign_agent_to_dialog',
     CustomInstruction: 'custom_instruction',
     SubscriptionLinks: 'subscription_links',
+    CreateFromTemplate: 'create_from_template',
     ConfigureConsents: 'configure_consents'
 } as const;
 export type InstallationSetupStepResponseDtoTypeEnum = typeof InstallationSetupStepResponseDtoTypeEnum[keyof typeof InstallationSetupStepResponseDtoTypeEnum];
@@ -227,20 +241,21 @@ export function InstallationSetupStepResponseDtoFromJSONTyped(json: any, ignoreD
     }
     return {
 
+        'template': json['template'] == null ? undefined : InstallationTemplateDtoFromJSON(json['template']),
         'id': json['id'],
         'phase': json['phase'],
         'type': json['type'],
         'title': LocalizedTextDtoFromJSON(json['title']),
         'description': json['description'] == null ? undefined : LocalizedTextDtoFromJSON(json['description']),
         'isRequired': json['is_required'],
-        'installedAgentId': json['installed_agent_id'] == null ? undefined : json['installed_agent_id'],
-        'role': json['role'] == null ? undefined : json['role'],
+        'installedAgentId': json['installed_agent_id'],
+        'role': json['role'],
         'variables': ((json['variables'] as Array<any>).map(InstallationSetupStepVariableResponseDtoFromJSON)),
         'defaultAssignment': json['default_assignment'] == null ? undefined : DefaultAssignmentResponseDtoFromJSON(json['default_assignment']),
         'subscriptionLinks': ((json['subscription_links'] as Array<any>).map(InstallationSubscriptionLinkResponseDtoFromJSON)),
         'consentSegment': json['consent_segment'] == null ? undefined : InstallationConsentSegmentResponseDtoFromJSON(json['consent_segment']),
-        'currentDefaultAgentId': json['current_default_agent_id'] == null ? undefined : json['current_default_agent_id'],
-        'currentDialogId': json['current_dialog_id'] == null ? undefined : json['current_dialog_id'],
+        'currentDefaultAgentId': json['current_default_agent_id'],
+        'currentDialogId': json['current_dialog_id'],
         'order': json['order'],
         'executionOrder': json['execution_order'],
         'state': InstallationSetupStepStateResponseDtoFromJSON(json['state']),
@@ -258,6 +273,7 @@ export function InstallationSetupStepResponseDtoToJSONTyped(value?: Installation
 
     return {
 
+        'template': InstallationTemplateDtoToJSON(value['template']),
         'id': value['id'],
         'phase': value['phase'],
         'type': value['type'],

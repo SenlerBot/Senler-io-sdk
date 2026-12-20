@@ -147,7 +147,7 @@ export function CabinetStatisticsCommunicationsResponseDtoFromJSONTyped(json: an
         'summary': StatisticsCommunicationsSummaryDtoFromJSON(json['summary']),
         'charts': StatisticsCommunicationsChartsDtoFromJSON(json['charts']),
         'operators': ((json['operators'] as Array<any>).map(StatisticsOperatorResponseBreakdownDtoFromJSON)),
-        'operatorDetail': json['operator_detail'] == null ? undefined : StatisticsOperatorResponseDetailDtoFromJSON(json['operator_detail']),
+        'operatorDetail': json['operator_detail'] == null ? json['operator_detail'] : StatisticsOperatorResponseDetailDtoFromJSON(json['operator_detail']),
     };
 }
 

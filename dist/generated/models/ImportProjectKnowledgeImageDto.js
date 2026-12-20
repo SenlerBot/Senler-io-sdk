@@ -55,7 +55,7 @@ function ImportProjectKnowledgeImageDtoFromJSONTyped(json, ignoreDiscriminator) 
         'attachmentId': json['attachment_id'] == null ? undefined : json['attachment_id'],
         'fileName': json['file_name'] == null ? undefined : json['file_name'],
         'idempotencyKey': json['idempotency_key'] == null ? undefined : json['idempotency_key'],
-        'folderId': json['folder_id'] == null ? undefined : json['folder_id'],
+        'folderId': json['folder_id'],
         'title': json['title'] == null ? undefined : json['title'],
         'locale': json['locale'] == null ? undefined : json['locale'],
         'imageRecognitionMode': json['image_recognition_mode'] == null ? undefined : json['image_recognition_mode'],

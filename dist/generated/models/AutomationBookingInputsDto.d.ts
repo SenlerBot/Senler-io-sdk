@@ -16,6 +16,24 @@
  */
 export interface AutomationBookingInputsDto {
     /**
+     *
+     * @type {string}
+     * @memberof AutomationBookingInputsDto
+     */
+    variableName?: string;
+    /**
+     * ID
+     * @type {string}
+     * @memberof AutomationBookingInputsDto
+     */
+    variableValueSource?: AutomationBookingInputsDtoVariableValueSourceEnum;
+    /**
+     *
+     * @type {string}
+     * @memberof AutomationBookingInputsDto
+     */
+    variableValue?: string;
+    /**
      * , ;
      * @type {string}
      * @memberof AutomationBookingInputsDto
@@ -70,11 +88,17 @@ export interface AutomationBookingInputsDto {
      */
     dateTo?: string;
     /**
-     * : lead_id
+     * ID , 24 . channel_id, . .
      * @type {string}
      * @memberof AutomationBookingInputsDto
      */
-    leadId?: string;
+    contactId?: string;
+    /**
+     * . UUID , {{contact_data.channel_id}} . contact_id. , .
+     * @type {string}
+     * @memberof AutomationBookingInputsDto
+     */
+    channelId?: string;
     /**
      * : client_name
      * @type {string}
@@ -112,6 +136,14 @@ export interface AutomationBookingInputsDto {
      */
     beforeId?: string;
 }
+/**
+ * @export
+ */
+export declare const AutomationBookingInputsDtoVariableValueSourceEnum: {
+    readonly Text: "text";
+    readonly CurrentRunId: "current_run_id";
+};
+export type AutomationBookingInputsDtoVariableValueSourceEnum = typeof AutomationBookingInputsDtoVariableValueSourceEnum[keyof typeof AutomationBookingInputsDtoVariableValueSourceEnum];
 /**
  * Check if a given object implements the AutomationBookingInputsDto interface.
  */

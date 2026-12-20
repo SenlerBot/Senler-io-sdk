@@ -60,9 +60,9 @@ function MetricsLogItemDtoFromJSONTyped(json, ignoreDiscriminator) {
         'agent': (0, MetricsLogAgentDto_1.MetricsLogAgentDtoFromJSON)(json['agent']),
         'metric': (0, MetricsLogMetricDto_1.MetricsLogMetricDtoFromJSON)(json['metric']),
         'value': json['value'],
-        'numericValue': json['numeric_value'] == null ? undefined : json['numeric_value'],
+        'numericValue': json['numeric_value'],
         'confidenceScore': json['confidence_score'],
-        'evaluation': json['evaluation'] == null ? undefined : (0, MetricsLogEvaluationDto_1.MetricsLogEvaluationDtoFromJSON)(json['evaluation']),
+        'evaluation': json['evaluation'] == null ? json['evaluation'] : (0, MetricsLogEvaluationDto_1.MetricsLogEvaluationDtoFromJSON)(json['evaluation']),
         'channelId': json['channel_id'],
     };
 }

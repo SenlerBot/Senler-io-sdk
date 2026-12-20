@@ -20,6 +20,13 @@ import {
     StatisticsAiResponseRecognitionBreakdownDtoToJSON,
     StatisticsAiResponseRecognitionBreakdownDtoToJSONTyped,
 } from './StatisticsAiResponseRecognitionBreakdownDto';
+import type { StatisticsAiResponseHostedToolsDto } from './StatisticsAiResponseHostedToolsDto';
+import {
+    StatisticsAiResponseHostedToolsDtoFromJSON,
+    StatisticsAiResponseHostedToolsDtoFromJSONTyped,
+    StatisticsAiResponseHostedToolsDtoToJSON,
+    StatisticsAiResponseHostedToolsDtoToJSONTyped,
+} from './StatisticsAiResponseHostedToolsDto';
 import type { StatisticsAiResponseAgentReplyBreakdownDto } from './StatisticsAiResponseAgentReplyBreakdownDto';
 import {
     StatisticsAiResponseAgentReplyBreakdownDtoFromJSON,
@@ -72,6 +79,12 @@ export interface StatisticsAiResponseBreakdownDto {
      * @memberof StatisticsAiResponseBreakdownDto
      */
     analytics: StatisticsAiResponseAnalyticsBreakdownDto;
+    /**
+     * ,
+     * @type {StatisticsAiResponseHostedToolsDto}
+     * @memberof StatisticsAiResponseBreakdownDto
+     */
+    hostedTools: StatisticsAiResponseHostedToolsDto;
 }
 
 /**
@@ -82,6 +95,7 @@ export function instanceOfStatisticsAiResponseBreakdownDto(value: object): value
     if (!('recognition' in value) || value['recognition'] === undefined) return false;
     if (!('materialGeneration' in value) || value['materialGeneration'] === undefined) return false;
     if (!('analytics' in value) || value['analytics'] === undefined) return false;
+    if (!('hostedTools' in value) || value['hostedTools'] === undefined) return false;
     return true;
 }
 
@@ -99,6 +113,7 @@ export function StatisticsAiResponseBreakdownDtoFromJSONTyped(json: any, ignoreD
         'recognition': StatisticsAiResponseRecognitionBreakdownDtoFromJSON(json['recognition']),
         'materialGeneration': StatisticsAiResponseMaterialGenerationBreakdownDtoFromJSON(json['material_generation']),
         'analytics': StatisticsAiResponseAnalyticsBreakdownDtoFromJSON(json['analytics']),
+        'hostedTools': StatisticsAiResponseHostedToolsDtoFromJSON(json['hosted_tools']),
     };
 }
 
@@ -117,5 +132,6 @@ export function StatisticsAiResponseBreakdownDtoToJSONTyped(value?: StatisticsAi
         'recognition': StatisticsAiResponseRecognitionBreakdownDtoToJSON(value['recognition']),
         'material_generation': StatisticsAiResponseMaterialGenerationBreakdownDtoToJSON(value['materialGeneration']),
         'analytics': StatisticsAiResponseAnalyticsBreakdownDtoToJSON(value['analytics']),
+        'hosted_tools': StatisticsAiResponseHostedToolsDtoToJSON(value['hostedTools']),
     };
 }

@@ -37,6 +37,7 @@ function PublishAutomationDtoFromJSONTyped(json, ignoreDiscriminator) {
     return {
         'expectedDraftRevision': json['expected_draft_revision'],
         'migrations': json['migrations'] == null ? undefined : (json['migrations'].map(AutomationMigrationMappingDto_1.AutomationMigrationMappingDtoFromJSON)),
+        'endBranchNodeIds': json['end_branch_node_ids'] == null ? undefined : new Set(json['end_branch_node_ids']),
     };
 }
 function PublishAutomationDtoToJSON(json) {
@@ -49,5 +50,6 @@ function PublishAutomationDtoToJSONTyped(value, ignoreDiscriminator = false) {
     return {
         'expected_draft_revision': value['expectedDraftRevision'],
         'migrations': value['migrations'] == null ? undefined : (value['migrations'].map(AutomationMigrationMappingDto_1.AutomationMigrationMappingDtoToJSON)),
+        'end_branch_node_ids': value['endBranchNodeIds'] == null ? undefined : Array.from(value['endBranchNodeIds']),
     };
 }

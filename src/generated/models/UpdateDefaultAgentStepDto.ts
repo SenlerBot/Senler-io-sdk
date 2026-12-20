@@ -110,8 +110,8 @@ export function UpdateDefaultAgentStepDtoFromJSONTyped(json: any, ignoreDiscrimi
         'title': LocalizedTextDtoFromJSON(json['title']),
         'isRequired': json['is_required'] == null ? undefined : json['is_required'],
         'order': json['order'] == null ? undefined : json['order'],
-        'description': json['description'] == null ? undefined : LocalizedTextDtoFromJSON(json['description']),
-        'agentResourceId': json['agent_resource_id'] == null ? undefined : json['agent_resource_id'],
+        'description': json['description'] == null ? json['description'] : LocalizedTextDtoFromJSON(json['description']),
+        'agentResourceId': json['agent_resource_id'],
         'role': json['role'] == null ? undefined : json['role'],
         'defaultAssignment': json['default_assignment'] == null ? undefined : DefaultAssignmentDtoFromJSON(json['default_assignment']),
     };

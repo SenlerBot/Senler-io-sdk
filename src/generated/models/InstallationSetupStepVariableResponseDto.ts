@@ -130,8 +130,8 @@ export function InstallationSetupStepVariableResponseDtoFromJSONTyped(json: any,
         'label': LocalizedTextDtoFromJSON(json['label']),
         'description': json['description'] == null ? undefined : LocalizedTextDtoFromJSON(json['description']),
         'isRequired': json['is_required'],
-        'exampleValue': json['example_value'] == null ? undefined : json['example_value'],
-        'currentValue': json['current_value'] == null ? undefined : json['current_value'],
+        'exampleValue': json['example_value'],
+        'currentValue': json['current_value'],
     };
 }
 

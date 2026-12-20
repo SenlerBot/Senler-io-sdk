@@ -235,7 +235,7 @@ export function StorageStatsResponseDtoFromJSONTyped(json: any, ignoreDiscrimina
         'availableSizeFormatted': json['available_size_formatted'],
         'usagePercent': json['usage_percent'],
         'isOverLimit': json['is_over_limit'],
-        'tariff': json['tariff'] == null ? undefined : StorageTariffDtoFromJSON(json['tariff']),
+        'tariff': json['tariff'] == null ? json['tariff'] : StorageTariffDtoFromJSON(json['tariff']),
         'usedFiles': json['used_files'],
         'usedSize': json['used_size'],
         'usedSizeFormatted': json['used_size_formatted'],

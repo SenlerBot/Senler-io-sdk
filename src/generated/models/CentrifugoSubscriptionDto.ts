@@ -36,8 +36,7 @@ export interface CentrifugoSubscriptionDto {
     /**
      * . :
      * - dialog_access:{dialogId} - (cabinet/admin)
-     * - dialog_access:lead:{projectId}:{channelId}:{leadId} -
-     * - dialog:{dialogId}:widget -
+     * - dialog_access:contact:{projectId}:{channelId}:{contactId} -
      * - dialogs_access:project:{projectId} - (admin)
      * - dialogs_access:project:{projectId}:user:{userId} -
      * - processes_access:project:{projectId} -

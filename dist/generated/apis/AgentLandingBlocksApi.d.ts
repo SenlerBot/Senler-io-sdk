@@ -10,7 +10,7 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import type { CreateAgentLandingActionBlockDto, CreateAppLandingBlockDto, CreateBookingLandingBlockDto, CreateButtonLandingBlockDto, CreateCoverLandingBlockDto, CreateFeaturesLandingBlockDto, CreateHtmlLandingBlockDto, CreateImageLandingBlockDto, CreateOtherLandingBlockDto, CreateProductsLandingBlockDto, CreateReviewsLandingBlockDto, CreateTextLandingBlockDto, CreateTimerLandingBlockDto, CreateVideoLandingBlockDto, CreateWidgetLandingBlockDto, LandingBlockContentMutationResponseDto, LandingBlockCreateMutationResponseDto, LandingHtmlPatchResponseDto, PatchLandingHtmlDto, SetAgentLandingSubscribeActionDto, SetLandingAppActionDto, SetLandingOpenBookingActionDto, SetLandingOpenLandingActionDto, SetLandingOpenUrlActionDto, UpdateAgentLandingActionBlockDto, UpdateAppLandingBlockDto, UpdateBookingLandingBlockDto, UpdateButtonLandingBlockDto, UpdateCoverLandingBlockDto, UpdateFeaturesLandingBlockDto, UpdateHtmlLandingBlockDto, UpdateImageLandingBlockDto, UpdateOtherLandingBlockDto, UpdateProductsLandingBlockDto, UpdateReviewsLandingBlockDto, UpdateTextLandingBlockDto, UpdateTimerLandingBlockDto, UpdateTypedLandingBlockActionCommonDto, UpdateVideoLandingBlockDto, UpdateWidgetLandingBlockDto } from '../models/index';
+import type { CreateAgentLandingActionBlockDto, CreateAppLandingBlockDto, CreateBookingLandingBlockDto, CreateButtonLandingBlockDto, CreateCoverLandingBlockDto, CreateFeaturesLandingBlockDto, CreateFormLandingBlockDto, CreateHtmlLandingBlockDto, CreateImageLandingBlockDto, CreateOtherLandingBlockDto, CreateProductsLandingBlockDto, CreateReviewsLandingBlockDto, CreateTextLandingBlockDto, CreateTimerLandingBlockDto, CreateVideoLandingBlockDto, CreateWidgetLandingBlockDto, LandingBlockContentMutationResponseDto, LandingBlockCreateMutationResponseDto, LandingHtmlPatchResponseDto, PatchLandingHtmlDto, SetAgentLandingSubscribeActionDto, SetLandingAppActionDto, SetLandingOpenBookingActionDto, SetLandingOpenLandingActionDto, SetLandingOpenUrlActionDto, UpdateAgentLandingActionBlockDto, UpdateAppLandingBlockDto, UpdateBookingLandingBlockDto, UpdateButtonLandingBlockDto, UpdateCoverLandingBlockDto, UpdateFeaturesLandingBlockDto, UpdateFormLandingBlockDto, UpdateHtmlLandingBlockDto, UpdateImageLandingBlockDto, UpdateOtherLandingBlockDto, UpdateProductsLandingBlockDto, UpdateReviewsLandingBlockDto, UpdateTextLandingBlockDto, UpdateTimerLandingBlockDto, UpdateTypedLandingBlockActionCommonDto, UpdateVideoLandingBlockDto, UpdateWidgetLandingBlockDto } from '../models/index';
 export interface DeleteLandingBlocksActionRequest {
     resourceId: string;
     blockId: string;
@@ -47,6 +47,12 @@ export interface LandingBlocksFeaturesRequest {
     createFeaturesLandingBlockDto: CreateFeaturesLandingBlockDto;
     xLandingEditorSessionId?: string;
     acceptLanguage?: LandingBlocksFeaturesAcceptLanguageEnum;
+}
+export interface LandingBlocksFormRequest {
+    resourceId: string;
+    createFormLandingBlockDto: CreateFormLandingBlockDto;
+    xLandingEditorSessionId?: string;
+    acceptLanguage?: LandingBlocksFormAcceptLanguageEnum;
 }
 export interface LandingBlocksHtmlRequest {
     resourceId: string;
@@ -178,6 +184,13 @@ export interface UpdateLandingBlocksFeaturesRequest {
     xLandingEditorSessionId?: string;
     acceptLanguage?: UpdateLandingBlocksFeaturesAcceptLanguageEnum;
 }
+export interface UpdateLandingBlocksFormRequest {
+    resourceId: string;
+    blockId: string;
+    updateFormLandingBlockDto: UpdateFormLandingBlockDto;
+    xLandingEditorSessionId?: string;
+    acceptLanguage?: UpdateLandingBlocksFormAcceptLanguageEnum;
+}
 export interface UpdateLandingBlocksHtmlRequest {
     resourceId: string;
     blockId: string;
@@ -260,83 +273,93 @@ export interface UpdateLandingBlocksWidgetRequest {
  */
 export declare class AgentLandingBlocksApi extends runtime.BaseAPI {
     /**
-     * , .
+     * . . expected_revision.
      *
      */
     deleteLandingBlocksActionRaw(requestParameters: DeleteLandingBlocksActionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>>;
     /**
-     * , .
+     * . . expected_revision.
      *
      */
     deleteLandingBlocksAction(requestParameters: DeleteLandingBlocksActionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto>;
     /**
-     * . expected_order_revision; block_id.
-     * app
+     * . expected_order_revision. block_id.
+     *
      */
     landingBlocksAppRaw(requestParameters: LandingBlocksAppRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>>;
     /**
-     * . expected_order_revision; block_id.
-     * app
+     * . expected_order_revision. block_id.
+     *
      */
     landingBlocksApp(requestParameters: LandingBlocksAppRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto>;
     /**
-     * . expected_order_revision; block_id.
-     * booking
+     * . expected_order_revision. block_id.
+     * -
      */
     landingBlocksBookingRaw(requestParameters: LandingBlocksBookingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>>;
     /**
-     * . expected_order_revision; block_id.
-     * booking
+     * . expected_order_revision. block_id.
+     * -
      */
     landingBlocksBooking(requestParameters: LandingBlocksBookingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto>;
     /**
-     * . expected_order_revision; block_id.
-     * button
+     * . expected_order_revision. block_id.
+     *
      */
     landingBlocksButtonRaw(requestParameters: LandingBlocksButtonRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>>;
     /**
-     * . expected_order_revision; block_id.
-     * button
+     * . expected_order_revision. block_id.
+     *
      */
     landingBlocksButton(requestParameters: LandingBlocksButtonRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto>;
     /**
-     * . expected_order_revision; block_id.
-     * cover
+     * , . expected_order_revision. block_id.
+     *
      */
     landingBlocksCoverRaw(requestParameters: LandingBlocksCoverRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>>;
     /**
-     * . expected_order_revision; block_id.
-     * cover
+     * , . expected_order_revision. block_id.
+     *
      */
     landingBlocksCover(requestParameters: LandingBlocksCoverRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto>;
     /**
-     * . expected_order_revision; block_id.
-     * features
+     * . expected_order_revision. block_id.
+     *
      */
     landingBlocksFeaturesRaw(requestParameters: LandingBlocksFeaturesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>>;
     /**
-     * . expected_order_revision; block_id.
-     * features
+     * . expected_order_revision. block_id.
+     *
      */
     landingBlocksFeatures(requestParameters: LandingBlocksFeaturesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto>;
     /**
-     * . expected_order_revision; block_id. HTML- , CSS JS ; style on*- HTML . HTML.
-     * html
+     * . expected_order_revision. block_id.
+     *
+     */
+    landingBlocksFormRaw(requestParameters: LandingBlocksFormRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>>;
+    /**
+     * . expected_order_revision. block_id.
+     *
+     */
+    landingBlocksForm(requestParameters: LandingBlocksFormRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto>;
+    /**
+     * . expected_order_revision. block_id. , CSS JS . style on*- HTML. HTML.
+     * HTML-
      */
     landingBlocksHtmlRaw(requestParameters: LandingBlocksHtmlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>>;
     /**
-     * . expected_order_revision; block_id. HTML- , CSS JS ; style on*- HTML . HTML.
-     * html
+     * . expected_order_revision. block_id. , CSS JS . style on*- HTML. HTML.
+     * HTML-
      */
     landingBlocksHtml(requestParameters: LandingBlocksHtmlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto>;
     /**
-     * . expected_order_revision; block_id.
-     * image
+     * . . expected_order_revision. block_id.
+     *
      */
     landingBlocksImageRaw(requestParameters: LandingBlocksImageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>>;
     /**
-     * . expected_order_revision; block_id.
-     * image
+     * . . expected_order_revision. block_id.
+     *
      */
     landingBlocksImage(requestParameters: LandingBlocksImageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto>;
     /**
@@ -350,83 +373,83 @@ export declare class AgentLandingBlocksApi extends runtime.BaseAPI {
      */
     landingBlocksInteractive(requestParameters: LandingBlocksInteractiveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto>;
     /**
-     * ( other). payload: {}; .
+     * ( other). {} payload. . expected_order_revision. block_id.
      *
      */
     landingBlocksOtherRaw(requestParameters: LandingBlocksOtherRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>>;
     /**
-     * ( other). payload: {}; .
+     * ( other). {} payload. . expected_order_revision. block_id.
      *
      */
     landingBlocksOther(requestParameters: LandingBlocksOtherRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto>;
     /**
-     * . expected_order_revision; block_id.
-     * products
+     * . payload.items. expected_order_revision. block_id.
+     *
      */
     landingBlocksProductsRaw(requestParameters: LandingBlocksProductsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>>;
     /**
-     * . expected_order_revision; block_id.
-     * products
+     * . payload.items. expected_order_revision. block_id.
+     *
      */
     landingBlocksProducts(requestParameters: LandingBlocksProductsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto>;
     /**
-     * . expected_order_revision; block_id.
-     * reviews
+     * . expected_order_revision. block_id.
+     *
      */
     landingBlocksReviewsRaw(requestParameters: LandingBlocksReviewsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>>;
     /**
-     * . expected_order_revision; block_id.
-     * reviews
+     * . expected_order_revision. block_id.
+     *
      */
     landingBlocksReviews(requestParameters: LandingBlocksReviewsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto>;
     /**
-     * . expected_order_revision; block_id.
-     * text
+     * . expected_order_revision. block_id.
+     *
      */
     landingBlocksTextRaw(requestParameters: LandingBlocksTextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>>;
     /**
-     * . expected_order_revision; block_id.
-     * text
+     * . expected_order_revision. block_id.
+     *
      */
     landingBlocksText(requestParameters: LandingBlocksTextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto>;
     /**
-     * . expected_order_revision; block_id.
-     * timer
+     * . payload.content.datetime_end. expected_order_revision. block_id.
+     *
      */
     landingBlocksTimerRaw(requestParameters: LandingBlocksTimerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>>;
     /**
-     * . expected_order_revision; block_id.
-     * timer
+     * . payload.content.datetime_end. expected_order_revision. block_id.
+     *
      */
     landingBlocksTimer(requestParameters: LandingBlocksTimerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto>;
     /**
-     * . expected_order_revision; block_id.
-     * video
+     * . , payload.video.url. expected_order_revision. block_id.
+     *
      */
     landingBlocksVideoRaw(requestParameters: LandingBlocksVideoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>>;
     /**
-     * . expected_order_revision; block_id.
-     * video
+     * . , payload.video.url. expected_order_revision. block_id.
+     *
      */
     landingBlocksVideo(requestParameters: LandingBlocksVideoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto>;
     /**
-     * . expected_order_revision; block_id.
-     * widget
+     * . payload.channel_id payload.placement. expected_order_revision. block_id.
+     *
      */
     landingBlocksWidgetRaw(requestParameters: LandingBlocksWidgetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>>;
     /**
-     * . expected_order_revision; block_id.
-     * widget
+     * . payload.channel_id payload.placement. expected_order_revision. block_id.
+     *
      */
     landingBlocksWidget(requestParameters: LandingBlocksWidgetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto>;
     /**
-     * , .
-     * URL
+     * . app.method_name. app.installation_id .
+     *
      */
     updateLandingBlocksActionAppActionRaw(requestParameters: UpdateLandingBlocksActionAppActionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>>;
     /**
-     * , .
-     * URL
+     * . app.method_name. app.installation_id .
+     *
      */
     updateLandingBlocksActionAppAction(requestParameters: UpdateLandingBlocksActionAppActionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto>;
     /**
@@ -450,13 +473,13 @@ export declare class AgentLandingBlocksApi extends runtime.BaseAPI {
      */
     updateLandingBlocksActionOpenLanding(requestParameters: UpdateLandingBlocksActionOpenLandingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto>;
     /**
-     * , .
-     * URL
+     * . url. .
+     *
      */
     updateLandingBlocksActionOpenUrlRaw(requestParameters: UpdateLandingBlocksActionOpenUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>>;
     /**
-     * , .
-     * URL
+     * . url. .
+     *
      */
     updateLandingBlocksActionOpenUrl(requestParameters: UpdateLandingBlocksActionOpenUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto>;
     /**
@@ -470,83 +493,93 @@ export declare class AgentLandingBlocksApi extends runtime.BaseAPI {
      */
     updateLandingBlocksActionSubscribeSegment(requestParameters: UpdateLandingBlocksActionSubscribeSegmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto>;
     /**
-     * payload . , expected_revision; 409 . .
+     * payload . , . expected_revision. 409 . .
      *
      */
     updateLandingBlocksAppRaw(requestParameters: UpdateLandingBlocksAppRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>>;
     /**
-     * payload . , expected_revision; 409 . .
+     * payload . , . expected_revision. 409 . .
      *
      */
     updateLandingBlocksApp(requestParameters: UpdateLandingBlocksAppRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto>;
     /**
-     * payload . , expected_revision; 409 . .
+     * payload . , . expected_revision. 409 . .
      * -
      */
     updateLandingBlocksBookingRaw(requestParameters: UpdateLandingBlocksBookingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>>;
     /**
-     * payload . , expected_revision; 409 . .
+     * payload . , . expected_revision. 409 . .
      * -
      */
     updateLandingBlocksBooking(requestParameters: UpdateLandingBlocksBookingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto>;
     /**
-     * payload . , expected_revision; 409 . .
-     * button
+     * . payload expected_revision. . 409 .
+     *
      */
     updateLandingBlocksButtonRaw(requestParameters: UpdateLandingBlocksButtonRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>>;
     /**
-     * payload . , expected_revision; 409 . .
-     * button
+     * . payload expected_revision. . 409 .
+     *
      */
     updateLandingBlocksButton(requestParameters: UpdateLandingBlocksButtonRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto>;
     /**
-     * payload . , expected_revision; 409 . .
-     * cover
+     * payload . , . expected_revision. 409 . .
+     *
      */
     updateLandingBlocksCoverRaw(requestParameters: UpdateLandingBlocksCoverRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>>;
     /**
-     * payload . , expected_revision; 409 . .
-     * cover
+     * payload . , . expected_revision. 409 . .
+     *
      */
     updateLandingBlocksCover(requestParameters: UpdateLandingBlocksCoverRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto>;
     /**
-     * payload . , expected_revision; 409 . .
-     * features
+     * payload . , . expected_revision. 409 . .
+     *
      */
     updateLandingBlocksFeaturesRaw(requestParameters: UpdateLandingBlocksFeaturesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>>;
     /**
-     * payload . , expected_revision; 409 . .
-     * features
+     * payload . , . expected_revision. 409 . .
+     *
      */
     updateLandingBlocksFeatures(requestParameters: UpdateLandingBlocksFeaturesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto>;
     /**
-     * payload . PATCH blocks/:blockId/html . , expected_revision; 409 . . HTML- , CSS JS ; style on*- HTML . HTML. JavaScript payload.js.
-     * html
+     * payload . , . expected_revision. 409 . .
+     *
+     */
+    updateLandingBlocksFormRaw(requestParameters: UpdateLandingBlocksFormRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>>;
+    /**
+     * payload . , . expected_revision. 409 . .
+     *
+     */
+    updateLandingBlocksForm(requestParameters: UpdateLandingBlocksFormRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto>;
+    /**
+     * HTML- . PATCH blocks/:blockId/html. payload , CSS JavaScript . , payload.js. expected_revision. 409 . . style on*- HTML. HTML.
+     * HTML-
      */
     updateLandingBlocksHtmlRaw(requestParameters: UpdateLandingBlocksHtmlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>>;
     /**
-     * payload . PATCH blocks/:blockId/html . , expected_revision; 409 . . HTML- , CSS JS ; style on*- HTML . HTML. JavaScript payload.js.
-     * html
+     * HTML- . PATCH blocks/:blockId/html. payload , CSS JavaScript . , payload.js. expected_revision. 409 . . style on*- HTML. HTML.
+     * HTML-
      */
     updateLandingBlocksHtml(requestParameters: UpdateLandingBlocksHtmlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto>;
     /**
-     * HTML- . payload. revision; expected_revision . . , 409 : . , . block_id revision HTML. MCP- read_tool_result path.
+     * . expected_revision . . , , API 409 . . , . block_id revision. MCP read_tool_result path.
      * HTML, CSS JavaScript
      */
     updateLandingBlocksHtml2Raw(requestParameters: UpdateLandingBlocksHtml2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingHtmlPatchResponseDto>>;
     /**
-     * HTML- . payload. revision; expected_revision . . , 409 : . , . block_id revision HTML. MCP- read_tool_result path.
+     * . expected_revision . . , , API 409 . . , . block_id revision. MCP read_tool_result path.
      * HTML, CSS JavaScript
      */
     updateLandingBlocksHtml2(requestParameters: UpdateLandingBlocksHtml2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingHtmlPatchResponseDto>;
     /**
-     * payload . , expected_revision; 409 . .
-     * image
+     * , payload expected_revision. , . . 409 . .
+     *
      */
     updateLandingBlocksImageRaw(requestParameters: UpdateLandingBlocksImageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>>;
     /**
-     * payload . , expected_revision; 409 . .
-     * image
+     * , payload expected_revision. , . . 409 . .
+     *
      */
     updateLandingBlocksImage(requestParameters: UpdateLandingBlocksImageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto>;
     /**
@@ -560,72 +593,72 @@ export declare class AgentLandingBlocksApi extends runtime.BaseAPI {
      */
     updateLandingBlocksInteractive(requestParameters: UpdateLandingBlocksInteractiveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto>;
     /**
-     * ( other) . payload: {}; .
+     * is_visible ( other). expected_revision {} payload.
      *
      */
     updateLandingBlocksOtherRaw(requestParameters: UpdateLandingBlocksOtherRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>>;
     /**
-     * ( other) . payload: {}; .
+     * is_visible ( other). expected_revision {} payload.
      *
      */
     updateLandingBlocksOther(requestParameters: UpdateLandingBlocksOtherRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto>;
     /**
-     * payload . , expected_revision; 409 . .
-     * products
+     * payload . , . expected_revision. 409 . .
+     *
      */
     updateLandingBlocksProductsRaw(requestParameters: UpdateLandingBlocksProductsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>>;
     /**
-     * payload . , expected_revision; 409 . .
-     * products
+     * payload . , . expected_revision. 409 . .
+     *
      */
     updateLandingBlocksProducts(requestParameters: UpdateLandingBlocksProductsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto>;
     /**
-     * payload . , expected_revision; 409 . .
-     * reviews
+     * payload . , . expected_revision. 409 . .
+     *
      */
     updateLandingBlocksReviewsRaw(requestParameters: UpdateLandingBlocksReviewsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>>;
     /**
-     * payload . , expected_revision; 409 . .
-     * reviews
+     * payload . , . expected_revision. 409 . .
+     *
      */
     updateLandingBlocksReviews(requestParameters: UpdateLandingBlocksReviewsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto>;
     /**
-     * payload . , expected_revision; 409 . .
-     * text
+     * payload . , . expected_revision. 409 . .
+     *
      */
     updateLandingBlocksTextRaw(requestParameters: UpdateLandingBlocksTextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>>;
     /**
-     * payload . , expected_revision; 409 . .
-     * text
+     * payload . , . expected_revision. 409 . .
+     *
      */
     updateLandingBlocksText(requestParameters: UpdateLandingBlocksTextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto>;
     /**
-     * payload . , expected_revision; 409 . .
-     * timer
+     * payload . , . expected_revision. 409 . .
+     *
      */
     updateLandingBlocksTimerRaw(requestParameters: UpdateLandingBlocksTimerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>>;
     /**
-     * payload . , expected_revision; 409 . .
-     * timer
+     * payload . , . expected_revision. 409 . .
+     *
      */
     updateLandingBlocksTimer(requestParameters: UpdateLandingBlocksTimerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto>;
     /**
-     * payload . , expected_revision; 409 . .
-     * video
+     * payload . , . expected_revision. 409 . .
+     *
      */
     updateLandingBlocksVideoRaw(requestParameters: UpdateLandingBlocksVideoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>>;
     /**
-     * payload . , expected_revision; 409 . .
-     * video
+     * payload . , . expected_revision. 409 . .
+     *
      */
     updateLandingBlocksVideo(requestParameters: UpdateLandingBlocksVideoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto>;
     /**
-     * payload . , expected_revision; 409 . .
+     * payload . , . expected_revision. 409 . .
      *
      */
     updateLandingBlocksWidgetRaw(requestParameters: UpdateLandingBlocksWidgetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>>;
     /**
-     * payload . , expected_revision; 409 . .
+     * payload . , . expected_revision. 409 . .
      *
      */
     updateLandingBlocksWidget(requestParameters: UpdateLandingBlocksWidgetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto>;
@@ -678,6 +711,14 @@ export declare const LandingBlocksFeaturesAcceptLanguageEnum: {
     readonly En: "en";
 };
 export type LandingBlocksFeaturesAcceptLanguageEnum = typeof LandingBlocksFeaturesAcceptLanguageEnum[keyof typeof LandingBlocksFeaturesAcceptLanguageEnum];
+/**
+ * @export
+ */
+export declare const LandingBlocksFormAcceptLanguageEnum: {
+    readonly Ru: "ru";
+    readonly En: "en";
+};
+export type LandingBlocksFormAcceptLanguageEnum = typeof LandingBlocksFormAcceptLanguageEnum[keyof typeof LandingBlocksFormAcceptLanguageEnum];
 /**
  * @export
  */
@@ -838,6 +879,14 @@ export declare const UpdateLandingBlocksFeaturesAcceptLanguageEnum: {
     readonly En: "en";
 };
 export type UpdateLandingBlocksFeaturesAcceptLanguageEnum = typeof UpdateLandingBlocksFeaturesAcceptLanguageEnum[keyof typeof UpdateLandingBlocksFeaturesAcceptLanguageEnum];
+/**
+ * @export
+ */
+export declare const UpdateLandingBlocksFormAcceptLanguageEnum: {
+    readonly Ru: "ru";
+    readonly En: "en";
+};
+export type UpdateLandingBlocksFormAcceptLanguageEnum = typeof UpdateLandingBlocksFormAcceptLanguageEnum[keyof typeof UpdateLandingBlocksFormAcceptLanguageEnum];
 /**
  * @export
  */

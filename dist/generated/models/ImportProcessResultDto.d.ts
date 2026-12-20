@@ -9,7 +9,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { LeadTableIssueDto } from './LeadTableIssueDto';
+import type { ContactTableIssueDto } from './ContactTableIssueDto';
 /**
  * ImportProcessResultDto.
  * @export
@@ -18,24 +18,24 @@ import type { LeadTableIssueDto } from './LeadTableIssueDto';
 export interface ImportProcessResultDto {
     /**
      * ;
-     * @type {Array<LeadTableIssueDto>}
+     * @type {Array<ContactTableIssueDto>}
      * @memberof ImportProcessResultDto
      */
-    fileErrors?: Array<LeadTableIssueDto>;
+    fileErrors?: Array<ContactTableIssueDto>;
     /**
-     *
+     * . Senler.ru .
      * @type {number}
      * @memberof ImportProcessResultDto
      */
     skipped?: number;
     /**
-     * ()
+     * . Senler.ru , .
      * @type {number}
      * @memberof ImportProcessResultDto
      */
     imported: number;
     /**
-     *
+     * . Senler.ru 0.
      * @type {number}
      * @memberof ImportProcessResultDto
      */

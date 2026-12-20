@@ -23,6 +23,8 @@ const AutomationValidationIssueDto_1 = require("./AutomationValidationIssueDto")
  * Check if a given object implements the AutomationValidationResponseDto interface.
  */
 function instanceOfAutomationValidationResponseDto(value) {
+    if (!('draftRevision' in value) || value['draftRevision'] === undefined)
+        return false;
     if (!('valid' in value) || value['valid'] === undefined)
         return false;
     if (!('errors' in value) || value['errors'] === undefined)
@@ -39,6 +41,7 @@ function AutomationValidationResponseDtoFromJSONTyped(json, ignoreDiscriminator)
         return json;
     }
     return {
+        'draftRevision': json['draft_revision'],
         'valid': json['valid'],
         'errors': (json['errors'].map(AutomationValidationIssueDto_1.AutomationValidationIssueDtoFromJSON)),
         'warnings': (json['warnings'].map(AutomationValidationIssueDto_1.AutomationValidationIssueDtoFromJSON)),
@@ -52,6 +55,7 @@ function AutomationValidationResponseDtoToJSONTyped(value, ignoreDiscriminator =
         return value;
     }
     return {
+        'draft_revision': value['draftRevision'],
         'valid': value['valid'],
         'errors': (value['errors'].map(AutomationValidationIssueDto_1.AutomationValidationIssueDtoToJSON)),
         'warnings': (value['warnings'].map(AutomationValidationIssueDto_1.AutomationValidationIssueDtoToJSON)),

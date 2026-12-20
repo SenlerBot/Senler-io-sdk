@@ -28,11 +28,11 @@ function instanceOfBookingResourceDto(value) {
         return false;
     if (!('name' in value) || value['name'] === undefined)
         return false;
-    if (!('type' in value) || value['type'] === undefined)
-        return false;
     if (!('capacity' in value) || value['capacity'] === undefined)
         return false;
     if (!('isEnabled' in value) || value['isEnabled'] === undefined)
+        return false;
+    if (!('type' in value) || value['type'] === undefined)
         return false;
     return true;
 }
@@ -47,9 +47,9 @@ function BookingResourceDtoFromJSONTyped(json, ignoreDiscriminator) {
         'id': json['id'],
         'revision': json['revision'],
         'name': json['name'],
-        'type': json['type'],
         'capacity': json['capacity'],
         'isEnabled': json['is_enabled'],
+        'type': json['type'],
     };
 }
 function BookingResourceDtoToJSON(json) {
@@ -63,8 +63,8 @@ function BookingResourceDtoToJSONTyped(value, ignoreDiscriminator = false) {
         'id': value['id'],
         'revision': value['revision'],
         'name': value['name'],
-        'type': value['type'],
         'capacity': value['capacity'],
         'is_enabled': value['isEnabled'],
+        'type': value['type'],
     };
 }

@@ -229,11 +229,11 @@ export function AgentListItemDtoFromJSONTyped(json: any, ignoreDiscriminator: bo
 
         'id': json['id'],
         'name': json['name'],
-        'avatarUrl': json['avatar_url'] == null ? undefined : json['avatar_url'],
+        'avatarUrl': json['avatar_url'],
         'agentType': json['agent_type'],
         'projectId': json['project_id'],
         'meta': json['meta'] == null ? undefined : json['meta'],
-        'appOrigin': json['app_origin'] == null ? undefined : AgentAppOriginDtoFromJSON(json['app_origin']),
+        'appOrigin': json['app_origin'] == null ? json['app_origin'] : AgentAppOriginDtoFromJSON(json['app_origin']),
         'isActive': json['is_active'],
         'triggerKeywords': json['trigger_keywords'],
         'startButtonMatchMode': json['start_button_match_mode'],
@@ -243,7 +243,7 @@ export function AgentListItemDtoFromJSONTyped(json: any, ignoreDiscriminator: bo
         'startButtonValues': json['start_button_values'] == null ? null : json['start_button_values'],
         'autoAssignmentMode': json['auto_assignment_mode'],
         'preparationStage': AgentPreparationStageFromJSON(json['preparation_stage']),
-        'wizardCurrentStep': json['wizard_current_step'] == null ? undefined : WizardStepFromJSON(json['wizard_current_step']),
+        'wizardCurrentStep': json['wizard_current_step'] == null ? json['wizard_current_step'] : WizardStepFromJSON(json['wizard_current_step']),
         'createdAt': (new Date(json['created_at'])),
         'updatedAt': (new Date(json['updated_at'])),
     };

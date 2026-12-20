@@ -18,6 +18,7 @@ exports.LandingBookingAppointmentInputDtoFromJSON = LandingBookingAppointmentInp
 exports.LandingBookingAppointmentInputDtoFromJSONTyped = LandingBookingAppointmentInputDtoFromJSONTyped;
 exports.LandingBookingAppointmentInputDtoToJSON = LandingBookingAppointmentInputDtoToJSON;
 exports.LandingBookingAppointmentInputDtoToJSONTyped = LandingBookingAppointmentInputDtoToJSONTyped;
+const BookingExpectedPriceDto_1 = require("./BookingExpectedPriceDto");
 /**
  * Check if a given object implements the LandingBookingAppointmentInputDto interface.
  */
@@ -44,8 +45,11 @@ function LandingBookingAppointmentInputDtoFromJSONTyped(json, ignoreDiscriminato
         return json;
     }
     return {
-        'waitlistConsentStartsAt': json['waitlist_consent_starts_at'] == null ? undefined : (new Date(json['waitlist_consent_starts_at'])),
+        'promoCode': json['promo_code'] == null ? undefined : json['promo_code'],
+        'expectedPrices': json['expected_prices'] == null ? undefined : (json['expected_prices'].map(BookingExpectedPriceDto_1.BookingExpectedPriceDtoFromJSON)),
         'sessionId': json['session_id'] == null ? undefined : json['session_id'],
+        'expectedSessionRevision': json['expected_session_revision'] == null ? undefined : json['expected_session_revision'],
+        'waitlistConsentStartsAt': json['waitlist_consent_starts_at'] == null ? undefined : (new Date(json['waitlist_consent_starts_at'])),
         'serviceId': json['service_id'] == null ? undefined : json['service_id'],
         'specialistId': json['specialist_id'] == null ? undefined : json['specialist_id'],
         'startsAt': json['starts_at'] == null ? undefined : (new Date(json['starts_at'])),
@@ -66,8 +70,11 @@ function LandingBookingAppointmentInputDtoToJSONTyped(value, ignoreDiscriminator
         return value;
     }
     return {
-        'waitlist_consent_starts_at': value['waitlistConsentStartsAt'] == null ? undefined : ((value['waitlistConsentStartsAt']).toISOString()),
+        'promo_code': value['promoCode'],
+        'expected_prices': value['expectedPrices'] == null ? undefined : (value['expectedPrices'].map(BookingExpectedPriceDto_1.BookingExpectedPriceDtoToJSON)),
         'session_id': value['sessionId'],
+        'expected_session_revision': value['expectedSessionRevision'],
+        'waitlist_consent_starts_at': value['waitlistConsentStartsAt'] == null ? undefined : ((value['waitlistConsentStartsAt']).toISOString()),
         'service_id': value['serviceId'],
         'specialist_id': value['specialistId'],
         'starts_at': value['startsAt'] == null ? undefined : ((value['startsAt']).toISOString()),

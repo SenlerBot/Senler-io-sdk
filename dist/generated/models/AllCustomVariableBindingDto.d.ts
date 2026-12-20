@@ -16,7 +16,7 @@
  */
 export interface AllCustomVariableBindingDto {
     /**
-     * : project, lead, dialog.
+     * : project, contact, dialog.
      * @type {string}
      * @memberof AllCustomVariableBindingDto
      */
@@ -33,7 +33,7 @@ export interface AllCustomVariableBindingDto {
  */
 export declare const AllCustomVariableBindingDtoScopeEnum: {
     readonly Project: "project";
-    readonly Lead: "lead";
+    readonly Contact: "contact";
     readonly Dialog: "dialog";
 };
 export type AllCustomVariableBindingDtoScopeEnum = typeof AllCustomVariableBindingDtoScopeEnum[keyof typeof AllCustomVariableBindingDtoScopeEnum];

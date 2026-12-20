@@ -37,6 +37,8 @@ function SaveAdDraftDtoFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
+        'plannedBudgetMinor': json['planned_budget_minor'] == null ? undefined : json['planned_budget_minor'],
+        'plannedCurrency': json['planned_currency'] == null ? undefined : json['planned_currency'],
         'id': json['id'] == null ? undefined : json['id'],
         'revision': json['revision'] == null ? undefined : json['revision'],
         'title': json['title'],
@@ -51,6 +53,8 @@ function SaveAdDraftDtoToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
+        'planned_budget_minor': value['plannedBudgetMinor'],
+        'planned_currency': value['plannedCurrency'],
         'id': value['id'],
         'revision': value['revision'],
         'title': value['title'],

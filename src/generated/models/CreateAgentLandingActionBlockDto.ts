@@ -124,7 +124,7 @@ export function CreateAgentLandingActionBlockDtoFromJSONTyped(json: any, ignoreD
         'payload': json['payload'],
         'afterBlockId': json['after_block_id'] == null ? undefined : json['after_block_id'],
         'beforeBlockId': json['before_block_id'] == null ? undefined : json['before_block_id'],
-        'action': json['action'] == null ? undefined : AgentLandingVariantInitialContentDtoActionFromJSON(json['action']),
+        'action': json['action'] == null ? json['action'] : AgentLandingVariantInitialContentDtoActionFromJSON(json['action']),
     };
 }
 

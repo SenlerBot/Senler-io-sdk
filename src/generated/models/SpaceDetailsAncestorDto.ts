@@ -110,7 +110,7 @@ export function SpaceDetailsAncestorDtoFromJSONTyped(json: any, ignoreDiscrimina
     return {
 
         'id': json['id'],
-        'title': json['title'] == null ? undefined : json['title'],
+        'title': json['title'],
         'kind': json['kind'],
         'platformType': json['platform_type'],
     };

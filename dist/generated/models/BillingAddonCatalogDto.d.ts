@@ -71,7 +71,7 @@ export interface BillingAddonCatalogDto {
      */
     descriptionEn: string | null;
     /**
-     * quantity.
+     * kind=credits 10000 . mailing_messages , storage , mailing_daily , api_daily , automation_speed .
      * @type {number}
      * @memberof BillingAddonCatalogDto
      */

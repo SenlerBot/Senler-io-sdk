@@ -20,7 +20,7 @@ import { mapValues } from '../runtime';
  */
 export interface SelectedGlobalVariableBindingDto {
     /**
-     * : project, lead, dialog.
+     * : project, contact, dialog.
      * @type {string}
      * @memberof SelectedGlobalVariableBindingDto
      */
@@ -39,7 +39,7 @@ export interface SelectedGlobalVariableBindingDto {
  */
 export const SelectedGlobalVariableBindingDtoScopeEnum = {
     Project: 'project',
-    Lead: 'lead',
+    Contact: 'contact',
     Dialog: 'dialog'
 } as const;
 export type SelectedGlobalVariableBindingDtoScopeEnum = typeof SelectedGlobalVariableBindingDtoScopeEnum[keyof typeof SelectedGlobalVariableBindingDtoScopeEnum];

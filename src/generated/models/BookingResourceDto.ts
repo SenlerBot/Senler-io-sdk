@@ -38,12 +38,6 @@ export interface BookingResourceDto {
      */
     name: string;
     /**
-     * ,
-     * @type {string}
-     * @memberof BookingResourceDto
-     */
-    type: string;
-    /**
      *
      * @type {number}
      * @memberof BookingResourceDto
@@ -55,6 +49,12 @@ export interface BookingResourceDto {
      * @memberof BookingResourceDto
      */
     isEnabled: boolean;
+    /**
+     *
+     * @type {string}
+     * @memberof BookingResourceDto
+     */
+    type: string;
 }
 
 /**
@@ -64,9 +64,9 @@ export function instanceOfBookingResourceDto(value: object): value is BookingRes
     if (!('id' in value) || value['id'] === undefined) return false;
     if (!('revision' in value) || value['revision'] === undefined) return false;
     if (!('name' in value) || value['name'] === undefined) return false;
-    if (!('type' in value) || value['type'] === undefined) return false;
     if (!('capacity' in value) || value['capacity'] === undefined) return false;
     if (!('isEnabled' in value) || value['isEnabled'] === undefined) return false;
+    if (!('type' in value) || value['type'] === undefined) return false;
     return true;
 }
 
@@ -83,9 +83,9 @@ export function BookingResourceDtoFromJSONTyped(json: any, ignoreDiscriminator: 
         'id': json['id'],
         'revision': json['revision'],
         'name': json['name'],
-        'type': json['type'],
         'capacity': json['capacity'],
         'isEnabled': json['is_enabled'],
+        'type': json['type'],
     };
 }
 
@@ -103,8 +103,8 @@ export function BookingResourceDtoToJSONTyped(value?: BookingResourceDto | null,
         'id': value['id'],
         'revision': value['revision'],
         'name': value['name'],
-        'type': value['type'],
         'capacity': value['capacity'],
         'is_enabled': value['isEnabled'],
+        'type': value['type'],
     };
 }

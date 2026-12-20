@@ -82,7 +82,7 @@ export interface EventSourceTelegramChatDataDto {
      */
     isBot?: boolean;
     /**
-     * - : customer , context .
+     * , Telegram. customer , context .
      * @type {string}
      * @memberof EventSourceTelegramChatDataDto
      */

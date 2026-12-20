@@ -46,7 +46,7 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.UpdateIncomingPolicyAcceptLanguageEnum = exports.GetStatsAcceptLanguageEnum = exports.GetIncomingPolicyPreviewAcceptLanguageEnum = exports.GetIncomingPolicyAcceptLanguageEnum = exports.GetFilesAcceptLanguageEnum = exports.GetFilesSourceEnum = exports.GetFilesCategoryEnum = exports.GetFilesStatusEnum = exports.DeleteOrphanedAcceptLanguageEnum = exports.DeleteFilesAcceptLanguageEnum = exports.StorageApi = void 0;
+exports.UpdateIncomingPolicyAcceptLanguageEnum = exports.GetStatsAcceptLanguageEnum = exports.GetIncomingPolicyPreviewAcceptLanguageEnum = exports.GetIncomingPolicyAcceptLanguageEnum = exports.GetFilesAcceptLanguageEnum = exports.GetFilesSourceEnum = exports.GetFilesCategoryEnum = exports.GetFilesStatusEnum = exports.GetFileReferencesAcceptLanguageEnum = exports.DeleteOrphanedAcceptLanguageEnum = exports.DeleteFilesAcceptLanguageEnum = exports.StorageApi = void 0;
 const runtime = __importStar(require("../runtime"));
 const index_1 = require("../models/index");
 /**
@@ -98,7 +98,7 @@ class StorageApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * pending/uploaded/confirmed ( )
+     * pending, uploaded confirmed . . .
      *
      */
     async deleteOrphanedRaw(requestParameters, initOverrides) {
@@ -137,11 +137,64 @@ class StorageApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.StorageOrphanedDeleteResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * pending/uploaded/confirmed ( )
+     * pending, uploaded confirmed . . .
      *
      */
     async deleteOrphaned(requestParameters, initOverrides) {
         const response = await this.deleteOrphanedRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+    /**
+     * .
+     * ID
+     */
+    async getFileReferencesRaw(requestParameters, initOverrides) {
+        if (requestParameters['projectId'] == null) {
+            throw new runtime.RequiredError('projectId', 'Required parameter "projectId" was null or undefined when calling getFileReferences().');
+        }
+        const queryParameters = {};
+        if (requestParameters['projectId'] != null) {
+            queryParameters['project_id'] = requestParameters['projectId'];
+        }
+        if (requestParameters['search'] != null) {
+            queryParameters['search'] = requestParameters['search'];
+        }
+        if (requestParameters['ids'] != null) {
+            queryParameters['ids'] = requestParameters['ids'];
+        }
+        const headerParameters = {};
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
+        }
+        const response = await this.request({
+            path: `/api/storage/file-references`,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(index_1.ProjectReferenceDtoFromJSON));
+    }
+    /**
+     * .
+     * ID
+     */
+    async getFileReferences(requestParameters, initOverrides) {
+        const response = await this.getFileReferencesRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
@@ -305,7 +358,7 @@ class StorageApi extends runtime.BaseAPI {
     }
     /**
      * , , . , .
-     *
+     * ,
      */
     async getStatsRaw(requestParameters, initOverrides) {
         if (requestParameters['projectId'] == null) {
@@ -344,7 +397,7 @@ class StorageApi extends runtime.BaseAPI {
     }
     /**
      * , , . , .
-     *
+     * ,
      */
     async getStats(requestParameters, initOverrides) {
         const response = await this.getStatsRaw(requestParameters, initOverrides);
@@ -415,6 +468,13 @@ exports.DeleteFilesAcceptLanguageEnum = {
  * @export
  */
 exports.DeleteOrphanedAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+};
+/**
+ * @export
+ */
+exports.GetFileReferencesAcceptLanguageEnum = {
     Ru: 'ru',
     En: 'en'
 };

@@ -133,11 +133,11 @@ function AppAutomationStepResponseDtoFromJSONTyped(json, ignoreDiscriminator) {
         'configurable': json['configurable'],
         'configurationPresentation': json['configuration_presentation'],
         'iconPreset': json['icon_preset'],
-        'iconAssetKey': json['icon_asset_key'] == null ? undefined : json['icon_asset_key'],
+        'iconAssetKey': json['icon_asset_key'],
         'id': json['id'],
         'status': json['status'],
-        'publishedAt': json['published_at'] == null ? undefined : json['published_at'],
-        'iconUrl': json['icon_url'] == null ? undefined : json['icon_url'],
+        'publishedAt': json['published_at'],
+        'iconUrl': json['icon_url'],
     };
 }
 function AppAutomationStepResponseDtoToJSON(json) {

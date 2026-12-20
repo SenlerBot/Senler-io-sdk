@@ -52,6 +52,18 @@ export interface AutomationTransitionEventResponseDto {
      */
     buttonTextSnapshot: string | null;
     /**
+     * .
+     * @type {string}
+     * @memberof AutomationTransitionEventResponseDto
+     */
+    branchName?: string;
+    /**
+     * .
+     * @type {string}
+     * @memberof AutomationTransitionEventResponseDto
+     */
+    bookingOperation?: string;
+    /**
      * ID , .
      * @type {string}
      * @memberof AutomationTransitionEventResponseDto
@@ -70,6 +82,12 @@ export interface AutomationTransitionEventResponseDto {
      */
     outcome: AutomationTransitionEventResponseDtoOutcomeEnum;
     /**
+     * , .
+     * @type {string}
+     * @memberof AutomationTransitionEventResponseDto
+     */
+    rejectionReason?: AutomationTransitionEventResponseDtoRejectionReasonEnum;
+    /**
      * created at.
      * @type {Date}
      * @memberof AutomationTransitionEventResponseDto
@@ -86,6 +104,13 @@ export declare const AutomationTransitionEventResponseDtoOutcomeEnum: {
     readonly Rejected: "rejected";
 };
 export type AutomationTransitionEventResponseDtoOutcomeEnum = typeof AutomationTransitionEventResponseDtoOutcomeEnum[keyof typeof AutomationTransitionEventResponseDtoOutcomeEnum];
+/**
+ * @export
+ */
+export declare const AutomationTransitionEventResponseDtoRejectionReasonEnum: {
+    readonly ButtonRemoved: "button_removed";
+};
+export type AutomationTransitionEventResponseDtoRejectionReasonEnum = typeof AutomationTransitionEventResponseDtoRejectionReasonEnum[keyof typeof AutomationTransitionEventResponseDtoRejectionReasonEnum];
 /**
  * Check if a given object implements the AutomationTransitionEventResponseDto interface.
  */

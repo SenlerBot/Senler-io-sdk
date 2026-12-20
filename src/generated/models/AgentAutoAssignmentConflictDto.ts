@@ -133,9 +133,9 @@ export function AgentAutoAssignmentConflictDtoFromJSONTyped(json: any, ignoreDis
         'ruleId': json['rule_id'],
         'role': json['role'],
         'currentAgent': AgentAutoAssignmentConflictAgentDtoFromJSON(json['current_agent']),
-        'channel': json['channel'] == null ? undefined : AgentAutoAssignmentConflictChannelDtoFromJSON(json['channel']),
+        'channel': json['channel'] == null ? json['channel'] : AgentAutoAssignmentConflictChannelDtoFromJSON(json['channel']),
         'affectedChannelIds': json['affected_channel_ids'] == null ? undefined : json['affected_channel_ids'],
-        'dialogScope': json['dialog_scope'] == null ? undefined : json['dialog_scope'],
+        'dialogScope': json['dialog_scope'],
     };
 }
 

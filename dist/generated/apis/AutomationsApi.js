@@ -46,8 +46,8 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.GetRunsStateEnum = exports.GetRunsStatusEnum = exports.GetOptionsAcceptLanguageEnum = exports.GetOptionsChannelTypeEnum = exports.GetOptionsTypeEnum = exports.GetOperatorOptionsAcceptLanguageEnum = exports.GetOperationsAcceptLanguageEnum = exports.GetNodesSearchAcceptLanguageEnum = exports.GetNodesSearchTypesEnum = exports.GetNodesSearchViewEnum = exports.GetNodesHttpResponseSampleAcceptLanguageEnum = exports.GetNodesAcceptLanguageEnum = exports.GetNodesViewEnum = exports.GetNodeTypesAcceptLanguageEnum = exports.GetNodeTypesAutomationTypeEnum = exports.GetGraphAcceptLanguageEnum = exports.GetGraphViewEnum = exports.GetFunnelOptionsAcceptLanguageEnum = exports.GetFormulaCatalogAcceptLanguageEnum = exports.GetDialogsRunsAcceptLanguageEnum = exports.GetDialogsRunsStateEnum = exports.GetDialogsRunsStatusEnum = exports.GetChannelsDeliveryRecoveryAcceptLanguageEnum = exports.GetAttentionAcceptLanguageEnum = exports.GetAttachmentsAcceptLanguageEnum = exports.FormulaPreviewAcceptLanguageEnum = exports.EdgesAcceptLanguageEnum = exports.DeleteTestTriggerSessionsAcceptLanguageEnum = exports.DeleteNodesAcceptLanguageEnum = exports.DeleteEdgesAcceptLanguageEnum = exports.ChannelsDeliveryRecoveryRetryAcceptLanguageEnum = exports.BatchAcceptLanguageEnum = exports.AutomationsUpdateAcceptLanguageEnum = exports.AutomationsTestDialogMessagesAcceptLanguageEnum = exports.AutomationsPauseAcceptLanguageEnum = exports.AutomationsListAcceptLanguageEnum = exports.AutomationsListChannelTypeEnum = exports.AutomationsListTypeEnum = exports.AutomationsGetVersionsAcceptLanguageEnum = exports.AutomationsGetTestDialogAcceptLanguageEnum = exports.AutomationsGetByIdAcceptLanguageEnum = exports.AutomationsDeactivateAcceptLanguageEnum = exports.AutomationsCreateAcceptLanguageEnum = exports.AutomationsAvatarUploadUrlAcceptLanguageEnum = exports.AutomationsAvatarFromUrlAcceptLanguageEnum = exports.AutomationsAvatarConfirmAcceptLanguageEnum = exports.AttachmentsUploadUrlAcceptLanguageEnum = exports.AttachmentsFromUrlAcceptLanguageEnum = exports.AttachmentsConfirmAcceptLanguageEnum = exports.AutomationsApi = void 0;
-exports.VersionsRestoreAcceptLanguageEnum = exports.VariableConversionPreviewAcceptLanguageEnum = exports.ValidateAcceptLanguageEnum = exports.UpdateNodesHttpResponseSampleAcceptLanguageEnum = exports.UpdateNodesAcceptLanguageEnum = exports.TestTriggerSessionsEventsAcceptLanguageEnum = exports.TestTriggerSessionsAcceptLanguageEnum = exports.TestRunsAcceptLanguageEnum = exports.RunsTasksRetryAcceptLanguageEnum = exports.RunsPauseAcceptLanguageEnum = exports.RunsIncidentsResolveAcceptLanguageEnum = exports.RunsCancelAcceptLanguageEnum = exports.RunsAcceptLanguageEnum = exports.ResumeAcceptLanguageEnum = exports.PublishAcceptLanguageEnum = exports.NodesValidateAcceptLanguageEnum = exports.NodesHttpPreviewAcceptLanguageEnum = exports.NodesCodePreviewAcceptLanguageEnum = exports.NodesAcceptLanguageEnum = exports.LayoutAcceptLanguageEnum = exports.GetWaitingClientsAcceptLanguageEnum = exports.GetTestTriggerSessionsCurrentAcceptLanguageEnum = exports.GetTestTriggerSessionsAcceptLanguageEnum = exports.GetRuns2AcceptLanguageEnum = exports.GetRunsAcceptLanguageEnum = void 0;
+exports.GetNodesSearchAcceptLanguageEnum = exports.GetNodesSearchTypesEnum = exports.GetNodesSearchViewEnum = exports.GetNodesHttpResponseSampleAcceptLanguageEnum = exports.GetNodesAcceptLanguageEnum = exports.GetNodesViewEnum = exports.GetNodeTypesAcceptLanguageEnum = exports.GetNodeTypesAutomationTypeEnum = exports.GetNodeTypesResponseEnum = exports.GetIncidentResolutionsAcceptLanguageEnum = exports.GetGraphAcceptLanguageEnum = exports.GetGraphViewEnum = exports.GetFunnelOptionsAcceptLanguageEnum = exports.GetFormulaCatalogAcceptLanguageEnum = exports.GetDialogsRunsAcceptLanguageEnum = exports.GetDialogsRunsStateEnum = exports.GetDialogsRunsStatusEnum = exports.GetDialogsAssignmentsAcceptLanguageEnum = exports.GetChannelsDeliveryRecoveryAcceptLanguageEnum = exports.GetCallEntriesCallersAcceptLanguageEnum = exports.GetAttentionAcceptLanguageEnum = exports.GetAttachmentsAcceptLanguageEnum = exports.FormulaPreviewAcceptLanguageEnum = exports.EdgesAcceptLanguageEnum = exports.DialogsAssignmentsAcceptLanguageEnum = exports.DeleteTestTriggerSessionsAcceptLanguageEnum = exports.DeleteNodesAcceptLanguageEnum = exports.DeleteEdgesAcceptLanguageEnum = exports.DeleteDialogsAssignmentsAcceptLanguageEnum = exports.ChannelsDeliveryRecoveryRetryAcceptLanguageEnum = exports.BatchAcceptLanguageEnum = exports.BatchResponseEnum = exports.AutomationsUpdateAcceptLanguageEnum = exports.AutomationsTestDialogMessagesAcceptLanguageEnum = exports.AutomationsPauseAcceptLanguageEnum = exports.AutomationsListAcceptLanguageEnum = exports.AutomationsListChannelTypeEnum = exports.AutomationsListTypeEnum = exports.AutomationsGetVersionsAcceptLanguageEnum = exports.AutomationsGetTestDialogAcceptLanguageEnum = exports.AutomationsGetByIdAcceptLanguageEnum = exports.AutomationsDeactivateAcceptLanguageEnum = exports.AutomationsCreateAcceptLanguageEnum = exports.AutomationsAvatarUploadUrlAcceptLanguageEnum = exports.AutomationsAvatarFromUrlAcceptLanguageEnum = exports.AutomationsAvatarConfirmAcceptLanguageEnum = exports.AttachmentsUploadUrlAcceptLanguageEnum = exports.AttachmentsFromUrlAcceptLanguageEnum = exports.AttachmentsConfirmAcceptLanguageEnum = exports.AutomationsApi = void 0;
+exports.VersionsRestoreAcceptLanguageEnum = exports.VersionsRestoreResponseEnum = exports.VariableFormatPreviewAcceptLanguageEnum = exports.VariableConversionPreviewAcceptLanguageEnum = exports.ValidateAcceptLanguageEnum = exports.UpdateNodesHttpResponseSampleAcceptLanguageEnum = exports.UpdateNodesAcceptLanguageEnum = exports.TestTriggerSessionsEventsAcceptLanguageEnum = exports.TestTriggerSessionsAcceptLanguageEnum = exports.TestRunsAcceptLanguageEnum = exports.RunsTasksRetryAcceptLanguageEnum = exports.RunsPauseAcceptLanguageEnum = exports.RunsIncidentsResolveAcceptLanguageEnum = exports.RunsCancelAcceptLanguageEnum = exports.RunsAcceptLanguageEnum = exports.ResumeAcceptLanguageEnum = exports.PublishAcceptLanguageEnum = exports.NodesValidateAcceptLanguageEnum = exports.NodesHttpPreviewAcceptLanguageEnum = exports.NodesCodePreviewAcceptLanguageEnum = exports.NodesAcceptLanguageEnum = exports.LayoutAcceptLanguageEnum = exports.LayoutResponseEnum = exports.IncidentResolutionsConfirmAcceptLanguageEnum = exports.IncidentResolutionsCancelAcceptLanguageEnum = exports.IncidentResolutionsAcceptLanguageEnum = exports.GetWaitingClientsAcceptLanguageEnum = exports.GetTestTriggerSessionsCurrentAcceptLanguageEnum = exports.GetTestTriggerSessionsAcceptLanguageEnum = exports.GetRuns2AcceptLanguageEnum = exports.GetRunsAcceptLanguageEnum = exports.GetRunsStateEnum = exports.GetRunsStatusEnum = exports.GetRunReferencesAcceptLanguageEnum = exports.GetOptionsAcceptLanguageEnum = exports.GetOptionsChannelTypeEnum = exports.GetOptionsTypeEnum = exports.GetOperatorOptionsAcceptLanguageEnum = exports.GetOperationsAcceptLanguageEnum = void 0;
 const runtime = __importStar(require("../runtime"));
 const index_1 = require("../models/index");
 /**
@@ -104,7 +104,7 @@ class AutomationsApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * URL attachment_id , PDF, , , . URL Content-Type, HTML-. . fileId . 20 40 URL; . .
+     * URL attachment_id , PDF, , , . URL Content-Type, HTML-. . action.message fileId config.message_attachments, [{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440021\"}]. attachment_id. 20 40 URL; . .
      * URL attachment_id
      */
     async attachmentsFromUrlRaw(requestParameters, initOverrides) {
@@ -145,7 +145,7 @@ class AutomationsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ConfirmUploadResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * URL attachment_id , PDF, , , . URL Content-Type, HTML-. . fileId . 20 40 URL; . .
+     * URL attachment_id , PDF, , , . URL Content-Type, HTML-. . action.message fileId config.message_attachments, [{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440021\"}]. attachment_id. 20 40 URL; . .
      * URL attachment_id
      */
     async attachmentsFromUrl(requestParameters, initOverrides) {
@@ -349,7 +349,7 @@ class AutomationsApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * Mongo-. : graph, node_id . , .
+     * Mongo-. start_node_id draft_revision . , .
      *
      */
     async automationsCreateRaw(requestParameters, initOverrides) {
@@ -390,10 +390,10 @@ class AutomationsApi extends runtime.BaseAPI {
             query: queryParameters,
             body: (0, index_1.CreateAutomationDtoToJSON)(requestParameters['createAutomationDto']),
         }, initOverrides);
-        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AutomationResponseDtoFromJSON)(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AutomationCreatedResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * Mongo-. : graph, node_id . , .
+     * Mongo-. start_node_id draft_revision . , .
      *
      */
     async automationsCreate(requestParameters, initOverrides) {
@@ -444,7 +444,7 @@ class AutomationsApi extends runtime.BaseAPI {
         await this.automationsDeactivateRaw(requestParameters, initOverrides);
     }
     /**
-     * , IDs draft/published version.
+     * , . .
      *
      */
     async automationsGetByIdRaw(requestParameters, initOverrides) {
@@ -477,10 +477,10 @@ class AutomationsApi extends runtime.BaseAPI {
             headers: headerParameters,
             query: queryParameters,
         }, initOverrides);
-        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AutomationResponseDtoFromJSON)(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AutomationDetailResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * , IDs draft/published version.
+     * , . .
      *
      */
     async automationsGetById(requestParameters, initOverrides) {
@@ -662,7 +662,7 @@ class AutomationsApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * .
+     * . .
      *
      */
     async automationsPauseRaw(requestParameters, initOverrides) {
@@ -698,7 +698,7 @@ class AutomationsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AutomationStatusResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * .
+     * . .
      *
      */
     async automationsPause(requestParameters, initOverrides) {
@@ -799,7 +799,7 @@ class AutomationsApi extends runtime.BaseAPI {
             query: queryParameters,
             body: (0, index_1.UpdateAutomationDtoToJSON)(requestParameters['updateAutomationDto']),
         }, initOverrides);
-        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AutomationResponseDtoFromJSON)(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AutomationDetailResponseDtoFromJSON)(jsonValue));
     }
     /**
      * ; .
@@ -810,7 +810,7 @@ class AutomationsApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * 100 Mongo-. . , . segment_id, expected_draft_revision ID UUID, 0003. operation_id node_id UUID . {\"operation_id\":\"550e8400-e29b-41d4-a716-446655440000\",\"expected_draft_revision\":1,\"operations\":[{\"kind\":\"add_node\",\"node_id\":\"550e8400-e29b-41d4-a716-446655440001\",\"node_type\":\"trigger.segment_entered\",\"name\":\" \",\"config\":{\"segment_id\":\"507f1f77bcf86cd799439011\"}},{\"kind\":\"add_node\",\"node_id\":\"550e8400-e29b-41d4-a716-446655440002\",\"node_type\":\"action.message\",\"name\":\" \",\"config\":{\"message_text\":\" . !\",\"message_target_type\":\"current_context\"}},{\"kind\":\"connect\",\"source_node_id\":\"550e8400-e29b-41d4-a716-446655440001\",\"target_node_id\":\"550e8400-e29b-41d4-a716-446655440002\",\"source_port\":\"next\"},{\"kind\":\"connect\",\"source_node_id\":\"550e8400-e29b-41d4-a716-446655440003\",\"target_node_id\":\"550e8400-e29b-41d4-a716-446655440002\",\"source_port\":\"next\"}]} config_schema default_config getNodeTypes catalog_ids. graph . graph , , . , . layoutAutomation . . position . . .
+     * 100 Mongo-. connect. source_node_id (), target_node_id () source_port ( ). . from_port to_port . reply . branch:<branch_id> ID config.ai_branches otherwise . getAutomationNodes allowed_source_ports. next, . ID , getAutomationNodes. , . update_node node_id. ID . ID . . , . segment_id, expected_draft_revision ID UUID, 0003. operation_id node_id UUID . {\"operation_id\":\"550e8400-e29b-41d4-a716-446655440000\",\"expected_draft_revision\":1,\"operations\":[{\"kind\":\"add_node\",\"node_id\":\"550e8400-e29b-41d4-a716-446655440001\",\"node_type\":\"trigger.segment_entered\",\"name\":\" \",\"config\":{\"segment_id\":\"507f1f77bcf86cd799439011\"}},{\"kind\":\"add_node\",\"node_id\":\"550e8400-e29b-41d4-a716-446655440002\",\"node_type\":\"action.message\",\"name\":\" \",\"config\":{\"message_text\":\" . !\",\"message_target_type\":\"current_context\"}},{\"kind\":\"connect\",\"source_node_id\":\"550e8400-e29b-41d4-a716-446655440001\",\"target_node_id\":\"550e8400-e29b-41d4-a716-446655440002\",\"source_port\":\"next\"},{\"kind\":\"connect\",\"source_node_id\":\"550e8400-e29b-41d4-a716-446655440003\",\"target_node_id\":\"550e8400-e29b-41d4-a716-446655440002\",\"source_port\":\"next\"}]} getAutomationNodes node_ids. config update_node . . operation_id. , operation_id. action.message fileId config.message_attachments, [{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440021\"}]. attachment_id. {\"operation_id\":\"550e8400-e29b-41d4-a716-446655440010\",\"expected_draft_revision\":7,\"operations\":[{\"kind\":\"update_node\",\"node_id\":\"550e8400-e29b-41d4-a716-446655440011\",\"config\":{\"message_text\":\"\",\"message_target_type\":\"current_context\",\"message_attachments\":[{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440021\"}]}},{\"kind\":\"update_node\",\"node_id\":\"550e8400-e29b-41d4-a716-446655440012\",\"config\":{\"message_text\":\"\",\"message_target_type\":\"current_context\",\"message_attachments\":[{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440022\"}]}}]} config_schema default_config getNodeTypes catalog_ids. MCP operation_id, draft_revision generated_ids UUID. generated_ids . HTTP response , response=changes . , . , operation_id. start_node_id , , . , . layoutAutomation . . position . . .
      *
      */
     async batchRaw(requestParameters, initOverrides) {
@@ -821,6 +821,9 @@ class AutomationsApi extends runtime.BaseAPI {
             throw new runtime.RequiredError('applyAutomationBatchDto', 'Required parameter "applyAutomationBatchDto" was null or undefined when calling batch().');
         }
         const queryParameters = {};
+        if (requestParameters['response'] != null) {
+            queryParameters['response'] = requestParameters['response'];
+        }
         const headerParameters = {};
         headerParameters['Content-Type'] = 'application/json';
         if (requestParameters['xAutomationEditorSessionId'] != null) {
@@ -851,10 +854,10 @@ class AutomationsApi extends runtime.BaseAPI {
             query: queryParameters,
             body: (0, index_1.ApplyAutomationBatchDtoToJSON)(requestParameters['applyAutomationBatchDto']),
         }, initOverrides);
-        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AutomationGraphResponseDtoFromJSON)(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.Batch200ResponseFromJSON)(jsonValue));
     }
     /**
-     * 100 Mongo-. . , . segment_id, expected_draft_revision ID UUID, 0003. operation_id node_id UUID . {\"operation_id\":\"550e8400-e29b-41d4-a716-446655440000\",\"expected_draft_revision\":1,\"operations\":[{\"kind\":\"add_node\",\"node_id\":\"550e8400-e29b-41d4-a716-446655440001\",\"node_type\":\"trigger.segment_entered\",\"name\":\" \",\"config\":{\"segment_id\":\"507f1f77bcf86cd799439011\"}},{\"kind\":\"add_node\",\"node_id\":\"550e8400-e29b-41d4-a716-446655440002\",\"node_type\":\"action.message\",\"name\":\" \",\"config\":{\"message_text\":\" . !\",\"message_target_type\":\"current_context\"}},{\"kind\":\"connect\",\"source_node_id\":\"550e8400-e29b-41d4-a716-446655440001\",\"target_node_id\":\"550e8400-e29b-41d4-a716-446655440002\",\"source_port\":\"next\"},{\"kind\":\"connect\",\"source_node_id\":\"550e8400-e29b-41d4-a716-446655440003\",\"target_node_id\":\"550e8400-e29b-41d4-a716-446655440002\",\"source_port\":\"next\"}]} config_schema default_config getNodeTypes catalog_ids. graph . graph , , . , . layoutAutomation . . position . . .
+     * 100 Mongo-. connect. source_node_id (), target_node_id () source_port ( ). . from_port to_port . reply . branch:<branch_id> ID config.ai_branches otherwise . getAutomationNodes allowed_source_ports. next, . ID , getAutomationNodes. , . update_node node_id. ID . ID . . , . segment_id, expected_draft_revision ID UUID, 0003. operation_id node_id UUID . {\"operation_id\":\"550e8400-e29b-41d4-a716-446655440000\",\"expected_draft_revision\":1,\"operations\":[{\"kind\":\"add_node\",\"node_id\":\"550e8400-e29b-41d4-a716-446655440001\",\"node_type\":\"trigger.segment_entered\",\"name\":\" \",\"config\":{\"segment_id\":\"507f1f77bcf86cd799439011\"}},{\"kind\":\"add_node\",\"node_id\":\"550e8400-e29b-41d4-a716-446655440002\",\"node_type\":\"action.message\",\"name\":\" \",\"config\":{\"message_text\":\" . !\",\"message_target_type\":\"current_context\"}},{\"kind\":\"connect\",\"source_node_id\":\"550e8400-e29b-41d4-a716-446655440001\",\"target_node_id\":\"550e8400-e29b-41d4-a716-446655440002\",\"source_port\":\"next\"},{\"kind\":\"connect\",\"source_node_id\":\"550e8400-e29b-41d4-a716-446655440003\",\"target_node_id\":\"550e8400-e29b-41d4-a716-446655440002\",\"source_port\":\"next\"}]} getAutomationNodes node_ids. config update_node . . operation_id. , operation_id. action.message fileId config.message_attachments, [{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440021\"}]. attachment_id. {\"operation_id\":\"550e8400-e29b-41d4-a716-446655440010\",\"expected_draft_revision\":7,\"operations\":[{\"kind\":\"update_node\",\"node_id\":\"550e8400-e29b-41d4-a716-446655440011\",\"config\":{\"message_text\":\"\",\"message_target_type\":\"current_context\",\"message_attachments\":[{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440021\"}]}},{\"kind\":\"update_node\",\"node_id\":\"550e8400-e29b-41d4-a716-446655440012\",\"config\":{\"message_text\":\"\",\"message_target_type\":\"current_context\",\"message_attachments\":[{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440022\"}]}}]} config_schema default_config getNodeTypes catalog_ids. MCP operation_id, draft_revision generated_ids UUID. generated_ids . HTTP response , response=changes . , . , operation_id. start_node_id , , . , . layoutAutomation . . position . . .
      *
      */
     async batch(requestParameters, initOverrides) {
@@ -909,7 +912,59 @@ class AutomationsApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * draft-; published version processes .
+     * , .
+     *
+     */
+    async deleteDialogsAssignmentsRaw(requestParameters, initOverrides) {
+        if (requestParameters['dialogId'] == null) {
+            throw new runtime.RequiredError('dialogId', 'Required parameter "dialogId" was null or undefined when calling deleteDialogsAssignments().');
+        }
+        if (requestParameters['automationId'] == null) {
+            throw new runtime.RequiredError('automationId', 'Required parameter "automationId" was null or undefined when calling deleteDialogsAssignments().');
+        }
+        if (requestParameters['generation'] == null) {
+            throw new runtime.RequiredError('generation', 'Required parameter "generation" was null or undefined when calling deleteDialogsAssignments().');
+        }
+        const queryParameters = {};
+        if (requestParameters['generation'] != null) {
+            queryParameters['generation'] = requestParameters['generation'];
+        }
+        const headerParameters = {};
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialogs"]);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialogs"]);
+        }
+        const response = await this.request({
+            path: `/api/automations/dialogs/{dialogId}/assignments/{automationId}`.replace(`{${"dialogId"}}`, encodeURIComponent(String(requestParameters['dialogId']))).replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))),
+            method: 'DELETE',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+        return new runtime.VoidApiResponse(response);
+    }
+    /**
+     * , .
+     *
+     */
+    async deleteDialogsAssignments(requestParameters, initOverrides) {
+        await this.deleteDialogsAssignmentsRaw(requestParameters, initOverrides);
+    }
+    /**
+     * . . , , .
      *
      */
     async deleteEdgesRaw(requestParameters, initOverrides) {
@@ -956,14 +1011,14 @@ class AutomationsApi extends runtime.BaseAPI {
         return new runtime.VoidApiResponse(response);
     }
     /**
-     * draft-; published version processes .
+     * . . , , .
      *
      */
     async deleteEdges(requestParameters, initOverrides) {
         await this.deleteEdgesRaw(requestParameters, initOverrides);
     }
     /**
-     * draft- draft-; published version immutable.
+     * . .
      *
      */
     async deleteNodesRaw(requestParameters, initOverrides) {
@@ -1010,7 +1065,7 @@ class AutomationsApi extends runtime.BaseAPI {
         return new runtime.VoidApiResponse(response);
     }
     /**
-     * draft- draft-; published version immutable.
+     * . .
      *
      */
     async deleteNodes(requestParameters, initOverrides) {
@@ -1064,7 +1119,59 @@ class AutomationsApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * idempotent draft-edge ; validate/publish. : next , .
+     * . .
+     *
+     */
+    async dialogsAssignmentsRaw(requestParameters, initOverrides) {
+        if (requestParameters['dialogId'] == null) {
+            throw new runtime.RequiredError('dialogId', 'Required parameter "dialogId" was null or undefined when calling dialogsAssignments().');
+        }
+        if (requestParameters['automationId'] == null) {
+            throw new runtime.RequiredError('automationId', 'Required parameter "automationId" was null or undefined when calling dialogsAssignments().');
+        }
+        if (requestParameters['startDialogAssignmentDto'] == null) {
+            throw new runtime.RequiredError('startDialogAssignmentDto', 'Required parameter "startDialogAssignmentDto" was null or undefined when calling dialogsAssignments().');
+        }
+        const queryParameters = {};
+        const headerParameters = {};
+        headerParameters['Content-Type'] = 'application/json';
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialogs", "can_manage_automations"]);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialogs", "can_manage_automations"]);
+        }
+        const response = await this.request({
+            path: `/api/automations/dialogs/{dialogId}/assignments/{automationId}`.replace(`{${"dialogId"}}`, encodeURIComponent(String(requestParameters['dialogId']))).replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))),
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: (0, index_1.StartDialogAssignmentDtoToJSON)(requestParameters['startDialogAssignmentDto']),
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.StartDialogAssignmentResultDtoFromJSON)(jsonValue));
+    }
+    /**
+     * . .
+     *
+     */
+    async dialogsAssignments(requestParameters, initOverrides) {
+        const response = await this.dialogsAssignmentsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+    /**
+     * source_node_id (), target_node_id () source_port ( ). . from_port to_port . reply . branch:<branch_id> ID config.ai_branches otherwise . getAutomationNodes allowed_source_ports. next, . operation_id. . . next , .
      *
      */
     async edgesRaw(requestParameters, initOverrides) {
@@ -1108,7 +1215,7 @@ class AutomationsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AutomationEdgeResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * idempotent draft-edge ; validate/publish. : next , .
+     * source_node_id (), target_node_id () source_port ( ). . from_port to_port . reply . branch:<branch_id> ID config.ai_branches otherwise . getAutomationNodes allowed_source_ports. next, . operation_id. . . next , .
      *
      */
     async edges(requestParameters, initOverrides) {
@@ -1256,6 +1363,53 @@ class AutomationsApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
+     * , . . , has_more true.
+     *
+     */
+    async getCallEntriesCallersRaw(requestParameters, initOverrides) {
+        if (requestParameters['automationId'] == null) {
+            throw new runtime.RequiredError('automationId', 'Required parameter "automationId" was null or undefined when calling getCallEntriesCallers().');
+        }
+        if (requestParameters['entryId'] == null) {
+            throw new runtime.RequiredError('entryId', 'Required parameter "entryId" was null or undefined when calling getCallEntriesCallers().');
+        }
+        const queryParameters = {};
+        const headerParameters = {};
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
+        }
+        const response = await this.request({
+            path: `/api/automations/{automationId}/call-entries/{entryId}/callers`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))).replace(`{${"entryId"}}`, encodeURIComponent(String(requestParameters['entryId']))),
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AutomationEntryCallersDtoFromJSON)(jsonValue));
+    }
+    /**
+     * , . . , has_more true.
+     *
+     */
+    async getCallEntriesCallers(requestParameters, initOverrides) {
+        const response = await this.getCallEntriesCallersRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+    /**
      * . , .
      * -
      */
@@ -1306,6 +1460,53 @@ class AutomationsApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
+     * , , .
+     *
+     */
+    async getDialogsAssignmentsRaw(requestParameters, initOverrides) {
+        if (requestParameters['dialogId'] == null) {
+            throw new runtime.RequiredError('dialogId', 'Required parameter "dialogId" was null or undefined when calling getDialogsAssignments().');
+        }
+        const queryParameters = {};
+        if (requestParameters['after'] != null) {
+            queryParameters['after'] = requestParameters['after'];
+        }
+        const headerParameters = {};
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
+        }
+        const response = await this.request({
+            path: `/api/automations/dialogs/{dialogId}/assignments`.replace(`{${"dialogId"}}`, encodeURIComponent(String(requestParameters['dialogId']))),
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.DialogAutomationAssignmentsDtoFromJSON)(jsonValue));
+    }
+    /**
+     * , , .
+     *
+     */
+    async getDialogsAssignments(requestParameters, initOverrides) {
+        const response = await this.getDialogsAssignmentsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+    /**
      * .
      *
      */
@@ -1317,11 +1518,8 @@ class AutomationsApi extends runtime.BaseAPI {
         if (requestParameters['runId'] != null) {
             queryParameters['run_id'] = requestParameters['runId'];
         }
-        if (requestParameters['leadId'] != null) {
-            queryParameters['lead_id'] = requestParameters['leadId'];
-        }
-        if (requestParameters['dialogId2'] != null) {
-            queryParameters['dialog_id'] = requestParameters['dialogId2'];
+        if (requestParameters['contactId'] != null) {
+            queryParameters['contact_id'] = requestParameters['contactId'];
         }
         if (requestParameters['status'] != null) {
             queryParameters['status'] = requestParameters['status'];
@@ -1477,7 +1675,7 @@ class AutomationsApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * nodes/edges React Flow JSON. searchAutomationNodes, getAutomationNodes: . draft graph, node_id .
+     * nodes/edges React Flow JSON. searchAutomationNodes, getAutomationNodes: . ID start_node_id .
      *
      */
     async getGraphRaw(requestParameters, initOverrides) {
@@ -1516,7 +1714,7 @@ class AutomationsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AutomationGraphResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * nodes/edges React Flow JSON. searchAutomationNodes, getAutomationNodes: . draft graph, node_id .
+     * nodes/edges React Flow JSON. searchAutomationNodes, getAutomationNodes: . ID start_node_id .
      *
      */
     async getGraph(requestParameters, initOverrides) {
@@ -1524,7 +1722,54 @@ class AutomationsApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * , , , config_schema default_config. catalog_ids, . default_config config_schema . MCP- React Flow.
+     * , .
+     *
+     */
+    async getIncidentResolutionsRaw(requestParameters, initOverrides) {
+        if (requestParameters['automationId'] == null) {
+            throw new runtime.RequiredError('automationId', 'Required parameter "automationId" was null or undefined when calling getIncidentResolutions().');
+        }
+        if (requestParameters['operationId'] == null) {
+            throw new runtime.RequiredError('operationId', 'Required parameter "operationId" was null or undefined when calling getIncidentResolutions().');
+        }
+        const queryParameters = {};
+        const headerParameters = {};
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_automations"]);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_automations"]);
+        }
+        const response = await this.request({
+            path: `/api/automations/{automationId}/incident-resolutions/{operationId}`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))).replace(`{${"operationId"}}`, encodeURIComponent(String(requestParameters['operationId']))),
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AutomationIncidentResolutionDtoFromJSON)(jsonValue));
+    }
+    /**
+     * , .
+     *
+     */
+    async getIncidentResolutions(requestParameters, initOverrides) {
+        const response = await this.getIncidentResolutionsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+    /**
+     * MCP catalog_ids . next_cursor cursor. catalog_ids , config_schema default_config. catalog_ids, . default_config config_schema . MCP- React Flow.
      *
      */
     async getNodeTypesRaw(requestParameters, initOverrides) {
@@ -1534,6 +1779,12 @@ class AutomationsApi extends runtime.BaseAPI {
         const queryParameters = {};
         if (requestParameters['projectId'] != null) {
             queryParameters['project_id'] = requestParameters['projectId'];
+        }
+        if (requestParameters['response'] != null) {
+            queryParameters['response'] = requestParameters['response'];
+        }
+        if (requestParameters['cursor'] != null) {
+            queryParameters['cursor'] = requestParameters['cursor'];
         }
         if (requestParameters['catalogIds'] != null) {
             queryParameters['catalog_ids'] = requestParameters['catalogIds'];
@@ -1569,10 +1820,10 @@ class AutomationsApi extends runtime.BaseAPI {
             headers: headerParameters,
             query: queryParameters,
         }, initOverrides);
-        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AutomationNodeCatalogResponseDtoFromJSON)(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.GetNodeTypes200ResponseFromJSON)(jsonValue));
     }
     /**
-     * , , , config_schema default_config. catalog_ids, . default_config config_schema . MCP- React Flow.
+     * MCP catalog_ids . next_cursor cursor. catalog_ids , config_schema default_config. catalog_ids, . default_config config_schema . MCP- React Flow.
      *
      */
     async getNodeTypes(requestParameters, initOverrides) {
@@ -1580,7 +1831,7 @@ class AutomationsApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * 20 UUID . ID searchAutomationNodes. expected_revision , . include_edges ; ID . ID missing_node_ids.
+     * 20 UUID . allowed_source_ports source_port . ID searchAutomationNodes. expected_revision , . include_edges ; ID . ID missing_node_ids.
      *
      */
     async getNodesRaw(requestParameters, initOverrides) {
@@ -1637,7 +1888,7 @@ class AutomationsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AutomationNodesResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * 20 UUID . ID searchAutomationNodes. expected_revision , . include_edges ; ID . ID missing_node_ids.
+     * 20 UUID . allowed_source_ports source_port . ID searchAutomationNodes. expected_revision , . include_edges ; ID . ID missing_node_ids.
      *
      */
     async getNodes(requestParameters, initOverrides) {
@@ -1857,7 +2108,7 @@ class AutomationsApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * ID. .
+     * ID. ID . .
      *
      */
     async getOptionsRaw(requestParameters, initOverrides) {
@@ -1923,7 +2174,7 @@ class AutomationsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AutomationOptionsResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * ID. .
+     * ID. ID . .
      *
      */
     async getOptions(requestParameters, initOverrides) {
@@ -1931,8 +2182,58 @@ class AutomationsApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * Automation Runner.
-     * durable-
+     * .
+     *
+     */
+    async getRunReferencesRaw(requestParameters, initOverrides) {
+        if (requestParameters['projectId'] == null) {
+            throw new runtime.RequiredError('projectId', 'Required parameter "projectId" was null or undefined when calling getRunReferences().');
+        }
+        const queryParameters = {};
+        if (requestParameters['projectId'] != null) {
+            queryParameters['project_id'] = requestParameters['projectId'];
+        }
+        if (requestParameters['runId'] != null) {
+            queryParameters['run_id'] = requestParameters['runId'];
+        }
+        const headerParameters = {};
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
+        }
+        const response = await this.request({
+            path: `/api/automations/run-references`,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(index_1.ProjectReferenceDtoFromJSON));
+    }
+    /**
+     * .
+     *
+     */
+    async getRunReferences(requestParameters, initOverrides) {
+        const response = await this.getRunReferencesRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+    /**
+     * . , , . state=active.
+     *
      */
     async getRunsRaw(requestParameters, initOverrides) {
         if (requestParameters['automationId'] == null) {
@@ -1948,8 +2249,8 @@ class AutomationsApi extends runtime.BaseAPI {
         if (requestParameters['runId'] != null) {
             queryParameters['run_id'] = requestParameters['runId'];
         }
-        if (requestParameters['leadId'] != null) {
-            queryParameters['lead_id'] = requestParameters['leadId'];
+        if (requestParameters['contactId'] != null) {
+            queryParameters['contact_id'] = requestParameters['contactId'];
         }
         if (requestParameters['dialogId'] != null) {
             queryParameters['dialog_id'] = requestParameters['dialogId'];
@@ -1974,6 +2275,9 @@ class AutomationsApi extends runtime.BaseAPI {
         }
         if (requestParameters['cursor'] != null) {
             queryParameters['cursor'] = requestParameters['cursor'];
+        }
+        if (requestParameters['knownTotal'] != null) {
+            queryParameters['known_total'] = requestParameters['knownTotal'];
         }
         if (requestParameters['limit'] != null) {
             queryParameters['limit'] = requestParameters['limit'];
@@ -2006,8 +2310,8 @@ class AutomationsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AutomationRunsResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * Automation Runner.
-     * durable-
+     * . , , . state=active.
+     *
      */
     async getRuns(requestParameters, initOverrides) {
         const response = await this.getRunsRaw(requestParameters, initOverrides);
@@ -2015,7 +2319,7 @@ class AutomationsApi extends runtime.BaseAPI {
     }
     /**
      * , , , .
-     * durable timeline
+     *
      */
     async getRuns2Raw(requestParameters, initOverrides) {
         if (requestParameters['automationId'] == null) {
@@ -2054,7 +2358,7 @@ class AutomationsApi extends runtime.BaseAPI {
     }
     /**
      * , , , .
-     * durable timeline
+     *
      */
     async getRuns2(requestParameters, initOverrides) {
         const response = await this.getRuns2Raw(requestParameters, initOverrides);
@@ -2202,7 +2506,150 @@ class AutomationsApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * : , , , . . applyAutomationBatch , . ; . . operation_id expected_draft_revision .
+     * . .
+     *
+     */
+    async incidentResolutionsRaw(requestParameters, initOverrides) {
+        if (requestParameters['automationId'] == null) {
+            throw new runtime.RequiredError('automationId', 'Required parameter "automationId" was null or undefined when calling incidentResolutions().');
+        }
+        if (requestParameters['prepareAutomationIncidentResolutionDto'] == null) {
+            throw new runtime.RequiredError('prepareAutomationIncidentResolutionDto', 'Required parameter "prepareAutomationIncidentResolutionDto" was null or undefined when calling incidentResolutions().');
+        }
+        const queryParameters = {};
+        const headerParameters = {};
+        headerParameters['Content-Type'] = 'application/json';
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_automations"]);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_automations"]);
+        }
+        const response = await this.request({
+            path: `/api/automations/{automationId}/incident-resolutions`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))),
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: (0, index_1.PrepareAutomationIncidentResolutionDtoToJSON)(requestParameters['prepareAutomationIncidentResolutionDto']),
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AutomationIncidentResolutionDtoFromJSON)(jsonValue));
+    }
+    /**
+     * . .
+     *
+     */
+    async incidentResolutions(requestParameters, initOverrides) {
+        const response = await this.incidentResolutionsRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+    /**
+     * . .
+     *
+     */
+    async incidentResolutionsCancelRaw(requestParameters, initOverrides) {
+        if (requestParameters['automationId'] == null) {
+            throw new runtime.RequiredError('automationId', 'Required parameter "automationId" was null or undefined when calling incidentResolutionsCancel().');
+        }
+        if (requestParameters['operationId'] == null) {
+            throw new runtime.RequiredError('operationId', 'Required parameter "operationId" was null or undefined when calling incidentResolutionsCancel().');
+        }
+        const queryParameters = {};
+        const headerParameters = {};
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_automations"]);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_automations"]);
+        }
+        const response = await this.request({
+            path: `/api/automations/{automationId}/incident-resolutions/{operationId}/cancel`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))).replace(`{${"operationId"}}`, encodeURIComponent(String(requestParameters['operationId']))),
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AutomationIncidentResolutionDtoFromJSON)(jsonValue));
+    }
+    /**
+     * . .
+     *
+     */
+    async incidentResolutionsCancel(requestParameters, initOverrides) {
+        const response = await this.incidentResolutionsCancelRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+    /**
+     * . , . ID .
+     *
+     */
+    async incidentResolutionsConfirmRaw(requestParameters, initOverrides) {
+        if (requestParameters['automationId'] == null) {
+            throw new runtime.RequiredError('automationId', 'Required parameter "automationId" was null or undefined when calling incidentResolutionsConfirm().');
+        }
+        if (requestParameters['operationId'] == null) {
+            throw new runtime.RequiredError('operationId', 'Required parameter "operationId" was null or undefined when calling incidentResolutionsConfirm().');
+        }
+        const queryParameters = {};
+        const headerParameters = {};
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_automations"]);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_automations"]);
+        }
+        const response = await this.request({
+            path: `/api/automations/{automationId}/incident-resolutions/{operationId}/confirm`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))).replace(`{${"operationId"}}`, encodeURIComponent(String(requestParameters['operationId']))),
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AutomationIncidentResolutionDtoFromJSON)(jsonValue));
+    }
+    /**
+     * . , . ID .
+     *
+     */
+    async incidentResolutionsConfirm(requestParameters, initOverrides) {
+        const response = await this.incidentResolutionsConfirmRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+    /**
+     * : , , , . . applyAutomationBatch , . ; . . MCP draft_revision . operation_id expected_draft_revision .
      *
      */
     async layoutRaw(requestParameters, initOverrides) {
@@ -2213,6 +2660,9 @@ class AutomationsApi extends runtime.BaseAPI {
             throw new runtime.RequiredError('layoutAutomationDto', 'Required parameter "layoutAutomationDto" was null or undefined when calling layout().');
         }
         const queryParameters = {};
+        if (requestParameters['response'] != null) {
+            queryParameters['response'] = requestParameters['response'];
+        }
         const headerParameters = {};
         headerParameters['Content-Type'] = 'application/json';
         if (requestParameters['xAutomationEditorSessionId'] != null) {
@@ -2243,10 +2693,10 @@ class AutomationsApi extends runtime.BaseAPI {
             query: queryParameters,
             body: (0, index_1.LayoutAutomationDtoToJSON)(requestParameters['layoutAutomationDto']),
         }, initOverrides);
-        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AutomationGraphResponseDtoFromJSON)(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.Layout200ResponseFromJSON)(jsonValue));
     }
     /**
-     * : , , , . . applyAutomationBatch , . ; . . operation_id expected_draft_revision .
+     * : , , , . . applyAutomationBatch , . ; . . MCP draft_revision . operation_id expected_draft_revision .
      *
      */
     async layout(requestParameters, initOverrides) {
@@ -2254,7 +2704,7 @@ class AutomationsApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * . config getNodeTypes catalog_ids: default_config config_schema . , ; layoutAutomation . applyAutomationBatch. position . graph . .
+     * . ID , getAutomationNodes. , . update_node node_id. ID . ID . config getNodeTypes catalog_ids. default_config config_schema . , . layoutAutomation . applyAutomationBatch. position . , getAutomationNodes include_edges. ID , searchAutomationNodes. . getGraph. .
      *
      */
     async nodesRaw(requestParameters, initOverrides) {
@@ -2298,7 +2748,7 @@ class AutomationsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AutomationNodeResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * . config getNodeTypes catalog_ids: default_config config_schema . , ; layoutAutomation . applyAutomationBatch. position . graph . .
+     * . ID , getAutomationNodes. , . update_node node_id. ID . ID . config getNodeTypes catalog_ids. default_config config_schema . , . layoutAutomation . applyAutomationBatch. position . , getAutomationNodes include_edges. ID , searchAutomationNodes. . getGraph. .
      *
      */
     async nodes(requestParameters, initOverrides) {
@@ -2459,8 +2909,8 @@ class AutomationsApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * migration mapping. , ; . , .
-     * immutable-
+     * , . , , . , .
+     *
      */
     async publishRaw(requestParameters, initOverrides) {
         if (requestParameters['automationId'] == null) {
@@ -2500,15 +2950,15 @@ class AutomationsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AutomationVersionInfoDtoFromJSON)(jsonValue));
     }
     /**
-     * migration mapping. , ; . , .
-     * immutable-
+     * , . , , . , .
+     *
      */
     async publish(requestParameters, initOverrides) {
         const response = await this.publishRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * parked tasks queued/waiting available_at, API status.
+     * . .
      *
      */
     async resumeRaw(requestParameters, initOverrides) {
@@ -2544,7 +2994,7 @@ class AutomationsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AutomationStatusResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * parked tasks queued/waiting available_at, API status.
+     * . .
      *
      */
     async resume(requestParameters, initOverrides) {
@@ -2697,7 +3147,7 @@ class AutomationsApi extends runtime.BaseAPI {
         await this.runsIncidentsResolveRaw(requestParameters, initOverrides);
     }
     /**
-     * . Mongo .
+     * ID . paused=true , . paused=false .
      *
      */
     async runsPauseRaw(requestParameters, initOverrides) {
@@ -2741,7 +3191,7 @@ class AutomationsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.PauseAutomationRunResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * . Mongo .
+     * ID . paused=true , . paused=false .
      *
      */
     async runsPause(requestParameters, initOverrides) {
@@ -2749,7 +3199,7 @@ class AutomationsApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * , . .
+     * , . . .
      *
      */
     async runsTasksRetryRaw(requestParameters, initOverrides) {
@@ -2791,7 +3241,7 @@ class AutomationsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.RetryAutomationTaskResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * , . .
+     * , . . .
      *
      */
     async runsTasksRetry(requestParameters, initOverrides) {
@@ -2949,7 +3399,7 @@ class AutomationsApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * , / . . layoutAutomation. position expected_position_revision.
+     * , . . expected_instance_id instance_id operation_id. expected_content_revision config . . action.message fileId config.message_attachments, [{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440021\"}]. attachment_id. applyAutomationBatch. position expected_position_revision. layoutAutomation.
      *
      */
     async updateNodesRaw(requestParameters, initOverrides) {
@@ -2996,7 +3446,7 @@ class AutomationsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AutomationNodeResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * , / . . layoutAutomation. position expected_position_revision.
+     * , . . expected_instance_id instance_id operation_id. expected_content_revision config . . action.message fileId config.message_attachments, [{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440021\"}]. attachment_id. applyAutomationBatch. position expected_position_revision. layoutAutomation.
      *
      */
     async updateNodes(requestParameters, initOverrides) {
@@ -3056,7 +3506,7 @@ class AutomationsApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * , , , , . .
+     * . , , . .
      *
      */
     async validateRaw(requestParameters, initOverrides) {
@@ -3092,7 +3542,7 @@ class AutomationsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AutomationValidationResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * , , , , . .
+     * . , , . .
      *
      */
     async validate(requestParameters, initOverrides) {
@@ -3152,7 +3602,59 @@ class AutomationsApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * . .
+     * .
+     *
+     */
+    async variableFormatPreviewRaw(requestParameters, initOverrides) {
+        if (requestParameters['projectId'] == null) {
+            throw new runtime.RequiredError('projectId', 'Required parameter "projectId" was null or undefined when calling variableFormatPreview().');
+        }
+        if (requestParameters['automationVariableFormatPreviewDto'] == null) {
+            throw new runtime.RequiredError('automationVariableFormatPreviewDto', 'Required parameter "automationVariableFormatPreviewDto" was null or undefined when calling variableFormatPreview().');
+        }
+        const queryParameters = {};
+        if (requestParameters['projectId'] != null) {
+            queryParameters['project_id'] = requestParameters['projectId'];
+        }
+        const headerParameters = {};
+        headerParameters['Content-Type'] = 'application/json';
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_automations"]);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_automations"]);
+        }
+        const response = await this.request({
+            path: `/api/automations/variable-format-preview`,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: (0, index_1.AutomationVariableFormatPreviewDtoToJSON)(requestParameters['automationVariableFormatPreviewDto']),
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AutomationVariableFormatPreviewResponseDtoFromJSON)(jsonValue));
+    }
+    /**
+     * .
+     *
+     */
+    async variableFormatPreview(requestParameters, initOverrides) {
+        const response = await this.variableFormatPreviewRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+    /**
+     * . MCP ID . .
      *
      */
     async versionsRestoreRaw(requestParameters, initOverrides) {
@@ -3166,6 +3668,9 @@ class AutomationsApi extends runtime.BaseAPI {
             throw new runtime.RequiredError('restoreAutomationVersionDto', 'Required parameter "restoreAutomationVersionDto" was null or undefined when calling versionsRestore().');
         }
         const queryParameters = {};
+        if (requestParameters['response'] != null) {
+            queryParameters['response'] = requestParameters['response'];
+        }
         const headerParameters = {};
         headerParameters['Content-Type'] = 'application/json';
         if (requestParameters['xAutomationEditorSessionId'] != null) {
@@ -3196,10 +3701,10 @@ class AutomationsApi extends runtime.BaseAPI {
             query: queryParameters,
             body: (0, index_1.RestoreAutomationVersionDtoToJSON)(requestParameters['restoreAutomationVersionDto']),
         }, initOverrides);
-        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AutomationGraphResponseDtoFromJSON)(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.VersionsRestore200ResponseFromJSON)(jsonValue));
     }
     /**
-     * . .
+     * . MCP ID . .
      *
      */
     async versionsRestore(requestParameters, initOverrides) {
@@ -3339,6 +3844,13 @@ exports.AutomationsUpdateAcceptLanguageEnum = {
 /**
  * @export
  */
+exports.BatchResponseEnum = {
+    Changes: 'changes',
+    Receipt: 'receipt'
+};
+/**
+ * @export
+ */
 exports.BatchAcceptLanguageEnum = {
     Ru: 'ru',
     En: 'en'
@@ -3347,6 +3859,13 @@ exports.BatchAcceptLanguageEnum = {
  * @export
  */
 exports.ChannelsDeliveryRecoveryRetryAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+};
+/**
+ * @export
+ */
+exports.DeleteDialogsAssignmentsAcceptLanguageEnum = {
     Ru: 'ru',
     En: 'en'
 };
@@ -3368,6 +3887,13 @@ exports.DeleteNodesAcceptLanguageEnum = {
  * @export
  */
 exports.DeleteTestTriggerSessionsAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+};
+/**
+ * @export
+ */
+exports.DialogsAssignmentsAcceptLanguageEnum = {
     Ru: 'ru',
     En: 'en'
 };
@@ -3402,7 +3928,21 @@ exports.GetAttentionAcceptLanguageEnum = {
 /**
  * @export
  */
+exports.GetCallEntriesCallersAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+};
+/**
+ * @export
+ */
 exports.GetChannelsDeliveryRecoveryAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+};
+/**
+ * @export
+ */
+exports.GetDialogsAssignmentsAcceptLanguageEnum = {
     Ru: 'ru',
     En: 'en'
 };
@@ -3464,6 +4004,19 @@ exports.GetGraphAcceptLanguageEnum = {
 /**
  * @export
  */
+exports.GetIncidentResolutionsAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+};
+/**
+ * @export
+ */
+exports.GetNodeTypesResponseEnum = {
+    Compact: 'compact'
+};
+/**
+ * @export
+ */
 exports.GetNodeTypesAutomationTypeEnum = {
     Contextual: 'contextual',
     Background: 'background'
@@ -3516,8 +4069,9 @@ exports.GetNodesSearchTypesEnum = {
     TriggerEvent: 'trigger.event',
     TriggerMessageEvent: 'trigger.message_event',
     TriggerDialogEvent: 'trigger.dialog_event',
-    TriggerLeadEvent: 'trigger.lead_event',
+    TriggerContactEvent: 'trigger.contact_event',
     TriggerAppEvent: 'trigger.app_event',
+    TriggerLandingForm: 'trigger.landing_form',
     TriggerBooking: 'trigger.booking',
     TriggerPaymentReceived: 'trigger.payment_received',
     TriggerTelegramPostStars: 'trigger.telegram_post_stars',
@@ -3531,15 +4085,22 @@ exports.GetNodesSearchTypesEnum = {
     ConditionAgent: 'condition.agent',
     ConditionOperatorAssignment: 'condition.operator_assignment',
     ConditionChannelType: 'condition.channel_type',
+    ConditionContactChannelState: 'condition.contact_channel_state',
     ConditionTableRow: 'condition.table_row',
     BranchRandom: 'branch.random',
     ActionSetVariable: 'action.set_variable',
     ActionMessage: 'action.message',
     ActionDeleteMessage: 'action.delete_message',
     ActionPoll: 'action.poll',
+    ActionVkGallery: 'action.vk_gallery',
     ActionTelegramWidget: 'action.telegram_widget',
     ActionTelegramInvoice: 'action.telegram_invoice',
     ActionTyping: 'action.typing',
+    ActionRequestPhone: 'action.request_phone',
+    ActionRequestLocation: 'action.request_location',
+    ActionExternalKeyboard: 'action.external_keyboard',
+    ActionActivity: 'action.activity',
+    ActionTelegramCallbackNotice: 'action.telegram_callback_notice',
     ActionAgentRequest: 'action.agent_request',
     ActionAddSegment: 'action.add_segment',
     ActionMoveFunnelStage: 'action.move_funnel_stage',
@@ -3555,6 +4116,7 @@ exports.GetNodesSearchTypesEnum = {
     ActionApp: 'action.app',
     ActionBooking: 'action.booking',
     ControlWait: 'control.wait',
+    ControlStopRun: 'control.stop_run',
     ControlLoop: 'control.loop',
     ControlReturn: 'control.return'
 };
@@ -3612,6 +4174,13 @@ exports.GetOptionsAcceptLanguageEnum = {
 /**
  * @export
  */
+exports.GetRunReferencesAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+};
+/**
+ * @export
+ */
 exports.GetRunsStatusEnum = {
     Active: 'active',
     Parked: 'parked',
@@ -3663,6 +4232,34 @@ exports.GetTestTriggerSessionsCurrentAcceptLanguageEnum = {
 exports.GetWaitingClientsAcceptLanguageEnum = {
     Ru: 'ru',
     En: 'en'
+};
+/**
+ * @export
+ */
+exports.IncidentResolutionsAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+};
+/**
+ * @export
+ */
+exports.IncidentResolutionsCancelAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+};
+/**
+ * @export
+ */
+exports.IncidentResolutionsConfirmAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+};
+/**
+ * @export
+ */
+exports.LayoutResponseEnum = {
+    Changes: 'changes',
+    Receipt: 'receipt'
 };
 /**
  * @export
@@ -3796,6 +4393,19 @@ exports.ValidateAcceptLanguageEnum = {
 exports.VariableConversionPreviewAcceptLanguageEnum = {
     Ru: 'ru',
     En: 'en'
+};
+/**
+ * @export
+ */
+exports.VariableFormatPreviewAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+};
+/**
+ * @export
+ */
+exports.VersionsRestoreResponseEnum = {
+    Receipt: 'receipt'
 };
 /**
  * @export

@@ -45,6 +45,8 @@ function AdDraftResponseDtoFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
+        'plannedBudgetMinor': json['planned_budget_minor'] == null ? undefined : json['planned_budget_minor'],
+        'plannedCurrency': json['planned_currency'] == null ? undefined : json['planned_currency'],
         'id': json['_id'],
         'title': json['title'],
         'revision': json['revision'],
@@ -61,6 +63,8 @@ function AdDraftResponseDtoToJSONTyped(value, ignoreDiscriminator = false) {
         return value;
     }
     return {
+        'planned_budget_minor': value['plannedBudgetMinor'],
+        'planned_currency': value['plannedCurrency'],
         '_id': value['id'],
         'title': value['title'],
         'revision': value['revision'],

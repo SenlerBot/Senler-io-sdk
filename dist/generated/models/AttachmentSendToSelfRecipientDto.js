@@ -22,7 +22,9 @@ exports.AttachmentSendToSelfRecipientDtoToJSONTyped = AttachmentSendToSelfRecipi
  * Check if a given object implements the AttachmentSendToSelfRecipientDto interface.
  */
 function instanceOfAttachmentSendToSelfRecipientDto(value) {
-    if (!('leadId' in value) || value['leadId'] === undefined)
+    if (!('contactId' in value) || value['contactId'] === undefined)
+        return false;
+    if (!('channelId' in value) || value['channelId'] === undefined)
         return false;
     if (!('displayName' in value) || value['displayName'] === undefined)
         return false;
@@ -38,10 +40,11 @@ function AttachmentSendToSelfRecipientDtoFromJSONTyped(json, ignoreDiscriminator
         return json;
     }
     return {
-        'leadId': json['lead_id'],
+        'contactId': json['contact_id'],
+        'channelId': json['channel_id'],
         'displayName': json['display_name'],
         'username': json['username'] == null ? undefined : json['username'],
-        'avatarUrl': json['avatar_url'] == null ? undefined : json['avatar_url'],
+        'avatarUrl': json['avatar_url'],
         'isCurrentUser': json['is_current_user'],
     };
 }
@@ -53,7 +56,8 @@ function AttachmentSendToSelfRecipientDtoToJSONTyped(value, ignoreDiscriminator 
         return value;
     }
     return {
-        'lead_id': value['leadId'],
+        'contact_id': value['contactId'],
+        'channel_id': value['channelId'],
         'display_name': value['displayName'],
         'username': value['username'],
         'avatar_url': value['avatarUrl'],

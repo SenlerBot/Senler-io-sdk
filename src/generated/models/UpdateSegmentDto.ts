@@ -80,7 +80,7 @@ export function UpdateSegmentDtoFromJSONTyped(json: any, ignoreDiscriminator: bo
         'suppressAgentResponseOnSubscription': json['suppress_agent_response_on_subscription'] == null ? undefined : json['suppress_agent_response_on_subscription'],
         'name': json['name'] == null ? undefined : json['name'],
         'requiredConsents': json['required_consents'] == null ? undefined : ((json['required_consents'] as Array<any>).map(SegmentRequiredConsentDtoFromJSON)),
-        'consentPromptText': json['consent_prompt_text'] == null ? undefined : json['consent_prompt_text'],
+        'consentPromptText': json['consent_prompt_text'],
     };
 }
 

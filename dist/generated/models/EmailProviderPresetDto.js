@@ -59,7 +59,7 @@ function EmailProviderPresetDtoFromJSONTyped(json, ignoreDiscriminator) {
         'tls': json['tls'],
         'authHintRu': json['auth_hint_ru'],
         'authHintEn': json['auth_hint_en'],
-        'authUrl': json['auth_url'] == null ? undefined : json['auth_url'],
+        'authUrl': json['auth_url'],
     };
 }
 function EmailProviderPresetDtoToJSON(json) {

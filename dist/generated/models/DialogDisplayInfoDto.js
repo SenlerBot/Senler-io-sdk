@@ -23,7 +23,7 @@ exports.DialogDisplayInfoDtoToJSONTyped = DialogDisplayInfoDtoToJSONTyped;
  * @export
  */
 exports.DialogDisplayInfoDtoSourceTypeEnum = {
-    Lead: 'lead',
+    Contact: 'contact',
     GroupChat: 'group_chat',
     Agent: 'agent',
     Comment: 'comment',
@@ -69,7 +69,7 @@ function DialogDisplayInfoDtoFromJSONTyped(json, ignoreDiscriminator) {
     }
     return {
         'name': json['name'],
-        'avatarUrl': json['avatar_url'] == null ? undefined : json['avatar_url'],
+        'avatarUrl': json['avatar_url'],
         'sourceType': json['source_type'],
         'platformType': json['platform_type'],
     };

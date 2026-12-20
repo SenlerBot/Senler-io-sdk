@@ -122,7 +122,7 @@ export function CreateLandingActionBlockDtoFromJSONTyped(json: any, ignoreDiscri
         'type': json['type'],
         'isVisible': json['is_visible'],
         'payload': json['payload'],
-        'action': json['action'] == null ? undefined : LandingVariantInitialContentDtoActionFromJSON(json['action']),
+        'action': json['action'] == null ? json['action'] : LandingVariantInitialContentDtoActionFromJSON(json['action']),
         'afterBlockId': json['after_block_id'] == null ? undefined : json['after_block_id'],
         'beforeBlockId': json['before_block_id'] == null ? undefined : json['before_block_id'],
     };

@@ -27,6 +27,18 @@ export interface BookingStatisticsDto {
      * @type {number}
      * @memberof BookingStatisticsDto
      */
+    completedVisits: number;
+    /**
+     *
+     * @type {number}
+     * @memberof BookingStatisticsDto
+     */
+    completedServices: number;
+    /**
+     *
+     * @type {number}
+     * @memberof BookingStatisticsDto
+     */
     completedSeats: number;
     /**
      *

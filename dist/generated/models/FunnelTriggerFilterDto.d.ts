@@ -50,7 +50,7 @@ export interface FunnelTriggerFilterDto {
  * @export
  */
 export declare const FunnelTriggerFilterDtoTriggerEnum: {
-    readonly LeadCreated: "lead_created";
+    readonly ContactCreated: "contact_created";
     readonly SubscriptionChanged: "subscription_changed";
     readonly BlacklistChanged: "blacklist_changed";
     readonly BlockedChanged: "blocked_changed";

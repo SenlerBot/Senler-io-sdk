@@ -72,7 +72,7 @@ function FunnelAppElementResponseDtoFromJSONTyped(json, ignoreDiscriminator) {
         'title': json['title'],
         'beforeStageId': json['before_stage_id'],
         'position': json['position'],
-        'analyticsBinding': json['analytics_binding'] == null ? undefined : (0, FunnelAnalyticsBindingDto_1.FunnelAnalyticsBindingDtoFromJSON)(json['analytics_binding']),
+        'analyticsBinding': json['analytics_binding'] == null ? json['analytics_binding'] : (0, FunnelAnalyticsBindingDto_1.FunnelAnalyticsBindingDtoFromJSON)(json['analytics_binding']),
         '_configuration': json['configuration'],
         'identityBinding': (0, FunnelIdentityBindingDto_1.FunnelIdentityBindingDtoFromJSON)(json['identity_binding']),
         'definitionId': json['definition_id'],

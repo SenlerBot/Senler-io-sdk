@@ -63,7 +63,7 @@ function CreateAutomationDtoFromJSONTyped(json, ignoreDiscriminator) {
     }
     return {
         'name': json['name'],
-        'description': json['description'] == null ? undefined : json['description'],
+        'description': json['description'],
         'type': json['type'],
         'channelTypes': new Set(json['channel_types']),
     };

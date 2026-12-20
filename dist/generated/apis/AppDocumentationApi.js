@@ -89,7 +89,7 @@ class AppDocumentationApi extends runtime.BaseAPI {
         await this.deleteDocumentationFilesRaw(requestParameters, initOverrides);
     }
     /**
-     * .
+     * . , .
      *
      */
     async deleteDocumentationFoldersRaw(requestParameters, initOverrides) {
@@ -117,7 +117,7 @@ class AppDocumentationApi extends runtime.BaseAPI {
         return new runtime.VoidApiResponse(response);
     }
     /**
-     * .
+     * . , .
      *
      */
     async deleteDocumentationFolders(requestParameters, initOverrides) {

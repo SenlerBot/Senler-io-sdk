@@ -72,7 +72,7 @@ export function ChannelsTreeRefreshChannelDtoFromJSONTyped(json: any, ignoreDisc
     return {
 
         'channelId': json['channel_id'],
-        'channelType': json['channel_type'] == null ? undefined : json['channel_type'],
+        'channelType': json['channel_type'],
     };
 }
 

@@ -46,7 +46,7 @@ function ProjectUsageStatsFromJSONTyped(json, ignoreDiscriminator) {
     return {
         'projectId': json['project_id'],
         'projectName': json['project_name'] == null ? undefined : json['project_name'],
-        'projectAvatarUrl': json['project_avatar_url'] == null ? undefined : json['project_avatar_url'],
+        'projectAvatarUrl': json['project_avatar_url'],
         'eventsCount': json['events_count'],
         'dialogsCount': json['dialogs_count'],
         'providerCost': json['provider_cost'],

@@ -26,7 +26,7 @@ export interface UpdateAutoPurchaseDto {
      */
     enabled: boolean;
     /**
-     * ID ( enabled=true)
+     * UUID . enabled = true UUID. enabled = false null.
      * @type {string}
      * @memberof UpdateAutoPurchaseDto
      */
@@ -52,7 +52,7 @@ export function UpdateAutoPurchaseDtoFromJSONTyped(json: any, ignoreDiscriminato
     return {
 
         'enabled': json['enabled'],
-        'addonId': json['addon_id'] == null ? undefined : json['addon_id'],
+        'addonId': json['addon_id'],
     };
 }
 

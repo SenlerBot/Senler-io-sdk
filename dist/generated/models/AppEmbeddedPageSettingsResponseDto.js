@@ -38,7 +38,7 @@ function AppEmbeddedPageSettingsResponseDtoFromJSONTyped(json, ignoreDiscriminat
         return json;
     }
     return {
-        'maxWidth': json['max_width'] == null ? undefined : json['max_width'],
+        'maxWidth': json['max_width'],
         'enabled': json['enabled'],
         'url': json['url'],
         'title': json['title'],

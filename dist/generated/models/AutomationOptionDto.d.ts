@@ -9,6 +9,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import type { AutomationCallEntryDto } from './AutomationCallEntryDto';
 /**
  * AutomationOptionDto.
  * @export
@@ -99,6 +100,12 @@ export interface AutomationOptionDto {
      * @memberof AutomationOptionDto
      */
     returnsResult: boolean;
+    /**
+     * ID.
+     * @type {Array<AutomationCallEntryDto>}
+     * @memberof AutomationOptionDto
+     */
+    callEntryPoints?: Array<AutomationCallEntryDto>;
 }
 /**
  * @export

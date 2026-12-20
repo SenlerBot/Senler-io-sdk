@@ -47,7 +47,7 @@ function McpServerListResponseDtoFromJSONTyped(json, ignoreDiscriminator) {
     return {
         'id': json['id'],
         'name': json['name'],
-        'description': json['description'] == null ? undefined : json['description'],
+        'description': json['description'],
         'servers': (json['servers'].map(ServerListMemberDto_1.ServerListMemberDtoFromJSON)),
         'mcpServerIds': json['mcp_server_ids'],
         'serverCount': json['server_count'] == null ? undefined : json['server_count'],

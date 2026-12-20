@@ -78,7 +78,7 @@ function AppManualToolDefinitionDtoFromJSONTyped(json, ignoreDiscriminator) {
         'name': json['name'],
         'displayName': (0, AppToolDisplayNameDto_1.AppToolDisplayNameDtoFromJSON)(json['display_name']),
         'displayDescription': (0, AppToolDisplayDescriptionDto_1.AppToolDisplayDescriptionDtoFromJSON)(json['display_description']),
-        'responseDescription': json['response_description'] == null ? undefined : (0, AppToolDisplayDescriptionDto_1.AppToolDisplayDescriptionDtoFromJSON)(json['response_description']),
+        'responseDescription': json['response_description'] == null ? json['response_description'] : (0, AppToolDisplayDescriptionDto_1.AppToolDisplayDescriptionDtoFromJSON)(json['response_description']),
         'agentDescriptionOverride': json['agent_description_override'],
         'endpointUrl': json['endpoint_url'],
         'parameters': (json['parameters'].map(AppToolParameterDto_1.AppToolParameterDtoFromJSON)),

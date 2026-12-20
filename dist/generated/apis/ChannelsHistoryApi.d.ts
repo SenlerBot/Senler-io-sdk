@@ -25,23 +25,23 @@ export interface HistoryScanRequest {
  */
 export declare class ChannelsHistoryApi extends runtime.BaseAPI {
     /**
-     * coverage/status : , , .
-     * scan
+     * ID , (history_covered_from history_covered_to), , .
+     *
      */
     getHistoryScanRaw(requestParameters: GetHistoryScanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ChannelHistoryScanResponseDto>>;
     /**
-     * coverage/status : , , .
-     * scan
+     * ID , (history_covered_from history_covered_to), , .
+     *
      */
     getHistoryScan(requestParameters: GetHistoryScanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ChannelHistoryScanResponseDto>;
     /**
-     * depth_days. Telegram bot token Widget realtime-only .
-     * scan
+     * depth_days ( 30) . Telegram-, , history_supported=false.
+     *
      */
     historyScanRaw(requestParameters: HistoryScanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ChannelHistoryScanResponseDto>>;
     /**
-     * depth_days. Telegram bot token Widget realtime-only .
-     * scan
+     * depth_days ( 30) . Telegram-, , history_supported=false.
+     *
      */
     historyScan(requestParameters: HistoryScanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ChannelHistoryScanResponseDto>;
 }

@@ -79,9 +79,9 @@ export function SegmentConsentSnapshotDtoFromJSONTyped(json: any, ignoreDiscrimi
 
         'documentId': json['document_id'],
         'version': json['version'],
-        'fileUrl': json['file_url'] == null ? undefined : json['file_url'],
-        'content': json['content'] == null ? undefined : json['content'],
-        'documentName': json['document_name'] == null ? undefined : json['document_name'],
+        'fileUrl': json['file_url'],
+        'content': json['content'],
+        'documentName': json['document_name'],
         'sort': json['sort'],
     };
 }

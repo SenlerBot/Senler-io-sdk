@@ -55,6 +55,12 @@ export interface AccessInvitationsInvitationsRequest {
     acceptLanguage?: AccessInvitationsInvitationsAcceptLanguageEnum;
 }
 
+export interface InvitationsResendRequest {
+    projectId: string;
+    invitationId: string;
+    acceptLanguage?: InvitationsResendAcceptLanguageEnum;
+}
+
 /**
  *
  */
@@ -239,6 +245,57 @@ export class AccessInvitationsApi extends runtime.BaseAPI {
         return await response.value();
     }
 
+    /**
+     * ID 4 . can_manage_bookings.
+     *
+     */
+    async invitationsResendRaw(requestParameters: InvitationsResendRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<InvitationCreatedResponseDto>> {
+        if (requestParameters['projectId'] == null) {
+            throw new runtime.RequiredError(
+                'projectId',
+                'Required parameter "projectId" was null or undefined when calling invitationsResend().'
+            );
+        }
+
+        if (requestParameters['invitationId'] == null) {
+            throw new runtime.RequiredError(
+                'invitationId',
+                'Required parameter "invitationId" was null or undefined when calling invitationsResend().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_access"]);
+        }
+
+        const response = await this.request({
+            path: `/api/access/{projectId}/invitations/{invitationId}/resend`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))).replace(`{${"invitationId"}}`, encodeURIComponent(String(requestParameters['invitationId']))),
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => InvitationCreatedResponseDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * ID 4 . can_manage_bookings.
+     *
+     */
+    async invitationsResend(requestParameters: InvitationsResendRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<InvitationCreatedResponseDto> {
+        const response = await this.invitationsResendRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
 }
 
 /**
@@ -265,3 +322,11 @@ export const AccessInvitationsInvitationsAcceptLanguageEnum = {
     En: 'en'
 } as const;
 export type AccessInvitationsInvitationsAcceptLanguageEnum = typeof AccessInvitationsInvitationsAcceptLanguageEnum[keyof typeof AccessInvitationsInvitationsAcceptLanguageEnum];
+/**
+ * @export
+ */
+export const InvitationsResendAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+} as const;
+export type InvitationsResendAcceptLanguageEnum = typeof InvitationsResendAcceptLanguageEnum[keyof typeof InvitationsResendAcceptLanguageEnum];

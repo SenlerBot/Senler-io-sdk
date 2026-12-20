@@ -143,7 +143,7 @@ export function EventMetricDtoFromJSONTyped(json: any, ignoreDiscriminator: bool
         'displayName': json['display_name'] == null ? undefined : json['display_name'],
         'enumValues': json['enum_values'] == null ? undefined : json['enum_values'],
         'numberRange': json['number_range'] == null ? undefined : NumberRangeDtoFromJSON(json['number_range']),
-        'direction': json['direction'] == null ? undefined : json['direction'],
+        'direction': json['direction'],
         'isAnalyzable': json['is_analyzable'] == null ? undefined : json['is_analyzable'],
     };
 }

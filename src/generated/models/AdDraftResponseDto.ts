@@ -29,6 +29,18 @@ import {
 export interface AdDraftResponseDto {
     /**
      *
+     * @type {number}
+     * @memberof AdDraftResponseDto
+     */
+    plannedBudgetMinor?: number;
+    /**
+     *
+     * @type {string}
+     * @memberof AdDraftResponseDto
+     */
+    plannedCurrency?: string;
+    /**
+     *
      * @type {string}
      * @memberof AdDraftResponseDto
      */
@@ -88,6 +100,8 @@ export function AdDraftResponseDtoFromJSONTyped(json: any, ignoreDiscriminator: 
     }
     return {
 
+        'plannedBudgetMinor': json['planned_budget_minor'] == null ? undefined : json['planned_budget_minor'],
+        'plannedCurrency': json['planned_currency'] == null ? undefined : json['planned_currency'],
         'id': json['_id'],
         'title': json['title'],
         'revision': json['revision'],
@@ -108,6 +122,8 @@ export function AdDraftResponseDtoToJSONTyped(value?: AdDraftResponseDto | null,
 
     return {
 
+        'planned_budget_minor': value['plannedBudgetMinor'],
+        'planned_currency': value['plannedCurrency'],
         '_id': value['id'],
         'title': value['title'],
         'revision': value['revision'],

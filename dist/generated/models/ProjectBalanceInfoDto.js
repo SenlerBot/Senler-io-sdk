@@ -97,7 +97,7 @@ function ProjectBalanceInfoDtoFromJSONTyped(json, ignoreDiscriminator) {
         'mailingMessagesReservedToday': json['mailing_messages_reserved_today'],
         'mailingMessagesUsedToday': json['mailing_messages_used_today'],
         'mailingMessagesRemainingToday': json['mailing_messages_remaining_today'],
-        'tariff': json['tariff'] == null ? undefined : (0, TariffSubscriptionDto_1.TariffSubscriptionDtoFromJSON)(json['tariff']),
+        'tariff': json['tariff'] == null ? json['tariff'] : (0, TariffSubscriptionDto_1.TariffSubscriptionDtoFromJSON)(json['tariff']),
         'tariffCreditsTotal': json['tariff_credits_total'],
         'tariffCreditsUsed': json['tariff_credits_used'],
         'tariffCreditsRemaining': json['tariff_credits_remaining'],

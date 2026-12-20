@@ -101,7 +101,7 @@ export function AgentMcpServerListResponseDtoFromJSONTyped(json: any, ignoreDisc
 
         'id': json['id'],
         'name': json['name'],
-        'description': json['description'] == null ? undefined : json['description'],
+        'description': json['description'],
         'servers': ((json['servers'] as Array<any>).map(ServerListMemberDtoFromJSON)),
         'serverCount': json['server_count'] == null ? undefined : json['server_count'],
         'meta': json['meta'] == null ? undefined : json['meta'],

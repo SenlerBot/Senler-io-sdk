@@ -22,7 +22,9 @@ exports.TestDeliveryRecipientResultDtoToJSONTyped = TestDeliveryRecipientResultD
  * Check if a given object implements the TestDeliveryRecipientResultDto interface.
  */
 function instanceOfTestDeliveryRecipientResultDto(value) {
-    if (!('recipientLeadId' in value) || value['recipientLeadId'] === undefined)
+    if (!('contactId' in value) || value['contactId'] === undefined)
+        return false;
+    if (!('channelId' in value) || value['channelId'] === undefined)
         return false;
     if (!('dialogId' in value) || value['dialogId'] === undefined)
         return false;
@@ -38,7 +40,8 @@ function TestDeliveryRecipientResultDtoFromJSONTyped(json, ignoreDiscriminator) 
         return json;
     }
     return {
-        'recipientLeadId': json['recipient_lead_id'],
+        'contactId': json['contact_id'],
+        'channelId': json['channel_id'],
         'dialogId': json['dialog_id'],
         'eventId': json['event_id'],
     };
@@ -51,7 +54,8 @@ function TestDeliveryRecipientResultDtoToJSONTyped(value, ignoreDiscriminator = 
         return value;
     }
     return {
-        'recipient_lead_id': value['recipientLeadId'],
+        'contact_id': value['contactId'],
+        'channel_id': value['channelId'],
         'dialog_id': value['dialogId'],
         'event_id': value['eventId'],
     };

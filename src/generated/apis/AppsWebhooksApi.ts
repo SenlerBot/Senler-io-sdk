@@ -679,7 +679,7 @@ export class AppsWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * URL, JSON- . .
+     * URL, JSON- . . event_type=test, contact_id , channel_id dialog_id null.
      *
      */
     async getWebhooksTestPreviewRaw(requestParameters: GetWebhooksTestPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<WebhookTestPreviewDto>> {
@@ -721,7 +721,7 @@ export class AppsWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * URL, JSON- . .
+     * URL, JSON- . . event_type=test, contact_id , channel_id dialog_id null.
      *
      */
     async getWebhooksTestPreview(requestParameters: GetWebhooksTestPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<WebhookTestPreviewDto> {
@@ -1103,7 +1103,7 @@ export class AppsWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * URL .
+     * event_type=test contact_id URL .
      *
      */
     async webhooksTestRaw(requestParameters: WebhooksTestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<WebhookTestResponseDto>> {
@@ -1145,7 +1145,7 @@ export class AppsWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * URL .
+     * event_type=test contact_id URL .
      *
      */
     async webhooksTest(requestParameters: WebhooksTestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<WebhookTestResponseDto> {

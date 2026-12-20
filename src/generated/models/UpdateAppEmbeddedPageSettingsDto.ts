@@ -72,7 +72,7 @@ export function UpdateAppEmbeddedPageSettingsDtoFromJSONTyped(json: any, ignoreD
     }
     return {
 
-        'maxWidth': json['max_width'] == null ? undefined : json['max_width'],
+        'maxWidth': json['max_width'],
         'enabled': json['enabled'],
         'url': json['url'],
         'developerModeEnabled': json['developer_mode_enabled'],

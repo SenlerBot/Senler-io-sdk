@@ -53,7 +53,7 @@ function AgentRecommendationDtoFromJSONTyped(json, ignoreDiscriminator) {
     return {
         'agentId': json['agent_id'],
         'agentName': json['agent_name'],
-        'avatarUrl': json['avatar_url'] == null ? undefined : json['avatar_url'],
+        'avatarUrl': json['avatar_url'],
         'issues': json['issues'],
         'suggestions': json['suggestions'],
         'priority': json['priority'],

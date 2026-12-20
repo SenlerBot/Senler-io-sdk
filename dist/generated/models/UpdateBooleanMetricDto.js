@@ -50,14 +50,14 @@ function UpdateBooleanMetricDtoFromJSONTyped(json, ignoreDiscriminator) {
     return {
         'name': json['name'] == null ? undefined : json['name'],
         'description': json['description'] == null ? undefined : json['description'],
-        'agentTypes': json['agent_types'] == null ? undefined : json['agent_types'],
+        'agentTypes': json['agent_types'],
         'aiExtractionPrompt': json['ai_extraction_prompt'] == null ? undefined : json['ai_extraction_prompt'],
         'isActive': json['is_active'] == null ? undefined : json['is_active'],
         'isAnalyzable': json['is_analyzable'] == null ? undefined : json['is_analyzable'],
         'measurementScope': json['measurement_scope'] == null ? undefined : json['measurement_scope'],
-        'discussionRole': json['discussion_role'] == null ? undefined : json['discussion_role'],
+        'discussionRole': json['discussion_role'],
         'norm': json['norm'] == null ? undefined : json['norm'],
-        'exampleValue': json['example_value'] == null ? undefined : json['example_value'],
+        'exampleValue': json['example_value'],
         'booleanValidation': json['boolean_validation'] == null ? undefined : (0, BooleanValidationDto_1.BooleanValidationDtoFromJSON)(json['boolean_validation']),
     };
 }

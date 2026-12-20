@@ -43,7 +43,7 @@ function UpdateAgentServersDtoFromJSONTyped(json, ignoreDiscriminator) {
     }
     return {
         'serverBindingMode': json['server_binding_mode'] == null ? undefined : json['server_binding_mode'],
-        'mcpServerListId': json['mcp_server_list_id'] == null ? undefined : json['mcp_server_list_id'],
+        'mcpServerListId': json['mcp_server_list_id'],
         'mcpServerIds': json['mcp_server_ids'] == null ? undefined : json['mcp_server_ids'],
     };
 }

@@ -16,12 +16,6 @@
  */
 export interface UpdateAgentContextDto {
     /**
-     * ID (UUID)
-     * @type {string}
-     * @memberof UpdateAgentContextDto
-     */
-    channelId?: string;
-    /**
      * .
      * @type {{ [key: string]: any; }}
      * @memberof UpdateAgentContextDto

@@ -28,6 +28,18 @@ import {
  */
 export interface SaveAdDraftDto {
     /**
+     * . .
+     * @type {number}
+     * @memberof SaveAdDraftDto
+     */
+    plannedBudgetMinor?: number;
+    /**
+     * . .
+     * @type {string}
+     * @memberof SaveAdDraftDto
+     */
+    plannedCurrency?: string;
+    /**
      *
      * @type {string}
      * @memberof SaveAdDraftDto
@@ -72,6 +84,8 @@ export function SaveAdDraftDtoFromJSONTyped(json: any, ignoreDiscriminator: bool
     }
     return {
 
+        'plannedBudgetMinor': json['planned_budget_minor'] == null ? undefined : json['planned_budget_minor'],
+        'plannedCurrency': json['planned_currency'] == null ? undefined : json['planned_currency'],
         'id': json['id'] == null ? undefined : json['id'],
         'revision': json['revision'] == null ? undefined : json['revision'],
         'title': json['title'],
@@ -90,6 +104,8 @@ export function SaveAdDraftDtoToJSONTyped(value?: SaveAdDraftDto | null, ignoreD
 
     return {
 
+        'planned_budget_minor': value['plannedBudgetMinor'],
+        'planned_currency': value['plannedCurrency'],
         'id': value['id'],
         'revision': value['revision'],
         'title': value['title'],

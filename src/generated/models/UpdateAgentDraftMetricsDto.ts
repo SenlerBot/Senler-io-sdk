@@ -68,7 +68,7 @@ export function UpdateAgentDraftMetricsDtoFromJSONTyped(json: any, ignoreDiscrim
     }
     return {
 
-        'metricsModelId': json['metrics_model_id'] == null ? undefined : json['metrics_model_id'],
+        'metricsModelId': json['metrics_model_id'],
         'metricsCollectionEnabled': json['metrics_collection_enabled'] == null ? undefined : json['metrics_collection_enabled'],
         'useDefaultEventMetrics': json['use_default_event_metrics'] == null ? undefined : json['use_default_event_metrics'],
         'useDefaultDiscussionMetrics': json['use_default_discussion_metrics'] == null ? undefined : json['use_default_discussion_metrics'],

@@ -73,7 +73,7 @@ export function UpdateAppDocumentationTableDtoFromJSONTyped(json: any, ignoreDis
     }
     return {
 
-        'folderId': json['folder_id'] == null ? undefined : json['folder_id'],
+        'folderId': json['folder_id'],
         'name': json['name'] == null ? undefined : json['name'],
         'isActive': json['is_active'] == null ? undefined : json['is_active'],
         'locale': json['locale'] == null ? undefined : json['locale'],
