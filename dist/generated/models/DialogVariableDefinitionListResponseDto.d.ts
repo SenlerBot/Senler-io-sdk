@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,31 +11,31 @@
  */
 import type { DialogVariableDefinitionResponseDto } from './DialogVariableDefinitionResponseDto';
 /**
- * DialogVariableDefinitionListResponseDto.
+ * Поле DialogVariableDefinitionListResponseDto.
  * @export
  * @interface DialogVariableDefinitionListResponseDto
  */
 export interface DialogVariableDefinitionListResponseDto {
     /**
-     * .
+     * Список элементов ответа.
      * @type {Array<DialogVariableDefinitionResponseDto>}
      * @memberof DialogVariableDefinitionListResponseDto
      */
     items: Array<DialogVariableDefinitionResponseDto>;
     /**
-     * total.
+     * Поле total.
      * @type {number}
      * @memberof DialogVariableDefinitionListResponseDto
      */
     total: number;
     /**
-     * page.
+     * Поле page.
      * @type {number}
      * @memberof DialogVariableDefinitionListResponseDto
      */
     page: number;
     /**
-     * limit.
+     * Поле limit.
      * @type {number}
      * @memberof DialogVariableDefinitionListResponseDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,25 +22,25 @@ import {
 } from './AppAutomationEventRoutingDtoContactVariableValue';
 
 /**
- * AppAutomationEventRoutingDto.
+ * Поле AppAutomationEventRoutingDto.
  * @export
  * @interface AppAutomationEventRoutingDto
  */
 export interface AppAutomationEventRoutingDto {
     /**
-     * .
+     * Переменная диалога для точной маршрутизации события приложения.
      * @type {string}
      * @memberof AppAutomationEventRoutingDto
      */
     dialogVariableName: string;
     /**
-     * .
+     * Точное значение переменной диалога для маршрутизации события.
      * @type {string}
      * @memberof AppAutomationEventRoutingDto
      */
     dialogVariableValue: string;
     /**
-     * .
+     * Публичная переменная контакта для поиска диалога.
      * @type {string}
      * @memberof AppAutomationEventRoutingDto
      */
@@ -52,7 +52,7 @@ export interface AppAutomationEventRoutingDto {
      */
     contactVariableValue?: AppAutomationEventRoutingDtoContactVariableValue;
     /**
-     * , .
+     * Создать личный диалог для найденного доступного контакта, если активного нет.
      * @type {boolean}
      * @memberof AppAutomationEventRoutingDto
      */

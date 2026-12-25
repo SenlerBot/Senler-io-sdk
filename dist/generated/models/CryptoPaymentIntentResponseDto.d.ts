@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,193 +10,193 @@
  * Do not edit the class manually.
  */
 /**
- * CryptoPaymentIntentResponseDto.
+ * Поле CryptoPaymentIntentResponseDto.
  * @export
  * @interface CryptoPaymentIntentResponseDto
  */
 export interface CryptoPaymentIntentResponseDto {
     /**
-     * ID
+     * ID технической платёжной сессии
      * @type {string}
      * @memberof CryptoPaymentIntentResponseDto
      */
     intentId: string;
     /**
-     * ID Aibot
+     * ID обычного заказа Aibot
      * @type {string}
      * @memberof CryptoPaymentIntentResponseDto
      */
     orderId: string;
     /**
-     * ID -
+     * Отдельный целочисленный ID для смарт-контракта
      * @type {string}
      * @memberof CryptoPaymentIntentResponseDto
      */
     onchainPaymentId: string;
     /**
-     *
+     * Криптопровайдер
      * @type {string}
      * @memberof CryptoPaymentIntentResponseDto
      */
     provider: CryptoPaymentIntentResponseDtoProviderEnum;
     /**
-     *
+     * Семейство блокчейна
      * @type {string}
      * @memberof CryptoPaymentIntentResponseDto
      */
     chainFamily: CryptoPaymentIntentResponseDtoChainFamilyEnum;
     /**
-     *
+     * Стабильный ключ сети
      * @type {string}
      * @memberof CryptoPaymentIntentResponseDto
      */
     networkKey: string;
     /**
-     *
+     * Отображаемое название сети
      * @type {string}
      * @memberof CryptoPaymentIntentResponseDto
      */
     chainName: string;
     /**
-     *
+     * Тестовая сеть
      * @type {boolean}
      * @memberof CryptoPaymentIntentResponseDto
      */
     isTestnet: boolean;
     /**
-     *
+     * Тип актива
      * @type {string}
      * @memberof CryptoPaymentIntentResponseDto
      */
     assetType: CryptoPaymentIntentResponseDtoAssetTypeEnum;
     /**
-     *
+     * Тикер актива
      * @type {string}
      * @memberof CryptoPaymentIntentResponseDto
      */
     tokenSymbol: string;
     /**
-     * token-
+     * Адрес token-контракта
      * @type {string}
      * @memberof CryptoPaymentIntentResponseDto
      */
     tokenAddress: string | null;
     /**
-     * token atomic units
+     * Количество знаков token atomic units
      * @type {number}
      * @memberof CryptoPaymentIntentResponseDto
      */
     tokenDecimals: number;
     /**
-     * -
+     * Адрес кошелька-плательщика
      * @type {string}
      * @memberof CryptoPaymentIntentResponseDto
      */
     payerAddress: string | null;
     /**
-     * : vault
+     * Получатель: vault или уникальный депозитный адрес
      * @type {string}
      * @memberof CryptoPaymentIntentResponseDto
      */
     recipientAddress: string;
     /**
-     * TRON- hex-
+     * TRON-адрес получателя в hex-формате
      * @type {string}
      * @memberof CryptoPaymentIntentResponseDto
      */
     recipientAddressHex: string | null;
     /**
-     * bytes32
+     * Детерминированная ссылка на платёж bytes32
      * @type {string}
      * @memberof CryptoPaymentIntentResponseDto
      */
     paymentRef: string;
     /**
-     * atomic units
+     * Точная сумма в atomic units
      * @type {string}
      * @memberof CryptoPaymentIntentResponseDto
      */
     amountUnits: string;
     /**
-     *
+     * Сумма в отображаемых единицах актива
      * @type {string}
      * @memberof CryptoPaymentIntentResponseDto
      */
     amountDecimal: string;
     /**
-     * Fiat- , (/); : 1.25 = 125
+     * Fiat-сумма заказа в минимальных единицах, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof CryptoPaymentIntentResponseDto
      */
     fiatAmount: number;
     /**
-     * Fiat-
+     * Fiat-валюта заказа
      * @type {string}
      * @memberof CryptoPaymentIntentResponseDto
      */
     fiatCurrency: CryptoPaymentIntentResponseDtoFiatCurrencyEnum;
     /**
-     * USD
+     * Зафиксированный курс актива к USD
      * @type {string}
      * @memberof CryptoPaymentIntentResponseDto
      */
     exchangeRate: string;
     /**
-     *
+     * Источник курса
      * @type {string}
      * @memberof CryptoPaymentIntentResponseDto
      */
     rateSource: string;
     /**
-     *
+     * Время получения курса
      * @type {Date}
      * @memberof CryptoPaymentIntentResponseDto
      */
     rateFetchedAt: Date;
     /**
-     * intent
+     * Время истечения intent
      * @type {Date}
      * @memberof CryptoPaymentIntentResponseDto
      */
     expiresAt: Date;
     /**
-     * Unix- intent
+     * Unix-время истечения intent
      * @type {number}
      * @memberof CryptoPaymentIntentResponseDto
      */
     expiresAtUnix: number;
     /**
-     * EVM
+     * Числовой идентификатор сети EVM
      * @type {number}
      * @memberof CryptoPaymentIntentResponseDto
      */
     chainId: number | null;
     /**
-     * EVM/TON PaymentVault
+     * Адрес EVM/TON PaymentVault
      * @type {string}
      * @memberof CryptoPaymentIntentResponseDto
      */
     contractAddress: string | null;
     /**
-     * EIP-712 EVM PaymentVault
+     * Подпись EIP-712 для EVM PaymentVault
      * @type {string}
      * @memberof CryptoPaymentIntentResponseDto
      */
     signature: string | null;
     /**
-     * payload BOC TON PaymentVault
+     * Подписанный payload BOC для TON PaymentVault
      * @type {string}
      * @memberof CryptoPaymentIntentResponseDto
      */
     payloadBoc: string | null;
     /**
-     * Unix- TonConnect
+     * Unix-время окончания действия запроса TonConnect
      * @type {number}
      * @memberof CryptoPaymentIntentResponseDto
      */
     validUntil: number | null;
     /**
-     *
+     * Текущий пользовательский статус платежа
      * @type {string}
      * @memberof CryptoPaymentIntentResponseDto
      */

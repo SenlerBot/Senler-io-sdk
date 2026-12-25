@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,37 +10,37 @@
  * Do not edit the class manually.
  */
 /**
- * EventStatusDeliveryDto.
+ * Поле EventStatusDeliveryDto.
  * @export
  * @interface EventStatusDeliveryDto
  */
 export interface EventStatusDeliveryDto {
     /**
-     *
+     * Сообщение доставлено
      * @type {boolean}
      * @memberof EventStatusDeliveryDto
      */
     isDelivered?: boolean;
     /**
-     *
+     * Когда доставлено
      * @type {Date}
      * @memberof EventStatusDeliveryDto
      */
     deliveredAt?: Date;
     /**
-     *
+     * Доставка завершилась ошибкой
      * @type {boolean}
      * @memberof EventStatusDeliveryDto
      */
     failed?: boolean;
     /**
-     *
+     * Когда зафиксирована ошибка доставки
      * @type {Date}
      * @memberof EventStatusDeliveryDto
      */
     failedAt?: Date;
     /**
-     *
+     * Причина ошибки доставки
      * @type {string}
      * @memberof EventStatusDeliveryDto
      */

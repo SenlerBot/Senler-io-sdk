@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,31 +11,31 @@
  */
 import type { InstallationTemplateResourceDto } from './InstallationTemplateResourceDto';
 /**
- * InstallationTemplateDto.
+ * Поле InstallationTemplateDto.
  * @export
  * @interface InstallationTemplateDto
  */
 export interface InstallationTemplateDto {
     /**
-     *
+     * Состояние фонового копирования
      * @type {string}
      * @memberof InstallationTemplateDto
      */
     status: InstallationTemplateDtoStatusEnum;
     /**
-     *
+     * Обработано ресурсов
      * @type {number}
      * @memberof InstallationTemplateDto
      */
     processed: number;
     /**
-     *
+     * Всего операций импорта
      * @type {number}
      * @memberof InstallationTemplateDto
      */
     total: number;
     /**
-     *
+     * Состав шаблона и доступные копии
      * @type {Array<InstallationTemplateResourceDto>}
      * @memberof InstallationTemplateDto
      */

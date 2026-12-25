@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,25 +11,25 @@
  */
 import type { LandingAppBindingDto } from './LandingAppBindingDto';
 /**
- * LandingAppActionDto.
+ * Поле LandingAppActionDto.
  * @export
  * @interface LandingAppActionDto
  */
 export interface LandingAppActionDto {
     /**
-     *
+     * Вызвать разрешённое действие плагина от имени посетителя
      * @type {string}
      * @memberof LandingAppActionDto
      */
     type: LandingAppActionDtoTypeEnum;
     /**
-     *
+     * Подключение и настройки действия
      * @type {LandingAppBindingDto}
      * @memberof LandingAppActionDto
      */
     app: LandingAppBindingDto;
     /**
-     * ID
+     * Стабильный ID действия
      * @type {string}
      * @memberof LandingAppActionDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * UpdateOtherLandingBlockDto.
+ * Поле UpdateOtherLandingBlockDto.
  * @export
  * @interface UpdateOtherLandingBlockDto
  */
 export interface UpdateOtherLandingBlockDto {
     /**
-     * revision . 409 .
+     * Текущая revision блока из последнего чтения или ответа записи. При конфликте 409 перечитайте блок перед повтором.
      * @type {number}
      * @memberof UpdateOtherLandingBlockDto
      */
     expectedRevision: number;
     /**
-     *
+     * Показывать блок на странице
      * @type {boolean}
      * @memberof UpdateOtherLandingBlockDto
      */
     isVisible: boolean;
     /**
-     * . {}; .
+     * Разделитель. Содержимое — пустой объект {}; дополнительные поля не допускаются.
      * @type {object}
      * @memberof UpdateOtherLandingBlockDto
      */

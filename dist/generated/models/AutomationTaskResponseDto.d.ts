@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,139 +12,139 @@
 import type { AutomationHttpResultSummaryDto } from './AutomationHttpResultSummaryDto';
 import type { AutomationTaskIncidentDto } from './AutomationTaskIncidentDto';
 /**
- * AutomationTaskResponseDto.
+ * Поле AutomationTaskResponseDto.
  * @export
  * @interface AutomationTaskResponseDto
  */
 export interface AutomationTaskResponseDto {
     /**
-     * , .
+     * Предупреждения о необязательных возможностях шага, недоступных в диалоге.
      * @type {Array<string>}
      * @memberof AutomationTaskResponseDto
      */
     warnings?: Array<string>;
     /**
-     *
+     * Причина остановки шага и сведения для восстановления
      * @type {AutomationTaskIncidentDto}
      * @memberof AutomationTaskResponseDto
      */
     incident?: AutomationTaskIncidentDto;
     /**
-     * HTTP- , .
+     * HTTP-результат шага без тела ответа, заголовков и ключей.
      * @type {AutomationHttpResultSummaryDto}
      * @memberof AutomationTaskResponseDto
      */
     httpResult?: AutomationHttpResultSummaryDto;
     /**
-     * Mongo ID .
+     * Mongo ID задачи.
      * @type {string}
      * @memberof AutomationTaskResponseDto
      */
     id: string;
     /**
-     * logical node ID.
+     * Стабильный logical node ID.
      * @type {string}
      * @memberof AutomationTaskResponseDto
      */
     nodeId: string;
     /**
-     * , .
+     * Текущее название шага либо неизменяемый снимок названия, если шаг уже удалён.
      * @type {string}
      * @memberof AutomationTaskResponseDto
      */
     nodeName: string | null;
     /**
-     * , .
+     * Название при выполнении, если с тех пор шаг переименовали.
      * @type {string}
      * @memberof AutomationTaskResponseDto
      */
     nameAtExecution?: string;
     /**
-     * ID .
+     * Шага с этим ID больше нет в текущей схеме.
      * @type {boolean}
      * @memberof AutomationTaskResponseDto
      */
     nodeRemoved?: boolean;
     /**
-     * .
+     * Тип шага в исполнявшейся версии.
      * @type {string}
      * @memberof AutomationTaskResponseDto
      */
     nodeType?: AutomationTaskResponseDtoNodeTypeEnum;
     /**
-     * , claim .
+     * Версия плана, по которой claim разрешил узел.
      * @type {string}
      * @memberof AutomationTaskResponseDto
      */
     versionId: string;
     /**
-     * Durable- .
+     * Durable-состояние задачи.
      * @type {string}
      * @memberof AutomationTaskResponseDto
      */
     status: AutomationTaskResponseDtoStatusEnum;
     /**
-     * . null , .
+     * Причина ожидания задачи. null означает, что задача сейчас не ожидает внешнего события или таймера.
      * @type {string}
      * @memberof AutomationTaskResponseDto
      */
     waitKind: AutomationTaskResponseDtoWaitKindEnum | null;
     /**
-     * attempt.
+     * Поле attempt.
      * @type {number}
      * @memberof AutomationTaskResponseDto
      */
     attempt: number;
     /**
-     * max attempts.
+     * Поле max attempts.
      * @type {number}
      * @memberof AutomationTaskResponseDto
      */
     maxAttempts: number;
     /**
-     * available at.
+     * Поле available at.
      * @type {Date}
      * @memberof AutomationTaskResponseDto
      */
     availableAt: Date;
     /**
-     * error message.
+     * Поле error message.
      * @type {string}
      * @memberof AutomationTaskResponseDto
      */
     errorMessage?: string | null;
     /**
-     * . , URL .
+     * Исходное сообщение об ошибке для окна подробностей. Секреты, URL запросов и внутренние стеки скрыты.
      * @type {string}
      * @memberof AutomationTaskResponseDto
      */
     errorDetails?: string;
     /**
-     * created at.
+     * Поле created at.
      * @type {Date}
      * @memberof AutomationTaskResponseDto
      */
     createdAt: Date;
     /**
-     * updated at.
+     * Поле updated at.
      * @type {Date}
      * @memberof AutomationTaskResponseDto
      */
     updatedAt: Date;
     /**
-     * processing started at.
+     * Поле processing started at.
      * @type {Date}
      * @memberof AutomationTaskResponseDto
      */
     processingStartedAt: Date | null;
     /**
-     * processing finished at.
+     * Поле processing finished at.
      * @type {Date}
      * @memberof AutomationTaskResponseDto
      */
     processingFinishedAt: Date | null;
     /**
-     * completed at.
+     * Поле completed at.
      * @type {Date}
      * @memberof AutomationTaskResponseDto
      */

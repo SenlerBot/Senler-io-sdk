@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,43 +14,43 @@
 
 import { mapValues } from '../runtime';
 /**
- * SupportOperatorGroupDto.
+ * Поле SupportOperatorGroupDto.
  * @export
  * @interface SupportOperatorGroupDto
  */
 export interface SupportOperatorGroupDto {
     /**
-     * ID
+     * ID группы операторов
      * @type {string}
      * @memberof SupportOperatorGroupDto
      */
     id: string;
     /**
-     *
+     * Название группы
      * @type {string}
      * @memberof SupportOperatorGroupDto
      */
     name: string;
     /**
-     *
+     * Группа доступна для новых назначений
      * @type {boolean}
      * @memberof SupportOperatorGroupDto
      */
     isActive: boolean;
     /**
-     * ID
+     * ID участников этой группы
      * @type {Array<string>}
      * @memberof SupportOperatorGroupDto
      */
     memberIds: Array<string>;
     /**
-     *
+     * Для автоназначения оператор должен начать смену
      * @type {boolean}
      * @memberof SupportOperatorGroupDto
      */
     requireShiftCheckIn: boolean;
     /**
-     *
+     * Автоназначение доступно только в назначенное по графику время
      * @type {boolean}
      * @memberof SupportOperatorGroupDto
      */

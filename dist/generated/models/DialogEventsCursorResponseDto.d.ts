@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -13,79 +13,79 @@ import type { DialogActivityGroupDto } from './DialogActivityGroupDto';
 import type { DialogChatEventDto } from './DialogChatEventDto';
 import type { DialogChannelInfoDto } from './DialogChannelInfoDto';
 /**
- * DialogEventsCursorResponseDto.
+ * Поле DialogEventsCursorResponseDto.
  * @export
  * @interface DialogEventsCursorResponseDto
  */
 export interface DialogEventsCursorResponseDto {
     /**
-     *
+     * Список событий диалога
      * @type {Array<DialogChatEventDto>}
      * @memberof DialogEventsCursorResponseDto
      */
     items: Array<DialogChatEventDto>;
     /**
-     * compact_history. event_ids activity_ids 20.
+     * Сводки действий между событиями при compact_history. Для раскрытия передайте event_ids группы в activity_ids порциями до 20.
      * @type {Array<DialogActivityGroupDto>}
      * @memberof DialogEventsCursorResponseDto
      */
     activityGroups?: Array<DialogActivityGroupDto>;
     /**
-     * (null ). sender.type=channel
+     * Информация о канале диалога (null если диалог без канала). Используй для отображения sender.type=channel
      * @type {DialogChannelInfoDto}
      * @memberof DialogEventsCursorResponseDto
      */
     channel: DialogChannelInfoDto | null;
     /**
-     * (cursor = )
+     * Тип пагинации (cursor = бесконечный скролл)
      * @type {string}
      * @memberof DialogEventsCursorResponseDto
      */
     paginationType: DialogEventsCursorResponseDtoPaginationTypeEnum;
     /**
-     *
+     * Есть ли ещё старые события для загрузки
      * @type {boolean}
      * @memberof DialogEventsCursorResponseDto
      */
     hasMore: boolean;
     /**
-     * . before
+     * Курсор для загрузки следующей порции старых событий. Передай в параметр before
      * @type {string}
      * @memberof DialogEventsCursorResponseDto
      */
     nextCursor?: string;
     /**
-     * . after
+     * Курсор для загрузки следующей порции новых событий. Передай в параметр after
      * @type {string}
      * @memberof DialogEventsCursorResponseDto
      */
     prevCursor?: string;
     /**
-     * anchor items jump-around
+     * Индекс anchor события в items для jump-around ответа
      * @type {number}
      * @memberof DialogEventsCursorResponseDto
      */
     anchorIndex?: number;
     /**
-     * jump-around
+     * Есть ли более старые события до текущего jump-around окна
      * @type {boolean}
      * @memberof DialogEventsCursorResponseDto
      */
     hasMoreBefore?: boolean;
     /**
-     * jump-around
+     * Есть ли более новые события после текущего jump-around окна
      * @type {boolean}
      * @memberof DialogEventsCursorResponseDto
      */
     hasMoreAfter?: boolean;
     /**
-     * ( )
+     * Поисковый запрос (если использовался)
      * @type {string}
      * @memberof DialogEventsCursorResponseDto
      */
     query?: string;
     /**
-     * ()
+     * Время выполнения запроса (мс)
      * @type {number}
      * @memberof DialogEventsCursorResponseDto
      */

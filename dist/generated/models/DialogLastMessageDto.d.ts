@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -13,55 +13,55 @@ import type { DialogMessageAttachmentDto } from './DialogMessageAttachmentDto';
 import type { EventMessageForwardingDto } from './EventMessageForwardingDto';
 import type { EventSenderDto } from './EventSenderDto';
 /**
- * DialogLastMessageDto.
+ * Поле DialogLastMessageDto.
  * @export
  * @interface DialogLastMessageDto
  */
 export interface DialogLastMessageDto {
     /**
-     * ( )
+     * Содержимое последнего сообщения (только текст)
      * @type {string}
      * @memberof DialogLastMessageDto
      */
     content: string;
     /**
-     *
+     * Состояние отправки исходящего сообщения в канал
      * @type {string}
      * @memberof DialogLastMessageDto
      */
     sendState?: DialogLastMessageDtoSendStateEnum;
     /**
-     * . id/type , profile .
+     * Отправитель превью сообщения. id/type совпадают с исходной ссылкой отправителя, profile добавляется при чтении.
      * @type {EventSenderDto}
      * @memberof DialogLastMessageDto
      */
     sender?: EventSenderDto;
     /**
-     * ID ,
+     * ID контакта, если сообщение связано с конкретным контактом
      * @type {string}
      * @memberof DialogLastMessageDto
      */
     contactId?: string;
     /**
-     *
+     * Временная метка сообщения
      * @type {Date}
      * @memberof DialogLastMessageDto
      */
     timestamp: Date;
     /**
-     *
+     * Канонический тип события
      * @type {string}
      * @memberof DialogLastMessageDto
      */
     actionType?: DialogLastMessageDtoActionTypeEnum;
     /**
-     * ( )
+     * Информация о вложениях (массив с типом и количеством)
      * @type {Array<DialogMessageAttachmentDto>}
      * @memberof DialogLastMessageDto
      */
     attachments?: Array<DialogMessageAttachmentDto>;
     /**
-     *
+     * Информация о пересланных сообщениях в превью
      * @type {EventMessageForwardingDto}
      * @memberof DialogLastMessageDto
      */

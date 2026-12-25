@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,43 +10,43 @@
  * Do not edit the class manually.
  */
 /**
- * UpdateAppToolsSettingsDto.
+ * Поле UpdateAppToolsSettingsDto.
  * @export
  * @interface UpdateAppToolsSettingsDto
  */
 export interface UpdateAppToolsSettingsDto {
     /**
-     *
+     * Доступны ли инструменты пользователям приложения
      * @type {boolean}
      * @memberof UpdateAppToolsSettingsDto
      */
     enabled: boolean;
     /**
-     * MCP-
+     * Источник MCP-инструментов приложения
      * @type {string}
      * @memberof UpdateAppToolsSettingsDto
      */
     mode: UpdateAppToolsSettingsDtoModeEnum;
     /**
-     * URL MCP-
+     * URL внешнего MCP-сервера
      * @type {string}
      * @memberof UpdateAppToolsSettingsDto
      */
     mcpServerUrl?: string;
     /**
-     * HTTP- MCP-
+     * Имя HTTP-заголовка авторизации внешнего MCP-сервера
      * @type {string}
      * @memberof UpdateAppToolsSettingsDto
      */
     mcpAuthHeaderName?: string;
     /**
-     * . API.
+     * Новое значение заголовка авторизации. Не возвращается API.
      * @type {string}
      * @memberof UpdateAppToolsSettingsDto
      */
     mcpAuthHeaderValue?: string;
     /**
-     *
+     * Удалить сохранённый заголовок авторизации
      * @type {boolean}
      * @memberof UpdateAppToolsSettingsDto
      */

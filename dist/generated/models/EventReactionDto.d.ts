@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,79 +11,79 @@
  */
 import type { EventReactionAssetDto } from './EventReactionAssetDto';
 /**
- * EventReactionDto.
+ * Поле EventReactionDto.
  * @export
  * @interface EventReactionDto
  */
 export interface EventReactionDto {
     /**
-     * ID ,
+     * ID события сообщения, к которому относится реакция
      * @type {string}
      * @memberof EventReactionDto
      */
     messageEventId?: string;
     /**
-     * Emoji
+     * Emoji реакции
      * @type {string}
      * @memberof EventReactionDto
      */
     emoji?: string;
     /**
-     *
+     * Тип реакции
      * @type {string}
      * @memberof EventReactionDto
      */
     type?: string;
     /**
-     * ID
+     * ID реакции
      * @type {string}
      * @memberof EventReactionDto
      */
     id?: string;
     /**
-     * Asset
+     * Asset реакции платформы
      * @type {EventReactionAssetDto}
      * @memberof EventReactionDto
      */
     asset?: EventReactionAssetDto;
     /**
-     * ID
+     * ID сообщения
      * @type {string}
      * @memberof EventReactionDto
      */
     messageId?: string;
     /**
-     * ID
+     * ID сообщения беседы
      * @type {string}
      * @memberof EventReactionDto
      */
     conversationMessageId?: string;
     /**
-     * ID ,
+     * ID пользователя, поставившего реакцию
      * @type {string}
      * @memberof EventReactionDto
      */
     likerId?: string;
     /**
-     *
+     * Тип целевого объекта
      * @type {string}
      * @memberof EventReactionDto
      */
     objectType?: string;
     /**
-     * Owner id
+     * Owner id целевого объекта
      * @type {number}
      * @memberof EventReactionDto
      */
     objectOwnerId?: number;
     /**
-     * ID
+     * ID целевого объекта
      * @type {number}
      * @memberof EventReactionDto
      */
     objectId?: number;
     /**
-     * ID
+     * ID ответа в теме
      * @type {number}
      * @memberof EventReactionDto
      */

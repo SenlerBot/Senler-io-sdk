@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,43 +14,43 @@
 
 import { mapValues } from '../runtime';
 /**
- * TokenRequestDto.
+ * Поле TokenRequestDto.
  * @export
  * @interface TokenRequestDto
  */
 export interface TokenRequestDto {
     /**
-     * OAuth-
+     * Тип OAuth-запроса на выдачу токена
      * @type {string}
      * @memberof TokenRequestDto
      */
     grantType: TokenRequestDtoGrantTypeEnum;
     /**
-     * ID OAuth- authorization_code refresh_token. HTTP Basic.
+     * Обязательный ID OAuth-клиента для authorization_code и refresh_token. Не нужен в теле при авторизации клиента через HTTP Basic.
      * @type {string}
      * @memberof TokenRequestDto
      */
     clientId?: string;
     /**
-     * confidential OAuth- authorization_code refresh_token. HTTP Basic.
+     * Обязательный секрет confidential OAuth-клиента для authorization_code и refresh_token. Не нужен в теле при авторизации клиента через HTTP Basic.
      * @type {string}
      * @memberof TokenRequestDto
      */
     clientSecret?: string;
     /**
-     * grant_type=refresh_token
+     * Обязателен при grant_type=refresh_token
      * @type {string}
      * @memberof TokenRequestDto
      */
     refreshToken?: string;
     /**
-     * grant_type=authorization_code
+     * Обязателен при grant_type=authorization_code
      * @type {string}
      * @memberof TokenRequestDto
      */
     code?: string;
     /**
-     * URL grant_type=authorization_code. redirect_uri.
+     * URL возврата при grant_type=authorization_code. Обязателен и должен совпадать с исходным redirect_uri.
      * @type {string}
      * @memberof TokenRequestDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,31 +10,31 @@
  * Do not edit the class manually.
  */
 /**
- * DialogSearchTopMatchDto.
+ * Поле DialogSearchTopMatchDto.
  * @export
  * @interface DialogSearchTopMatchDto
  */
 export interface DialogSearchTopMatchDto {
     /**
-     * ID
+     * ID события с найденным совпадением
      * @type {string}
      * @memberof DialogSearchTopMatchDto
      */
     eventId?: string;
     /**
-     * (HTML)
+     * Контент с подсветкой (HTML)
      * @type {string}
      * @memberof DialogSearchTopMatchDto
      */
     content: string;
     /**
-     *
+     * Время события
      * @type {Date}
      * @memberof DialogSearchTopMatchDto
      */
     timestamp: Date;
     /**
-     *
+     * Тип отправителя
      * @type {string}
      * @memberof DialogSearchTopMatchDto
      */

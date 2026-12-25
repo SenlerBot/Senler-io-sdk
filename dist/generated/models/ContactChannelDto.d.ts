@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,43 +11,43 @@
  */
 import type { ContactLinkProfileDto } from './ContactLinkProfileDto';
 /**
- * ContactChannelDto.
+ * Поле ContactChannelDto.
  * @export
  * @interface ContactChannelDto
  */
 export interface ContactChannelDto {
     /**
-     * view=full
+     * Канальный профиль для view=full
      * @type {ContactLinkProfileDto}
      * @memberof ContactChannelDto
      */
     profile?: ContactLinkProfileDto;
     /**
-     * ID
+     * ID канала
      * @type {string}
      * @memberof ContactChannelDto
      */
     channelId: string;
     /**
-     *
+     * Тип канала
      * @type {string}
      * @memberof ContactChannelDto
      */
     channelType: ContactChannelDtoChannelTypeEnum;
     /**
-     *
+     * Имя из выбранного канала
      * @type {string}
      * @memberof ContactChannelDto
      */
     displayName: string;
     /**
-     *
+     * Подписка в этом канале
      * @type {boolean}
      * @memberof ContactChannelDto
      */
     isSubscribed: boolean | null;
     /**
-     *
+     * Доступна ли отправка через эту связь с учётом состояния адресата
      * @type {boolean}
      * @memberof ContactChannelDto
      */

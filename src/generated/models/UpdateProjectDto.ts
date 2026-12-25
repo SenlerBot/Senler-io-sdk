@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,85 +29,85 @@ import {
 } from './ProjectAttachmentUploadLimitsByChannelDto';
 
 /**
- * UpdateProjectDto.
+ * Поле UpdateProjectDto.
  * @export
  * @interface UpdateProjectDto
  */
 export interface UpdateProjectDto {
     /**
-     * IANA;
+     * Единый часовой пояс проекта IANA; не переносит существующие записи и смены
      * @type {string}
      * @memberof UpdateProjectDto
      */
     timezone?: string;
     /**
-     *
+     * Название проекта
      * @type {string}
      * @memberof UpdateProjectDto
      */
     name?: string;
     /**
-     *
+     * Описание проекта
      * @type {string}
      * @memberof UpdateProjectDto
      */
     description?: string;
     /**
-     * URL
+     * URL аватарки проекта
      * @type {string}
      * @memberof UpdateProjectDto
      */
     avatarUrl?: string;
     /**
-     *
+     * Источник создания
      * @type {string}
      * @memberof UpdateProjectDto
      */
     source?: UpdateProjectDtoSourceEnum;
     /**
-     * ID Senler
+     * ID канала Senler
      * @type {number}
      * @memberof UpdateProjectDto
      */
     senlerChannelId?: number;
     /**
-     * (UUID)
+     * Основной канал проекта (UUID)
      * @type {string}
      * @memberof UpdateProjectDto
      */
     primaryChannelId?: string;
     /**
-     * UUID
+     * UUID владельца проекта
      * @type {string}
      * @memberof UpdateProjectDto
      */
     ownerUserId?: string;
     /**
-     * ( summary)
+     * Язык проекта по умолчанию (влияет на генерацию summary)
      * @type {string}
      * @memberof UpdateProjectDto
      */
     defaultLanguage?: UpdateProjectDtoDefaultLanguageEnum;
     /**
-     *
+     * Активен ли проект
      * @type {boolean}
      * @memberof UpdateProjectDto
      */
     isActive?: boolean;
     /**
-     *
+     * Глобальный лимит загрузки вложений проекта в мегабайтах
      * @type {number}
      * @memberof UpdateProjectDto
      */
     attachmentUploadLimitMb?: number;
     /**
-     *
+     * Переопределения лимита загрузки вложений по типам каналов в мегабайтах
      * @type {ProjectAttachmentUploadLimitsByChannelDto}
      * @memberof UpdateProjectDto
      */
     attachmentUploadLimitsByChannelMb?: ProjectAttachmentUploadLimitsByChannelDto;
     /**
-     *
+     * Метаданные проекта
      * @type {ProjectMetaDto}
      * @memberof UpdateProjectDto
      */

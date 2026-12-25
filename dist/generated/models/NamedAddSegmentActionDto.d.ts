@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,49 +10,49 @@
  * Do not edit the class manually.
  */
 /**
- * NamedAddSegmentActionDto.
+ * Поле NamedAddSegmentActionDto.
  * @export
  * @interface NamedAddSegmentActionDto
  */
 export interface NamedAddSegmentActionDto {
     /**
-     *
+     * Назначить агентов сегмента в последний по активности незархивированный диалог
      * @type {boolean}
      * @memberof NamedAddSegmentActionDto
      */
     assignSegmentAgents?: boolean;
     /**
-     *
+     * Запустить назначенных агентов сегмента в целевом диалоге
      * @type {boolean}
      * @memberof NamedAddSegmentActionDto
      */
     invokeSegmentAgents?: boolean;
     /**
-     * ,
+     * Запустить также агентов сегмента, уже назначенных целевому диалогу
      * @type {boolean}
      * @memberof NamedAddSegmentActionDto
      */
     invokeAlreadyAssignedSegmentAgents?: boolean;
     /**
-     *
+     * Запустить автоматизации входа в сегмент в последнем незархивированном диалоге
      * @type {boolean}
      * @memberof NamedAddSegmentActionDto
      */
     startSegmentAutomations?: boolean;
     /**
-     * , . .
+     * Разрешить ещё один запуск автоматизаций входа в сегмент для контакта, который уже состоит в них или ожидает запуска. Участие сохраняется и после завершения процесса.
      * @type {boolean}
      * @memberof NamedAddSegmentActionDto
      */
     repeatActiveSegmentAutomations?: boolean;
     /**
-     * : add-to-segment.
+     * Допустимые значения: add-to-segment.
      * @type {string}
      * @memberof NamedAddSegmentActionDto
      */
     type: NamedAddSegmentActionDtoTypeEnum;
     /**
-     * ID .
+     * ID сегмента.
      * @type {string}
      * @memberof NamedAddSegmentActionDto
      */

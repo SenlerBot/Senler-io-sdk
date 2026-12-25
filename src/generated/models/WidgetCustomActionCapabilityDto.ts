@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,43 +14,43 @@
 
 import { mapValues } from '../runtime';
 /**
- * WidgetCustomActionCapabilityDto.
+ * Поле WidgetCustomActionCapabilityDto.
  * @export
  * @interface WidgetCustomActionCapabilityDto
  */
 export interface WidgetCustomActionCapabilityDto {
     /**
-     * custom action, host- .
+     * Стабильное имя custom action, которое host-сайт объявил для виджета.
      * @type {string}
      * @memberof WidgetCustomActionCapabilityDto
      */
     name: string;
     /**
-     * AI-.
+     * Короткое человекочитаемое название действия для AI-агента.
      * @type {string}
      * @memberof WidgetCustomActionCapabilityDto
      */
     title?: string;
     /**
-     * , custom action.
+     * Описание, когда использовать custom action.
      * @type {string}
      * @memberof WidgetCustomActionCapabilityDto
      */
     description?: string;
     /**
-     * AI- handler JSON-. false: .
+     * Разрешает AI-агенту вызвать handler как инструмент и получить его JSON-результат. По умолчанию false: действие доступно как кнопка.
      * @type {boolean}
      * @memberof WidgetCustomActionCapabilityDto
      */
     returnsResult?: boolean;
     /**
-     * ID handler . SDK ; returns_result=true.
+     * ID экземпляра handler на странице. SDK задаёт его автоматически; обязателен для returns_result=true.
      * @type {string}
      * @memberof WidgetCustomActionCapabilityDto
      */
     executionContextId?: string;
     /**
-     * JSON Schema payload, action.payload. object payload; scalar/array/object . ; host-. .
+     * Поддерживаемый JSON Schema payload, которому должен соответствовать action.payload. Корневая схема должна описывать object payload; вложенные свойства могут использовать поддерживаемые scalar/array/object типы. Сервер проверяет техническую форму и базовые ограничения; смысловые правила остаются на стороне host-сайта. Сериализованный размер схемы ограничен.
      * @type {{ [key: string]: any; }}
      * @memberof WidgetCustomActionCapabilityDto
      */

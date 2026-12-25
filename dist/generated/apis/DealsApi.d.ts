@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -154,193 +154,193 @@ export interface UpdateDealsRequest {
  */
 export declare class DealsApi extends runtime.BaseAPI {
     /**
-     * . .
-     *
+     * Операция в пределах выбранного проекта. Для повторной отправки команды используйте исходный ключ.
+     * Создать воронку сделок
      */
     dealFunnelsRaw(requestParameters: DealFunnelsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DealFunnelDto>>;
     /**
-     * . .
-     *
+     * Операция в пределах выбранного проекта. Для повторной отправки команды используйте исходный ключ.
+     * Создать воронку сделок
      */
     dealFunnels(requestParameters: DealFunnelsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DealFunnelDto>;
     /**
-     * . .
-     *
+     * Операция в пределах выбранного проекта. Для повторной отправки команды используйте исходный ключ.
+     * Сохранить личное представление
      */
     dealSavedViewsRaw(requestParameters: DealSavedViewsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DealSavedViewDto>>;
     /**
-     * . .
-     *
+     * Операция в пределах выбранного проекта. Для повторной отправки команды используйте исходный ключ.
+     * Сохранить личное представление
      */
     dealSavedViews(requestParameters: DealSavedViewsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DealSavedViewDto>;
     /**
-     * . .
-     *
+     * Операция в пределах выбранного проекта. Для повторной отправки команды используйте исходный ключ.
+     * Создать задачу менеджера
      */
     dealTasksRaw(requestParameters: DealTasksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DealDto>>;
     /**
-     * . .
-     *
+     * Операция в пределах выбранного проекта. Для повторной отправки команды используйте исходный ключ.
+     * Создать задачу менеджера
      */
     dealTasks(requestParameters: DealTasksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DealDto>;
     /**
-     * . .
-     *
+     * Операция в пределах выбранного проекта. Для повторной отправки команды используйте исходный ключ.
+     * Создать сделку
      */
     dealsRaw(requestParameters: DealsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DealDto>>;
     /**
-     * . .
-     *
+     * Операция в пределах выбранного проекта. Для повторной отправки команды используйте исходный ключ.
+     * Создать сделку
      */
     deals(requestParameters: DealsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DealDto>;
     /**
-     * . .
-     *
+     * Операция в пределах выбранного проекта. Для повторной отправки команды используйте исходный ключ.
+     * Изменить этап или ответственного у выбранных сделок
      */
     dealsBatchRaw(requestParameters: DealsBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DealsPageDto>>;
     /**
-     * . .
-     *
+     * Операция в пределах выбранного проекта. Для повторной отправки команды используйте исходный ключ.
+     * Изменить этап или ответственного у выбранных сделок
      */
     dealsBatch(requestParameters: DealsBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DealsPageDto>;
     /**
-     * . .
-     *
+     * Операция в пределах выбранного проекта. Для повторной отправки команды используйте исходный ключ.
+     * Добавить заметку
      */
     dealsNotesRaw(requestParameters: DealsNotesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DealDto>>;
     /**
-     * . .
-     *
+     * Операция в пределах выбранного проекта. Для повторной отправки команды используйте исходный ключ.
+     * Добавить заметку
      */
     dealsNotes(requestParameters: DealsNotesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DealDto>;
     /**
-     * . .
-     *
+     * Операция в пределах выбранного проекта. Для повторной отправки команды используйте исходный ключ.
+     * Повторить заказ
      */
     dealsRepeatRaw(requestParameters: DealsRepeatRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DealDto>>;
     /**
-     * . .
-     *
+     * Операция в пределах выбранного проекта. Для повторной отправки команды используйте исходный ключ.
+     * Повторить заказ
      */
     dealsRepeat(requestParameters: DealsRepeatRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DealDto>;
     /**
-     * . .
-     *
+     * Операция в пределах выбранного проекта. Для повторной отправки команды используйте исходный ключ.
+     * Удалить личное представление
      */
     deleteDealSavedViewsRaw(requestParameters: DeleteDealSavedViewsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeleteDealViewDto>>;
     /**
-     * . .
-     *
+     * Операция в пределах выбранного проекта. Для повторной отправки команды используйте исходный ключ.
+     * Удалить личное представление
      */
     deleteDealSavedViews(requestParameters: DeleteDealSavedViewsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeleteDealViewDto>;
     /**
-     * .
-     *
+     * Данные проекта с учётом доступных каналов и прав сотрудника.
+     * Воронки сделок и настройки сотрудника
      */
     getDealFunnelsRaw(requestParameters: GetDealFunnelsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DealFunnelsDto>>;
     /**
-     * .
-     *
+     * Данные проекта с учётом доступных каналов и прав сотрудника.
+     * Воронки сделок и настройки сотрудника
      */
     getDealFunnels(requestParameters: GetDealFunnelsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DealFunnelsDto>;
     /**
-     * .
-     *
+     * Данные проекта с учётом доступных каналов и прав сотрудника.
+     * Задачи менеджеров по сделкам
      */
     getDealTasksRaw(requestParameters: GetDealTasksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DealTasksPageDto>>;
     /**
-     * .
-     *
+     * Данные проекта с учётом доступных каналов и прав сотрудника.
+     * Задачи менеджеров по сделкам
      */
     getDealTasks(requestParameters: GetDealTasksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DealTasksPageDto>;
     /**
-     * .
-     *
+     * Данные проекта с учётом доступных каналов и прав сотрудника.
+     * Список и доска сделок
      */
     getDealsRaw(requestParameters: GetDealsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DealsPageDto>>;
     /**
-     * .
-     *
+     * Данные проекта с учётом доступных каналов и прав сотрудника.
+     * Список и доска сделок
      */
     getDeals(requestParameters: GetDealsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DealsPageDto>;
     /**
-     * .
-     *
+     * Данные проекта с учётом доступных каналов и прав сотрудника.
+     * Карточка сделки
      */
     getDeals2Raw(requestParameters: GetDeals2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DealDto>>;
     /**
-     * .
-     *
+     * Данные проекта с учётом доступных каналов и прав сотрудника.
+     * Карточка сделки
      */
     getDeals2(requestParameters: GetDeals2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DealDto>;
     /**
-     * .
-     *
+     * Данные проекта с учётом доступных каналов и прав сотрудника.
+     * Поиск и сегменты контактов по сделкам
      */
     getDealsContactsRaw(requestParameters: GetDealsContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DealContactsPageDto>>;
     /**
-     * .
-     *
+     * Данные проекта с учётом доступных каналов и прав сотрудника.
+     * Поиск и сегменты контактов по сделкам
      */
     getDealsContacts(requestParameters: GetDealsContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DealContactsPageDto>;
     /**
-     * .
-     *
+     * Данные проекта с учётом доступных каналов и прав сотрудника.
+     * История изменений сделки
      */
     getDealsHistoryRaw(requestParameters: GetDealsHistoryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DealHistoryPageDto>>;
     /**
-     * .
-     *
+     * Данные проекта с учётом доступных каналов и прав сотрудника.
+     * История изменений сделки
      */
     getDealsHistory(requestParameters: GetDealsHistoryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DealHistoryPageDto>;
     /**
-     * .
-     * ,
+     * Данные проекта с учётом доступных каналов и прав сотрудника.
+     * Поступления, возвраты и исправления
      */
     getDealsPaymentsRaw(requestParameters: GetDealsPaymentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DealPaymentsPageDto>>;
     /**
-     * .
-     * ,
+     * Данные проекта с учётом доступных каналов и прав сотрудника.
+     * Поступления, возвраты и исправления
      */
     getDealsPayments(requestParameters: GetDealsPaymentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DealPaymentsPageDto>;
     /**
-     * .
-     * ,
+     * Данные проекта с учётом доступных каналов и прав сотрудника.
+     * Показатели сделок по этапам, результатам и ответственным
      */
     getDealsStatisticsRaw(requestParameters: GetDealsStatisticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DealStatisticsPageDto>>;
     /**
-     * .
-     * ,
+     * Данные проекта с учётом доступных каналов и прав сотрудника.
+     * Показатели сделок по этапам, результатам и ответственным
      */
     getDealsStatistics(requestParameters: GetDealsStatisticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DealStatisticsPageDto>;
     /**
-     * . .
-     *
+     * Операция в пределах выбранного проекта. Для повторной отправки команды используйте исходный ключ.
+     * Настроить воронку сделок
      */
     updateDealFunnelsRaw(requestParameters: UpdateDealFunnelsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DealFunnelDto>>;
     /**
-     * . .
-     *
+     * Операция в пределах выбранного проекта. Для повторной отправки команды используйте исходный ключ.
+     * Настроить воронку сделок
      */
     updateDealFunnels(requestParameters: UpdateDealFunnelsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DealFunnelDto>;
     /**
-     * . .
-     *
+     * Операция в пределах выбранного проекта. Для повторной отправки команды используйте исходный ключ.
+     * Изменить задачу менеджера
      */
     updateDealTasksRaw(requestParameters: UpdateDealTasksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DealDto>>;
     /**
-     * . .
-     *
+     * Операция в пределах выбранного проекта. Для повторной отправки команды используйте исходный ключ.
+     * Изменить задачу менеджера
      */
     updateDealTasks(requestParameters: UpdateDealTasksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DealDto>;
     /**
-     * . .
-     *
+     * Операция в пределах выбранного проекта. Для повторной отправки команды используйте исходный ключ.
+     * Изменить сделку или этап
      */
     updateDealsRaw(requestParameters: UpdateDealsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DealDto>>;
     /**
-     * . .
-     *
+     * Операция в пределах выбранного проекта. Для повторной отправки команды используйте исходный ключ.
+     * Изменить сделку или этап
      */
     updateDeals(requestParameters: UpdateDealsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DealDto>;
 }

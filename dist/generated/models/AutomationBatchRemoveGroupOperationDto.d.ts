@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,31 +10,31 @@
  * Do not edit the class manually.
  */
 /**
- * AutomationBatchRemoveGroupOperationDto.
+ * Поле AutomationBatchRemoveGroupOperationDto.
  * @export
  * @interface AutomationBatchRemoveGroupOperationDto
  */
 export interface AutomationBatchRemoveGroupOperationDto {
     /**
-     * , .
+     * Удалить визуальную группу, сохранив её шаги.
      * @type {string}
      * @memberof AutomationBatchRemoveGroupOperationDto
      */
     kind: AutomationBatchRemoveGroupOperationDtoKindEnum;
     /**
-     * instance_id . expected_draft_revision.
+     * instance_id исходной группы. Дополнительная проверка к expected_draft_revision.
      * @type {string}
      * @memberof AutomationBatchRemoveGroupOperationDto
      */
     expectedInstanceId?: string;
     /**
-     * UUID .
+     * UUID группы.
      * @type {string}
      * @memberof AutomationBatchRemoveGroupOperationDto
      */
     groupId: string;
     /**
-     * .
+     * Ожидаемая ревизия содержимого группы.
      * @type {number}
      * @memberof AutomationBatchRemoveGroupOperationDto
      */

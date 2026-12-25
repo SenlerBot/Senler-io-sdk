@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,37 +10,37 @@
  * Do not edit the class manually.
  */
 /**
- * AppDeveloperEmbeddedPageSettingsResponseDto.
+ * Поле AppDeveloperEmbeddedPageSettingsResponseDto.
  * @export
  * @interface AppDeveloperEmbeddedPageSettingsResponseDto
  */
 export interface AppDeveloperEmbeddedPageSettingsResponseDto {
     /**
-     * iframe CSS px; null 1024 px
+     * Максимальная ширина iframe в CSS px; null — 1024 px
      * @type {number}
      * @memberof AppDeveloperEmbeddedPageSettingsResponseDto
      */
     maxWidth?: number | null;
     /**
-     *
+     * Показывать ли отдельную главную встроенную страницу приложения
      * @type {boolean}
      * @memberof AppDeveloperEmbeddedPageSettingsResponseDto
      */
     enabled: boolean;
     /**
-     * URL ,
+     * Основной URL страницы, встраиваемой в кабинет
      * @type {string}
      * @memberof AppDeveloperEmbeddedPageSettingsResponseDto
      */
     url: string;
     /**
-     * URL
+     * Использовать ли отдельный URL для участников приложения
      * @type {boolean}
      * @memberof AppDeveloperEmbeddedPageSettingsResponseDto
      */
     developerModeEnabled: boolean;
     /**
-     * URL
+     * URL страницы для участников приложения
      * @type {string}
      * @memberof AppDeveloperEmbeddedPageSettingsResponseDto
      */

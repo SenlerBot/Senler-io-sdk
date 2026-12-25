@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,67 +22,67 @@ import {
 } from './LandingAppAttributionDto';
 
 /**
- * LandingUnsubscriptionRequestDto.
+ * Поле LandingUnsubscriptionRequestDto.
  * @export
  * @interface LandingUnsubscriptionRequestDto
  */
 export interface LandingUnsubscriptionRequestDto {
     /**
-     * , .
+     * Контекст приложений из ссылки, передаваемый адресату после успешной подписки на сегмент.
      * @type {Array<LandingAppAttributionDto>}
      * @memberof LandingUnsubscriptionRequestDto
      */
     appContexts?: Array<LandingAppAttributionDto>;
     /**
-     *
+     * Источник подписки
      * @type {string}
      * @memberof LandingUnsubscriptionRequestDto
      */
     source: LandingUnsubscriptionRequestDtoSourceEnum;
     /**
-     * ID .
+     * Публичный ID канала в контексте приложения.
      * @type {string}
      * @memberof LandingUnsubscriptionRequestDto
      */
     channelPublicId: string;
     /**
-     * Telegram, MAX VK.
+     * Подписанные параметры запуска Telegram, MAX или VK.
      * @type {string}
      * @memberof LandingUnsubscriptionRequestDto
      */
     platformPayload: string;
     /**
-     * ID , .
+     * Короткий ID метки, полученный из помеченной ссылки.
      * @type {string}
      * @memberof LandingUnsubscriptionRequestDto
      */
     trafficMarkPublicId?: string;
     /**
-     * (utm_source).
+     * Динамический источник трафика (utm_source).
      * @type {string}
      * @memberof LandingUnsubscriptionRequestDto
      */
     utmSource?: string;
     /**
-     * (utm_medium).
+     * Динамический тип трафика (utm_medium).
      * @type {string}
      * @memberof LandingUnsubscriptionRequestDto
      */
     utmMedium?: string;
     /**
-     * (utm_campaign).
+     * Динамическая кампания (utm_campaign).
      * @type {string}
      * @memberof LandingUnsubscriptionRequestDto
      */
     utmCampaign?: string;
     /**
-     * (utm_content).
+     * Динамический вариант материала (utm_content).
      * @type {string}
      * @memberof LandingUnsubscriptionRequestDto
      */
     utmContent?: string;
     /**
-     * (utm_term).
+     * Динамический ключ или аудитория (utm_term).
      * @type {string}
      * @memberof LandingUnsubscriptionRequestDto
      */

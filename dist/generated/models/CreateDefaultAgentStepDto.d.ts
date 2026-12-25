@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,55 +12,55 @@
 import type { LocalizedTextDto } from './LocalizedTextDto';
 import type { DefaultAssignmentDto } from './DefaultAssignmentDto';
 /**
- * CreateDefaultAgentStepDto.
+ * Поле CreateDefaultAgentStepDto.
  * @export
  * @interface CreateDefaultAgentStepDto
  */
 export interface CreateDefaultAgentStepDto {
     /**
-     * ,
+     * Сценарий, в котором показывается шаг
      * @type {string}
      * @memberof CreateDefaultAgentStepDto
      */
     phase: CreateDefaultAgentStepDtoPhaseEnum;
     /**
-     *
+     * Заголовок шага настройки
      * @type {LocalizedTextDto}
      * @memberof CreateDefaultAgentStepDto
      */
     title: LocalizedTextDto;
     /**
-     *
+     * Описание шага настройки
      * @type {LocalizedTextDto}
      * @memberof CreateDefaultAgentStepDto
      */
     description?: LocalizedTextDto;
     /**
-     * . custom_instruction .
+     * Обязательно ли выполнить шаг настройки. Для custom_instruction значение не используется.
      * @type {boolean}
      * @memberof CreateDefaultAgentStepDto
      */
     isRequired?: boolean;
     /**
-     *
+     * Порядок отображения шага
      * @type {number}
      * @memberof CreateDefaultAgentStepDto
      */
     order?: number;
     /**
-     * app_resource_id
+     * Стабильный app_resource_id агента
      * @type {string}
      * @memberof CreateDefaultAgentStepDto
      */
     agentResourceId?: string | null;
     /**
-     * : primary, background.
+     * Допустимые значения: primary, background.
      * @type {string}
      * @memberof CreateDefaultAgentStepDto
      */
     role: CreateDefaultAgentStepDtoRoleEnum;
     /**
-     * .
+     * Параметры назначения агента по умолчанию.
      * @type {DefaultAssignmentDto}
      * @memberof CreateDefaultAgentStepDto
      */

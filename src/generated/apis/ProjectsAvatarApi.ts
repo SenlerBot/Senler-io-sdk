@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -61,8 +62,8 @@ export interface AvatarUploadUrlRequest {
 export class ProjectsAvatarApi extends runtime.BaseAPI {
 
     /**
-     * avatar_url S3.
-     *
+     * Обновляет avatar_url проекта после успешной загрузки в S3.
+     * Подтвердить загрузку аватарки проекта
      */
     async avatarConfirmRaw(requestParameters: AvatarConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectConfirmAvatarUploadResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -89,24 +90,7 @@ export class ProjectsAvatarApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_projects"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_projects"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_projects"]],["oauth2-user",["can_manage_projects"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/projects/{projectId}/avatar/confirm`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'POST',
@@ -119,8 +103,8 @@ export class ProjectsAvatarApi extends runtime.BaseAPI {
     }
 
     /**
-     * avatar_url S3.
-     *
+     * Обновляет avatar_url проекта после успешной загрузки в S3.
+     * Подтвердить загрузку аватарки проекта
      */
     async avatarConfirm(requestParameters: AvatarConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectConfirmAvatarUploadResponseDto> {
         const response = await this.avatarConfirmRaw(requestParameters, initOverrides);
@@ -128,8 +112,8 @@ export class ProjectsAvatarApi extends runtime.BaseAPI {
     }
 
     /**
-     * PNG, JPEG WebP, avatar_url . 20 40 . PUT .
-     * URL attachment_id
+     * Скачивает PNG, JPEG или WebP, сохраняет собственную копию и обновляет avatar_url проекта. Максимум 20 МБ и 40 мегапикселей. PUT и подтверждение не нужны.
+     * Установить аватар проекта по URL или attachment_id
      */
     async avatarFromUrlRaw(requestParameters: AvatarFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectConfirmAvatarUploadResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -156,24 +140,7 @@ export class ProjectsAvatarApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_projects"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_projects"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_projects"]],["oauth2-user",["can_manage_projects"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/projects/{projectId}/avatar/from-url`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'POST',
@@ -186,8 +153,8 @@ export class ProjectsAvatarApi extends runtime.BaseAPI {
     }
 
     /**
-     * PNG, JPEG WebP, avatar_url . 20 40 . PUT .
-     * URL attachment_id
+     * Скачивает PNG, JPEG или WebP, сохраняет собственную копию и обновляет avatar_url проекта. Максимум 20 МБ и 40 мегапикселей. PUT и подтверждение не нужны.
+     * Установить аватар проекта по URL или attachment_id
      */
     async avatarFromUrl(requestParameters: AvatarFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectConfirmAvatarUploadResponseDto> {
         const response = await this.avatarFromUrlRaw(requestParameters, initOverrides);
@@ -195,8 +162,8 @@ export class ProjectsAvatarApi extends runtime.BaseAPI {
     }
 
     /**
-     * S3- .
-     * S3-
+     * Генерирует временную S3-ссылку для прямой загрузки аватарки проекта.
+     * Получить временную S3-ссылку для аватарки проекта
      */
     async avatarUploadUrlRaw(requestParameters: AvatarUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<S3UploadUrlResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -223,24 +190,7 @@ export class ProjectsAvatarApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_projects"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_projects"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_projects"]],["oauth2-user",["can_manage_projects"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/projects/{projectId}/avatar/upload-url`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'POST',
@@ -253,8 +203,8 @@ export class ProjectsAvatarApi extends runtime.BaseAPI {
     }
 
     /**
-     * S3- .
-     * S3-
+     * Генерирует временную S3-ссылку для прямой загрузки аватарки проекта.
+     * Получить временную S3-ссылку для аватарки проекта
      */
     async avatarUploadUrl(requestParameters: AvatarUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<S3UploadUrlResponseDto> {
         const response = await this.avatarUploadUrlRaw(requestParameters, initOverrides);

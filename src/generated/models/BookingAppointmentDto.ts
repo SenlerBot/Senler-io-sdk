@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -50,133 +50,133 @@ import {
 } from './BookingAppointmentStatus';
 
 /**
- * BookingAppointmentDto.
+ * Поле BookingAppointmentDto.
  * @export
  * @interface BookingAppointmentDto
  */
 export interface BookingAppointmentDto {
     /**
-     * ID
+     * ID сущности
      * @type {string}
      * @memberof BookingAppointmentDto
      */
     id: string;
     /**
-     *
+     * Версия для защиты от перезаписи чужих изменений
      * @type {number}
      * @memberof BookingAppointmentDto
      */
     revision: number;
     /**
-     *
+     * Расчёт на момент сохранения записи
      * @type {BookingPriceBreakdownDto}
      * @memberof BookingAppointmentDto
      */
     priceBreakdown?: BookingPriceBreakdownDto;
     /**
-     *
+     * Автоматическая запись разрешена клиентом для текущего времени занятия
      * @type {boolean}
      * @memberof BookingAppointmentDto
      */
     waitlistAutoPromote: boolean;
     /**
-     * ,
+     * Время занятия, принятое клиентом при согласии на автоматическую запись
      * @type {Date}
      * @memberof BookingAppointmentDto
      */
     waitlistConsentStartsAt: Date | null;
     /**
-     * ID
+     * Общий ID визита для нескольких последовательных услуг
      * @type {string}
      * @memberof BookingAppointmentDto
      */
     visitId?: string | null;
     /**
-     * ,
+     * Порядок услуги в визите, начиная с нуля
      * @type {number}
      * @memberof BookingAppointmentDto
      */
     visitPosition?: number | null;
     /**
-     *
+     * Снимок времени записи для ожиданий автоматизации
      * @type {BookingReminderDto}
      * @memberof BookingAppointmentDto
      */
     reminder?: BookingReminderDto;
     /**
-     *
+     * Занятие
      * @type {BookingSessionDto}
      * @memberof BookingAppointmentDto
      */
     session: BookingSessionDto;
     /**
-     * .
+     * Идентификатор контакта.
      * @type {string}
      * @memberof BookingAppointmentDto
      */
     contactId: string | null;
     /**
-     * source channel id.
+     * Поле source channel id.
      * @type {string}
      * @memberof BookingAppointmentDto
      */
     sourceChannelId: string | null;
     /**
-     *
+     * Имя клиента
      * @type {string}
      * @memberof BookingAppointmentDto
      */
     clientName: string;
     /**
-     *
+     * Телефон
      * @type {string}
      * @memberof BookingAppointmentDto
      */
     clientPhone: string;
     /**
-     *
+     * Электронная почта клиента
      * @type {string}
      * @memberof BookingAppointmentDto
      */
     clientEmail: string;
     /**
-     *
+     * Количество мест
      * @type {number}
      * @memberof BookingAppointmentDto
      */
     seats: number;
     /**
-     *
+     * Состояние с учетом отмены занятия
      * @type {BookingAppointmentStatus}
      * @memberof BookingAppointmentDto
      */
     status: BookingAppointmentStatus;
     /**
-     *
+     * Цена места на момент записи
      * @type {number}
      * @memberof BookingAppointmentDto
      */
     unitPriceMinor: number;
     /**
-     *
+     * Валюта записи
      * @type {string}
      * @memberof BookingAppointmentDto
      */
     currencyCode: string;
     /**
-     *
+     * Источник записи
      * @type {BookingSourceType}
      * @memberof BookingAppointmentDto
      */
     sourceType: BookingSourceType;
     /**
-     *
+     * Комментарий
      * @type {string}
      * @memberof BookingAppointmentDto
      */
     comment: string;
     /**
-     *
+     * Когда клиент записался
      * @type {Date}
      * @memberof BookingAppointmentDto
      */

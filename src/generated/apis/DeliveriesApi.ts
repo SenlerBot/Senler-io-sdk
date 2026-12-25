@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -245,8 +246,8 @@ export interface UpdateScheduleRequest {
 export class DeliveriesApi extends runtime.BaseAPI {
 
     /**
-     * . .
-     *
+     * Позволяет отменить текущую отправку рассылки. Возвращает рассылку с актуальным статусом запуска.
+     * Остановить отправку активной рассылки
      */
     async cancelRaw(requestParameters: CancelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeliveryResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -264,24 +265,7 @@ export class DeliveriesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_deliveries"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_deliveries"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_deliveries"]],["oauth2-user",["can_manage_deliveries"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/deliveries/{id}/cancel`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -293,8 +277,8 @@ export class DeliveriesApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Позволяет отменить текущую отправку рассылки. Возвращает рассылку с актуальным статусом запуска.
+     * Остановить отправку активной рассылки
      */
     async cancel(requestParameters: CancelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeliveryResponseDto> {
         const response = await this.cancelRaw(requestParameters, initOverrides);
@@ -302,8 +286,8 @@ export class DeliveriesApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Устаревший способ копирования внутри проекта. Для переноса и копирования используйте пакеты ресурсов.
+     * Скопировать рассылку
      * @deprecated
      */
     async copyRaw(requestParameters: CopyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeliveryResponseDto>> {
@@ -331,24 +315,7 @@ export class DeliveriesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_deliveries"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_deliveries"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_deliveries"]],["oauth2-user",["can_manage_deliveries"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/deliveries/{id}/copy`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -361,8 +328,8 @@ export class DeliveriesApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Устаревший способ копирования внутри проекта. Для переноса и копирования используйте пакеты ресурсов.
+     * Скопировать рассылку
      * @deprecated
      */
     async copy(requestParameters: CopyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeliveryResponseDto> {
@@ -371,8 +338,8 @@ export class DeliveriesApi extends runtime.BaseAPI {
     }
 
     /**
-     * . ready scheduled_at=null. .
-     *
+     * Позволяет снять рассылку с расписания и убрать дату отправки до первого запуска. Возвращает рассылку со статусом ready и scheduled_at=null. Текст и аудитория сохраняются.
+     * Отменить запуск рассылки на запланированную дату
      */
     async deleteScheduleRaw(requestParameters: DeleteScheduleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeliveryResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -390,24 +357,7 @@ export class DeliveriesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_deliveries"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_deliveries"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_deliveries"]],["oauth2-user",["can_manage_deliveries"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/deliveries/{id}/schedule`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'DELETE',
@@ -419,8 +369,8 @@ export class DeliveriesApi extends runtime.BaseAPI {
     }
 
     /**
-     * . ready scheduled_at=null. .
-     *
+     * Позволяет снять рассылку с расписания и убрать дату отправки до первого запуска. Возвращает рассылку со статусом ready и scheduled_at=null. Текст и аудитория сохраняются.
+     * Отменить запуск рассылки на запланированную дату
      */
     async deleteSchedule(requestParameters: DeleteScheduleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeliveryResponseDto> {
         const response = await this.deleteScheduleRaw(requestParameters, initOverrides);
@@ -428,8 +378,8 @@ export class DeliveriesApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Проверяет загруженный файл и возвращает типизированное вложение, которое можно сохранить в рассылке.
+     * Подтвердить загрузку вложения рассылки
      */
     async deliveriesAttachmentsConfirmRaw(requestParameters: DeliveriesAttachmentsConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ConfirmUploadResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -460,24 +410,7 @@ export class DeliveriesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_deliveries"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_deliveries"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_deliveries"]],["oauth2-user",["can_manage_deliveries"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/deliveries/attachments/confirm`,
             method: 'POST',
@@ -490,8 +423,8 @@ export class DeliveriesApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Проверяет загруженный файл и возвращает типизированное вложение, которое можно сохранить в рассылке.
+     * Подтвердить загрузку вложения рассылки
      */
     async deliveriesAttachmentsConfirm(requestParameters: DeliveriesAttachmentsConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ConfirmUploadResponseDto> {
         const response = await this.deliveriesAttachmentsConfirmRaw(requestParameters, initOverrides);
@@ -499,8 +432,8 @@ export class DeliveriesApi extends runtime.BaseAPI {
     }
 
     /**
-     * URL attachment_id , PDF, , , . URL Content-Type, HTML-. . fileId . 20 40 URL; . .
-     * URL attachment_id
+     * По прямому публичному URL или attachment_id загружает изображение, PDF, документ, аудио, видео или архив разрешённого для загрузки типа. URL должен возвращать файл с корректным Content-Type, а не HTML-страницу. Подтверждает файл с учётом квоты проекта. Передайте fileId из ответа при сохранении рассылки. Максимум 20 МБ и 40 мегапикселей для изображений по URL; меньший лимит проекта сохраняется. Рассылка не отправляется.
+     * Импортировать вложение рассылки по URL или attachment_id
      */
     async deliveriesAttachmentsFromUrlRaw(requestParameters: DeliveriesAttachmentsFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ConfirmUploadResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -531,24 +464,7 @@ export class DeliveriesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_deliveries"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_deliveries"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_deliveries"]],["oauth2-user",["can_manage_deliveries"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/deliveries/attachments/from-url`,
             method: 'POST',
@@ -561,8 +477,8 @@ export class DeliveriesApi extends runtime.BaseAPI {
     }
 
     /**
-     * URL attachment_id , PDF, , , . URL Content-Type, HTML-. . fileId . 20 40 URL; . .
-     * URL attachment_id
+     * По прямому публичному URL или attachment_id загружает изображение, PDF, документ, аудио, видео или архив разрешённого для загрузки типа. URL должен возвращать файл с корректным Content-Type, а не HTML-страницу. Подтверждает файл с учётом квоты проекта. Передайте fileId из ответа при сохранении рассылки. Максимум 20 МБ и 40 мегапикселей для изображений по URL; меньший лимит проекта сохраняется. Рассылка не отправляется.
+     * Импортировать вложение рассылки по URL или attachment_id
      */
     async deliveriesAttachmentsFromUrl(requestParameters: DeliveriesAttachmentsFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ConfirmUploadResponseDto> {
         const response = await this.deliveriesAttachmentsFromUrlRaw(requestParameters, initOverrides);
@@ -570,8 +486,8 @@ export class DeliveriesApi extends runtime.BaseAPI {
     }
 
     /**
-     * URL .
-     * S3 upload URL
+     * Выдает одноразовый URL для прямой загрузки файла вложения рассылки в хранилище проекта.
+     * Получить S3 upload URL для вложения рассылки
      */
     async deliveriesAttachmentsUploadUrlRaw(requestParameters: DeliveriesAttachmentsUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetUploadUrlResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -602,24 +518,7 @@ export class DeliveriesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_deliveries"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_deliveries"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_deliveries"]],["oauth2-user",["can_manage_deliveries"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/deliveries/attachments/upload-url`,
             method: 'POST',
@@ -632,8 +531,8 @@ export class DeliveriesApi extends runtime.BaseAPI {
     }
 
     /**
-     * URL .
-     * S3 upload URL
+     * Выдает одноразовый URL для прямой загрузки файла вложения рассылки в хранилище проекта.
+     * Получить S3 upload URL для вложения рассылки
      */
     async deliveriesAttachmentsUploadUrl(requestParameters: DeliveriesAttachmentsUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetUploadUrlResponseDto> {
         const response = await this.deliveriesAttachmentsUploadUrlRaw(requestParameters, initOverrides);
@@ -641,8 +540,8 @@ export class DeliveriesApi extends runtime.BaseAPI {
     }
 
     /**
-     * . id. .
-     *
+     * Создаёт черновик только с названием. Сохраните текст и все согласованные фильтры методом обновления для возвращённого id. Создание черновика не меняет аудиторию и не запускает рассылку.
+     * Создать рассылку
      */
     async deliveriesCreateRaw(requestParameters: DeliveriesCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeliveryResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -673,24 +572,7 @@ export class DeliveriesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_deliveries"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_deliveries"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_deliveries"]],["oauth2-user",["can_manage_deliveries"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/deliveries`,
             method: 'POST',
@@ -703,8 +585,8 @@ export class DeliveriesApi extends runtime.BaseAPI {
     }
 
     /**
-     * . id. .
-     *
+     * Создаёт черновик только с названием. Сохраните текст и все согласованные фильтры методом обновления для возвращённого id. Создание черновика не меняет аудиторию и не запускает рассылку.
+     * Создать рассылку
      */
     async deliveriesCreate(requestParameters: DeliveriesCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeliveryResponseDto> {
         const response = await this.deliveriesCreateRaw(requestParameters, initOverrides);
@@ -712,8 +594,8 @@ export class DeliveriesApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Мягко удаляет рассылку проекта, если она сейчас не находится в активной отправке.
+     * Удалить рассылку
      */
     async deliveriesDeactivateRaw(requestParameters: DeliveriesDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SuccessMessageDto>> {
         if (requestParameters['id'] == null) {
@@ -731,24 +613,7 @@ export class DeliveriesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_deliveries"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_deliveries"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_deliveries"]],["oauth2-user",["can_manage_deliveries"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/deliveries/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'DELETE',
@@ -760,8 +625,8 @@ export class DeliveriesApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Мягко удаляет рассылку проекта, если она сейчас не находится в активной отправке.
+     * Удалить рассылку
      */
     async deliveriesDeactivate(requestParameters: DeliveriesDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuccessMessageDto> {
         const response = await this.deliveriesDeactivateRaw(requestParameters, initOverrides);
@@ -769,8 +634,8 @@ export class DeliveriesApi extends runtime.BaseAPI {
     }
 
     /**
-     * ID , , , . , filters, exclude_segment_ids.
-     *
+     * По ID возвращает сохранённый текст и настройки рассылки, вложения, статус, расписание и сведения о последнем запуске. Чтобы проверить условия отбора, прочитайте сохранённые фильтры в filters, включая exclude_segment_ids.
+     * Получить рассылку
      */
     async deliveriesGetByIdRaw(requestParameters: DeliveriesGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeliveryResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -788,24 +653,7 @@ export class DeliveriesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/deliveries/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -817,8 +665,8 @@ export class DeliveriesApi extends runtime.BaseAPI {
     }
 
     /**
-     * ID , , , . , filters, exclude_segment_ids.
-     *
+     * По ID возвращает сохранённый текст и настройки рассылки, вложения, статус, расписание и сведения о последнем запуске. Чтобы проверить условия отбора, прочитайте сохранённые фильтры в filters, включая exclude_segment_ids.
+     * Получить рассылку
      */
     async deliveriesGetById(requestParameters: DeliveriesGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeliveryResponseDto> {
         const response = await this.deliveriesGetByIdRaw(requestParameters, initOverrides);
@@ -826,8 +674,8 @@ export class DeliveriesApi extends runtime.BaseAPI {
     }
 
     /**
-     * 100 . ID cursor. run_id .
-     *
+     * Возвращает до 100 запусков проекта от новых к старым. Для следующей страницы передайте ID последнего запуска в cursor. Параметр run_id выбирает один запуск.
+     * Выбрать завершённый запуск рассылки для проверки истории контакта
      */
     async deliveriesGetRunsRaw(requestParameters: DeliveriesGetRunsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<DeliveryHistoryRunDto>>> {
         if (requestParameters['id'] == null) {
@@ -853,24 +701,7 @@ export class DeliveriesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/deliveries/{id}/runs`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -882,8 +713,8 @@ export class DeliveriesApi extends runtime.BaseAPI {
     }
 
     /**
-     * 100 . ID cursor. run_id .
-     *
+     * Возвращает до 100 запусков проекта от новых к старым. Для следующей страницы передайте ID последнего запуска в cursor. Параметр run_id выбирает один запуск.
+     * Выбрать завершённый запуск рассылки для проверки истории контакта
      */
     async deliveriesGetRuns(requestParameters: DeliveriesGetRunsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<DeliveryHistoryRunDto>> {
         const response = await this.deliveriesGetRunsRaw(requestParameters, initOverrides);
@@ -891,8 +722,8 @@ export class DeliveriesApi extends runtime.BaseAPI {
     }
 
     /**
-     * : , , .
-     *
+     * Возвращает рассылки проекта для выбранной вкладки статуса: ожидание, обработка, завершенные или удаленные.
+     * Получить список рассылок проекта
      */
     async deliveriesListRaw(requestParameters: DeliveriesListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListDeliveriesResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -930,24 +761,7 @@ export class DeliveriesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/deliveries`,
             method: 'GET',
@@ -959,8 +773,8 @@ export class DeliveriesApi extends runtime.BaseAPI {
     }
 
     /**
-     * : , , .
-     *
+     * Возвращает рассылки проекта для выбранной вкладки статуса: ожидание, обработка, завершенные или удаленные.
+     * Получить список рассылок проекта
      */
     async deliveriesList(requestParameters: DeliveriesListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListDeliveriesResponseDto> {
         const response = await this.deliveriesListRaw(requestParameters, initOverrides);
@@ -968,8 +782,8 @@ export class DeliveriesApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , , (disable_link_preview=true) (track_link_clicks=false). . attachments ID. . filters. , . , 20 ID filters.exclude_segment_ids. . , . segment_is_member=false . pending_segment_id segment_id segment_is_member. . filters , . .
-     *
+     * До первого запуска можно изменить название, текст, заменить вложения, отключить предпросмотр ссылок (disable_link_preview=true) и отслеживание переходов (track_link_clicks=false). Пропущенные поля сохраняются. В attachments передайте итоговый список вложений по ID. Пустой массив снимает все вложения. Для изменения аудитории передайте весь объект filters. Чтобы убрать сегмент из отбора, сохраните остальные условия. Чтобы исключить участников сегментов из получателей рассылки, укажите до 20 ID в filters.exclude_segment_ids. Добавить исключения можно вместе с изменением текста. Исключаются текущие участники во всех каналах контакта, в том числе при оплате через другой канал. Значение segment_is_member=false выбирает бывших участников. Для ожидающих вступления укажите pending_segment_id вместо segment_id и segment_is_member. Подходят только каналы с незавершённой заявкой и разрешением на сообщения. Без filters отбор сохраняется, пустой объект снимает условия. Возвращает сохранённую рассылку.
+     * Обновить рассылку
      */
     async deliveriesUpdateRaw(requestParameters: DeliveriesUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeliveryResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -996,24 +810,7 @@ export class DeliveriesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_deliveries"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_deliveries"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_deliveries"]],["oauth2-user",["can_manage_deliveries"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/deliveries/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -1026,8 +823,8 @@ export class DeliveriesApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , , (disable_link_preview=true) (track_link_clicks=false). . attachments ID. . filters. , . , 20 ID filters.exclude_segment_ids. . , . segment_is_member=false . pending_segment_id segment_id segment_is_member. . filters , . .
-     *
+     * До первого запуска можно изменить название, текст, заменить вложения, отключить предпросмотр ссылок (disable_link_preview=true) и отслеживание переходов (track_link_clicks=false). Пропущенные поля сохраняются. В attachments передайте итоговый список вложений по ID. Пустой массив снимает все вложения. Для изменения аудитории передайте весь объект filters. Чтобы убрать сегмент из отбора, сохраните остальные условия. Чтобы исключить участников сегментов из получателей рассылки, укажите до 20 ID в filters.exclude_segment_ids. Добавить исключения можно вместе с изменением текста. Исключаются текущие участники во всех каналах контакта, в том числе при оплате через другой канал. Значение segment_is_member=false выбирает бывших участников. Для ожидающих вступления укажите pending_segment_id вместо segment_id и segment_is_member. Подходят только каналы с незавершённой заявкой и разрешением на сообщения. Без filters отбор сохраняется, пустой объект снимает условия. Возвращает сохранённую рассылку.
+     * Обновить рассылку
      */
     async deliveriesUpdate(requestParameters: DeliveriesUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeliveryResponseDto> {
         const response = await this.deliveriesUpdateRaw(requestParameters, initOverrides);
@@ -1035,8 +832,8 @@ export class DeliveriesApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , . . . , , filter_source=saved. delivery_id saved_filters, saved_filters.exclude_segment_ids. filter_source=query . saved_filters . total_unique_recipients=0, . .
-     *
+     * Предпросмотр аудитории без отправки сообщений. Показывает, кто получит рассылку и какие контакты попадут в выборку. Возвращает охват рассылки в уникальных получателях и страницу списка. Один аккаунт на одной платформе учитывается один раз. Чтобы узнать, кому уйдёт рассылка с учётом сохранённых фильтров и исключений, укажите filter_source=saved. Сверьте delivery_id и saved_filters, включая saved_filters.exclude_segment_ids. При filter_source=query применяются переданные условия без сохранения. Пустой saved_filters означает отсутствие дополнительных условий. Если total_unique_recipients=0, получателей нет. Явный выбор неподдерживаемого канала вызывает ошибку.
+     * Проверить получателей рассылки до запуска
      */
     async getAudiencePreviewRaw(requestParameters: GetAudiencePreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeliveryAudiencePreviewResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -1102,24 +899,7 @@ export class DeliveriesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/deliveries/{id}/audience-preview`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -1131,8 +911,8 @@ export class DeliveriesApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , . . . , , filter_source=saved. delivery_id saved_filters, saved_filters.exclude_segment_ids. filter_source=query . saved_filters . total_unique_recipients=0, . .
-     *
+     * Предпросмотр аудитории без отправки сообщений. Показывает, кто получит рассылку и какие контакты попадут в выборку. Возвращает охват рассылки в уникальных получателях и страницу списка. Один аккаунт на одной платформе учитывается один раз. Чтобы узнать, кому уйдёт рассылка с учётом сохранённых фильтров и исключений, укажите filter_source=saved. Сверьте delivery_id и saved_filters, включая saved_filters.exclude_segment_ids. При filter_source=query применяются переданные условия без сохранения. Пустой saved_filters означает отсутствие дополнительных условий. Если total_unique_recipients=0, получателей нет. Явный выбор неподдерживаемого канала вызывает ошибку.
+     * Проверить получателей рассылки до запуска
      */
     async getAudiencePreview(requestParameters: GetAudiencePreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeliveryAudiencePreviewResponseDto> {
         const response = await this.getAudiencePreviewRaw(requestParameters, initOverrides);
@@ -1140,8 +920,8 @@ export class DeliveriesApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     * ,
+     * Возвращает число неотправленных сообщений, использованный суточный лимит и доступный сейчас объём отправки.
+     * Узнать, сколько сообщений рассылки можно отправить сейчас с учётом суточного лимита
      */
     async getStartPreviewRaw(requestParameters: GetStartPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeliveryStartPreviewResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -1159,24 +939,7 @@ export class DeliveriesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/deliveries/{id}/start-preview`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -1188,8 +951,8 @@ export class DeliveriesApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     * ,
+     * Возвращает число неотправленных сообщений, использованный суточный лимит и доступный сейчас объём отправки.
+     * Узнать, сколько сообщений рассылки можно отправить сейчас с учётом суточного лимита
      */
     async getStartPreview(requestParameters: GetStartPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeliveryStartPreviewResponseDto> {
         const response = await this.getStartPreviewRaw(requestParameters, initOverrides);
@@ -1197,8 +960,8 @@ export class DeliveriesApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . .
-     *
+     * Показывает, кто из участников проекта может получить тестовое сообщение рассылки через выбранный канал. Сообщения не отправляются.
+     * Список тестовых получателей рассылки в канале
      */
     async getTestRecipientsRaw(requestParameters: GetTestRecipientsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeliveryTestRecipientsResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -1227,24 +990,7 @@ export class DeliveriesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/deliveries/{id}/test-recipients`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -1256,8 +1002,8 @@ export class DeliveriesApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . .
-     *
+     * Показывает, кто из участников проекта может получить тестовое сообщение рассылки через выбранный канал. Сообщения не отправляются.
+     * Список тестовых получателей рассылки в канале
      */
     async getTestRecipients(requestParameters: GetTestRecipientsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeliveryTestRecipientsResponseDto> {
         const response = await this.getTestRecipientsRaw(requestParameters, initOverrides);
@@ -1265,8 +1011,8 @@ export class DeliveriesApi extends runtime.BaseAPI {
     }
 
     /**
-     * delivery run, worker.
-     *
+     * Создает delivery run, запускает процесс сбора контактов по фильтрам и последующую отправку через worker.
+     * Запустить рассылку как фоновый процесс
      */
     async startRaw(requestParameters: StartRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StartDeliveryResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -1293,24 +1039,7 @@ export class DeliveriesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_deliveries"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_deliveries"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_deliveries"]],["oauth2-user",["can_manage_deliveries"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/deliveries/{id}/start`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -1323,8 +1052,8 @@ export class DeliveriesApi extends runtime.BaseAPI {
     }
 
     /**
-     * delivery run, worker.
-     *
+     * Создает delivery run, запускает процесс сбора контактов по фильтрам и последующую отправку через worker.
+     * Запустить рассылку как фоновый процесс
      */
     async start(requestParameters: StartRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StartDeliveryResponseDto> {
         const response = await this.startRaw(requestParameters, initOverrides);
@@ -1332,8 +1061,8 @@ export class DeliveriesApi extends runtime.BaseAPI {
     }
 
     /**
-     * prepare_id , , . .
-     *
+     * По prepare_id показывает, готов ли запуск к подтверждению, сколько получателей ожидают отправку и сколько сообщений можно отправить сейчас с учётом суточного лимита. Возвращает путь к подтверждению в кабинете.
+     * Проверить подготовку запуска рассылки
      */
     async startPreparationRaw(requestParameters: StartPreparationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PreparedDeliveryStartDto>> {
         if (requestParameters['id'] == null) {
@@ -1360,24 +1089,7 @@ export class DeliveriesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_deliveries"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_deliveries"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_deliveries"]],["oauth2-user",["can_manage_deliveries"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/deliveries/{id}/start-preparation`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -1390,8 +1102,8 @@ export class DeliveriesApi extends runtime.BaseAPI {
     }
 
     /**
-     * prepare_id , , . .
-     *
+     * По prepare_id показывает, готов ли запуск к подтверждению, сколько получателей ожидают отправку и сколько сообщений можно отправить сейчас с учётом суточного лимита. Возвращает путь к подтверждению в кабинете.
+     * Проверить подготовку запуска рассылки
      */
     async startPreparation(requestParameters: StartPreparationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PreparedDeliveryStartDto> {
         const response = await this.startPreparationRaw(requestParameters, initOverrides);
@@ -1399,8 +1111,8 @@ export class DeliveriesApi extends runtime.BaseAPI {
     }
 
     /**
-     * expected_filters , ID . {} . 409 . request_id . prepare_id, , , . . . .
-     *
+     * Для нового запуска помощник обязан передать в expected_filters все согласованные условия, включая каждый ID исключаемого сегмента. Передавайте {} только для согласованной отправки всей доступной базе. При 409 исправьте отбор и проверьте его заново. По request_id создаёт подготовку запуска. Возвращает prepare_id, число сообщений, доступных для отправки сейчас, и путь к подтверждению в кабинете. Подготовка не отправляет сообщения. При продолжении ранее начатой рассылки получатели уже определены. Запуск подтверждает пользователь.
+     * Подготовить запуск рассылки к подтверждению
      */
     async startPrepareRaw(requestParameters: StartPrepareRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PreparedDeliveryStartDto>> {
         if (requestParameters['id'] == null) {
@@ -1427,24 +1139,7 @@ export class DeliveriesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_deliveries"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_deliveries"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_deliveries"]],["oauth2-user",["can_manage_deliveries"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/deliveries/{id}/start-prepare`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -1457,8 +1152,8 @@ export class DeliveriesApi extends runtime.BaseAPI {
     }
 
     /**
-     * expected_filters , ID . {} . 409 . request_id . prepare_id, , , . . . .
-     *
+     * Для нового запуска помощник обязан передать в expected_filters все согласованные условия, включая каждый ID исключаемого сегмента. Передавайте {} только для согласованной отправки всей доступной базе. При 409 исправьте отбор и проверьте его заново. По request_id создаёт подготовку запуска. Возвращает prepare_id, число сообщений, доступных для отправки сейчас, и путь к подтверждению в кабинете. Подготовка не отправляет сообщения. При продолжении ранее начатой рассылки получатели уже определены. Запуск подтверждает пользователь.
+     * Подготовить запуск рассылки к подтверждению
      */
     async startPrepare(requestParameters: StartPrepareRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PreparedDeliveryStartDto> {
         const response = await this.startPrepareRaw(requestParameters, initOverrides);
@@ -1466,8 +1161,8 @@ export class DeliveriesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Отправляет текущий текст и вложения рассылки выбранным контактам одного канала без создания фонового запуска.
+     * Отправить тест рассылки выбранным контактам канала
      */
     async testRaw(requestParameters: TestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TestDeliveryResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -1494,24 +1189,7 @@ export class DeliveriesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_deliveries"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_deliveries"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_deliveries"]],["oauth2-user",["can_manage_deliveries"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/deliveries/{id}/test`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -1524,8 +1202,8 @@ export class DeliveriesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Отправляет текущий текст и вложения рассылки выбранным контактам одного канала без создания фонового запуска.
+     * Отправить тест рассылки выбранным контактам канала
      */
     async test(requestParameters: TestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TestDeliveryResponseDto> {
         const response = await this.testRaw(requestParameters, initOverrides);
@@ -1533,8 +1211,8 @@ export class DeliveriesApi extends runtime.BaseAPI {
     }
 
     /**
-     * Telegram/MAX deep-link . VK ID AllowMessagesFromCommunity; VK ID , VK_AUTH_REQUIRED.
-     *
+     * Для Telegram/MAX создаёт deep-link текущего бота. Для VK возвращает ID сообщества для виджета AllowMessagesFromCommunity; если VK ID не привязан, возвращает VK_AUTH_REQUIRED.
+     * Создать ссылку добавления тестового получателя
      */
     async testRecipientLinkRaw(requestParameters: TestRecipientLinkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeliveryTestRecipientLinkResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -1561,24 +1239,7 @@ export class DeliveriesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_deliveries"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_deliveries"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_deliveries"]],["oauth2-user",["can_manage_deliveries"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/deliveries/{id}/test-recipient-link`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -1591,8 +1252,8 @@ export class DeliveriesApi extends runtime.BaseAPI {
     }
 
     /**
-     * Telegram/MAX deep-link . VK ID AllowMessagesFromCommunity; VK ID , VK_AUTH_REQUIRED.
-     *
+     * Для Telegram/MAX создаёт deep-link текущего бота. Для VK возвращает ID сообщества для виджета AllowMessagesFromCommunity; если VK ID не привязан, возвращает VK_AUTH_REQUIRED.
+     * Создать ссылку добавления тестового получателя
      */
     async testRecipientLink(requestParameters: TestRecipientLinkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeliveryTestRecipientLinkResponseDto> {
         const response = await this.testRecipientLinkRaw(requestParameters, initOverrides);
@@ -1600,8 +1261,8 @@ export class DeliveriesApi extends runtime.BaseAPI {
     }
 
     /**
-     * VK .
-     * VK-
+     * Проверяет разрешение сообщений от выбранного сообщества VK и добавляет текущего участника проекта в получатели тестовой отправки.
+     * Подтвердить VK-получателя тестовой отправки
      */
     async testRecipientVkConfirmRaw(requestParameters: TestRecipientVkConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeliveryTestRecipientDto>> {
         if (requestParameters['id'] == null) {
@@ -1628,24 +1289,7 @@ export class DeliveriesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_deliveries"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_deliveries"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_deliveries"]],["oauth2-user",["can_manage_deliveries"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/deliveries/{id}/test-recipient-vk-confirm`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -1658,8 +1302,8 @@ export class DeliveriesApi extends runtime.BaseAPI {
     }
 
     /**
-     * VK .
-     * VK-
+     * Проверяет разрешение сообщений от выбранного сообщества VK и добавляет текущего участника проекта в получатели тестовой отправки.
+     * Подтвердить VK-получателя тестовой отправки
      */
     async testRecipientVkConfirm(requestParameters: TestRecipientVkConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeliveryTestRecipientDto> {
         const response = await this.testRecipientVkConfirmRaw(requestParameters, initOverrides);
@@ -1667,8 +1311,8 @@ export class DeliveriesApi extends runtime.BaseAPI {
     }
 
     /**
-     * . UTC scheduled_at. scheduled.
-     *
+     * Позволяет запланировать запуск рассылки или перенести его до первой отправки. Передайте будущую дату и время в UTC в поле scheduled_at. Статус изменится на scheduled.
+     * Назначить дату отправки рассылки
      */
     async updateScheduleRaw(requestParameters: UpdateScheduleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeliveryResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -1695,24 +1339,7 @@ export class DeliveriesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_deliveries"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_deliveries"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_deliveries"]],["oauth2-user",["can_manage_deliveries"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/deliveries/{id}/schedule`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PUT',
@@ -1725,8 +1352,8 @@ export class DeliveriesApi extends runtime.BaseAPI {
     }
 
     /**
-     * . UTC scheduled_at. scheduled.
-     *
+     * Позволяет запланировать запуск рассылки или перенести его до первой отправки. Передайте будущую дату и время в UTC в поле scheduled_at. Статус изменится на scheduled.
+     * Назначить дату отправки рассылки
      */
     async updateSchedule(requestParameters: UpdateScheduleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeliveryResponseDto> {
         const response = await this.updateScheduleRaw(requestParameters, initOverrides);

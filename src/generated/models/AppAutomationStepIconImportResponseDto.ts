@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,19 +14,19 @@
 
 import { mapValues } from '../runtime';
 /**
- * AppAutomationStepIconImportResponseDto.
+ * Поле AppAutomationStepIconImportResponseDto.
  * @export
  * @interface AppAutomationStepIconImportResponseDto
  */
 export interface AppAutomationStepIconImportResponseDto {
     /**
-     * S3-. icon_asset_key .
+     * Подтверждённый S3-ключ. Передайте его в icon_asset_key при создании или обновлении шага.
      * @type {string}
      * @memberof AppAutomationStepIconImportResponseDto
      */
     key: string;
     /**
-     * URL .
+     * Публичный URL сохранённой иконки.
      * @type {string}
      * @memberof AppAutomationStepIconImportResponseDto
      */

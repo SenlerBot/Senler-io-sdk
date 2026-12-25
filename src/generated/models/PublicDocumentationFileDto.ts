@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,67 +29,67 @@ import {
 } from './PublicDocumentationResolvedLinkDto';
 
 /**
- * PublicDocumentationFileDto.
+ * Поле PublicDocumentationFileDto.
  * @export
  * @interface PublicDocumentationFileDto
  */
 export interface PublicDocumentationFileDto {
     /**
-     * UUID Markdown-
+     * Стабильный UUID логической Markdown-страницы
      * @type {string}
      * @memberof PublicDocumentationFileDto
      */
     id: string;
     /**
-     *
+     * Ключ страницы в публичном маршруте документации
      * @type {string}
      * @memberof PublicDocumentationFileDto
      */
     slug: string;
     /**
-     * UUID , slug
+     * UUID или иной прежний ключ из запроса, если нужен переход на канонический slug
      * @type {string}
      * @memberof PublicDocumentationFileDto
      */
     redirectedFrom: string | null;
     /**
-     * UUID
+     * UUID физического языкового варианта
      * @type {string}
      * @memberof PublicDocumentationFileDto
      */
     fileId: string;
     /**
-     *
+     * Заголовок страницы
      * @type {string}
      * @memberof PublicDocumentationFileDto
      */
     title: string;
     /**
-     *
+     * Язык страницы
      * @type {string}
      * @memberof PublicDocumentationFileDto
      */
     locale: PublicDocumentationFileDtoLocaleEnum;
     /**
-     * ,
+     * Языки, доступные для этой же логической страницы
      * @type {Array<string>}
      * @memberof PublicDocumentationFileDto
      */
     availableLocales: Array<string>;
     /**
-     * Markdown-
+     * Markdown-содержимое
      * @type {string}
      * @memberof PublicDocumentationFileDto
      */
     content: string;
     /**
-     * , Markdown
+     * Элементы интерфейса, упомянутые в Markdown страницы
      * @type {Array<PublicDocumentationContextRefDto>}
      * @memberof PublicDocumentationFileDto
      */
     contextRefs: Array<PublicDocumentationContextRefDto>;
     /**
-     *
+     * Карта внутренних ссылок и изображений
      * @type {Array<PublicDocumentationResolvedLinkDto>}
      * @memberof PublicDocumentationFileDto
      */

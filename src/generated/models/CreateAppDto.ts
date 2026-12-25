@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,49 +29,49 @@ import {
 } from './AppOAuthAccessDto';
 
 /**
- * CreateAppDto.
+ * Поле CreateAppDto.
  * @export
  * @interface CreateAppDto
  */
 export interface CreateAppDto {
     /**
-     *
+     * Название приложения
      * @type {string}
      * @memberof CreateAppDto
      */
     name: string;
     /**
-     *
+     * Описание приложения на русском и английском языках
      * @type {AppDescriptionDto}
      * @memberof CreateAppDto
      */
     description?: AppDescriptionDto;
     /**
-     * URL
+     * URL сайта приложения
      * @type {string}
      * @memberof CreateAppDto
      */
     websiteUrl?: string;
     /**
-     * OAuth- . , .
+     * Независимые политики OAuth-доступа к проекту и от имени пользователя. Если не переданы, обе создаются с пустым явным списком прав.
      * @type {AppOAuthAccessDto}
      * @memberof CreateAppDto
      */
     oauthAccess?: AppOAuthAccessDto;
     /**
-     * , .
+     * Показывать настройки агентов готового решения в проектах, где оно установлено.
      * @type {boolean}
      * @memberof CreateAppDto
      */
     allowInstalledAgentSettingsView?: boolean;
     /**
-     * URL OAuth- authorization_code
+     * URL возврата для OAuth-сценария authorization_code
      * @type {Array<string>}
      * @memberof CreateAppDto
      */
     redirectUris?: Array<string>;
     /**
-     * : oauth , sales_funnel , plugin .
+     * Тип приложения: oauth — интеграция на сайте, sales_funnel — готовое решение, plugin — плагин.
      * @type {string}
      * @memberof CreateAppDto
      */

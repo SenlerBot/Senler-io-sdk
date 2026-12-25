@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,79 +14,79 @@
 
 import { mapValues } from '../runtime';
 /**
- * MessageStatisticsGroupDto.
+ * Поле MessageStatisticsGroupDto.
  * @export
  * @interface MessageStatisticsGroupDto
  */
 export interface MessageStatisticsGroupDto {
     /**
-     *
+     * Отправлено сообщений
      * @type {number}
      * @memberof MessageStatisticsGroupDto
      */
     sent: number;
     /**
-     *
+     * Доставлено сообщений
      * @type {number}
      * @memberof MessageStatisticsGroupDto
      */
     delivered: number;
     /**
-     *
+     * Прочитано сообщений
      * @type {number}
      * @memberof MessageStatisticsGroupDto
      */
     read: number;
     /**
-     *
+     * Сообщения с переходом хотя бы по одной ссылке за период
      * @type {number}
      * @memberof MessageStatisticsGroupDto
      */
     clicked: number;
     /**
-     *
+     * Переходы с учётом повторных
      * @type {number}
      * @memberof MessageStatisticsGroupDto
      */
     clicks: number;
     /**
-     *
+     * Ошибки отправки и доставки
      * @type {number}
      * @memberof MessageStatisticsGroupDto
      */
     failed: number;
     /**
-     *
+     * Доступны подтверждения прочтения
      * @type {boolean}
      * @memberof MessageStatisticsGroupDto
      */
     hasReads: boolean;
     /**
-     *
+     * Есть отслеживаемые ссылки или переходы
      * @type {boolean}
      * @memberof MessageStatisticsGroupDto
      */
     hasLinks: boolean;
     /**
-     * ID , UTC
+     * Тип или ID источника, канал либо начало интервала в UTC
      * @type {string}
      * @memberof MessageStatisticsGroupDto
      */
     key: string;
     /**
-     *
+     * Название канала или отправителя
      * @type {string}
      * @memberof MessageStatisticsGroupDto
      */
     name?: string;
     /**
-     * URL
+     * URL аватара канала или отправителя
      * @type {string}
      * @memberof MessageStatisticsGroupDto
      */
     avatarUrl?: string;
     /**
-     *
+     * Тип канала для значка площадки
      * @type {string}
      * @memberof MessageStatisticsGroupDto
      */

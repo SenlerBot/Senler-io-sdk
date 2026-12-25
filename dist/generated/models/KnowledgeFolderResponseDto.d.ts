@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,85 +10,85 @@
  * Do not edit the class manually.
  */
 /**
- * KnowledgeFolderResponseDto.
+ * Поле KnowledgeFolderResponseDto.
  * @export
  * @interface KnowledgeFolderResponseDto
  */
 export interface KnowledgeFolderResponseDto {
     /**
-     * UUID
+     * UUID папки
      * @type {string}
      * @memberof KnowledgeFolderResponseDto
      */
     id: string;
     /**
-     * UUID
+     * UUID проекта для ресурсов проекта
      * @type {string}
      * @memberof KnowledgeFolderResponseDto
      */
     projectId?: string | null;
     /**
-     *
+     * Тип владельца ресурса базы данных
      * @type {string}
      * @memberof KnowledgeFolderResponseDto
      */
     ownerType: KnowledgeFolderResponseDtoOwnerTypeEnum;
     /**
-     * UUID
+     * UUID владельца ресурса базы данных
      * @type {string}
      * @memberof KnowledgeFolderResponseDto
      */
     ownerId: string;
     /**
-     * ID -
+     * ID приложения-владельца документации
      * @type {string}
      * @memberof KnowledgeFolderResponseDto
      */
     appId?: string | null;
     /**
-     * UUID
+     * UUID родительской папки
      * @type {string}
      * @memberof KnowledgeFolderResponseDto
      */
     parentFolderId?: string | null;
     /**
-     *
+     * Название папки
      * @type {string}
      * @memberof KnowledgeFolderResponseDto
      */
     name: string;
     /**
-     *
+     * Позиция папки в меню документации приложения
      * @type {number}
      * @memberof KnowledgeFolderResponseDto
      */
     documentationSortOrder: number | null;
     /**
-     *
+     * Активна ли папка
      * @type {boolean}
      * @memberof KnowledgeFolderResponseDto
      */
     isActive: boolean;
     /**
-     *
+     * Статус извлечения текста во вложенных файлах
      * @type {string}
      * @memberof KnowledgeFolderResponseDto
      */
     extractionStatus: KnowledgeFolderResponseDtoExtractionStatusEnum;
     /**
-     *
+     * Прогресс извлечения текста во вложенных файлах в процентах
      * @type {number}
      * @memberof KnowledgeFolderResponseDto
      */
     extractionProgressPercent: number;
     /**
-     *
+     * Дата и время создания
      * @type {Date}
      * @memberof KnowledgeFolderResponseDto
      */
     createdAt: Date;
     /**
-     *
+     * Дата и время последнего обновления
      * @type {Date}
      * @memberof KnowledgeFolderResponseDto
      */

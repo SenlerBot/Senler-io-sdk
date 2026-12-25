@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -43,97 +43,97 @@ import {
 } from './UpdateAgentLandingBlockDto';
 
 /**
- * MutateAgentLandingPersonalizationDto.
+ * Поле MutateAgentLandingPersonalizationDto.
  * @export
  * @interface MutateAgentLandingPersonalizationDto
  */
 export interface MutateAgentLandingPersonalizationDto {
     /**
-     * settings_revision
+     * Ожидаемая settings_revision версии
      * @type {number}
      * @memberof MutateAgentLandingPersonalizationDto
      */
     expectedRevision: number;
     /**
-     * : create_page, update_page, delete_page, create_variant, update_variant, delete_variant, copy_block, set_page_rule, set_block_rule, create_rule, update_rule, delete_rule, update_content.
+     * Допустимые значения: create_page, update_page, delete_page, create_variant, update_variant, delete_variant, copy_block, set_page_rule, set_block_rule, create_rule, update_rule, delete_rule, update_content.
      * @type {string}
      * @memberof MutateAgentLandingPersonalizationDto
      */
     operation: MutateAgentLandingPersonalizationDtoOperationEnum;
     /**
-     *
+     * Целевая страница
      * @type {string}
      * @memberof MutateAgentLandingPersonalizationDto
      */
     pageVariantId?: string;
     /**
-     *
+     * Целевой блок или исходный блок при копировании
      * @type {string}
      * @memberof MutateAgentLandingPersonalizationDto
      */
     blockId?: string;
     /**
-     *
+     * Целевой вариант содержимого
      * @type {string}
      * @memberof MutateAgentLandingPersonalizationDto
      */
     blockVariantId?: string;
     /**
-     * ,
+     * Открытый вариант, из которого создаётся копия
      * @type {string}
      * @memberof MutateAgentLandingPersonalizationDto
      */
     sourceVariantId?: string;
     /**
-     * name.
+     * Поле name.
      * @type {string}
      * @memberof MutateAgentLandingPersonalizationDto
      */
     name?: string;
     /**
-     * outcome id.
+     * Поле outcome id.
      * @type {string}
      * @memberof MutateAgentLandingPersonalizationDto
      */
     outcomeId?: string | null;
     /**
-     * rule id.
+     * Поле rule id.
      * @type {string}
      * @memberof MutateAgentLandingPersonalizationDto
      */
     ruleId?: string | null;
     /**
-     * ID / . null
+     * ID запасной страницы/варианта блока. Для блока null означает скрыть
      * @type {string}
      * @memberof MutateAgentLandingPersonalizationDto
      */
     fallbackVariantId?: string | null;
     /**
-     * set_page_rule set_block_rule. ; , .
+     * Обязательный полный набор привязок для set_page_rule и set_block_rule. Каждый вариант набора должен встретиться ровно один раз; правило, привязки и запасной вариант сохраняются атомарно.
      * @type {Array<LandingVariantBindingDto>}
      * @memberof MutateAgentLandingPersonalizationDto
      */
     variantBindings?: Array<LandingVariantBindingDto>;
     /**
-     *
+     * Полный порядок вкладок изменяемого набора
      * @type {Array<string>}
      * @memberof MutateAgentLandingPersonalizationDto
      */
     orderedVariantIds?: Array<string>;
     /**
-     *
+     * Условие выбора варианта персонализации страницы
      * @type {LandingRuleDto}
      * @memberof MutateAgentLandingPersonalizationDto
      */
     rule?: LandingRuleDto;
     /**
-     * ;
+     * Локальное содержимое нового варианта; сегмент подписки определяется сервером
      * @type {AgentLandingVariantInitialContentDto}
      * @memberof MutateAgentLandingPersonalizationDto
      */
     initialContent?: AgentLandingVariantInitialContentDto;
     /**
-     * ;
+     * Содержимое варианта; сегмент подписки определяется сервером по агенту
      * @type {UpdateAgentLandingBlockDto}
      * @memberof MutateAgentLandingPersonalizationDto
      */

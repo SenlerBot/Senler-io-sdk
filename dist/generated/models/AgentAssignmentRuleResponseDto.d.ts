@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,95 +12,95 @@
 import type { AssignmentRuleAgentDto } from './AssignmentRuleAgentDto';
 import type { AssignmentRuleChannelDto } from './AssignmentRuleChannelDto';
 /**
- * AgentAssignmentRuleResponseDto.
+ * Поле AgentAssignmentRuleResponseDto.
  * @export
  * @interface AgentAssignmentRuleResponseDto
  */
 export interface AgentAssignmentRuleResponseDto {
     /**
-     * ID
+     * Уникальный ID правила автоназначения
      * @type {string}
      * @memberof AgentAssignmentRuleResponseDto
      */
     id: string;
     /**
-     * ID ,
+     * ID проекта, к которому относится правило
      * @type {string}
      * @memberof AgentAssignmentRuleResponseDto
      */
     projectId: string;
     /**
-     * ID .
+     * ID канала для исключения.
      *
-     * - NULL ( )
-     * - UUID ()
+     * - NULL → правило для ВСЕГО проекта (дефолтный агент)
+     * - UUID → правило для конкретного канала (исключение)
      *
-     * :
-     * - { channel_id: null } " X"
-     * - { channel_id: "vk-uuid" } " VK Y "
+     * Примеры:
+     * - { channel_id: null } → "Все диалоги проекта получают агента X"
+     * - { channel_id: "vk-uuid" } → "Диалоги из VK канала получают агента Y вместо дефолтного"
      * @type {string}
      * @memberof AgentAssignmentRuleResponseDto
      */
     channelId?: string | null;
     /**
-     * ID .
+     * ID сегмента.
      *
-     * - NULL
-     * - ObjectId
+     * - NULL → правило не привязано к сегменту
+     * - ObjectId → правило для участников конкретного сегмента
      * @type {string}
      * @memberof AgentAssignmentRuleResponseDto
      */
     segmentId?: string | null;
     /**
-     * ID .
+     * ID агента для автоназначения.
      *
-     * - UUID
-     * - NULL ( )
+     * - UUID → диалоги получают агента
+     * - NULL → диалоги БЕЗ агента (явное отключение автоназначения)
      * @type {string}
      * @memberof AgentAssignmentRuleResponseDto
      */
     agentId?: string | null;
     /**
-     *
+     * Роль агента в диалоге
      * @type {string}
      * @memberof AgentAssignmentRuleResponseDto
      */
     role: AgentAssignmentRuleResponseDtoRoleEnum;
     /**
-     * .
+     * Активность правила.
      *
-     * - true ,
-     * - false ,
+     * - true → правило работает, агент автоматически назначается
+     * - false → правило отключено, не используется
      * @type {boolean}
      * @memberof AgentAssignmentRuleResponseDto
      */
     isActive: boolean;
     /**
-     * . all = , private = (1-on-1), group = (2+)
+     * Категория диалогов. all = все, private = личные (1-on-1), group = групповые (2+)
      * @type {string}
      * @memberof AgentAssignmentRuleResponseDto
      */
     dialogScope?: AgentAssignmentRuleResponseDtoDialogScopeEnum | null;
     /**
-     * . is_active !
+     * Данные агента. Проверяйте is_active на фронте!
      * @type {AssignmentRuleAgentDto}
      * @memberof AgentAssignmentRuleResponseDto
      */
     agent?: AssignmentRuleAgentDto;
     /**
-     * . NULL =
+     * Данные канала. NULL = правило проекта или сегмента
      * @type {AssignmentRuleChannelDto}
      * @memberof AgentAssignmentRuleResponseDto
      */
     channel?: AssignmentRuleChannelDto | null;
     /**
-     * (ISO 8601)
+     * Дата и время создания правила (ISO 8601)
      * @type {Date}
      * @memberof AgentAssignmentRuleResponseDto
      */
     createdAt: Date;
     /**
-     * (ISO 8601)
+     * Дата и время последнего обновления правила (ISO 8601)
      * @type {Date}
      * @memberof AgentAssignmentRuleResponseDto
      */

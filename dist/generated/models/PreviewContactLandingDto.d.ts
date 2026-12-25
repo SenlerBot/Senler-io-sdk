@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -13,49 +13,49 @@ import type { LandingVisitTrafficDto } from './LandingVisitTrafficDto';
 import type { LandingPreviewDataDto } from './LandingPreviewDataDto';
 import type { LandingPreviewRuleOutcomeDto } from './LandingPreviewRuleOutcomeDto';
 /**
- * PreviewContactLandingDto.
+ * Поле PreviewContactLandingDto.
  * @export
  * @interface PreviewContactLandingDto
  */
 export interface PreviewContactLandingDto {
     /**
-     * . .
+     * Ручной предпросмотр результатов правил без вычисления условий и вызова ИИ. Невыбранные результаты используют запасной показ.
      * @type {Array<LandingPreviewRuleOutcomeDto>}
      * @memberof PreviewContactLandingDto
      */
     ruleOutcomes?: Array<LandingPreviewRuleOutcomeDto>;
     /**
-     * ;
+     * Эмуляция входных данных; переопределяет контекст только для этого предпросмотра
      * @type {LandingPreviewDataDto}
      * @memberof PreviewContactLandingDto
      */
     inputData?: LandingPreviewDataDto;
     /**
-     * page variant id.
+     * Поле page variant id.
      * @type {string}
      * @memberof PreviewContactLandingDto
      */
     pageVariantId?: string;
     /**
-     * block variant ids.
+     * Список значений поля block variant ids.
      * @type {Array<string>}
      * @memberof PreviewContactLandingDto
      */
     blockVariantIds?: Array<string>;
     /**
-     *
+     * Источник посещения и метки трафика
      * @type {LandingVisitTrafficDto}
      * @memberof PreviewContactLandingDto
      */
     traffic?: LandingVisitTrafficDto;
     /**
-     * ID , 24 . channel_id, .
+     * ID контакта в проекте, 24 шестнадцатеричных символа. Канал указывается отдельно в channel_id, если метод поддерживает выбор канала.
      * @type {string}
      * @memberof PreviewContactLandingDto
      */
     contactId: string;
     /**
-     * . , . .
+     * Канал контакта для профиля или диалога. Если подходящих каналов несколько, выберите один. Для общих данных не нужен.
      * @type {string}
      * @memberof PreviewContactLandingDto
      */

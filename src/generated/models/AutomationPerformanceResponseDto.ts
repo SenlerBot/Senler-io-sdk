@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,37 +29,37 @@ import {
 } from './AutomationPerformanceSummaryDto';
 
 /**
- * AutomationPerformanceResponseDto.
+ * Поле AutomationPerformanceResponseDto.
  * @export
  * @interface AutomationPerformanceResponseDto
  */
 export interface AutomationPerformanceResponseDto {
     /**
-     * data through.
+     * Поле data through.
      * @type {Date}
      * @memberof AutomationPerformanceResponseDto
      */
     dataThrough: Date;
     /**
-     * telemetry coverage from.
+     * Поле telemetry coverage from.
      * @type {Date}
      * @memberof AutomationPerformanceResponseDto
      */
     telemetryCoverageFrom: Date | null;
     /**
-     * : 5m, 1h, 6h, 1d.
+     * Допустимые значения: 5m, 1h, 6h, 1d.
      * @type {string}
      * @memberof AutomationPerformanceResponseDto
      */
     granularity: AutomationPerformanceResponseDtoGranularityEnum;
     /**
-     * .
+     * Сводные показатели за выбранный период.
      * @type {AutomationPerformanceSummaryDto}
      * @memberof AutomationPerformanceResponseDto
      */
     summary: AutomationPerformanceSummaryDto;
     /**
-     * series.
+     * Список значений поля series.
      * @type {Array<AutomationPerformancePointDto>}
      * @memberof AutomationPerformanceResponseDto
      */

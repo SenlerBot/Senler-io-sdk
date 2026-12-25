@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,55 +10,55 @@
  * Do not edit the class manually.
  */
 /**
- * AvitoChannelDataDto.
+ * Поле AvitoChannelDataDto.
  * @export
  * @interface AvitoChannelDataDto
  */
 export interface AvitoChannelDataDto {
     /**
-     * ID Avito
+     * ID подключенного аккаунта Avito
      * @type {number}
      * @memberof AvitoChannelDataDto
      */
     accountUserId?: number;
     /**
-     * Avito
+     * Имя подключенного аккаунта Avito
      * @type {string}
      * @memberof AvitoChannelDataDto
      */
     accountName?: string;
     /**
-     * URL Avito
+     * URL профиля подключенного аккаунта Avito
      * @type {string}
      * @memberof AvitoChannelDataDto
      */
     profileUrl?: string;
     /**
-     *
+     * Включен ли вебхук
      * @type {boolean}
      * @memberof AvitoChannelDataDto
      */
     webhookEnabled?: boolean;
     /**
-     *
+     * Статус вебхука
      * @type {string}
      * @memberof AvitoChannelDataDto
      */
     webhookStatus?: AvitoChannelDataDtoWebhookStatusEnum;
     /**
-     * ( )
+     * Ошибка вебхука (если есть)
      * @type {string}
      * @memberof AvitoChannelDataDto
      */
     webhookError?: string;
     /**
-     * ( )
+     * Предупреждение вебхука (если есть)
      * @type {string}
      * @memberof AvitoChannelDataDto
      */
     webhookWarning?: string;
     /**
-     *
+     * Время последней фактической проверки вебхука на стороне платформы
      * @type {string}
      * @memberof AvitoChannelDataDto
      */

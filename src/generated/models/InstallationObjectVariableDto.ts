@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,25 +14,25 @@
 
 import { mapValues } from '../runtime';
 /**
- * InstallationObjectVariableDto.
+ * Поле InstallationObjectVariableDto.
  * @export
  * @interface InstallationObjectVariableDto
  */
 export interface InstallationObjectVariableDto {
     /**
-     *
+     * Куда подставляется значение переменной
      * @type {string}
      * @memberof InstallationObjectVariableDto
      */
     target: InstallationObjectVariableDtoTargetEnum;
     /**
-     *
+     * Название переменной приложения
      * @type {string}
      * @memberof InstallationObjectVariableDto
      */
     variableName: string;
     /**
-     * value.
+     * Поле value.
      * @type {{ [key: string]: any; }}
      * @memberof InstallationObjectVariableDto
      */

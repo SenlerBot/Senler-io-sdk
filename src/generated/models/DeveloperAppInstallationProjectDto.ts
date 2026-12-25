@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,55 +14,55 @@
 
 import { mapValues } from '../runtime';
 /**
- * DeveloperAppInstallationProjectDto.
+ * Поле DeveloperAppInstallationProjectDto.
  * @export
  * @interface DeveloperAppInstallationProjectDto
  */
 export interface DeveloperAppInstallationProjectDto {
     /**
-     * ID .
+     * ID установки приложения.
      * @type {string}
      * @memberof DeveloperAppInstallationProjectDto
      */
     id: string;
     /**
-     * ID .
+     * Внутренний ID проекта.
      * @type {string}
      * @memberof DeveloperAppInstallationProjectDto
      */
     projectId: string;
     /**
-     * ID .
+     * Короткий публичный ID проекта.
      * @type {string}
      * @memberof DeveloperAppInstallationProjectDto
      */
     projectPublicId: string | null;
     /**
-     * .
+     * Название проекта.
      * @type {string}
      * @memberof DeveloperAppInstallationProjectDto
      */
     projectName: string | null;
     /**
-     * URL .
+     * URL аватара проекта.
      * @type {string}
      * @memberof DeveloperAppInstallationProjectDto
      */
     projectAvatarUrl: string | null;
     /**
-     * : active, paused, setup_pending, revoked, uninstalled.
+     * Допустимые значения: active, paused, setup_pending, revoked, uninstalled.
      * @type {string}
      * @memberof DeveloperAppInstallationProjectDto
      */
     status: DeveloperAppInstallationProjectDtoStatusEnum;
     /**
-     * installed at.
+     * Поле installed at.
      * @type {Date}
      * @memberof DeveloperAppInstallationProjectDto
      */
     installedAt: Date;
     /**
-     * removed at.
+     * Поле removed at.
      * @type {Date}
      * @memberof DeveloperAppInstallationProjectDto
      */

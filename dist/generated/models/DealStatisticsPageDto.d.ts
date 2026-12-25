@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,19 +11,19 @@
  */
 import type { DealStatisticDto } from './DealStatisticDto';
 /**
- * DealStatisticsPageDto.
+ * Поле DealStatisticsPageDto.
  * @export
  * @interface DealStatisticsPageDto
  */
 export interface DealStatisticsPageDto {
     /**
-     *
+     * Записи текущей страницы
      * @type {Array<DealStatisticDto>}
      * @memberof DealStatisticsPageDto
      */
     items: Array<DealStatisticDto>;
     /**
-     *
+     * Курсор продолжения выборки
      * @type {string}
      * @memberof DealStatisticsPageDto
      */

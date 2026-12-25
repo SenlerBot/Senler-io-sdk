@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,13 +22,13 @@ import {
 } from './EventPollSnapshotDto';
 
 /**
- * EventPollSnapshotRefreshResponseDto.
+ * Поле EventPollSnapshotRefreshResponseDto.
  * @export
  * @interface EventPollSnapshotRefreshResponseDto
  */
 export interface EventPollSnapshotRefreshResponseDto {
     /**
-     * snapshot
+     * Обновленный snapshot опроса
      * @type {EventPollSnapshotDto}
      * @memberof EventPollSnapshotRefreshResponseDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,31 +14,31 @@
 
 import { mapValues } from '../runtime';
 /**
- * LandingRuleDecisionDto.
+ * Поле LandingRuleDecisionDto.
  * @export
  * @interface LandingRuleDecisionDto
  */
 export interface LandingRuleDecisionDto {
     /**
-     * rule id.
+     * Поле rule id.
      * @type {string}
      * @memberof LandingRuleDecisionDto
      */
     ruleId: string;
     /**
-     * outcome id.
+     * Поле outcome id.
      * @type {string}
      * @memberof LandingRuleDecisionDto
      */
     outcomeId: string | null;
     /**
-     * : rule, fallback, link, preview.
+     * Допустимые значения: rule, fallback, link, preview.
      * @type {string}
      * @memberof LandingRuleDecisionDto
      */
     source: LandingRuleDecisionDtoSourceEnum;
     /**
-     * reason.
+     * Поле reason.
      * @type {string}
      * @memberof LandingRuleDecisionDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,55 +10,55 @@
  * Do not edit the class manually.
  */
 /**
- * EventAttachmentContactDto.
+ * Поле EventAttachmentContactDto.
  * @export
  * @interface EventAttachmentContactDto
  */
 export interface EventAttachmentContactDto {
     /**
-     *
+     * Отображаемое имя контакта
      * @type {string}
      * @memberof EventAttachmentContactDto
      */
     displayName?: string;
     /**
-     *
+     * Имя контакта
      * @type {string}
      * @memberof EventAttachmentContactDto
      */
     firstName?: string;
     /**
-     *
+     * Фамилия контакта
      * @type {string}
      * @memberof EventAttachmentContactDto
      */
     lastName?: string;
     /**
-     * Username
+     * Username контакта на платформе
      * @type {string}
      * @memberof EventAttachmentContactDto
      */
     username?: string;
     /**
-     * ,
+     * Номер телефона контакта, если платформа передала его
      * @type {string}
      * @memberof EventAttachmentContactDto
      */
     phoneNumber?: string;
     /**
-     * ID
+     * ID пользователя контакта на платформе
      * @type {string}
      * @memberof EventAttachmentContactDto
      */
     userId?: string;
     /**
-     * vCard ,
+     * vCard контакта, если платформа передала его
      * @type {string}
      * @memberof EventAttachmentContactDto
      */
     vcard?: string;
     /**
-     *
+     * Контакт является ботом на платформе
      * @type {boolean}
      * @memberof EventAttachmentContactDto
      */

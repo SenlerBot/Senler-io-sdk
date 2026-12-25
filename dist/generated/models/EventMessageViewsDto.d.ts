@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * EventMessageViewsDto.
+ * Поле EventMessageViewsDto.
  * @export
  * @interface EventMessageViewsDto
  */
 export interface EventMessageViewsDto {
     /**
-     *
+     * Количество просмотров
      * @type {number}
      * @memberof EventMessageViewsDto
      */
     count?: number;
     /**
-     *
+     * Уникальные просмотры
      * @type {number}
      * @memberof EventMessageViewsDto
      */
     uniqueViewers?: number;
     /**
-     *
+     * Время последнего просмотра
      * @type {Date}
      * @memberof EventMessageViewsDto
      */

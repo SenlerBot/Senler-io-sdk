@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,67 +14,67 @@
 
 import { mapValues } from '../runtime';
 /**
- * ChannelAccessDto.
+ * Поле ChannelAccessDto.
  * @export
  * @interface ChannelAccessDto
  */
 export interface ChannelAccessDto {
     /**
-     *
+     * Может просматривать конкретный канал
      * @type {boolean}
      * @memberof ChannelAccessDto
      */
     canViewChannel: boolean;
     /**
-     *
+     * Может управлять конкретным каналом
      * @type {boolean}
      * @memberof ChannelAccessDto
      */
     canManageChannel: boolean;
     /**
-     *
+     * Может просматривать диалоги в рамках доступных каналов
      * @type {boolean}
      * @memberof ChannelAccessDto
      */
     canViewDialogs: boolean;
     /**
-     *
+     * Может управлять диалогами в рамках доступных каналов
      * @type {boolean}
      * @memberof ChannelAccessDto
      */
     canManageDialogs: boolean;
     /**
-     *
+     * Может просматривать контакты в рамках доступных каналов
      * @type {boolean}
      * @memberof ChannelAccessDto
      */
     canViewContacts: boolean;
     /**
-     *
+     * Может управлять контактами в рамках доступных каналов
      * @type {boolean}
      * @memberof ChannelAccessDto
      */
     canManageContacts: boolean;
     /**
-     * spaces
+     * Может просматривать spaces в рамках доступных каналов
      * @type {boolean}
      * @memberof ChannelAccessDto
      */
     canViewSpaces: boolean;
     /**
-     * spaces
+     * Может управлять spaces в рамках доступных каналов
      * @type {boolean}
      * @memberof ChannelAccessDto
      */
     canManageSpaces: boolean;
     /**
-     * data sources
+     * Может просматривать data sources в рамках доступных каналов
      * @type {boolean}
      * @memberof ChannelAccessDto
      */
     canViewDataSources: boolean;
     /**
-     * data sources
+     * Может управлять data sources в рамках доступных каналов
      * @type {boolean}
      * @memberof ChannelAccessDto
      */

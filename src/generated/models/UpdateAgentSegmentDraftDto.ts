@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,37 +22,37 @@ import {
 } from './SegmentRequiredConsentDto';
 
 /**
- * . version_id/revision expected_version_id/expected_revision.
+ * Настройки подписки для сохранения в черновик агента. Передайте полный набор настроек и version_id/revision из последнего чтения как expected_version_id/expected_revision.
  * @export
  * @interface UpdateAgentSegmentDraftDto
  */
 export interface UpdateAgentSegmentDraftDto {
     /**
-     * version_id . , null expected_revision: 0. HTTP 409.
+     * Значение version_id из последнего ответа этого метода. Если черновика нет, передайте null вместе с expected_revision: 0. Устаревшая версия приводит к HTTP 409.
      * @type {string}
      * @memberof UpdateAgentSegmentDraftDto
      */
     expectedVersionId: string | null;
     /**
-     * revision ; 0, . HTTP 409 .
+     * Значение revision из последнего чтения черновика; 0, если черновика нет. При HTTP 409 перечитайте настройки и согласуйте изменения перед повторным сохранением.
      * @type {number}
      * @memberof UpdateAgentSegmentDraftDto
      */
     expectedRevision: number;
     /**
-     * . ; .
+     * Полный список обязательных соглашений после публикации агента. Заменяет прежний список; пустой массив убирает обязательные соглашения.
      * @type {Array<SegmentRequiredConsentDto>}
      * @memberof UpdateAgentSegmentDraftDto
      */
     requiredConsents: Array<SegmentRequiredConsentDto>;
     /**
-     * . : null . ; null.
+     * Текст над системным сообщением со списком соглашений. Поле нужно передать: null очищает текст. Пробелы по краям удаляются; пустая строка сохраняется как null.
      * @type {string}
      * @memberof UpdateAgentSegmentDraftDto
      */
     consentPromptText: string | null;
     /**
-     * : primary , background ; null .
+     * Роль назначаемого после подписки агента: primary — основной, background — фоновый; null — не назначать агента.
      * @type {string}
      * @memberof UpdateAgentSegmentDraftDto
      */

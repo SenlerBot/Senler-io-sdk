@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,43 +14,43 @@
 
 import { mapValues } from '../runtime';
 /**
- * CreateStringVariableDto.
+ * Поле CreateStringVariableDto.
  * @export
  * @interface CreateStringVariableDto
  */
 export interface CreateStringVariableDto {
     /**
-     *
+     * Имя переменной
      * @type {string}
      * @memberof CreateStringVariableDto
      */
     name: string;
     /**
-     *
+     * Краткое описание
      * @type {string}
      * @memberof CreateStringVariableDto
      */
     description?: string;
     /**
-     * AI
+     * Детальная инструкция для AI агента
      * @type {string}
      * @memberof CreateStringVariableDto
      */
     agentInstruction?: string;
     /**
-     * value.
+     * Поле value.
      * @type {string}
      * @memberof CreateStringVariableDto
      */
     value: string;
     /**
-     * .
+     * Хранить строку как секрет.
      * @type {boolean}
      * @memberof CreateStringVariableDto
      */
     isSecret?: boolean;
     /**
-     * HTTPS origin, .
+     * HTTPS origin, которому разрешено получать секрет.
      * @type {string}
      * @memberof CreateStringVariableDto
      */

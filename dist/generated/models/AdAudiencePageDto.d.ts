@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,19 +11,19 @@
  */
 import type { AdAudienceResponseDto } from './AdAudienceResponseDto';
 /**
- * AdAudiencePageDto.
+ * Поле AdAudiencePageDto.
  * @export
  * @interface AdAudiencePageDto
  */
 export interface AdAudiencePageDto {
     /**
-     * 100 ID
+     * До 100 связей в порядке ID
      * @type {Array<AdAudienceResponseDto>}
      * @memberof AdAudiencePageDto
      */
     items: Array<AdAudienceResponseDto>;
     /**
-     * after . .
+     * Передайте в after для следующей страницы. Отсутствует на последней.
      * @type {string}
      * @memberof AdAudiencePageDto
      */

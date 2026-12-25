@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -51,8 +52,8 @@ export interface DeleteAccessRequest {
 export class AppAccessGrantsApi extends runtime.BaseAPI {
 
     /**
-     * .
-     *
+     * Открывает проекту доступ к непубличному приложению.
+     * Открыть доступ проекту
      */
     async accessRaw(requestParameters: AccessRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppAccessGrantResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -79,11 +80,7 @@ export class AppAccessGrantsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_catalog"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_catalog"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/access`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))),
             method: 'POST',
@@ -96,8 +93,8 @@ export class AppAccessGrantsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Открывает проекту доступ к непубличному приложению.
+     * Открыть доступ проекту
      */
     async access(requestParameters: AccessRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppAccessGrantResponseDto> {
         const response = await this.accessRaw(requestParameters, initOverrides);
@@ -105,8 +102,8 @@ export class AppAccessGrantsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает проекты, которым открыт доступ к непубличному приложению.
+     * Получить доступы непубличного приложения
      */
     async appAccessGrantsGetAccessRaw(requestParameters: AppAccessGrantsGetAccessRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AppAccessGrantResponseDto>>> {
         if (requestParameters['appId'] == null) {
@@ -124,11 +121,7 @@ export class AppAccessGrantsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/access`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))),
             method: 'GET',
@@ -140,8 +133,8 @@ export class AppAccessGrantsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает проекты, которым открыт доступ к непубличному приложению.
+     * Получить доступы непубличного приложения
      */
     async appAccessGrantsGetAccess(requestParameters: AppAccessGrantsGetAccessRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AppAccessGrantResponseDto>> {
         const response = await this.appAccessGrantsGetAccessRaw(requestParameters, initOverrides);
@@ -149,8 +142,8 @@ export class AppAccessGrantsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Закрывает проекту доступ к непубличному приложению.
+     * Отозвать доступ проекта
      */
     async deleteAccessRaw(requestParameters: DeleteAccessRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
         if (requestParameters['appId'] == null) {
@@ -175,11 +168,7 @@ export class AppAccessGrantsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_catalog"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_catalog"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/access/{projectId}`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'DELETE',
@@ -191,8 +180,8 @@ export class AppAccessGrantsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Закрывает проекту доступ к непубличному приложению.
+     * Отозвать доступ проекта
      */
     async deleteAccess(requestParameters: DeleteAccessRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.deleteAccessRaw(requestParameters, initOverrides);

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * AutomationRandomBranchDto.
+ * Поле AutomationRandomBranchDto.
  * @export
  * @interface AutomationRandomBranchDto
  */
 export interface AutomationRandomBranchDto {
     /**
-     * UUID .
+     * Стабильный UUID выхода ветки.
      * @type {string}
      * @memberof AutomationRandomBranchDto
      */
     branchId: string;
     /**
-     * .
+     * Название ветки.
      * @type {string}
      * @memberof AutomationRandomBranchDto
      */
     name: string;
     /**
-     * .
+     * Относительный вес ветки.
      * @type {number}
      * @memberof AutomationRandomBranchDto
      */

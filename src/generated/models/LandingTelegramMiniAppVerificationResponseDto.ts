@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,55 +14,55 @@
 
 import { mapValues } from '../runtime';
 /**
- * LandingTelegramMiniAppVerificationResponseDto.
+ * Поле LandingTelegramMiniAppVerificationResponseDto.
  * @export
  * @interface LandingTelegramMiniAppVerificationResponseDto
  */
 export interface LandingTelegramMiniAppVerificationResponseDto {
     /**
-     * UUID Telegram-
+     * UUID Telegram-канала
      * @type {string}
      * @memberof LandingTelegramMiniAppVerificationResponseDto
      */
     channelId: string;
     /**
-     * ID
+     * Короткий публичный ID канала
      * @type {string}
      * @memberof LandingTelegramMiniAppVerificationResponseDto
      */
     channelPublicId: string;
     /**
-     * .
+     * Тип проверки.
      * @type {string}
      * @memberof LandingTelegramMiniAppVerificationResponseDto
      */
     mode: LandingTelegramMiniAppVerificationResponseDtoModeEnum;
     /**
-     * Mini App.
+     * Короткое имя проверяемого Mini App.
      * @type {string}
      * @memberof LandingTelegramMiniAppVerificationResponseDto
      */
     shortName: string | null;
     /**
-     * .
+     * Статус запуска проверки.
      * @type {string}
      * @memberof LandingTelegramMiniAppVerificationResponseDto
      */
     status: LandingTelegramMiniAppVerificationResponseDtoStatusEnum;
     /**
-     * Telegram.
+     * Ссылка для открытия проверки в Telegram.
      * @type {string}
      * @memberof LandingTelegramMiniAppVerificationResponseDto
      */
     verificationUrl: string | null;
     /**
-     * , .
+     * Ошибка, если проверку нельзя запустить.
      * @type {string}
      * @memberof LandingTelegramMiniAppVerificationResponseDto
      */
     error: string | null;
     /**
-     * .
+     * Время истечения токена подтверждения.
      * @type {Date}
      * @memberof LandingTelegramMiniAppVerificationResponseDto
      */

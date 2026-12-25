@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,43 +22,43 @@ import {
 } from './ContactTableIssueDto';
 
 /**
- * ImportProcessResultDto.
+ * Поле ImportProcessResultDto.
  * @export
  * @interface ImportProcessResultDto
  */
 export interface ImportProcessResultDto {
     /**
-     * ;
+     * Первые ошибки импорта с номерами исходных строк; полный список доступен через метод скачивания отчёта
      * @type {Array<ContactTableIssueDto>}
      * @memberof ImportProcessResultDto
      */
     fileErrors?: Array<ContactTableIssueDto>;
     /**
-     * . Senler.ru .
+     * Пропущенные записи. При импорте из Senler.ru у контакта уже есть выбранный канал.
      * @type {number}
      * @memberof ImportProcessResultDto
      */
     skipped?: number;
     /**
-     * . Senler.ru , .
+     * Количество добавленных записей. При импорте из Senler.ru учитываются новые связи с каналом, в том числе у существующих контактов.
      * @type {number}
      * @memberof ImportProcessResultDto
      */
     imported: number;
     /**
-     * . Senler.ru 0.
+     * Количество обновлённых записей. При импорте из Senler.ru всегда 0.
      * @type {number}
      * @memberof ImportProcessResultDto
      */
     updated: number;
     /**
-     *
+     * Количество ошибок
      * @type {number}
      * @memberof ImportProcessResultDto
      */
     failed: number;
     /**
-     *
+     * Время выполнения в миллисекундах
      * @type {number}
      * @memberof ImportProcessResultDto
      */

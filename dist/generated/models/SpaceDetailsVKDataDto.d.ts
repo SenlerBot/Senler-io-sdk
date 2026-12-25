@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,97 +10,97 @@
  * Do not edit the class manually.
  */
 /**
- * SpaceDetailsVKDataDto.
+ * Поле SpaceDetailsVKDataDto.
  * @export
  * @interface SpaceDetailsVKDataDto
  */
 export interface SpaceDetailsVKDataDto {
     /**
-     * ID VK.
+     * ID беседы или пользователя VK.
      * @type {number}
      * @memberof SpaceDetailsVKDataDto
      */
     peerId?: number;
     /**
-     * ID VK.
+     * ID владельца объекта VK.
      * @type {number}
      * @memberof SpaceDetailsVKDataDto
      */
     ownerId?: number;
     /**
-     * ID VK.
+     * ID записи VK.
      * @type {number}
      * @memberof SpaceDetailsVKDataDto
      */
     postId?: number;
     /**
-     * ID VK.
+     * ID темы VK.
      * @type {number}
      * @memberof SpaceDetailsVKDataDto
      */
     topicId?: number;
     /**
-     * ID VK.
+     * ID комментария VK.
      * @type {number}
      * @memberof SpaceDetailsVKDataDto
      */
     commentId?: number;
     /**
-     * VK.
+     * Короткое имя страницы VK.
      * @type {string}
      * @memberof SpaceDetailsVKDataDto
      */
     screenName?: string;
     /**
-     * ID VK.
+     * ID автора записи VK.
      * @type {number}
      * @memberof SpaceDetailsVKDataDto
      */
     postAuthorId?: number;
     /**
-     * VK Unix timestamp.
+     * Дата записи VK в формате Unix timestamp.
      * @type {number}
      * @memberof SpaceDetailsVKDataDto
      */
     postDate?: number;
     /**
-     * VK.
+     * Тип записи VK.
      * @type {string}
      * @memberof SpaceDetailsVKDataDto
      */
     postType?: string;
     /**
-     * ID VK.
+     * ID подписанта записи VK.
      * @type {number}
      * @memberof SpaceDetailsVKDataDto
      */
     signerId?: number;
     /**
-     * VK .
+     * У записи VK есть история репостов.
      * @type {boolean}
      * @memberof SpaceDetailsVKDataDto
      */
     copyHistoryPresent?: boolean;
     /**
-     * ID VK.
+     * ID автора темы VK.
      * @type {number}
      * @memberof SpaceDetailsVKDataDto
      */
     topicCreatedBy?: number;
     /**
-     * VK Unix timestamp.
+     * Дата обновления темы VK в формате Unix timestamp.
      * @type {number}
      * @memberof SpaceDetailsVKDataDto
      */
     topicUpdatedAt?: number;
     /**
-     * VK .
+     * Тема VK закрыта для новых сообщений.
      * @type {boolean}
      * @memberof SpaceDetailsVKDataDto
      */
     isClosed?: boolean;
     /**
-     * VK .
+     * Тема VK закреплена.
      * @type {boolean}
      * @memberof SpaceDetailsVKDataDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,31 +11,31 @@
  */
 import type { LandingPublicCatalogItemDto } from './LandingPublicCatalogItemDto';
 /**
- * LandingPublicCatalogResponseDto.
+ * Поле LandingPublicCatalogResponseDto.
  * @export
  * @interface LandingPublicCatalogResponseDto
  */
 export interface LandingPublicCatalogResponseDto {
     /**
-     *
+     * Язык публичного интерфейса проекта
      * @type {string}
      * @memberof LandingPublicCatalogResponseDto
      */
     language: LandingPublicCatalogResponseDtoLanguageEnum;
     /**
-     * .
+     * Что показывать при открытии постоянного адреса канала.
      * @type {string}
      * @memberof LandingPublicCatalogResponseDto
      */
     targetMode: LandingPublicCatalogResponseDtoTargetModeEnum;
     /**
-     * ID landing.
+     * Публичный ID выбранного лендинга для режима landing.
      * @type {string}
      * @memberof LandingPublicCatalogResponseDto
      */
     targetLandingPublicId: string | null;
     /**
-     * , .
+     * Лендинги, включённые в публичный список.
      * @type {Array<LandingPublicCatalogItemDto>}
      * @memberof LandingPublicCatalogResponseDto
      */

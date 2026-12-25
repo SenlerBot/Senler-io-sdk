@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,67 +10,67 @@
  * Do not edit the class manually.
  */
 /**
- * EmailProviderPresetDto.
+ * Поле EmailProviderPresetDto.
  * @export
  * @interface EmailProviderPresetDto
  */
 export interface EmailProviderPresetDto {
     /**
-     *
+     * Идентификатор провайдера
      * @type {string}
      * @memberof EmailProviderPresetDto
      */
     id: string;
     /**
-     *
+     * Отображаемое имя провайдера
      * @type {string}
      * @memberof EmailProviderPresetDto
      */
     name: string;
     /**
-     * IMAP-.
+     * IMAP-хост.
      * @type {string}
      * @memberof EmailProviderPresetDto
      */
     imapHost: string;
     /**
-     * IMAP-.
+     * IMAP-порт.
      * @type {number}
      * @memberof EmailProviderPresetDto
      */
     imapPort: number;
     /**
-     * SMTP-.
+     * SMTP-хост.
      * @type {string}
      * @memberof EmailProviderPresetDto
      */
     smtpHost: string;
     /**
-     * SMTP-.
+     * SMTP-порт.
      * @type {number}
      * @memberof EmailProviderPresetDto
      */
     smtpPort: number;
     /**
-     * TLS
+     * Использовать TLS
      * @type {boolean}
      * @memberof EmailProviderPresetDto
      */
     tls: boolean;
     /**
-     *
+     * Подсказка по авторизации на русском
      * @type {string}
      * @memberof EmailProviderPresetDto
      */
     authHintRu: string;
     /**
-     *
+     * Подсказка по авторизации на английском
      * @type {string}
      * @memberof EmailProviderPresetDto
      */
     authHintEn: string;
     /**
-     * app password
+     * Ссылка на инструкцию или страницу генерации app password
      * @type {string}
      * @memberof EmailProviderPresetDto
      */

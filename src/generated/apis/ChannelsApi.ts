@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -213,8 +214,8 @@ export interface TokensSyncRequest {
 export class ChannelsApi extends runtime.BaseAPI {
 
     /**
-     * . ; .
-     *
+     * Запускает повторное восстановление подключения после сбоя. Ручная пауза и отключение вебхука сохраняются; повтор не меняет дату возобновления приёма сообщений.
+     * Повторить подключение канала после оплаты
      */
     async billingRetryRaw(requestParameters: BillingRetryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SuccessResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -232,24 +233,7 @@ export class ChannelsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_channels"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_channels"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_channels"]],["oauth2-user",["can_manage_channels"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/channels/{id}/billing-retry`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -261,8 +245,8 @@ export class ChannelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . ; .
-     *
+     * Запускает повторное восстановление подключения после сбоя. Ручная пауза и отключение вебхука сохраняются; повтор не меняет дату возобновления приёма сообщений.
+     * Повторить подключение канала после оплаты
      */
     async billingRetry(requestParameters: BillingRetryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuccessResponseDto> {
         const response = await this.billingRetryRaw(requestParameters, initOverrides);
@@ -270,8 +254,8 @@ export class ChannelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * avatar_url S3. .
-     *
+     * Обновляет avatar_url канала после успешной загрузки в S3. Доступно только для каналов с ручным обновлением аватара.
+     * Подтвердить загрузку аватарки
      */
     async channelsAvatarConfirmRaw(requestParameters: ChannelsAvatarConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetChannelResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -298,24 +282,7 @@ export class ChannelsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_channels"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_channels"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_channels"]],["oauth2-user",["can_manage_channels"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/channels/{id}/avatar/confirm`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -328,8 +295,8 @@ export class ChannelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * avatar_url S3. .
-     *
+     * Обновляет avatar_url канала после успешной загрузки в S3. Доступно только для каналов с ручным обновлением аватара.
+     * Подтвердить загрузку аватарки
      */
     async channelsAvatarConfirm(requestParameters: ChannelsAvatarConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetChannelResponseDto> {
         const response = await this.channelsAvatarConfirmRaw(requestParameters, initOverrides);
@@ -337,8 +304,8 @@ export class ChannelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * PNG, JPEG WebP, . url, attachment_id imageUrl. 20 40 . .
-     * URL attachment_id
+     * Скачивает PNG, JPEG или WebP, сохраняет собственную копию и применяет аватар канала. Поддерживает url, attachment_id и прежнее поле imageUrl. Максимум 20 МБ и 40 мегапикселей. Доступно только для каналов с ручным обновлением аватара.
+     * Установить аватар канала по URL или attachment_id
      */
     async channelsAvatarFromUrlRaw(requestParameters: ChannelsAvatarFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetChannelResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -365,24 +332,7 @@ export class ChannelsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_channels"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_channels"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_channels"]],["oauth2-user",["can_manage_channels"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/channels/{id}/avatar/from-url`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -395,8 +345,8 @@ export class ChannelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * PNG, JPEG WebP, . url, attachment_id imageUrl. 20 40 . .
-     * URL attachment_id
+     * Скачивает PNG, JPEG или WebP, сохраняет собственную копию и применяет аватар канала. Поддерживает url, attachment_id и прежнее поле imageUrl. Максимум 20 МБ и 40 мегапикселей. Доступно только для каналов с ручным обновлением аватара.
+     * Установить аватар канала по URL или attachment_id
      */
     async channelsAvatarFromUrl(requestParameters: ChannelsAvatarFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetChannelResponseDto> {
         const response = await this.channelsAvatarFromUrlRaw(requestParameters, initOverrides);
@@ -404,8 +354,8 @@ export class ChannelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * S3- . .
-     * S3-
+     * Возвращает временную S3-ссылку для прямой загрузки аватара канала. Доступно только для каналов с ручным обновлением аватара.
+     * Получить временную S3-ссылку для аватара канала
      */
     async channelsAvatarUploadUrlRaw(requestParameters: ChannelsAvatarUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<S3UploadUrlResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -432,24 +382,7 @@ export class ChannelsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_channels"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_channels"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_channels"]],["oauth2-user",["can_manage_channels"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/channels/{id}/avatar/upload-url`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -462,8 +395,8 @@ export class ChannelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * S3- . .
-     * S3-
+     * Возвращает временную S3-ссылку для прямой загрузки аватара канала. Доступно только для каналов с ручным обновлением аватара.
+     * Получить временную S3-ссылку для аватара канала
      */
     async channelsAvatarUploadUrl(requestParameters: ChannelsAvatarUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<S3UploadUrlResponseDto> {
         const response = await this.channelsAvatarUploadUrlRaw(requestParameters, initOverrides);
@@ -471,8 +404,8 @@ export class ChannelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Удаляет канал. Канал перестаёт быть виден в проекте и прекращает обработку сообщений.
+     * Удалить канал
      */
     async channelsDeactivateRaw(requestParameters: ChannelsDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SuccessResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -490,24 +423,7 @@ export class ChannelsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_delete_channels"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_delete_channels"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_delete_channels"]],["oauth2-user",["can_delete_channels"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/channels/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'DELETE',
@@ -519,8 +435,8 @@ export class ChannelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Удаляет канал. Канал перестаёт быть виден в проекте и прекращает обработку сообщений.
+     * Удалить канал
      */
     async channelsDeactivate(requestParameters: ChannelsDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuccessResponseDto> {
         const response = await this.channelsDeactivateRaw(requestParameters, initOverrides);
@@ -528,8 +444,8 @@ export class ChannelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . HMAC GET /api/channels/:id/widget-code can_manage_channel.
-     * ID
+     * Возвращает настройки канала без секретных ключей. Для получения кода виджета и ключа HMAC используйте GET /api/channels/:id/widget-code с правом can_manage_channel.
+     * Получить канал по ID
      */
     async channelsGetByIdRaw(requestParameters: ChannelsGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetChannelUserResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -547,24 +463,7 @@ export class ChannelsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/channels/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -576,8 +475,8 @@ export class ChannelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . HMAC GET /api/channels/:id/widget-code can_manage_channel.
-     * ID
+     * Возвращает настройки канала без секретных ключей. Для получения кода виджета и ключа HMAC используйте GET /api/channels/:id/widget-code с правом can_manage_channel.
+     * Получить канал по ID
      */
     async channelsGetById(requestParameters: ChannelsGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetChannelUserResponseDto> {
         const response = await this.channelsGetByIdRaw(requestParameters, initOverrides);
@@ -585,8 +484,8 @@ export class ChannelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . GET /api/channels/:id
-     *
+     * Возвращает краткую информацию о каналах проекта, к которым есть доступ. Для получения полных данных используйте GET /api/channels/:id
+     * Список каналов
      */
     async channelsListRaw(requestParameters: ChannelsListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetChannelsUserResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -612,24 +511,7 @@ export class ChannelsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/channels`,
             method: 'GET',
@@ -641,8 +523,8 @@ export class ChannelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . GET /api/channels/:id
-     *
+     * Возвращает краткую информацию о каналах проекта, к которым есть доступ. Для получения полных данных используйте GET /api/channels/:id
+     * Список каналов
      */
     async channelsList(requestParameters: ChannelsListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetChannelsUserResponseDto> {
         const response = await this.channelsListRaw(requestParameters, initOverrides);
@@ -650,8 +532,8 @@ export class ChannelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . widget : widget_code .
-     *
+     * Обновляет данные канала. Для widget каналов: возвращает обновлённый widget_code при изменении темы или настроек.
+     * Обновить канал
      */
     async channelsUpdateRaw(requestParameters: ChannelsUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<UpdateChannelResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -678,24 +560,7 @@ export class ChannelsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_channels"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_channels"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_channels"]],["oauth2-user",["can_manage_channels"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/channels/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -708,8 +573,8 @@ export class ChannelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . widget : widget_code .
-     *
+     * Обновляет данные канала. Для widget каналов: возвращает обновлённый widget_code при изменении темы или настроек.
+     * Обновить канал
      */
     async channelsUpdate(requestParameters: ChannelsUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UpdateChannelResponseDto> {
         const response = await this.channelsUpdateRaw(requestParameters, initOverrides);
@@ -717,8 +582,8 @@ export class ChannelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Senler: Senler- senler_channel_id.
-     * Senler
+     * Удаляет привязку Senler: деактивирует Senler-токен и сбрасывает senler_channel_id.
+     * Отвязать Senler от канала
      */
     async deleteSenlerRaw(requestParameters: DeleteSenlerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SuccessResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -736,24 +601,7 @@ export class ChannelsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_channels"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_channels"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_channels"]],["oauth2-user",["can_manage_channels"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/channels/{id}/senler`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'DELETE',
@@ -765,8 +613,8 @@ export class ChannelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Senler: Senler- senler_channel_id.
-     * Senler
+     * Удаляет привязку Senler: деактивирует Senler-токен и сбрасывает senler_channel_id.
+     * Отвязать Senler от канала
      */
     async deleteSenler(requestParameters: DeleteSenlerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuccessResponseDto> {
         const response = await this.deleteSenlerRaw(requestParameters, initOverrides);
@@ -774,8 +622,8 @@ export class ChannelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Senler ID . , . email- .
-     *
+     * Позволяет деактивировать токен канала в Senler по ID канала и платформе. Если платформа использует вебхук, сначала отключает его. Для email-каналов доступ меняется через повторное подключение.
+     * Отключить токен канала
      */
     async deleteTokensRaw(requestParameters: DeleteTokensRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SuccessResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -800,24 +648,7 @@ export class ChannelsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_channels"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_channels"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_channels"]],["oauth2-user",["can_manage_channels"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/channels/{id}/tokens/{platform}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))).replace(`{${"platform"}}`, encodeURIComponent(String(requestParameters['platform']))),
             method: 'DELETE',
@@ -829,8 +660,8 @@ export class ChannelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Senler ID . , . email- .
-     *
+     * Позволяет деактивировать токен канала в Senler по ID канала и платформе. Если платформа использует вебхук, сначала отключает его. Для email-каналов доступ меняется через повторное подключение.
+     * Отключить токен канала
      */
     async deleteTokens(requestParameters: DeleteTokensRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuccessResponseDto> {
         const response = await this.deleteTokensRaw(requestParameters, initOverrides);
@@ -838,8 +669,8 @@ export class ChannelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает права текущего пользователя для конкретного канала без загрузки полного канала.
+     * Получить эффективный доступ текущего пользователя к каналу
      */
     async getAccessRaw(requestParameters: GetAccessRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetChannelAccessUserResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -857,24 +688,7 @@ export class ChannelsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/channels/{id}/access`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -886,8 +700,8 @@ export class ChannelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает права текущего пользователя для конкретного канала без загрузки полного канала.
+     * Получить эффективный доступ текущего пользователя к каналу
      */
     async getAccess(requestParameters: GetAccessRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetChannelAccessUserResponseDto> {
         const response = await this.getAccessRaw(requestParameters, initOverrides);
@@ -895,8 +709,8 @@ export class ChannelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает примерный объём и время догрузки истории из старого канала, если исходные данные ещё доступны.
+     * Оценить догрузку истории после переноса
      */
     async getMigrationBackfillEstimateRaw(requestParameters: GetMigrationBackfillEstimateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MigrationBackfillEstimateResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -914,24 +728,7 @@ export class ChannelsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/channels/{id}/migration/backfill/estimate`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -943,8 +740,8 @@ export class ChannelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает примерный объём и время догрузки истории из старого канала, если исходные данные ещё доступны.
+     * Оценить догрузку истории после переноса
      */
     async getMigrationBackfillEstimate(requestParameters: GetMigrationBackfillEstimateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MigrationBackfillEstimateResponseDto> {
         const response = await this.getMigrationBackfillEstimateRaw(requestParameters, initOverrides);
@@ -952,8 +749,8 @@ export class ChannelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Senler : , ID Senler, .
-     * Senler
+     * Возвращает информацию о привязке Senler к каналу: привязан ли, ID канала Senler, валидность токена.
+     * Статус привязки Senler
      */
     async getSenlerStatusRaw(requestParameters: GetSenlerStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SenlerStatusDto>> {
         if (requestParameters['id'] == null) {
@@ -971,24 +768,7 @@ export class ChannelsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/channels/{id}/senler/status`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -1000,8 +780,8 @@ export class ChannelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Senler : , ID Senler, .
-     * Senler
+     * Возвращает информацию о привязке Senler к каналу: привязан ли, ID канала Senler, валидность токена.
+     * Статус привязки Senler
      */
     async getSenlerStatus(requestParameters: GetSenlerStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SenlerStatusDto> {
         const response = await this.getSenlerStatusRaw(requestParameters, initOverrides);
@@ -1009,8 +789,8 @@ export class ChannelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * ( )
-     *
+     * Возвращает список всех активных токенов канала (без самих токенов)
+     * Получить все токены канала
      */
     async getTokensRaw(requestParameters: GetTokensRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<ChannelTokenResponseDto>>> {
         if (requestParameters['id'] == null) {
@@ -1028,24 +808,7 @@ export class ChannelsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/channels/{id}/tokens`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -1057,8 +820,8 @@ export class ChannelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * ( )
-     *
+     * Возвращает список всех активных токенов канала (без самих токенов)
+     * Получить все токены канала
      */
     async getTokens(requestParameters: GetTokensRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<ChannelTokenResponseDto>> {
         const response = await this.getTokensRaw(requestParameters, initOverrides);
@@ -1066,8 +829,8 @@ export class ChannelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * HTML iframe URL widget . type: widget. can_manage_channel: .  **identity_verification=true:** - user_hash (HMAC-SHA256 external_id) - - 6 (Node.js, Python, PHP, Ruby, Go, C#) - external_id  **identity_verification=false:** - - external_id  query- `identity_verification` , .
-     *
+     * Возвращает HTML код и iframe URL для widget канала. Только для type: widget. Требуется can_manage_channel: сервис проверяет право управления перед выдачей кода и секретного ключа.  **identity_verification=true:** - В код добавляется user_hash (HMAC-SHA256 подпись external_id) - Генерируются примеры бэкенд-кода для 6 языков (Node.js, Python, PHP, Ruby, Go, C#) - Защита от подмены чужого external_id в браузере  **identity_verification=false:** - Простой код без верификации - external_id передается без подписи  Если query-параметр `identity_verification` не передан, используется сохраненное значение канала.
+     * Получить код виджета для встраивания
      */
     async getWidgetCodeRaw(requestParameters: GetWidgetCodeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<WidgetCodeResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -1089,24 +852,7 @@ export class ChannelsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/channels/{id}/widget-code`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -1118,8 +864,8 @@ export class ChannelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * HTML iframe URL widget . type: widget. can_manage_channel: .  **identity_verification=true:** - user_hash (HMAC-SHA256 external_id) - - 6 (Node.js, Python, PHP, Ruby, Go, C#) - external_id  **identity_verification=false:** - - external_id  query- `identity_verification` , .
-     *
+     * Возвращает HTML код и iframe URL для widget канала. Только для type: widget. Требуется can_manage_channel: сервис проверяет право управления перед выдачей кода и секретного ключа.  **identity_verification=true:** - В код добавляется user_hash (HMAC-SHA256 подпись external_id) - Генерируются примеры бэкенд-кода для 6 языков (Node.js, Python, PHP, Ruby, Go, C#) - Защита от подмены чужого external_id в браузере  **identity_verification=false:** - Простой код без верификации - external_id передается без подписи  Если query-параметр `identity_verification` не передан, используется сохраненное значение канала.
+     * Получить код виджета для встраивания
      */
     async getWidgetCode(requestParameters: GetWidgetCodeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<WidgetCodeResponseDto> {
         const response = await this.getWidgetCodeRaw(requestParameters, initOverrides);
@@ -1127,8 +873,8 @@ export class ChannelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Создаёт отдельный фоновый процесс, который догружает историю из старого канала без остановки нового канала.
+     * Запустить догрузку истории после переноса
      */
     async migrationBackfillStartRaw(requestParameters: MigrationBackfillStartRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StartMigrationBackfillResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -1146,24 +892,7 @@ export class ChannelsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_channels"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_channels"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_channels"]],["oauth2-user",["can_manage_channels"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/channels/{id}/migration/backfill/start`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -1175,8 +904,8 @@ export class ChannelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Создаёт отдельный фоновый процесс, который догружает историю из старого канала без остановки нового канала.
+     * Запустить догрузку истории после переноса
      */
     async migrationBackfillStart(requestParameters: MigrationBackfillStartRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StartMigrationBackfillResponseDto> {
         const response = await this.migrationBackfillStartRaw(requestParameters, initOverrides);
@@ -1184,8 +913,8 @@ export class ChannelsApi extends runtime.BaseAPI {
     }
 
     /**
-     *
-     *
+     * Возвращает количество данных и примерное время для каждого варианта переноса истории
+     * Оценить миграцию канала
      */
     async migrationEstimateRaw(requestParameters: MigrationEstimateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MigrationEstimateResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -1212,24 +941,7 @@ export class ChannelsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_channels"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_channels"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_channels"]],["oauth2-user",["can_manage_channels"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/channels/{id}/migration/estimate`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -1242,8 +954,8 @@ export class ChannelsApi extends runtime.BaseAPI {
     }
 
     /**
-     *
-     *
+     * Возвращает количество данных и примерное время для каждого варианта переноса истории
+     * Оценить миграцию канала
      */
     async migrationEstimate(requestParameters: MigrationEstimateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MigrationEstimateResponseDto> {
         const response = await this.migrationEstimateRaw(requestParameters, initOverrides);
@@ -1251,8 +963,8 @@ export class ChannelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Просит фоновый процесс завершить перенос после текущего батча, пропустить оставшуюся историю и оставить её для последующей догрузки.
+     * Завершить перенос канала сейчас
      */
     async migrationFinishNowRaw(requestParameters: MigrationFinishNowRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FinishMigrationNowResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -1270,24 +982,7 @@ export class ChannelsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_channels"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_channels"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_channels"]],["oauth2-user",["can_manage_channels"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/channels/{id}/migration/finish-now`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -1299,8 +994,8 @@ export class ChannelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Просит фоновый процесс завершить перенос после текущего батча, пропустить оставшуюся историю и оставить её для последующей догрузки.
+     * Завершить перенос канала сейчас
      */
     async migrationFinishNow(requestParameters: MigrationFinishNowRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FinishMigrationNowResponseDto> {
         const response = await this.migrationFinishNowRaw(requestParameters, initOverrides);
@@ -1308,8 +1003,8 @@ export class ChannelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .  : none ( ), 1_month, 6_months, 1_year, 2_years, all. . GET /api/channels/:id.
-     *
+     * Деактивирует канал в текущем проекте, создаёт новый канал в целевом проекте и запускает фоновый перенос данных.  Опции истории: none (только контакты), 1_month, 6_months, 1_year, 2_years, all. Канал недоступен на время миграции. Прогресс доступен через GET /api/channels/:id.
+     * Запустить миграцию канала в другой проект
      */
     async migrationStartRaw(requestParameters: MigrationStartRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StartMigrationResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -1336,24 +1031,7 @@ export class ChannelsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_delete_channels", "can_manage_channels"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_delete_channels", "can_manage_channels"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_delete_channels","can_manage_channels"]],["oauth2-user",["can_delete_channels","can_manage_channels"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/channels/{id}/migration/start`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -1366,8 +1044,8 @@ export class ChannelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .  : none ( ), 1_month, 6_months, 1_year, 2_years, all. . GET /api/channels/:id.
-     *
+     * Деактивирует канал в текущем проекте, создаёт новый канал в целевом проекте и запускает фоновый перенос данных.  Опции истории: none (только контакты), 1_month, 6_months, 1_year, 2_years, all. Канал недоступен на время миграции. Прогресс доступен через GET /api/channels/:id.
+     * Запустить миграцию канала в другой проект
      */
     async migrationStart(requestParameters: MigrationStartRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StartMigrationResponseDto> {
         const response = await this.migrationStartRaw(requestParameters, initOverrides);
@@ -1375,8 +1053,8 @@ export class ChannelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . . channel.is_paused. , .
-     *
+     * Ставит работающий канал на паузу, а приостановленный возобновляет. Пауза останавливает приём и отправку сообщений. Возвращает новое состояние в channel.is_paused. Если результат вызова неизвестен, сначала прочитайте состояние канала.
+     * Поставить канал на паузу или возобновить его работу
      */
     async pauseRaw(requestParameters: PauseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<UpdateChannelResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -1394,24 +1072,7 @@ export class ChannelsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_channels"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_channels"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_channels"]],["oauth2-user",["can_manage_channels"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/channels/{id}/pause`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -1423,8 +1084,8 @@ export class ChannelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . . channel.is_paused. , .
-     *
+     * Ставит работающий канал на паузу, а приостановленный возобновляет. Пауза останавливает приём и отправку сообщений. Возвращает новое состояние в channel.is_paused. Если результат вызова неизвестен, сначала прочитайте состояние канала.
+     * Поставить канал на паузу или возобновить его работу
      */
     async pause(requestParameters: PauseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UpdateChannelResponseDto> {
         const response = await this.pauseRaw(requestParameters, initOverrides);
@@ -1432,8 +1093,8 @@ export class ChannelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * HMAC- (identity verification) .  **:** , user_hash .  .
-     *
+     * Создаёт новый секретный ключ для HMAC-верификации (identity verification) виджета.  **Важно:** после регенерации необходимо обновить ключ на бэкенде клиента, иначе user_hash перестанет проходить проверку.  Возвращает обновлённый код виджета с новым ключом и сниппетами.
+     * Регенерировать секретный ключ виджета
      */
     async regenerateSecretRaw(requestParameters: RegenerateSecretRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<WidgetCodeResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -1451,24 +1112,7 @@ export class ChannelsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_channels"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_channels"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_channels"]],["oauth2-user",["can_manage_channels"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/channels/{id}/regenerate-secret`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -1480,8 +1124,8 @@ export class ChannelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * HMAC- (identity verification) .  **:** , user_hash .  .
-     *
+     * Создаёт новый секретный ключ для HMAC-верификации (identity verification) виджета.  **Важно:** после регенерации необходимо обновить ключ на бэкенде клиента, иначе user_hash перестанет проходить проверку.  Возвращает обновлённый код виджета с новым ключом и сниппетами.
+     * Регенерировать секретный ключ виджета
      */
     async regenerateSecret(requestParameters: RegenerateSecretRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<WidgetCodeResponseDto> {
         const response = await this.regenerateSecretRaw(requestParameters, initOverrides);
@@ -1489,8 +1133,8 @@ export class ChannelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * API.  : - VK: , screen_name; avatar best-effort - Telegram: , username; avatar best-effort - MAX: , username; avatar best-effort - Discord: application_id, username, display name, avatar - Avito: , URL ; avatar best-effort Messenger chat profile, Avito  widget streamvi .
-     *
+     * Синхронизирует поддерживаемые данные канала из внешнего API.  Поддерживаемые платформы: - VK: имя группы, screen_name; avatar обновляется best-effort - Telegram: имя бота, username; avatar обновляется best-effort - MAX: имя бота, username; avatar обновляется best-effort - Discord: application_id, username, display name, avatar бота - Avito: имя аккаунта, URL профиля; avatar обновляется best-effort из Messenger chat profile, если Avito его отдает  Для widget и streamvi каналов синхронизация не доступна.
+     * Синхронизировать данные канала из внешней платформы
      */
     async tokensSyncRaw(requestParameters: TokensSyncRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SyncChannelResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -1508,24 +1152,7 @@ export class ChannelsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_channels"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_channels"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_channels"]],["oauth2-user",["can_manage_channels"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/channels/{id}/tokens/sync`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -1537,8 +1164,8 @@ export class ChannelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * API.  : - VK: , screen_name; avatar best-effort - Telegram: , username; avatar best-effort - MAX: , username; avatar best-effort - Discord: application_id, username, display name, avatar - Avito: , URL ; avatar best-effort Messenger chat profile, Avito  widget streamvi .
-     *
+     * Синхронизирует поддерживаемые данные канала из внешнего API.  Поддерживаемые платформы: - VK: имя группы, screen_name; avatar обновляется best-effort - Telegram: имя бота, username; avatar обновляется best-effort - MAX: имя бота, username; avatar обновляется best-effort - Discord: application_id, username, display name, avatar бота - Avito: имя аккаунта, URL профиля; avatar обновляется best-effort из Messenger chat profile, если Avito его отдает  Для widget и streamvi каналов синхронизация не доступна.
+     * Синхронизировать данные канала из внешней платформы
      */
     async tokensSync(requestParameters: TokensSyncRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SyncChannelResponseDto> {
         const response = await this.tokensSyncRaw(requestParameters, initOverrides);

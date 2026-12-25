@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * EventButtonOpenUrlActionDto.
+ * Поле EventButtonOpenUrlActionDto.
  * @export
  * @interface EventButtonOpenUrlActionDto
  */
 export interface EventButtonOpenUrlActionDto {
     /**
-     * URL- .
+     * Тип URL-действия кнопки.
      * @type {string}
      * @memberof EventButtonOpenUrlActionDto
      */
     type: EventButtonOpenUrlActionDtoTypeEnum;
     /**
-     * URL .
+     * URL для открытия.
      * @type {string}
      * @memberof EventButtonOpenUrlActionDto
      */
     url: string;
     /**
-     * URL web/widget-. .
+     * Цель открытия URL для web/widget-поверхностей. На нативных платформах может игнорироваться.
      * @type {string}
      * @memberof EventButtonOpenUrlActionDto
      */

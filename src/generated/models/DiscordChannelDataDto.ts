@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,55 +14,55 @@
 
 import { mapValues } from '../runtime';
 /**
- * DiscordChannelDataDto.
+ * Поле DiscordChannelDataDto.
  * @export
  * @interface DiscordChannelDataDto
  */
 export interface DiscordChannelDataDto {
     /**
-     * Discord application_id
+     * Discord application_id привязанного бота
      * @type {string}
      * @memberof DiscordChannelDataDto
      */
     applicationId?: string;
     /**
-     * ID Discord-
+     * ID пользователя Discord-бота
      * @type {string}
      * @memberof DiscordChannelDataDto
      */
     botUserId?: string;
     /**
-     * Username Discord
+     * Username Discord бота
      * @type {string}
      * @memberof DiscordChannelDataDto
      */
     botUsername?: string;
     /**
-     * Discord-.
+     * Отображаемое имя Discord-бота.
      * @type {string}
      * @memberof DiscordChannelDataDto
      */
     botName?: string;
     /**
-     * S3 URL Discord
+     * S3 URL аватара Discord бота
      * @type {string}
      * @memberof DiscordChannelDataDto
      */
     botAvatarUrl?: string;
     /**
-     * Discord.
+     * Статус постоянного подключения Discord.
      * @type {string}
      * @memberof DiscordChannelDataDto
      */
     gatewayStatus?: DiscordChannelDataDtoGatewayStatusEnum;
     /**
-     * Discord.
+     * Последняя ошибка постоянного подключения Discord.
      * @type {string}
      * @memberof DiscordChannelDataDto
      */
     gatewayError?: string;
     /**
-     * Discord .
+     * До какого времени постоянное подключение Discord временно заблокировано после ошибки.
      * @type {string}
      * @memberof DiscordChannelDataDto
      */

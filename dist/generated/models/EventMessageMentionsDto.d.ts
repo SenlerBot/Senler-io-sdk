@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * EventMessageMentionsDto.
+ * Поле EventMessageMentionsDto.
  * @export
  * @interface EventMessageMentionsDto
  */
 export interface EventMessageMentionsDto {
     /**
-     *
+     * Есть упоминания
      * @type {boolean}
      * @memberof EventMessageMentionsDto
      */
     hasMentions?: boolean;
     /**
-     *
+     * Текстовые упоминания
      * @type {Array<string>}
      * @memberof EventMessageMentionsDto
      */
     items?: Array<string>;
     /**
-     * ID
+     * ID упомянутых пользователей
      * @type {Array<string>}
      * @memberof EventMessageMentionsDto
      */

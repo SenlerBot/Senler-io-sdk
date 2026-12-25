@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -26,23 +26,23 @@ export interface DialogsVariablesAddUniqueItemsRequest {
  */
 export declare class AppAutomationEventsApi extends runtime.BaseAPI {
     /**
-     * , .
-     *
+     * Сначала выбирает диалог с точной связью из переменной диалога проекта, затем последний активный личный диалог найденного контакта и при необходимости создаёт личный диалог.
+     * Передать событие приложения в автоматизации
      */
     appAutomationEventsCreateRaw(requestParameters: AppAutomationEventsCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<EmitAppAutomationEventResponseDto>>;
     /**
-     * , .
-     *
+     * Сначала выбирает диалог с точной связью из переменной диалога проекта, затем последний активный личный диалог найденного контакта и при необходимости создаёт личный диалог.
+     * Передать событие приложения в автоматизации
      */
     appAutomationEventsCreate(requestParameters: AppAutomationEventsCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<EmitAppAutomationEventResponseDto>;
     /**
-     * . .
-     *
+     * Атомарно добавляет уникальные идентификаторы внешних сущностей в массив проектной переменной диалога. Приложение использует эти значения для точной маршрутизации последующих событий в исходный диалог.
+     * Запомнить маршруты событий приложения в переменной диалога
      */
     dialogsVariablesAddUniqueItemsRaw(requestParameters: DialogsVariablesAddUniqueItemsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogVariableArrayMutationResponseDto>>;
     /**
-     * . .
-     *
+     * Атомарно добавляет уникальные идентификаторы внешних сущностей в массив проектной переменной диалога. Приложение использует эти значения для точной маршрутизации последующих событий в исходный диалог.
+     * Запомнить маршруты событий приложения в переменной диалога
      */
     dialogsVariablesAddUniqueItems(requestParameters: DialogsVariablesAddUniqueItemsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogVariableArrayMutationResponseDto>;
 }

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,49 +29,49 @@ import {
 } from './DialogTestingOptionsDto';
 
 /**
- * DialogTestingResultDto.
+ * Поле DialogTestingResultDto.
  * @export
  * @interface DialogTestingResultDto
  */
 export interface DialogTestingResultDto {
     /**
-     * , .
+     * Состояние проверки, которой принадлежат эти варианты.
      * @type {string}
      * @memberof DialogTestingResultDto
      */
     executionStatus?: DialogTestingResultDtoExecutionStatusEnum;
     /**
-     * ID .
+     * ID этой группы тестовых диалогов.
      * @type {string}
      * @memberof DialogTestingResultDto
      */
     id?: string;
     /**
-     * .
+     * Курсор для загрузки предыдущей группы тестовых диалогов отчёта.
      * @type {string}
      * @memberof DialogTestingResultDto
      */
     previousCursor?: string;
     /**
-     * , .
+     * Параметры, выбранные при запуске.
      * @type {DialogTestingOptionsDto}
      * @memberof DialogTestingResultDto
      */
     options: DialogTestingOptionsDto;
     /**
-     * , .
+     * Количество завершённых вариантов, включая неполные проверки.
      * @type {number}
      * @memberof DialogTestingResultDto
      */
     completed: number;
     /**
-     * .
+     * Количество запланированных вариантов.
      * @type {number}
      * @memberof DialogTestingResultDto
      */
     total: number;
     /**
-     * .
+     * Варианты и их сохранённые результаты.
      * @type {Array<DialogTestScenarioDto>}
      * @memberof DialogTestingResultDto
      */

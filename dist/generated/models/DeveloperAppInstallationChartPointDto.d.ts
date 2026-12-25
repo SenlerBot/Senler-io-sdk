@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * DeveloperAppInstallationChartPointDto.
+ * Поле DeveloperAppInstallationChartPointDto.
  * @export
  * @interface DeveloperAppInstallationChartPointDto
  */
 export interface DeveloperAppInstallationChartPointDto {
     /**
-     * date.
+     * Поле date.
      * @type {Date}
      * @memberof DeveloperAppInstallationChartPointDto
      */
     date: Date;
     /**
-     * installed.
+     * Поле installed.
      * @type {number}
      * @memberof DeveloperAppInstallationChartPointDto
      */
     installed: number;
     /**
-     * removed.
+     * Поле removed.
      * @type {number}
      * @memberof DeveloperAppInstallationChartPointDto
      */

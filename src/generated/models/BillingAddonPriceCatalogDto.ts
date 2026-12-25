@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,31 +14,31 @@
 
 import { mapValues } from '../runtime';
 /**
- * BillingAddonPriceCatalogDto.
+ * Поле BillingAddonPriceCatalogDto.
  * @export
  * @interface BillingAddonPriceCatalogDto
  */
 export interface BillingAddonPriceCatalogDto {
     /**
-     * tariff id.
+     * Поле tariff id.
      * @type {string}
      * @memberof BillingAddonPriceCatalogDto
      */
     tariffId: string | null;
     /**
-     * : one_time, monthly, yearly.
+     * Допустимые значения: one_time, monthly, yearly.
      * @type {string}
      * @memberof BillingAddonPriceCatalogDto
      */
     period: BillingAddonPriceCatalogDtoPeriodEnum;
     /**
-     * , (/); : 1.25 = 125
+     * Цена в рублях, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof BillingAddonPriceCatalogDto
      */
     priceRub: number;
     /**
-     * , (/); : 1.25 = 125
+     * Цена в долларах США, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof BillingAddonPriceCatalogDto
      */

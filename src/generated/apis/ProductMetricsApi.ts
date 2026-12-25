@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -37,8 +38,8 @@ export interface ProductMetricsListRequest {
 export class ProductMetricsApi extends runtime.BaseAPI {
 
     /**
-     * . .
-     *
+     * Общие для кабинета и админки счётчики сущностей. Себестоимость платформы и оплаты других проектов не возвращаются.
+     * Использование продукта в проекте
      */
     async productMetricsListRaw(requestParameters: ProductMetricsListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProductMetricsResponseDto>> {
         if (requestParameters['period'] == null) {
@@ -71,24 +72,7 @@ export class ProductMetricsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/product-metrics`,
             method: 'GET',
@@ -100,8 +84,8 @@ export class ProductMetricsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Общие для кабинета и админки счётчики сущностей. Себестоимость платформы и оплаты других проектов не возвращаются.
+     * Использование продукта в проекте
      */
     async productMetricsList(requestParameters: ProductMetricsListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProductMetricsResponseDto> {
         const response = await this.productMetricsListRaw(requestParameters, initOverrides);

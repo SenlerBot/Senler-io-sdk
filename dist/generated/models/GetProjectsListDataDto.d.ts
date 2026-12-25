@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,31 +11,31 @@
  */
 import type { ProjectListItemDto } from './ProjectListItemDto';
 /**
- * GetProjectsListDataDto.
+ * Поле GetProjectsListDataDto.
  * @export
  * @interface GetProjectsListDataDto
  */
 export interface GetProjectsListDataDto {
     /**
-     *
+     * Список проектов
      * @type {Array<ProjectListItemDto>}
      * @memberof GetProjectsListDataDto
      */
     items: Array<ProjectListItemDto>;
     /**
-     *
+     * Общее количество проектов
      * @type {number}
      * @memberof GetProjectsListDataDto
      */
     total: number;
     /**
-     *
+     * Количество элементов на странице
      * @type {number}
      * @memberof GetProjectsListDataDto
      */
     limit: number;
     /**
-     * (offset)
+     * Смещение (offset)
      * @type {number}
      * @memberof GetProjectsListDataDto
      */

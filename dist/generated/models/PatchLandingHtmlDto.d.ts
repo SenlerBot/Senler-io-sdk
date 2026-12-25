@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,19 +11,19 @@
  */
 import type { LandingHtmlTextEditDto } from './LandingHtmlTextEditDto';
 /**
- * PatchLandingHtmlDto.
+ * Поле PatchLandingHtmlDto.
  * @export
  * @interface PatchLandingHtmlDto
  */
 export interface PatchLandingHtmlDto {
     /**
-     * revision . 409 .
+     * Текущая revision блока из последнего чтения или ответа записи. При конфликте 409 перечитайте блок перед повтором.
      * @type {number}
      * @memberof PatchLandingHtmlDto
      */
     expectedRevision: number;
     /**
-     * 1 50 . . . , .
+     * От 1 до 50 замен в порядке применения. Каждая следующая видит результат предыдущей. Все замены сохраняются вместе или ни одна. Неизменённые поля, видимость и действие блока сохраняются.
      * @type {Array<LandingHtmlTextEditDto>}
      * @memberof PatchLandingHtmlDto
      */

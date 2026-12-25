@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,43 +14,43 @@
 
 import { mapValues } from '../runtime';
 /**
- * WhatsAppChannelDataDto.
+ * Поле WhatsAppChannelDataDto.
  * @export
  * @interface WhatsAppChannelDataDto
  */
 export interface WhatsAppChannelDataDto {
     /**
-     *
+     * Подключён ли токен канала
      * @type {boolean}
      * @memberof WhatsAppChannelDataDto
      */
     hasToken: boolean;
     /**
-     *
+     * Действует ли токен канала
      * @type {boolean}
      * @memberof WhatsAppChannelDataDto
      */
     tokenValid: boolean;
     /**
-     *
+     * Статус подписки на входящие сообщения
      * @type {string}
      * @memberof WhatsAppChannelDataDto
      */
     webhookStatus: WhatsAppChannelDataDtoWebhookStatusEnum;
     /**
-     *
+     * Ошибка настройки входящих сообщений
      * @type {string}
      * @memberof WhatsAppChannelDataDto
      */
     webhookError: string | null;
     /**
-     *
+     * Дата окончания действия токена
      * @type {Date}
      * @memberof WhatsAppChannelDataDto
      */
     expiresAt: Date | null;
     /**
-     * - WhatsApp
+     * Идентификатор бизнес-аккаунта WhatsApp
      * @type {string}
      * @memberof WhatsAppChannelDataDto
      */

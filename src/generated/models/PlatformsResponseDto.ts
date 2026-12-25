@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,13 +22,13 @@ import {
 } from './PlatformMetadataDto';
 
 /**
- * PlatformsResponseDto.
+ * Поле PlatformsResponseDto.
  * @export
  * @interface PlatformsResponseDto
  */
 export interface PlatformsResponseDto {
     /**
-     *
+     * Список платформ с метаданными
      * @type {Array<PlatformMetadataDto>}
      * @memberof PlatformsResponseDto
      */

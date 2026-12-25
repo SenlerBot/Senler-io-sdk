@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,19 +14,19 @@
 
 import { mapValues } from '../runtime';
 /**
- * GetLandingAssetUploadUrlDto.
+ * Поле GetLandingAssetUploadUrlDto.
  * @export
  * @interface GetLandingAssetUploadUrlDto
  */
 export interface GetLandingAssetUploadUrlDto {
     /**
-     *
+     * Точный размер загружаемого файла в байтах
      * @type {number}
      * @memberof GetLandingAssetUploadUrlDto
      */
     fileSize: number;
     /**
-     * MIME- . : image/png, image/jpeg, image/webp.
+     * MIME-тип изображения. Допустимые значения: image/png, image/jpeg, image/webp.
      * @type {string}
      * @memberof GetLandingAssetUploadUrlDto
      */

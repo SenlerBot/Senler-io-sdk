@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -23,355 +23,355 @@ import type { DialogCurrentTypingDto } from './DialogCurrentTypingDto';
 import type { DialogFirstMessageDto } from './DialogFirstMessageDto';
 import type { DialogAccessDto } from './DialogAccessDto';
 /**
- * DialogDetailsDto.
+ * Поле DialogDetailsDto.
  * @export
  * @interface DialogDetailsDto
  */
 export interface DialogDetailsDto {
     /**
-     * ID
+     * Уникальный ID диалога
      * @type {string}
      * @memberof DialogDetailsDto
      */
     id: string;
     /**
-     * , .
+     * Агенты, назначенные на диалог.
      * @type {Array<DialogDtoDialogAgentsInner>}
      * @memberof DialogDetailsDto
      */
     dialogAgents?: Array<DialogDtoDialogAgentsInner>;
     /**
-     * ID (UUID)
+     * ID канала (UUID)
      * @type {string}
      * @memberof DialogDetailsDto
      */
     channelId?: string;
     /**
-     * ID (UUID)
+     * ID проекта (UUID)
      * @type {string}
      * @memberof DialogDetailsDto
      */
     projectId?: string;
     /**
-     *
+     * Отключена ли повторная автопривязка агентов для диалога
      * @type {boolean}
      * @memberof DialogDetailsDto
      */
     autoAssignDisabled: boolean;
     /**
-     *
+     * Есть сообщения с внутренними заметками
      * @type {boolean}
      * @memberof DialogDetailsDto
      */
     hasMessageNotes: boolean;
     /**
-     *
+     * Статус диалога
      * @type {string}
      * @memberof DialogDetailsDto
      */
     status: DialogDetailsDtoStatusEnum;
     /**
-     *
+     * Статус ответа операторской стороны
      * @type {string}
      * @memberof DialogDetailsDto
      */
     operatorResponseStatus: DialogDetailsDtoOperatorResponseStatusEnum;
     /**
-     *
+     * С какого времени клиент ждёт ответа операторской стороны
      * @type {Date}
      * @memberof DialogDetailsDto
      */
     operatorWaitingSince?: Date;
     /**
-     *
+     * Статус ответа контакта на последнее исходящее сообщение
      * @type {string}
      * @memberof DialogDetailsDto
      */
     contactResponseStatus: DialogDetailsDtoContactResponseStatusEnum;
     /**
-     *
+     * С какого времени сервис ждёт ответа контакта
      * @type {Date}
      * @memberof DialogDetailsDto
      */
     contactWaitingSince?: Date;
     /**
-     *
+     * Тип диалога
      * @type {string}
      * @memberof DialogDetailsDto
      */
     dialogType: DialogDetailsDtoDialogTypeEnum;
     /**
-     * ID
+     * Внешний ID диалога
      * @type {string}
      * @memberof DialogDetailsDto
      */
     externalDialogId?: string;
     /**
-     * ID , .
+     * ID пространства, к которому привязан диалог.
      * @type {string}
      * @memberof DialogDetailsDto
      */
     spaceId?: string | null;
     /**
-     * ID .
+     * Цепочка ID пространств от корня до текущего пространства.
      * @type {Array<string>}
      * @memberof DialogDetailsDto
      */
     spaceIds?: Array<string>;
     /**
-     *
+     * Теги диалога
      * @type {Array<string>}
      * @memberof DialogDetailsDto
      */
     tags: Array<string>;
     /**
-     *
+     * Приоритет
      * @type {string}
      * @memberof DialogDetailsDto
      */
     priority?: DialogDetailsDtoPriorityEnum | null;
     /**
-     *
+     * Источник трафика
      * @type {string}
      * @memberof DialogDetailsDto
      */
     trafficSource?: string;
     /**
-     *
+     * Канал трафика
      * @type {string}
      * @memberof DialogDetailsDto
      */
     trafficMedium?: string;
     /**
-     *
+     * Тип устройства
      * @type {string}
      * @memberof DialogDetailsDto
      */
     deviceType?: string;
     /**
-     * UTM-
+     * UTM-источник
      * @type {string}
      * @memberof DialogDetailsDto
      */
     utmSource?: string;
     /**
-     * UTM-
+     * UTM-канал
      * @type {string}
      * @memberof DialogDetailsDto
      */
     utmMedium?: string;
     /**
-     * UTM-
+     * UTM-кампания
      * @type {string}
      * @memberof DialogDetailsDto
      */
     utmCampaign?: string;
     /**
-     * UTM-
+     * UTM-ключевое слово
      * @type {string}
      * @memberof DialogDetailsDto
      */
     utmTerm?: string;
     /**
-     * UTM-
+     * UTM-содержимое
      * @type {string}
      * @memberof DialogDetailsDto
      */
     utmContent?: string;
     /**
-     *
+     * Длительность диалога в секундах
      * @type {number}
      * @memberof DialogDetailsDto
      */
     durationSeconds: number;
     /**
-     * ID
+     * ID активного смыслового сегмента внутри диалога
      * @type {string}
      * @memberof DialogDetailsDto
      */
     activeConversationSegmentId?: string;
     /**
-     *
+     * Когда открыт активный смысловой сегмент
      * @type {Date}
      * @memberof DialogDetailsDto
      */
     activeConversationSegmentOpenedAt?: Date;
     /**
-     *
+     * Когда оператор впервые ответил в активном вопросе техподдержки
      * @type {Date}
      * @memberof DialogDetailsDto
      */
     activeSupportFirstResponseAt?: Date;
     /**
-     *
+     * С какого момента активный вопрос ждет ответа оператора
      * @type {Date}
      * @memberof DialogDetailsDto
      */
     activeSupportWaitingSince?: Date;
     /**
-     * SLA
+     * Когда активное ожидание достигнет предупреждения SLA по рабочему графику
      * @type {Date}
      * @memberof DialogDetailsDto
      */
     activeSupportSlaWarningAt?: Date | null;
     /**
-     * SLA
+     * Когда активное ожидание нарушит SLA по рабочему графику
      * @type {Date}
      * @memberof DialogDetailsDto
      */
     activeSupportSlaBreachAt?: Date | null;
     /**
-     *
+     * Время последнего сообщения контакта
      * @type {Date}
      * @memberof DialogDetailsDto
      */
     lastContactMessageAt?: Date;
     /**
-     *
+     * Время последнего сообщения операторской стороны
      * @type {Date}
      * @memberof DialogDetailsDto
      */
     lastOperatorMessageAt?: Date;
     /**
-     *
+     * Время начала диалога
      * @type {Date}
      * @memberof DialogDetailsDto
      */
     startedAt: Date;
     /**
-     *
+     * Время завершения диалога
      * @type {Date}
      * @memberof DialogDetailsDto
      */
     completedAt?: Date;
     /**
-     *
+     * Время последнего события
      * @type {Date}
      * @memberof DialogDetailsDto
      */
     lastEventAt?: Date;
     /**
-     *
+     * Время создания
      * @type {Date}
      * @memberof DialogDetailsDto
      */
     createdAt: Date;
     /**
-     *
+     * Время последнего обновления
      * @type {Date}
      * @memberof DialogDetailsDto
      */
     updatedAt: Date;
     /**
-     *
+     * Тестовый диалог
      * @type {boolean}
      * @memberof DialogDetailsDto
      */
     isTest: boolean;
     /**
-     * ID , ,
+     * ID агента, для которого создан тест, независимо от текущих участников диалога
      * @type {string}
      * @memberof DialogDetailsDto
      */
     readonly testAgentId?: string;
     /**
-     * ID ,
+     * ID автоматизации, для которой создан тестовый диалог
      * @type {string}
      * @memberof DialogDetailsDto
      */
     testAutomationId?: string;
     /**
-     * ,
+     * Стартовый узел автоматизации, для которого создан тестовый диалог
      * @type {string}
      * @memberof DialogDetailsDto
      */
     testAutomationTriggerNodeId?: string;
     /**
-     * ,
+     * Сессия проверки триггера, которой принадлежит тестовый диалог
      * @type {string}
      * @memberof DialogDetailsDto
      */
     testAutomationTriggerSessionId?: string;
     /**
-     *
+     * Всего событий
      * @type {number}
      * @memberof DialogDetailsDto
      */
     totalEvents: number;
     /**
-     * . .
+     * Версия состояния сообщений. Более старая версия не заменяет новые счётчики и превью.
      * @type {number}
      * @memberof DialogDetailsDto
      */
     messageStateRevision?: number;
     /**
-     *
+     * Количество сообщений
      * @type {number}
      * @memberof DialogDetailsDto
      */
     messagesCount: number;
     /**
-     *
+     * Количество непрочитанных сообщений для операторов
      * @type {number}
      * @memberof DialogDetailsDto
      */
     operatorUnreadCount: number;
     /**
-     *
+     * Монотонная версия операторского счётчика и границы просмотра
      * @type {number}
      * @memberof DialogDetailsDto
      */
     operatorReadRevision?: number;
     /**
-     * ,
+     * Последнее сообщение, просмотренное оператором
      * @type {string}
      * @memberof DialogDetailsDto
      */
     operatorReadEventId?: string;
     /**
-     * ,
+     * Время последнего сообщения, просмотренного оператором
      * @type {Date}
      * @memberof DialogDetailsDto
      */
     operatorReadEventTimestamp?: Date;
     /**
-     *
+     * Количество непрочитанных сообщений для контакта
      * @type {number}
      * @memberof DialogDetailsDto
      */
     contactUnreadCount: number;
     /**
-     * ID . channel_id.
+     * ID контакта в личном диалоге. Канал указан в channel_id.
      * @type {string}
      * @memberof DialogDetailsDto
      */
     primaryContactId?: string;
     /**
-     *
+     * Информация для отображения в списке диалогов
      * @type {DialogDisplayInfoDto}
      * @memberof DialogDetailsDto
      */
     displayInfo?: DialogDisplayInfoDto;
     /**
-     * StreamVi
+     * Состояние трансляции StreamVi
      * @type {StreamViBroadcastDto}
      * @memberof DialogDetailsDto
      */
     streamviBroadcast?: StreamViBroadcastDto;
     /**
-     * MAX. , .
+     * Может ли бот читать сообщения группы MAX. Отсутствует, если права неизвестны.
      * @type {boolean}
      * @memberof DialogDetailsDto
      */
     maxBotCanReadMessages?: boolean;
     /**
-     * AI-
+     * Краткая AI-суммаризация диалога
      * @type {string}
      * @memberof DialogDetailsDto
      */
     summary?: string;
     /**
-     * summary
+     * Когда summary была сгенерирована
      * @type {Date}
      * @memberof DialogDetailsDto
      */
@@ -383,85 +383,85 @@ export interface DialogDetailsDto {
      */
     replyTarget?: DialogDtoReplyTarget;
     /**
-     *
+     * Первое сообщение диалога
      * @type {DialogFirstMessageDto}
      * @memberof DialogDetailsDto
      */
     firstMessage?: DialogFirstMessageDto;
     /**
-     *
+     * Последнее сообщение диалога
      * @type {DialogLastMessageDto}
      * @memberof DialogDetailsDto
      */
     lastMessage?: DialogLastMessageDto;
     /**
-     * , . profile .
+     * Текущий отображаемый собеседник со стороны сервиса, если это не контакт. profile добавляется при чтении.
      * @type {EventSenderDto}
      * @memberof DialogDetailsDto
      */
     serviceActor?: EventSenderDto;
     /**
-     *
+     * Назначенный оператор диалога
      * @type {DialogOperatorAssignmentDto}
      * @memberof DialogDetailsDto
      */
     operatorAssignment?: DialogOperatorAssignmentDto;
     /**
-     *
+     * Ответственная группа операторов
      * @type {string}
      * @memberof DialogDetailsDto
      */
     supportGroupId?: string | null;
     /**
-     *
+     * До какого времени отложен диалог
      * @type {Date}
      * @memberof DialogDetailsDto
      */
     snoozedUntil?: Date | null;
     /**
-     *
+     * Диалог передан человеку
      * @type {boolean}
      * @memberof DialogDetailsDto
      */
     humanHandoff?: boolean;
     /**
-     *
+     * Источник назначения оператора
      * @type {string}
      * @memberof DialogDetailsDto
      */
     operatorAssignmentSource?: DialogDetailsDtoOperatorAssignmentSourceEnum;
     /**
-     * (UI )
+     * Звук уведомлений отключен для этого диалога (UI настройка)
      * @type {boolean}
      * @memberof DialogDetailsDto
      */
     isSoundMuted: boolean;
     /**
-     *
+     * Эффективные разрешения текущего пользователя для этого диалога
      * @type {DialogAccessDto}
      * @memberof DialogDetailsDto
      */
     access: DialogAccessDto;
     /**
-     * Telegram
+     * Информация о контакте в личном чате ВКонтакте или Telegram
      * @type {DialogContactDto}
      * @memberof DialogDetailsDto
      */
     contact?: DialogContactDto | null;
     /**
-     *
+     * Информация о канале
      * @type {DialogChannelInfoDto}
      * @memberof DialogDetailsDto
      */
     channel?: DialogChannelInfoDto | null;
     /**
-     * ( Redis)
+     * Кто сейчас печатает в диалоге (актуальное состояние из Redis)
      * @type {Array<DialogCurrentTypingDto>}
      * @memberof DialogDetailsDto
      */
     currentTyping?: Array<DialogCurrentTypingDto>;
     /**
-     * AI-
+     * Текущий безопасный этап подготовки AI-ответа
      * @type {AiResponseActivityDto}
      * @memberof DialogDetailsDto
      */

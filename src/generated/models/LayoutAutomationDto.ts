@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,19 +14,19 @@
 
 import { mapValues } from '../runtime';
 /**
- * LayoutAutomationDto.
+ * Поле LayoutAutomationDto.
  * @export
  * @interface LayoutAutomationDto
  */
 export interface LayoutAutomationDto {
     /**
-     * UUID . UUID .
+     * Идемпотентный UUID запроса компактной раскладки. Повторяйте тот же UUID при повторе этого запроса.
      * @type {string}
      * @memberof LayoutAutomationDto
      */
     operationId: string;
     /**
-     * , . .
+     * Ревизия черновика из ответа на создание, чтение или последнюю правку. Изменение графа другим редактором отклоняет раскладку целиком.
      * @type {number}
      * @memberof LayoutAutomationDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,31 +14,31 @@
 
 import { mapValues } from '../runtime';
 /**
- * TrafficMarkStatisticsResponseDto.
+ * Поле TrafficMarkStatisticsResponseDto.
  * @export
  * @interface TrafficMarkStatisticsResponseDto
  */
 export interface TrafficMarkStatisticsResponseDto {
     /**
-     *
+     * Начало выбранного периода
      * @type {Date}
      * @memberof TrafficMarkStatisticsResponseDto
      */
     periodStart: Date;
     /**
-     *
+     * Конец выбранного периода
      * @type {Date}
      * @memberof TrafficMarkStatisticsResponseDto
      */
     periodEnd: Date;
     /**
-     *
+     * Все успешные вступления через прямые ссылки и лендинги за период
      * @type {number}
      * @memberof TrafficMarkStatisticsResponseDto
      */
     subscriptionsViaLinks: number;
     /**
-     * UTM
+     * Успешные вступления через прямые ссылки и лендинги с любыми UTM
      * @type {number}
      * @memberof TrafficMarkStatisticsResponseDto
      */

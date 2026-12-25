@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,43 +11,43 @@
  */
 import type { DirectSubscriptionChannelLinksDto } from './DirectSubscriptionChannelLinksDto';
 /**
- * AgentSubscriptionLinksResponseDto.
+ * Поле AgentSubscriptionLinksResponseDto.
  * @export
  * @interface AgentSubscriptionLinksResponseDto
  */
 export interface AgentSubscriptionLinksResponseDto {
     /**
-     * ID
+     * ID проекта агента
      * @type {string}
      * @memberof AgentSubscriptionLinksResponseDto
      */
     projectId: string;
     /**
-     * ID ,
+     * ID агента, назначаемого после подписки
      * @type {string}
      * @memberof AgentSubscriptionLinksResponseDto
      */
     agentId: string;
     /**
-     * ; null,
+     * Служебный сегмент подписки; null, если подписка ещё не подготовлена
      * @type {string}
      * @memberof AgentSubscriptionLinksResponseDto
      */
     segmentId: string | null;
     /**
-     * : , . .
+     * Состояние подписки: не подготовлена, черновик или опубликована. Не зависит от наличия лендинга и активности ответов агента.
      * @type {string}
      * @memberof AgentSubscriptionLinksResponseDto
      */
     state: AgentSubscriptionLinksResponseDtoStateEnum;
     /**
-     * : prepare_subscription ; publish_agent ; null , .
+     * Следующее действие: prepare_subscription — подготовить подписку; publish_agent — опубликовать агента; null — подписка опубликована, доступность ссылок указана у каналов.
      * @type {string}
      * @memberof AgentSubscriptionLinksResponseDto
      */
     nextAction: AgentSubscriptionLinksResponseDtoNextActionEnum | null;
     /**
-     * . . .
+     * Прямые ссылки и причины недоступности по каналам. До публикации подписки массив пуст. Лендинг для этих ссылок не требуется.
      * @type {Array<DirectSubscriptionChannelLinksDto>}
      * @memberof AgentSubscriptionLinksResponseDto
      */

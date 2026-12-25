@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,25 +11,25 @@
  */
 import type { ProjectContactDto } from './ProjectContactDto';
 /**
- * ContactsPageDto.
+ * Поле ContactsPageDto.
  * @export
  * @interface ContactsPageDto
  */
 export interface ContactsPageDto {
     /**
-     * true
+     * При успешном ответе всегда true
      * @type {boolean}
      * @memberof ContactsPageDto
      */
     enabled: boolean;
     /**
-     *
+     * Контакты проекта
      * @type {Array<ProjectContactDto>}
      * @memberof ContactsPageDto
      */
     items: Array<ProjectContactDto>;
     /**
-     * cursor . null .
+     * Передайте в cursor следующей страницы. null означает конец списка.
      * @type {string}
      * @memberof ContactsPageDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,31 +11,31 @@
  */
 import type { AppDocumentationPageVariantInputDto } from './AppDocumentationPageVariantInputDto';
 /**
- * UpdateAppDocumentationPageDto.
+ * Поле UpdateAppDocumentationPageDto.
  * @export
  * @interface UpdateAppDocumentationPageDto
  */
 export interface UpdateAppDocumentationPageDto {
     /**
-     *
+     * Публичный адрес общей страницы для всех языков
      * @type {string}
      * @memberof UpdateAppDocumentationPageDto
      */
     pageSlug?: string;
     /**
-     * UUID ; null
+     * UUID общей папки страницы; null перемещает оба перевода в корень
      * @type {string}
      * @memberof UpdateAppDocumentationPageDto
      */
     folderId?: string | null;
     /**
-     * ; null ,
+     * Русский вариант; null удаляет перевод, отсутствие поля сохраняет его
      * @type {AppDocumentationPageVariantInputDto}
      * @memberof UpdateAppDocumentationPageDto
      */
     ru?: AppDocumentationPageVariantInputDto | null;
     /**
-     * ; null ,
+     * Английский вариант; null удаляет перевод, отсутствие поля сохраняет его
      * @type {AppDocumentationPageVariantInputDto}
      * @memberof UpdateAppDocumentationPageDto
      */

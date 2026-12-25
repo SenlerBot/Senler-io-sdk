@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,37 +29,37 @@ import {
 } from './ProviderCostBreakdown';
 
 /**
- * UsagePurposeEconomics.
+ * Поле UsagePurposeEconomics.
  * @export
  * @interface UsagePurposeEconomics
  */
 export interface UsagePurposeEconomics {
     /**
-     *
+     * Клиентская категория расхода
      * @type {string}
      * @memberof UsagePurposeEconomics
      */
     category: UsagePurposeEconomicsCategoryEnum;
     /**
-     *
+     * Назначение расхода внутри категории
      * @type {string}
      * @memberof UsagePurposeEconomics
      */
     purpose: UsagePurposeEconomicsPurposeEnum;
     /**
-     *
+     * Себестоимость операции
      * @type {ProviderCostBreakdown}
      * @memberof UsagePurposeEconomics
      */
     provider: ProviderCostBreakdown;
     /**
-     *
+     * Списание с клиента
      * @type {ClientSpending}
      * @memberof UsagePurposeEconomics
      */
     client: ClientSpending;
     /**
-     *
+     * Событий с расходами
      * @type {number}
      * @memberof UsagePurposeEconomics
      */

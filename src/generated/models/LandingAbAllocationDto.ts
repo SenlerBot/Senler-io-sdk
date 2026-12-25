@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,25 +14,25 @@
 
 import { mapValues } from '../runtime';
 /**
- * LandingAbAllocationDto.
+ * Поле LandingAbAllocationDto.
  * @export
  * @interface LandingAbAllocationDto
  */
 export interface LandingAbAllocationDto {
     /**
-     * outcome id.
+     * Поле outcome id.
      * @type {string}
      * @memberof LandingAbAllocationDto
      */
     outcomeId: string;
     /**
-     * , . , ;
+     * Относительный коэффициент, до двух знаков после запятой. Если задан, нужен для всех результатов; сервер пересчитывает доли автоматически
      * @type {number}
      * @memberof LandingAbAllocationDto
      */
     weight?: number;
     /**
-     * . 10000.
+     * Доля в сотых процента. Сумма — 10000. При заданных коэффициентах пересчитывается сервером
      * @type {number}
      * @memberof LandingAbAllocationDto
      */

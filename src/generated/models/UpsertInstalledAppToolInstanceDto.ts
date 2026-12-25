@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -36,43 +36,43 @@ import {
 } from './InstalledAppToolNumberParameterDto';
 
 /**
- * UpsertInstalledAppToolInstanceDto.
+ * Поле UpsertInstalledAppToolInstanceDto.
  * @export
  * @interface UpsertInstalledAppToolInstanceDto
  */
 export interface UpsertInstalledAppToolInstanceDto {
     /**
-     *
+     * Название экземпляра
      * @type {string}
      * @memberof UpsertInstalledAppToolInstanceDto
      */
     title?: string;
     /**
-     * configuration.
+     * Поле configuration.
      * @type {{ [key: string]: any; }}
      * @memberof UpsertInstalledAppToolInstanceDto
      */
     _configuration?: { [key: string]: any; };
     /**
-     * string parameters.
+     * Список значений поля string parameters.
      * @type {Array<InstalledAppToolStringParameterDto>}
      * @memberof UpsertInstalledAppToolInstanceDto
      */
     stringParameters?: Array<InstalledAppToolStringParameterDto>;
     /**
-     * number parameters.
+     * Список значений поля number parameters.
      * @type {Array<InstalledAppToolNumberParameterDto>}
      * @memberof UpsertInstalledAppToolInstanceDto
      */
     numberParameters?: Array<InstalledAppToolNumberParameterDto>;
     /**
-     * boolean parameters.
+     * Список значений поля boolean parameters.
      * @type {Array<InstalledAppToolBooleanParameterDto>}
      * @memberof UpsertInstalledAppToolInstanceDto
      */
     booleanParameters?: Array<InstalledAppToolBooleanParameterDto>;
     /**
-     * private data required.
+     * Поле private data required.
      * @type {boolean}
      * @memberof UpsertInstalledAppToolInstanceDto
      */

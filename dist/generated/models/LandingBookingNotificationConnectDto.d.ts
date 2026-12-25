@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,31 +11,31 @@
  */
 import type { LandingAcquisitionIdentityDto } from './LandingAcquisitionIdentityDto';
 /**
- * LandingBookingNotificationConnectDto.
+ * Поле LandingBookingNotificationConnectDto.
  * @export
  * @interface LandingBookingNotificationConnectDto
  */
 export interface LandingBookingNotificationConnectDto {
     /**
-     *
+     * Токен исходного или повторно открытого посещения
      * @type {string}
      * @memberof LandingBookingNotificationConnectDto
      */
     bookingToken: string;
     /**
-     *
+     * Исходный ключ запроса
      * @type {string}
      * @memberof LandingBookingNotificationConnectDto
      */
     requestKey: string;
     /**
-     * ID
+     * Публичный ID выбранного канала проекта
      * @type {string}
      * @memberof LandingBookingNotificationConnectDto
      */
     channelPublicId: string;
     /**
-     * VK App
+     * Подписанные параметры VK App после разрешения сообщений
      * @type {LandingAcquisitionIdentityDto}
      * @memberof LandingBookingNotificationConnectDto
      */

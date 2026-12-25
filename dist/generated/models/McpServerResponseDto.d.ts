@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,177 +14,177 @@ import type { McpConnectionCheckDto } from './McpConnectionCheckDto';
 import type { McpCredentialConnectedIdentityDto } from './McpCredentialConnectedIdentityDto';
 import type { McpServerTemplateManualAuthHeaderDto } from './McpServerTemplateManualAuthHeaderDto';
 /**
- * McpServerResponseDto.
+ * Поле McpServerResponseDto.
  * @export
  * @interface McpServerResponseDto
  */
 export interface McpServerResponseDto {
     /**
-     * MCP-
+     * Последняя проверка текущего подключения собственного MCP-сервера с доступом проекта
      * @type {McpConnectionCheckDto}
      * @memberof McpServerResponseDto
      */
     readonly connectionCheck?: McpConnectionCheckDto;
     /**
-     * . API false.
+     * Устаревший флаг динамической загрузки методов. Текущий API возвращает false.
      * @type {boolean}
      * @memberof McpServerResponseDto
      * @deprecated
      */
     readonly senlerDynamicToolLoadingEnabled?: boolean;
     /**
-     * . API null.
+     * Устаревший язык поиска методов. Текущий API возвращает null.
      * @type {string}
      * @memberof McpServerResponseDto
      * @deprecated
      */
     readonly senlerToolSearchLanguage?: McpServerResponseDtoSenlerToolSearchLanguageEnum | null;
     /**
-     *
+     * Заголовок авторизации контакта
      * @type {string}
      * @memberof McpServerResponseDto
      */
     contactAuthHeaderName?: string;
     /**
-     *
+     * Префикс значения заголовка авторизации контакта
      * @type {string}
      * @memberof McpServerResponseDto
      */
     contactAuthHeaderPrefix?: string;
     /**
-     *
+     * Требуется подтверждённая внешняя идентичность контакта
      * @type {boolean}
      * @memberof McpServerResponseDto
      */
     contactAuthRequireVerified?: boolean;
     /**
-     * PEM ES256 JWT
+     * Открытый ключ PEM для проверки ES256 JWT контакта
      * @type {string}
      * @memberof McpServerResponseDto
      */
     contactAuthPublicKey?: string;
     /**
-     * JWT (iss)
+     * Ожидаемый издатель JWT контакта (iss)
      * @type {string}
      * @memberof McpServerResponseDto
      */
     contactAuthIssuer?: string;
     /**
-     * JWT (aud)
+     * Ожидаемый получатель JWT контакта (aud)
      * @type {string}
      * @memberof McpServerResponseDto
      */
     contactAuthAudience?: string;
     /**
-     * UUID MCP
+     * UUID MCP сервера
      * @type {string}
      * @memberof McpServerResponseDto
      */
     id: string;
     /**
-     * MCP
+     * Название MCP сервера
      * @type {string}
      * @memberof McpServerResponseDto
      */
     name?: string;
     /**
-     * MCP ,
+     * Название готового MCP сервера, если подключению задано своё название
      * @type {string}
      * @memberof McpServerResponseDto
      */
     templateName?: string | null;
     /**
-     * URL MCP
+     * URL MCP сервера
      * @type {string}
      * @memberof McpServerResponseDto
      */
     url: string;
     /**
-     * MCP
+     * Описание MCP сервера
      * @type {string}
      * @memberof McpServerResponseDto
      */
     description?: string | null;
     /**
-     * URL MCP
+     * URL аватара из шаблона MCP сервера
      * @type {string}
      * @memberof McpServerResponseDto
      */
     avatarUrl?: string | null;
     /**
-     * MCP
+     * Настроен ли токен сервера или учётные данные проекта для MCP
      * @type {boolean}
      * @memberof McpServerResponseDto
      */
     hasAuthToken: boolean;
     /**
-     * MCP
+     * Способ авторизации пользовательского MCP сервера
      * @type {string}
      * @memberof McpServerResponseDto
      */
     customAuthMode?: McpServerResponseDtoCustomAuthModeEnum;
     /**
-     * MCP
+     * Установлен ли сервер из готового шаблона MCP
      * @type {boolean}
      * @memberof McpServerResponseDto
      */
     isInstalled: boolean;
     /**
-     * MCP
+     * Режим авторизации установленного MCP сервера
      * @type {string}
      * @memberof McpServerResponseDto
      */
     authMode: McpServerResponseDtoAuthModeEnum;
     /**
-     * MCP
+     * Способ авторизации текущих учётных данных проекта для MCP
      * @type {string}
      * @memberof McpServerResponseDto
      */
     projectConnectedAuthMethod?: McpServerResponseDtoProjectConnectedAuthMethodEnum | null;
     /**
-     * MCP
+     * Поддерживает ли шаблон ручные учётные данные проекта для MCP
      * @type {boolean}
      * @memberof McpServerResponseDto
      */
     supportsProjectManualCredential?: boolean | null;
     /**
-     * MCP
+     * Заголовки ручной авторизации из шаблона MCP сервера
      * @type {Array<McpServerTemplateManualAuthHeaderDto>}
      * @memberof McpServerResponseDto
      */
     manualAuthHeaders?: Array<McpServerTemplateManualAuthHeaderDto>;
     /**
-     * OAuth- MCP
+     * Поддерживает ли шаблон OAuth-учётные данные проекта для MCP
      * @type {boolean}
      * @memberof McpServerResponseDto
      */
     supportsProjectOauthCredential?: boolean | null;
     /**
-     * MCP
+     * Настроены ли активные учётные данные проекта для MCP
      * @type {boolean}
      * @memberof McpServerResponseDto
      */
     hasProjectCredential?: boolean;
     /**
-     * MCP
+     * Последний статус проверки учётных данных проекта для MCP
      * @type {string}
      * @memberof McpServerResponseDto
      */
     projectCredentialValidationStatus?: McpServerResponseDtoProjectCredentialValidationStatusEnum | null;
     /**
-     * MCP
+     * Последняя ошибка проверки учётных данных проекта для MCP
      * @type {string}
      * @memberof McpServerResponseDto
      */
     projectCredentialValidationError?: string | null;
     /**
-     * MCP
+     * Дата и время последней проверки учётных данных проекта для MCP
      * @type {Date}
      * @memberof McpServerResponseDto
      */
     projectCredentialValidatedAt?: Date | null;
     /**
-     * , MCP
+     * Внешний аккаунт, подключённый через учётные данные проекта для MCP
      * @type {McpCredentialConnectedIdentityDto}
      * @memberof McpServerResponseDto
      */
@@ -196,49 +196,49 @@ export interface McpServerResponseDto {
      */
     meta?: McpServerResponseDtoMeta;
     /**
-     * , URL MCP
+     * Параметры запроса, добавленные к URL установленного MCP сервера
      * @type {object}
      * @memberof McpServerResponseDto
      */
     customQueryParams?: object | null;
     /**
-     *
+     * Есть ли у сервера источники базы данных
      * @type {boolean}
      * @memberof McpServerResponseDto
      */
     hasKnowledgeBase?: boolean;
     /**
-     *
+     * Количество источников базы данных
      * @type {number}
      * @memberof McpServerResponseDto
      */
     knowledgeBaseCount?: number;
     /**
-     *
+     * Активен ли сервер
      * @type {boolean}
      * @memberof McpServerResponseDto
      */
     isActive: boolean;
     /**
-     * UUID
+     * UUID проекта
      * @type {string}
      * @memberof McpServerResponseDto
      */
     projectId: string;
     /**
-     * ID MCP
+     * ID приложения для проксируемых MCP серверов
      * @type {string}
      * @memberof McpServerResponseDto
      */
     appId?: string | null;
     /**
-     *
+     * Дата и время создания
      * @type {Date}
      * @memberof McpServerResponseDto
      */
     createdAt: Date;
     /**
-     *
+     * Дата и время последнего обновления
      * @type {Date}
      * @memberof McpServerResponseDto
      */

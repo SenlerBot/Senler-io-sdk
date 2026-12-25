@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,25 +14,25 @@
 
 import { mapValues } from '../runtime';
 /**
- * ContactBirthdayDateDto.
+ * Поле ContactBirthdayDateDto.
  * @export
  * @interface ContactBirthdayDateDto
  */
 export interface ContactBirthdayDateDto {
     /**
-     * day.
+     * Поле day.
      * @type {number}
      * @memberof ContactBirthdayDateDto
      */
     day: number;
     /**
-     * month.
+     * Поле month.
      * @type {number}
      * @memberof ContactBirthdayDateDto
      */
     month: number;
     /**
-     * ; , . .
+     * Год рождения; отсутствует, если не указан. Не вычисляется по другим данным.
      * @type {number}
      * @memberof ContactBirthdayDateDto
      */

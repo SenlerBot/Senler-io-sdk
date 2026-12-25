@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,31 +10,31 @@
  * Do not edit the class manually.
  */
 /**
- * AgentAutoAssignmentConflictChannelDto.
+ * Поле AgentAutoAssignmentConflictChannelDto.
  * @export
  * @interface AgentAutoAssignmentConflictChannelDto
  */
 export interface AgentAutoAssignmentConflictChannelDto {
     /**
-     * ID
+     * ID канала
      * @type {string}
      * @memberof AgentAutoAssignmentConflictChannelDto
      */
     id: string;
     /**
-     *
+     * Название канала
      * @type {string}
      * @memberof AgentAutoAssignmentConflictChannelDto
      */
     name?: string | null;
     /**
-     *
+     * Тип канала
      * @type {string}
      * @memberof AgentAutoAssignmentConflictChannelDto
      */
     type?: string | null;
     /**
-     *
+     * Аватар канала
      * @type {string}
      * @memberof AgentAutoAssignmentConflictChannelDto
      */

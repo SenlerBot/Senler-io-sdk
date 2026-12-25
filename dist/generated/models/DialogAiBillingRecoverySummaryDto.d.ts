@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -13,49 +13,49 @@ import type { DialogAiBillingRecoveryReason } from './DialogAiBillingRecoveryRea
 import type { DialogAiBillingRecoveryAvailability } from './DialogAiBillingRecoveryAvailability';
 import type { DialogAiBillingRecoveryBulkRetryResponseDto } from './DialogAiBillingRecoveryBulkRetryResponseDto';
 /**
- * DialogAiBillingRecoverySummaryDto.
+ * Поле DialogAiBillingRecoverySummaryDto.
  * @export
  * @interface DialogAiBillingRecoverySummaryDto
  */
 export interface DialogAiBillingRecoverySummaryDto {
     /**
-     * AI- -
+     * Количество диалогов с незавершёнными AI-ответами из-за биллинга
      * @type {number}
      * @memberof DialogAiBillingRecoverySummaryDto
      */
     missedDialogs: number;
     /**
-     * ,
+     * Количество задач аналитики, ожидающих ручного возобновления после оплаты
      * @type {number}
      * @memberof DialogAiBillingRecoverySummaryDto
      */
     waitingMetrics: number;
     /**
-     * ,
+     * Количество диалогов, в которых после ошибки ещё никто не ответил
      * @type {number}
      * @memberof DialogAiBillingRecoverySummaryDto
      */
     unansweredDialogs: number;
     /**
-     * ; unknown
+     * Причины пропуска ожидающих ответов и аналитики на момент ошибки; unknown — причина не сохранена
      * @type {Array<DialogAiBillingRecoveryReason>}
      * @memberof DialogAiBillingRecoverySummaryDto
      */
     reasons: Array<DialogAiBillingRecoveryReason>;
     /**
-     * availability.
+     * Поле availability.
      * @type {DialogAiBillingRecoveryAvailability}
      * @memberof DialogAiBillingRecoverySummaryDto
      */
     availability: DialogAiBillingRecoveryAvailability;
     /**
-     *
+     * Можно ли сейчас запустить повтор хотя бы для одного сообщения
      * @type {boolean}
      * @memberof DialogAiBillingRecoverySummaryDto
      */
     retryAvailable: boolean;
     /**
-     * run.
+     * Поле run.
      * @type {DialogAiBillingRecoveryBulkRetryResponseDto}
      * @memberof DialogAiBillingRecoverySummaryDto
      */

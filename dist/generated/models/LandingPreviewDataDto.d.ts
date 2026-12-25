@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -13,31 +13,31 @@ import type { LandingPreviewFunnelDto } from './LandingPreviewFunnelDto';
 import type { LandingPreviewSegmentDto } from './LandingPreviewSegmentDto';
 import type { LandingPreviewVariableDto } from './LandingPreviewVariableDto';
 /**
- * LandingPreviewDataDto.
+ * Поле LandingPreviewDataDto.
  * @export
  * @interface LandingPreviewDataDto
  */
 export interface LandingPreviewDataDto {
     /**
-     * variables.
+     * Список значений поля variables.
      * @type {Array<LandingPreviewVariableDto>}
      * @memberof LandingPreviewDataDto
      */
     variables?: Array<LandingPreviewVariableDto>;
     /**
-     * ,
+     * Тестовые сообщения, от старых к новым
      * @type {Array<string>}
      * @memberof LandingPreviewDataDto
      */
     history?: Array<string>;
     /**
-     * segments.
+     * Список значений поля segments.
      * @type {Array<LandingPreviewSegmentDto>}
      * @memberof LandingPreviewDataDto
      */
     segments?: Array<LandingPreviewSegmentDto>;
     /**
-     * funnels.
+     * Список значений поля funnels.
      * @type {Array<LandingPreviewFunnelDto>}
      * @memberof LandingPreviewDataDto
      */

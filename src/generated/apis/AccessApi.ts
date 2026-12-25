@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -124,8 +125,8 @@ export interface UpdateSupportScheduleOperatorsRequest {
 export class AccessApi extends runtime.BaseAPI {
 
     /**
-     * (is_active = false). owner\' .
-     *
+     * Удаляет участника из проекта (is_active = false). Нельзя удалить owner\'а и самого себя.
+     * Удалить участника из проекта
      */
     async accessDeleteMembersRaw(requestParameters: AccessDeleteMembersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SuccessResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -150,24 +151,7 @@ export class AccessApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_access"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_access"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_access"]],["oauth2-user",["can_manage_access"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/access/{projectId}/members/{memberId}`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))).replace(`{${"memberId"}}`, encodeURIComponent(String(requestParameters['memberId']))),
             method: 'DELETE',
@@ -179,8 +163,8 @@ export class AccessApi extends runtime.BaseAPI {
     }
 
     /**
-     * (is_active = false). owner\' .
-     *
+     * Удаляет участника из проекта (is_active = false). Нельзя удалить owner\'а и самого себя.
+     * Удалить участника из проекта
      */
     async accessDeleteMembers(requestParameters: AccessDeleteMembersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuccessResponseDto> {
         const response = await this.accessDeleteMembersRaw(requestParameters, initOverrides);
@@ -188,8 +172,8 @@ export class AccessApi extends runtime.BaseAPI {
     }
 
     /**
-     *
-     *
+     * Возвращает список всех участников проекта с информацией о доступах
+     * Получить участников проекта
      */
     async accessGetMembersRaw(requestParameters: AccessGetMembersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<ProjectMemberListItemDto>>> {
         if (requestParameters['projectId'] == null) {
@@ -207,24 +191,7 @@ export class AccessApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/access/{projectId}/members`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'GET',
@@ -236,8 +203,8 @@ export class AccessApi extends runtime.BaseAPI {
     }
 
     /**
-     *
-     *
+     * Возвращает список всех участников проекта с информацией о доступах
+     * Получить участников проекта
      */
     async accessGetMembers(requestParameters: AccessGetMembersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<ProjectMemberListItemDto>> {
         const response = await this.accessGetMembersRaw(requestParameters, initOverrides);
@@ -245,8 +212,8 @@ export class AccessApi extends runtime.BaseAPI {
     }
 
     /**
-     * , memberId.
-     *
+     * Позволяет посмотреть права, роль и доступ к каналам у конкретного участника проекта по memberId.
+     * Получить детали и права участника проекта
      */
     async accessGetMembers2Raw(requestParameters: AccessGetMembers2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetProjectMemberResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -271,24 +238,7 @@ export class AccessApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/access/{projectId}/members/{memberId}`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))).replace(`{${"memberId"}}`, encodeURIComponent(String(requestParameters['memberId']))),
             method: 'GET',
@@ -300,8 +250,8 @@ export class AccessApi extends runtime.BaseAPI {
     }
 
     /**
-     * , memberId.
-     *
+     * Позволяет посмотреть права, роль и доступ к каналам у конкретного участника проекта по memberId.
+     * Получить детали и права участника проекта
      */
     async accessGetMembers2(requestParameters: AccessGetMembers2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetProjectMemberResponseDto> {
         const response = await this.accessGetMembers2Raw(requestParameters, initOverrides);
@@ -309,8 +259,8 @@ export class AccessApi extends runtime.BaseAPI {
     }
 
     /**
-     * . owner , .
-     *
+     * Изменяет роль и права участника проекта. Нельзя изменить owner и свои собственные права, кроме статуса оператора техподдержки.
+     * Обновить права участника
      */
     async accessUpdateMembersRaw(requestParameters: AccessUpdateMembersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<UpdateProjectMemberResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -344,24 +294,7 @@ export class AccessApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_access"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_access"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_access"]],["oauth2-user",["can_manage_access"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/access/{projectId}/members/{memberId}`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))).replace(`{${"memberId"}}`, encodeURIComponent(String(requestParameters['memberId']))),
             method: 'PATCH',
@@ -374,8 +307,8 @@ export class AccessApi extends runtime.BaseAPI {
     }
 
     /**
-     * . owner , .
-     *
+     * Изменяет роль и права участника проекта. Нельзя изменить owner и свои собственные права, кроме статуса оператора техподдержки.
+     * Обновить права участника
      */
     async accessUpdateMembers(requestParameters: AccessUpdateMembersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UpdateProjectMemberResponseDto> {
         const response = await this.accessUpdateMembersRaw(requestParameters, initOverrides);
@@ -383,8 +316,8 @@ export class AccessApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .  USE CASE: .  (owner, admin member).
-     *
+     * Возвращает список каналов, к которым участник имеет доступ в рамках проекта.  USE CASE: Админ редактирует права участника и видит к каким каналам участник имеет доступ.  Требуется доступ к проекту (owner, admin или member).
+     * Получить каналы участника проекта
      */
     async getMembersChannelsRaw(requestParameters: GetMembersChannelsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetMemberChannelsResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -409,24 +342,7 @@ export class AccessApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/access/{projectId}/members/{memberId}/channels`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))).replace(`{${"memberId"}}`, encodeURIComponent(String(requestParameters['memberId']))),
             method: 'GET',
@@ -438,8 +354,8 @@ export class AccessApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .  USE CASE: .  (owner, admin member).
-     *
+     * Возвращает список каналов, к которым участник имеет доступ в рамках проекта.  USE CASE: Админ редактирует права участника и видит к каким каналам участник имеет доступ.  Требуется доступ к проекту (owner, admin или member).
+     * Получить каналы участника проекта
      */
     async getMembersChannels(requestParameters: GetMembersChannelsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetMemberChannelsResponseDto> {
         const response = await this.getMembersChannelsRaw(requestParameters, initOverrides);
@@ -447,8 +363,8 @@ export class AccessApi extends runtime.BaseAPI {
     }
 
     /**
-     *
-     *
+     * Возвращает описание всех ролей и их прав по умолчанию
+     * Получить пресеты ролей
      */
     async getRolePresetsRaw(requestParameters: GetRolePresetsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RolePresetsResponseDto>> {
         const queryParameters: any = {};
@@ -470,8 +386,8 @@ export class AccessApi extends runtime.BaseAPI {
     }
 
     /**
-     *
-     *
+     * Возвращает описание всех ролей и их прав по умолчанию
+     * Получить пресеты ролей
      */
     async getRolePresets(requestParameters: GetRolePresetsRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<RolePresetsResponseDto> {
         const response = await this.getRolePresetsRaw(requestParameters, initOverrides);
@@ -479,8 +395,8 @@ export class AccessApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , , email.
-     *
+     * Возвращает страницу активных участников проекта, которые ещё не являются операторами, с поиском по имени, фамилии и email.
+     * Выбрать участника для добавления в операторы
      */
     async getSupportScheduleOperatorCandidatesRaw(requestParameters: GetSupportScheduleOperatorCandidatesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SupportScheduleCandidatesResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -510,24 +426,7 @@ export class AccessApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/access/{projectId}/support-schedule/operator-candidates`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'GET',
@@ -539,8 +438,8 @@ export class AccessApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , , email.
-     *
+     * Возвращает страницу активных участников проекта, которые ещё не являются операторами, с поиском по имени, фамилии и email.
+     * Выбрать участника для добавления в операторы
      */
     async getSupportScheduleOperatorCandidates(requestParameters: GetSupportScheduleOperatorCandidatesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SupportScheduleCandidatesResponseDto> {
         const response = await this.getSupportScheduleOperatorCandidatesRaw(requestParameters, initOverrides);
@@ -548,8 +447,8 @@ export class AccessApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Передает права владельца проекта другому участнику. Доступно только владельцу проекта.
+     * Передать владение проектом
      */
     async ownershipTransferRaw(requestParameters: OwnershipTransferRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TransferOwnershipResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -576,11 +475,7 @@ export class AccessApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_access"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_access"]]]);
         const response = await this.request({
             path: `/api/access/{projectId}/ownership-transfer`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'POST',
@@ -593,8 +488,8 @@ export class AccessApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Передает права владельца проекта другому участнику. Доступно только владельцу проекта.
+     * Передать владение проектом
      */
     async ownershipTransfer(requestParameters: OwnershipTransferRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TransferOwnershipResponseDto> {
         const response = await this.ownershipTransferRaw(requestParameters, initOverrides);
@@ -602,8 +497,8 @@ export class AccessApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Отмечает активного участника проекта оператором техподдержки и назначает ему выбранную группу.
+     * Добавить оператора в выбранную группу
      */
     async supportScheduleOperatorsRaw(requestParameters: SupportScheduleOperatorsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<UpdateProjectMemberResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -630,24 +525,7 @@ export class AccessApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_access"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_access"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_access"]],["oauth2-user",["can_manage_access"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/access/{projectId}/support-schedule/operators`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'POST',
@@ -660,8 +538,8 @@ export class AccessApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Отмечает активного участника проекта оператором техподдержки и назначает ему выбранную группу.
+     * Добавить оператора в выбранную группу
      */
     async supportScheduleOperators(requestParameters: SupportScheduleOperatorsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UpdateProjectMemberResponseDto> {
         const response = await this.supportScheduleOperatorsRaw(requestParameters, initOverrides);
@@ -669,8 +547,8 @@ export class AccessApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Атомарно сохраняет порядок и отмечает выбранных активных участников проекта операторами. Не исключает действующих операторов и не меняет права или группы.
+     * Сохранить порядок операторов графика
      */
     async updateSupportScheduleOperatorsRaw(requestParameters: UpdateSupportScheduleOperatorsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SuccessResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -697,24 +575,7 @@ export class AccessApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_access"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_access"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_access"]],["oauth2-user",["can_manage_access"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/access/{projectId}/support-schedule/operators`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'PUT',
@@ -727,8 +588,8 @@ export class AccessApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Атомарно сохраняет порядок и отмечает выбранных активных участников проекта операторами. Не исключает действующих операторов и не меняет права или группы.
+     * Сохранить порядок операторов графика
      */
     async updateSupportScheduleOperators(requestParameters: UpdateSupportScheduleOperatorsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuccessResponseDto> {
         const response = await this.updateSupportScheduleOperatorsRaw(requestParameters, initOverrides);

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,31 +22,31 @@ import {
 } from './ResourcePackageLinkAccessItemDto';
 
 /**
- * ResourcePackageLinkAccessListResponseDto.
+ * Поле ResourcePackageLinkAccessListResponseDto.
  * @export
  * @interface ResourcePackageLinkAccessListResponseDto
  */
 export interface ResourcePackageLinkAccessListResponseDto {
     /**
-     *
+     * Ссылки на пакеты ресурсов
      * @type {Array<ResourcePackageLinkAccessItemDto>}
      * @memberof ResourcePackageLinkAccessListResponseDto
      */
     items: Array<ResourcePackageLinkAccessItemDto>;
     /**
-     *
+     * Всего найдено ссылок
      * @type {number}
      * @memberof ResourcePackageLinkAccessListResponseDto
      */
     total: number;
     /**
-     *
+     * Текущая страница
      * @type {number}
      * @memberof ResourcePackageLinkAccessListResponseDto
      */
     page: number;
     /**
-     *
+     * Количество элементов на странице
      * @type {number}
      * @memberof ResourcePackageLinkAccessListResponseDto
      */

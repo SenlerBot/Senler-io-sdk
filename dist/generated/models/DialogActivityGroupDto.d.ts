@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,55 +10,55 @@
  * Do not edit the class manually.
  */
 /**
- * DialogActivityGroupDto.
+ * Поле DialogActivityGroupDto.
  * @export
  * @interface DialogActivityGroupDto
  */
 export interface DialogActivityGroupDto {
     /**
-     * ID ,
+     * ID ответа агента, если он известен
      * @type {string}
      * @memberof DialogActivityGroupDto
      */
     responseId?: string;
     /**
-     *
+     * Время первого действия
      * @type {Date}
      * @memberof DialogActivityGroupDto
      */
     timestamp: Date;
     /**
-     *
+     * Время последнего действия
      * @type {Date}
      * @memberof DialogActivityGroupDto
      */
     lastTimestamp: Date;
     /**
-     * ID activity_ids
+     * ID действий в хронологическом порядке для пакетного чтения через activity_ids
      * @type {Array<string>}
      * @memberof DialogActivityGroupDto
      */
     eventIds: Array<string>;
     /**
-     *
+     * Количество вызовов инструментов без промежуточных рассуждений
      * @type {number}
      * @memberof DialogActivityGroupDto
      */
     toolCount: number;
     /**
-     *
+     * Количество вызовов с ошибкой
      * @type {number}
      * @memberof DialogActivityGroupDto
      */
     failedCount: number;
     /**
-     *
+     * Количество выполняющихся вызовов
      * @type {number}
      * @memberof DialogActivityGroupDto
      */
     runningCount: number;
     /**
-     *
+     * Версия группы для повторного чтения изменившихся результатов
      * @type {string}
      * @memberof DialogActivityGroupDto
      */

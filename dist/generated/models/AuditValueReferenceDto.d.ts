@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,43 +10,43 @@
  * Do not edit the class manually.
  */
 /**
- * AuditValueReferenceDto.
+ * Поле AuditValueReferenceDto.
  * @export
  * @interface AuditValueReferenceDto
  */
 export interface AuditValueReferenceDto {
     /**
-     * ID .
+     * ID связанной сущности.
      * @type {string}
      * @memberof AuditValueReferenceDto
      */
     id: string;
     /**
-     * ,
+     * Тип сущности, на которую ссылается значение
      * @type {string}
      * @memberof AuditValueReferenceDto
      */
     entityType: AuditValueReferenceDtoEntityTypeEnum;
     /**
-     *
+     * Название для отображения
      * @type {string}
      * @memberof AuditValueReferenceDto
      */
     label: string;
     /**
-     * ,
+     * Аватар сущности, если есть
      * @type {string}
      * @memberof AuditValueReferenceDto
      */
     avatarUrl?: string | null;
     /**
-     * ,
+     * Дополнительная подпись, если есть
      * @type {string}
      * @memberof AuditValueReferenceDto
      */
     secondaryLabel?: string | null;
     /**
-     * true, ID ,
+     * true, если ID сохранился в аудите, но сущность уже недоступна
      * @type {boolean}
      * @memberof AuditValueReferenceDto
      */

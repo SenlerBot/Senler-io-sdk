@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,43 +14,43 @@
 
 import { mapValues } from '../runtime';
 /**
- * AutomationRecommendationDto.
+ * Поле AutomationRecommendationDto.
  * @export
  * @interface AutomationRecommendationDto
  */
 export interface AutomationRecommendationDto {
     /**
-     * ID
+     * ID автоматизации
      * @type {string}
      * @memberof AutomationRecommendationDto
      */
     automationId: string;
     /**
-     *
+     * Название автоматизации
      * @type {string}
      * @memberof AutomationRecommendationDto
      */
     automationName: string;
     /**
-     * ID ,
+     * Логический ID шага, если рекомендация относится к конкретному шагу
      * @type {string}
      * @memberof AutomationRecommendationDto
      */
     nodeId?: string | null;
     /**
-     *
+     * Выявленные проблемы
      * @type {Array<string>}
      * @memberof AutomationRecommendationDto
      */
     issues: Array<string>;
     /**
-     *
+     * Рекомендации по изменению схемы
      * @type {Array<string>}
      * @memberof AutomationRecommendationDto
      */
     suggestions: Array<string>;
     /**
-     *
+     * Приоритет
      * @type {string}
      * @memberof AutomationRecommendationDto
      */

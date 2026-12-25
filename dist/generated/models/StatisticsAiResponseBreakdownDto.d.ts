@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -15,37 +15,37 @@ import type { StatisticsAiResponseAgentReplyBreakdownDto } from './StatisticsAiR
 import type { StatisticsAiResponseAnalyticsBreakdownDto } from './StatisticsAiResponseAnalyticsBreakdownDto';
 import type { StatisticsAiResponseMaterialGenerationBreakdownDto } from './StatisticsAiResponseMaterialGenerationBreakdownDto';
 /**
- * StatisticsAiResponseBreakdownDto.
+ * Поле StatisticsAiResponseBreakdownDto.
  * @export
  * @interface StatisticsAiResponseBreakdownDto
  */
 export interface StatisticsAiResponseBreakdownDto {
     /**
-     *
+     * Работа текстовой модели над ответом агента
      * @type {StatisticsAiResponseAgentReplyBreakdownDto}
      * @memberof StatisticsAiResponseBreakdownDto
      */
     agentReply: StatisticsAiResponseAgentReplyBreakdownDto;
     /**
-     *
+     * Распознавание входных изображений и речи
      * @type {StatisticsAiResponseRecognitionBreakdownDto}
      * @memberof StatisticsAiResponseBreakdownDto
      */
     recognition: StatisticsAiResponseRecognitionBreakdownDto;
     /**
-     *
+     * Создание изображений и аудио
      * @type {StatisticsAiResponseMaterialGenerationBreakdownDto}
      * @memberof StatisticsAiResponseBreakdownDto
      */
     materialGeneration: StatisticsAiResponseMaterialGenerationBreakdownDto;
     /**
-     *
+     * Аналитические операции после ответа
      * @type {StatisticsAiResponseAnalyticsBreakdownDto}
      * @memberof StatisticsAiResponseBreakdownDto
      */
     analytics: StatisticsAiResponseAnalyticsBreakdownDto;
     /**
-     * ,
+     * Инструменты модели, например поиск в интернете
      * @type {StatisticsAiResponseHostedToolsDto}
      * @memberof StatisticsAiResponseBreakdownDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,37 +10,37 @@
  * Do not edit the class manually.
  */
 /**
- * ContactAnalyticsIdentifierDto.
+ * Поле ContactAnalyticsIdentifierDto.
  * @export
  * @interface ContactAnalyticsIdentifierDto
  */
 export interface ContactAnalyticsIdentifierDto {
     /**
-     * . , yandex_metrica google_analytics.
+     * Система аналитики. Например, yandex_metrica или google_analytics.
      * @type {string}
      * @memberof ContactAnalyticsIdentifierDto
      */
     provider: string;
     /**
-     * ID , .
+     * ID счётчика, потока или пикселя в указанной системе.
      * @type {string}
      * @memberof ContactAnalyticsIdentifierDto
      */
     sourceId: string;
     /**
-     * Origin , . origin .
+     * Origin сайта, на котором получены идентификаторы. В виджете проверяется по origin родительской страницы.
      * @type {string}
      * @memberof ContactAnalyticsIdentifierDto
      */
     siteOrigin: string;
     /**
-     * .
+     * Тип идентификатора посетителя.
      * @type {string}
      * @memberof ContactAnalyticsIdentifierDto
      */
     identifierType: string;
     /**
-     * . .
+     * Значение идентификатора. Не удостоверяет личность контакта.
      * @type {string}
      * @memberof ContactAnalyticsIdentifierDto
      */

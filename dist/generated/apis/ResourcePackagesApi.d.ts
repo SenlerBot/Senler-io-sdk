@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -73,123 +73,123 @@ export interface UpdateResourcePackageLinksRequest {
  */
 export declare class ResourcePackagesApi extends runtime.BaseAPI {
     /**
-     * .
-     *
+     * Возвращает активные или архивные ссылки на пакеты ресурсов исходного проекта.
+     * Получить ссылки на пакеты ресурсов
      */
     getResourcePackageLinksRaw(requestParameters: GetResourcePackageLinksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ResourcePackageLinkAccessListResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает активные или архивные ссылки на пакеты ресурсов исходного проекта.
+     * Получить ссылки на пакеты ресурсов
      */
     getResourcePackageLinks(requestParameters: GetResourcePackageLinksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ResourcePackageLinkAccessListResponseDto>;
     /**
-     * URL .
-     *
+     * Возвращает предпросмотр пакета и URL ссылки после проверки доступа к проекту.
+     * Предпросмотр ссылки на пакет
      */
     getResourcePackageLinksAccessPreviewRaw(requestParameters: GetResourcePackageLinksAccessPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ResourcePackageLinkAccessPreviewResponseDto>>;
     /**
-     * URL .
-     *
+     * Возвращает предпросмотр пакета и URL ссылки после проверки доступа к проекту.
+     * Предпросмотр ссылки на пакет
      */
     getResourcePackageLinksAccessPreview(requestParameters: GetResourcePackageLinksAccessPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ResourcePackageLinkAccessPreviewResponseDto>;
     /**
-     * .
-     *
+     * Возвращает безопасный предпросмотр пакета по действующему токену ссылки.
+     * Предпросмотр пакета по ссылке
      */
     getResourcePackageLinksPreviewRaw(requestParameters: GetResourcePackageLinksPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ResourcePackageLinkPreviewResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает безопасный предпросмотр пакета по действующему токену ссылки.
+     * Предпросмотр пакета по ссылке
      */
     getResourcePackageLinksPreview(requestParameters: GetResourcePackageLinksPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ResourcePackageLinkPreviewResponseDto>;
     /**
-     * . .
-     *
+     * Продолжает ту же установку после исправления ошибки или включает ранее скопированный пакет. Созданные ресурсы используются повторно.
+     * Продолжить установку пакета
      */
     resourcePackageImportsResumeRaw(requestParameters: ResourcePackageImportsResumeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>>;
     /**
-     * . .
-     *
+     * Продолжает ту же установку после исправления ошибки или включает ранее скопированный пакет. Созданные ресурсы используются повторно.
+     * Продолжить установку пакета
      */
     resourcePackageImportsResume(requestParameters: ResourcePackageImportsResumeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto>;
     /**
-     * . .
-     *
+     * Запускает фоновый импорт по токену ссылки. Ссылка остаётся многоразовой до истечения срока или отзыва.
+     * Импортировать пакет по ссылке
      */
     resourcePackageLinksImportRaw(requestParameters: ResourcePackageLinksImportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>>;
     /**
-     * . .
-     *
+     * Запускает фоновый импорт по токену ссылки. Ссылка остаётся многоразовой до истечения срока или отзыва.
+     * Импортировать пакет по ссылке
      */
     resourcePackageLinksImport(requestParameters: ResourcePackageLinksImportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto>;
     /**
-     * .
-     *
+     * Строит план импорта для выбранного проекта без создания ресурсов.
+     * Спланировать импорт пакета по ссылке
      */
     resourcePackageLinksPlanRaw(requestParameters: ResourcePackageLinksPlanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ResourcePackagePlanResponseDto>>;
     /**
-     * .
-     *
+     * Строит план импорта для выбранного проекта без создания ресурсов.
+     * Спланировать импорт пакета по ссылке
      */
     resourcePackageLinksPlan(requestParameters: ResourcePackageLinksPlanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ResourcePackagePlanResponseDto>;
     /**
-     * .
-     *
+     * Отзывает ссылку на пакет после проверки доступа к исходному проекту.
+     * Отозвать ссылку на пакет
      */
     resourcePackageLinksRevokeRaw(requestParameters: ResourcePackageLinksRevokeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ResourcePackageLinkRevokeResponseDto>>;
     /**
-     * .
-     *
+     * Отзывает ссылку на пакет после проверки доступа к исходному проекту.
+     * Отозвать ссылку на пакет
      */
     resourcePackageLinksRevoke(requestParameters: ResourcePackageLinksRevokeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ResourcePackageLinkRevokeResponseDto>;
     /**
-     * .
-     *
+     * Сохраняет выбранные ресурсы проекта для копирования или передачи по ссылке.
+     * Создать пакет ресурсов
      */
     resourcePackagesRaw(requestParameters: ResourcePackagesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ResourcePackageResponseDto>>;
     /**
-     * .
-     *
+     * Сохраняет выбранные ресурсы проекта для копирования или передачи по ссылке.
+     * Создать пакет ресурсов
      */
     resourcePackages(requestParameters: ResourcePackagesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ResourcePackageResponseDto>;
     /**
-     * .
-     *
+     * Запускает фоновый процесс импорта ранее созданного пакета в выбранный проект.
+     * Импортировать пакет ресурсов в проект
      */
     resourcePackagesImportRaw(requestParameters: ResourcePackagesImportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>>;
     /**
-     * .
-     *
+     * Запускает фоновый процесс импорта ранее созданного пакета в выбранный проект.
+     * Импортировать пакет ресурсов в проект
      */
     resourcePackagesImport(requestParameters: ResourcePackagesImportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto>;
     /**
-     * .
-     *
+     * Собирает предпросмотр выбранных ресурсов проекта без сохранения пакета.
+     * Предпросмотр пакета ресурсов
      */
     resourcePackagesPreviewRaw(requestParameters: ResourcePackagesPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ResourcePackageDraftPreviewResponseDto>>;
     /**
-     * .
-     *
+     * Собирает предпросмотр выбранных ресурсов проекта без сохранения пакета.
+     * Предпросмотр пакета ресурсов
      */
     resourcePackagesPreview(requestParameters: ResourcePackagesPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ResourcePackageDraftPreviewResponseDto>;
     /**
-     * . .
-     *
+     * Создаёт многоразовую ссылку для импорта пакета без доступа к исходному проекту. Ссылка действует до истечения срока или отзыва.
+     * Создать ссылку на пакет ресурсов
      */
     resourcePackagesShareLinksRaw(requestParameters: ResourcePackagesShareLinksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ResourcePackageLinkResponseDto>>;
     /**
-     * . .
-     *
+     * Создаёт многоразовую ссылку для импорта пакета без доступа к исходному проекту. Ссылка действует до истечения срока или отзыва.
+     * Создать ссылку на пакет ресурсов
      */
     resourcePackagesShareLinks(requestParameters: ResourcePackagesShareLinksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ResourcePackageLinkResponseDto>;
     /**
-     * .
-     *
+     * Обновляет название пакета и срок действия ссылки после проверки доступа к проекту.
+     * Обновить ссылку на пакет
      */
     updateResourcePackageLinksRaw(requestParameters: UpdateResourcePackageLinksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ResourcePackageLinkAccessPreviewResponseDto>>;
     /**
-     * .
-     *
+     * Обновляет название пакета и срок действия ссылки после проверки доступа к проекту.
+     * Обновить ссылку на пакет
      */
     updateResourcePackageLinks(requestParameters: UpdateResourcePackageLinksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ResourcePackageLinkAccessPreviewResponseDto>;
 }

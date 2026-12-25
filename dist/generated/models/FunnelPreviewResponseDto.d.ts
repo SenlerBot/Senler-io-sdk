@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,19 +11,19 @@
  */
 import type { FunnelPreviewContactDto } from './FunnelPreviewContactDto';
 /**
- * FunnelPreviewResponseDto.
+ * Поле FunnelPreviewResponseDto.
  * @export
  * @interface FunnelPreviewResponseDto
  */
 export interface FunnelPreviewResponseDto {
     /**
-     * 50
+     * До 50 контактов для явного подтверждения
      * @type {Array<FunnelPreviewContactDto>}
      * @memberof FunnelPreviewResponseDto
      */
     contacts: Array<FunnelPreviewContactDto>;
     /**
-     * ;
+     * Есть другие совпадения; уточните фильтры или повторите выбор после добавления
      * @type {boolean}
      * @memberof FunnelPreviewResponseDto
      */

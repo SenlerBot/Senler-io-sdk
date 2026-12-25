@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,31 +14,31 @@
 
 import { mapValues } from '../runtime';
 /**
- * WidgetEventMessageRepliesDto.
+ * Поле WidgetEventMessageRepliesDto.
  * @export
  * @interface WidgetEventMessageRepliesDto
  */
 export interface WidgetEventMessageRepliesDto {
     /**
-     * reply
+     * Сообщение является reply
      * @type {boolean}
      * @memberof WidgetEventMessageRepliesDto
      */
     isReply?: boolean;
     /**
-     * ID ,
+     * ID события, на которое ответили
      * @type {string}
      * @memberof WidgetEventMessageRepliesDto
      */
     replyToId?: string;
     /**
-     *
+     * Количество ответов на это сообщение
      * @type {number}
      * @memberof WidgetEventMessageRepliesDto
      */
     replyCount?: number;
     /**
-     * ID /
+     * ID треда / темы
      * @type {string}
      * @memberof WidgetEventMessageRepliesDto
      */

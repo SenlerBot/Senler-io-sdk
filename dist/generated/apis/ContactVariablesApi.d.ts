@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -169,233 +169,233 @@ export interface UpdateProjectsContactsVariablesStringReplaceMatchingRequest {
  */
 export declare class ContactVariablesApi extends runtime.BaseAPI {
     /**
-     * JSON-. .
-     *
+     * Атомарно добавляет только отсутствующие элементы с глубоким JSON-сравнением. Операцию безопасно повторять.
+     * Добавить отсутствующие элементы в массив переменной контакта
      */
     contactVariablesValuesArrayAddUniqueItemsRaw(requestParameters: ContactVariablesValuesArrayAddUniqueItemsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactVariableArrayMutationResponseDto>>;
     /**
-     * JSON-. .
-     *
+     * Атомарно добавляет только отсутствующие элементы с глубоким JSON-сравнением. Операцию безопасно повторять.
+     * Добавить отсутствующие элементы в массив переменной контакта
      */
     contactVariablesValuesArrayAddUniqueItems(requestParameters: ContactVariablesValuesArrayAddUniqueItemsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactVariableArrayMutationResponseDto>;
     /**
-     * . .
-     *
+     * Атомарно добавляет элементы в переданном порядке. Существующие и повторные элементы сохраняются.
+     * Добавить элементы в конец массива переменной контакта
      */
     contactVariablesValuesArrayAppendItemsRaw(requestParameters: ContactVariablesValuesArrayAppendItemsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactVariableArrayMutationResponseDto>>;
     /**
-     * . .
-     *
+     * Атомарно добавляет элементы в переданном порядке. Существующие и повторные элементы сохраняются.
+     * Добавить элементы в конец массива переменной контакта
      */
     contactVariablesValuesArrayAppendItems(requestParameters: ContactVariablesValuesArrayAppendItemsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactVariableArrayMutationResponseDto>;
     /**
-     * . .
-     *
+     * Атомарно добавляет элементы в начало в переданном порядке. Существующие и повторные элементы сохраняются.
+     * Добавить элементы в начало массива переменной контакта
      */
     contactVariablesValuesArrayPrependItemsRaw(requestParameters: ContactVariablesValuesArrayPrependItemsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactVariableArrayMutationResponseDto>>;
     /**
-     * . .
-     *
+     * Атомарно добавляет элементы в начало в переданном порядке. Существующие и повторные элементы сохраняются.
+     * Добавить элементы в начало массива переменной контакта
      */
     contactVariablesValuesArrayPrependItems(requestParameters: ContactVariablesValuesArrayPrependItemsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactVariableArrayMutationResponseDto>;
     /**
-     * JSON- . .
-     *
+     * Атомарно удаляет все глубокие JSON-совпадения переданных элементов. Операцию безопасно повторять.
+     * Удалить элементы из массива переменной контакта
      */
     contactVariablesValuesArrayRemoveItemsRaw(requestParameters: ContactVariablesValuesArrayRemoveItemsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactVariableArrayMutationResponseDto>>;
     /**
-     * JSON- . .
-     *
+     * Атомарно удаляет все глубокие JSON-совпадения переданных элементов. Операцию безопасно повторять.
+     * Удалить элементы из массива переменной контакта
      */
     contactVariablesValuesArrayRemoveItems(requestParameters: ContactVariablesValuesArrayRemoveItemsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactVariableArrayMutationResponseDto>;
     /**
-     * . contact_id . .
-     *
+     * Позволяет очистить значение переменной у одного контакта. Укажите contact_id и имя переменной. Определение и значения у остальных контактов сохраняются.
+     * Удалить значение переменной контакта
      */
     deleteContactVariablesValuesRaw(requestParameters: DeleteContactVariablesValuesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariablesDeactivate200Response>>;
     /**
-     * . contact_id . .
-     *
+     * Позволяет очистить значение переменной у одного контакта. Укажите contact_id и имя переменной. Определение и значения у остальных контактов сохраняются.
+     * Удалить значение переменной контакта
      */
     deleteContactVariablesValues(requestParameters: DeleteContactVariablesValuesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariablesDeactivate200Response>;
     /**
-     *
-     *
+     * Возвращает все переменные для конкретного контакта
+     * Получить все переменные контакта
      */
     getContactVariablesValuesRaw(requestParameters: GetContactVariablesValuesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<ContactVariableResponseDto>>>;
     /**
-     *
-     *
+     * Возвращает все переменные для конкретного контакта
+     * Получить все переменные контакта
      */
     getContactVariablesValues(requestParameters: GetContactVariablesValuesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<ContactVariableResponseDto>>;
     /**
-     *
-     *
+     * Возвращает значение конкретной переменной для контакта
+     * Получить значение переменной контакта
      */
     getContactVariablesValues2Raw(requestParameters: GetContactVariablesValues2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactVariableValueResponseDto>>;
     /**
-     *
-     *
+     * Возвращает значение конкретной переменной для контакта
+     * Получить значение переменной контакта
      */
     getContactVariablesValues2(requestParameters: GetContactVariablesValues2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactVariableValueResponseDto>;
     /**
-     * ID . .
-     *
+     * Читает общее значение переменной по ID контакта. Указывать канал не нужно.
+     * Прочитать переменную контакта
      */
     getProjectsContactsVariablesRaw(requestParameters: GetProjectsContactsVariablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactVariableValueResponseDto>>;
     /**
-     * ID . .
-     *
+     * Читает общее значение переменной по ID контакта. Указывать канал не нужно.
+     * Прочитать переменную контакта
      */
     getProjectsContactsVariables(requestParameters: GetProjectsContactsVariablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactVariableValueResponseDto>;
     /**
-     * . .
-     *
+     * Возвращает число подходящих контактов проекта. Несколько каналов одного человека не увеличивают счётчик.
+     * Посчитать контакты по общей переменной
      */
     projectsContactVariablesCountRaw(requestParameters: ProjectsContactVariablesCountRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactVariableCountDto>>;
     /**
-     * . .
-     *
+     * Возвращает число подходящих контактов проекта. Несколько каналов одного человека не увеличивают счётчик.
+     * Посчитать контакты по общей переменной
      */
     projectsContactVariablesCount(requestParameters: ProjectsContactVariablesCountRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactVariableCountDto>;
     /**
-     * , . channel_id . . .
-     *
+     * Ищет людей в проекте по значению переменной, общей для всех каналов контакта. channel_id задаёт канал профиля в ответе. Без фильтра возвращается первый доступный профиль. Канал записи переменной и возможность отправки по нему определить нельзя.
+     * Найти контакты по общей переменной
      */
     projectsContactVariablesSearchRaw(requestParameters: ProjectsContactVariablesSearchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactVariablePageDto>>;
     /**
-     * , . channel_id . . .
-     *
+     * Ищет людей в проекте по значению переменной, общей для всех каналов контакта. channel_id задаёт канал профиля в ответе. Без фильтра возвращается первый доступный профиль. Канал записи переменной и возможность отправки по нему определить нельзя.
+     * Найти контакты по общей переменной
      */
     projectsContactVariablesSearch(requestParameters: ProjectsContactVariablesSearchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactVariablePageDto>;
     /**
-     * .
-     *
+     * Дополняет общую переменную без дубликатов и возвращает итоговую длину массива.
+     * Добавить отсутствующие элементы в массив контакта
      */
     projectsContactsVariablesArrayAddUniqueItemsRaw(requestParameters: ProjectsContactsVariablesArrayAddUniqueItemsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactArrayCountDto>>;
     /**
-     * .
-     *
+     * Дополняет общую переменную без дубликатов и возвращает итоговую длину массива.
+     * Добавить отсутствующие элементы в массив контакта
      */
     projectsContactsVariablesArrayAddUniqueItems(requestParameters: ProjectsContactsVariablesArrayAddUniqueItemsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactArrayCountDto>;
     /**
-     * , . write_mode=if_absent .
-     *
+     * По умолчанию перезаписывает список целиком, сохраняя порядок переданных элементов. При write_mode=if_absent записывает массив только в переменную без значения.
+     * Перезаписать весь массив в переменной контакта
      */
     updateContactVariablesValuesArrayRaw(requestParameters: UpdateContactVariablesValuesArrayRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TypedContactVariableWriteResponseDto>>;
     /**
-     * , . write_mode=if_absent .
-     *
+     * По умолчанию перезаписывает список целиком, сохраняя порядок переданных элементов. При write_mode=if_absent записывает массив только в переменную без значения.
+     * Перезаписать весь массив в переменной контакта
      */
     updateContactVariablesValuesArray(requestParameters: UpdateContactVariablesValuesArrayRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TypedContactVariableWriteResponseDto>;
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Установить логическое значение переменной контакта
      */
     updateContactVariablesValuesBooleanRaw(requestParameters: UpdateContactVariablesValuesBooleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TypedContactVariableWriteResponseDto>>;
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Установить логическое значение переменной контакта
      */
     updateContactVariablesValuesBoolean(requestParameters: UpdateContactVariablesValuesBooleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TypedContactVariableWriteResponseDto>;
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Установить дату в переменную контакта
      */
     updateContactVariablesValuesDateRaw(requestParameters: UpdateContactVariablesValuesDateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TypedContactVariableWriteResponseDto>>;
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Установить дату в переменную контакта
      */
     updateContactVariablesValuesDate(requestParameters: UpdateContactVariablesValuesDateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TypedContactVariableWriteResponseDto>;
     /**
-     * .
-     * null
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Установить null в переменную контакта
      */
     updateContactVariablesValuesNullRaw(requestParameters: UpdateContactVariablesValuesNullRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TypedContactVariableWriteResponseDto>>;
     /**
-     * .
-     * null
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Установить null в переменную контакта
      */
     updateContactVariablesValuesNull(requestParameters: UpdateContactVariablesValuesNullRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TypedContactVariableWriteResponseDto>;
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Установить числовое значение переменной контакта
      */
     updateContactVariablesValuesNumberRaw(requestParameters: UpdateContactVariablesValuesNumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TypedContactVariableWriteResponseDto>>;
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Установить числовое значение переменной контакта
      */
     updateContactVariablesValuesNumber(requestParameters: UpdateContactVariablesValuesNumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TypedContactVariableWriteResponseDto>;
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Установить объект в переменную контакта
      */
     updateContactVariablesValuesObjectRaw(requestParameters: UpdateContactVariablesValuesObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TypedContactVariableWriteResponseDto>>;
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Установить объект в переменную контакта
      */
     updateContactVariablesValuesObject(requestParameters: UpdateContactVariablesValuesObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TypedContactVariableWriteResponseDto>;
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Установить реакцию переменной контакта
      */
     updateContactVariablesValuesReactionRaw(requestParameters: UpdateContactVariablesValuesReactionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TypedContactVariableWriteResponseDto>>;
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Установить реакцию переменной контакта
      */
     updateContactVariablesValuesReaction(requestParameters: UpdateContactVariablesValuesReactionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TypedContactVariableWriteResponseDto>;
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Установить строковое значение переменной контакта
      */
     updateContactVariablesValuesStringRaw(requestParameters: UpdateContactVariablesValuesStringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TypedContactVariableWriteResponseDto>>;
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Установить строковое значение переменной контакта
      */
     updateContactVariablesValuesString(requestParameters: UpdateContactVariablesValuesStringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TypedContactVariableWriteResponseDto>;
     /**
-     * . .
-     * (array)
+     * Сохраняет массив для контакта проекта. Все каналы человека используют одно значение.
+     * Сохранить значение переменной контакта (array)
      */
     updateProjectsContactsVariablesArrayRaw(requestParameters: UpdateProjectsContactsVariablesArrayRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactVariableWriteResponseDto>>;
     /**
-     * . .
-     * (array)
+     * Сохраняет массив для контакта проекта. Все каналы человека используют одно значение.
+     * Сохранить значение переменной контакта (array)
      */
     updateProjectsContactsVariablesArray(requestParameters: UpdateProjectsContactsVariablesArrayRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactVariableWriteResponseDto>;
     /**
-     * . , .
-     * (number)
+     * Сохраняет число для контакта проекта. Режим записи определяет, можно ли заменить имеющееся значение.
+     * Сохранить значение переменной контакта (number)
      */
     updateProjectsContactsVariablesNumberRaw(requestParameters: UpdateProjectsContactsVariablesNumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactVariableWriteResponseDto>>;
     /**
-     * . , .
-     * (number)
+     * Сохраняет число для контакта проекта. Режим записи определяет, можно ли заменить имеющееся значение.
+     * Сохранить значение переменной контакта (number)
      */
     updateProjectsContactsVariablesNumber(requestParameters: UpdateProjectsContactsVariablesNumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactVariableWriteResponseDto>;
     /**
-     * .
-     * (string)
+     * Записывает строку в общую переменную контакта с учётом режима записи.
+     * Сохранить значение переменной контакта (string)
      */
     updateProjectsContactsVariablesStringRaw(requestParameters: UpdateProjectsContactsVariablesStringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactVariableWriteResponseDto>>;
     /**
-     * .
-     * (string)
+     * Записывает строку в общую переменную контакта с учётом режима записи.
+     * Сохранить значение переменной контакта (string)
      */
     updateProjectsContactsVariablesString(requestParameters: UpdateProjectsContactsVariablesStringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactVariableWriteResponseDto>;
     /**
-     * , .
-     * ,
+     * Сравнивает сохранённую строку с переданной и сообщает, удалось ли применить замену.
+     * Заменить строку контакта, только если исходное значение совпадает
      */
     updateProjectsContactsVariablesStringReplaceMatchingRaw(requestParameters: UpdateProjectsContactsVariablesStringReplaceMatchingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactVariableWriteResponseDto>>;
     /**
-     * , .
-     * ,
+     * Сравнивает сохранённую строку с переданной и сообщает, удалось ли применить замену.
+     * Заменить строку контакта, только если исходное значение совпадает
      */
     updateProjectsContactsVariablesStringReplaceMatching(requestParameters: UpdateProjectsContactsVariablesStringReplaceMatchingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactVariableWriteResponseDto>;
 }

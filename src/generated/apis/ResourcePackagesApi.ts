@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -145,8 +146,8 @@ export interface UpdateResourcePackageLinksRequest {
 export class ResourcePackagesApi extends runtime.BaseAPI {
 
     /**
-     * .
-     *
+     * Возвращает активные или архивные ссылки на пакеты ресурсов исходного проекта.
+     * Получить ссылки на пакеты ресурсов
      */
     async getResourcePackageLinksRaw(requestParameters: GetResourcePackageLinksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ResourcePackageLinkAccessListResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -180,11 +181,7 @@ export class ResourcePackagesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/resource-package-links`,
             method: 'GET',
@@ -196,8 +193,8 @@ export class ResourcePackagesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает активные или архивные ссылки на пакеты ресурсов исходного проекта.
+     * Получить ссылки на пакеты ресурсов
      */
     async getResourcePackageLinks(requestParameters: GetResourcePackageLinksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ResourcePackageLinkAccessListResponseDto> {
         const response = await this.getResourcePackageLinksRaw(requestParameters, initOverrides);
@@ -205,8 +202,8 @@ export class ResourcePackagesApi extends runtime.BaseAPI {
     }
 
     /**
-     * URL .
-     *
+     * Возвращает предпросмотр пакета и URL ссылки после проверки доступа к проекту.
+     * Предпросмотр ссылки на пакет
      */
     async getResourcePackageLinksAccessPreviewRaw(requestParameters: GetResourcePackageLinksAccessPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ResourcePackageLinkAccessPreviewResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -224,11 +221,7 @@ export class ResourcePackagesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/resource-package-links/{id}/access-preview`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -240,8 +233,8 @@ export class ResourcePackagesApi extends runtime.BaseAPI {
     }
 
     /**
-     * URL .
-     *
+     * Возвращает предпросмотр пакета и URL ссылки после проверки доступа к проекту.
+     * Предпросмотр ссылки на пакет
      */
     async getResourcePackageLinksAccessPreview(requestParameters: GetResourcePackageLinksAccessPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ResourcePackageLinkAccessPreviewResponseDto> {
         const response = await this.getResourcePackageLinksAccessPreviewRaw(requestParameters, initOverrides);
@@ -249,8 +242,8 @@ export class ResourcePackagesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает безопасный предпросмотр пакета по действующему токену ссылки.
+     * Предпросмотр пакета по ссылке
      */
     async getResourcePackageLinksPreviewRaw(requestParameters: GetResourcePackageLinksPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ResourcePackageLinkPreviewResponseDto>> {
         if (requestParameters['token'] == null) {
@@ -268,11 +261,7 @@ export class ResourcePackagesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/resource-package-links/{token}/preview`.replace(`{${"token"}}`, encodeURIComponent(String(requestParameters['token']))),
             method: 'GET',
@@ -284,8 +273,8 @@ export class ResourcePackagesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает безопасный предпросмотр пакета по действующему токену ссылки.
+     * Предпросмотр пакета по ссылке
      */
     async getResourcePackageLinksPreview(requestParameters: GetResourcePackageLinksPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ResourcePackageLinkPreviewResponseDto> {
         const response = await this.getResourcePackageLinksPreviewRaw(requestParameters, initOverrides);
@@ -293,8 +282,8 @@ export class ResourcePackagesApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Продолжает ту же установку после исправления ошибки или включает ранее скопированный пакет. Созданные ресурсы используются повторно.
+     * Продолжить установку пакета
      */
     async resourcePackageImportsResumeRaw(requestParameters: ResourcePackageImportsResumeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>> {
         if (requestParameters['processId'] == null) {
@@ -321,11 +310,7 @@ export class ResourcePackagesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/resource-package-imports/{processId}/resume`.replace(`{${"processId"}}`, encodeURIComponent(String(requestParameters['processId']))),
             method: 'POST',
@@ -338,8 +323,8 @@ export class ResourcePackagesApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Продолжает ту же установку после исправления ошибки или включает ранее скопированный пакет. Созданные ресурсы используются повторно.
+     * Продолжить установку пакета
      */
     async resourcePackageImportsResume(requestParameters: ResourcePackageImportsResumeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto> {
         const response = await this.resourcePackageImportsResumeRaw(requestParameters, initOverrides);
@@ -347,8 +332,8 @@ export class ResourcePackagesApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Запускает фоновый импорт по токену ссылки. Ссылка остаётся многоразовой до истечения срока или отзыва.
+     * Импортировать пакет по ссылке
      */
     async resourcePackageLinksImportRaw(requestParameters: ResourcePackageLinksImportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>> {
         if (requestParameters['token'] == null) {
@@ -375,11 +360,7 @@ export class ResourcePackagesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/resource-package-links/{token}/import`.replace(`{${"token"}}`, encodeURIComponent(String(requestParameters['token']))),
             method: 'POST',
@@ -392,8 +373,8 @@ export class ResourcePackagesApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Запускает фоновый импорт по токену ссылки. Ссылка остаётся многоразовой до истечения срока или отзыва.
+     * Импортировать пакет по ссылке
      */
     async resourcePackageLinksImport(requestParameters: ResourcePackageLinksImportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto> {
         const response = await this.resourcePackageLinksImportRaw(requestParameters, initOverrides);
@@ -401,8 +382,8 @@ export class ResourcePackagesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Строит план импорта для выбранного проекта без создания ресурсов.
+     * Спланировать импорт пакета по ссылке
      */
     async resourcePackageLinksPlanRaw(requestParameters: ResourcePackageLinksPlanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ResourcePackagePlanResponseDto>> {
         if (requestParameters['token'] == null) {
@@ -429,11 +410,7 @@ export class ResourcePackagesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/resource-package-links/{token}/plan`.replace(`{${"token"}}`, encodeURIComponent(String(requestParameters['token']))),
             method: 'POST',
@@ -446,8 +423,8 @@ export class ResourcePackagesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Строит план импорта для выбранного проекта без создания ресурсов.
+     * Спланировать импорт пакета по ссылке
      */
     async resourcePackageLinksPlan(requestParameters: ResourcePackageLinksPlanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ResourcePackagePlanResponseDto> {
         const response = await this.resourcePackageLinksPlanRaw(requestParameters, initOverrides);
@@ -455,8 +432,8 @@ export class ResourcePackagesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Отзывает ссылку на пакет после проверки доступа к исходному проекту.
+     * Отозвать ссылку на пакет
      */
     async resourcePackageLinksRevokeRaw(requestParameters: ResourcePackageLinksRevokeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ResourcePackageLinkRevokeResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -474,11 +451,7 @@ export class ResourcePackagesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/resource-package-links/{id}/revoke`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -490,8 +463,8 @@ export class ResourcePackagesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Отзывает ссылку на пакет после проверки доступа к исходному проекту.
+     * Отозвать ссылку на пакет
      */
     async resourcePackageLinksRevoke(requestParameters: ResourcePackageLinksRevokeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ResourcePackageLinkRevokeResponseDto> {
         const response = await this.resourcePackageLinksRevokeRaw(requestParameters, initOverrides);
@@ -499,8 +472,8 @@ export class ResourcePackagesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Сохраняет выбранные ресурсы проекта для копирования или передачи по ссылке.
+     * Создать пакет ресурсов
      */
     async resourcePackagesRaw(requestParameters: ResourcePackagesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ResourcePackageResponseDto>> {
         if (requestParameters['createResourcePackageCommandDto'] == null) {
@@ -520,11 +493,7 @@ export class ResourcePackagesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/resource-packages`,
             method: 'POST',
@@ -537,8 +506,8 @@ export class ResourcePackagesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Сохраняет выбранные ресурсы проекта для копирования или передачи по ссылке.
+     * Создать пакет ресурсов
      */
     async resourcePackages(requestParameters: ResourcePackagesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ResourcePackageResponseDto> {
         const response = await this.resourcePackagesRaw(requestParameters, initOverrides);
@@ -546,8 +515,8 @@ export class ResourcePackagesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Запускает фоновый процесс импорта ранее созданного пакета в выбранный проект.
+     * Импортировать пакет ресурсов в проект
      */
     async resourcePackagesImportRaw(requestParameters: ResourcePackagesImportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -574,11 +543,7 @@ export class ResourcePackagesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/resource-packages/{id}/import`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -591,8 +556,8 @@ export class ResourcePackagesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Запускает фоновый процесс импорта ранее созданного пакета в выбранный проект.
+     * Импортировать пакет ресурсов в проект
      */
     async resourcePackagesImport(requestParameters: ResourcePackagesImportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto> {
         const response = await this.resourcePackagesImportRaw(requestParameters, initOverrides);
@@ -600,8 +565,8 @@ export class ResourcePackagesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Собирает предпросмотр выбранных ресурсов проекта без сохранения пакета.
+     * Предпросмотр пакета ресурсов
      */
     async resourcePackagesPreviewRaw(requestParameters: ResourcePackagesPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ResourcePackageDraftPreviewResponseDto>> {
         if (requestParameters['createResourcePackageDto'] == null) {
@@ -621,11 +586,7 @@ export class ResourcePackagesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/resource-packages/preview`,
             method: 'POST',
@@ -638,8 +599,8 @@ export class ResourcePackagesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Собирает предпросмотр выбранных ресурсов проекта без сохранения пакета.
+     * Предпросмотр пакета ресурсов
      */
     async resourcePackagesPreview(requestParameters: ResourcePackagesPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ResourcePackageDraftPreviewResponseDto> {
         const response = await this.resourcePackagesPreviewRaw(requestParameters, initOverrides);
@@ -647,8 +608,8 @@ export class ResourcePackagesApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Создаёт многоразовую ссылку для импорта пакета без доступа к исходному проекту. Ссылка действует до истечения срока или отзыва.
+     * Создать ссылку на пакет ресурсов
      */
     async resourcePackagesShareLinksRaw(requestParameters: ResourcePackagesShareLinksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ResourcePackageLinkResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -675,11 +636,7 @@ export class ResourcePackagesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/resource-packages/{id}/share-links`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -692,8 +649,8 @@ export class ResourcePackagesApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Создаёт многоразовую ссылку для импорта пакета без доступа к исходному проекту. Ссылка действует до истечения срока или отзыва.
+     * Создать ссылку на пакет ресурсов
      */
     async resourcePackagesShareLinks(requestParameters: ResourcePackagesShareLinksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ResourcePackageLinkResponseDto> {
         const response = await this.resourcePackagesShareLinksRaw(requestParameters, initOverrides);
@@ -701,8 +658,8 @@ export class ResourcePackagesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Обновляет название пакета и срок действия ссылки после проверки доступа к проекту.
+     * Обновить ссылку на пакет
      */
     async updateResourcePackageLinksRaw(requestParameters: UpdateResourcePackageLinksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ResourcePackageLinkAccessPreviewResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -729,11 +686,7 @@ export class ResourcePackagesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/resource-package-links/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -746,8 +699,8 @@ export class ResourcePackagesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Обновляет название пакета и срок действия ссылки после проверки доступа к проекту.
+     * Обновить ссылку на пакет
      */
     async updateResourcePackageLinks(requestParameters: UpdateResourcePackageLinksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ResourcePackageLinkAccessPreviewResponseDto> {
         const response = await this.updateResourcePackageLinksRaw(requestParameters, initOverrides);

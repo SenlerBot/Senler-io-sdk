@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,109 +29,109 @@ import {
 } from './ProjectAttachmentUploadLimitsByChannelDto';
 
 /**
- * ProjectResponseDto.
+ * Поле ProjectResponseDto.
  * @export
  * @interface ProjectResponseDto
  */
 export interface ProjectResponseDto {
     /**
-     * ID
+     * ID проекта
      * @type {string}
      * @memberof ProjectResponseDto
      */
     id: string;
     /**
-     * ID
+     * Короткий публичный ID проекта
      * @type {string}
      * @memberof ProjectResponseDto
      */
     publicId: string;
     /**
-     *
+     * Название проекта
      * @type {string}
      * @memberof ProjectResponseDto
      */
     name: string;
     /**
-     *
+     * Описание проекта
      * @type {string}
      * @memberof ProjectResponseDto
      */
     description?: string | null;
     /**
-     * URL
+     * URL аватарки проекта
      * @type {string}
      * @memberof ProjectResponseDto
      */
     avatarUrl?: string | null;
     /**
-     *
+     * Источник создания
      * @type {string}
      * @memberof ProjectResponseDto
      */
     source?: ProjectResponseDtoSourceEnum | null;
     /**
-     * ID Senler
+     * ID канала Senler
      * @type {number}
      * @memberof ProjectResponseDto
      */
     senlerChannelId?: number | null;
     /**
-     * (UUID)
+     * Основной канал проекта (UUID)
      * @type {string}
      * @memberof ProjectResponseDto
      */
     primaryChannelId?: string | null;
     /**
-     * UUID
+     * UUID владельца проекта
      * @type {string}
      * @memberof ProjectResponseDto
      */
     ownerUserId?: string | null;
     /**
-     *
+     * Язык проекта по умолчанию
      * @type {string}
      * @memberof ProjectResponseDto
      */
     defaultLanguage: ProjectResponseDtoDefaultLanguageEnum;
     /**
-     * IANA
+     * Часовой пояс проекта IANA
      * @type {string}
      * @memberof ProjectResponseDto
      */
     timezone: string;
     /**
-     *
+     * Глобальный лимит загрузки вложений проекта в мегабайтах
      * @type {number}
      * @memberof ProjectResponseDto
      */
     attachmentUploadLimitMb: number;
     /**
-     *
+     * Переопределения лимита загрузки вложений по типам каналов в мегабайтах
      * @type {ProjectAttachmentUploadLimitsByChannelDto}
      * @memberof ProjectResponseDto
      */
     attachmentUploadLimitsByChannelMb?: ProjectAttachmentUploadLimitsByChannelDto;
     /**
-     *
+     * Активен ли проект
      * @type {boolean}
      * @memberof ProjectResponseDto
      */
     isActive: boolean;
     /**
-     *
+     * Метаданные проекта
      * @type {ProjectMetaDto}
      * @memberof ProjectResponseDto
      */
     meta?: ProjectMetaDto;
     /**
-     *
+     * Дата создания
      * @type {Date}
      * @memberof ProjectResponseDto
      */
     createdAt: Date;
     /**
-     *
+     * Дата обновления
      * @type {Date}
      * @memberof ProjectResponseDto
      */

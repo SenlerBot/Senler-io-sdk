@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,19 +10,19 @@
  * Do not edit the class manually.
  */
 /**
- * UpdateAutoPurchaseDto.
+ * Поле UpdateAutoPurchaseDto.
  * @export
  * @interface UpdateAutoPurchaseDto
  */
 export interface UpdateAutoPurchaseDto {
     /**
-     * /
+     * Включить/выключить автопокупку кредитов
      * @type {boolean}
      * @memberof UpdateAutoPurchaseDto
      */
     enabled: boolean;
     /**
-     * UUID . enabled = true UUID. enabled = false null.
+     * UUID дополнения с кредитами. При enabled = true укажите UUID. При enabled = false поле можно пропустить или передать null.
      * @type {string}
      * @memberof UpdateAutoPurchaseDto
      */

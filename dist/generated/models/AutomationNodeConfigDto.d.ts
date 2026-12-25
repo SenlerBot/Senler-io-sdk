@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -36,13 +36,13 @@ import type { AutomationGroupedConditionDto } from './AutomationGroupedCondition
 import type { AutomationTableFilterDto } from './AutomationTableFilterDto';
 import type { AutomationCallParameterDto } from './AutomationCallParameterDto';
 /**
- * AutomationNodeConfigDto.
+ * Поле AutomationNodeConfigDto.
  * @export
  * @interface AutomationNodeConfigDto
  */
 export interface AutomationNodeConfigDto {
     /**
-     * condition.variable variable_*. equals not_equals , exists not_exists . . . (mixed type)
+     * Проверка профиля или одной подписки контакта в condition.variable вместо полей variable_*. Для equals и not_equals нужно непустое значение, для exists и not_exists его не указывают. Поля подписки не повторяются. Все критерии должны выполняться у одной подписки. (mixed type)
      * @type {{ [key: string]: any; }}
      * @memberof AutomationNodeConfigDto
      */
@@ -50,301 +50,301 @@ export interface AutomationNodeConfigDto {
         [key: string]: any;
     };
     /**
-     * . ID . .
+     * Контакт только для этого шага. Укажите ID или переменную. По умолчанию используется контакт запуска.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     targetContactId?: string;
     /**
-     * ID .
+     * Область переменной с ID контакта для этого шага.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     targetContactVariableScope?: AutomationNodeConfigDtoTargetContactVariableScopeEnum;
     /**
-     * ID . .
+     * Переменная с ID контакта для этого шага. Допускается путь к полю объекта.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     targetContactVariableName?: string;
     /**
-     * . ID . .
+     * Диалог для переменной или запуска другой автоматизации. Укажите ID либо переменную. Без выбора используется текущий контекст.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     targetDialogId?: string;
     /**
-     * ID .
+     * Область переменной с ID диалога для этого шага.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     targetDialogVariableScope?: AutomationNodeConfigDtoTargetDialogVariableScopeEnum;
     /**
-     * ID . .
+     * Переменная с ID диалога для этого шага. Допускается путь к полю объекта.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     targetDialogVariableName?: string;
     /**
-     * UUID .
+     * Область переменной с UUID канала для проверки состояния контакта или вызова автоматизации.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     contactChannelVariableScope?: AutomationNodeConfigDtoContactChannelVariableScopeEnum;
     /**
-     * UUID . .
+     * Переменная с UUID канала для проверки состояния контакта или вызова автоматизации. Допускается путь к полю объекта.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     contactChannelVariableName?: string;
     /**
-     * Mongo ID .
+     * Mongo ID сегмента.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     segmentId?: string;
     /**
-     * segment_id , .
+     * Вместо segment_id проверяет участие хотя бы в одном, во всех или ни в одном из доступных сегментов проекта.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     segmentMode?: AutomationNodeConfigDtoSegmentModeEnum;
     /**
-     * .
+     * Воронка текущего контакта.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     funnelId?: string;
     /**
-     * .
+     * Этап выбранной воронки.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     funnelStageId?: string;
     /**
-     * Mongo ID .
+     * Mongo ID выбранной автоматизации.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     targetAutomationId?: string;
     /**
-     * target_automation_id . .
+     * Вместо target_automation_id проверяет участие в других автоматизациях для диалогов. Текущая схема исключается целиком.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     automationMode?: AutomationNodeConfigDtoAutomationModeEnum;
     /**
-     * UUID .
+     * UUID выбранного агента.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     agentId?: string;
     /**
-     * .
+     * Роль агента в диалоге.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     agentRole?: AutomationNodeConfigDtoAgentRoleEnum;
     /**
-     * .
+     * Группа операторов для передачи или проверки назначения.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     operatorGroupId?: string;
     /**
-     * . .
+     * Конкретный оператор для назначения или проверки. В условии отсутствие означает любого оператора.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     operatorUserId?: string;
     /**
-     * .
+     * Что проверить в назначении оператора текущего диалога.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     operatorCondition?: AutomationNodeConfigDtoOperatorConditionEnum;
     /**
-     * , .
+     * Типы каналов, при совпадении с которыми условие продолжится по ветке «Да».
      * @type {Array<string>}
      * @memberof AutomationNodeConfigDto
      */
     channelTypes?: Array<AutomationNodeConfigDtoChannelTypesEnum>;
     /**
-     * , .
+     * Состояние контакта в канале, при совпадении с которым срабатывает ветка «Да».
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     contactChannelState?: AutomationNodeConfigDtoContactChannelStateEnum;
     /**
-     * , , . .
+     * Группа, канал, беседа или сервер для проверки участия или события вступления и выхода. Сообщество ВК задаётся самим подключением.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     membershipSpaceId?: string;
     /**
-     * .
+     * Канал проекта для проверки состояния контакта или запуска другой автоматизации с выбранным контактом.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     contactChannelId?: string;
     /**
-     * UUID .
+     * UUID таблицы базы данных проекта.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     tableId?: string;
     /**
-     * .
+     * Идентификатор листа внутри таблицы.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     tableSheetId?: string;
     /**
-     * first_row ; custom .
+     * first_row использует первую строку как шапку; custom использует явно выбранный диапазон.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     tableStructureMode?: AutomationNodeConfigDtoTableStructureModeEnum;
     /**
-     * A1. custom.
+     * Диапазон шапки в формате A1. Обязателен в режиме custom.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     tableHeaderRange?: string;
     /**
-     * A1. .
+     * Необязательный диапазон строк данных в формате A1. Без него данные продолжаются от строки после шапки до последней заполненной строки.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     tableDataRange?: string;
     /**
-     * . .
+     * Условия поиска строки. Все условия объединяются через И.
      * @type {Array<AutomationTableFilterDto>}
      * @memberof AutomationNodeConfigDto
      */
     tableFilters?: Array<AutomationTableFilterDto>;
     /**
-     * , , , .
+     * Значения ячеек первой найденной строки, сохраняемые в переменные процесса, контакта, диалога или проекта.
      * @type {Array<AutomationTableOutputDto>}
      * @memberof AutomationNodeConfigDto
      */
     tableOutputs?: Array<AutomationTableOutputDto>;
     /**
-     * .
+     * Сопоставление столбцов с именами полей объекта первой строки или объектов массива всех строк.
      * @type {Array<AutomationTableResultFieldDto>}
      * @memberof AutomationNodeConfigDto
      */
     tableResultFields?: Array<AutomationTableResultFieldDto>;
     /**
-     * .
+     * Способ сохранения результата поиска строки.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     tableResultMode?: AutomationNodeConfigDtoTableResultModeEnum;
     /**
-     * : .
+     * Способ сохранения первой найденной строки: целым объектом или по полям.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     tableFirstRowSaveMode?: AutomationNodeConfigDtoTableFirstRowSaveModeEnum;
     /**
-     * : .
+     * Область переменной результата: объекта первой строки или массива всех строк.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     tableResultVariableScope?: AutomationNodeConfigDtoTableResultVariableScopeEnum;
     /**
-     * : .
+     * Имя переменной результата: объекта первой строки или массива объектов.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     tableResultVariableName?: string;
     /**
-     * .
+     * Вид проверки текущей даты и времени.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     dateTimeCondition?: AutomationNodeConfigDtoDateTimeConditionEnum;
     /**
-     * ISO 8601.
+     * Начальная дата и время в ISO 8601.
      * @type {Date}
      * @memberof AutomationNodeConfigDto
      */
     dateTimeStart?: Date;
     /**
-     * ISO 8601.
+     * Конечная дата и время в ISO 8601.
      * @type {Date}
      * @memberof AutomationNodeConfigDto
      */
     dateTimeEnd?: Date;
     /**
-     * 1 () 7.
+     * Дни недели от 1 (понедельник) до 7.
      * @type {Array<number>}
      * @memberof AutomationNodeConfigDto
      */
     dateTimeWeekdays?: Array<number>;
     /**
-     * HH:mm.
+     * Начало времени суток в формате HH:mm.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     dateTimeStartTime?: string;
     /**
-     * HH:mm.
+     * Конец времени суток в формате HH:mm.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     dateTimeEndTime?: string;
     /**
-     * IANA .
+     * IANA часовой пояс.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     dateTimeTimezone?: string;
     /**
-     * .
+     * Область переменной.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     variableScope?: AutomationNodeConfigDtoVariableScopeEnum;
     /**
-     * .
+     * Имя переменной или путь к вложенному значению.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     variableName?: string;
     /**
-     * . , , .
+     * Тип выбранной переменной. Для переменной процесса задаётся шагом, для переменной проекта, контакта или диалога совпадает с её определением.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     variableType?: AutomationNodeConfigDtoVariableTypeEnum;
     /**
-     * . convert .
+     * Операция изменения выбранной переменной. convert преобразует исходный массив в кнопки сообщения.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     variableOperation?: AutomationNodeConfigDtoVariableOperationEnum;
     /**
-     * .
+     * Оператор проверки переменной.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     variableOperator?: AutomationNodeConfigDtoVariableOperatorEnum;
     /**
-     * , . .
+     * Учитывать регистр при сравнении строк, поиске подстроки и проверке регулярного выражения. По умолчанию регистр учитывается.
      * @type {boolean}
      * @memberof AutomationNodeConfigDto
      */
     variableCaseSensitive?: boolean;
     /**
-     * , .
+     * Тип значения, записываемого или используемого в правой части сравнения.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     variableValueType?: AutomationNodeConfigDtoVariableValueTypeEnum;
     /**
-     * . matches_regex 512 . contains_phone string (, BY) any +. contains_email contains_phone_ru . matches_format number, phone, email, url, date time. convert , {{project.catalog}}. (mixed type)
+     * Значение переменной или сравнения. Для matches_regex укажите само выражение до 512 символов без разделителей и подстановок. Для contains_phone укажите тип string и код страны из двух заглавных латинских букв (например, BY) или any для международных номеров с +. Для contains_email и contains_phone_ru значение и его тип не нужны. Для matches_format укажите number, phone, email, url, date или time. Для convert передайте ссылку на исходную переменную, например {{project.catalog}}. (mixed type)
      * @type {{ [key: string]: any; }}
      * @memberof AutomationNodeConfigDto
      */
@@ -352,1201 +352,1201 @@ export interface AutomationNodeConfigDto {
         [key: string]: any;
     } | null;
     /**
-     * convert. .
+     * Путь внутри элемента массива для текста кнопки при convert. Без пути текст берётся из значения элемента.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     variableItemLabelPath?: string;
     /**
-     * .
+     * Единица длительности для сдвига переменной даты.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     variableDurationUnit?: AutomationNodeConfigDtoVariableDurationUnitEnum;
     /**
-     * .
+     * Вид факта из истории контакта.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     historyKind?: AutomationNodeConfigDtoHistoryKindEnum;
     /**
-     * ID .
+     * ID проверяемого шага в выбранной автоматизации.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     historyNodeId?: string;
     /**
-     * ID .
+     * Стабильный ID текстовой кнопки выбранного шага.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     historyButtonId?: string;
     /**
-     * ID .
+     * ID рассылки.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     historyDeliveryId?: string;
     /**
-     * ID .
+     * ID конкретного запуска рассылки.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     historyDeliveryRunId?: string;
     /**
-     * .
+     * Проверяемый статус получателя рассылки.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     historyStatus?: AutomationNodeConfigDtoHistoryStatusEnum;
     /**
-     * read VK.
+     * Один раз продолжить через read при прочтении в личном диалоге VK.
      * @type {boolean}
      * @memberof AutomationNodeConfigDto
      */
     messageWaitForRead?: boolean;
     /**
-     *
+     * Воронка сделок
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     dealFunnelId?: string;
     /**
-     *
+     * Этап сделки
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     dealStageId?: string;
     /**
-     *
+     * Ответственный за сделку или задачу
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     dealAssigneeId?: string;
     /**
-     *
+     * Название сделки или задачи
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     dealTitle?: string;
     /**
-     *
+     * Срок в часах
      * @type {number}
      * @memberof AutomationNodeConfigDto
      */
     dealDelayHours?: number;
     /**
-     *
+     * Сумма в минимальных единицах валюты воронки
      * @type {number}
      * @memberof AutomationNodeConfigDto
      */
     dealAmount?: number;
     /**
-     *
+     * Статус оплаты
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     dealPaymentStatus?: AutomationNodeConfigDtoDealPaymentStatusEnum;
     /**
-     *
+     * Операция со сделкой
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     dealOperation?: AutomationNodeConfigDtoDealOperationEnum;
     /**
-     * . true . .
+     * В шаге «Вызвать автоматизацию» передать текущий контакт без исходного диалога и сообщения. Укажите true только для вызова между диалоговыми автоматизациями. Канал можно задать отдельно.
      * @type {boolean}
      * @memberof AutomationNodeConfigDto
      */
     targetCurrentContact?: boolean;
     /**
-     * .
+     * Запустить автоматизацию для выбранного контакта в текущем канале вызывающего процесса.
      * @type {boolean}
      * @memberof AutomationNodeConfigDto
      */
     contactCurrentChannel?: boolean;
     /**
-     * , .
+     * Максимальное ожидание ответа, в секундах.
      * @type {number}
      * @memberof AutomationNodeConfigDto
      */
     replyTimeoutSeconds?: number;
     /**
-     * .
+     * Подпись нативной кнопки запроса телефона или геопозиции.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     requestButtonText?: string;
     /**
-     * .
+     * Область сохранения ответа на запрос телефона или геопозиции.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     resultVariableScope?: AutomationNodeConfigDtoResultVariableScopeEnum;
     /**
-     * .
+     * Имя переменной для номера телефона.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     phoneVariableName?: string;
     /**
-     * .
+     * Имя переменной для широты.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     latitudeVariableName?: string;
     /**
-     * .
+     * Имя переменной для долготы.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     longitudeVariableName?: string;
     /**
-     * , .
+     * Статус, который увидит собеседник.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     activityKind?: AutomationNodeConfigDtoActivityKindEnum;
     /**
-     * ID Telegram-.
+     * ID шага с Telegram-кнопкой.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     noticeMessageNodeId?: string;
     /**
-     * ID .
+     * ID статической кнопки перехода.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     noticeButtonId?: string;
     /**
-     * .
+     * Текст подтверждения нажатия.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     noticeText?: string;
     /**
-     * .
+     * Способ преобразования переменной и его настройки.
      * @type {AutomationVariableConversionDto}
      * @memberof AutomationNodeConfigDto
      */
     variableConversion?: AutomationVariableConversionDto;
     /**
-     * . null .
+     * Имя переменной процесса для публикации или платежа. null отключает сохранение.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     resultVariableName?: string | null;
     /**
-     * invoice amount.
+     * Поле invoice amount.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     invoiceAmount?: string;
     /**
-     * Telegram Stars 30 .
+     * Подписка Telegram Stars с периодом 30 дней.
      * @type {boolean}
      * @memberof AutomationNodeConfigDto
      */
     invoiceSubscription?: boolean;
     /**
-     * invoice order data.
+     * Поле invoice order data.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     invoiceOrderData?: string;
     /**
-     * payment channel id.
+     * Поле payment channel id.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     paymentChannelId?: string;
     /**
-     * only external invoices.
+     * Поле only external invoices.
      * @type {boolean}
      * @memberof AutomationNodeConfigDto
      */
     onlyExternalInvoices?: boolean;
     /**
-     * payment all channels.
+     * Поле payment all channels.
      * @type {boolean}
      * @memberof AutomationNodeConfigDto
      */
     paymentAllChannels?: boolean;
     /**
-     * payment sources.
+     * Список значений поля payment sources.
      * @type {Array<AutomationPaymentSourceDto>}
      * @memberof AutomationNodeConfigDto
      */
     paymentSources?: Array<AutomationPaymentSourceDto>;
     /**
-     * post chat id.
+     * Поле post chat id.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     postChatId?: string;
     /**
-     * post message id.
+     * Поле post message id.
      * @type {number}
      * @memberof AutomationNodeConfigDto
      */
     postMessageId?: number;
     /**
-     * star threshold.
+     * Поле star threshold.
      * @type {number}
      * @memberof AutomationNodeConfigDto
      */
     starThreshold?: number;
     /**
-     * Telegram
+     * Настройки отправки или обновления виджета Telegram
      * @type {AutomationTelegramWidgetConfigDto}
      * @memberof AutomationNodeConfigDto
      */
     telegramWidget?: AutomationTelegramWidgetConfigDto;
     /**
-     * UUID , .
+     * UUID шага отправки сообщения или интерактивного виджета, отправку которого нужно удалить.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     messageDeleteNodeId?: string;
     /**
-     * . , .
+     * Автоматизация с выбранным шагом. Если не задана, используется текущая.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     messageDeleteAutomationId?: string;
     /**
-     * -
+     * Операция онлайн-записи
      * @type {AutomationBookingOperation}
      * @memberof AutomationNodeConfigDto
      */
     bookingOperation?: AutomationBookingOperation;
     /**
-     *
+     * Параметры операции и шаблоны переменных
      * @type {AutomationBookingInputsDto}
      * @memberof AutomationNodeConfigDto
      */
     bookingInputs?: AutomationBookingInputsDto;
     /**
-     * ID
+     * ID останавливаемого процесса или ссылка на значение в переменных текущего процесса
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     stopRunId?: string;
     /**
-     * -
+     * Область переменной результата онлайн-записи
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     bookingResultVariableScope?: AutomationNodeConfigDtoBookingResultVariableScopeEnum;
     /**
-     * -
+     * Имя или путь переменной результата онлайн-записи без области и шаблонных скобок
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     bookingResultVariable?: string;
     /**
-     * ,
+     * События, запускающие автоматизацию
      * @type {Array<string>}
      * @memberof AutomationNodeConfigDto
      */
     bookingEvents?: Array<AutomationNodeConfigDtoBookingEventsEnum>;
     /**
-     * ;
+     * Разрешённые услуги; пустой массив означает все услуги проекта
      * @type {Array<string>}
      * @memberof AutomationNodeConfigDto
      */
     bookingServiceIds?: Array<string>;
     /**
-     * . (all). with_contact , without_contact .
+     * Фильтрует записи по наличию контакта на момент события. По умолчанию возвращает все записи (all). Значение with_contact возвращает записи с контактом, without_contact — записи без контакта.
      * @type {AutomationBookingContactFilter}
      * @memberof AutomationNodeConfigDto
      */
     bookingContactFilter?: AutomationBookingContactFilter;
     /**
-     *
+     * Переменная процесса с данными события записи
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     bookingEventVariableName?: string;
     /**
-     * .
+     * Язык кода шага.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     codeLanguage?: AutomationNodeConfigDtoCodeLanguageEnum;
     /**
-     * JavaScript Python; 64 UTF-8.
+     * Код шага на JavaScript или Python; максимум 64 КиБ UTF-8.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     codeSource?: string;
     /**
-     * , flow.branch(key).
+     * Именованные выходы, выбираемые через flow.branch(key).
      * @type {Array<AutomationAppStepBranchSnapshotDto>}
      * @memberof AutomationNodeConfigDto
      */
     codeBranches?: Array<AutomationAppStepBranchSnapshotDto>;
     /**
-     *
+     * Назначение автоматизации и условия её вызова
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     callDescription?: string;
     /**
-     * ,
+     * Параметры запуска, доступные как переменные процесса
      * @type {Array<AutomationCallParameterDto>}
      * @memberof AutomationNodeConfigDto
      */
     inputParameters?: Array<AutomationCallParameterDto>;
     /**
-     *
+     * Поля результата этого шага «Вернуть результат»
      * @type {Array<AutomationCallParameterDto>}
      * @memberof AutomationNodeConfigDto
      */
     resultParameters?: Array<AutomationCallParameterDto>;
     /**
-     *
+     * Значения объявленных полей результата из переменных
      * @type {Array<AutomationRunVariableBindingDto>}
      * @memberof AutomationNodeConfigDto
      */
     resultBindings?: Array<AutomationRunVariableBindingDto>;
     /**
-     * .
+     * Выходы вызова по шагам «Вернуть результат» и переменные для сохранения каждого результата.
      * @type {Array<AutomationCallResultDto>}
      * @memberof AutomationNodeConfigDto
      */
     callResults?: Array<AutomationCallResultDto>;
     /**
-     * .
+     * Дополнительные точки входа шага «Начало» для вызова из других автоматизаций.
      * @type {Array<AutomationCallEntryDto>}
      * @memberof AutomationNodeConfigDto
      */
     callEntryPoints?: Array<AutomationCallEntryDto>;
     /**
-     * UUID . .
+     * UUID опубликованной точки входа вызываемой автоматизации. По умолчанию используется основной выход «Начала».
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     targetEntryId?: string;
     /**
-     * .
+     * Ждать шаг «Вернуть результат» вызываемой автоматизации.
      * @type {boolean}
      * @memberof AutomationNodeConfigDto
      */
     waitResult?: boolean;
     /**
-     * : all, any.
+     * Допустимые значения: all, any.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     conditionGroupOperator?: AutomationNodeConfigDtoConditionGroupOperatorEnum;
     /**
-     * condition group show branches.
+     * Поле condition group show branches.
      * @type {boolean}
      * @memberof AutomationNodeConfigDto
      */
     conditionGroupShowBranches?: boolean;
     /**
-     * condition group conditions.
+     * Список значений поля condition group conditions.
      * @type {Array<AutomationGroupedConditionDto>}
      * @memberof AutomationNodeConfigDto
      */
     conditionGroupConditions?: Array<AutomationGroupedConditionDto>;
     /**
-     * ; 0
+     * За сколько календарных дней до дня рождения запускать ветку; 0 означает запуск в день рождения
      * @type {number}
      * @memberof AutomationNodeConfigDto
      */
     birthdayDaysBefore?: number;
     /**
-     * , :
+     * Местное время запуска ветки поздравления, ЧЧ:ММ
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     birthdayTime?: string;
     /**
-     * IANA
+     * Часовой пояс IANA для поздравлений с днём рождения
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     birthdayTimezone?: string;
     /**
-     *
+     * Повторять ежегодно или запускать один раз для контакта и записи о его дате рождения
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     birthdayRepeat?: AutomationNodeConfigDtoBirthdayRepeatEnum;
     /**
-     * 29
+     * Правило поздравления родившихся 29 февраля в невисокосные годы
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     birthdayFeb29?: AutomationNodeConfigDtoBirthdayFeb29Enum;
     /**
-     * .
+     * Варианты опроса.
      * @type {Array<AutomationPollOptionDto>}
      * @memberof AutomationNodeConfigDto
      */
     pollOptions?: Array<AutomationPollOptionDto>;
     /**
-     * .
+     * Разрешить выбор нескольких вариантов.
      * @type {boolean}
      * @memberof AutomationNodeConfigDto
      */
     pollMultiple?: boolean;
     /**
-     * .
+     * Переменная процесса для массива выбранных значений.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     pollVariableName?: string;
     /**
-     * .
+     * Принимать свободный ответ отдельной веткой.
      * @type {boolean}
      * @memberof AutomationNodeConfigDto
      */
     pollAllowCustomAnswer?: boolean;
     /**
-     * .
+     * Переменная процесса для свободного ответа.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     pollReplyVariableName?: string;
     /**
-     * .
+     * Подпись кнопки подтверждения выбора.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     pollConfirmText?: string;
     /**
-     * decision. Jev 1.13.
+     * Модель типа decision. По умолчанию Jev 1.13.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     aiModelId?: string;
     /**
-     * ai attachments.
+     * Список значений поля ai attachments.
      * @type {Array<AutomationMessageAttachmentDto>}
      * @memberof AutomationNodeConfigDto
      */
     aiAttachments?: Array<AutomationMessageAttachmentDto>;
     /**
-     * : run, contact, dialog, project.
+     * Допустимые значения: run, contact, dialog, project.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     aiAttachmentsVariableScope?: AutomationNodeConfigDtoAiAttachmentsVariableScopeEnum;
     /**
-     * ai attachments variable name.
+     * Поле ai attachments variable name.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     aiAttachmentsVariableName?: string;
     /**
-     * .
+     * Инструкция ИИ с шаблонами переменных.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     aiInstruction?: string;
     /**
-     * ai branches.
+     * Список значений поля ai branches.
      * @type {Array<AutomationAgentBranchDto>}
      * @memberof AutomationNodeConfigDto
      */
     aiBranches?: Array<AutomationAgentBranchDto>;
     /**
-     * ai confidence threshold.
+     * Поле ai confidence threshold.
      * @type {number}
      * @memberof AutomationNodeConfigDto
      */
     aiConfidenceThreshold?: number;
     /**
-     * .
+     * Добавлять текстовую историю текущего диалога.
      * @type {boolean}
      * @memberof AutomationNodeConfigDto
      */
     aiIncludeDialogHistory?: boolean;
     /**
-     * HTTP- .
+     * Настройки HTTP-запроса и сохранения ответа.
      * @type {AutomationHttpConfigDto}
      * @memberof AutomationNodeConfigDto
      */
     http?: AutomationHttpConfigDto;
     /**
-     * . / : chat_member_added chat_member_removed; chat_member_added.
+     * Событие запуска. Для шага «Вступление / выход»: chat_member_added или chat_member_removed; по умолчанию chat_member_added.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     eventType?: AutomationNodeConfigDtoEventTypeEnum;
     /**
-     * . .
+     * Лендинг с формой сбора контактов. По умолчанию все лендинги проекта.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     landingId?: string;
     /**
-     * . .
+     * Блок формы выбранного лендинга. По умолчанию все формы.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     landingFormId?: string;
     /**
-     * . .
+     * Допустимые значения реакции. Пустой список принимает любую реакцию.
      * @type {Array<string>}
      * @memberof AutomationNodeConfigDto
      */
     reactionValues?: Array<string>;
     /**
-     * . . .
+     * Кто может запустить шаг. По умолчанию клиент или оператор. Для входящих сообщений можно также выбрать агента или любого отправителя.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     messageSender?: AutomationNodeConfigDtoMessageSenderEnum;
     /**
-     * . ignore_active , replace_active , parallel .
+     * Повторный вход участника автоматизации. ignore_active пропускает вход до исключения участника, replace_active останавливает незавершённые запуски, parallel разрешает параллельный запуск.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     runReentryMode?: AutomationNodeConfigDtoRunReentryModeEnum;
     /**
-     * .
+     * Режим сопоставления входящего сообщения.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     messageMatchMode?: AutomationNodeConfigDtoMessageMatchModeEnum;
     /**
-     * . .
+     * Учитывать регистр слов сообщения или параметра кнопки «Начать». По умолчанию выключено.
      * @type {boolean}
      * @memberof AutomationNodeConfigDto
      */
     caseSensitive?: boolean;
     /**
-     * .
+     * Условие параметра кнопки «Начать».
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     startButtonMatchMode?: AutomationNodeConfigDtoStartButtonMatchModeEnum;
     /**
-     * .
+     * Значения параметра кнопки «Начать».
      * @type {Array<string>}
      * @memberof AutomationNodeConfigDto
      */
     startButtonValues?: Array<string>;
     /**
-     * .
+     * Переменная для параметра кнопки «Начать».
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     startParameterVariableName?: string;
     /**
-     * : run, contact, dialog, project.
+     * Допустимые значения: run, contact, dialog, project.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     startParameterVariableScope?: AutomationNodeConfigDtoStartParameterVariableScopeEnum;
     /**
-     * .
+     * Слова и фразы входящего сообщения.
      * @type {Array<string>}
      * @memberof AutomationNodeConfigDto
      */
     messagePhrases?: Array<string>;
     /**
-     * . .
+     * Переменная для сохранения текста входящего сообщения. Можно указать путь к вложенному полю.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     incomingMessageVariableName?: string;
     /**
-     * . .
+     * Переменная для сохранения вложений входящего сообщения. Можно указать путь к вложенному полю.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     incomingAttachmentsVariableName?: string;
     /**
-     * .
+     * Область переменной для сохранения вложений входящего сообщения.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     incomingAttachmentsVariableScope?: AutomationNodeConfigDtoIncomingAttachmentsVariableScopeEnum;
     /**
-     * .
+     * Область переменной для сохранения текста входящего сообщения.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     incomingMessageVariableScope?: AutomationNodeConfigDtoIncomingMessageVariableScopeEnum;
     /**
-     * UUID .
+     * Стабильный UUID события установленного приложения.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     appEventId?: string;
     /**
-     * .
+     * Техническое имя события установленного приложения.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     appEventName?: string;
     /**
-     * Run-, .
+     * Run-переменная, в которую записывается объект данных события приложения.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     appEventVariableName?: string;
     /**
-     * . .
+     * Ограничение источника конкретными каналами. Пустой массив означает все каналы.
      * @type {Array<string>}
      * @memberof AutomationNodeConfigDto
      */
     channelIds?: Array<string>;
     /**
-     * / .
+     * Подключённый канал источника «Вступление / выход».
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     membershipChannelId?: string;
     /**
-     * , .
+     * Диалоги, сообщения из которых запускают автоматизацию.
      * @type {Array<string>}
      * @memberof AutomationNodeConfigDto
      */
     dialogIds?: Array<string>;
     /**
-     * keyword-.
+     * Область диалогов keyword-триггера.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     dialogScope?: string;
     /**
-     * .
+     * Добавить маркеры выбранного этапа.
      * @type {Array<string>}
      * @memberof AutomationNodeConfigDto
      */
     addMarkerIds?: Array<string>;
     /**
-     * .
+     * Снять маркеры выбранного этапа.
      * @type {Array<string>}
      * @memberof AutomationNodeConfigDto
      */
     removeMarkerIds?: Array<string>;
     /**
-     * .
+     * Явные сопоставления переменных текущего процесса с начальными переменными запускаемой автоматизации.
      * @type {Array<AutomationRunVariableBindingDto>}
      * @memberof AutomationNodeConfigDto
      */
     targetRunVariableBindings?: Array<AutomationRunVariableBindingDto>;
     /**
-     * , . .
+     * После назначения обработать агентом уже полученное сообщение, которое запустило текущий процесс. Для отвечающего агента может привести к отдельному ответу агента.
      * @type {boolean}
      * @memberof AutomationNodeConfigDto
      */
     agentProcessCurrentMessage?: boolean;
     /**
-     * , . ; . false , .
+     * При снятии агента отключить повторное автоматическое назначение агентов в этом диалоге, даже если выбранный агент уже не назначен. Запрет сохраняется после завершения автоматизации; ручное назначение и шаг «Добавить в агента» остаются доступны. Если false или поле отсутствует, текущий запрет не меняется.
      * @type {boolean}
      * @memberof AutomationNodeConfigDto
      */
     agentDisableAutoAssignment?: boolean;
     /**
-     * .
+     * Способ назначения оператора.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     operatorAssignmentMode?: AutomationNodeConfigDtoOperatorAssignmentModeEnum;
     /**
-     * .
+     * При передаче исключить основного агента и отменить его ожидающие ответы.
      * @type {boolean}
      * @memberof AutomationNodeConfigDto
      */
     operatorExcludePrimaryAgent?: boolean;
     /**
-     * .
+     * При передаче исключить фонового агента и отменить его ожидающие ответы.
      * @type {boolean}
      * @memberof AutomationNodeConfigDto
      */
     operatorExcludeBackgroundAgent?: boolean;
     /**
-     * . - .
+     * Передавать агенту предыдущую историю диалога. Текущее сообщение-команда передаётся всегда.
      * @type {boolean}
      * @memberof AutomationNodeConfigDto
      */
     agentIncludeDialogHistory?: boolean;
     /**
-     * . , .
+     * Команда агенту. Поддерживает те же шаблоны переменных, что и текст шага сообщения.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     agentCommandText?: string;
     /**
-     * .
+     * Статические вложения команды агенту.
      * @type {Array<AutomationMessageAttachmentDto>}
      * @memberof AutomationNodeConfigDto
      */
     agentCommandAttachments?: Array<AutomationMessageAttachmentDto>;
     /**
-     * Run- , .
+     * Run-переменная типа «Вложения», добавляемая к команде агенту.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     agentAttachmentsVariableName?: string;
     /**
-     * .
+     * Область переменной с вложениями команды агенту.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     agentAttachmentsVariableScope?: AutomationNodeConfigDtoAgentAttachmentsVariableScopeEnum;
     /**
-     * Run- , .
+     * Run-переменная типа «Нажатая кнопка», содержимое которой передаётся агенту отдельным входным блоком.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     agentButtonClickVariableName?: string;
     /**
-     * .
+     * Область переменной с нажатой кнопкой.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     agentButtonClickVariableScope?: AutomationNodeConfigDtoAgentButtonClickVariableScopeEnum;
     /**
-     * .
+     * Область переменной для текста ответа агента.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     agentResponseTextVariableScope?: AutomationNodeConfigDtoAgentResponseTextVariableScopeEnum;
     /**
-     * .
+     * Переменная для текста ответа агента.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     agentResponseTextVariableName?: string;
     /**
-     * .
+     * Область переменной для вложений ответа агента.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     agentResponseAttachmentsVariableScope?: AutomationNodeConfigDtoAgentResponseAttachmentsVariableScopeEnum;
     /**
-     * .
+     * Переменная типа «Вложения» для ответа агента.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     agentResponseAttachmentsVariableName?: string;
     /**
-     * .
+     * Область переменной для кнопок ответа агента.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     agentResponseButtonsVariableScope?: AutomationNodeConfigDtoAgentResponseButtonsVariableScopeEnum;
     /**
-     * .
+     * Переменная типа «Блок кнопок» для ответа агента.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     agentResponseButtonsVariableName?: string;
     /**
-     * JSON .
+     * Область переменной для полного JSON ответа агента.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     agentResponseJsonVariableScope?: AutomationNodeConfigDtoAgentResponseJsonVariableScopeEnum;
     /**
-     * JSON .
+     * Переменная для полного JSON ответа агента.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     agentResponseJsonVariableName?: string;
     /**
-     * : update , append , upsert , .
+     * Режим записи: update изменяет найденные строки, append всегда добавляет новую, upsert изменяет совпадения или добавляет строку, если их нет.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     tableWriteMode?: AutomationNodeConfigDtoTableWriteModeEnum;
     /**
-     * . - , exactly_one. ; update, upsert .
+     * Что делать с совпадениями. Если по бизнес-правилу ключ должен определять не более одной строки, используйте exactly_one. Несколько совпадений завершат шаг ошибкой без записи; ноль совпадений также является ошибкой для update, а для upsert приводит к созданию новой строки.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     tableMatchMode?: AutomationNodeConfigDtoTableMatchModeEnum;
     /**
-     * update table_match_mode exactly_one first. .
+     * Сохранить первую привязку в режиме update с table_match_mode exactly_one или first. Передайте заголовки столбцов контакта и канала в этом порядке.
      * @type {Set<string>}
      * @memberof AutomationNodeConfigDto
      */
     tableFirstBinding?: Set<string>;
     /**
-     * , .
+     * Значения, записываемые в найденную или новую строку.
      * @type {Array<AutomationTableWriteDto>}
      * @memberof AutomationNodeConfigDto
      */
     tableWrites?: Array<AutomationTableWriteDto>;
     /**
-     * .
+     * Ветки случайного разделения.
      * @type {Array<AutomationRandomBranchDto>}
      * @memberof AutomationNodeConfigDto
      */
     randomBranches?: Array<AutomationRandomBranchDto>;
     /**
-     * . . .
+     * Дополнительные выходы запуска агента. Без выбора инструмента используется выход «Ответ». Выбор выхода не прерывает генерацию и сохранение ответа.
      * @type {Array<AutomationAgentBranchDto>}
      * @memberof AutomationNodeConfigDto
      */
     agentBranches?: Array<AutomationAgentBranchDto>;
     /**
-     * mathjs action.set_variable variable_operation=formula. {{ }}: number(run.year). : getFormulaCatalog; : previewFormula. variable_value .
+     * Формула mathjs для action.set_variable при variable_operation=formula. Переменные без {{ }}: number(run.year). Доступные функции: getFormulaCatalog; проверка: previewFormula. Не передавайте variable_value вместе с формулой.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     variableFormula?: string;
     /**
-     * . {{contact_data.id}} ID , {{contact_data.channel_id}} ID . {{contact_data.first_name}}. {{contact.name}}, {{run.code}}.
+     * Шаблон сообщения. Для пользователя {{contact_data.id}} возвращает ID контакта, {{contact_data.channel_id}} — ID канала. Имя в выбранном канале доступно как {{contact_data.first_name}}. Пользовательские переменные контакта доступны через {{contact.name}}, процесса через {{run.code}}.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     messageText?: string;
     /**
-     * VK .
+     * Карточки галереи VK в порядке отправки.
      * @type {Array<AutomationVkGalleryCardDto>}
      * @memberof AutomationNodeConfigDto
      */
     vkGalleryCards?: Array<AutomationVkGalleryCardDto>;
     /**
-     * 10 . attachment_id fileId .
+     * До 10 файлов. Для каждого передайте только attachment_id со значением fileId из ответа импорта файла.
      * @type {Array<AutomationMessageAttachmentDto>}
      * @memberof AutomationNodeConfigDto
      */
     messageAttachments?: Array<AutomationMessageAttachmentDto>;
     /**
-     * MAX . .
+     * Карточка контакта в MAX или ссылка на профиль. Не зависит от контекста переменных получателя.
      * @type {AutomationMessageContactDto}
      * @memberof AutomationNodeConfigDto
      */
     messageContact?: AutomationMessageContactDto;
     /**
-     * Run- , .
+     * Run-переменная типа «Вложения», добавляемая к статическим вложениям сообщения.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     messageAttachmentsVariableName?: string;
     /**
-     * .
+     * Область переменной с вложениями сообщения.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     messageAttachmentsVariableScope?: AutomationNodeConfigDtoMessageAttachmentsVariableScopeEnum;
     /**
-     * .
+     * Кнопки сообщения.
      * @type {Array<AutomationMessageButtonDto>}
      * @memberof AutomationNodeConfigDto
      */
     messageButtons?: Array<AutomationMessageButtonDto>;
     /**
-     * . .
+     * Отключить карточки предпросмотра ссылок в сообщении. Ссылки остаются кликабельными в поддерживаемых каналах.
      * @type {boolean}
      * @memberof AutomationNodeConfigDto
      */
     messageDisableLinkPreview?: boolean;
     /**
-     * Run- , .
+     * Run-переменная типа «Блок кнопок», добавляемая в сообщение.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     messageDynamicButtonsVariableName?: string;
     /**
-     * .
+     * Область переменной с динамическим блоком кнопок.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     messageDynamicButtonsVariableScope?: AutomationNodeConfigDtoMessageDynamicButtonsVariableScopeEnum;
     /**
-     * : 0 . , .
+     * Позиция динамического блока между строками обычных кнопок: 0 — перед первой строкой. Если не указана, блок добавляется после обычных кнопок.
      * @type {number}
      * @memberof AutomationNodeConfigDto
      */
     messageDynamicButtonsPosition?: number;
     /**
-     * .
+     * Область переменной для нажатой динамической кнопки.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     messageButtonClickVariableScope?: AutomationNodeConfigDtoMessageButtonClickVariableScopeEnum;
     /**
-     * . button_click.
+     * Переменная типа «Нажатая кнопка». Заполняется перед переходом по выходу button_click.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     messageButtonClickVariableName?: string;
     /**
-     * . .
+     * Разрешать повторные нажатия текстовых кнопок этого сообщения. По умолчанию повторные нажатия разрешены.
      * @type {boolean}
      * @memberof AutomationNodeConfigDto
      */
     messageAllowRepeatedButtonClicks?: boolean;
     /**
-     * VK , . .
+     * В VK текстовые кнопки отправляют свой текст в переписку от имени клиента, затем продолжают выбранную ветку. В остальных каналах поведение не меняется.
      * @type {boolean}
      * @memberof AutomationNodeConfigDto
      */
     messageVkTextButtons?: boolean;
     /**
-     * ; . . ; .
+     * Локальные типы каналов сообщения или опроса; по умолчанию наследуются от автоматизации. Для сообщения определяют возможности редактора. Опрос отправляется только в выбранных каналах; общий лимит вопроса соответствует самому строгому из них.
      * @type {Array<string>}
      * @memberof AutomationNodeConfigDto
      */
     messageChannelTypes?: Array<AutomationNodeConfigDtoMessageChannelTypesEnum>;
     /**
-     * current_contact ( ), contact (message_target_id) contact_variable (). , UUID, . current_context , .
+     * Для отправки контакту выберите current_contact (контакт запуска), contact (message_target_id) или contact_variable (переменная). Независимо выберите канал запуска, UUID, переменную канала или автоматический выбор. current_context использует текущий диалог, а при его отсутствии создаёт личный диалог с текущим контактом.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     messageTargetType?: AutomationNodeConfigDtoMessageTargetTypeEnum;
     /**
-     * , , . . .
+     * Чьи данные использовать в сообщении, вопросе опроса, данных виджета или полях счёта. Для сообщения также определяет владельца переменных ответа и нажатия. Контекст следующих шагов сохраняется.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     messageVariableContext?: AutomationNodeConfigDtoMessageVariableContextEnum;
     /**
-     * ID . message_target_channel_id.
+     * ID контакта или диалога. Канал контакта передаётся отдельно в message_target_channel_id.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     messageTargetId?: string;
     /**
-     * UUID current_contact, contact contact_variable.
+     * UUID канала отправки для current_contact, contact или contact_variable.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     messageTargetChannelId?: string;
     /**
-     * current_contact, contact contact_variable . . .
+     * Для current_contact, contact и contact_variable отправить через канал запуска. Укажите только один способ выбора канала. Без настройки канал выбирается автоматически.
      * @type {boolean}
      * @memberof AutomationNodeConfigDto
      */
     messageTargetCurrentChannel?: boolean;
     /**
-     * , .
+     * Область переменной, содержащей идентификатор контакта или диалога.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     messageTargetVariableScope?: AutomationNodeConfigDtoMessageTargetVariableScopeEnum;
     /**
-     * , .
+     * Имя переменной или путь к вложенному полю, содержащему идентификатор контакта или диалога.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     messageTargetVariableName?: string;
     /**
-     * , UUID .
+     * Область переменной, содержащей UUID исходного канала контакта.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     messageTargetChannelVariableScope?: AutomationNodeConfigDtoMessageTargetChannelVariableScopeEnum;
     /**
-     * , UUID .
+     * Имя переменной или путь к вложенному полю, содержащему UUID исходного канала контакта.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     messageTargetChannelVariableName?: string;
     /**
-     * . source_message_id.
+     * Ответить на исходное сообщение запуска. Разрешено только при отправке в текущий диалог и наличии source_message_id.
      * @type {boolean}
      * @memberof AutomationNodeConfigDto
      */
     messageReplyToSource?: boolean;
     /**
-     * . reply Rabbit-.
+     * Ожидать следующее входящее сообщение в диалоге получателя. Выход reply продолжит отдельную ветку без удержания Rabbit-сообщения.
      * @type {boolean}
      * @memberof AutomationNodeConfigDto
      */
     messageWaitForReply?: boolean;
     /**
-     * . reaction .
+     * Ожидать реакцию адресата на отправленное сообщение. Выход reaction запускает независимую ветку.
      * @type {boolean}
      * @memberof AutomationNodeConfigDto
      */
     messageWaitForReaction?: boolean;
     /**
-     * reaction . .
+     * Запускать ветку reaction при каждом новом добавлении реакции. Повторная доставка одного события не запускает ветку повторно.
      * @type {boolean}
      * @memberof AutomationNodeConfigDto
      */
     messageAllowRepeatedReactions?: boolean;
     /**
-     * reaction .
+     * Область переменной типа reaction для полученной реакции.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     messageReactionVariableScope?: AutomationNodeConfigDtoMessageReactionVariableScopeEnum;
     /**
-     * reaction, reaction.
+     * Имя переменной типа reaction, сохраняемой перед продолжением ветки reaction.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     messageReactionVariableName?: string;
     /**
-     * . . .
+     * Сохранить ожидание одного свободного ответа после нажатия кнопки сообщения или подтверждения опроса. Применяется только при включённом ожидании ответа. Не разрешает повторный выбор вариантов.
      * @type {boolean}
      * @memberof AutomationNodeConfigDto
      */
     keepReplyAfterChoice?: boolean;
     /**
-     * .
+     * Область переменной для текста входящего ответа.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     messageReplyVariableScope?: AutomationNodeConfigDtoMessageReplyVariableScopeEnum;
     /**
-     * , reply.
+     * Имя переменной, в которую будет записан текст входящего сообщения перед продолжением ветки reply.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     messageReplyVariableName?: string;
     /**
-     * , . .
+     * Принимать ответ на шаг сообщения только при полном совпадении с одной из фраз, без учёта регистра. Пустой список принимает любой ответ.
      * @type {Array<string>}
      * @memberof AutomationNodeConfigDto
      */
     messageReplyPhrases?: Array<string>;
     /**
-     * , reply.
+     * Имя переменной, в которую будет записан массив вложений входящего сообщения перед продолжением ветки reply.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     messageReplyAttachmentsVariableName?: string;
     /**
-     * .
+     * Область переменной для вложений входящего ответа.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     messageReplyAttachmentsVariableScope?: AutomationNodeConfigDtoMessageReplyAttachmentsVariableScopeEnum;
     /**
-     * .
+     * Режим ожидания.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     waitMode?: AutomationNodeConfigDtoWaitModeEnum;
     /**
-     * .
+     * Длительность ожидания в секундах.
      * @type {number}
      * @memberof AutomationNodeConfigDto
      */
     waitDurationSeconds?: number;
     /**
-     * ISO 8601 until.
+     * Конкретные дата и время в ISO 8601 для режима until.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     waitUntil?: string;
     /**
-     * , .
+     * Область переменной, из которой берётся длительность или дата ожидания.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     waitVariableScope?: AutomationNodeConfigDtoWaitVariableScopeEnum;
     /**
-     * . duration , until ISO 8601.
+     * Имя переменной или путь к значению ожидания. Для duration ожидается целое число секунд, для until — дата в ISO 8601.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     waitVariableName?: string;
     /**
-     * .
+     * Сколько секунд показывать статус набора текста перед следующим шагом.
      * @type {number}
      * @memberof AutomationNodeConfigDto
      */
     typingDurationSeconds?: number;
     /**
-     * .
+     * Максимальное число проходов контролируемого цикла.
      * @type {number}
      * @memberof AutomationNodeConfigDto
      */
     maxIterations?: number;
     /**
-     * : .
+     * Режим цикла: заданное число повторов или проход по элементам массива.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     loopMode?: AutomationNodeConfigDtoLoopModeEnum;
     /**
-     * - .
+     * Область переменной-массива для режима прохода по элементам.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     loopCollectionVariableScope?: AutomationNodeConfigDtoLoopCollectionVariableScopeEnum;
     /**
-     * - .
+     * Имя переменной-массива для режима прохода по элементам.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     loopCollectionVariableName?: string;
     /**
-     * N . .
+     * Обработать первые N элементов массива. Без значения обрабатывается весь массив.
      * @type {number}
      * @memberof AutomationNodeConfigDto
      */
     loopItemLimit?: number;
     /**
-     * , .
+     * Имя переменной процесса, в которую записывается текущий элемент массива.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     loopItemVariableName?: string;
     /**
-     * , 1.
+     * Имя переменной процесса, в которую записывается номер текущего элемента начиная с 1.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     loopIndexVariableName?: string;
     /**
-     * , .
+     * Приложение, которому принадлежит шаг.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     appId?: string;
     /**
-     * .
+     * Активная установка приложения в проекте.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     appInstallationId?: string;
     /**
-     * UUID .
+     * Стабильный UUID шага приложения.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     appStepId?: string;
     /**
-     * .
+     * Техническое имя шага приложения.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     appStepName?: string;
     /**
-     * .
+     * Название приложения в момент добавления шага.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     appName?: string;
     /**
-     * .
+     * Встроенная иконка шага в момент добавления узла.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     appStepIconPreset?: AutomationNodeConfigDtoAppStepIconPresetEnum;
     /**
-     * URL .
+     * URL пользовательской иконки шага в момент добавления узла.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     appStepIconUrl?: string | null;
     /**
-     * .
+     * Снимок входных параметров шага.
      * @type {Array<AutomationAppStepFieldSnapshotDto>}
      * @memberof AutomationNodeConfigDto
      */
     appStepParameters?: Array<AutomationAppStepFieldSnapshotDto>;
     /**
-     * . .
+     * Значения входных параметров. Строки поддерживают переменные автоматизации.
      * @type {{ [key: string]: any; }}
      * @memberof AutomationNodeConfigDto
      */
@@ -1554,13 +1554,13 @@ export interface AutomationNodeConfigDto {
         [key: string]: any;
     };
     /**
-     * .
+     * Снимок полей результата шага.
      * @type {Array<AutomationAppStepFieldSnapshotDto>}
      * @memberof AutomationNodeConfigDto
      */
     appStepResultFields?: Array<AutomationAppStepFieldSnapshotDto>;
     /**
-     * .
+     * Соответствие поля результата переменной назначения.
      * @type {{ [key: string]: AutomationVariableDestinationDto; }}
      * @memberof AutomationNodeConfigDto
      */
@@ -1568,37 +1568,37 @@ export interface AutomationNodeConfigDto {
         [key: string]: AutomationVariableDestinationDto;
     };
     /**
-     * .
+     * Как автоматизация продолжится после ответа приложения.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     appStepContinuationMode?: AutomationNodeConfigDtoAppStepContinuationModeEnum;
     /**
-     * .
+     * Когда считать выполнение шага приложения завершённым.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     appStepCompletionMode?: AutomationNodeConfigDtoAppStepCompletionModeEnum;
     /**
-     * .
+     * Снимок доступных выходов шага.
      * @type {Array<AutomationAppStepBranchSnapshotDto>}
      * @memberof AutomationNodeConfigDto
      */
     appStepBranches?: Array<AutomationAppStepBranchSnapshotDto>;
     /**
-     * .
+     * Требует ли шаг настройки во встроенной странице.
      * @type {boolean}
      * @memberof AutomationNodeConfigDto
      */
     appStepConfigurable?: boolean;
     /**
-     * .
+     * Где показывать конфигуратор шага.
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     appStepConfigurationPresentation?: AutomationNodeConfigDtoAppStepConfigurationPresentationEnum;
     /**
-     * , .
+     * Настройки, возвращённые встроенной страницей приложения.
      * @type {{ [key: string]: any; }}
      * @memberof AutomationNodeConfigDto
      */

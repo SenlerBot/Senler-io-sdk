@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,43 +10,43 @@
  * Do not edit the class manually.
  */
 /**
- * ContactProfileDto.
+ * Поле ContactProfileDto.
  * @export
  * @interface ContactProfileDto
  */
 export interface ContactProfileDto {
     /**
-     * . null.
+     * Имя. При расхождении или отсутствии данных возвращается null.
      * @type {string}
      * @memberof ContactProfileDto
      */
     firstName: string | null;
     /**
-     * . null.
+     * Фамилия. При расхождении или отсутствии данных возвращается null.
      * @type {string}
      * @memberof ContactProfileDto
      */
     lastName: string | null;
     /**
-     * . null.
+     * Телефон. При расхождении или отсутствии данных возвращается null.
      * @type {string}
      * @memberof ContactProfileDto
      */
     phone: string | null;
     /**
-     * . null.
+     * Электронная почта. При расхождении или отсутствии данных возвращается null.
      * @type {string}
      * @memberof ContactProfileDto
      */
     email: string | null;
     /**
-     * . null.
+     * Город. При расхождении или отсутствии данных возвращается null.
      * @type {string}
      * @memberof ContactProfileDto
      */
     city: string | null;
     /**
-     * . null.
+     * Страна. При расхождении или отсутствии данных возвращается null.
      * @type {string}
      * @memberof ContactProfileDto
      */

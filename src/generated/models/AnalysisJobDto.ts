@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -36,103 +36,103 @@ import {
 } from './AnalysisPhase';
 
 /**
- * AnalysisJobDto.
+ * Поле AnalysisJobDto.
  * @export
  * @interface AnalysisJobDto
  */
 export interface AnalysisJobDto {
     /**
-     * id.
+     * Поле id.
      * @type {string}
      * @memberof AnalysisJobDto
      */
     id: string;
     /**
-     * kind.
+     * Поле kind.
      * @type {AnalysisKind}
      * @memberof AnalysisJobDto
      */
     kind: AnalysisKind;
     /**
-     * status.
+     * Поле status.
      * @type {AnalysisStatus}
      * @memberof AnalysisJobDto
      */
     status: AnalysisStatus;
     /**
-     * phase.
+     * Поле phase.
      * @type {AnalysisPhase}
      * @memberof AnalysisJobDto
      */
     phase: AnalysisPhase;
     /**
-     * : user_paused, user_stopped, budget_limit, insufficient_balance, ai_credentials_unavailable, access_expired, provider_outcome_unknown, analysis_blocked, analysis_error, working_data_expired.
+     * Допустимые значения: user_paused, user_stopped, budget_limit, insufficient_balance, ai_credentials_unavailable, access_expired, provider_outcome_unknown, analysis_blocked, analysis_error, working_data_expired.
      * @type {string}
      * @memberof AnalysisJobDto
      */
     reason: AnalysisJobDtoReasonEnum | null;
     /**
-     * model id.
+     * Поле model id.
      * @type {string}
      * @memberof AnalysisJobDto
      */
     modelId: string;
     /**
-     * ; null .
+     * Зафиксированный период анализа для сводки; null для диагностики.
      * @type {string}
      * @memberof AnalysisJobDto
      */
     period: AnalysisJobDtoPeriodEnum | null;
     /**
-     * ; null .
+     * Способ запуска сводки; null для диагностики.
      * @type {string}
      * @memberof AnalysisJobDto
      */
     trigger: AnalysisJobDtoTriggerEnum | null;
     /**
-     * (1 = 10000 ).
+     * Разрешённый общий лимит в минимальных единицах кредита (1 кредит = 10000 единиц).
      * @type {number}
      * @memberof AnalysisJobDto
      */
     budgetCredits: number;
     /**
-     * (1 = 10000 ).
+     * Фактические списания в минимальных единицах кредита (1 кредит = 10000 единиц).
      * @type {number}
      * @memberof AnalysisJobDto
      */
     creditsUsed: number;
     /**
-     * completed items.
+     * Поле completed items.
      * @type {number}
      * @memberof AnalysisJobDto
      */
     completedItems: number;
     /**
-     * ; null, .
+     * Общее количество элементов; null, пока объём работы неизвестен.
      * @type {number}
      * @memberof AnalysisJobDto
      */
     totalItems: number | null;
     /**
-     * .
+     * Идентификатор сохранённого отчёта.
      * @type {string}
      * @memberof AnalysisJobDto
      */
     resultId: string | null;
     /**
-     * can resume.
+     * Поле can resume.
      * @type {boolean}
      * @memberof AnalysisJobDto
      */
     canResume: boolean;
     /**
-     * created at.
+     * Поле created at.
      * @type {Date}
      * @memberof AnalysisJobDto
      */
     createdAt: Date;
     /**
-     * updated at.
+     * Поле updated at.
      * @type {Date}
      * @memberof AnalysisJobDto
      */

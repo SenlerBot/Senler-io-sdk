@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,19 +29,19 @@ import {
 } from './StatisticsAiResponseCostComponentDto';
 
 /**
- * StatisticsAiResponseCancelledGenerationsDto.
+ * Поле StatisticsAiResponseCancelledGenerationsDto.
  * @export
  * @interface StatisticsAiResponseCancelledGenerationsDto
  */
 export interface StatisticsAiResponseCancelledGenerationsDto {
     /**
-     * AI-,
+     * Расходы финализированных AI-циклов, остановленных до создания сохранённого сообщения ассистента
      * @type {StatisticsAiResponseCostComponentDto}
      * @memberof StatisticsAiResponseCancelledGenerationsDto
      */
     cost: StatisticsAiResponseCostComponentDto;
     /**
-     * AI-
+     * Количество финализированных отменённых AI-циклов
      * @type {StatisticsNullableMetricDeltaDto}
      * @memberof StatisticsAiResponseCancelledGenerationsDto
      */

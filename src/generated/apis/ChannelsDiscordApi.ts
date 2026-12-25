@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -59,8 +60,8 @@ export interface TokensDiscordValidateRequest {
 export class ChannelsDiscordApi extends runtime.BaseAPI {
 
     /**
-     * Discord bot token. Discord token credential, metadata . channel , data-wrapper.
-     * Discord
+     * Создаёт новый Discord канал и сразу привязывает bot token. Для Discord token является только credential, а metadata бота сохраняется в самом канале. В ответе возвращается созданный channel напрямую, без дополнительного data-wrapper.
+     * Создать Discord канал
      */
     async discordRaw(requestParameters: DiscordRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateDiscordChannelResponseDto>> {
         if (requestParameters['createDiscordChannelDto'] == null) {
@@ -80,24 +81,7 @@ export class ChannelsDiscordApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_channels"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_channels"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_channels"]],["oauth2-user",["can_manage_channels"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/channels/discord`,
             method: 'POST',
@@ -110,8 +94,8 @@ export class ChannelsDiscordApi extends runtime.BaseAPI {
     }
 
     /**
-     * Discord bot token. Discord token credential, metadata . channel , data-wrapper.
-     * Discord
+     * Создаёт новый Discord канал и сразу привязывает bot token. Для Discord token является только credential, а metadata бота сохраняется в самом канале. В ответе возвращается созданный channel напрямую, без дополнительного data-wrapper.
+     * Создать Discord канал
      */
     async discord(requestParameters: DiscordRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateDiscordChannelResponseDto> {
         const response = await this.discordRaw(requestParameters, initOverrides);
@@ -119,8 +103,8 @@ export class ChannelsDiscordApi extends runtime.BaseAPI {
     }
 
     /**
-     * Discord bot token Discord . Token application_id, channel.external_id. Discord identity .
-     * Discord bot token
+     * Привязывает или ротирует Discord bot token для уже подключенного Discord канала. Token должен принадлежать тому же application_id, который уже зафиксирован в channel.external_id. Для нового Discord канала identity сохраняется автоматически при первой привязке.
+     * Привязать Discord bot token к каналу
      */
     async tokensDiscordBindRaw(requestParameters: TokensDiscordBindRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ChannelTokenResponseDto>> {
         if (requestParameters['channelId'] == null) {
@@ -147,24 +131,7 @@ export class ChannelsDiscordApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_channels"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_channels"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_channels"]],["oauth2-user",["can_manage_channels"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/channels/{channelId}/tokens/discord/bind`.replace(`{${"channelId"}}`, encodeURIComponent(String(requestParameters['channelId']))),
             method: 'POST',
@@ -177,8 +144,8 @@ export class ChannelsDiscordApi extends runtime.BaseAPI {
     }
 
     /**
-     * Discord bot token Discord . Token application_id, channel.external_id. Discord identity .
-     * Discord bot token
+     * Привязывает или ротирует Discord bot token для уже подключенного Discord канала. Token должен принадлежать тому же application_id, который уже зафиксирован в channel.external_id. Для нового Discord канала identity сохраняется автоматически при первой привязке.
+     * Привязать Discord bot token к каналу
      */
     async tokensDiscordBind(requestParameters: TokensDiscordBindRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ChannelTokenResponseDto> {
         const response = await this.tokensDiscordBindRaw(requestParameters, initOverrides);
@@ -186,8 +153,8 @@ export class ChannelsDiscordApi extends runtime.BaseAPI {
     }
 
     /**
-     * Discord bot token Discord API metadata Discord- channels.
-     * Discord bot token
+     * Проверяет сохранённый Discord bot token через Discord API и обновляет metadata Discord-канала в channels.
+     * Проверить валидность Discord bot token
      */
     async tokensDiscordValidateRaw(requestParameters: TokensDiscordValidateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ValidateDiscordTokenResultDto>> {
         if (requestParameters['channelId'] == null) {
@@ -205,24 +172,7 @@ export class ChannelsDiscordApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_channels"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_channels"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_channels"]],["oauth2-user",["can_manage_channels"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/channels/{channelId}/tokens/discord/validate`.replace(`{${"channelId"}}`, encodeURIComponent(String(requestParameters['channelId']))),
             method: 'POST',
@@ -234,8 +184,8 @@ export class ChannelsDiscordApi extends runtime.BaseAPI {
     }
 
     /**
-     * Discord bot token Discord API metadata Discord- channels.
-     * Discord bot token
+     * Проверяет сохранённый Discord bot token через Discord API и обновляет metadata Discord-канала в channels.
+     * Проверить валидность Discord bot token
      */
     async tokensDiscordValidate(requestParameters: TokensDiscordValidateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ValidateDiscordTokenResultDto> {
         const response = await this.tokensDiscordValidateRaw(requestParameters, initOverrides);

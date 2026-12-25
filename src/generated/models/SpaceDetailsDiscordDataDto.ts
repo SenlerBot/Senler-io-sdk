@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,67 +14,67 @@
 
 import { mapValues } from '../runtime';
 /**
- * SpaceDetailsDiscordDataDto.
+ * Поле SpaceDetailsDiscordDataDto.
  * @export
  * @interface SpaceDetailsDiscordDataDto
  */
 export interface SpaceDetailsDiscordDataDto {
     /**
-     * ID Discord.
+     * ID сервера Discord.
      * @type {string}
      * @memberof SpaceDetailsDiscordDataDto
      */
     guildId?: string;
     /**
-     * ID Discord.
+     * ID категории Discord.
      * @type {string}
      * @memberof SpaceDetailsDiscordDataDto
      */
     categoryId?: string;
     /**
-     * ID Discord.
+     * ID канала Discord.
      * @type {string}
      * @memberof SpaceDetailsDiscordDataDto
      */
     channelId?: string;
     /**
-     * ID Discord.
+     * ID темы Discord.
      * @type {string}
      * @memberof SpaceDetailsDiscordDataDto
      */
     threadId?: string;
     /**
-     * Discord.
+     * Хэш иконки сервера Discord.
      * @type {string}
      * @memberof SpaceDetailsDiscordDataDto
      */
     guildIconHash?: string | null;
     /**
-     * Discord.
+     * Числовой тип канала Discord.
      * @type {number}
      * @memberof SpaceDetailsDiscordDataDto
      */
     channelTypeCode?: number;
     /**
-     * 18+.
+     * Канал помечен как 18+.
      * @type {boolean}
      * @memberof SpaceDetailsDiscordDataDto
      */
     nsfw?: boolean;
     /**
-     * .
+     * Тема перенесена в архив.
      * @type {boolean}
      * @memberof SpaceDetailsDiscordDataDto
      */
     archived?: boolean;
     /**
-     * .
+     * Тема закрыта для новых сообщений.
      * @type {boolean}
      * @memberof SpaceDetailsDiscordDataDto
      */
     locked?: boolean;
     /**
-     * ID , Discord.
+     * ID тегов, назначенных теме Discord.
      * @type {Array<string>}
      * @memberof SpaceDetailsDiscordDataDto
      */

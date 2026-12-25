@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -64,61 +64,61 @@ import {
 } from './SpeechRecognitionCostCabinetDto';
 
 /**
- * EventCostsCabinetDto.
+ * Поле EventCostsCabinetDto.
  * @export
  * @interface EventCostsCabinetDto
  */
 export interface EventCostsCabinetDto {
     /**
-     *
+     * Стоимость текстовой генерации
      * @type {TextCostCabinetDto}
      * @memberof EventCostsCabinetDto
      */
     text?: TextCostCabinetDto;
     /**
-     * vision
+     * Стоимость vision
      * @type {VisionCostCabinetDto}
      * @memberof EventCostsCabinetDto
      */
     vision?: VisionCostCabinetDto;
     /**
-     *
+     * Стоимость генерации изображений
      * @type {ImageGenerationCostCabinetDto}
      * @memberof EventCostsCabinetDto
      */
     imageGeneration?: ImageGenerationCostCabinetDto;
     /**
-     *
+     * Стоимость генерации аудио
      * @type {AudioGenerationCostCabinetDto}
      * @memberof EventCostsCabinetDto
      */
     audioGeneration?: AudioGenerationCostCabinetDto;
     /**
-     *
+     * Стоимость распознавания речи
      * @type {SpeechRecognitionCostCabinetDto}
      * @memberof EventCostsCabinetDto
      */
     speechRecognition?: SpeechRecognitionCostCabinetDto;
     /**
-     * summary
+     * Стоимость извлечения метрик и summary
      * @type {MetricsExtractionCostCabinetDto}
      * @memberof EventCostsCabinetDto
      */
     metricsExtraction?: MetricsExtractionCostCabinetDto;
     /**
-     *
+     * Режим биллинга
      * @type {string}
      * @memberof EventCostsCabinetDto
      */
     billingMode?: EventCostsCabinetDtoBillingModeEnum;
     /**
-     * (USD RUB)
+     * Валюта клиента (USD или RUB)
      * @type {string}
      * @memberof EventCostsCabinetDto
      */
     clientCurrency?: string;
     /**
-     * , AI-
+     * Компактная пользовательская сводка расходов события по тем же взаимоисключающим категориям, что и статистика AI-ответов
      * @type {CabinetAiCostSummaryDto}
      * @memberof EventCostsCabinetDto
      */

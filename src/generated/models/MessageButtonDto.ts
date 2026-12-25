@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,13 +22,13 @@ import {
 } from './MessageButtonDtoAction';
 
 /**
- * MessageButtonDto.
+ * Поле MessageButtonDto.
  * @export
  * @interface MessageButtonDto
  */
 export interface MessageButtonDto {
     /**
-     * ( )
+     * Текст на кнопке (видимый пользователю)
      * @type {string}
      * @memberof MessageButtonDto
      */
@@ -40,19 +40,19 @@ export interface MessageButtonDto {
      */
     action: MessageButtonDtoAction;
     /**
-     * . .
+     * Смысловой вид кнопки. Неподдерживаемый платформой вид адаптируется.
      * @type {string}
      * @memberof MessageButtonDto
      */
     appearance?: MessageButtonDtoAppearanceEnum;
     /**
-     * . .
+     * Можно ли повторно нажимать кнопку с действием. Поле формируется источником кнопки.
      * @type {boolean}
      * @memberof MessageButtonDto
      */
     isRepeatable?: boolean;
     /**
-     * ( 1). row .
+     * Номер ряда (начиная с 1). Кнопки с одинаковым row будут в одном ряду.
      * @type {number}
      * @memberof MessageButtonDto
      */

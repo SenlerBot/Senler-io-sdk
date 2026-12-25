@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,13 +14,13 @@
 
 import { mapValues } from '../runtime';
 /**
- * MarkAllDialogsReadBoundaryResponseDto.
+ * Поле MarkAllDialogsReadBoundaryResponseDto.
  * @export
  * @interface MarkAllDialogsReadBoundaryResponseDto
  */
 export interface MarkAllDialogsReadBoundaryResponseDto {
     /**
-     * . read_before .
+     * Серверная граница прочтения. Сохраните до отправки первой порции и передавайте как read_before при продолжении и повторе.
      * @type {Date}
      * @memberof MarkAllDialogsReadBoundaryResponseDto
      */

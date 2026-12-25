@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,55 +29,55 @@ import {
 } from './FunnelConditionInputDto';
 
 /**
- * FunnelRuleInputDto.
+ * Поле FunnelRuleInputDto.
  * @export
  * @interface FunnelRuleInputDto
  */
 export interface FunnelRuleInputDto {
     /**
-     * UUID
+     * Постоянный UUID правила
      * @type {string}
      * @memberof FunnelRuleInputDto
      */
     id: string;
     /**
-     *
+     * Название правила
      * @type {string}
      * @memberof FunnelRuleInputDto
      */
     name: string;
     /**
-     *
+     * Правило включено
      * @type {boolean}
      * @memberof FunnelRuleInputDto
      */
     enabled: boolean;
     /**
-     *
+     * Все условия или любое
      * @type {string}
      * @memberof FunnelRuleInputDto
      */
     match: FunnelRuleInputDtoMatchEnum;
     /**
-     * ,
+     * Этап, в котором настроено условие
      * @type {string}
      * @memberof FunnelRuleInputDto
      */
     toStageId: string;
     /**
-     *
+     * Любое из перечисленных событий запускает проверку параметров
      * @type {Set<string>}
      * @memberof FunnelRuleInputDto
      */
     triggers: Set<FunnelRuleInputDtoTriggersEnum>;
     /**
-     * .
+     * Выбор ресурса и нового статуса для событий. События без фильтра реагируют на любое изменение
      * @type {Array<FunnelTriggerFilterInputDto>}
      * @memberof FunnelRuleInputDto
      */
     triggerFilters?: Array<FunnelTriggerFilterInputDto>;
     /**
-     *
+     * Условия перехода
      * @type {Array<FunnelConditionInputDto>}
      * @memberof FunnelRuleInputDto
      */

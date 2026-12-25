@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -89,8 +90,8 @@ export interface UpdateAiProviderCredentialsPolicyRequest {
 export class AIProviderAccountsApi extends runtime.BaseAPI {
 
     /**
-     * .
-     * -
+     * Повторно проверяет сохранённый ключ и обновляет его состояние.
+     * Проверить подключённый ключ ИИ-провайдера
      */
     async aiProviderCredentialsTestRaw(requestParameters: AiProviderCredentialsTestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectAiProviderCredentialResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -115,24 +116,7 @@ export class AIProviderAccountsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_billing"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_billing"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_billing"]],["oauth2-user",["can_manage_billing"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/projects/{projectId}/ai-provider-credentials/{provider}/test`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))).replace(`{${"provider"}}`, encodeURIComponent(String(requestParameters['provider']))),
             method: 'POST',
@@ -144,8 +128,8 @@ export class AIProviderAccountsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * -
+     * Повторно проверяет сохранённый ключ и обновляет его состояние.
+     * Проверить подключённый ключ ИИ-провайдера
      */
     async aiProviderCredentialsTest(requestParameters: AiProviderCredentialsTestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectAiProviderCredentialResponseDto> {
         const response = await this.aiProviderCredentialsTestRaw(requestParameters, initOverrides);
@@ -153,8 +137,8 @@ export class AIProviderAccountsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * -
+     * Удаляет зашифрованный ключ выбранного провайдера из проекта.
+     * Отключить аккаунт ИИ-провайдера
      */
     async deleteAiProviderCredentialsRaw(requestParameters: DeleteAiProviderCredentialsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SuccessResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -179,24 +163,7 @@ export class AIProviderAccountsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_billing"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_billing"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_billing"]],["oauth2-user",["can_manage_billing"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/projects/{projectId}/ai-provider-credentials/{provider}`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))).replace(`{${"provider"}}`, encodeURIComponent(String(requestParameters['provider']))),
             method: 'DELETE',
@@ -208,8 +175,8 @@ export class AIProviderAccountsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * -
+     * Удаляет зашифрованный ключ выбранного провайдера из проекта.
+     * Отключить аккаунт ИИ-провайдера
      */
     async deleteAiProviderCredentials(requestParameters: DeleteAiProviderCredentialsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuccessResponseDto> {
         const response = await this.deleteAiProviderCredentialsRaw(requestParameters, initOverrides);
@@ -217,8 +184,8 @@ export class AIProviderAccountsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * OpenAI OpenRouter
+     * Возвращает право тарифа и безопасные маски ключей без самих секретов.
+     * Получить подключённые аккаунты OpenAI и OpenRouter
      */
     async getAiProviderCredentialsRaw(requestParameters: GetAiProviderCredentialsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectAiProviderCredentialsResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -236,24 +203,7 @@ export class AIProviderAccountsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/projects/{projectId}/ai-provider-credentials`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'GET',
@@ -265,8 +215,8 @@ export class AIProviderAccountsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * OpenAI OpenRouter
+     * Возвращает право тарифа и безопасные маски ключей без самих секретов.
+     * Получить подключённые аккаунты OpenAI и OpenRouter
      */
     async getAiProviderCredentials(requestParameters: GetAiProviderCredentialsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectAiProviderCredentialsResponseDto> {
         const response = await this.getAiProviderCredentialsRaw(requestParameters, initOverrides);
@@ -274,8 +224,8 @@ export class AIProviderAccountsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает поддерживаемых провайдеров для формы подключения.
+     * Получить поддерживаемые собственные аккаунты ИИ
      */
     async getAiProviderCredentialsProvidersRaw(requestParameters: GetAiProviderCredentialsProvidersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectAiProviderCatalogResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -293,24 +243,7 @@ export class AIProviderAccountsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/projects/{projectId}/ai-provider-credentials/providers`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'GET',
@@ -322,8 +255,8 @@ export class AIProviderAccountsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает поддерживаемых провайдеров для формы подключения.
+     * Получить поддерживаемые собственные аккаунты ИИ
      */
     async getAiProviderCredentialsProviders(requestParameters: GetAiProviderCredentialsProvidersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectAiProviderCatalogResponseDto> {
         const response = await this.getAiProviderCredentialsProvidersRaw(requestParameters, initOverrides);
@@ -331,8 +264,8 @@ export class AIProviderAccountsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает только признаки маршрута и провайдеров без масок ключей.
+     * Получить безопасное состояние маршрутизации моделей
      */
     async getAiProviderCredentialsRoutingStatusRaw(requestParameters: GetAiProviderCredentialsRoutingStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectAiCredentialRoutingStatusResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -350,24 +283,7 @@ export class AIProviderAccountsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/projects/{projectId}/ai-provider-credentials/routing-status`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'GET',
@@ -379,8 +295,8 @@ export class AIProviderAccountsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает только признаки маршрута и провайдеров без масок ключей.
+     * Получить безопасное состояние маршрутизации моделей
      */
     async getAiProviderCredentialsRoutingStatus(requestParameters: GetAiProviderCredentialsRoutingStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectAiCredentialRoutingStatusResponseDto> {
         const response = await this.getAiProviderCredentialsRoutingStatusRaw(requestParameters, initOverrides);
@@ -388,8 +304,8 @@ export class AIProviderAccountsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * -
+     * Проверяет ключ у провайдера и сохраняет его в зашифрованном виде для проекта.
+     * Подключить или заменить ключ аккаунта ИИ-провайдера
      */
     async updateAiProviderCredentialsRaw(requestParameters: UpdateAiProviderCredentialsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectAiProviderCredentialResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -423,24 +339,7 @@ export class AIProviderAccountsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_billing"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_billing"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_billing"]],["oauth2-user",["can_manage_billing"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/projects/{projectId}/ai-provider-credentials/{provider}`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))).replace(`{${"provider"}}`, encodeURIComponent(String(requestParameters['provider']))),
             method: 'PUT',
@@ -453,8 +352,8 @@ export class AIProviderAccountsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * -
+     * Проверяет ключ у провайдера и сохраняет его в зашифрованном виде для проекта.
+     * Подключить или заменить ключ аккаунта ИИ-провайдера
      */
     async updateAiProviderCredentials(requestParameters: UpdateAiProviderCredentialsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectAiProviderCredentialResponseDto> {
         const response = await this.updateAiProviderCredentialsRaw(requestParameters, initOverrides);
@@ -462,8 +361,8 @@ export class AIProviderAccountsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Senler.
-     *
+     * Сохраняет выбор собственных ключей и подстановки аккаунтов Senler.
+     * Изменить порядок использования аккаунтов ИИ
      */
     async updateAiProviderCredentialsPolicyRaw(requestParameters: UpdateAiProviderCredentialsPolicyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectAiProviderCredentialsResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -490,24 +389,7 @@ export class AIProviderAccountsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_billing"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_billing"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_billing"]],["oauth2-user",["can_manage_billing"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/projects/{projectId}/ai-provider-credentials/policy`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'PUT',
@@ -520,8 +402,8 @@ export class AIProviderAccountsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Senler.
-     *
+     * Сохраняет выбор собственных ключей и подстановки аккаунтов Senler.
+     * Изменить порядок использования аккаунтов ИИ
      */
     async updateAiProviderCredentialsPolicy(requestParameters: UpdateAiProviderCredentialsPolicyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectAiProviderCredentialsResponseDto> {
         const response = await this.updateAiProviderCredentialsPolicyRaw(requestParameters, initOverrides);

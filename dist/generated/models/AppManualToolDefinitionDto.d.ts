@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -13,79 +13,79 @@ import type { AppToolDisplayNameDto } from './AppToolDisplayNameDto';
 import type { AppToolDisplayDescriptionDto } from './AppToolDisplayDescriptionDto';
 import type { AppToolParameterDto } from './AppToolParameterDto';
 /**
- * AppManualToolDefinitionDto.
+ * Поле AppManualToolDefinitionDto.
  * @export
  * @interface AppManualToolDefinitionDto
  */
 export interface AppManualToolDefinitionDto {
     /**
-     * MCP-
+     * Имя MCP-инструмента
      * @type {string}
      * @memberof AppManualToolDefinitionDto
      */
     name: string;
     /**
-     * ,
+     * Название инструмента, показываемое пользователю
      * @type {AppToolDisplayNameDto}
      * @memberof AppManualToolDefinitionDto
      */
     displayName: AppToolDisplayNameDto;
     /**
-     * ,
+     * Краткое описание инструмента, показываемое пользователю
      * @type {AppToolDisplayDescriptionDto}
      * @memberof AppManualToolDefinitionDto
      */
     displayDescription: AppToolDisplayDescriptionDto;
     /**
-     *
+     * Описание результата инструмента для пользователя
      * @type {AppToolDisplayDescriptionDto}
      * @memberof AppManualToolDefinitionDto
      */
     responseDescription?: AppToolDisplayDescriptionDto | null;
     /**
-     * . null .
+     * Отдельное описание для агента. null означает использование русского краткого описания.
      * @type {string}
      * @memberof AppManualToolDefinitionDto
      */
     agentDescriptionOverride: string | null;
     /**
-     * URL
+     * URL обработчика инструмента
      * @type {string}
      * @memberof AppManualToolDefinitionDto
      */
     endpointUrl: string;
     /**
-     *
+     * Параметры действия
      * @type {Array<AppToolParameterDto>}
      * @memberof AppManualToolDefinitionDto
      */
     parameters: Array<AppToolParameterDto>;
     /**
-     *
+     * Политика выполнения инструмента
      * @type {string}
      * @memberof AppManualToolDefinitionDto
      */
     executionMode: AppManualToolDefinitionDtoExecutionModeEnum;
     /**
-     * HTTP-, 2
+     * Таймаут одной HTTP-попытки, не более 2 минут
      * @type {number}
      * @memberof AppManualToolDefinitionDto
      */
     requestTimeoutMs: number;
     /**
-     * : , 5 , 3 1
+     * Политика повторов: без повторов, 5 минут, 3 часа или 1 день
      * @type {string}
      * @memberof AppManualToolDefinitionDto
      */
     retryPolicy: AppManualToolDefinitionDtoRetryPolicyEnum;
     /**
-     *
+     * Открывать ли встроенную страницу приложения при добавлении инструмента агенту
      * @type {boolean}
      * @memberof AppManualToolDefinitionDto
      */
     configurable: boolean;
     /**
-     *
+     * Можно ли добавить несколько независимо настроенных экземпляров инструмента
      * @type {boolean}
      * @memberof AppManualToolDefinitionDto
      */

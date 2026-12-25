@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,19 +11,19 @@
  */
 import type { AmbassadorWebhookRewardDto } from './AmbassadorWebhookRewardDto';
 /**
- * AmbassadorWebhookDataDto.
+ * Поле AmbassadorWebhookDataDto.
  * @export
  * @interface AmbassadorWebhookDataDto
  */
 export interface AmbassadorWebhookDataDto {
     /**
-     *
+     * Промокод
      * @type {string}
      * @memberof AmbassadorWebhookDataDto
      */
     value: string;
     /**
-     *
+     * Награда привлечённому проекту
      * @type {AmbassadorWebhookRewardDto}
      * @memberof AmbassadorWebhookDataDto
      */

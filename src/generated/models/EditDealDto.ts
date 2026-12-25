@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,91 +22,91 @@ import {
 } from './DealValueDto';
 
 /**
- * EditDealDto.
+ * Поле EditDealDto.
  * @export
  * @interface EditDealDto
  */
 export interface EditDealDto {
     /**
-     * .
+     * Уникальный ключ команды. При повторной отправке сохраните тот же ключ
      * @type {string}
      * @memberof EditDealDto
      */
     commandId: string;
     /**
-     *
+     * Текущая версия записи для проверки конкурентных изменений
      * @type {number}
      * @memberof EditDealDto
      */
     revision: number;
     /**
-     * . .
+     * Отменить последний ручной переход на указанную предыдущую стадию. Версия должна совпадать.
      * @type {boolean}
      * @memberof EditDealDto
      */
     undoStage?: boolean;
     /**
-     *
+     * Название
      * @type {string}
      * @memberof EditDealDto
      */
     title?: string;
     /**
-     *
+     * Этап воронки
      * @type {string}
      * @memberof EditDealDto
      */
     stageId?: string;
     /**
-     * .
+     * Сумма в минимальных единицах валюты. Для исправления оплаты укажите новый итог
      * @type {number}
      * @memberof EditDealDto
      */
     amount?: number;
     /**
-     *
+     * Ответственный участник проекта
      * @type {string}
      * @memberof EditDealDto
      */
     assigneeId?: string;
     /**
-     *
+     * Описание сделки
      * @type {string}
      * @memberof EditDealDto
      */
     description?: string;
     /**
-     *
+     * Срок выполнения
      * @type {Date}
      * @memberof EditDealDto
      */
     dueAt?: Date;
     /**
-     *
+     * Способ доставки
      * @type {string}
      * @memberof EditDealDto
      */
     delivery?: string;
     /**
-     * -
+     * Трек-номер или ссылка
      * @type {string}
      * @memberof EditDealDto
      */
     tracking?: string;
     /**
-     *
+     * Причина отказа
      * @type {string}
      * @memberof EditDealDto
      */
     lossReason?: string;
     /**
-     *
+     * Значения полей
      * @type {Array<DealValueDto>}
      * @memberof EditDealDto
      */
     values?: Array<DealValueDto>;
     /**
-     * ,
+     * Поля, которые нужно очистить
      * @type {Array<string>}
      * @memberof EditDealDto
      */

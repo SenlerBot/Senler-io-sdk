@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,19 +14,19 @@
 
 import { mapValues } from '../runtime';
 /**
- * PauseAutomationRunResponseDto.
+ * Поле PauseAutomationRunResponseDto.
  * @export
  * @interface PauseAutomationRunResponseDto
  */
 export interface PauseAutomationRunResponseDto {
     /**
-     * ID pause/resume.
+     * ID асинхронной операции pause/resume.
      * @type {string}
      * @memberof PauseAutomationRunResponseDto
      */
     operationId: string;
     /**
-     * .
+     * Число уже обработанных задач операции.
      * @type {number}
      * @memberof PauseAutomationRunResponseDto
      */

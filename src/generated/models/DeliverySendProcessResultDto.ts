@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,37 +14,37 @@
 
 import { mapValues } from '../runtime';
 /**
- * DeliverySendProcessResultDto.
+ * Поле DeliverySendProcessResultDto.
  * @export
  * @interface DeliverySendProcessResultDto
  */
 export interface DeliverySendProcessResultDto {
     /**
-     *
+     * Успешно отправлено
      * @type {number}
      * @memberof DeliverySendProcessResultDto
      */
     sent: number;
     /**
-     *
+     * Пропущено
      * @type {number}
      * @memberof DeliverySendProcessResultDto
      */
     skipped: number;
     /**
-     *
+     * Ошибок отправки
      * @type {number}
      * @memberof DeliverySendProcessResultDto
      */
     failed: number;
     /**
-     * ,
+     * Доступная часть отправлена, остаток поставлен на ручную паузу
      * @type {boolean}
      * @memberof DeliverySendProcessResultDto
      */
     pausedDailyLimit?: boolean;
     /**
-     *
+     * Время выполнения в миллисекундах
      * @type {number}
      * @memberof DeliverySendProcessResultDto
      */

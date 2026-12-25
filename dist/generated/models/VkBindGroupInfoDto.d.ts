@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * VkBindGroupInfoDto.
+ * Поле VkBindGroupInfoDto.
  * @export
  * @interface VkBindGroupInfoDto
  */
 export interface VkBindGroupInfoDto {
     /**
-     * VK
+     * Название VK группы
      * @type {string}
      * @memberof VkBindGroupInfoDto
      */
     name: string;
     /**
-     * Screen name VK
+     * Screen name VK группы
      * @type {string}
      * @memberof VkBindGroupInfoDto
      */
     screenName: string;
     /**
-     * URL VK
+     * URL аватара VK группы
      * @type {string}
      * @memberof VkBindGroupInfoDto
      */

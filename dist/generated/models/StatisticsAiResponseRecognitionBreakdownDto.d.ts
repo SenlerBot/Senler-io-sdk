@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,19 +12,19 @@
 import type { StatisticsAiResponseVisionBreakdownDto } from './StatisticsAiResponseVisionBreakdownDto';
 import type { StatisticsAiResponseSpeechRecognitionBreakdownDto } from './StatisticsAiResponseSpeechRecognitionBreakdownDto';
 /**
- * StatisticsAiResponseRecognitionBreakdownDto.
+ * Поле StatisticsAiResponseRecognitionBreakdownDto.
  * @export
  * @interface StatisticsAiResponseRecognitionBreakdownDto
  */
 export interface StatisticsAiResponseRecognitionBreakdownDto {
     /**
-     *
+     * Распознавание изображений
      * @type {StatisticsAiResponseVisionBreakdownDto}
      * @memberof StatisticsAiResponseRecognitionBreakdownDto
      */
     images: StatisticsAiResponseVisionBreakdownDto;
     /**
-     *
+     * Распознавание речи
      * @type {StatisticsAiResponseSpeechRecognitionBreakdownDto}
      * @memberof StatisticsAiResponseRecognitionBreakdownDto
      */

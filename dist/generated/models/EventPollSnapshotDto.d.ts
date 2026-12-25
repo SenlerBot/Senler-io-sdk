@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,133 +11,133 @@
  */
 import type { EventPollAnswerSnapshotDto } from './EventPollAnswerSnapshotDto';
 /**
- * EventPollSnapshotDto.
+ * Поле EventPollSnapshotDto.
  * @export
  * @interface EventPollSnapshotDto
  */
 export interface EventPollSnapshotDto {
     /**
-     *
+     * Платформа опроса
      * @type {string}
      * @memberof EventPollSnapshotDto
      */
     platformType?: EventPollSnapshotDtoPlatformTypeEnum;
     /**
-     * Owner id
+     * Owner id опроса на платформе
      * @type {string}
      * @memberof EventPollSnapshotDto
      */
     ownerId?: string;
     /**
-     * ID
+     * ID опроса на платформе
      * @type {string}
      * @memberof EventPollSnapshotDto
      */
     pollId?: string;
     /**
-     *
+     * Вопрос опроса
      * @type {string}
      * @memberof EventPollSnapshotDto
      */
     question?: string;
     /**
-     *
+     * Можно выбрать несколько вариантов
      * @type {boolean}
      * @memberof EventPollSnapshotDto
      */
     multiple?: boolean;
     /**
-     *
+     * Анонимный опрос
      * @type {boolean}
      * @memberof EventPollSnapshotDto
      */
     anonymous?: boolean;
     /**
-     *
+     * Опрос завершён
      * @type {boolean}
      * @memberof EventPollSnapshotDto
      */
     closed?: boolean;
     /**
-     *
+     * Общее количество проголосовавших
      * @type {number}
      * @memberof EventPollSnapshotDto
      */
     totalVoterCount?: number;
     /**
-     * / VK
+     * Опрос на стене/доске VK
      * @type {boolean}
      * @memberof EventPollSnapshotDto
      */
     isBoard?: boolean;
     /**
-     *
+     * Текущий пользователь может голосовать
      * @type {boolean}
      * @memberof EventPollSnapshotDto
      */
     canVote?: boolean;
     /**
-     *
+     * Опросом можно поделиться
      * @type {boolean}
      * @memberof EventPollSnapshotDto
      */
     canShare?: boolean;
     /**
-     *
+     * Опрос можно редактировать
      * @type {boolean}
      * @memberof EventPollSnapshotDto
      */
     canEdit?: boolean;
     /**
-     *
+     * На опрос можно пожаловаться
      * @type {boolean}
      * @memberof EventPollSnapshotDto
      */
     canReport?: boolean;
     /**
-     *
+     * Нельзя отменить голос
      * @type {boolean}
      * @memberof EventPollSnapshotDto
      */
     disableUnvote?: boolean;
     /**
-     *
+     * Дата создания опроса на платформе
      * @type {Date}
      * @memberof EventPollSnapshotDto
      */
     createdAtPlatform?: Date;
     /**
-     *
+     * Дата окончания опроса
      * @type {Date}
      * @memberof EventPollSnapshotDto
      */
     endDate?: Date;
     /**
-     *
+     * Варианты ответа с текущими счётчиками
      * @type {Array<EventPollAnswerSnapshotDto>}
      * @memberof EventPollSnapshotDto
      */
     answers?: Array<EventPollAnswerSnapshotDto>;
     /**
-     * ID
+     * ID автора опроса на платформе
      * @type {string}
      * @memberof EventPollSnapshotDto
      */
     authorId?: string;
     /**
-     * VK
+     * Хэш вложения VK
      * @type {string}
      * @memberof EventPollSnapshotDto
      */
     embedHash?: string;
     /**
-     *
+     * Опрос недоступен в исходном сообщении
      * @type {boolean}
      * @memberof EventPollSnapshotDto
      */
     isUnavailable?: boolean;
     /**
-     * snapshot
+     * Когда snapshot опроса обновлён
      * @type {Date}
      * @memberof EventPollSnapshotDto
      */

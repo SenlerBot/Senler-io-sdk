@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * StreamViBroadcastDto.
+ * Поле StreamViBroadcastDto.
  * @export
  * @interface StreamViBroadcastDto
  */
 export interface StreamViBroadcastDto {
     /**
-     *
+     * Первое известное событие трансляции
      * @type {Date}
      * @memberof StreamViBroadcastDto
      */
     firstEventAt: Date;
     /**
-     * StreamVi
+     * Время старта из вебхука StreamVi
      * @type {Date}
      * @memberof StreamViBroadcastDto
      */
     startedAt?: Date;
     /**
-     * . .
+     * Время завершения. Отправка в эту трансляцию недоступна.
      * @type {Date}
      * @memberof StreamViBroadcastDto
      */

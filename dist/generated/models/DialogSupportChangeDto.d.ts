@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,61 +10,61 @@
  * Do not edit the class manually.
  */
 /**
- * DialogSupportChangeDto.
+ * Поле DialogSupportChangeDto.
  * @export
  * @interface DialogSupportChangeDto
  */
 export interface DialogSupportChangeDto {
     /**
-     * ID
+     * ID изменения
      * @type {string}
      * @memberof DialogSupportChangeDto
      */
     id: string;
     /**
-     *
+     * Действие с диалогом
      * @type {string}
      * @memberof DialogSupportChangeDto
      */
     action: DialogSupportChangeDtoActionEnum;
     /**
-     *
+     * Время изменения
      * @type {Date}
      * @memberof DialogSupportChangeDto
      */
     createdAt: Date;
     /**
-     * , ; null
+     * Пользователь или агент, инициировавший изменение; null для автоматического действия
      * @type {string}
      * @memberof DialogSupportChangeDto
      */
     actorId: string | null;
     /**
-     *
+     * Предыдущий оператор
      * @type {string}
      * @memberof DialogSupportChangeDto
      */
     previousUserId: string | null;
     /**
-     *
+     * Назначенный оператор
      * @type {string}
      * @memberof DialogSupportChangeDto
      */
     userId: string | null;
     /**
-     *
+     * Предыдущая группа
      * @type {string}
      * @memberof DialogSupportChangeDto
      */
     previousGroupId: string | null;
     /**
-     *
+     * Новая группа
      * @type {string}
      * @memberof DialogSupportChangeDto
      */
     groupId: string | null;
     /**
-     *
+     * Время возврата отложенного диалога
      * @type {Date}
      * @memberof DialogSupportChangeDto
      */

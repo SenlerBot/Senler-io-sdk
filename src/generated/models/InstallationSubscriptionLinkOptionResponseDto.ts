@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,61 +14,61 @@
 
 import { mapValues } from '../runtime';
 /**
- * InstallationSubscriptionLinkOptionResponseDto.
+ * Поле InstallationSubscriptionLinkOptionResponseDto.
  * @export
  * @interface InstallationSubscriptionLinkOptionResponseDto
  */
 export interface InstallationSubscriptionLinkOptionResponseDto {
     /**
-     * ID
+     * ID конкретного канала пользователя
      * @type {string}
      * @memberof InstallationSubscriptionLinkOptionResponseDto
      */
     channelId: string | null;
     /**
-     * . - null.
+     * Тип канала. Для общей веб-ссылки равен null.
      * @type {string}
      * @memberof InstallationSubscriptionLinkOptionResponseDto
      */
     channelType: InstallationSubscriptionLinkOptionResponseDtoChannelTypeEnum | null;
     /**
-     *
+     * Название конкретного канала
      * @type {string}
      * @memberof InstallationSubscriptionLinkOptionResponseDto
      */
     channelName: string | null;
     /**
-     *
+     * Аватар конкретного канала
      * @type {string}
      * @memberof InstallationSubscriptionLinkOptionResponseDto
      */
     channelAvatarUrl: string | null;
     /**
-     *
+     * Доступна ли ссылка
      * @type {string}
      * @memberof InstallationSubscriptionLinkOptionResponseDto
      */
     status: InstallationSubscriptionLinkOptionResponseDtoStatusEnum;
     /**
-     * ,
+     * Готовая ссылка, если она доступна
      * @type {string}
      * @memberof InstallationSubscriptionLinkOptionResponseDto
      */
     url: string | null;
     /**
-     *
+     * Причина недоступности ссылки
      * @type {string}
      * @memberof InstallationSubscriptionLinkOptionResponseDto
      */
     reason: InstallationSubscriptionLinkOptionResponseDtoReasonEnum | null;
     /**
-     *
+     * Действие для настройки ссылки
      * @type {string}
      * @memberof InstallationSubscriptionLinkOptionResponseDto
      */
     setupAction: InstallationSubscriptionLinkOptionResponseDtoSetupActionEnum | null;
     /**
-     * ,
+     * Адрес действия настройки, если он предусмотрен
      * @type {string}
      * @memberof InstallationSubscriptionLinkOptionResponseDto
      */

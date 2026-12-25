@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,43 +10,43 @@
  * Do not edit the class manually.
  */
 /**
- * AgentRecommendationDto.
+ * Поле AgentRecommendationDto.
  * @export
  * @interface AgentRecommendationDto
  */
 export interface AgentRecommendationDto {
     /**
-     * ID
+     * ID агента
      * @type {string}
      * @memberof AgentRecommendationDto
      */
     agentId: string;
     /**
-     *
+     * Имя агента
      * @type {string}
      * @memberof AgentRecommendationDto
      */
     agentName: string;
     /**
-     * URL
+     * URL аватарки агента
      * @type {string}
      * @memberof AgentRecommendationDto
      */
     avatarUrl?: string | null;
     /**
-     *
+     * Выявленные проблемы
      * @type {Array<string>}
      * @memberof AgentRecommendationDto
      */
     issues: Array<string>;
     /**
-     *
+     * Рекомендации по улучшению
      * @type {Array<string>}
      * @memberof AgentRecommendationDto
      */
     suggestions: Array<string>;
     /**
-     *
+     * Приоритет
      * @type {string}
      * @memberof AgentRecommendationDto
      */

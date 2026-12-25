@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -257,8 +257,8 @@ export interface LandingsVariantEventsRequest {
 export class LandingsPublicApi extends runtime.BaseAPI {
 
     /**
-     * , .
-     *
+     * Возвращает активную публикацию, блоки и публичные цели действий для рендеринга.
+     * Получить опубликованный лендинг и действия его блоков
      */
     async getLandingsRaw(requestParameters: GetLandingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingPublicResponseDto>> {
         if (requestParameters['landingPublicId'] == null) {
@@ -287,8 +287,8 @@ export class LandingsPublicApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает активную публикацию, блоки и публичные цели действий для рендеринга.
+     * Получить опубликованный лендинг и действия его блоков
      */
     async getLandings(requestParameters: GetLandingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingPublicResponseDto> {
         const response = await this.getLandingsRaw(requestParameters, initOverrides);
@@ -296,8 +296,8 @@ export class LandingsPublicApi extends runtime.BaseAPI {
     }
 
     /**
-     * HTTPS-. 200 TXT- DNS-.
-     *
+     * Проверка разрешения на выпуск сертификата домена для входящего HTTPS-трафика. Возвращает 200 только для подключённого домена с действующим TXT-подтверждением и DNS-маршрутизацией.
+     * Разрешение выпуска сертификата домена
      */
     async getLandingsDomainsCertificateRaw(requestParameters: GetLandingsDomainsCertificateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingDomainMutationResultDto>> {
         if (requestParameters['domain'] == null) {
@@ -330,8 +330,8 @@ export class LandingsPublicApi extends runtime.BaseAPI {
     }
 
     /**
-     * HTTPS-. 200 TXT- DNS-.
-     *
+     * Проверка разрешения на выпуск сертификата домена для входящего HTTPS-трафика. Возвращает 200 только для подключённого домена с действующим TXT-подтверждением и DNS-маршрутизацией.
+     * Разрешение выпуска сертификата домена
      */
     async getLandingsDomainsCertificate(requestParameters: GetLandingsDomainsCertificateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingDomainMutationResultDto> {
         const response = await this.getLandingsDomainsCertificateRaw(requestParameters, initOverrides);
@@ -339,8 +339,8 @@ export class LandingsPublicApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Разрешает путь только на подтверждённом домене и только для опубликованного включённого лендинга его проекта.
+     * Открыть короткий адрес
      */
     async getLandingsDomainsResolveRaw(requestParameters: GetLandingsDomainsResolveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingDomainResolutionDto>> {
         if (requestParameters['hostname'] == null) {
@@ -384,8 +384,8 @@ export class LandingsPublicApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Разрешает путь только на подтверждённом домене и только для опубликованного включённого лендинга его проекта.
+     * Открыть короткий адрес
      */
     async getLandingsDomainsResolve(requestParameters: GetLandingsDomainsResolveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingDomainResolutionDto> {
         const response = await this.getLandingsDomainsResolveRaw(requestParameters, initOverrides);
@@ -393,8 +393,8 @@ export class LandingsPublicApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Принимает подписанный токен или короткий серверный контекст и возвращает действие только для текущей активной публикации.
+     * Разрешить контекст запуска лендинга
      */
     async getLandingsLaunchRaw(requestParameters: GetLandingsLaunchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingLaunchContextResponseDto>> {
         if (requestParameters['token'] == null) {
@@ -423,8 +423,8 @@ export class LandingsPublicApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Принимает подписанный токен или короткий серверный контекст и возвращает действие только для текущей активной публикации.
+     * Разрешить контекст запуска лендинга
      */
     async getLandingsLaunch(requestParameters: GetLandingsLaunchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingLaunchContextResponseDto> {
         const response = await this.getLandingsLaunchRaw(requestParameters, initOverrides);
@@ -432,8 +432,8 @@ export class LandingsPublicApi extends runtime.BaseAPI {
     }
 
     /**
-     * ID .
-     * SDK
+     * Возвращает публичный ID только активного опубликованного лендинга того же проекта.
+     * Разрешить переход SDK на лендинг проекта
      */
     async getLandingsSdkLandingRaw(requestParameters: GetLandingsSdkLandingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingSdkNavigationResponseDto>> {
         if (requestParameters['landingPublicId'] == null) {
@@ -469,8 +469,8 @@ export class LandingsPublicApi extends runtime.BaseAPI {
     }
 
     /**
-     * ID .
-     * SDK
+     * Возвращает публичный ID только активного опубликованного лендинга того же проекта.
+     * Разрешить переход SDK на лендинг проекта
      */
     async getLandingsSdkLanding(requestParameters: GetLandingsSdkLandingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingSdkNavigationResponseDto> {
         const response = await this.getLandingsSdkLandingRaw(requestParameters, initOverrides);
@@ -478,8 +478,8 @@ export class LandingsPublicApi extends runtime.BaseAPI {
     }
 
     /**
-     * channel_public_id . channel_public_id .
-     *
+     * Без channel_public_id возвращает содержимое публичной страницы проекта. С channel_public_id применяет настройку указанного канала.
+     * Содержимое публичной страницы проекта или каталога канала
      */
     async getProjectsLandingsRaw(requestParameters: GetProjectsLandingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingPublicCatalogResponseDto>> {
         if (requestParameters['projectPublicId'] == null) {
@@ -512,8 +512,8 @@ export class LandingsPublicApi extends runtime.BaseAPI {
     }
 
     /**
-     * channel_public_id . channel_public_id .
-     *
+     * Без channel_public_id возвращает содержимое публичной страницы проекта. С channel_public_id применяет настройку указанного канала.
+     * Содержимое публичной страницы проекта или каталога канала
      */
     async getProjectsLandings(requestParameters: GetProjectsLandingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingPublicCatalogResponseDto> {
         const response = await this.getProjectsLandingsRaw(requestParameters, initOverrides);
@@ -521,8 +521,8 @@ export class LandingsPublicApi extends runtime.BaseAPI {
     }
 
     /**
-     * - .
-     *
+     * Возвращает только включённые идентификаторы аналитики для публичных веб-лендингов и каталога проекта.
+     * Активные счётчики публичных лендингов
      */
     async getProjectsLandingsAnalyticsRaw(requestParameters: GetProjectsLandingsAnalyticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingPublicAnalyticsDto>> {
         if (requestParameters['projectPublicId'] == null) {
@@ -551,8 +551,8 @@ export class LandingsPublicApi extends runtime.BaseAPI {
     }
 
     /**
-     * - .
-     *
+     * Возвращает только включённые идентификаторы аналитики для публичных веб-лендингов и каталога проекта.
+     * Активные счётчики публичных лендингов
      */
     async getProjectsLandingsAnalytics(requestParameters: GetProjectsLandingsAnalyticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingPublicAnalyticsDto> {
         const response = await this.getProjectsLandingsAnalyticsRaw(requestParameters, initOverrides);
@@ -560,8 +560,8 @@ export class LandingsPublicApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . 60 .
-     * iframe-
+     * Проверяет активное подключение, опубликованный блок и его настройки. Подтверждение действует 60 секунд и предназначено только серверу указанного плагина.
+     * Выдать подтверждение посетителя для iframe-блока плагина
      */
     async landingsAppsAuthorizeRaw(requestParameters: LandingsAppsAuthorizeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingAppAuthorizationDto>> {
         if (requestParameters['landingPublicId'] == null) {
@@ -607,8 +607,8 @@ export class LandingsPublicApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . 60 .
-     * iframe-
+     * Проверяет активное подключение, опубликованный блок и его настройки. Подтверждение действует 60 секунд и предназначено только серверу указанного плагина.
+     * Выдать подтверждение посетителя для iframe-блока плагина
      */
     async landingsAppsAuthorize(requestParameters: LandingsAppsAuthorizeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingAppAuthorizationDto> {
         const response = await this.landingsAppsAuthorizeRaw(requestParameters, initOverrides);
@@ -616,8 +616,8 @@ export class LandingsPublicApi extends runtime.BaseAPI {
     }
 
     /**
-     * . operation_id. Idempotency-Key; 15 .
-     * visitor-
+     * Настройки и проверенная личность восстанавливаются из серверного контекста. Повтор операции использует прежний operation_id. Приложение обязано дедуплицировать запросы по Idempotency-Key; ожидание ограничено 15 секундами.
+     * Выполнить visitor-действие опубликованной кнопки
      */
     async landingsAppsExecuteRaw(requestParameters: LandingsAppsExecuteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingAppResultDto>> {
         if (requestParameters['landingPublicId'] == null) {
@@ -663,8 +663,8 @@ export class LandingsPublicApi extends runtime.BaseAPI {
     }
 
     /**
-     * . operation_id. Idempotency-Key; 15 .
-     * visitor-
+     * Настройки и проверенная личность восстанавливаются из серверного контекста. Повтор операции использует прежний operation_id. Приложение обязано дедуплицировать запросы по Idempotency-Key; ожидание ограничено 15 секундами.
+     * Выполнить visitor-действие опубликованной кнопки
      */
     async landingsAppsExecute(requestParameters: LandingsAppsExecuteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingAppResultDto> {
         const response = await this.landingsAppsExecuteRaw(requestParameters, initOverrides);
@@ -672,8 +672,8 @@ export class LandingsPublicApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . .
-     * iframe
+     * Проверяет публикацию, выбор варианта и активное подключение. Не выполняет действие плагина и не создаёт сессию кабинета.
+     * Получить iframe плагина для выбранного опубликованного блока
      */
     async landingsAppsFrameRaw(requestParameters: LandingsAppsFrameRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingAppFrameDto>> {
         if (requestParameters['landingPublicId'] == null) {
@@ -719,8 +719,8 @@ export class LandingsPublicApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . .
-     * iframe
+     * Проверяет публикацию, выбор варианта и активное подключение. Не выполняет действие плагина и не создаёт сессию кабинета.
+     * Получить iframe плагина для выбранного опубликованного блока
      */
     async landingsAppsFrame(requestParameters: LandingsAppsFrameRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingAppFrameDto> {
         const response = await this.landingsAppsFrameRaw(requestParameters, initOverrides);
@@ -728,8 +728,8 @@ export class LandingsPublicApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Обновляет доступ к странице, которую посетитель получил при исходном переходе.
+     * Возобновить доступ исходного посещения без повторного выбора страницы
      */
     async landingsContextRenewRaw(requestParameters: LandingsContextRenewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingRuntimeTokensDto>> {
         if (requestParameters['landingPublicId'] == null) {
@@ -768,8 +768,8 @@ export class LandingsPublicApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Обновляет доступ к странице, которую посетитель получил при исходном переходе.
+     * Возобновить доступ исходного посещения без повторного выбора страницы
      */
     async landingsContextRenew(requestParameters: LandingsContextRenewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingRuntimeTokensDto> {
         const response = await this.landingsContextRenewRaw(requestParameters, initOverrides);
@@ -777,8 +777,8 @@ export class LandingsPublicApi extends runtime.BaseAPI {
     }
 
     /**
-     * -. operation_id.
-     *
+     * Принимает ответы по показанному блоку от подтверждённого посетителя мини-приложения. Для повторной отправки того же запроса сохраните operation_id.
+     * Отправить заявку с лендинга
      */
     async landingsFormsRaw(requestParameters: LandingsFormsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingFormReceiptDto>> {
         if (requestParameters['landingPublicId'] == null) {
@@ -824,8 +824,8 @@ export class LandingsPublicApi extends runtime.BaseAPI {
     }
 
     /**
-     * -. operation_id.
-     *
+     * Принимает ответы по показанному блоку от подтверждённого посетителя мини-приложения. Для повторной отправки того же запроса сохраните operation_id.
+     * Отправить заявку с лендинга
      */
     async landingsForms(requestParameters: LandingsFormsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingFormReceiptDto> {
         const response = await this.landingsFormsRaw(requestParameters, initOverrides);
@@ -833,8 +833,8 @@ export class LandingsPublicApi extends runtime.BaseAPI {
     }
 
     /**
-     * UTM , start ID.
-     * Telegram- MAX-
+     * Сохраняет контекст действия и UTM на сервере, а в start передаёт только короткий непрозрачный ID.
+     * Получить прямую ссылку подписки через Telegram- или MAX-бота
      */
     async landingsLaunchBotSubscriptionLinkRaw(requestParameters: LandingsLaunchBotSubscriptionLinkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBotSubscriptionLinkResponseDto>> {
         if (requestParameters['token'] == null) {
@@ -884,8 +884,8 @@ export class LandingsPublicApi extends runtime.BaseAPI {
     }
 
     /**
-     * UTM , start ID.
-     * Telegram- MAX-
+     * Сохраняет контекст действия и UTM на сервере, а в start передаёт только короткий непрозрачный ID.
+     * Получить прямую ссылку подписки через Telegram- или MAX-бота
      */
     async landingsLaunchBotSubscriptionLink(requestParameters: LandingsLaunchBotSubscriptionLinkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBotSubscriptionLinkResponseDto> {
         const response = await this.landingsLaunchBotSubscriptionLinkRaw(requestParameters, initOverrides);
@@ -893,8 +893,8 @@ export class LandingsPublicApi extends runtime.BaseAPI {
     }
 
     /**
-     * . Telegram MAX , VK UTM.
-     * UTM-
+     * Разрешает сохранённую метку на сервере. Для Telegram и MAX возвращает короткий контекст, для VK — обычные UTM.
+     * Создать запуск приложения с проверенной UTM-атрибуцией
      */
     async landingsLaunchMiniAppLaunchRaw(requestParameters: LandingsLaunchMiniAppLaunchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingMiniAppLaunchResponseDto>> {
         if (requestParameters['token'] == null) {
@@ -944,8 +944,8 @@ export class LandingsPublicApi extends runtime.BaseAPI {
     }
 
     /**
-     * . Telegram MAX , VK UTM.
-     * UTM-
+     * Разрешает сохранённую метку на сервере. Для Telegram и MAX возвращает короткий контекст, для VK — обычные UTM.
+     * Создать запуск приложения с проверенной UTM-атрибуцией
      */
     async landingsLaunchMiniAppLaunch(requestParameters: LandingsLaunchMiniAppLaunchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingMiniAppLaunchResponseDto> {
         const response = await this.landingsLaunchMiniAppLaunchRaw(requestParameters, initOverrides);
@@ -953,8 +953,8 @@ export class LandingsPublicApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Целевой сегмент и действие определяются только по подписанному токену текущей публикации.
+     * Подписаться через действие лендинга
      */
     async landingsLaunchSubscribeRaw(requestParameters: LandingsLaunchSubscribeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingSubscriptionResponseDto>> {
         if (requestParameters['token'] == null) {
@@ -1004,8 +1004,8 @@ export class LandingsPublicApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Целевой сегмент и действие определяются только по подписанному токену текущей публикации.
+     * Подписаться через действие лендинга
      */
     async landingsLaunchSubscribe(requestParameters: LandingsLaunchSubscribeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingSubscriptionResponseDto> {
         const response = await this.landingsLaunchSubscribeRaw(requestParameters, initOverrides);
@@ -1013,8 +1013,8 @@ export class LandingsPublicApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Проверяет платформенную подпись и возвращает членство контакта в сегменте действия.
+     * Получить текущее состояние подписки проверенного контакта
      */
     async landingsLaunchSubscriptionStatusRaw(requestParameters: LandingsLaunchSubscriptionStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingSubscriptionStatusResponseDto>> {
         if (requestParameters['token'] == null) {
@@ -1053,8 +1053,8 @@ export class LandingsPublicApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Проверяет платформенную подпись и возвращает членство контакта в сегменте действия.
+     * Получить текущее состояние подписки проверенного контакта
      */
     async landingsLaunchSubscriptionStatus(requestParameters: LandingsLaunchSubscriptionStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingSubscriptionStatusResponseDto> {
         const response = await this.landingsLaunchSubscriptionStatusRaw(requestParameters, initOverrides);
@@ -1062,8 +1062,8 @@ export class LandingsPublicApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Целевой сегмент и действие определяются только по подписанному токену текущей публикации.
+     * Отписаться через действие лендинга
      */
     async landingsLaunchUnsubscribeRaw(requestParameters: LandingsLaunchUnsubscribeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingSubscriptionResponseDto>> {
         if (requestParameters['token'] == null) {
@@ -1102,8 +1102,8 @@ export class LandingsPublicApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Целевой сегмент и действие определяются только по подписанному токену текущей публикации.
+     * Отписаться через действие лендинга
      */
     async landingsLaunchUnsubscribe(requestParameters: LandingsLaunchUnsubscribeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingSubscriptionResponseDto> {
         const response = await this.landingsLaunchUnsubscribeRaw(requestParameters, initOverrides);
@@ -1111,8 +1111,8 @@ export class LandingsPublicApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Разрешает переменные контакта только через подписанный токен текущей публикации и проверенный контекст приложения.
+     * Получить переменные текущего запуска лендинга
      */
     async landingsLaunchVariablesRaw(requestParameters: LandingsLaunchVariablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingVariablesDto>> {
         if (requestParameters['token'] == null) {
@@ -1151,8 +1151,8 @@ export class LandingsPublicApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Разрешает переменные контакта только через подписанный токен текущей публикации и проверенный контекст приложения.
+     * Получить переменные текущего запуска лендинга
      */
     async landingsLaunchVariables(requestParameters: LandingsLaunchVariablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingVariablesDto> {
         const response = await this.landingsLaunchVariablesRaw(requestParameters, initOverrides);
@@ -1160,8 +1160,8 @@ export class LandingsPublicApi extends runtime.BaseAPI {
     }
 
     /**
-     * VK . ref ref_source; .
-     * VK
+     * Проверяет подпись VK и данные формы. Возвращает ссылку с ref сегмента и коротким ref_source; подписка завершается после личного сообщения этого пользователя.
+     * Подготовить подписку через сообщение сообществу VK
      */
     async landingsLaunchVkMessageSubscriptionLinkRaw(requestParameters: LandingsLaunchVkMessageSubscriptionLinkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBotSubscriptionLinkResponseDto>> {
         if (requestParameters['token'] == null) {
@@ -1211,8 +1211,8 @@ export class LandingsPublicApi extends runtime.BaseAPI {
     }
 
     /**
-     * VK . ref ref_source; .
-     * VK
+     * Проверяет подпись VK и данные формы. Возвращает ссылку с ref сегмента и коротким ref_source; подписка завершается после личного сообщения этого пользователя.
+     * Подготовить подписку через сообщение сообществу VK
      */
     async landingsLaunchVkMessageSubscriptionLink(requestParameters: LandingsLaunchVkMessageSubscriptionLinkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBotSubscriptionLinkResponseDto> {
         const response = await this.landingsLaunchVkMessageSubscriptionLinkRaw(requestParameters, initOverrides);
@@ -1220,8 +1220,8 @@ export class LandingsPublicApi extends runtime.BaseAPI {
     }
 
     /**
-     * VK, Telegram MAX , . . ; - 3 .
-     *
+     * Проверяет подписи VK, Telegram или MAX и выбирает страницу, затем блоки. Конфигурация правил остаётся на сервере. Результат закрепляется за посещением; общий бюджет ИИ-условий — 3 секунды.
+     * Выбрать страницу и содержимое блоков для посещения
      */
     async landingsResolveRaw(requestParameters: LandingsResolveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingResolvedResponseDto>> {
         if (requestParameters['landingPublicId'] == null) {
@@ -1260,8 +1260,8 @@ export class LandingsPublicApi extends runtime.BaseAPI {
     }
 
     /**
-     * VK, Telegram MAX , . . ; - 3 .
-     *
+     * Проверяет подписи VK, Telegram или MAX и выбирает страницу, затем блоки. Конфигурация правил остаётся на сервере. Результат закрепляется за посещением; общий бюджет ИИ-условий — 3 секунды.
+     * Выбрать страницу и содержимое блоков для посещения
      */
     async landingsResolve(requestParameters: LandingsResolveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingResolvedResponseDto> {
         const response = await this.landingsResolveRaw(requestParameters, initOverrides);
@@ -1269,8 +1269,8 @@ export class LandingsPublicApi extends runtime.BaseAPI {
     }
 
     /**
-     * . ; . .
-     * SDK ID
+     * Проверяет разрешённые группы и поля опубликованного лендинга. Данные формы сохраняются на сервере на один час; подписанный контекст переносит их при переходе в приложение платформы. Запрос не подписывает контакта до проверки его личности и согласий.
+     * Подготовить публичную подписку SDK по ID сегмента
      */
     async landingsSdkSubscriptionRaw(requestParameters: LandingsSdkSubscriptionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingSdkSubscriptionResponseDto>> {
         if (requestParameters['landingPublicId'] == null) {
@@ -1309,8 +1309,8 @@ export class LandingsPublicApi extends runtime.BaseAPI {
     }
 
     /**
-     * . ; . .
-     * SDK ID
+     * Проверяет разрешённые группы и поля опубликованного лендинга. Данные формы сохраняются на сервере на один час; подписанный контекст переносит их при переходе в приложение платформы. Запрос не подписывает контакта до проверки его личности и согласий.
+     * Подготовить публичную подписку SDK по ID сегмента
      */
     async landingsSdkSubscription(requestParameters: LandingsSdkSubscriptionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingSdkSubscriptionResponseDto> {
         const response = await this.landingsSdkSubscriptionRaw(requestParameters, initOverrides);
@@ -1318,8 +1318,8 @@ export class LandingsPublicApi extends runtime.BaseAPI {
     }
 
     /**
-     * . ; .
-     *
+     * Принимает событие с непрозрачным токеном выбранной публикации. Привязки экспериментов восстанавливаются на сервере; повторная доставка не увеличивает число уникальных участников и конверсий.
+     * Учесть появление тестируемого содержимого на экране или клик по кнопке
      */
     async landingsVariantEventsRaw(requestParameters: LandingsVariantEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
         if (requestParameters['landingPublicId'] == null) {
@@ -1358,8 +1358,8 @@ export class LandingsPublicApi extends runtime.BaseAPI {
     }
 
     /**
-     * . ; .
-     *
+     * Принимает событие с непрозрачным токеном выбранной публикации. Привязки экспериментов восстанавливаются на сервере; повторная доставка не увеличивает число уникальных участников и конверсий.
+     * Учесть появление тестируемого содержимого на экране или клик по кнопке
      */
     async landingsVariantEvents(requestParameters: LandingsVariantEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.landingsVariantEventsRaw(requestParameters, initOverrides);

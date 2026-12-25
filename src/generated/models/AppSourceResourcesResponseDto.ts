@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,19 +29,19 @@ import {
 } from './AppSourceResourceResponseDto';
 
 /**
- * AppSourceResourcesResponseDto.
+ * Поле AppSourceResourcesResponseDto.
  * @export
  * @interface AppSourceResourcesResponseDto
  */
 export interface AppSourceResourcesResponseDto {
     /**
-     *
+     * Основные ресурсы и автоматически подключаемые зависимости исходного проекта
      * @type {Array<AppSourceResourceResponseDto>}
      * @memberof AppSourceResourcesResponseDto
      */
     items: Array<AppSourceResourceResponseDto>;
     /**
-     *
+     * Поддерживаемые способы подписки и их совместимость с ресурсами и каналами
      * @type {Array<AppSubscriptionLinkCapabilityResponseDto>}
      * @memberof AppSourceResourcesResponseDto
      */

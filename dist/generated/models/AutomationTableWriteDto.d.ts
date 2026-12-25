@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,25 +11,25 @@
  */
 import type { AutomationTableWriteDtoValue } from './AutomationTableWriteDtoValue';
 /**
- * AutomationTableWriteDto.
+ * Поле AutomationTableWriteDto.
  * @export
  * @interface AutomationTableWriteDto
  */
 export interface AutomationTableWriteDto {
     /**
-     * , 0 (A = 0, B = 1).
+     * Абсолютный индекс столбца листа, начиная с 0 (A = 0, B = 1).
      * @type {number}
      * @memberof AutomationTableWriteDto
      */
     columnIndex: number;
     /**
-     * . , column_index. , .
+     * Точный уникальный заголовок столбца. При выполнении система заново находит столбец по этому заголовку, а не доверяет сохранённому column_index. Если заголовок пропал или не уникален, шаг завершается ошибкой без записи.
      * @type {string}
      * @memberof AutomationTableWriteDto
      */
     columnHeader?: string;
     /**
-     * . , literal.
+     * Источник записываемого значения. Если не указан, используется literal.
      * @type {string}
      * @memberof AutomationTableWriteDto
      */
@@ -41,13 +41,13 @@ export interface AutomationTableWriteDto {
      */
     value?: AutomationTableWriteDtoValue | null;
     /**
-     * variable.
+     * Область переменной при источнике variable.
      * @type {string}
      * @memberof AutomationTableWriteDto
      */
     variableScope?: AutomationTableWriteDtoVariableScopeEnum;
     /**
-     * variable.
+     * Имя переменной при источнике variable.
      * @type {string}
      * @memberof AutomationTableWriteDto
      */

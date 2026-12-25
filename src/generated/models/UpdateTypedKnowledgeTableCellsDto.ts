@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -50,49 +50,49 @@ import {
 } from './TextTableCellUpdateDto';
 
 /**
- * UpdateTypedKnowledgeTableCellsDto.
+ * Поле UpdateTypedKnowledgeTableCellsDto.
  * @export
  * @interface UpdateTypedKnowledgeTableCellsDto
  */
 export interface UpdateTypedKnowledgeTableCellsDto {
     /**
-     * ID ;
+     * ID листа; без значения используется первый лист
      * @type {string}
      * @memberof UpdateTypedKnowledgeTableCellsDto
      */
     sheetId?: string;
     /**
-     * text cells.
+     * Список значений поля text cells.
      * @type {Array<TextTableCellUpdateDto>}
      * @memberof UpdateTypedKnowledgeTableCellsDto
      */
     textCells?: Array<TextTableCellUpdateDto>;
     /**
-     * number cells.
+     * Список значений поля number cells.
      * @type {Array<NumberTableCellUpdateDto>}
      * @memberof UpdateTypedKnowledgeTableCellsDto
      */
     numberCells?: Array<NumberTableCellUpdateDto>;
     /**
-     * boolean cells.
+     * Список значений поля boolean cells.
      * @type {Array<BooleanTableCellUpdateDto>}
      * @memberof UpdateTypedKnowledgeTableCellsDto
      */
     booleanCells?: Array<BooleanTableCellUpdateDto>;
     /**
-     * empty cells.
+     * Список значений поля empty cells.
      * @type {Array<EmptyTableCellUpdateDto>}
      * @memberof UpdateTypedKnowledgeTableCellsDto
      */
     emptyCells?: Array<EmptyTableCellUpdateDto>;
     /**
-     * formula cells.
+     * Список значений поля formula cells.
      * @type {Array<FormulaTableCellUpdateDto>}
      * @memberof UpdateTypedKnowledgeTableCellsDto
      */
     formulaCells?: Array<FormulaTableCellUpdateDto>;
     /**
-     *
+     * Только проверить операцию
      * @type {boolean}
      * @memberof UpdateTypedKnowledgeTableCellsDto
      */

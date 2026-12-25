@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,49 +10,49 @@
  * Do not edit the class manually.
  */
 /**
- * SubscriptionConfigurationConfirmDto.
+ * Поле SubscriptionConfigurationConfirmDto.
  * @export
  * @interface SubscriptionConfigurationConfirmDto
  */
 export interface SubscriptionConfigurationConfirmDto {
     /**
-     * , . .
+     * Резерв, созданный кнопкой «Использовать» в окне промокода. Отсутствует в обычной покупке.
      * @type {string}
      * @memberof SubscriptionConfigurationConfirmDto
      */
     promoApplicationId?: string;
     /**
-     *
+     * Базовый тариф
      * @type {string}
      * @memberof SubscriptionConfigurationConfirmDto
      */
     tariffId: string;
     /**
-     * : monthly, yearly.
+     * Допустимые значения: monthly, yearly.
      * @type {string}
      * @memberof SubscriptionConfigurationConfirmDto
      */
     period: SubscriptionConfigurationConfirmDtoPeriodEnum;
     /**
-     *
+     * Полный выбранный состав привязанных к тарифу дополнений
      * @type {Array<string>}
      * @memberof SubscriptionConfigurationConfirmDto
      */
     addonIds: Array<string>;
     /**
-     * use balance.
+     * Поле use balance.
      * @type {boolean}
      * @memberof SubscriptionConfigurationConfirmDto
      */
     useBalance?: boolean;
     /**
-     *
+     * Платёжная система для разовой оплаты
      * @type {string}
      * @memberof SubscriptionConfigurationConfirmDto
      */
     paySystemId?: string;
     /**
-     *
+     * Собственная сохранённая карта для этой покупки
      * @type {string}
      * @memberof SubscriptionConfigurationConfirmDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,67 +14,67 @@
 
 import { mapValues } from '../runtime';
 /**
- * SupportDirectoryOperatorDto.
+ * Поле SupportDirectoryOperatorDto.
  * @export
  * @interface SupportDirectoryOperatorDto
  */
 export interface SupportDirectoryOperatorDto {
     /**
-     *
+     * Группы оператора
      * @type {Array<string>}
      * @memberof SupportDirectoryOperatorDto
      */
     groupIds: Array<string>;
     /**
-     * ID
+     * ID участника проекта
      * @type {string}
      * @memberof SupportDirectoryOperatorDto
      */
     projectMemberId: string;
     /**
-     * ID
+     * ID пользователя
      * @type {string}
      * @memberof SupportDirectoryOperatorDto
      */
     userId: string;
     /**
-     * Email
+     * Email пользователя
      * @type {string}
      * @memberof SupportDirectoryOperatorDto
      */
     email: string | null;
     /**
-     *
+     * Имя пользователя
      * @type {string}
      * @memberof SupportDirectoryOperatorDto
      */
     firstName: string | null;
     /**
-     *
+     * Фамилия пользователя
      * @type {string}
      * @memberof SupportDirectoryOperatorDto
      */
     lastName: string | null;
     /**
-     *
+     * Аватар пользователя
      * @type {string}
      * @memberof SupportDirectoryOperatorDto
      */
     avatarUrl: string | null;
     /**
-     *
+     * Участник активен
      * @type {boolean}
      * @memberof SupportDirectoryOperatorDto
      */
     isActive: boolean;
     /**
-     *
+     * Доступные группы с учётом ограничений текущей смены
      * @type {Array<string>}
      * @memberof SupportDirectoryOperatorDto
      */
     effectiveGroupIds: Array<string>;
     /**
-     * ,
+     * Оператор отметил начало смены, и отметка ещё действует
      * @type {boolean}
      * @memberof SupportDirectoryOperatorDto
      */

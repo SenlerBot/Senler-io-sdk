@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,43 +10,43 @@
  * Do not edit the class manually.
  */
 /**
- * AutomationCodePreviewActionDto.
+ * Поле AutomationCodePreviewActionDto.
  * @export
  * @interface AutomationCodePreviewActionDto
  */
 export interface AutomationCodePreviewActionDto {
     /**
-     * : variable.set, variable.increment, segment.add, segment.remove, funnel.move, agent.assign, agent.unassign, operator.handoff.
+     * Допустимые значения: variable.set, variable.increment, segment.add, segment.remove, funnel.move, agent.assign, agent.unassign, operator.handoff.
      * @type {string}
      * @memberof AutomationCodePreviewActionDto
      */
     kind: AutomationCodePreviewActionDtoKindEnum;
     /**
-     * : process, contact, dialog, project.
+     * Допустимые значения: process, contact, dialog, project.
      * @type {string}
      * @memberof AutomationCodePreviewActionDto
      */
     scope: AutomationCodePreviewActionDtoScopeEnum | null;
     /**
-     * name.
+     * Поле name.
      * @type {string}
      * @memberof AutomationCodePreviewActionDto
      */
     name: string | null;
     /**
-     * , JSON.
+     * Значение переменной, представленное текстом JSON.
      * @type {string}
      * @memberof AutomationCodePreviewActionDto
      */
     valueJson: string | null;
     /**
-     * resource id.
+     * Поле resource id.
      * @type {string}
      * @memberof AutomationCodePreviewActionDto
      */
     resourceId: string | null;
     /**
-     * funnel id.
+     * Поле funnel id.
      * @type {string}
      * @memberof AutomationCodePreviewActionDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,139 +29,139 @@ import {
 } from './SpaceTreeMatchMetadataDto';
 
 /**
- * SpacesTreeFlatNodeDto.
+ * Поле SpacesTreeFlatNodeDto.
  * @export
  * @interface SpacesTreeFlatNodeDto
  */
 export interface SpacesTreeFlatNodeDto {
     /**
-     *
+     * Тип узла
      * @type {string}
      * @memberof SpacesTreeFlatNodeDto
      */
     nodeType: string;
     /**
-     * ID
+     * ID пространства
      * @type {string}
      * @memberof SpacesTreeFlatNodeDto
      */
     id: string;
     /**
-     * space
+     * Заголовок space
      * @type {string}
      * @memberof SpacesTreeFlatNodeDto
      */
     title?: string | null;
     /**
-     * space
+     * Тип space
      * @type {string}
      * @memberof SpacesTreeFlatNodeDto
      */
     kind: SpacesTreeFlatNodeDtoKindEnum;
     /**
-     * space - UI
+     * Обобщенный тип space для кросс-платформенного UI
      * @type {string}
      * @memberof SpacesTreeFlatNodeDto
      */
     spaceType: SpacesTreeFlatNodeDtoSpaceTypeEnum;
     /**
-     * space
+     * Платформа space
      * @type {string}
      * @memberof SpacesTreeFlatNodeDto
      */
     platformType: SpacesTreeFlatNodeDtoPlatformTypeEnum;
     /**
-     * ID
+     * Внешний ID на платформе
      * @type {string}
      * @memberof SpacesTreeFlatNodeDto
      */
     externalId: string;
     /**
-     * space
+     * Основной текстовый контент space для превью
      * @type {string}
      * @memberof SpacesTreeFlatNodeDto
      */
     text?: string | null;
     /**
-     *
+     * Ссылка на оригинальный объект на платформе
      * @type {string}
      * @memberof SpacesTreeFlatNodeDto
      */
     sourceUrl?: string | null;
     /**
-     * Media space
+     * Media контент space для превью в дереве
      * @type {Array<SpaceMediaEmbedded>}
      * @memberof SpacesTreeFlatNodeDto
      */
     media?: Array<SpaceMediaEmbedded> | null;
     /**
-     * space
+     * Общее количество участников space
      * @type {number}
      * @memberof SpacesTreeFlatNodeDto
      */
     participantCount?: number | null;
     /**
-     * conversation-like space
+     * Общее количество сообщений в conversation-like space
      * @type {number}
      * @memberof SpacesTreeFlatNodeDto
      */
     messageCount?: number | null;
     /**
-     * content-thread space
+     * Общее количество комментариев в content-thread space
      * @type {number}
      * @memberof SpacesTreeFlatNodeDto
      */
     commentCount?: number | null;
     /**
-     *
+     * Имя или короткий код пространства
      * @type {string}
      * @memberof SpacesTreeFlatNodeDto
      */
     username?: string | null;
     /**
-     * URL space
+     * URL аватара space
      * @type {string}
      * @memberof SpacesTreeFlatNodeDto
      */
     avatarUrl?: string | null;
     /**
-     *
+     * Дата создания оригинальной сущности на платформе
      * @type {Date}
      * @memberof SpacesTreeFlatNodeDto
      */
     externalCreatedAt?: Date | null;
     /**
-     *
+     * Дата обновления оригинальной сущности на платформе
      * @type {Date}
      * @memberof SpacesTreeFlatNodeDto
      */
     externalUpdatedAt?: Date | null;
     /**
-     * Space
+     * Space активен
      * @type {boolean}
      * @memberof SpacesTreeFlatNodeDto
      */
     isActive: boolean;
     /**
-     * : , .
+     * Оператор проекта: агент не отвечает на сообщения, отправленные от имени этого чата или канала.
      * @type {boolean}
      * @memberof SpacesTreeFlatNodeDto
      */
     isProjectOperator: boolean;
     /**
-     * space
+     * Время последнего сообщения в space
      * @type {Date}
      * @memberof SpacesTreeFlatNodeDto
      */
     lastMessageAt?: Date | null;
     /**
-     * space spaces
+     * Есть ли у space видимые дочерние spaces в текущем срезе дерева
      * @type {boolean}
      * @memberof SpacesTreeFlatNodeDto
      */
     hasChildren: boolean;
     /**
-     * / . q tree-.
+     * Информация о прямом совпадении узла и/или о совпавших потомках. Присутствует при использовании q или tree-фильтров.
      * @type {SpaceTreeMatchMetadataDto}
      * @memberof SpacesTreeFlatNodeDto
      */

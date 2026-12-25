@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,25 +29,25 @@ import {
 } from './OperatorReplyDraftErrorDataDto';
 
 /**
- * OperatorReplyDraftErrorDto.
+ * Поле OperatorReplyDraftErrorDto.
  * @export
  * @interface OperatorReplyDraftErrorDto
  */
 export interface OperatorReplyDraftErrorDto {
     /**
-     *
+     * Стабильный код ошибки
      * @type {OperatorReplyDraftErrorCode}
      * @memberof OperatorReplyDraftErrorDto
      */
     name: OperatorReplyDraftErrorCode;
     /**
-     * . data.code.
+     * Текст ошибки может зависеть от языка запроса. Для обработки используйте data.code.
      * @type {string}
      * @memberof OperatorReplyDraftErrorDto
      */
     msg: string;
     /**
-     *
+     * Машиночитаемые детали ошибки
      * @type {OperatorReplyDraftErrorDataDto}
      * @memberof OperatorReplyDraftErrorDto
      */

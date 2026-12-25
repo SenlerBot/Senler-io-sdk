@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,61 +11,61 @@
  */
 import type { LiveVoiceTranscriptFragmentDto } from './LiveVoiceTranscriptFragmentDto';
 /**
- * LiveVoiceArchiveDto.
+ * Поле LiveVoiceArchiveDto.
  * @export
  * @interface LiveVoiceArchiveDto
  */
 export interface LiveVoiceArchiveDto {
     /**
-     * ID
+     * ID разговора
      * @type {string}
      * @memberof LiveVoiceArchiveDto
      */
     id: string;
     /**
-     *
+     * Состояние разговора
      * @type {string}
      * @memberof LiveVoiceArchiveDto
      */
     status: LiveVoiceArchiveDtoStatusEnum;
     /**
-     *
+     * Длительность в секундах
      * @type {number}
      * @memberof LiveVoiceArchiveDto
      */
     durationSeconds: number;
     /**
-     *
+     * Код причины завершения
      * @type {string}
      * @memberof LiveVoiceArchiveDto
      */
     reason?: string;
     /**
-     *
+     * Готовность записи
      * @type {string}
      * @memberof LiveVoiceArchiveDto
      */
     recordingStatus: LiveVoiceArchiveDtoRecordingStatusEnum;
     /**
-     *
+     * Временная защищённая ссылка на аудиозапись
      * @type {string}
      * @memberof LiveVoiceArchiveDto
      */
     recordingUrl?: string;
     /**
-     *
+     * Получены все завершающие события провайдера
      * @type {boolean}
      * @memberof LiveVoiceArchiveDto
      */
     transcriptComplete: boolean;
     /**
-     * 200 ; , after
+     * Следующие 200 фрагментов; пусто, если after не задан
      * @type {Array<LiveVoiceTranscriptFragmentDto>}
      * @memberof LiveVoiceArchiveDto
      */
     transcript: Array<LiveVoiceTranscriptFragmentDto>;
     /**
-     * ; ,
+     * Позиция для следующей страницы; отсутствует, когда текущая история прочитана
      * @type {number}
      * @memberof LiveVoiceArchiveDto
      */

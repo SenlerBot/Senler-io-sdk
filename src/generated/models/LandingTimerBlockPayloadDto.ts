@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -36,25 +36,25 @@ import {
 } from './LandingButtonContentDto';
 
 /**
- * LandingTimerBlockPayloadDto.
+ * Поле LandingTimerBlockPayloadDto.
  * @export
  * @interface LandingTimerBlockPayloadDto
  */
 export interface LandingTimerBlockPayloadDto {
     /**
-     * ,
+     * Заголовок, текст и время завершения таймера
      * @type {LandingTimerContentDto}
      * @memberof LandingTimerBlockPayloadDto
      */
     content: LandingTimerContentDto;
     /**
-     *
+     * Фон блока с таймером
      * @type {LandingTimerBackgroundDto}
      * @memberof LandingTimerBlockPayloadDto
      */
     background: LandingTimerBackgroundDto;
     /**
-     * button.
+     * Поле button.
      * @type {LandingButtonContentDto}
      * @memberof LandingTimerBlockPayloadDto
      */

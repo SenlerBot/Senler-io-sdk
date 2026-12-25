@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -84,8 +84,8 @@ export interface PublicDocumentationGetSearchRequest {
 export class PublicDocumentationApi extends runtime.BaseAPI {
 
     /**
-     * Markdown-.
-     * Markdown-
+     * Возвращает опубликованные и видимые в каталоге приложения с Markdown-страницами.
+     * Получить приложения с публичной Markdown-документацией
      */
     async getAppsRaw(requestParameters: GetAppsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<PublicDocumentationAppDto>>> {
         const queryParameters: any = {};
@@ -107,8 +107,8 @@ export class PublicDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * Markdown-.
-     * Markdown-
+     * Возвращает опубликованные и видимые в каталоге приложения с Markdown-страницами.
+     * Получить приложения с публичной Markdown-документацией
      */
     async getApps(requestParameters: GetAppsRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<PublicDocumentationAppDto>> {
         const response = await this.getAppsRaw(requestParameters, initOverrides);
@@ -116,8 +116,8 @@ export class PublicDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * slug, ID; ID.
-     *
+     * Публичное приложение доступно по slug, алиасу или ID; непубличное — только по точному ID.
+     * Получить метаданные документации приложения по ссылке
      */
     async getApps2Raw(requestParameters: GetApps2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PublicDocumentationAppMetadataDto>> {
         if (requestParameters['slug'] == null) {
@@ -146,8 +146,8 @@ export class PublicDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * slug, ID; ID.
-     *
+     * Публичное приложение доступно по slug, алиасу или ID; непубличное — только по точному ID.
+     * Получить метаданные документации приложения по ссылке
      */
     async getApps2(requestParameters: GetApps2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PublicDocumentationAppMetadataDto> {
         const response = await this.getApps2Raw(requestParameters, initOverrides);
@@ -155,8 +155,8 @@ export class PublicDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * Markdown .
-     * Markdown-
+     * Возвращает безопасно отображаемый Markdown и карту внутренних ссылок и изображений.
+     * Получить публичную Markdown-страницу приложения
      */
     async getAppsFilesRaw(requestParameters: GetAppsFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PublicDocumentationFileDto>> {
         if (requestParameters['slug'] == null) {
@@ -199,8 +199,8 @@ export class PublicDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * Markdown .
-     * Markdown-
+     * Возвращает безопасно отображаемый Markdown и карту внутренних ссылок и изображений.
+     * Получить публичную Markdown-страницу приложения
      */
     async getAppsFiles(requestParameters: GetAppsFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PublicDocumentationFileDto> {
         const response = await this.getAppsFilesRaw(requestParameters, initOverrides);
@@ -208,8 +208,8 @@ export class PublicDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * Markdown- .
-     * Markdown-
+     * Возвращает непустые папки и активные Markdown-страницы выбранного языка.
+     * Получить дерево Markdown-документации приложения
      */
     async getAppsTreeRaw(requestParameters: GetAppsTreeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PublicDocumentationTreeDto>> {
         if (requestParameters['slug'] == null) {
@@ -245,8 +245,8 @@ export class PublicDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * Markdown- .
-     * Markdown-
+     * Возвращает непустые папки и активные Markdown-страницы выбранного языка.
+     * Получить дерево Markdown-документации приложения
      */
     async getAppsTree(requestParameters: GetAppsTreeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PublicDocumentationTreeDto> {
         const response = await this.getAppsTreeRaw(requestParameters, initOverrides);
@@ -254,8 +254,8 @@ export class PublicDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * API- , document_ref . .
-     *
+     * Возвращает статью с ключами интерфейса либо справку выбранного публичного API-метода с параметрами, авторизацией и схемами по document_ref из поиска. Чтение справки не выполняет метод.
+     * Прочитать полную страницу из результата поиска документации
      */
     async getPageRaw(requestParameters: GetPageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PublicDocumentationPageDto>> {
         if (requestParameters['documentRef'] == null) {
@@ -288,8 +288,8 @@ export class PublicDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * API- , document_ref . .
-     *
+     * Возвращает статью с ключами интерфейса либо справку выбранного публичного API-метода с параметрами, авторизацией и схемами по document_ref из поиска. Чтение справки не выполняет метод.
+     * Прочитать полную страницу из результата поиска документации
      */
     async getPage(requestParameters: GetPageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PublicDocumentationPageDto> {
         const response = await this.getPageRaw(requestParameters, initOverrides);
@@ -297,8 +297,8 @@ export class PublicDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * search_in=documentation ( ) Senler . search_in=api HTTP-, , . locale, scope, app audience . app ID .
-     * API Senler
+     * search_in=documentation (по умолчанию) ищет инструкции Senler и приложений. search_in=api ищет только справочник публичных HTTP-методов, параметров и схем, без поиска статей. locale, scope, app и audience применяются только к документации. Точный app ID разрешает поиск по документации непубличного приложения.
+     * Поиск инструкций или справочника API Senler
      */
     async publicDocumentationGetSearchRaw(requestParameters: PublicDocumentationGetSearchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PublicDocumentationSearchResponseDto>> {
         if (requestParameters['query'] == null) {
@@ -355,8 +355,8 @@ export class PublicDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * search_in=documentation ( ) Senler . search_in=api HTTP-, , . locale, scope, app audience . app ID .
-     * API Senler
+     * search_in=documentation (по умолчанию) ищет инструкции Senler и приложений. search_in=api ищет только справочник публичных HTTP-методов, параметров и схем, без поиска статей. locale, scope, app и audience применяются только к документации. Точный app ID разрешает поиск по документации непубличного приложения.
+     * Поиск инструкций или справочника API Senler
      */
     async publicDocumentationGetSearch(requestParameters: PublicDocumentationGetSearchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PublicDocumentationSearchResponseDto> {
         const response = await this.publicDocumentationGetSearchRaw(requestParameters, initOverrides);

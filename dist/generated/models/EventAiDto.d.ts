@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,163 +11,163 @@
  */
 import type { ProviderPricingSnapshotDto } from './ProviderPricingSnapshotDto';
 /**
- * EventAiDto.
+ * Поле EventAiDto.
  * @export
  * @interface EventAiDto
  */
 export interface EventAiDto {
     /**
-     * ,
+     * Сохранённые ставки и время, использованные для расчётной себестоимости
      * @type {ProviderPricingSnapshotDto}
      * @memberof EventAiDto
      */
     providerPricingSnapshot?: ProviderPricingSnapshotDto;
     /**
-     * ID
+     * ID генерации для сверки фактической себестоимости
      * @type {string}
      * @memberof EventAiDto
      */
     providerGenerationId?: string;
     /**
-     *
+     * Неизменяемая версия клиентского тарифа для этого вызова
      * @type {string}
      * @memberof EventAiDto
      */
     billingTariffVersion?: string;
     /**
-     * upstream-
+     * Фактический upstream-провайдер запроса
      * @type {string}
      * @memberof EventAiDto
      */
     upstreamProviderName?: string;
     /**
-     * ; reported
+     * Источник общей себестоимости; для reported разбивка по токенам распределена пропорционально тарифам
      * @type {string}
      * @memberof EventAiDto
      */
     providerCostStatus?: EventAiDtoProviderCostStatusEnum;
     /**
-     * /
+     * Причина пропуска ответа/обработки
      * @type {string}
      * @memberof EventAiDto
      */
     skipReason?: string;
     /**
-     *
+     * Нужно ли пропустить ответ
      * @type {boolean}
      * @memberof EventAiDto
      */
     skipResponse?: boolean;
     /**
-     *
+     * Нужно ли пропустить метрики
      * @type {boolean}
      * @memberof EventAiDto
      */
     skipMetrics?: boolean;
     /**
-     *
+     * Событие содержит подсказку текста ответа для оператора
      * @type {boolean}
      * @memberof EventAiDto
      */
     operatorReplySuggestion?: boolean;
     /**
-     *
+     * Время генерации в миллисекундах
      * @type {number}
      * @memberof EventAiDto
      */
     generationTimeMs?: number;
     /**
-     * ID AI-, ,
+     * Стабильный ID полного цикла AI-ответа, объединяющий генерацию, инструменты и метрики
      * @type {string}
      * @memberof EventAiDto
      */
     responseId?: string;
     /**
-     * ID AI request-,
+     * ID AI request-а, породившего событие
      * @type {string}
      * @memberof EventAiDto
      */
     requestId?: string;
     /**
-     * ID streaming- AI
+     * Стабильный ID streaming-сессии AI ответа
      * @type {string}
      * @memberof EventAiDto
      */
     streamId?: string;
     /**
-     * ID
+     * ID модели конкретного вызова провайдера
      * @type {string}
      * @memberof EventAiDto
      */
     modelId?: string;
     /**
-     * ID
+     * ID провайдера конкретного вызова
      * @type {string}
      * @memberof EventAiDto
      */
     providerId?: string;
     /**
-     * ID
+     * ID использованной привязки модели к провайдеру
      * @type {string}
      * @memberof EventAiDto
      */
     providerBindingId?: string;
     /**
-     *
+     * Источник ключа провайдера
      * @type {string}
      * @memberof EventAiDto
      */
     credentialSource?: EventAiDtoCredentialSourceEnum;
     /**
-     * ID ,
+     * ID ответа, возвращённый провайдером
      * @type {string}
      * @memberof EventAiDto
      */
     providerResponseId?: string;
     /**
-     * AI-
+     * Порядковый номер физического вызова внутри AI-цикла
      * @type {number}
      * @memberof EventAiDto
      */
     providerCallIndex?: number;
     /**
-     * AI
+     * Клиентское назначение расхода AI
      * @type {string}
      * @memberof EventAiDto
      */
     usagePurpose?: EventAiDtoUsagePurposeEnum;
     /**
-     * AI-
+     * Статус полного цикла AI-ответа
      * @type {string}
      * @memberof EventAiDto
      */
     responseStatus?: EventAiDtoResponseStatusEnum;
     /**
-     * AI-
+     * Безопасная текущая фаза AI-ответа
      * @type {string}
      * @memberof EventAiDto
      */
     activityPhase?: EventAiDtoActivityPhaseEnum;
     /**
-     * AI-
+     * Время запуска AI-ответа
      * @type {Date}
      * @memberof EventAiDto
      */
     responseStartedAt?: Date;
     /**
-     *
+     * Время последнего изменения фазы
      * @type {Date}
      * @memberof EventAiDto
      */
     activityUpdatedAt?: Date;
     /**
-     * AI-
+     * Время терминального события AI-ответа
      * @type {Date}
      * @memberof EventAiDto
      */
     responseTerminalAt?: Date;
     /**
-     * ID AI-
+     * ID терминального события AI-ответа
      * @type {string}
      * @memberof EventAiDto
      */

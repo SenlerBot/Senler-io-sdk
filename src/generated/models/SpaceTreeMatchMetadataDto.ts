@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,37 +22,37 @@ import {
 } from './SpaceTreeMatchHighlightDto';
 
 /**
- * SpaceTreeMatchMetadataDto.
+ * Поле SpaceTreeMatchMetadataDto.
  * @export
  * @interface SpaceTreeMatchMetadataDto
  */
 export interface SpaceTreeMatchMetadataDto {
     /**
-     * q tree-
+     * Текущий узел напрямую совпал с q или напрямую удовлетворил tree-фильтрам
      * @type {boolean}
      * @memberof SpaceTreeMatchMetadataDto
      */
     isMatch: boolean;
     /**
-     * , q tree-
+     * У текущего узла есть потомки, которые напрямую совпали с q или tree-фильтрами
      * @type {boolean}
      * @memberof SpaceTreeMatchMetadataDto
      */
     hasMatchingDescendants: boolean;
     /**
-     *
+     * Причина прямого совпадения текущего узла
      * @type {string}
      * @memberof SpaceTreeMatchMetadataDto
      */
     matchedBy?: SpaceTreeMatchMetadataDtoMatchedByEnum;
     /**
-     *
+     * Релевантность совпадения
      * @type {number}
      * @memberof SpaceTreeMatchMetadataDto
      */
     score?: number;
     /**
-     * . q.
+     * Подсвеченные совпадения для напрямую найденного узла. Возвращаются только при q.
      * @type {Array<SpaceTreeMatchHighlightDto>}
      * @memberof SpaceTreeMatchMetadataDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,25 +11,25 @@
  */
 import type { LandingCoverBlockPayloadDto } from './LandingCoverBlockPayloadDto';
 /**
- * UpdateCoverLandingBlockDto.
+ * Поле UpdateCoverLandingBlockDto.
  * @export
  * @interface UpdateCoverLandingBlockDto
  */
 export interface UpdateCoverLandingBlockDto {
     /**
-     * revision . 409 .
+     * Текущая revision блока из последнего чтения или ответа записи. При конфликте 409 перечитайте блок перед повтором.
      * @type {number}
      * @memberof UpdateCoverLandingBlockDto
      */
     expectedRevision: number;
     /**
-     *
+     * Показывать блок на странице
      * @type {boolean}
      * @memberof UpdateCoverLandingBlockDto
      */
     isVisible: boolean;
     /**
-     * .
+     * Содержимое блока обложки.
      * @type {LandingCoverBlockPayloadDto}
      * @memberof UpdateCoverLandingBlockDto
      */

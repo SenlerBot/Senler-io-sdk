@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,55 +11,55 @@
  */
 import type { TypingSenderDto } from './TypingSenderDto';
 /**
- * AiResponseActivityDto.
+ * Поле AiResponseActivityDto.
  * @export
  * @interface AiResponseActivityDto
  */
 export interface AiResponseActivityDto {
     /**
-     * ID AI-
+     * Стабильный ID полного цикла AI-ответа
      * @type {string}
      * @memberof AiResponseActivityDto
      */
     responseId: string;
     /**
-     * ,
+     * Агент, который готовит ответ
      * @type {TypingSenderDto}
      * @memberof AiResponseActivityDto
      */
     sender: TypingSenderDto;
     /**
-     * AI-
+     * Безопасная текущая фаза AI-ответа
      * @type {string}
      * @memberof AiResponseActivityDto
      */
     phase: AiResponseActivityDtoPhaseEnum;
     /**
-     * AI-
+     * Время запуска AI-ответа
      * @type {Date}
      * @memberof AiResponseActivityDto
      */
     startedAt: Date;
     /**
-     *
+     * Время последнего изменения фазы
      * @type {Date}
      * @memberof AiResponseActivityDto
      */
     updatedAt: Date;
     /**
-     * streaming chunks
+     * Будет ли итоговый текст приходить streaming chunks
      * @type {boolean}
      * @memberof AiResponseActivityDto
      */
     streaming?: boolean;
     /**
-     *
+     * Ключ готовой подписи разрешённого встроенного действия
      * @type {string}
      * @memberof AiResponseActivityDto
      */
     detailKey?: AiResponseActivityDtoDetailKeyEnum;
     /**
-     * MCP-
+     * Короткая публичная подпись текущего MCP-вызова
      * @type {string}
      * @memberof AiResponseActivityDto
      */

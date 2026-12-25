@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,43 +10,43 @@
  * Do not edit the class manually.
  */
 /**
- * SupportScheduleCandidateDto.
+ * Поле SupportScheduleCandidateDto.
  * @export
  * @interface SupportScheduleCandidateDto
  */
 export interface SupportScheduleCandidateDto {
     /**
-     * ID
+     * ID участника проекта
      * @type {string}
      * @memberof SupportScheduleCandidateDto
      */
     projectMemberId: string;
     /**
-     * ID
+     * ID пользователя
      * @type {string}
      * @memberof SupportScheduleCandidateDto
      */
     userId: string;
     /**
-     *
+     * Имя участника
      * @type {string}
      * @memberof SupportScheduleCandidateDto
      */
     firstName: string | null;
     /**
-     *
+     * Фамилия участника
      * @type {string}
      * @memberof SupportScheduleCandidateDto
      */
     lastName: string | null;
     /**
-     * Email
+     * Email участника
      * @type {string}
      * @memberof SupportScheduleCandidateDto
      */
     email: string | null;
     /**
-     *
+     * Аватар участника
      * @type {string}
      * @memberof SupportScheduleCandidateDto
      */

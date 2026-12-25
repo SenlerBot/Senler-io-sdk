@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,85 +12,85 @@
 import type { AppActionResponseFieldDto } from './AppActionResponseFieldDto';
 import type { AppActionResultMetadataDto } from './AppActionResultMetadataDto';
 /**
- * AppActionMethodResponseDto.
+ * Поле AppActionMethodResponseDto.
  * @export
  * @interface AppActionMethodResponseDto
  */
 export interface AppActionMethodResponseDto {
     /**
-     * namespaced-
+     * Точное namespaced-имя метода
      * @type {string}
      * @memberof AppActionMethodResponseDto
      */
     name: string;
     /**
-     *
+     * Описание действия для агента
      * @type {string}
      * @memberof AppActionMethodResponseDto
      */
     description: string;
     /**
-     * HTTP-
+     * HTTP-метод серверной части приложения
      * @type {string}
      * @memberof AppActionMethodResponseDto
      */
     method: string;
     /**
-     *
+     * Путь действия без адреса сервера приложения
      * @type {string}
      * @memberof AppActionMethodResponseDto
      */
     path: string;
     /**
-     *
+     * Контекст применения действия
      * @type {string}
      * @memberof AppActionMethodResponseDto
      */
     context: AppActionMethodResponseDtoContextEnum;
     /**
-     *
+     * Действие не изменяет состояние
      * @type {boolean}
      * @memberof AppActionMethodResponseDto
      */
     readOnly?: boolean;
     /**
-     *
+     * Действие может необратимо изменить состояние
      * @type {boolean}
      * @memberof AppActionMethodResponseDto
      */
     destructive?: boolean;
     /**
-     *
+     * Повторный вызов с теми же параметрами безопасен
      * @type {boolean}
      * @memberof AppActionMethodResponseDto
      */
     idempotent?: boolean;
     /**
-     * null
+     * Семантика нормализованного результата или null для обычного действия
      * @type {AppActionResultMetadataDto}
      * @memberof AppActionMethodResponseDto
      */
     result: AppActionResultMetadataDto | null;
     /**
-     * JSON Schema MCP-
+     * JSON Schema параметров точного MCP-инструмента
      * @type {object}
      * @memberof AppActionMethodResponseDto
      */
     inputSchema: object;
     /**
-     * JSON Schema null,
+     * Разрешённая JSON Schema успешного ответа или null, если схема не объявлена
      * @type {object}
      * @memberof AppActionMethodResponseDto
      */
     responseSchema: object | null;
     /**
-     *
+     * Компактный список полей успешного ответа для агента
      * @type {Array<AppActionResponseFieldDto>}
      * @memberof AppActionMethodResponseDto
      */
     responseFields: Array<AppActionResponseFieldDto>;
     /**
-     *
+     * Компактный список полей был ограничен по размеру
      * @type {boolean}
      * @memberof AppActionMethodResponseDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,31 +10,31 @@
  * Do not edit the class manually.
  */
 /**
- * KnowledgeTableRangeResponseDto.
+ * Поле KnowledgeTableRangeResponseDto.
  * @export
  * @interface KnowledgeTableRangeResponseDto
  */
 export interface KnowledgeTableRangeResponseDto {
     /**
-     * table id.
+     * Поле table id.
      * @type {string}
      * @memberof KnowledgeTableRangeResponseDto
      */
     tableId: string;
     /**
-     * sheet id.
+     * Поле sheet id.
      * @type {string}
      * @memberof KnowledgeTableRangeResponseDto
      */
     sheetId: string;
     /**
-     * range.
+     * Поле range.
      * @type {string}
      * @memberof KnowledgeTableRangeResponseDto
      */
     range: string;
     /**
-     * values.
+     * Список значений поля values.
      * @type {Array<Array<any>>}
      * @memberof KnowledgeTableRangeResponseDto
      */

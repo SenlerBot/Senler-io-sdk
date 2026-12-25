@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -43,31 +43,31 @@ import {
 } from './SelectedGlobalVariableBindingDto';
 
 /**
- * UpdateAgentVariableBindingsDto.
+ * Поле UpdateAgentVariableBindingsDto.
  * @export
  * @interface UpdateAgentVariableBindingsDto
  */
 export interface UpdateAgentVariableBindingsDto {
     /**
-     * all global bindings.
+     * Список значений поля all global bindings.
      * @type {Array<AllGlobalVariableBindingDto>}
      * @memberof UpdateAgentVariableBindingsDto
      */
     allGlobalBindings?: Array<AllGlobalVariableBindingDto>;
     /**
-     * all custom bindings.
+     * Список значений поля all custom bindings.
      * @type {Array<AllCustomVariableBindingDto>}
      * @memberof UpdateAgentVariableBindingsDto
      */
     allCustomBindings?: Array<AllCustomVariableBindingDto>;
     /**
-     * selected global bindings.
+     * Список значений поля selected global bindings.
      * @type {Array<SelectedGlobalVariableBindingDto>}
      * @memberof UpdateAgentVariableBindingsDto
      */
     selectedGlobalBindings?: Array<SelectedGlobalVariableBindingDto>;
     /**
-     * selected custom bindings.
+     * Список значений поля selected custom bindings.
      * @type {Array<SelectedCustomVariableBindingDto>}
      * @memberof UpdateAgentVariableBindingsDto
      */

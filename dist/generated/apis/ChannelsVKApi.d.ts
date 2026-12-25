@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -38,53 +38,53 @@ export interface TokensVkWebhookRequest {
  */
 export declare class ChannelsVKApi extends runtime.BaseAPI {
     /**
-     * VK token VK . Token , channel.external_id.
-     * VK
+     * Привязывает или ротирует VK token для уже подключенного VK канала. Token должен относиться к той же группе, которая уже зафиксирована в channel.external_id.
+     * Привязать VK токен к каналу
      */
     tokensVkBindRaw(requestParameters: TokensVkBindRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ChannelTokenResponseDto>>;
     /**
-     * VK token VK . Token , channel.external_id.
-     * VK
+     * Привязывает или ротирует VK token для уже подключенного VK канала. Token должен относиться к той же группе, которая уже зафиксирована в channel.external_id.
+     * Привязать VK токен к каналу
      */
     tokensVkBind(requestParameters: TokensVkBindRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ChannelTokenResponseDto>;
     /**
-     * VK API .
-     * VK
+     * Проверяет текущий статус входящих уведомлений через VK API и обновляет канал.
+     * Проверить статус входящих уведомлений VK
      */
     tokensVkCheckWebhookStatusRaw(requestParameters: TokensVkCheckWebhookStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CheckWebhookStatusResultDto>>;
     /**
-     * VK API .
-     * VK
+     * Проверяет текущий статус входящих уведомлений через VK API и обновляет канал.
+     * Проверить статус входящих уведомлений VK
      */
     tokensVkCheckWebhookStatus(requestParameters: TokensVkCheckWebhookStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CheckWebhookStatusResultDto>;
     /**
-     * VK S3
-     * VK
+     * Скачивает аватарку группы из VK и загружает её в S3
+     * Обновить аватарку VK группы
      */
     tokensVkRefreshAvatarRaw(requestParameters: TokensVkRefreshAvatarRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ChannelTokenResponseDto>>;
     /**
-     * VK S3
-     * VK
+     * Скачивает аватарку группы из VK и загружает её в S3
+     * Обновить аватарку VK группы
      */
     tokensVkRefreshAvatar(requestParameters: TokensVkRefreshAvatarRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ChannelTokenResponseDto>;
     /**
-     * VK API
-     * VK
+     * Проверяет токен ВКонтакте через VK API
+     * Проверить валидность VK токена
      */
     tokensVkValidateRaw(requestParameters: TokensVkValidateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ValidateVKTokenResultDto>>;
     /**
-     * VK API
-     * VK
+     * Проверяет токен ВКонтакте через VK API
+     * Проверить валидность VK токена
      */
     tokensVkValidate(requestParameters: TokensVkValidateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ValidateVKTokenResultDto>;
     /**
-     * .
-     * VK
+     * Включает или отключает входящие уведомления ВКонтакте для канала.
+     * Настроить входящие уведомления VK
      */
     tokensVkWebhookRaw(requestParameters: TokensVkWebhookRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SetupWebhookResultDto>>;
     /**
-     * .
-     * VK
+     * Включает или отключает входящие уведомления ВКонтакте для канала.
+     * Настроить входящие уведомления VK
      */
     tokensVkWebhook(requestParameters: TokensVkWebhookRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SetupWebhookResultDto>;
 }

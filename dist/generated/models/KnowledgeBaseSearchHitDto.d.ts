@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,73 +10,73 @@
  * Do not edit the class manually.
  */
 /**
- * KnowledgeBaseSearchHitDto.
+ * Поле KnowledgeBaseSearchHitDto.
  * @export
  * @interface KnowledgeBaseSearchHitDto
  */
 export interface KnowledgeBaseSearchHitDto {
     /**
-     *
+     * Тип ресурса
      * @type {string}
      * @memberof KnowledgeBaseSearchHitDto
      */
     type: KnowledgeBaseSearchHitDtoTypeEnum;
     /**
-     * UUID
+     * UUID ресурса
      * @type {string}
      * @memberof KnowledgeBaseSearchHitDto
      */
     id: string;
     /**
-     *
+     * Название ресурса
      * @type {string}
      * @memberof KnowledgeBaseSearchHitDto
      */
     title: string;
     /**
-     *
+     * Активен ли ресурс
      * @type {boolean}
      * @memberof KnowledgeBaseSearchHitDto
      */
     isActive: boolean;
     /**
-     *
+     * Дата и время последнего обновления
      * @type {Date}
      * @memberof KnowledgeBaseSearchHitDto
      */
     updatedAt: Date;
     /**
-     *
+     * Фрагмент найденного текста с подсветкой
      * @type {string}
      * @memberof KnowledgeBaseSearchHitDto
      */
     snippet?: string | null;
     /**
-     *
+     * Оценка релевантности поиска
      * @type {number}
      * @memberof KnowledgeBaseSearchHitDto
      */
     score?: number | null;
     /**
-     * ,
+     * Поля, по которым найдено совпадение
      * @type {Array<string>}
      * @memberof KnowledgeBaseSearchHitDto
      */
     matchedFields?: Array<string>;
     /**
-     * ID -
+     * ID приложения-владельца
      * @type {string}
      * @memberof KnowledgeBaseSearchHitDto
      */
     appId?: string | null;
     /**
-     *
+     * Язык документации приложения
      * @type {string}
      * @memberof KnowledgeBaseSearchHitDto
      */
     documentationLocale?: string | null;
     /**
-     * UUID
+     * UUID логической страницы документации
      * @type {string}
      * @memberof KnowledgeBaseSearchHitDto
      */

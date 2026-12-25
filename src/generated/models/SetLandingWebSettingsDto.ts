@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -13,26 +13,26 @@
  */
 
 import { mapValues } from '../runtime';
-import type { LandingWebSettingsResponseDtoTarget } from './LandingWebSettingsResponseDtoTarget';
+import type { SetLandingWebSettingsDtoTarget } from './SetLandingWebSettingsDtoTarget';
 import {
-    LandingWebSettingsResponseDtoTargetFromJSON,
-    LandingWebSettingsResponseDtoTargetFromJSONTyped,
-    LandingWebSettingsResponseDtoTargetToJSON,
-    LandingWebSettingsResponseDtoTargetToJSONTyped,
-} from './LandingWebSettingsResponseDtoTarget';
+    SetLandingWebSettingsDtoTargetFromJSON,
+    SetLandingWebSettingsDtoTargetFromJSONTyped,
+    SetLandingWebSettingsDtoTargetToJSON,
+    SetLandingWebSettingsDtoTargetToJSONTyped,
+} from './SetLandingWebSettingsDtoTarget';
 
 /**
- * SetLandingWebSettingsDto.
+ * Поле SetLandingWebSettingsDto.
  * @export
  * @interface SetLandingWebSettingsDto
  */
 export interface SetLandingWebSettingsDto {
     /**
      *
-     * @type {LandingWebSettingsResponseDtoTarget}
+     * @type {SetLandingWebSettingsDtoTarget}
      * @memberof SetLandingWebSettingsDto
      */
-    target: LandingWebSettingsResponseDtoTarget;
+    target: SetLandingWebSettingsDtoTarget;
 }
 
 /**
@@ -53,7 +53,7 @@ export function SetLandingWebSettingsDtoFromJSONTyped(json: any, ignoreDiscrimin
     }
     return {
 
-        'target': LandingWebSettingsResponseDtoTargetFromJSON(json['target']),
+        'target': SetLandingWebSettingsDtoTargetFromJSON(json['target']),
     };
 }
 
@@ -68,6 +68,6 @@ export function SetLandingWebSettingsDtoToJSONTyped(value?: SetLandingWebSetting
 
     return {
 
-        'target': LandingWebSettingsResponseDtoTargetToJSON(value['target']),
+        'target': SetLandingWebSettingsDtoTargetToJSON(value['target']),
     };
 }

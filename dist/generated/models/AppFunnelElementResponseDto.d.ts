@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,55 +12,55 @@
 import type { AppFunnelMetricDto } from './AppFunnelMetricDto';
 import type { AppAgentEventLocalizedNameDto } from './AppAgentEventLocalizedNameDto';
 /**
- * AppFunnelElementResponseDto.
+ * Поле AppFunnelElementResponseDto.
  * @export
  * @interface AppFunnelElementResponseDto
  */
 export interface AppFunnelElementResponseDto {
     /**
-     *
+     * Технический ключ элемента
      * @type {string}
      * @memberof AppFunnelElementResponseDto
      */
     key: string;
     /**
-     *
+     * Название элемента
      * @type {AppAgentEventLocalizedNameDto}
      * @memberof AppFunnelElementResponseDto
      */
     title: AppAgentEventLocalizedNameDto;
     /**
-     * Read-only funnel funnel_report
+     * Read-only метод приложения с контекстом funnel и результатом funnel_report
      * @type {string}
      * @memberof AppFunnelElementResponseDto
      */
     reportMethod: string;
     /**
-     *
+     * Открывать встроенную форму приложения при подключении
      * @type {boolean}
      * @memberof AppFunnelElementResponseDto
      */
     configurable: boolean;
     /**
-     *
+     * Разрешить несколько подключений в одной воронке
      * @type {boolean}
      * @memberof AppFunnelElementResponseDto
      */
     allowMultiple: boolean;
     /**
-     *
+     * Показатели элемента
      * @type {Array<AppFunnelMetricDto>}
      * @memberof AppFunnelElementResponseDto
      */
     metrics: Array<AppFunnelMetricDto>;
     /**
-     *
+     * Ревизия определения элемента
      * @type {number}
      * @memberof AppFunnelElementResponseDto
      */
     revision: number;
     /**
-     * ID
+     * Стабильный ID элемента
      * @type {string}
      * @memberof AppFunnelElementResponseDto
      */

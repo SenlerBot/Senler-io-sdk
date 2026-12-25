@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,85 +11,85 @@
  */
 import type { EmailChannelFilterDto } from './EmailChannelFilterDto';
 /**
- * UpdateEmailChannelDto.
+ * Поле UpdateEmailChannelDto.
  * @export
  * @interface UpdateEmailChannelDto
  */
 export interface UpdateEmailChannelDto {
     /**
-     * aibot. email , display name.
+     * Читаемое имя канала внутри aibot. Для email редактируется вручную, потому что платформа не отдает отдельное display name.
      * @type {string}
      * @memberof UpdateEmailChannelDto
      */
     name?: string;
     /**
-     * Email-
+     * Email-адрес канала
      * @type {string}
      * @memberof UpdateEmailChannelDto
      */
     emailAddress?: string;
     /**
-     * . , . 360 ; IMAP/SMTP .
+     * Логин почтового аккаунта. Если не указан, текущий логин сохраняется. Для общих ящиков Яндекс 360 укажите обычный логин аккаунта с доступом; технический IMAP/SMTP логин будет сформирован автоматически.
      * @type {string}
      * @memberof UpdateEmailChannelDto
      */
     login?: string;
     /**
-     *
+     * Пароль или пароль приложения
      * @type {string}
      * @memberof UpdateEmailChannelDto
      */
     password?: string;
     /**
-     * ID (yandex, gmail, mailru, outlook). , IMAP/SMTP
+     * ID провайдера (yandex, gmail, mailru, outlook). Если указан, IMAP/SMTP настройки заполняются автоматически
      * @type {string}
      * @memberof UpdateEmailChannelDto
      */
     provider?: string;
     /**
-     * IMAP-
+     * IMAP-сервер
      * @type {string}
      * @memberof UpdateEmailChannelDto
      */
     imapHost?: string;
     /**
-     * IMAP-
+     * IMAP-порт
      * @type {number}
      * @memberof UpdateEmailChannelDto
      */
     imapPort?: number;
     /**
-     * SMTP-
+     * SMTP-сервер
      * @type {string}
      * @memberof UpdateEmailChannelDto
      */
     smtpHost?: string;
     /**
-     * SMTP-
+     * SMTP-порт
      * @type {number}
      * @memberof UpdateEmailChannelDto
      */
     smtpPort?: number;
     /**
-     * TLS
+     * Использовать TLS
      * @type {boolean}
      * @memberof UpdateEmailChannelDto
      */
     tls?: boolean;
     /**
-     * . null Email-
+     * Кастомный адрес отправителя. Если null — отправляется от Email-адреса канала
      * @type {string}
      * @memberof UpdateEmailChannelDto
      */
     sendFrom?: string | null;
     /**
-     * .
+     * Фильтры входящих писем. Пустой массив означает принимать все письма
      * @type {Array<EmailChannelFilterDto>}
      * @memberof UpdateEmailChannelDto
      */
     filters?: Array<EmailChannelFilterDto>;
     /**
-     * URL
+     * URL аватара канала
      * @type {string}
      * @memberof UpdateEmailChannelDto
      */

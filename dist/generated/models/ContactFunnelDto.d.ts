@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,61 +11,61 @@
  */
 import type { ContactSubscriptionUtmDto } from './ContactSubscriptionUtmDto';
 /**
- * ContactFunnelDto.
+ * Поле ContactFunnelDto.
  * @export
  * @interface ContactFunnelDto
  */
 export interface ContactFunnelDto {
     /**
-     *
+     * Маркеры текущего этапа воронки
      * @type {Array<string>}
      * @memberof ContactFunnelDto
      */
     markerIds?: Array<string>;
     /**
-     * ID
+     * ID воронки
      * @type {string}
      * @memberof ContactFunnelDto
      */
     funnelId: string;
     /**
-     * ID
+     * ID текущего этапа
      * @type {string}
      * @memberof ContactFunnelDto
      */
     stageId: string;
     /**
-     * ID
+     * ID текущего участия в воронке
      * @type {string}
      * @memberof ContactFunnelDto
      */
     participationId: string;
     /**
-     *
+     * Дата входа в воронку
      * @type {Date}
      * @memberof ContactFunnelDto
      */
     enteredAt: Date;
     /**
-     *
+     * Дата входа в этап
      * @type {Date}
      * @memberof ContactFunnelDto
      */
     stageEnteredAt: Date;
     /**
-     * UTM
+     * UTM на момент входа
      * @type {ContactSubscriptionUtmDto}
      * @memberof ContactFunnelDto
      */
     entryUtm: ContactSubscriptionUtmDto;
     /**
-     *
+     * Версия текущего участия
      * @type {number}
      * @memberof ContactFunnelDto
      */
     revision: number;
     /**
-     * ID
+     * ID последнего перехода
      * @type {string}
      * @memberof ContactFunnelDto
      */

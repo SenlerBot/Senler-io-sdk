@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,37 +14,37 @@
 
 import { mapValues } from '../runtime';
 /**
- * CheckWebhookStatusResultDto.
+ * Поле CheckWebhookStatusResultDto.
  * @export
  * @interface CheckWebhookStatusResultDto
  */
 export interface CheckWebhookStatusResultDto {
     /**
-     *
+     * Статус вебхука
      * @type {string}
      * @memberof CheckWebhookStatusResultDto
      */
     webhookStatus: CheckWebhookStatusResultDtoWebhookStatusEnum;
     /**
-     *
+     * Включен ли вебхук
      * @type {boolean}
      * @memberof CheckWebhookStatusResultDto
      */
     webhookEnabled: boolean;
     /**
-     *
+     * Ошибка вебхука
      * @type {string}
      * @memberof CheckWebhookStatusResultDto
      */
     webhookError?: string;
     /**
-     *
+     * Предупреждение вебхука
      * @type {string}
      * @memberof CheckWebhookStatusResultDto
      */
     webhookWarning?: string;
     /**
-     *
+     * Время последней фактической проверки вебхука
      * @type {string}
      * @memberof CheckWebhookStatusResultDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,115 +14,115 @@
 
 import { mapValues } from '../runtime';
 /**
- * BookingSeriesInputDto.
+ * Поле BookingSeriesInputDto.
  * @export
  * @interface BookingSeriesInputDto
  */
 export interface BookingSeriesInputDto {
     /**
-     * ID ;
+     * ID существующей сущности; отсутствует при создании
      * @type {string}
      * @memberof BookingSeriesInputDto
      */
     id?: string;
     /**
-     * ;
+     * Версия прочитанной сущности; обязательна при изменении
      * @type {number}
      * @memberof BookingSeriesInputDto
      */
     expectedRevision?: number;
     /**
-     * . ;
+     * Длительность занятия в минутах. При создании по умолчанию берётся из услуги; при изменении сохраняется текущее значение
      * @type {number}
      * @memberof BookingSeriesInputDto
      */
     durationMinutes?: number;
     /**
-     * .
+     * Цена места для новых записей в минимальных единицах валюты. Уже записанные клиенты сохраняют свою цену
      * @type {number}
      * @memberof BookingSeriesInputDto
      */
     priceMinor?: number;
     /**
-     * ID
+     * ID услуги
      * @type {string}
      * @memberof BookingSeriesInputDto
      */
     serviceId: string;
     /**
-     *
+     * Название занятий
      * @type {string}
      * @memberof BookingSeriesInputDto
      */
     title: string;
     /**
-     * ID
+     * ID специалиста
      * @type {string}
      * @memberof BookingSeriesInputDto
      */
     specialistId: string | null;
     /**
-     * ID
+     * ID ресурса
      * @type {string}
      * @memberof BookingSeriesInputDto
      */
     resourceId: string | null;
     /**
-     *
+     * Первая локальная дата
      * @type {string}
      * @memberof BookingSeriesInputDto
      */
     startsOn: string;
     /**
-     * ; null
+     * Последняя локальная дата; null означает продолжение на горизонт записи
      * @type {string}
      * @memberof BookingSeriesInputDto
      */
     endsOn: string | null;
     /**
-     *
+     * Локальное время начала
      * @type {string}
      * @memberof BookingSeriesInputDto
      */
     localStartTime: string;
     /**
-     * 1..7
+     * Дни недели 1..7
      * @type {Array<number>}
      * @memberof BookingSeriesInputDto
      */
     weekdays: Array<number>;
     /**
-     *
+     * Интервал повторения в неделях
      * @type {number}
      * @memberof BookingSeriesInputDto
      */
     intervalWeeks?: number;
     /**
-     *
+     * Вместимость каждого занятия
      * @type {number}
      * @memberof BookingSeriesInputDto
      */
     capacity: number;
     /**
-     * -
+     * Онлайн-запись для занятий этой серии
      * @type {boolean}
      * @memberof BookingSeriesInputDto
      */
     onlineEnabled: boolean;
     /**
-     *
+     * Лист ожидания для занятий этой серии
      * @type {boolean}
      * @memberof BookingSeriesInputDto
      */
     waitlistEnabled: boolean;
     /**
-     *
+     * Автоматически записывать согласившихся клиентов из листа ожидания
      * @type {boolean}
      * @memberof BookingSeriesInputDto
      */
     waitlistAutoPromote?: boolean;
     /**
-     *
+     * Серия активна
      * @type {boolean}
      * @memberof BookingSeriesInputDto
      */

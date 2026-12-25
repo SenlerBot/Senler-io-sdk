@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,37 +10,37 @@
  * Do not edit the class manually.
  */
 /**
- * ContactArrayCountDto.
+ * Поле ContactArrayCountDto.
  * @export
  * @interface ContactArrayCountDto
  */
 export interface ContactArrayCountDto {
     /**
-     * ID
+     * ID проекта
      * @type {string}
      * @memberof ContactArrayCountDto
      */
     projectId: string;
     /**
-     *
+     * Имя переменной
      * @type {string}
      * @memberof ContactArrayCountDto
      */
     name: string;
     /**
-     * ID
+     * ID владельца значения в проекте
      * @type {string}
      * @memberof ContactArrayCountDto
      */
     contactId: string;
     /**
-     * applied.
+     * Поле applied.
      * @type {boolean}
      * @memberof ContactArrayCountDto
      */
     applied: boolean;
     /**
-     * length.
+     * Поле length.
      * @type {number}
      * @memberof ContactArrayCountDto
      */

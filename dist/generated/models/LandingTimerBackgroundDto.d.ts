@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,19 +10,19 @@
  * Do not edit the class manually.
  */
 /**
- * LandingTimerBackgroundDto.
+ * Поле LandingTimerBackgroundDto.
  * @export
  * @interface LandingTimerBackgroundDto
  */
 export interface LandingTimerBackgroundDto {
     /**
-     * URL . URL attachment_id LandingsController_importAssetFromUrl; AgentLandingController_importAssetFromUrl. . PNG, JPEG WebP getAssetUploadUrl, PUT uploadUrl confirmAssetUpload . url ; URL .
+     * Публичный URL подтверждённого изображения лендинга. Для исходного URL или attachment_id вызовите LandingsController_importAssetFromUrl; для лендинга агента — AgentLandingController_importAssetFromUrl. Эти методы сами скачивают и подтверждают файл. Для прямой загрузки локального PNG, JPEG или WebP используйте getAssetUploadUrl, PUT по uploadUrl и confirmAssetUpload соответствующего контроллера. В поле изображения передавайте url из ответа импорта или подтверждения; исходный сторонний URL нужно сначала импортировать.
      * @type {string}
      * @memberof LandingTimerBackgroundDto
      */
     url?: string;
     /**
-     * overlay opacity.
+     * Поле overlay opacity.
      * @type {number}
      * @memberof LandingTimerBackgroundDto
      */

@@ -3,7 +3,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -54,8 +54,8 @@ const index_1 = require("../models/index");
  */
 class OAuthApi extends runtime.BaseAPI {
     /**
-     * OAuth- URL .
-     * OAuth-
+     * Сохраняет OAuth-запрос на время входа пользователя в кабинет и возвращает короткий URL для продолжения.
+     * Создать продолжение OAuth-входа
      */
     async createRaw(requestParameters, initOverrides) {
         if (requestParameters['createOAuthLoginContinuationRequestDto'] == null) {
@@ -77,8 +77,8 @@ class OAuthApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.CreateOAuthLoginContinuationResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * OAuth- URL .
-     * OAuth-
+     * Сохраняет OAuth-запрос на время входа пользователя в кабинет и возвращает короткий URL для продолжения.
+     * Создать продолжение OAuth-входа
      */
     async create(requestParameters, initOverrides) {
         const response = await this.createRaw(requestParameters, initOverrides);

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,73 +11,73 @@
  */
 import type { NumberValidationDto } from './NumberValidationDto';
 /**
- * UpdateNumberMetricDto.
+ * Поле UpdateNumberMetricDto.
  * @export
  * @interface UpdateNumberMetricDto
  */
 export interface UpdateNumberMetricDto {
     /**
-     *
+     * Название метрики
      * @type {string}
      * @memberof UpdateNumberMetricDto
      */
     name?: string;
     /**
-     *
+     * Описание метрики
      * @type {string}
      * @memberof UpdateNumberMetricDto
      */
     description?: string;
     /**
-     * (null = )
+     * Типы агентов (null = для всех типов)
      * @type {Array<string>}
      * @memberof UpdateNumberMetricDto
      */
     agentTypes?: Array<string> | null;
     /**
-     * AI ( , )
+     * Инструкция для AI (ЧТО извлечь, без списка значений)
      * @type {string}
      * @memberof UpdateNumberMetricDto
      */
     aiExtractionPrompt?: string;
     /**
-     *
+     * Активна ли метрика
      * @type {boolean}
      * @memberof UpdateNumberMetricDto
      */
     isActive?: boolean;
     /**
-     * severity-. true direction .
+     * Участвует ли в severity-аналитике. Если true — direction обязателен.
      * @type {boolean}
      * @memberof UpdateNumberMetricDto
      */
     isAnalyzable?: boolean;
     /**
-     * : event discussion.
+     * Уровень измерения метрики: event или discussion.
      * @type {string}
      * @memberof UpdateNumberMetricDto
      */
     measurementScope?: UpdateNumberMetricDtoMeasurementScopeEnum;
     /**
-     * . discussion; event null.
+     * Роль метрики темы. Обязательна для discussion; при переключении на event передайте null.
      * @type {string}
      * @memberof UpdateNumberMetricDto
      */
     discussionRole?: UpdateNumberMetricDtoDiscussionRoleEnum | null;
     /**
-     * ( ) . null = .
+     * Норма (целевое значение) для нормативного режима аналитики. null = авторасчёт.
      * @type {number}
      * @memberof UpdateNumberMetricDto
      */
     norm?: number;
     /**
-     * example value.
+     * Поле example value.
      * @type {number}
      * @memberof UpdateNumberMetricDto
      */
     exampleValue?: number | null;
     /**
-     * .
+     * Правила проверки числового значения.
      * @type {NumberValidationDto}
      * @memberof UpdateNumberMetricDto
      */

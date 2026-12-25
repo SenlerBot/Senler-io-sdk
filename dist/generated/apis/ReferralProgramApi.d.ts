@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -20,13 +20,13 @@ export interface ReferralProgramCreateRequest {
  */
 export declare class ReferralProgramApi extends runtime.BaseAPI {
     /**
-     * 24 . .
-     *
+     * Выдаёт квитанцию на 24 часа до регистрации. Персональные данные пригласившего не раскрываются.
+     * Зафиксировать переход по реферальной ссылке
      */
     referralProgramCreateRaw(requestParameters: ReferralProgramCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ReferralVisitResponseDto>>;
     /**
-     * 24 . .
-     *
+     * Выдаёт квитанцию на 24 часа до регистрации. Персональные данные пригласившего не раскрываются.
+     * Зафиксировать переход по реферальной ссылке
      */
     referralProgramCreate(requestParameters: ReferralProgramCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ReferralVisitResponseDto>;
 }

@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -189,8 +190,8 @@ export interface SummariesRecommendationsDraftRequest {
 export class AdvertisingApi extends runtime.BaseAPI {
 
     /**
-     * , .
-     *
+     * Запрашивает импорт доступных кампаний, групп и объявлений из рекламной сети.
+     * Обновить кампании
      */
     async accountsRefreshRaw(requestParameters: AccountsRefreshRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AdAcceptedDto>> {
         if (requestParameters['projectId'] == null) {
@@ -219,24 +220,7 @@ export class AdvertisingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_advertising"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_advertising"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_advertising"]],["oauth2-user",["can_manage_advertising"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/advertising/accounts/{id}/refresh`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -248,8 +232,8 @@ export class AdvertisingApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Запрашивает импорт доступных кампаний, групп и объявлений из рекламной сети.
+     * Обновить кампании
      */
     async accountsRefresh(requestParameters: AccountsRefreshRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdAcceptedDto> {
         const response = await this.accountsRefreshRaw(requestParameters, initOverrides);
@@ -257,8 +241,8 @@ export class AdvertisingApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , total_budget_minor 190 weekly_budget_minor . . end_date=null.
-     *
+     * Проверяет настройки и версию черновика. Для Директа укажи один бюджет, total_budget_minor на 1–90 полных дней или weekly_budget_minor на календарную неделю. При редактировании передавай только изменяемые настройки. Для снятия даты окончания Директа укажи end_date=null.
+     * Сохранить черновик рекламы
      */
     async draftsRaw(requestParameters: DraftsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AdDraftResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -289,24 +273,7 @@ export class AdvertisingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_advertising"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_advertising"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_advertising"]],["oauth2-user",["can_manage_advertising"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/advertising/drafts`,
             method: 'POST',
@@ -319,8 +286,8 @@ export class AdvertisingApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , total_budget_minor 190 weekly_budget_minor . . end_date=null.
-     *
+     * Проверяет настройки и версию черновика. Для Директа укажи один бюджет, total_budget_minor на 1–90 полных дней или weekly_budget_minor на календарную неделю. При редактировании передавай только изменяемые настройки. Для снятия даты окончания Директа укажи end_date=null.
+     * Сохранить черновик рекламы
      */
     async drafts(requestParameters: DraftsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdDraftResponseDto> {
         const response = await this.draftsRaw(requestParameters, initOverrides);
@@ -328,8 +295,8 @@ export class AdvertisingApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . campaigns_access = active. audiences_access = active.
-     *
+     * Возвращает привязанные кабинеты, состояние оплаты и доступы. Для автоматического выбора используй только кабинеты с campaigns_access = active. Для синхронизации аудиторий требуется audiences_access = active.
+     * Кабинеты проекта
      */
     async getAccountsRaw(requestParameters: GetAccountsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AdAccountResponseDto>>> {
         if (requestParameters['projectId'] == null) {
@@ -351,24 +318,7 @@ export class AdvertisingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/advertising/accounts`,
             method: 'GET',
@@ -380,8 +330,8 @@ export class AdvertisingApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . campaigns_access = active. audiences_access = active.
-     *
+     * Возвращает привязанные кабинеты, состояние оплаты и доступы. Для автоматического выбора используй только кабинеты с campaigns_access = active. Для синхронизации аудиторий требуется audiences_access = active.
+     * Кабинеты проекта
      */
     async getAccounts(requestParameters: GetAccountsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AdAccountResponseDto>> {
         const response = await this.getAccountsRaw(requestParameters, initOverrides);
@@ -389,8 +339,8 @@ export class AdvertisingApi extends runtime.BaseAPI {
     }
 
     /**
-     * (search ), , , , , .
-     *
+     * Выбор регионов (search по названию), изображений, пакетов, фидов, целей, счётчиков из кампаний или готовых аудиторий кабинета.
+     * Варианты рекламных настроек
      */
     async getAccountsOptionsRaw(requestParameters: GetAccountsOptionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AdOptionDto>>> {
         if (requestParameters['projectId'] == null) {
@@ -442,24 +392,7 @@ export class AdvertisingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_advertising"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_advertising"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_advertising"]],["oauth2-user",["can_manage_advertising"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/advertising/accounts/{id}/options`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -471,8 +404,8 @@ export class AdvertisingApi extends runtime.BaseAPI {
     }
 
     /**
-     * (search ), , , , , .
-     *
+     * Выбор регионов (search по названию), изображений, пакетов, фидов, целей, счётчиков из кампаний или готовых аудиторий кабинета.
+     * Варианты рекламных настроек
      */
     async getAccountsOptions(requestParameters: GetAccountsOptionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AdOptionDto>> {
         const response = await this.getAccountsOptionsRaw(requestParameters, initOverrides);
@@ -480,8 +413,8 @@ export class AdvertisingApi extends runtime.BaseAPI {
     }
 
     /**
-     * Senler .
-     *
+     * Возвращает связи сегментов Senler со списками рекламных площадок.
+     * Рекламные аудитории
      */
     async getAudiencesRaw(requestParameters: GetAudiencesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AdAudiencePageDto>> {
         if (requestParameters['projectId'] == null) {
@@ -519,24 +452,7 @@ export class AdvertisingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/advertising/audiences`,
             method: 'GET',
@@ -548,8 +464,8 @@ export class AdvertisingApi extends runtime.BaseAPI {
     }
 
     /**
-     * Senler .
-     *
+     * Возвращает связи сегментов Senler со списками рекламных площадок.
+     * Рекламные аудитории
      */
     async getAudiences(requestParameters: GetAudiencesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdAudiencePageDto> {
         const response = await this.getAudiencesRaw(requestParameters, initOverrides);
@@ -557,8 +473,8 @@ export class AdvertisingApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает состояние связи сегмента со списком на площадке.
+     * Открыть рекламную аудиторию
      */
     async getAudiences2Raw(requestParameters: GetAudiences2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AdAudienceResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -587,24 +503,7 @@ export class AdvertisingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/advertising/audiences/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -616,8 +515,8 @@ export class AdvertisingApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает состояние связи сегмента со списком на площадке.
+     * Открыть рекламную аудиторию
      */
     async getAudiences2(requestParameters: GetAudiences2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdAudienceResponseDto> {
         const response = await this.getAudiences2Raw(requestParameters, initOverrides);
@@ -625,8 +524,8 @@ export class AdvertisingApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Показывает рекламные черновики проекта и подтверждённые размещения.
+     * Черновики рекламы
      */
     async getDraftsRaw(requestParameters: GetDraftsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AdDraftPageDto>> {
         if (requestParameters['projectId'] == null) {
@@ -656,24 +555,7 @@ export class AdvertisingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/advertising/drafts`,
             method: 'GET',
@@ -685,8 +567,8 @@ export class AdvertisingApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Показывает рекламные черновики проекта и подтверждённые размещения.
+     * Черновики рекламы
      */
     async getDrafts(requestParameters: GetDraftsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdDraftPageDto> {
         const response = await this.getDraftsRaw(requestParameters, initOverrides);
@@ -694,8 +576,8 @@ export class AdvertisingApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает сохранённую версию настроек по каждому кабинету.
+     * Открыть рекламный черновик
      */
     async getDrafts2Raw(requestParameters: GetDrafts2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AdDraftResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -724,24 +606,7 @@ export class AdvertisingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/advertising/drafts/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -753,8 +618,8 @@ export class AdvertisingApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает сохранённую версию настроек по каждому кабинету.
+     * Открыть рекламный черновик
      */
     async getDrafts2(requestParameters: GetDrafts2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdDraftResponseDto> {
         const response = await this.getDrafts2Raw(requestParameters, initOverrides);
@@ -762,8 +627,8 @@ export class AdvertisingApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Показывает известный результат каждого подтверждённого размещения.
+     * Результат запуска по кабинетам
      */
     async getDraftsResultsRaw(requestParameters: GetDraftsResultsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AdOperationResponseDto>>> {
         if (requestParameters['projectId'] == null) {
@@ -792,24 +657,7 @@ export class AdvertisingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/advertising/drafts/{id}/results`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -821,8 +669,8 @@ export class AdvertisingApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Показывает известный результат каждого подтверждённого размещения.
+     * Результат запуска по кабинетам
      */
     async getDraftsResults(requestParameters: GetDraftsResultsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AdOperationResponseDto>> {
         const response = await this.getDraftsResultsRaw(requestParameters, initOverrides);
@@ -830,8 +678,8 @@ export class AdvertisingApi extends runtime.BaseAPI {
     }
 
     /**
-     * Senler.
-     *
+     * Обменивает одноразовый код и возвращает управление в кабинет Senler.
+     * Результат рекламной авторизации
      */
     async getOauthCallbackRaw(requestParameters: GetOauthCallbackRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<string>> {
         if (requestParameters['state'] == null) {
@@ -876,8 +724,8 @@ export class AdvertisingApi extends runtime.BaseAPI {
     }
 
     /**
-     * Senler.
-     *
+     * Обменивает одноразовый код и возвращает управление в кабинет Senler.
+     * Результат рекламной авторизации
      */
     async getOauthCallback(requestParameters: GetOauthCallbackRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<string> {
         const response = await this.getOauthCallbackRaw(requestParameters, initOverrides);
@@ -885,8 +733,8 @@ export class AdvertisingApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , Senler.
-     * ,
+     * Возвращает страницу объектов, включая кампании, созданные вне Senler.
+     * Кампании, группы и объявления
      */
     async getObjectsRaw(requestParameters: GetObjectsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AdObjectPageDto>> {
         if (requestParameters['projectId'] == null) {
@@ -928,24 +776,7 @@ export class AdvertisingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/advertising/objects`,
             method: 'GET',
@@ -957,8 +788,8 @@ export class AdvertisingApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , Senler.
-     * ,
+     * Возвращает страницу объектов, включая кампании, созданные вне Senler.
+     * Кампании, группы и объявления
      */
     async getObjects(requestParameters: GetObjectsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdObjectPageDto> {
         const response = await this.getObjectsRaw(requestParameters, initOverrides);
@@ -966,8 +797,8 @@ export class AdvertisingApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает настройки, формат и идентификатор последней прочитанной версии.
+     * Настройки рекламного объекта
      */
     async getObjects2Raw(requestParameters: GetObjects2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AdObjectResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -996,24 +827,7 @@ export class AdvertisingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/advertising/objects/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -1025,8 +839,8 @@ export class AdvertisingApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает настройки, формат и идентификатор последней прочитанной версии.
+     * Настройки рекламного объекта
      */
     async getObjects2(requestParameters: GetObjects2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdObjectResponseDto> {
         const response = await this.getObjects2Raw(requestParameters, initOverrides);
@@ -1034,8 +848,8 @@ export class AdvertisingApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , - .
-     *
+     * Возвращает показы, клики, расходы и атрибутированные бизнес-события за период.
+     * Показатели рекламной кампании
      */
     async getObjectsStatisticsRaw(requestParameters: GetObjectsStatisticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AdCampaignMetricsDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1086,24 +900,7 @@ export class AdvertisingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/advertising/objects/{id}/statistics`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -1115,8 +912,8 @@ export class AdvertisingApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , - .
-     *
+     * Возвращает показы, клики, расходы и атрибутированные бизнес-события за период.
+     * Показатели рекламной кампании
      */
     async getObjectsStatistics(requestParameters: GetObjectsStatisticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdCampaignMetricsDto> {
         const response = await this.getObjectsStatisticsRaw(requestParameters, initOverrides);
@@ -1124,8 +921,8 @@ export class AdvertisingApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает типы и версии форматов выбранной площадки.
+     * Доступные рекламные форматы
      */
     async getTypesRaw(requestParameters: GetTypesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AdFormatResponseDto>>> {
         if (requestParameters['projectId'] == null) {
@@ -1158,24 +955,7 @@ export class AdvertisingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/advertising/types`,
             method: 'GET',
@@ -1187,8 +967,8 @@ export class AdvertisingApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает типы и версии форматов выбранной площадки.
+     * Доступные рекламные форматы
      */
     async getTypes(requestParameters: GetTypesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AdFormatResponseDto>> {
         const response = await this.getTypesRaw(requestParameters, initOverrides);
@@ -1196,8 +976,8 @@ export class AdvertisingApi extends runtime.BaseAPI {
     }
 
     /**
-     * JSON Schema .
-     *
+     * Возвращает JSON Schema выбранной версии для заполнения и проверки полей.
+     * Параметры рекламного формата
      */
     async getTypesDescribeRaw(requestParameters: GetTypesDescribeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AdFormatResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1234,24 +1014,7 @@ export class AdvertisingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/advertising/types/describe`,
             method: 'GET',
@@ -1263,8 +1026,8 @@ export class AdvertisingApi extends runtime.BaseAPI {
     }
 
     /**
-     * JSON Schema .
-     *
+     * Возвращает JSON Schema выбранной версии для заполнения и проверки полей.
+     * Параметры рекламного формата
      */
     async getTypesDescribe(requestParameters: GetTypesDescribeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdFormatResponseDto> {
         const response = await this.getTypesDescribeRaw(requestParameters, initOverrides);
@@ -1272,8 +1035,8 @@ export class AdvertisingApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Создаёт повторно используемую ссылку по опубликованному входу в бота проекта. Вставьте её в объявление для учёта записей и оплат этой кампании.
+     * Получить ссылку на бота для кампании
      */
     async objectsBotLinkRaw(requestParameters: ObjectsBotLinkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AdBotLinkDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1311,24 +1074,7 @@ export class AdvertisingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_advertising"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_advertising"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_advertising"]],["oauth2-user",["can_manage_advertising"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/advertising/objects/{id}/bot-link`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -1341,8 +1087,8 @@ export class AdvertisingApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Создаёт повторно используемую ссылку по опубликованному входу в бота проекта. Вставьте её в объявление для учёта записей и оплат этой кампании.
+     * Получить ссылку на бота для кампании
      */
     async objectsBotLink(requestParameters: ObjectsBotLinkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdBotLinkDto> {
         const response = await this.objectsBotLinkRaw(requestParameters, initOverrides);
@@ -1350,8 +1096,8 @@ export class AdvertisingApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Сохраняет редактируемый черновик для проверенного сегмента и кабинета из сводки. Повторное открытие возвращает тот же черновик.
+     * Подготовить рекламу из рекомендации
      */
     async summariesRecommendationsDraftRaw(requestParameters: SummariesRecommendationsDraftRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AdDraftResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1387,24 +1133,7 @@ export class AdvertisingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_advertising"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_advertising"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_advertising"]],["oauth2-user",["can_manage_advertising"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/advertising/summaries/{summaryId}/recommendations/{key}/draft`.replace(`{${"summaryId"}}`, encodeURIComponent(String(requestParameters['summaryId']))).replace(`{${"key"}}`, encodeURIComponent(String(requestParameters['key']))),
             method: 'POST',
@@ -1416,8 +1145,8 @@ export class AdvertisingApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Сохраняет редактируемый черновик для проверенного сегмента и кабинета из сводки. Повторное открытие возвращает тот же черновик.
+     * Подготовить рекламу из рекомендации
      */
     async summariesRecommendationsDraft(requestParameters: SummariesRecommendationsDraftRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdDraftResponseDto> {
         const response = await this.summariesRecommendationsDraftRaw(requestParameters, initOverrides);

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,67 +10,67 @@
  * Do not edit the class manually.
  */
 /**
- * DealStageDto.
+ * Поле DealStageDto.
  * @export
  * @interface DealStageDto
  */
 export interface DealStageDto {
     /**
-     *
+     * Идентификатор записи
      * @type {string}
      * @memberof DealStageDto
      */
     id: string;
     /**
-     *
+     * Название
      * @type {string}
      * @memberof DealStageDto
      */
     name: string;
     /**
-     * HEX
+     * Цвет в формате HEX
      * @type {string}
      * @memberof DealStageDto
      */
     color: string;
     /**
-     *
+     * Результат этапа
      * @type {string}
      * @memberof DealStageDto
      */
     result: DealStageDtoResultEnum;
     /**
-     *
+     * Ключи обязательных полей
      * @type {Array<string>}
      * @memberof DealStageDto
      */
     requiredFields: Array<string>;
     /**
-     *
+     * На этапе обязателен способ доставки
      * @type {boolean}
      * @memberof DealStageDto
      */
     deliveryRequired: boolean;
     /**
-     * -
+     * На этапе обязателен трек-номер
      * @type {boolean}
      * @memberof DealStageDto
      */
     trackingRequired: boolean;
     /**
-     *
+     * Название задачи при входе на этап
      * @type {string}
      * @memberof DealStageDto
      */
     taskTitle?: string;
     /**
-     *
+     * Тип задачи при входе на этап
      * @type {string}
      * @memberof DealStageDto
      */
     taskKind?: DealStageDtoTaskKindEnum;
     /**
-     *
+     * Срок новой задачи в часах
      * @type {number}
      * @memberof DealStageDto
      */

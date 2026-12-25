@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,19 +11,19 @@
  */
 import type { KnowledgeBaseSourceBindingDto } from './KnowledgeBaseSourceBindingDto';
 /**
- * UpdateAgentKnowledgeBaseDto.
+ * Поле UpdateAgentKnowledgeBaseDto.
  * @export
  * @interface UpdateAgentKnowledgeBaseDto
  */
 export interface UpdateAgentKnowledgeBaseDto {
     /**
-     *
+     * Глобальные права агента на выбранные источники базы данных
      * @type {Array<string>}
      * @memberof UpdateAgentKnowledgeBaseDto
      */
     knowledgeBasePermissions?: Array<UpdateAgentKnowledgeBaseDtoKnowledgeBasePermissionsEnum>;
     /**
-     * ,
+     * Источники базы данных, доступные агенту
      * @type {Array<KnowledgeBaseSourceBindingDto>}
      * @memberof UpdateAgentKnowledgeBaseDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,49 +14,49 @@
 
 import { mapValues } from '../runtime';
 /**
- * ExportVariableContactsByNumberDto.
+ * Поле ExportVariableContactsByNumberDto.
  * @export
  * @interface ExportVariableContactsByNumberDto
  */
 export interface ExportVariableContactsByNumberDto {
     /**
-     * UUID
+     * UUID проекта
      * @type {string}
      * @memberof ExportVariableContactsByNumberDto
      */
     projectId: string;
     /**
-     * UUID . .
+     * UUID каналов. Без значения используются все доступные каналы.
      * @type {Array<string>}
      * @memberof ExportVariableContactsByNumberDto
      */
     channelIds?: Array<string>;
     /**
-     * ID , 24 . channel_id, .
+     * ID контакта в проекте, 24 шестнадцатеричных символа. Канал указывается отдельно в channel_id, если метод поддерживает выбор канала.
      * @type {string}
      * @memberof ExportVariableContactsByNumberDto
      */
     contactId?: string;
     /**
-     *
+     * Имя переменной контакта
      * @type {string}
      * @memberof ExportVariableContactsByNumberDto
      */
     variableName: string;
     /**
-     *
+     * Формат экспорта
      * @type {string}
      * @memberof ExportVariableContactsByNumberDto
      */
     format: ExportVariableContactsByNumberDtoFormatEnum;
     /**
-     *
+     * Кодировка экспорта
      * @type {string}
      * @memberof ExportVariableContactsByNumberDto
      */
     encoding: ExportVariableContactsByNumberDtoEncodingEnum;
     /**
-     * value.
+     * Поле value.
      * @type {number}
      * @memberof ExportVariableContactsByNumberDto
      */

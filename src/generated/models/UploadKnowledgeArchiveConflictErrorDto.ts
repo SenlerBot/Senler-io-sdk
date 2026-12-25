@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,25 +22,25 @@ import {
 } from './UploadKnowledgeArchiveConflictDataDto';
 
 /**
- * UploadKnowledgeArchiveConflictErrorDto.
+ * Поле UploadKnowledgeArchiveConflictErrorDto.
  * @export
  * @interface UploadKnowledgeArchiveConflictErrorDto
  */
 export interface UploadKnowledgeArchiveConflictErrorDto {
     /**
-     *
+     * Код ошибки
      * @type {string}
      * @memberof UploadKnowledgeArchiveConflictErrorDto
      */
     name: string;
     /**
-     *
+     * Сообщение об ошибке
      * @type {string}
      * @memberof UploadKnowledgeArchiveConflictErrorDto
      */
     msg: string;
     /**
-     *
+     * Детали конфликта
      * @type {UploadKnowledgeArchiveConflictDataDto}
      * @memberof UploadKnowledgeArchiveConflictErrorDto
      */

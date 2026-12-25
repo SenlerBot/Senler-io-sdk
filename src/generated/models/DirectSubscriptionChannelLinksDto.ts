@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,43 +22,43 @@ import {
 } from './DirectSubscriptionChannelLinksDtoSubscriptionLinksInner';
 
 /**
- * DirectSubscriptionChannelLinksDto.
+ * Поле DirectSubscriptionChannelLinksDto.
  * @export
  * @interface DirectSubscriptionChannelLinksDto
  */
 export interface DirectSubscriptionChannelLinksDto {
     /**
-     * ID
+     * Внутренний ID канала
      * @type {string}
      * @memberof DirectSubscriptionChannelLinksDto
      */
     channelId: string;
     /**
-     * ID
+     * Публичный ID канала
      * @type {string}
      * @memberof DirectSubscriptionChannelLinksDto
      */
     channelPublicId: string;
     /**
-     * : vk, tg, max.
+     * Допустимые значения: vk, tg, max.
      * @type {string}
      * @memberof DirectSubscriptionChannelLinksDto
      */
     channelType: DirectSubscriptionChannelLinksDtoChannelTypeEnum;
     /**
-     *
+     * Аватар канала
      * @type {string}
      * @memberof DirectSubscriptionChannelLinksDto
      */
     avatarUrl: string | null;
     /**
-     *
+     * Отображаемое название канала
      * @type {string}
      * @memberof DirectSubscriptionChannelLinksDto
      */
     label: string;
     /**
-     * subscription links.
+     * Список значений поля subscription links.
      * @type {Array<DirectSubscriptionChannelLinksDtoSubscriptionLinksInner>}
      * @memberof DirectSubscriptionChannelLinksDto
      */

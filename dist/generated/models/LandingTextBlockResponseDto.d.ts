@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,25 +12,25 @@
 import type { LandingTextBlockPayloadDto } from './LandingTextBlockPayloadDto';
 import type { LandingCoverBlockResponseDtoAction } from './LandingCoverBlockResponseDtoAction';
 /**
- * LandingTextBlockResponseDto.
+ * Поле LandingTextBlockResponseDto.
  * @export
  * @interface LandingTextBlockResponseDto
  */
 export interface LandingTextBlockResponseDto {
     /**
-     * ID
+     * Стабильный логический ID блока
      * @type {string}
      * @memberof LandingTextBlockResponseDto
      */
     id: string;
     /**
-     * ID
+     * ID физического документа текущей версии блока
      * @type {string}
      * @memberof LandingTextBlockResponseDto
      */
     documentId: string;
     /**
-     *
+     * Ключ позиции для сортировки
      * @type {string}
      * @memberof LandingTextBlockResponseDto
      */
@@ -42,25 +42,25 @@ export interface LandingTextBlockResponseDto {
      */
     action: LandingCoverBlockResponseDtoAction | null;
     /**
-     *
+     * Показывать блок на странице
      * @type {boolean}
      * @memberof LandingTextBlockResponseDto
      */
     isVisible: boolean;
     /**
-     * optimistic locking
+     * Ревизия блока для optimistic locking
      * @type {number}
      * @memberof LandingTextBlockResponseDto
      */
     revision: number;
     /**
-     *
+     * Тип блока
      * @type {string}
      * @memberof LandingTextBlockResponseDto
      */
     type: LandingTextBlockResponseDtoTypeEnum;
     /**
-     *
+     * Содержимое текстового блока
      * @type {LandingTextBlockPayloadDto}
      * @memberof LandingTextBlockResponseDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,31 +10,31 @@
  * Do not edit the class manually.
  */
 /**
- * AppAutomationStepIconUploadUrlResponseDto.
+ * Поле AppAutomationStepIconUploadUrlResponseDto.
  * @export
  * @interface AppAutomationStepIconUploadUrlResponseDto
  */
 export interface AppAutomationStepIconUploadUrlResponseDto {
     /**
-     * URL .
+     * Временный URL для прямой загрузки файла.
      * @type {string}
      * @memberof AppAutomationStepIconUploadUrlResponseDto
      */
     uploadUrl: string;
     /**
-     * S3-, .
+     * S3-ключ, который нужно сохранить в определении шага.
      * @type {string}
      * @memberof AppAutomationStepIconUploadUrlResponseDto
      */
     key: string;
     /**
-     * URL .
+     * Публичный URL будущей иконки.
      * @type {string}
      * @memberof AppAutomationStepIconUploadUrlResponseDto
      */
     iconUrl: string;
     /**
-     * upload URL .
+     * Срок действия upload URL в секундах.
      * @type {number}
      * @memberof AppAutomationStepIconUploadUrlResponseDto
      */

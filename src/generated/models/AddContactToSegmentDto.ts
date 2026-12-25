@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,25 +14,25 @@
 
 import { mapValues } from '../runtime';
 /**
- * AddContactToSegmentDto.
+ * Поле AddContactToSegmentDto.
  * @export
  * @interface AddContactToSegmentDto
  */
 export interface AddContactToSegmentDto {
     /**
-     * UUID, .
+     * При повторе передайте прежний UUID, чтобы получить результат первого вызова.
      * @type {string}
      * @memberof AddContactToSegmentDto
      */
     requestId?: string;
     /**
-     * ID .
+     * ID сегмента этого проекта.
      * @type {string}
      * @memberof AddContactToSegmentDto
      */
     segmentId: string;
     /**
-     * . . false, .
+     * Разрешить автоматизации входа в сегмент. Назначение агента и ответ на подписку требуют указания канала. Передайте false, чтобы только изменить участие.
      * @type {boolean}
      * @memberof AddContactToSegmentDto
      */

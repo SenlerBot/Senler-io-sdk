@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,49 +22,49 @@ import {
 } from './ModelRelativeMetricDto';
 
 /**
- * ModelRelativeRatingsDto.
+ * Поле ModelRelativeRatingsDto.
  * @export
  * @interface ModelRelativeRatingsDto
  */
 export interface ModelRelativeRatingsDto {
     /**
-     * /
+     * Версия линейной калибровки мышления и логарифмической калибровки времени/стоимости
      * @type {string}
      * @memberof ModelRelativeRatingsDto
      */
     version: ModelRelativeRatingsDtoVersionEnum;
     /**
-     * SHA256 ;
+     * SHA256 состава группы и исходных показателей; не зависит от фильтра интерфейса
      * @type {string}
      * @memberof ModelRelativeRatingsDto
      */
     cohortHash: string;
     /**
-     *
+     * Группа сравнения
      * @type {string}
      * @memberof ModelRelativeRatingsDto
      */
     group: string;
     /**
-     *
+     * Идентификаторы моделей группы сравнения
      * @type {Array<string>}
      * @memberof ModelRelativeRatingsDto
      */
     modelIds: Array<string>;
     /**
-     *
+     * Относительная оценка мышления и данные для её расчёта
      * @type {ModelRelativeMetricDto}
      * @memberof ModelRelativeRatingsDto
      */
     reasoning: ModelRelativeMetricDto;
     /**
-     *
+     * Относительная оценка скорости по полному времени тестовых задач
      * @type {ModelRelativeMetricDto}
      * @memberof ModelRelativeRatingsDto
      */
     speed: ModelRelativeMetricDto;
     /**
-     *
+     * Относительная оценка фактических клиентских расходов на попытку выполнить стандартную тестовую задачу
      * @type {ModelRelativeMetricDto}
      * @memberof ModelRelativeRatingsDto
      */

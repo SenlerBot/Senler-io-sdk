@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,37 +12,37 @@
 import type { LandingAcquisitionIdentityDto } from './LandingAcquisitionIdentityDto';
 import type { LandingVisitTrafficDto } from './LandingVisitTrafficDto';
 /**
- * ResolveLandingDto.
+ * Поле ResolveLandingDto.
  * @export
  * @interface ResolveLandingDto
  */
 export interface ResolveLandingDto {
     /**
-     * ID ,
+     * Случайный ID браузера, хранящийся на этом устройстве
      * @type {string}
      * @memberof ResolveLandingDto
      */
     visitorId: string;
     /**
-     * ID ID
+     * Случайный ID нового посещения либо ID из предыдущего ответа
      * @type {string}
      * @memberof ResolveLandingDto
      */
     visitId?: string;
     /**
-     *
+     * Источник посещения и метки трафика
      * @type {LandingVisitTrafficDto}
      * @memberof ResolveLandingDto
      */
     traffic?: LandingVisitTrafficDto;
     /**
-     *
+     * Идентификаторы посетителя для персонализации страницы
      * @type {LandingAcquisitionIdentityDto}
      * @memberof ResolveLandingDto
      */
     identity?: LandingAcquisitionIdentityDto;
     /**
-     *
+     * Проверяемый токен ссылки конкретного действия
      * @type {string}
      * @memberof ResolveLandingDto
      */

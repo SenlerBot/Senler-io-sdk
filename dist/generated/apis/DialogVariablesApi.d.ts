@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -113,153 +113,153 @@ export interface ValuesArrayRemoveItemsRequest {
  */
 export declare class DialogVariablesApi extends runtime.BaseAPI {
     /**
-     * . .
-     *
+     * Позволяет очистить переменную в одном диалоге. Определение и значения в других диалогах сохраняются.
+     * Удалить значение переменной диалога
      */
     deleteValuesRaw(requestParameters: DeleteValuesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeleteValues200Response>>;
     /**
-     * . .
-     *
+     * Позволяет очистить переменную в одном диалоге. Определение и значения в других диалогах сохраняются.
+     * Удалить значение переменной диалога
      */
     deleteValues(requestParameters: DeleteValuesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeleteValues200Response>;
     /**
-     * , .
-     *
+     * Возвращает все сохранённые значения переменных указанного диалога, включая значения приложений и значения с удалённым определением.
+     * Получить переменные диалога
      */
     getValuesRaw(requestParameters: GetValuesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<DialogVariableResponseDto>>>;
     /**
-     * , .
-     *
+     * Возвращает все сохранённые значения переменных указанного диалога, включая значения приложений и значения с удалённым определением.
+     * Получить переменные диалога
      */
     getValues(requestParameters: GetValuesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<DialogVariableResponseDto>>;
     /**
-     * , . is_set=false.
-     *
+     * Возвращает тип, описание и текущее значение активной проектной переменной указанного диалога. Для переменной без значения возвращает is_set=false.
+     * Получить значение переменной диалога
      */
     getValues2Raw(requestParameters: GetValues2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogVariableValueResponseDto>>;
     /**
-     * , . is_set=false.
-     *
+     * Возвращает тип, описание и текущее значение активной проектной переменной указанного диалога. Для переменной без значения возвращает is_set=false.
+     * Получить значение переменной диалога
      */
     getValues2(requestParameters: GetValues2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogVariableValueResponseDto>;
     /**
-     * JSON- write_mode.
-     *
+     * Проверяет JSON-массив по активному проектному определению и записывает его только в указанный диалог с учётом write_mode.
+     * Установить массив в переменную диалога
      */
     updateValuesArrayRaw(requestParameters: UpdateValuesArrayRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogVariableWriteResponseDto>>;
     /**
-     * JSON- write_mode.
-     *
+     * Проверяет JSON-массив по активному проектному определению и записывает его только в указанный диалог с учётом write_mode.
+     * Установить массив в переменную диалога
      */
     updateValuesArray(requestParameters: UpdateValuesArrayRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogVariableWriteResponseDto>;
     /**
-     * write_mode.
-     *
+     * Проверяет логическое значение по активному проектному определению и записывает его только в указанный диалог с учётом write_mode.
+     * Установить логическое значение переменной диалога
      */
     updateValuesBooleanRaw(requestParameters: UpdateValuesBooleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogVariableWriteResponseDto>>;
     /**
-     * write_mode.
-     *
+     * Проверяет логическое значение по активному проектному определению и записывает его только в указанный диалог с учётом write_mode.
+     * Установить логическое значение переменной диалога
      */
     updateValuesBoolean(requestParameters: UpdateValuesBooleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogVariableWriteResponseDto>;
     /**
-     * ISO 8601 write_mode.
-     *
+     * Проверяет дату ISO 8601 по активному проектному определению и записывает её только в указанный диалог с учётом write_mode.
+     * Установить дату в переменную диалога
      */
     updateValuesDateRaw(requestParameters: UpdateValuesDateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogVariableWriteResponseDto>>;
     /**
-     * ISO 8601 write_mode.
-     *
+     * Проверяет дату ISO 8601 по активному проектному определению и записывает её только в указанный диалог с учётом write_mode.
+     * Установить дату в переменную диалога
      */
     updateValuesDate(requestParameters: UpdateValuesDateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogVariableWriteResponseDto>;
     /**
-     * null write_mode.
-     * null
+     * Записывает null в активную проектную переменную указанного диалога с учётом write_mode.
+     * Установить null в переменную диалога
      */
     updateValuesNullRaw(requestParameters: UpdateValuesNullRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogVariableWriteResponseDto>>;
     /**
-     * null write_mode.
-     * null
+     * Записывает null в активную проектную переменную указанного диалога с учётом write_mode.
+     * Установить null в переменную диалога
      */
     updateValuesNull(requestParameters: UpdateValuesNullRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogVariableWriteResponseDto>;
     /**
-     * write_mode.
-     *
+     * Проверяет число по активному проектному определению и записывает его только в указанный диалог с учётом write_mode.
+     * Установить числовое значение переменной диалога
      */
     updateValuesNumberRaw(requestParameters: UpdateValuesNumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogVariableWriteResponseDto>>;
     /**
-     * write_mode.
-     *
+     * Проверяет число по активному проектному определению и записывает его только в указанный диалог с учётом write_mode.
+     * Установить числовое значение переменной диалога
      */
     updateValuesNumber(requestParameters: UpdateValuesNumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogVariableWriteResponseDto>;
     /**
-     * JSON- write_mode.
-     *
+     * Проверяет JSON-объект по активному проектному определению и записывает его только в указанный диалог с учётом write_mode.
+     * Установить объект в переменную диалога
      */
     updateValuesObjectRaw(requestParameters: UpdateValuesObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogVariableWriteResponseDto>>;
     /**
-     * JSON- write_mode.
-     *
+     * Проверяет JSON-объект по активному проектному определению и записывает его только в указанный диалог с учётом write_mode.
+     * Установить объект в переменную диалога
      */
     updateValuesObject(requestParameters: UpdateValuesObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogVariableWriteResponseDto>;
     /**
-     * write_mode.
-     *
+     * Проверяет строку по активному проектному определению и записывает её только в указанный диалог с учётом write_mode.
+     * Установить реакцию переменной диалога
      */
     updateValuesReactionRaw(requestParameters: UpdateValuesReactionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogVariableWriteResponseDto>>;
     /**
-     * write_mode.
-     *
+     * Проверяет строку по активному проектному определению и записывает её только в указанный диалог с учётом write_mode.
+     * Установить реакцию переменной диалога
      */
     updateValuesReaction(requestParameters: UpdateValuesReactionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogVariableWriteResponseDto>;
     /**
-     * write_mode.
-     *
+     * Проверяет строку по активному проектному определению и записывает её только в указанный диалог с учётом write_mode.
+     * Установить строковое значение переменной диалога
      */
     updateValuesStringRaw(requestParameters: UpdateValuesStringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogVariableWriteResponseDto>>;
     /**
-     * write_mode.
-     *
+     * Проверяет строку по активному проектному определению и записывает её только в указанный диалог с учётом write_mode.
+     * Установить строковое значение переменной диалога
      */
     updateValuesString(requestParameters: UpdateValuesStringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogVariableWriteResponseDto>;
     /**
-     * JSON.
-     *
+     * Атомарно добавляет в массив указанного диалога только отсутствующие значения с глубоким сравнением JSON.
+     * Добавить отсутствующие элементы в массив переменной диалога
      */
     valuesArrayAddUniqueItemsRaw(requestParameters: ValuesArrayAddUniqueItemsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogVariableArrayMutationResponseDto>>;
     /**
-     * JSON.
-     *
+     * Атомарно добавляет в массив указанного диалога только отсутствующие значения с глубоким сравнением JSON.
+     * Добавить отсутствующие элементы в массив переменной диалога
      */
     valuesArrayAddUniqueItems(requestParameters: ValuesArrayAddUniqueItemsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogVariableArrayMutationResponseDto>;
     /**
-     * .
-     *
+     * Атомарно добавляет элементы в конец массива указанного диалога и при необходимости возвращает итоговый массив.
+     * Добавить элементы в конец массива переменной диалога
      */
     valuesArrayAppendItemsRaw(requestParameters: ValuesArrayAppendItemsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogVariableArrayMutationResponseDto>>;
     /**
-     * .
-     *
+     * Атомарно добавляет элементы в конец массива указанного диалога и при необходимости возвращает итоговый массив.
+     * Добавить элементы в конец массива переменной диалога
      */
     valuesArrayAppendItems(requestParameters: ValuesArrayAppendItemsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogVariableArrayMutationResponseDto>;
     /**
-     * .
-     *
+     * Атомарно добавляет элементы в начало массива указанного диалога и при необходимости возвращает итоговый массив.
+     * Добавить элементы в начало массива переменной диалога
      */
     valuesArrayPrependItemsRaw(requestParameters: ValuesArrayPrependItemsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogVariableArrayMutationResponseDto>>;
     /**
-     * .
-     *
+     * Атомарно добавляет элементы в начало массива указанного диалога и при необходимости возвращает итоговый массив.
+     * Добавить элементы в начало массива переменной диалога
      */
     valuesArrayPrependItems(requestParameters: ValuesArrayPrependItemsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogVariableArrayMutationResponseDto>;
     /**
-     * JSON.
-     *
+     * Атомарно удаляет из массива указанного диалога совпадающие значения с глубоким сравнением JSON.
+     * Удалить элементы из массива переменной диалога
      */
     valuesArrayRemoveItemsRaw(requestParameters: ValuesArrayRemoveItemsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogVariableArrayMutationResponseDto>>;
     /**
-     * JSON.
-     *
+     * Атомарно удаляет из массива указанного диалога совпадающие значения с глубоким сравнением JSON.
+     * Удалить элементы из массива переменной диалога
      */
     valuesArrayRemoveItems(requestParameters: ValuesArrayRemoveItemsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogVariableArrayMutationResponseDto>;
 }

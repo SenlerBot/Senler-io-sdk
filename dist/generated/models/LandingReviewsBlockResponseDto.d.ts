@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,25 +12,25 @@
 import type { LandingCoverBlockResponseDtoAction } from './LandingCoverBlockResponseDtoAction';
 import type { LandingReviewsBlockPayloadDto } from './LandingReviewsBlockPayloadDto';
 /**
- * LandingReviewsBlockResponseDto.
+ * Поле LandingReviewsBlockResponseDto.
  * @export
  * @interface LandingReviewsBlockResponseDto
  */
 export interface LandingReviewsBlockResponseDto {
     /**
-     * ID
+     * Стабильный логический ID блока
      * @type {string}
      * @memberof LandingReviewsBlockResponseDto
      */
     id: string;
     /**
-     * ID
+     * ID физического документа текущей версии блока
      * @type {string}
      * @memberof LandingReviewsBlockResponseDto
      */
     documentId: string;
     /**
-     *
+     * Ключ позиции для сортировки
      * @type {string}
      * @memberof LandingReviewsBlockResponseDto
      */
@@ -42,25 +42,25 @@ export interface LandingReviewsBlockResponseDto {
      */
     action: LandingCoverBlockResponseDtoAction | null;
     /**
-     *
+     * Показывать блок на странице
      * @type {boolean}
      * @memberof LandingReviewsBlockResponseDto
      */
     isVisible: boolean;
     /**
-     * optimistic locking
+     * Ревизия блока для optimistic locking
      * @type {number}
      * @memberof LandingReviewsBlockResponseDto
      */
     revision: number;
     /**
-     *
+     * Тип блока
      * @type {string}
      * @memberof LandingReviewsBlockResponseDto
      */
     type: LandingReviewsBlockResponseDtoTypeEnum;
     /**
-     *
+     * Содержимое отзывов
      * @type {LandingReviewsBlockPayloadDto}
      * @memberof LandingReviewsBlockResponseDto
      */

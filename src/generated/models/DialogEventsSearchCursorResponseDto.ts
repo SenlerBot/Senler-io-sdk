@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,49 +29,49 @@ import {
 } from './DialogChatSearchEventDto';
 
 /**
- * DialogEventsSearchCursorResponseDto.
+ * Поле DialogEventsSearchCursorResponseDto.
  * @export
  * @interface DialogEventsSearchCursorResponseDto
  */
 export interface DialogEventsSearchCursorResponseDto {
     /**
-     * ( search.highlighted)
+     * Список найденных событий (с подсветкой совпадений в search.highlighted)
      * @type {Array<DialogChatSearchEventDto>}
      * @memberof DialogEventsSearchCursorResponseDto
      */
     items: Array<DialogChatSearchEventDto>;
     /**
-     * (null ). sender.type=channel
+     * Информация о канале диалога (null если диалог без канала). Используй для отображения sender.type=channel
      * @type {DialogChannelInfoDto}
      * @memberof DialogEventsSearchCursorResponseDto
      */
     channel: DialogChannelInfoDto | null;
     /**
-     * . search_cursor .
+     * Тип пагинации. search_cursor означает текстовый поиск по поисковому курсору.
      * @type {string}
      * @memberof DialogEventsSearchCursorResponseDto
      */
     paginationType: DialogEventsSearchCursorResponseDtoPaginationTypeEnum;
     /**
-     *
+     * Есть ли ещё результаты поиска для следующей страницы
      * @type {boolean}
      * @memberof DialogEventsSearchCursorResponseDto
      */
     hasMore: boolean;
     /**
-     * Search cursor . search_cursor
+     * Search cursor для следующей страницы. Передай в параметр search_cursor
      * @type {string}
      * @memberof DialogEventsSearchCursorResponseDto
      */
     nextSearchCursor?: string;
     /**
-     *
+     * Поисковый запрос
      * @type {string}
      * @memberof DialogEventsSearchCursorResponseDto
      */
     query?: string;
     /**
-     * ()
+     * Время выполнения запроса (мс)
      * @type {number}
      * @memberof DialogEventsSearchCursorResponseDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,25 +14,25 @@
 
 import { mapValues } from '../runtime';
 /**
- * WidgetEventMessageViewsDto.
+ * Поле WidgetEventMessageViewsDto.
  * @export
  * @interface WidgetEventMessageViewsDto
  */
 export interface WidgetEventMessageViewsDto {
     /**
-     *
+     * Количество просмотров
      * @type {number}
      * @memberof WidgetEventMessageViewsDto
      */
     count?: number;
     /**
-     *
+     * Уникальные просмотры
      * @type {number}
      * @memberof WidgetEventMessageViewsDto
      */
     uniqueViewers?: number;
     /**
-     *
+     * Когда последний раз обновлялся счетчик просмотров
      * @type {string}
      * @memberof WidgetEventMessageViewsDto
      */

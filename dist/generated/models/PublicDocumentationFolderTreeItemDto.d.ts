@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,37 +11,37 @@
  */
 import type { PublicDocumentationPageTreeItemDto } from './PublicDocumentationPageTreeItemDto';
 /**
- * . folders ; pages Markdown- .
+ * Папка дерева документации. Каждый элемент folders имеет эту же структуру рекурсивно; pages содержит Markdown-страницы непосредственно в данной папке.
  * @export
  * @interface PublicDocumentationFolderTreeItemDto
  */
 export interface PublicDocumentationFolderTreeItemDto {
     /**
-     * UUID
+     * UUID папки
      * @type {string}
      * @memberof PublicDocumentationFolderTreeItemDto
      */
     id: string;
     /**
-     *
+     * Название папки
      * @type {string}
      * @memberof PublicDocumentationFolderTreeItemDto
      */
     name: string;
     /**
-     *
+     * Позиция папки в меню
      * @type {number}
      * @memberof PublicDocumentationFolderTreeItemDto
      */
     sortOrder: number | null;
     /**
-     * id, name, sort_order, folders pages
+     * Непосредственно вложенные папки с той же рекурсивной структурой id, name, sort_order, folders и pages
      * @type {Array<PublicDocumentationFolderTreeItemDto>}
      * @memberof PublicDocumentationFolderTreeItemDto
      */
     folders: Array<PublicDocumentationFolderTreeItemDto>;
     /**
-     * Markdown-
+     * Markdown-страницы папки
      * @type {Array<PublicDocumentationPageTreeItemDto>}
      * @memberof PublicDocumentationFolderTreeItemDto
      */

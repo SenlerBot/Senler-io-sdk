@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -66,8 +67,8 @@ export interface DeleteCoverRequest {
 export class AppsCoverApi extends runtime.BaseAPI {
 
     /**
-     * S3 cover_url. 706x398px.
-     *
+     * Проверяет загруженную обложку в S3 и сохраняет ссылку в поле cover_url. Размер изображения должен быть 706x398px.
+     * Подтвердить загрузку обложки приложения
      */
     async coverConfirmRaw(requestParameters: CoverConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -94,11 +95,7 @@ export class AppsCoverApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_settings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_settings"]]]);
         const response = await this.request({
             path: `/api/apps/{id}/cover/confirm`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -111,8 +108,8 @@ export class AppsCoverApi extends runtime.BaseAPI {
     }
 
     /**
-     * S3 cover_url. 706x398px.
-     *
+     * Проверяет загруженную обложку в S3 и сохраняет ссылку в поле cover_url. Размер изображения должен быть 706x398px.
+     * Подтвердить загрузку обложки приложения
      */
     async coverConfirm(requestParameters: CoverConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppResponseDto> {
         const response = await this.coverConfirmRaw(requestParameters, initOverrides);
@@ -120,8 +117,8 @@ export class AppsCoverApi extends runtime.BaseAPI {
     }
 
     /**
-     * , 706398 cover_url. ; fit=cover . JSON- API MCP. 20 40 .
-     * URL attachment_id
+     * Скачивает изображение, приводит к 706×398 пикселям и сразу обновляет cover_url. По умолчанию сохраняет изображение целиком с полями; fit=cover разрешает обрезку. Полный JSON-вызов для API и MCP. Максимум 20 МБ и 40 мегапикселей.
+     * Установить обложку приложения по URL или attachment_id
      */
     async coverFromUrlRaw(requestParameters: CoverFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -148,11 +145,7 @@ export class AppsCoverApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_settings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_settings"]]]);
         const response = await this.request({
             path: `/api/apps/{id}/cover/from-url`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -165,8 +158,8 @@ export class AppsCoverApi extends runtime.BaseAPI {
     }
 
     /**
-     * , 706398 cover_url. ; fit=cover . JSON- API MCP. 20 40 .
-     * URL attachment_id
+     * Скачивает изображение, приводит к 706×398 пикселям и сразу обновляет cover_url. По умолчанию сохраняет изображение целиком с полями; fit=cover разрешает обрезку. Полный JSON-вызов для API и MCP. Максимум 20 МБ и 40 мегапикселей.
+     * Установить обложку приложения по URL или attachment_id
      */
     async coverFromUrl(requestParameters: CoverFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppResponseDto> {
         const response = await this.coverFromUrlRaw(requestParameters, initOverrides);
@@ -174,8 +167,8 @@ export class AppsCoverApi extends runtime.BaseAPI {
     }
 
     /**
-     * S3- . 706x398px.
-     * S3-
+     * Возвращает временную S3-ссылку для прямой загрузки обложки. Перед подтверждением изображение должно быть 706x398px.
+     * Получить временную S3-ссылку для обложки приложения
      */
     async coverUploadUrlRaw(requestParameters: CoverUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<S3UploadUrlResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -202,11 +195,7 @@ export class AppsCoverApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_settings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_settings"]]]);
         const response = await this.request({
             path: `/api/apps/{id}/cover/upload-url`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -219,8 +208,8 @@ export class AppsCoverApi extends runtime.BaseAPI {
     }
 
     /**
-     * S3- . 706x398px.
-     * S3-
+     * Возвращает временную S3-ссылку для прямой загрузки обложки. Перед подтверждением изображение должно быть 706x398px.
+     * Получить временную S3-ссылку для обложки приложения
      */
     async coverUploadUrl(requestParameters: CoverUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<S3UploadUrlResponseDto> {
         const response = await this.coverUploadUrlRaw(requestParameters, initOverrides);
@@ -228,8 +217,8 @@ export class AppsCoverApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Удаляет обложку приложения.
+     * Удалить обложку приложения
      */
     async deleteCoverRaw(requestParameters: DeleteCoverRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -247,11 +236,7 @@ export class AppsCoverApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_settings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_settings"]]]);
         const response = await this.request({
             path: `/api/apps/{id}/cover`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'DELETE',
@@ -263,8 +248,8 @@ export class AppsCoverApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Удаляет обложку приложения.
+     * Удалить обложку приложения
      */
     async deleteCover(requestParameters: DeleteCoverRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppResponseDto> {
         const response = await this.deleteCoverRaw(requestParameters, initOverrides);

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,55 +10,55 @@
  * Do not edit the class manually.
  */
 /**
- * AutomationPerformanceSummaryDto.
+ * Поле AutomationPerformanceSummaryDto.
  * @export
  * @interface AutomationPerformanceSummaryDto
  */
 export interface AutomationPerformanceSummaryDto {
     /**
-     * started steps.
+     * Поле started steps.
      * @type {number}
      * @memberof AutomationPerformanceSummaryDto
      */
     startedSteps: number;
     /**
-     * completed steps.
+     * Поле completed steps.
      * @type {number}
      * @memberof AutomationPerformanceSummaryDto
      */
     completedSteps: number;
     /**
-     * .
+     * Среднее число завершённых шагов в секунду за весь выбранный период.
      * @type {number}
      * @memberof AutomationPerformanceSummaryDto
      */
     averageStepsPerSecond: number;
     /**
-     * UTC- .
+     * Максимальное число стартовавших шагов в одном секундном UTC-окне за выбранный период.
      * @type {number}
      * @memberof AutomationPerformanceSummaryDto
      */
     peakStepsPerSecond: number;
     /**
-     * .
+     * Средняя тарифная задержка среди задержанных шагов за выбранный период.
      * @type {number}
      * @memberof AutomationPerformanceSummaryDto
      */
     averageTariffQueueDelayMs: number | null;
     /**
-     * .
+     * Максимальная тарифная задержка отдельного шага за выбранный период.
      * @type {number}
      * @memberof AutomationPerformanceSummaryDto
      */
     maxTariffQueueDelayMs: number | null;
     /**
-     * public steps per second limit.
+     * Поле public steps per second limit.
      * @type {number}
      * @memberof AutomationPerformanceSummaryDto
      */
     publicStepsPerSecondLimit: number | null;
     /**
-     * : healthy, limited, insufficient_data.
+     * Допустимые значения: healthy, limited, insufficient_data.
      * @type {string}
      * @memberof AutomationPerformanceSummaryDto
      */

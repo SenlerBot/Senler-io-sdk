@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,25 +14,25 @@
 
 import { mapValues } from '../runtime';
 /**
- * StatisticsMetricDeltaDto.
+ * Поле StatisticsMetricDeltaDto.
  * @export
  * @interface StatisticsMetricDeltaDto
  */
 export interface StatisticsMetricDeltaDto {
     /**
-     *
+     * Значение за текущий период
      * @type {number}
      * @memberof StatisticsMetricDeltaDto
      */
     value: number;
     /**
-     *
+     * Значение за предыдущий такой же период
      * @type {number}
      * @memberof StatisticsMetricDeltaDto
      */
     previousValue: number;
     /**
-     * , %
+     * Изменение относительно предыдущего периода, %
      * @type {number}
      * @memberof StatisticsMetricDeltaDto
      */

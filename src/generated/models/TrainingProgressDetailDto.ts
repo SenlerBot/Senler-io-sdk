@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,49 +22,49 @@ import {
 } from './TrainingTaskStatusParamsDto';
 
 /**
- * TrainingProgressDetailDto.
+ * Поле TrainingProgressDetailDto.
  * @export
  * @interface TrainingProgressDetailDto
  */
 export interface TrainingProgressDetailDto {
     /**
-     *
+     * Текущий шаг
      * @type {string}
      * @memberof TrainingProgressDetailDto
      */
     currentStep?: string;
     /**
-     *
+     * Завершено шагов
      * @type {number}
      * @memberof TrainingProgressDetailDto
      */
     stepsCompleted?: number;
     /**
-     *
+     * Всего шагов
      * @type {number}
      * @memberof TrainingProgressDetailDto
      */
     stepsTotal?: number;
     /**
-     *
+     * Процент прогресса
      * @type {number}
      * @memberof TrainingProgressDetailDto
      */
     progressPercent?: number;
     /**
-     *
+     * Машинный код текущего статуса задачи
      * @type {string}
      * @memberof TrainingProgressDetailDto
      */
     statusCode?: TrainingProgressDetailDtoStatusCodeEnum;
     /**
-     *
+     * Параметры машинного статуса
      * @type {TrainingTaskStatusParamsDto}
      * @memberof TrainingProgressDetailDto
      */
     statusParams?: TrainingTaskStatusParamsDto;
     /**
-     *
+     * Время начала текущего шага
      * @type {string}
      * @memberof TrainingProgressDetailDto
      */

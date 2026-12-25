@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,49 +22,49 @@ import {
 } from './AppDescriptionDto';
 
 /**
- * PublicDocumentationAppDto.
+ * Поле PublicDocumentationAppDto.
  * @export
  * @interface PublicDocumentationAppDto
  */
 export interface PublicDocumentationAppDto {
     /**
-     * ID
+     * ID приложения
      * @type {string}
      * @memberof PublicDocumentationAppDto
      */
     id: string;
     /**
-     *
+     * Ключ приложения в публичном маршруте документации
      * @type {string}
      * @memberof PublicDocumentationAppDto
      */
     slug: string;
     /**
-     *
+     * Название приложения
      * @type {string}
      * @memberof PublicDocumentationAppDto
      */
     name: string;
     /**
-     * : oauth , sales_funnel , plugin
+     * Тип приложения: oauth — интеграция на сайте, sales_funnel — готовое решение, plugin — плагин
      * @type {string}
      * @memberof PublicDocumentationAppDto
      */
     type: PublicDocumentationAppDtoTypeEnum;
     /**
-     *
+     * Локализованное описание
      * @type {AppDescriptionDto}
      * @memberof PublicDocumentationAppDto
      */
     description: AppDescriptionDto;
     /**
-     * URL
+     * URL иконки
      * @type {string}
      * @memberof PublicDocumentationAppDto
      */
     iconUrl: string | null;
     /**
-     * Markdown-
+     * Доступные языки Markdown-документации
      * @type {Array<string>}
      * @memberof PublicDocumentationAppDto
      */

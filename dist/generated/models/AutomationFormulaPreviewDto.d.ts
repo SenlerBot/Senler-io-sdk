@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,31 +11,31 @@
  */
 import type { AutomationFormulaSampleDto } from './AutomationFormulaSampleDto';
 /**
- * AutomationFormulaPreviewDto.
+ * Поле AutomationFormulaPreviewDto.
  * @export
  * @interface AutomationFormulaPreviewDto
  */
 export interface AutomationFormulaPreviewDto {
     /**
-     * expression.
+     * Поле expression.
      * @type {string}
      * @memberof AutomationFormulaPreviewDto
      */
     expression: string;
     /**
-     * false . true .
+     * При false проверяется синтаксис и возвращаются ссылки на переменные. При true дополнительно вычисляется результат только на переданных примерах.
      * @type {boolean}
      * @memberof AutomationFormulaPreviewDto
      */
     evaluate?: boolean;
     /**
-     * variables.
+     * Список значений поля variables.
      * @type {Array<AutomationFormulaSampleDto>}
      * @memberof AutomationFormulaPreviewDto
      */
     variables?: Array<AutomationFormulaSampleDto>;
     /**
-     * variable_value_type .
+     * Проверить соответствие результата типу variable_value_type выбранного шага.
      * @type {string}
      * @memberof AutomationFormulaPreviewDto
      */

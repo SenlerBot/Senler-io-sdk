@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * UpdateWidgetSettingsResponseDto.
+ * Поле UpdateWidgetSettingsResponseDto.
  * @export
  * @interface UpdateWidgetSettingsResponseDto
  */
 export interface UpdateWidgetSettingsResponseDto {
     /**
-     *
+     * Успешность операции
      * @type {boolean}
      * @memberof UpdateWidgetSettingsResponseDto
      */
     success: boolean;
     /**
-     * HTML
+     * Обновлённый HTML код для вставки на сайт
      * @type {string}
      * @memberof UpdateWidgetSettingsResponseDto
      */
     widgetCode: string;
     /**
-     * URL iframe
+     * URL iframe виджета
      * @type {string}
      * @memberof UpdateWidgetSettingsResponseDto
      */

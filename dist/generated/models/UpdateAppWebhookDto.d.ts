@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,31 +10,31 @@
  * Do not edit the class manually.
  */
 /**
- * UpdateAppWebhookDto.
+ * Поле UpdateAppWebhookDto.
  * @export
  * @interface UpdateAppWebhookDto
  */
 export interface UpdateAppWebhookDto {
     /**
-     *
+     * Новое понятное пользователю название исходящего уведомления
      * @type {string}
      * @memberof UpdateAppWebhookDto
      */
     name?: string;
     /**
-     * URL
+     * Новый внешний URL для получения событий
      * @type {string}
      * @memberof UpdateAppWebhookDto
      */
     url?: string;
     /**
-     *
+     * Новый список типов событий
      * @type {Array<string>}
      * @memberof UpdateAppWebhookDto
      */
     events?: Array<UpdateAppWebhookDtoEventsEnum>;
     /**
-     *
+     * Статус настройки отправки событий
      * @type {string}
      * @memberof UpdateAppWebhookDto
      */

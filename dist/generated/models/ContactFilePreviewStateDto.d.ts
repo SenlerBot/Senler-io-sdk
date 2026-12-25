@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,67 +11,67 @@
  */
 import type { ContactTablePreviewDto } from './ContactTablePreviewDto';
 /**
- * ContactFilePreviewStateDto.
+ * Поле ContactFilePreviewStateDto.
  * @export
  * @interface ContactFilePreviewStateDto
  */
 export interface ContactFilePreviewStateDto {
     /**
-     *
+     * Идентификатор процесса подготовки или импорта
      * @type {string}
      * @memberof ContactFilePreviewStateDto
      */
     processId: string;
     /**
-     * : pending, preparing, processing, completed, failed, cancelled.
+     * Допустимые значения: pending, preparing, processing, completed, failed, cancelled.
      * @type {string}
      * @memberof ContactFilePreviewStateDto
      */
     status: ContactFilePreviewStateDtoStatusEnum;
     /**
-     * : read, plan, ready.
+     * Допустимые значения: read, plan, ready.
      * @type {string}
      * @memberof ContactFilePreviewStateDto
      */
     phase: ContactFilePreviewStateDtoPhaseEnum;
     /**
-     *
+     * Количество прочитанных байтов файла
      * @type {number}
      * @memberof ContactFilePreviewStateDto
      */
     readBytes: number;
     /**
-     *
+     * Полный размер файла в байтах
      * @type {number}
      * @memberof ContactFilePreviewStateDto
      */
     fileBytes: number;
     /**
-     *
+     * Количество строк с готовым планом
      * @type {number}
      * @memberof ContactFilePreviewStateDto
      */
     processedRows: number;
     /**
-     *
+     * Количество прочитанных строк данных
      * @type {number}
      * @memberof ContactFilePreviewStateDto
      */
     totalRows: number;
     /**
-     * expires at.
+     * Поле expires at.
      * @type {Date}
      * @memberof ContactFilePreviewStateDto
      */
     expiresAt: Date;
     /**
-     * error.
+     * Поле error.
      * @type {string}
      * @memberof ContactFilePreviewStateDto
      */
     error?: string;
     /**
-     * , ;
+     * Итоги проверки файла, примеры изменений и первые ошибки; доступны после завершения подготовки
      * @type {ContactTablePreviewDto}
      * @memberof ContactFilePreviewStateDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -51,63 +51,63 @@ export interface DialogVariableDefinitionsUpdateRequest {
  */
 export declare class DialogVariableDefinitionsApi extends runtime.BaseAPI {
     /**
-     * , . , , .
-     *
+     * Создаёт проектное определение переменной, доступной отдельно в каждом диалоге. Если определение с тем же именем было удалено, восстанавливает его только с исходным типом и схемой, не затрагивая сохранённые значения.
+     * Создать определение переменной диалога
      */
     dialogVariableDefinitionsCreateRaw(requestParameters: DialogVariableDefinitionsCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogVariableDefinitionResponseDto>>;
     /**
-     * , . , , .
-     *
+     * Создаёт проектное определение переменной, доступной отдельно в каждом диалоге. Если определение с тем же именем было удалено, восстанавливает его только с исходным типом и схемой, не затрагивая сохранённые значения.
+     * Создать определение переменной диалога
      */
     dialogVariableDefinitionsCreate(requestParameters: DialogVariableDefinitionsCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogVariableDefinitionResponseDto>;
     /**
-     * . , .
-     * ,
+     * Мягко удаляет проектное определение. Уже записанные значения остаются в диалогах и снова становятся доступны после восстановления определения с тем же именем, типом и схемой.
+     * Удалить определение переменной диалога, сохранив значения
      */
     dialogVariableDefinitionsDeactivateRaw(requestParameters: DialogVariableDefinitionsDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeleteValues200Response>>;
     /**
-     * . , .
-     * ,
+     * Мягко удаляет проектное определение. Уже записанные значения остаются в диалогах и снова становятся доступны после восстановления определения с тем же именем, типом и схемой.
+     * Удалить определение переменной диалога, сохранив значения
      */
     dialogVariableDefinitionsDeactivate(requestParameters: DialogVariableDefinitionsDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeleteValues200Response>;
     /**
-     * . , , .
-     *
+     * Позволяет посмотреть определение переменной диалога для всего проекта. Возвращает тип, схему проверки, описание и инструкцию для агента.
+     * Получить определение и схему переменной диалога по имени
      */
     dialogVariableDefinitionsGetByIdRaw(requestParameters: DialogVariableDefinitionsGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogVariableDefinitionResponseDto>>;
     /**
-     * . , , .
-     *
+     * Позволяет посмотреть определение переменной диалога для всего проекта. Возвращает тип, схему проверки, описание и инструкцию для агента.
+     * Получить определение и схему переменной диалога по имени
      */
     dialogVariableDefinitionsGetById(requestParameters: DialogVariableDefinitionsGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogVariableDefinitionResponseDto>;
     /**
-     * . .
-     * ID
+     * Возвращает активные проектные определения по их постоянным идентификаторам. Используется для разрешения сохранённых привязок агента.
+     * Получить определения переменных диалога по стабильным ID
      */
     dialogVariableDefinitionsGetByIdsRaw(requestParameters: DialogVariableDefinitionsGetByIdsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<DialogVariableDefinitionResponseDto>>>;
     /**
-     * . .
-     * ID
+     * Возвращает активные проектные определения по их постоянным идентификаторам. Используется для разрешения сохранённых привязок агента.
+     * Получить определения переменных диалога по стабильным ID
      */
     dialogVariableDefinitionsGetByIds(requestParameters: DialogVariableDefinitionsGetByIdsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<DialogVariableDefinitionResponseDto>>;
     /**
-     * , .
-     *
+     * Возвращает активные проектные определения переменных диалогов с пагинацией и необязательным поиском по имени, описанию или инструкции агента.
+     * Получить определения переменных диалогов
      */
     dialogVariableDefinitionsListRaw(requestParameters: DialogVariableDefinitionsListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogVariableDefinitionListResponseDto>>;
     /**
-     * , .
-     *
+     * Возвращает активные проектные определения переменных диалогов с пагинацией и необязательным поиском по имени, описанию или инструкции агента.
+     * Получить определения переменных диалогов
      */
     dialogVariableDefinitionsList(requestParameters: DialogVariableDefinitionsListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogVariableDefinitionListResponseDto>;
     /**
-     * , . .
-     *
+     * Обновляет описание, инструкцию агента и допустимую схему определения. Тип и схема не могут изменяться после сохранения значений.
+     * Обновить определение переменной диалога
      */
     dialogVariableDefinitionsUpdateRaw(requestParameters: DialogVariableDefinitionsUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogVariableDefinitionResponseDto>>;
     /**
-     * , . .
-     *
+     * Обновляет описание, инструкцию агента и допустимую схему определения. Тип и схема не могут изменяться после сохранения значений.
+     * Обновить определение переменной диалога
      */
     dialogVariableDefinitionsUpdate(requestParameters: DialogVariableDefinitionsUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogVariableDefinitionResponseDto>;
 }

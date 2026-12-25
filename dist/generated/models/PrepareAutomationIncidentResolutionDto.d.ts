@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,79 +10,79 @@
  * Do not edit the class manually.
  */
 /**
- * PrepareAutomationIncidentResolutionDto.
+ * Поле PrepareAutomationIncidentResolutionDto.
  * @export
  * @interface PrepareAutomationIncidentResolutionDto
  */
 export interface PrepareAutomationIncidentResolutionDto {
     /**
-     * . .
+     * Только процессы с незакрытыми ошибками выполнения. По умолчанию исключает тестовые процессы.
      * @type {boolean}
      * @memberof PrepareAutomationIncidentResolutionDto
      */
     requiresAttention?: boolean;
     /**
-     * UUID. .
+     * Только процессы с незакрытой ошибкой на шаге с этим UUID. По умолчанию возвращаются рабочие процессы.
      * @type {string}
      * @memberof PrepareAutomationIncidentResolutionDto
      */
     incidentNodeId?: string;
     /**
-     * ID .
+     * Точный ID процесса.
      * @type {string}
      * @memberof PrepareAutomationIncidentResolutionDto
      */
     runId?: string;
     /**
-     * ID , 24 . channel_id, .
+     * ID контакта в проекте, 24 шестнадцатеричных символа. Канал указывается отдельно в channel_id, если метод поддерживает выбор канала.
      * @type {string}
      * @memberof PrepareAutomationIncidentResolutionDto
      */
     contactId?: string;
     /**
-     * .
+     * Точный диалог процесса.
      * @type {string}
      * @memberof PrepareAutomationIncidentResolutionDto
      */
     dialogId?: string;
     /**
-     * .
+     * Точный статус процесса.
      * @type {string}
      * @memberof PrepareAutomationIncidentResolutionDto
      */
     status?: PrepareAutomationIncidentResolutionDtoStatusEnum;
     /**
-     * : active parked ; completed ; failed .
+     * Состояние выполнения: active и parked учитывают общую паузу; completed включает завершённые с ошибками; failed — все процессы с ошибками.
      * @type {string}
      * @memberof PrepareAutomationIncidentResolutionDto
      */
     state?: PrepareAutomationIncidentResolutionDtoStateEnum;
     /**
-     * .
+     * Фильтр тестовых или боевых процессов.
      * @type {boolean}
      * @memberof PrepareAutomationIncidentResolutionDto
      */
     isTest?: boolean;
     /**
-     * , .
+     * Процессы, запущенные не раньше указанного времени.
      * @type {Date}
      * @memberof PrepareAutomationIncidentResolutionDto
      */
     startedAfter?: Date;
     /**
-     * , .
+     * Процессы, запущенные не позже указанного времени.
      * @type {Date}
      * @memberof PrepareAutomationIncidentResolutionDto
      */
     startedBefore?: Date;
     /**
-     * ID . .
+     * Точный ID исходного события. Используется для отслеживания тестового запуска.
      * @type {string}
      * @memberof PrepareAutomationIncidentResolutionDto
      */
     sourceEventId?: string;
     /**
-     * . UUID.
+     * Идентификатор запроса. При повторном запросе передайте тот же UUID.
      * @type {string}
      * @memberof PrepareAutomationIncidentResolutionDto
      */

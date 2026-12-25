@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -13,26 +13,26 @@
  */
 
 import { mapValues } from '../runtime';
-import type { LandingBlockVariantDtoBlock } from './LandingBlockVariantDtoBlock';
+import type { LandingVariantAcknowledgementDtoBlock } from './LandingVariantAcknowledgementDtoBlock';
 import {
-    LandingBlockVariantDtoBlockFromJSON,
-    LandingBlockVariantDtoBlockFromJSONTyped,
-    LandingBlockVariantDtoBlockToJSON,
-    LandingBlockVariantDtoBlockToJSONTyped,
-} from './LandingBlockVariantDtoBlock';
+    LandingVariantAcknowledgementDtoBlockFromJSON,
+    LandingVariantAcknowledgementDtoBlockFromJSONTyped,
+    LandingVariantAcknowledgementDtoBlockToJSON,
+    LandingVariantAcknowledgementDtoBlockToJSONTyped,
+} from './LandingVariantAcknowledgementDtoBlock';
 
 /**
- * LandingBlockContentMutationResponseDto.
+ * Поле LandingBlockContentMutationResponseDto.
  * @export
  * @interface LandingBlockContentMutationResponseDto
  */
 export interface LandingBlockContentMutationResponseDto {
     /**
      *
-     * @type {LandingBlockVariantDtoBlock}
+     * @type {LandingVariantAcknowledgementDtoBlock}
      * @memberof LandingBlockContentMutationResponseDto
      */
-    block: LandingBlockVariantDtoBlock;
+    block: LandingVariantAcknowledgementDtoBlock;
 }
 
 /**
@@ -53,7 +53,7 @@ export function LandingBlockContentMutationResponseDtoFromJSONTyped(json: any, i
     }
     return {
 
-        'block': LandingBlockVariantDtoBlockFromJSON(json['block']),
+        'block': LandingVariantAcknowledgementDtoBlockFromJSON(json['block']),
     };
 }
 
@@ -68,6 +68,6 @@ export function LandingBlockContentMutationResponseDtoToJSONTyped(value?: Landin
 
     return {
 
-        'block': LandingBlockVariantDtoBlockToJSON(value['block']),
+        'block': LandingVariantAcknowledgementDtoBlockToJSON(value['block']),
     };
 }

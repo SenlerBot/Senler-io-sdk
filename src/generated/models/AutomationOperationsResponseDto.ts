@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,43 +22,43 @@ import {
 } from './AutomationDraftOperationResponseDto';
 
 /**
- * AutomationOperationsResponseDto.
+ * Поле AutomationOperationsResponseDto.
  * @export
  * @interface AutomationOperationsResponseDto
  */
 export interface AutomationOperationsResponseDto {
     /**
-     * sequence.
+     * Принятые операции после указанной sequence.
      * @type {Array<AutomationDraftOperationResponseDto>}
      * @memberof AutomationOperationsResponseDto
      */
     items: Array<AutomationDraftOperationResponseDto>;
     /**
-     * sequence.
+     * Последняя возвращённая sequence.
      * @type {number}
      * @memberof AutomationOperationsResponseDto
      */
     lastSequence: number;
     /**
-     * true sequence compaction; graph snapshot.
+     * При true запрошенная sequence уже удалена compaction; клиент должен получить свежий graph snapshot.
      * @type {boolean}
      * @memberof AutomationOperationsResponseDto
      */
     snapshotRequired: boolean;
     /**
-     * sequence .
+     * Текущая sequence черновика.
      * @type {number}
      * @memberof AutomationOperationsResponseDto
      */
     currentSequence: number;
     /**
-     * , .
+     * Текущая ревизия, включая изменения без записи в журнале.
      * @type {number}
      * @memberof AutomationOperationsResponseDto
      */
     currentRevision: number;
     /**
-     * .
+     * Время изменения настроек автоматизации.
      * @type {Date}
      * @memberof AutomationOperationsResponseDto
      */

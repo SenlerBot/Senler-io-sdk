@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,31 +10,31 @@
  * Do not edit the class manually.
  */
 /**
- * WidgetRequestContextDto.
+ * Поле WidgetRequestContextDto.
  * @export
  * @interface WidgetRequestContextDto
  */
 export interface WidgetRequestContextDto {
     /**
-     * SDK
+     * Идентификатор запроса SDK
      * @type {string}
      * @memberof WidgetRequestContextDto
      */
     id?: string;
     /**
-     *
+     * Маршрут запроса виджета
      * @type {string}
      * @memberof WidgetRequestContextDto
      */
     ref?: string;
     /**
-     *
+     * Использовать предыдущие сообщения при подготовке ответа
      * @type {boolean}
      * @memberof WidgetRequestContextDto
      */
     includeHistory: boolean;
     /**
-     *
+     * Снимок ожидаемых отвечающих агентов
      * @type {Array<string>}
      * @memberof WidgetRequestContextDto
      */

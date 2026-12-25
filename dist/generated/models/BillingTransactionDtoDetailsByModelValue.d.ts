@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * details by model.*.
+ * Поле details by model.*.
  * @export
  * @interface BillingTransactionDtoDetailsByModelValue
  */
 export interface BillingTransactionDtoDetailsByModelValue {
     /**
-     * usage events.
+     * Поле usage events.
      * @type {number}
      * @memberof BillingTransactionDtoDetailsByModelValue
      */
     usageEvents?: number;
     /**
-     * , (/); : 1.25 = 125
+     * Стоимость, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof BillingTransactionDtoDetailsByModelValue
      */
     cost?: number;
     /**
-     * tokens.
+     * Поле tokens.
      * @type {number}
      * @memberof BillingTransactionDtoDetailsByModelValue
      */

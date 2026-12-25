@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,37 +11,37 @@
  */
 import type { AutomationNodeSearchItemDto } from './AutomationNodeSearchItemDto';
 /**
- * AutomationNodeSearchResponseDto.
+ * Поле AutomationNodeSearchResponseDto.
  * @export
  * @interface AutomationNodeSearchResponseDto
  */
 export interface AutomationNodeSearchResponseDto {
     /**
-     * .
+     * Прочитанный вариант схемы.
      * @type {string}
      * @memberof AutomationNodeSearchResponseDto
      */
     view: AutomationNodeSearchResponseDtoViewEnum;
     /**
-     * . expected_revision .
+     * Ревизия черновика или номер опубликованной версии. Передайте как expected_revision для согласованного следующего чтения.
      * @type {number}
      * @memberof AutomationNodeSearchResponseDto
      */
     revision: number;
     /**
-     * ID ; null .
+     * ID опубликованной версии; null для черновика.
      * @type {string}
      * @memberof AutomationNodeSearchResponseDto
      */
     versionId: string | null;
     /**
-     * .
+     * Найденные шаги без конфигураций.
      * @type {Array<AutomationNodeSearchItemDto>}
      * @memberof AutomationNodeSearchResponseDto
      */
     items: Array<AutomationNodeSearchItemDto>;
     /**
-     * ; null, .
+     * Курсор следующей страницы; null, если результаты закончились.
      * @type {string}
      * @memberof AutomationNodeSearchResponseDto
      */

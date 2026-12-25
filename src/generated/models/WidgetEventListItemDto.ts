@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -99,121 +99,121 @@ import {
 } from './WidgetAttachmentDto';
 
 /**
- * WidgetEventListItemDto.
+ * Поле WidgetEventListItemDto.
  * @export
  * @interface WidgetEventListItemDto
  */
 export interface WidgetEventListItemDto {
     /**
-     *
+     * Связь с карточкой живого разговора
      * @type {EventLiveVoiceDto}
      * @memberof WidgetEventListItemDto
      */
     liveVoice?: EventLiveVoiceDto;
     /**
-     * ID
+     * ID события
      * @type {string}
      * @memberof WidgetEventListItemDto
      */
     id: string;
     /**
-     * ID
+     * ID диалога
      * @type {string}
      * @memberof WidgetEventListItemDto
      */
     dialogId: string;
     /**
-     *
+     * Тип события виджета
      * @type {string}
      * @memberof WidgetEventListItemDto
      */
     actionType: WidgetEventListItemDtoActionTypeEnum;
     /**
-     * ( )
+     * Тип сущности (используется для фильтрации на фронте)
      * @type {string}
      * @memberof WidgetEventListItemDto
      */
     targetType: WidgetEventListItemDtoTargetTypeEnum;
     /**
-     * (ISO8601)
+     * Временная метка (ISO8601)
      * @type {string}
      * @memberof WidgetEventListItemDto
      */
     timestamp: string;
     /**
-     * (ISO8601)
+     * Когда состояние события обновлялось последний раз (ISO8601)
      * @type {string}
      * @memberof WidgetEventListItemDto
      */
     updatedAt: string;
     /**
-     *
+     * Монотонная версия состояния события
      * @type {number}
      * @memberof WidgetEventListItemDto
      */
     eventVersion: number;
     /**
-     *
+     * Структурированное сообщение
      * @type {WidgetEventMessageDto}
      * @memberof WidgetEventListItemDto
      */
     message?: WidgetEventMessageDto;
     /**
-     * ,
+     * Единый массив тегов контекста, приложенных к сообщению виджета
      * @type {Array<WidgetContextItemDto>}
      * @memberof WidgetEventListItemDto
      */
     contextItems?: Array<WidgetContextItemDto>;
     /**
-     * (shape cabinet sender)
+     * Информация об отправителе (shape совпадает с cabinet sender)
      * @type {EventSenderDto}
      * @memberof WidgetEventListItemDto
      */
     sender?: EventSenderDto;
     /**
-     *
+     * Полный актуальный массив вложений события
      * @type {Array<WidgetAttachmentDto>}
      * @memberof WidgetEventListItemDto
      */
     attachments: Array<WidgetAttachmentDto>;
     /**
-     * , widget UI
+     * Кнопки события, сгруппированные по строкам для widget UI
      * @type {Array<WidgetButtonRowDto>}
      * @memberof WidgetEventListItemDto
      */
     buttons?: Array<WidgetButtonRowDto>;
     /**
-     * status
+     * Подмножество status события
      * @type {WidgetEventStatusDto}
      * @memberof WidgetEventListItemDto
      */
     status?: WidgetEventStatusDto;
     /**
-     * message_interactions
+     * Подмножество message_interactions события
      * @type {WidgetEventMessageInteractionsDto}
      * @memberof WidgetEventListItemDto
      */
     messageInteractions?: WidgetEventMessageInteractionsDto;
     /**
-     *
+     * Пользовательская ошибка события
      * @type {WidgetEventErrorDto}
      * @memberof WidgetEventListItemDto
      */
     error?: WidgetEventErrorDto;
     /**
-     * : page_element_action execute_widget_custom_action.
+     * Данные инструмента для выполнения в браузере: page_element_action или execute_widget_custom_action.
      * @type {WidgetEventToolDto}
      * @memberof WidgetEventListItemDto
      */
     tool?: WidgetEventToolDto;
     /**
-     * / rollback data
+     * Иерархия / rollback data
      * @type {WidgetEventHierarchyDto}
      * @memberof WidgetEventListItemDto
      */
     hierarchy?: WidgetEventHierarchyDto;
     /**
-     * ( action_type = button_clicked)
+     * Данные клика по кнопке (только для action_type = button_clicked)
      * @type {WidgetButtonClickDto}
      * @memberof WidgetEventListItemDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,61 +22,61 @@ import {
 } from './AmbassadorWebhookDataDto';
 
 /**
- * AmbassadorWebhookDto.
+ * Поле AmbassadorWebhookDto.
  * @export
  * @interface AmbassadorWebhookDto
  */
 export interface AmbassadorWebhookDto {
     /**
-     * ID Senler
+     * ID канала отправителя в Senler
      * @type {number}
      * @memberof AmbassadorWebhookDto
      */
     channelId: number;
     /**
-     * ID
+     * ID комнаты отправителя
      * @type {number}
      * @memberof AmbassadorWebhookDto
      */
     roomId: number;
     /**
-     * ID
+     * ID спринта
      * @type {number}
      * @memberof AmbassadorWebhookDto
      */
     sprintId: number;
     /**
-     * ID : 1-ID , 2-ID Telegram
+     * Тип канала и ID пользователя: 1-ID для ВК, 2-ID для Telegram
      * @type {string}
      * @memberof AmbassadorWebhookDto
      */
     ambassadorId: string;
     /**
-     * ;
+     * Секрет комнаты; передаётся только сервером отправителя
      * @type {string}
      * @memberof AmbassadorWebhookDto
      */
     secret: string;
     /**
-     *
+     * Действие
      * @type {string}
      * @memberof AmbassadorWebhookDto
      */
     action: AmbassadorWebhookDtoActionEnum;
     /**
-     * UUID
+     * UUID проекта привлечённого клиента
      * @type {string}
      * @memberof AmbassadorWebhookDto
      */
     uniqueId: string;
     /**
-     * ,
+     * Защитный код сайта, возвращённый отправителем
      * @type {string}
      * @memberof AmbassadorWebhookDto
      */
     securityCode: string;
     /**
-     *
+     * Промокод и номинал
      * @type {AmbassadorWebhookDataDto}
      * @memberof AmbassadorWebhookDto
      */

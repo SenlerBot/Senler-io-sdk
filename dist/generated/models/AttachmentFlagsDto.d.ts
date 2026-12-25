@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,31 +10,31 @@
  * Do not edit the class manually.
  */
 /**
- * AttachmentFlagsDto.
+ * Поле AttachmentFlagsDto.
  * @export
  * @interface AttachmentFlagsDto
  */
 export interface AttachmentFlagsDto {
     /**
-     *
+     * У вложения есть аудиодорожка
      * @type {boolean}
      * @memberof AttachmentFlagsDto
      */
     hasAudio?: boolean;
     /**
-     *
+     * У вложения есть видеодорожка
      * @type {boolean}
      * @memberof AttachmentFlagsDto
      */
     hasVideo?: boolean;
     /**
-     *
+     * Вложение является анимацией
      * @type {boolean}
      * @memberof AttachmentFlagsDto
      */
     isAnimated?: boolean;
     /**
-     *
+     * Видео имеет круглый формат
      * @type {boolean}
      * @memberof AttachmentFlagsDto
      */

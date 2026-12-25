@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,43 +12,43 @@
 import type { AutomationUsageSummaryDto } from './AutomationUsageSummaryDto';
 import type { AutomationUsagePointDto } from './AutomationUsagePointDto';
 /**
- * AutomationUsageResponseDto.
+ * Поле AutomationUsageResponseDto.
  * @export
  * @interface AutomationUsageResponseDto
  */
 export interface AutomationUsageResponseDto {
     /**
-     * data through.
+     * Поле data through.
      * @type {Date}
      * @memberof AutomationUsageResponseDto
      */
     dataThrough: Date;
     /**
-     * telemetry coverage from.
+     * Поле telemetry coverage from.
      * @type {Date}
      * @memberof AutomationUsageResponseDto
      */
     telemetryCoverageFrom: Date | null;
     /**
-     * : 5m, 1h, 6h, 1d.
+     * Допустимые значения: 5m, 1h, 6h, 1d.
      * @type {string}
      * @memberof AutomationUsageResponseDto
      */
     granularity: AutomationUsageResponseDtoGranularityEnum;
     /**
-     * public steps per second limit.
+     * Поле public steps per second limit.
      * @type {number}
      * @memberof AutomationUsageResponseDto
      */
     publicStepsPerSecondLimit: number | null;
     /**
-     * .
+     * Сводные показатели использования автоматизации за выбранный период.
      * @type {AutomationUsageSummaryDto}
      * @memberof AutomationUsageResponseDto
      */
     summary: AutomationUsageSummaryDto;
     /**
-     * series.
+     * Список значений поля series.
      * @type {Array<AutomationUsagePointDto>}
      * @memberof AutomationUsageResponseDto
      */

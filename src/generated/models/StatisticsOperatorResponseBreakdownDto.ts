@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,73 +14,73 @@
 
 import { mapValues } from '../runtime';
 /**
- * StatisticsOperatorResponseBreakdownDto.
+ * Поле StatisticsOperatorResponseBreakdownDto.
  * @export
  * @interface StatisticsOperatorResponseBreakdownDto
  */
 export interface StatisticsOperatorResponseBreakdownDto {
     /**
-     * ID -
+     * ID пользователя-оператора
      * @type {string}
      * @memberof StatisticsOperatorResponseBreakdownDto
      */
     operatorUserId: string;
     /**
-     * Email
+     * Email оператора
      * @type {string}
      * @memberof StatisticsOperatorResponseBreakdownDto
      */
     operatorEmail?: string | null;
     /**
-     *
+     * Имя оператора
      * @type {string}
      * @memberof StatisticsOperatorResponseBreakdownDto
      */
     operatorFirstName?: string | null;
     /**
-     *
+     * Фамилия оператора
      * @type {string}
      * @memberof StatisticsOperatorResponseBreakdownDto
      */
     operatorLastName?: string | null;
     /**
-     *
+     * Аватар оператора
      * @type {string}
      * @memberof StatisticsOperatorResponseBreakdownDto
      */
     operatorAvatarUrl?: string | null;
     /**
-     *
+     * Первые ответы оператора
      * @type {number}
      * @memberof StatisticsOperatorResponseBreakdownDto
      */
     firstResponsesCount: number;
     /**
-     * ,
+     * Все ответы оператора, попавшие в расчет времени ответа
      * @type {number}
      * @memberof StatisticsOperatorResponseBreakdownDto
      */
     responsesCount: number;
     /**
-     * , ; null
+     * Среднее время первого ответа, сек; null при отсутствии замеров
      * @type {number}
      * @memberof StatisticsOperatorResponseBreakdownDto
      */
     averageFirstResponseTimeSeconds: number | null;
     /**
-     * , ; null
+     * Среднее сырое время первого ответа без учета графика, сек; null при отсутствии замеров
      * @type {number}
      * @memberof StatisticsOperatorResponseBreakdownDto
      */
     averageFirstResponseRawTimeSeconds: number | null;
     /**
-     * , ; null
+     * Среднее время ответа, сек; null при отсутствии замеров
      * @type {number}
      * @memberof StatisticsOperatorResponseBreakdownDto
      */
     averageResponseTimeSeconds: number | null;
     /**
-     * , ; null
+     * Среднее сырое время ответа без учета графика, сек; null при отсутствии замеров
      * @type {number}
      * @memberof StatisticsOperatorResponseBreakdownDto
      */

@@ -1504,6 +1504,7 @@ __exportStar(require("./LandingUnavailablePublicSubscriptionCapabilityDto"), exp
 __exportStar(require("./LandingUnsubscriptionRequestDto"), exports);
 __exportStar(require("./LandingVariablesDto"), exports);
 __exportStar(require("./LandingVariantAcknowledgementDto"), exports);
+__exportStar(require("./LandingVariantAcknowledgementDtoBlock"), exports);
 __exportStar(require("./LandingVariantBindingDto"), exports);
 __exportStar(require("./LandingVariantInitialContentDto"), exports);
 __exportStar(require("./LandingVariantInitialContentDtoAction"), exports);
@@ -1899,6 +1900,7 @@ __exportStar(require("./SetLandingSubscribeActionDto"), exports);
 __exportStar(require("./SetLandingTelegramMiniAppDto"), exports);
 __exportStar(require("./SetLandingVkAppTargetDto"), exports);
 __exportStar(require("./SetLandingWebSettingsDto"), exports);
+__exportStar(require("./SetLandingWebSettingsDtoTarget"), exports);
 __exportStar(require("./SetMessageReactionDto"), exports);
 __exportStar(require("./SetSoundMuteDto"), exports);
 __exportStar(require("./SetupWebhookDto"), exports);

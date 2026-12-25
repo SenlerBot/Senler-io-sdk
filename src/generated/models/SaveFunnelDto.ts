@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,25 +29,25 @@ import {
 } from './FunnelStageDto';
 
 /**
- * SaveFunnelDto.
+ * Поле SaveFunnelDto.
  * @export
  * @interface SaveFunnelDto
  */
 export interface SaveFunnelDto {
     /**
-     *
+     * Название воронки
      * @type {string}
      * @memberof SaveFunnelDto
      */
     name: string;
     /**
-     * ;
+     * Неудалённые этапы в порядке отображения; дата удаления задаётся сервером
      * @type {Array<FunnelStageDto>}
      * @memberof SaveFunnelDto
      */
     stages: Array<FunnelStageDto>;
     /**
-     * . ;
+     * Условия этапов. При совпадении выбирается самый дальний следующий этап; порядок правил не задаёт приоритет
      * @type {Array<FunnelRuleInputDto>}
      * @memberof SaveFunnelDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,19 +11,19 @@
  */
 import type { AutomationHttpRequestConfigDto } from './AutomationHttpRequestConfigDto';
 /**
- * AutomationHttpPreviewDto.
+ * Поле AutomationHttpPreviewDto.
  * @export
  * @interface AutomationHttpPreviewDto
  */
 export interface AutomationHttpPreviewDto {
     /**
-     * . , .
+     * Готовый тестовый запрос. Шаблоны переменных передаются буквально, без подстановки значений.
      * @type {AutomationHttpRequestConfigDto}
      * @memberof AutomationHttpPreviewDto
      */
     request: AutomationHttpRequestConfigDto;
     /**
-     * . - .
+     * Уникальный идентификатор запуска теста. При повторе из-за ошибки связи используйте тот же идентификатор.
      * @type {string}
      * @memberof AutomationHttpPreviewDto
      */

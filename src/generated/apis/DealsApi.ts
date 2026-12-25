@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -245,8 +246,8 @@ export interface UpdateDealsRequest {
 export class DealsApi extends runtime.BaseAPI {
 
     /**
-     * . .
-     *
+     * Операция в пределах выбранного проекта. Для повторной отправки команды используйте исходный ключ.
+     * Создать воронку сделок
      */
     async dealFunnelsRaw(requestParameters: DealFunnelsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DealFunnelDto>> {
         if (requestParameters['projectId'] == null) {
@@ -277,24 +278,7 @@ export class DealsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_deal_funnels"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_deal_funnels"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_deal_funnels"]],["oauth2-user",["can_manage_deal_funnels"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/deal-funnels`,
             method: 'POST',
@@ -307,8 +291,8 @@ export class DealsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Операция в пределах выбранного проекта. Для повторной отправки команды используйте исходный ключ.
+     * Создать воронку сделок
      */
     async dealFunnels(requestParameters: DealFunnelsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DealFunnelDto> {
         const response = await this.dealFunnelsRaw(requestParameters, initOverrides);
@@ -316,8 +300,8 @@ export class DealsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Операция в пределах выбранного проекта. Для повторной отправки команды используйте исходный ключ.
+     * Сохранить личное представление
      */
     async dealSavedViewsRaw(requestParameters: DealSavedViewsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DealSavedViewDto>> {
         if (requestParameters['projectId'] == null) {
@@ -348,24 +332,7 @@ export class DealsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/deal-saved-views`,
             method: 'POST',
@@ -378,8 +345,8 @@ export class DealsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Операция в пределах выбранного проекта. Для повторной отправки команды используйте исходный ключ.
+     * Сохранить личное представление
      */
     async dealSavedViews(requestParameters: DealSavedViewsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DealSavedViewDto> {
         const response = await this.dealSavedViewsRaw(requestParameters, initOverrides);
@@ -387,8 +354,8 @@ export class DealsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Операция в пределах выбранного проекта. Для повторной отправки команды используйте исходный ключ.
+     * Создать задачу менеджера
      */
     async dealTasksRaw(requestParameters: DealTasksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DealDto>> {
         if (requestParameters['projectId'] == null) {
@@ -419,24 +386,7 @@ export class DealsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_deals"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_deals"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_deals"]],["oauth2-user",["can_manage_deals"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/deal-tasks`,
             method: 'POST',
@@ -449,8 +399,8 @@ export class DealsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Операция в пределах выбранного проекта. Для повторной отправки команды используйте исходный ключ.
+     * Создать задачу менеджера
      */
     async dealTasks(requestParameters: DealTasksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DealDto> {
         const response = await this.dealTasksRaw(requestParameters, initOverrides);
@@ -458,8 +408,8 @@ export class DealsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Операция в пределах выбранного проекта. Для повторной отправки команды используйте исходный ключ.
+     * Создать сделку
      */
     async dealsRaw(requestParameters: DealsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DealDto>> {
         if (requestParameters['projectId'] == null) {
@@ -490,24 +440,7 @@ export class DealsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_deals"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_deals"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_deals"]],["oauth2-user",["can_manage_deals"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/deals`,
             method: 'POST',
@@ -520,8 +453,8 @@ export class DealsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Операция в пределах выбранного проекта. Для повторной отправки команды используйте исходный ключ.
+     * Создать сделку
      */
     async deals(requestParameters: DealsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DealDto> {
         const response = await this.dealsRaw(requestParameters, initOverrides);
@@ -529,8 +462,8 @@ export class DealsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Операция в пределах выбранного проекта. Для повторной отправки команды используйте исходный ключ.
+     * Изменить этап или ответственного у выбранных сделок
      */
     async dealsBatchRaw(requestParameters: DealsBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DealsPageDto>> {
         if (requestParameters['projectId'] == null) {
@@ -561,24 +494,7 @@ export class DealsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_deals"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_deals"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_deals"]],["oauth2-user",["can_manage_deals"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/deals/batch`,
             method: 'POST',
@@ -591,8 +507,8 @@ export class DealsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Операция в пределах выбранного проекта. Для повторной отправки команды используйте исходный ключ.
+     * Изменить этап или ответственного у выбранных сделок
      */
     async dealsBatch(requestParameters: DealsBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DealsPageDto> {
         const response = await this.dealsBatchRaw(requestParameters, initOverrides);
@@ -600,8 +516,8 @@ export class DealsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Операция в пределах выбранного проекта. Для повторной отправки команды используйте исходный ключ.
+     * Добавить заметку
      */
     async dealsNotesRaw(requestParameters: DealsNotesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DealDto>> {
         if (requestParameters['projectId'] == null) {
@@ -639,24 +555,7 @@ export class DealsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_deals"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_deals"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_deals"]],["oauth2-user",["can_manage_deals"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/deals/{id}/notes`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -669,8 +568,8 @@ export class DealsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Операция в пределах выбранного проекта. Для повторной отправки команды используйте исходный ключ.
+     * Добавить заметку
      */
     async dealsNotes(requestParameters: DealsNotesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DealDto> {
         const response = await this.dealsNotesRaw(requestParameters, initOverrides);
@@ -678,8 +577,8 @@ export class DealsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Операция в пределах выбранного проекта. Для повторной отправки команды используйте исходный ключ.
+     * Повторить заказ
      */
     async dealsRepeatRaw(requestParameters: DealsRepeatRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DealDto>> {
         if (requestParameters['projectId'] == null) {
@@ -717,24 +616,7 @@ export class DealsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_deals"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_deals"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_deals"]],["oauth2-user",["can_manage_deals"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/deals/{id}/repeat`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -747,8 +629,8 @@ export class DealsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Операция в пределах выбранного проекта. Для повторной отправки команды используйте исходный ключ.
+     * Повторить заказ
      */
     async dealsRepeat(requestParameters: DealsRepeatRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DealDto> {
         const response = await this.dealsRepeatRaw(requestParameters, initOverrides);
@@ -756,8 +638,8 @@ export class DealsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Операция в пределах выбранного проекта. Для повторной отправки команды используйте исходный ключ.
+     * Удалить личное представление
      */
     async deleteDealSavedViewsRaw(requestParameters: DeleteDealSavedViewsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeleteDealViewDto>> {
         if (requestParameters['projectId'] == null) {
@@ -786,24 +668,7 @@ export class DealsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/deal-saved-views/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'DELETE',
@@ -815,8 +680,8 @@ export class DealsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Операция в пределах выбранного проекта. Для повторной отправки команды используйте исходный ключ.
+     * Удалить личное представление
      */
     async deleteDealSavedViews(requestParameters: DeleteDealSavedViewsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeleteDealViewDto> {
         const response = await this.deleteDealSavedViewsRaw(requestParameters, initOverrides);
@@ -824,8 +689,8 @@ export class DealsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Данные проекта с учётом доступных каналов и прав сотрудника.
+     * Воронки сделок и настройки сотрудника
      */
     async getDealFunnelsRaw(requestParameters: GetDealFunnelsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DealFunnelsDto>> {
         if (requestParameters['projectId'] == null) {
@@ -847,24 +712,7 @@ export class DealsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/deal-funnels`,
             method: 'GET',
@@ -876,8 +724,8 @@ export class DealsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Данные проекта с учётом доступных каналов и прав сотрудника.
+     * Воронки сделок и настройки сотрудника
      */
     async getDealFunnels(requestParameters: GetDealFunnelsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DealFunnelsDto> {
         const response = await this.getDealFunnelsRaw(requestParameters, initOverrides);
@@ -885,8 +733,8 @@ export class DealsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Данные проекта с учётом доступных каналов и прав сотрудника.
+     * Задачи менеджеров по сделкам
      */
     async getDealTasksRaw(requestParameters: GetDealTasksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DealTasksPageDto>> {
         if (requestParameters['projectId'] == null) {
@@ -936,24 +784,7 @@ export class DealsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/deal-tasks`,
             method: 'GET',
@@ -965,8 +796,8 @@ export class DealsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Данные проекта с учётом доступных каналов и прав сотрудника.
+     * Задачи менеджеров по сделкам
      */
     async getDealTasks(requestParameters: GetDealTasksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DealTasksPageDto> {
         const response = await this.getDealTasksRaw(requestParameters, initOverrides);
@@ -974,8 +805,8 @@ export class DealsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Данные проекта с учётом доступных каналов и прав сотрудника.
+     * Список и доска сделок
      */
     async getDealsRaw(requestParameters: GetDealsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DealsPageDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1053,24 +884,7 @@ export class DealsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/deals`,
             method: 'GET',
@@ -1082,8 +896,8 @@ export class DealsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Данные проекта с учётом доступных каналов и прав сотрудника.
+     * Список и доска сделок
      */
     async getDeals(requestParameters: GetDealsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DealsPageDto> {
         const response = await this.getDealsRaw(requestParameters, initOverrides);
@@ -1091,8 +905,8 @@ export class DealsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Данные проекта с учётом доступных каналов и прав сотрудника.
+     * Карточка сделки
      */
     async getDeals2Raw(requestParameters: GetDeals2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DealDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1121,24 +935,7 @@ export class DealsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/deals/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -1150,8 +947,8 @@ export class DealsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Данные проекта с учётом доступных каналов и прав сотрудника.
+     * Карточка сделки
      */
     async getDeals2(requestParameters: GetDeals2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DealDto> {
         const response = await this.getDeals2Raw(requestParameters, initOverrides);
@@ -1159,8 +956,8 @@ export class DealsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Данные проекта с учётом доступных каналов и прав сотрудника.
+     * Поиск и сегменты контактов по сделкам
      */
     async getDealsContactsRaw(requestParameters: GetDealsContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DealContactsPageDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1198,24 +995,7 @@ export class DealsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/deals/contacts`,
             method: 'GET',
@@ -1227,8 +1007,8 @@ export class DealsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Данные проекта с учётом доступных каналов и прав сотрудника.
+     * Поиск и сегменты контактов по сделкам
      */
     async getDealsContacts(requestParameters: GetDealsContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DealContactsPageDto> {
         const response = await this.getDealsContactsRaw(requestParameters, initOverrides);
@@ -1236,8 +1016,8 @@ export class DealsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Данные проекта с учётом доступных каналов и прав сотрудника.
+     * История изменений сделки
      */
     async getDealsHistoryRaw(requestParameters: GetDealsHistoryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DealHistoryPageDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1274,24 +1054,7 @@ export class DealsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/deals/{id}/history`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -1303,8 +1066,8 @@ export class DealsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Данные проекта с учётом доступных каналов и прав сотрудника.
+     * История изменений сделки
      */
     async getDealsHistory(requestParameters: GetDealsHistoryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DealHistoryPageDto> {
         const response = await this.getDealsHistoryRaw(requestParameters, initOverrides);
@@ -1312,8 +1075,8 @@ export class DealsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * ,
+     * Данные проекта с учётом доступных каналов и прав сотрудника.
+     * Поступления, возвраты и исправления
      */
     async getDealsPaymentsRaw(requestParameters: GetDealsPaymentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DealPaymentsPageDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1350,24 +1113,7 @@ export class DealsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/deals/{id}/payments`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -1379,8 +1125,8 @@ export class DealsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * ,
+     * Данные проекта с учётом доступных каналов и прав сотрудника.
+     * Поступления, возвраты и исправления
      */
     async getDealsPayments(requestParameters: GetDealsPaymentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DealPaymentsPageDto> {
         const response = await this.getDealsPaymentsRaw(requestParameters, initOverrides);
@@ -1388,8 +1134,8 @@ export class DealsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * ,
+     * Данные проекта с учётом доступных каналов и прав сотрудника.
+     * Показатели сделок по этапам, результатам и ответственным
      */
     async getDealsStatisticsRaw(requestParameters: GetDealsStatisticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DealStatisticsPageDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1467,24 +1213,7 @@ export class DealsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/deals/statistics`,
             method: 'GET',
@@ -1496,8 +1225,8 @@ export class DealsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * ,
+     * Данные проекта с учётом доступных каналов и прав сотрудника.
+     * Показатели сделок по этапам, результатам и ответственным
      */
     async getDealsStatistics(requestParameters: GetDealsStatisticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DealStatisticsPageDto> {
         const response = await this.getDealsStatisticsRaw(requestParameters, initOverrides);
@@ -1505,8 +1234,8 @@ export class DealsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Операция в пределах выбранного проекта. Для повторной отправки команды используйте исходный ключ.
+     * Настроить воронку сделок
      */
     async updateDealFunnelsRaw(requestParameters: UpdateDealFunnelsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DealFunnelDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1544,24 +1273,7 @@ export class DealsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_deal_funnels"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_deal_funnels"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_deal_funnels"]],["oauth2-user",["can_manage_deal_funnels"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/deal-funnels/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PUT',
@@ -1574,8 +1286,8 @@ export class DealsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Операция в пределах выбранного проекта. Для повторной отправки команды используйте исходный ключ.
+     * Настроить воронку сделок
      */
     async updateDealFunnels(requestParameters: UpdateDealFunnelsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DealFunnelDto> {
         const response = await this.updateDealFunnelsRaw(requestParameters, initOverrides);
@@ -1583,8 +1295,8 @@ export class DealsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Операция в пределах выбранного проекта. Для повторной отправки команды используйте исходный ключ.
+     * Изменить задачу менеджера
      */
     async updateDealTasksRaw(requestParameters: UpdateDealTasksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DealDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1622,24 +1334,7 @@ export class DealsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_deals"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_deals"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_deals"]],["oauth2-user",["can_manage_deals"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/deal-tasks/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PUT',
@@ -1652,8 +1347,8 @@ export class DealsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Операция в пределах выбранного проекта. Для повторной отправки команды используйте исходный ключ.
+     * Изменить задачу менеджера
      */
     async updateDealTasks(requestParameters: UpdateDealTasksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DealDto> {
         const response = await this.updateDealTasksRaw(requestParameters, initOverrides);
@@ -1661,8 +1356,8 @@ export class DealsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Операция в пределах выбранного проекта. Для повторной отправки команды используйте исходный ключ.
+     * Изменить сделку или этап
      */
     async updateDealsRaw(requestParameters: UpdateDealsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DealDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1700,24 +1395,7 @@ export class DealsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_deals"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_deals"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_deals"]],["oauth2-user",["can_manage_deals"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/deals/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PUT',
@@ -1730,8 +1408,8 @@ export class DealsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Операция в пределах выбранного проекта. Для повторной отправки команды используйте исходный ключ.
+     * Изменить сделку или этап
      */
     async updateDeals(requestParameters: UpdateDealsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DealDto> {
         const response = await this.updateDealsRaw(requestParameters, initOverrides);

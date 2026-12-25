@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,67 +10,67 @@
  * Do not edit the class manually.
  */
 /**
- * SearchVariableContactsByArrayItemsDto.
+ * Поле SearchVariableContactsByArrayItemsDto.
  * @export
  * @interface SearchVariableContactsByArrayItemsDto
  */
 export interface SearchVariableContactsByArrayItemsDto {
     /**
-     * UUID
+     * UUID проекта
      * @type {string}
      * @memberof SearchVariableContactsByArrayItemsDto
      */
     projectId: string;
     /**
-     * UUID . .
+     * UUID каналов. Без значения используются все доступные каналы.
      * @type {Array<string>}
      * @memberof SearchVariableContactsByArrayItemsDto
      */
     channelIds?: Array<string>;
     /**
-     * ID , 24 . channel_id, .
+     * ID контакта в проекте, 24 шестнадцатеричных символа. Канал указывается отдельно в channel_id, если метод поддерживает выбор канала.
      * @type {string}
      * @memberof SearchVariableContactsByArrayItemsDto
      */
     contactId?: string;
     /**
-     *
+     * Имя переменной контакта
      * @type {string}
      * @memberof SearchVariableContactsByArrayItemsDto
      */
     variableName: string;
     /**
-     * . false, .
+     * Возвращать значение переменной. Передайте false, если нужны только контакты.
      * @type {boolean}
      * @memberof SearchVariableContactsByArrayItemsDto
      */
     includeValue?: boolean;
     /**
-     *
+     * Максимум контактов в странице
      * @type {number}
      * @memberof SearchVariableContactsByArrayItemsDto
      */
     limit?: number;
     /**
-     * . ID , 24 . channel_id, .
+     * Повторные каналы одного контакта не дублируют результат. Каждый элемент — ID контакта в проекте, 24 шестнадцатеричных символа. Канал указывается отдельно в channel_id, если метод поддерживает выбор канала.
      * @type {Array<string>}
      * @memberof SearchVariableContactsByArrayItemsDto
      */
     contactIds?: Array<string>;
     /**
-     * . length_desc .
+     * Порядок результатов. length_desc подходит для рейтингов по количеству элементов.
      * @type {string}
      * @memberof SearchVariableContactsByArrayItemsDto
      */
     order?: SearchVariableContactsByArrayItemsDtoOrderEnum;
     /**
-     * .
+     * Непрозрачный курсор следующей страницы из предыдущего ответа.
      * @type {string}
      * @memberof SearchVariableContactsByArrayItemsDto
      */
     cursor?: string;
     /**
-     * .
+     * Непустой набор элементов для поиска в массиве.
      * @type {Array<{ [key: string]: any; }>}
      * @memberof SearchVariableContactsByArrayItemsDto
      */

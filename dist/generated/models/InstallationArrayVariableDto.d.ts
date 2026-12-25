@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * InstallationArrayVariableDto.
+ * Поле InstallationArrayVariableDto.
  * @export
  * @interface InstallationArrayVariableDto
  */
 export interface InstallationArrayVariableDto {
     /**
-     *
+     * Куда подставляется значение переменной
      * @type {string}
      * @memberof InstallationArrayVariableDto
      */
     target: InstallationArrayVariableDtoTargetEnum;
     /**
-     *
+     * Название переменной приложения
      * @type {string}
      * @memberof InstallationArrayVariableDto
      */
     variableName: string;
     /**
-     * value.
+     * Список значений поля value.
      * @type {Array<any>}
      * @memberof InstallationArrayVariableDto
      */

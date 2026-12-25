@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,73 +29,73 @@ import {
 } from './ProductGrowthDto';
 
 /**
- * ProductMetricsResponseDto.
+ * Поле ProductMetricsResponseDto.
  * @export
  * @interface ProductMetricsResponseDto
  */
 export interface ProductMetricsResponseDto {
     /**
-     *
+     * Начало выбранного периода
      * @type {Date}
      * @memberof ProductMetricsResponseDto
      */
     periodStart: Date;
     /**
-     *
+     * Конец последнего закрытого пятиминутного интервала
      * @type {Date}
      * @memberof ProductMetricsResponseDto
      */
     periodEnd: Date;
     /**
-     *
+     * Начало предыдущего периода
      * @type {Date}
      * @memberof ProductMetricsResponseDto
      */
     previousStart: Date;
     /**
-     *
+     * Последнее сохранение статистики
      * @type {Date}
      * @memberof ProductMetricsResponseDto
      */
     updatedAt: Date | null;
     /**
-     *
+     * Начало сбора новых счётчиков
      * @type {Date}
      * @memberof ProductMetricsResponseDto
      */
     collectionStartedAt: Date;
     /**
-     *
+     * Начало полной истории выполненных шагов автоматизаций
      * @type {Date}
      * @memberof ProductMetricsResponseDto
      */
     automationsStartedAt: Date;
     /**
-     * API-
+     * Начало сбора истории внешних API-запросов
      * @type {Date}
      * @memberof ProductMetricsResponseDto
      */
     apiStartedAt: Date;
     /**
-     *
+     * Начало сбора новых установок приложений
      * @type {Date}
      * @memberof ProductMetricsResponseDto
      */
     installationsStartedAt: Date;
     /**
-     *
+     * Есть необработанные данные старше границы периода
      * @type {boolean}
      * @memberof ProductMetricsResponseDto
      */
     delayed: boolean;
     /**
-     *
+     * Рост продукта
      * @type {Array<ProductGrowthDto>}
      * @memberof ProductMetricsResponseDto
      */
     growth: Array<ProductGrowthDto>;
     /**
-     *
+     * Использование продукта
      * @type {Array<ProductUsageDto>}
      * @memberof ProductMetricsResponseDto
      */

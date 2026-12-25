@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,19 +22,19 @@ import {
 } from './AgentLandingVariantInitialContentDtoAction';
 
 /**
- * AgentLandingVariantInitialContentDto.
+ * Поле AgentLandingVariantInitialContentDto.
  * @export
  * @interface AgentLandingVariantInitialContentDto
  */
 export interface AgentLandingVariantInitialContentDto {
     /**
-     *
+     * Тип блока
      * @type {string}
      * @memberof AgentLandingVariantInitialContentDto
      */
     type: AgentLandingVariantInitialContentDtoTypeEnum;
     /**
-     * payload, ; type . . (mixed type)
+     * Полный новый payload, заменяющий прежний; вариант определяется полем type блока. Перенесите неизменяемые поля из текущего блока. (mixed type)
      * @type {{ [key: string]: any; }}
      * @memberof AgentLandingVariantInitialContentDto
      */

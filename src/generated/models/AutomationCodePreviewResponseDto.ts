@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,67 +22,67 @@ import {
 } from './AutomationCodePreviewActionDto';
 
 /**
- * AutomationCodePreviewResponseDto.
+ * Поле AutomationCodePreviewResponseDto.
  * @export
  * @interface AutomationCodePreviewResponseDto
  */
 export interface AutomationCodePreviewResponseDto {
     /**
-     * success.
+     * Поле success.
      * @type {boolean}
      * @memberof AutomationCodePreviewResponseDto
      */
     success: boolean;
     /**
-     * , , .
+     * Общая длительность проверки, включая ожидание в очереди, в миллисекундах.
      * @type {number}
      * @memberof AutomationCodePreviewResponseDto
      */
     durationMs: number;
     /**
-     * logs.
+     * Список значений поля logs.
      * @type {Array<string>}
      * @memberof AutomationCodePreviewResponseDto
      */
     logs: Array<string>;
     /**
-     * - .
+     * Часть сообщений консоли пропущена из-за ограничения размера журнала.
      * @type {boolean}
      * @memberof AutomationCodePreviewResponseDto
      */
     logsTruncated: boolean;
     /**
-     * , .
+     * Тестовая среда завершила работу, не вернув сообщения консоли.
      * @type {boolean}
      * @memberof AutomationCodePreviewResponseDto
      */
     logsUnavailable: boolean;
     /**
-     * ; null .
+     * Ключ выбранного выхода; null для обычного перехода к следующему шагу.
      * @type {string}
      * @memberof AutomationCodePreviewResponseDto
      */
     outputKey: string | null;
     /**
-     * . ; .
+     * Предлагаемые действия. Они не применяются; существование ресурсов не проверяется.
      * @type {Array<AutomationCodePreviewActionDto>}
      * @memberof AutomationCodePreviewResponseDto
      */
     actions: Array<AutomationCodePreviewActionDto>;
     /**
-     * error.
+     * Поле error.
      * @type {string}
      * @memberof AutomationCodePreviewResponseDto
      */
     error: string | null;
     /**
-     * , 1, .
+     * Номер строки в переданном коде, начиная с 1, если доступен.
      * @type {number}
      * @memberof AutomationCodePreviewResponseDto
      */
     errorLine: number | null;
     /**
-     * , 1, .
+     * Номер столбца в переданном коде, начиная с 1, если доступен.
      * @type {number}
      * @memberof AutomationCodePreviewResponseDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,25 +14,25 @@
 
 import { mapValues } from '../runtime';
 /**
- * ChannelWebhooksRefreshParamsDto.
+ * Поле ChannelWebhooksRefreshParamsDto.
  * @export
  * @interface ChannelWebhooksRefreshParamsDto
  */
 export interface ChannelWebhooksRefreshParamsDto {
     /**
-     * . .
+     * Типы каналов для массового обновления входящих уведомлений. Если не задано — все поддерживаемые.
      * @type {Array<string>}
      * @memberof ChannelWebhooksRefreshParamsDto
      */
     channelTypes?: Array<ChannelWebhooksRefreshParamsDtoChannelTypesEnum>;
     /**
-     *
+     * Обрабатывать только каналы с активным токеном платформы
      * @type {boolean}
      * @memberof ChannelWebhooksRefreshParamsDto
      */
     onlyActiveTokens?: boolean;
     /**
-     * . false .
+     * Включить или обновить входящие уведомления. false отключает их.
      * @type {boolean}
      * @memberof ChannelWebhooksRefreshParamsDto
      */

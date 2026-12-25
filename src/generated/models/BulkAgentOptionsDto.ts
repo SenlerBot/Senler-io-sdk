@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,25 +14,25 @@
 
 import { mapValues } from '../runtime';
 /**
- * BulkAgentOptionsDto.
+ * Поле BulkAgentOptionsDto.
  * @export
  * @interface BulkAgentOptionsDto
  */
 export interface BulkAgentOptionsDto {
     /**
-     * UUID
+     * UUID назначаемого агента
      * @type {string}
      * @memberof BulkAgentOptionsDto
      */
     agentId: string;
     /**
-     *
+     * Запустить агента в диалоге после назначения
      * @type {boolean}
      * @memberof BulkAgentOptionsDto
      */
     invokeAgent: boolean;
     /**
-     * ,
+     * Запустить агента, даже если он уже назначен диалогу
      * @type {boolean}
      * @memberof BulkAgentOptionsDto
      */

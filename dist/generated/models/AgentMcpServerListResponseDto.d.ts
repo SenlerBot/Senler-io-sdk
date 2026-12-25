@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,43 +11,43 @@
  */
 import type { ServerListMemberDto } from './ServerListMemberDto';
 /**
- * AgentMcpServerListResponseDto.
+ * Поле AgentMcpServerListResponseDto.
  * @export
  * @interface AgentMcpServerListResponseDto
  */
 export interface AgentMcpServerListResponseDto {
     /**
-     * ID MCP
+     * ID списка MCP серверов
      * @type {string}
      * @memberof AgentMcpServerListResponseDto
      */
     id: string;
     /**
-     * MCP
+     * Название списка MCP серверов
      * @type {string}
      * @memberof AgentMcpServerListResponseDto
      */
     name: string;
     /**
-     * MCP
+     * Описание списка MCP серверов
      * @type {string}
      * @memberof AgentMcpServerListResponseDto
      */
     description?: string | null;
     /**
-     * MCP . .
+     * MCP серверы в списке. Может быть пустым массивом.
      * @type {Array<ServerListMemberDto>}
      * @memberof AgentMcpServerListResponseDto
      */
     servers: Array<ServerListMemberDto>;
     /**
-     *
+     * Количество серверов в списке
      * @type {number}
      * @memberof AgentMcpServerListResponseDto
      */
     serverCount?: number;
     /**
-     *
+     * Дополнительные метаданные
      * @type {{ [key: string]: any; }}
      * @memberof AgentMcpServerListResponseDto
      */
@@ -55,13 +55,13 @@ export interface AgentMcpServerListResponseDto {
         [key: string]: any;
     };
     /**
-     *
+     * Дата и время создания
      * @type {Date}
      * @memberof AgentMcpServerListResponseDto
      */
     createdAt: Date;
     /**
-     *
+     * Дата и время последнего обновления
      * @type {Date}
      * @memberof AgentMcpServerListResponseDto
      */

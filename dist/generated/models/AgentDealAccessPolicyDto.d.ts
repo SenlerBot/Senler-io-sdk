@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,25 +12,25 @@
 import type { AgentDealStageDto } from './AgentDealStageDto';
 import type { AgentDealAction } from './AgentDealAction';
 /**
- * AgentDealAccessPolicyDto.
+ * Поле AgentDealAccessPolicyDto.
  * @export
  * @interface AgentDealAccessPolicyDto
  */
 export interface AgentDealAccessPolicyDto {
     /**
-     * . .
+     * Доступ к сделкам собеседника. По умолчанию выключен.
      * @type {string}
      * @memberof AgentDealAccessPolicyDto
      */
     selection: AgentDealAccessPolicyDtoSelectionEnum;
     /**
-     * selected,
+     * Разрешённые этапы для selected, иначе пустой список
      * @type {Array<AgentDealStageDto>}
      * @memberof AgentDealAccessPolicyDto
      */
     stages: Array<AgentDealStageDto>;
     /**
-     * . amounts .
+     * Действия помимо просмотра. amounts разрешает читать суммы и статус оплаты.
      * @type {Array<AgentDealAction>}
      * @memberof AgentDealAccessPolicyDto
      */

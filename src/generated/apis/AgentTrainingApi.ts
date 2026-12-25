@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -85,8 +86,8 @@ export interface TrainingStartRequest {
 export class AgentTrainingApi extends runtime.BaseAPI {
 
     /**
-     * . . ; .
-     *
+     * Сохраняет имя и инструкцию выбранного варианта в черновик. Остальные настройки черновика сохраняются. Для применения опубликуйте агента; включение выполняется отдельно.
+     * Сохранить вариант обучения в черновик агента
      */
     async draftTrainingSelectRaw(requestParameters: DraftTrainingSelectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentDraftSettingsResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -113,24 +114,7 @@ export class AgentTrainingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{id}/draft/training/select`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -143,8 +127,8 @@ export class AgentTrainingApi extends runtime.BaseAPI {
     }
 
     /**
-     * . . ; .
-     *
+     * Сохраняет имя и инструкцию выбранного варианта в черновик. Остальные настройки черновика сохраняются. Для применения опубликуйте агента; включение выполняется отдельно.
+     * Сохранить вариант обучения в черновик агента
      */
     async draftTrainingSelect(requestParameters: DraftTrainingSelectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDraftSettingsResponseDto> {
         const response = await this.draftTrainingSelectRaw(requestParameters, initOverrides);
@@ -152,8 +136,8 @@ export class AgentTrainingApi extends runtime.BaseAPI {
     }
 
     /**
-     * agent_access . subscription_token getData: async () => ({ authorization: subscription_token }).
-     * JWT-
+     * Возвращает подтверждение доступа и канал agent_access с прогрессом автосоздания агента. Передавайте subscription_token через getData: async () => ({ authorization: subscription_token }).
+     * Получить JWT-токен подписки на прогресс обучения агента
      */
     async getTrainingRealtimeTokenRaw(requestParameters: GetTrainingRealtimeTokenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CentrifugoSubscriptionDto>> {
         if (requestParameters['id'] == null) {
@@ -171,24 +155,7 @@ export class AgentTrainingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{id}/training/realtime-token`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -200,8 +167,8 @@ export class AgentTrainingApi extends runtime.BaseAPI {
     }
 
     /**
-     * agent_access . subscription_token getData: async () => ({ authorization: subscription_token }).
-     * JWT-
+     * Возвращает подтверждение доступа и канал agent_access с прогрессом автосоздания агента. Передавайте subscription_token через getData: async () => ({ authorization: subscription_token }).
+     * Получить JWT-токен подписки на прогресс обучения агента
      */
     async getTrainingRealtimeToken(requestParameters: GetTrainingRealtimeTokenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CentrifugoSubscriptionDto> {
         const response = await this.getTrainingRealtimeTokenRaw(requestParameters, initOverrides);
@@ -209,8 +176,8 @@ export class AgentTrainingApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . ID , .
-     *
+     * Показывает, на каком этапе автообучение агента и какие задачи обучения ещё выполняются. По ID агента возвращает общий прогресс в процентах и состояние каждой задачи, например разбора сайта или истории переписки.
+     * Показать этап и прогресс обучения агента
      */
     async getTrainingStatusRaw(requestParameters: GetTrainingStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TrainingStatusResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -228,24 +195,7 @@ export class AgentTrainingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{id}/training/status`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -257,8 +207,8 @@ export class AgentTrainingApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . ID , .
-     *
+     * Показывает, на каком этапе автообучение агента и какие задачи обучения ещё выполняются. По ID агента возвращает общий прогресс в процентах и состояние каждой задачи, например разбора сайта или истории переписки.
+     * Показать этап и прогресс обучения агента
      */
     async getTrainingStatus(requestParameters: GetTrainingStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TrainingStatusResponseDto> {
         const response = await this.getTrainingStatusRaw(requestParameters, initOverrides);
@@ -266,8 +216,8 @@ export class AgentTrainingApi extends runtime.BaseAPI {
     }
 
     /**
-     * , ID . . , API 400.
-     *
+     * Чтобы прервать автообучение, укажите ID агента. Отменяются только активные задачи текущего запуска. Если обучение не идёт, API вернёт 400.
+     * Остановить автообучение агента и отменить задачи запуска
      */
     async trainingCancelRaw(requestParameters: TrainingCancelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
         if (requestParameters['id'] == null) {
@@ -285,24 +235,7 @@ export class AgentTrainingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{id}/training/cancel`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -314,16 +247,16 @@ export class AgentTrainingApi extends runtime.BaseAPI {
     }
 
     /**
-     * , ID . . , API 400.
-     *
+     * Чтобы прервать автообучение, укажите ID агента. Отменяются только активные задачи текущего запуска. Если обучение не идёт, API вернёт 400.
+     * Остановить автообучение агента и отменить задачи запуска
      */
     async trainingCancel(requestParameters: TrainingCancelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.trainingCancelRaw(requestParameters, initOverrides);
     }
 
     /**
-     * . , , .
-     *
+     * Предварительная оценка кредитов за обучение агента учитывает доступный бесплатный запуск. Показывает, во сколько обойдётся обучение по переписке и выбранным сайтам, сколько времени оно займёт и какой объём данных будет обработан.
+     * Оценить время и стоимость автообучения агента
      */
     async trainingPreviewRaw(requestParameters: TrainingPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TrainingPreviewResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -350,24 +283,7 @@ export class AgentTrainingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{id}/training/preview`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -380,8 +296,8 @@ export class AgentTrainingApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , , .
-     *
+     * Предварительная оценка кредитов за обучение агента учитывает доступный бесплатный запуск. Показывает, во сколько обойдётся обучение по переписке и выбранным сайтам, сколько времени оно займёт и какой объём данных будет обработан.
+     * Оценить время и стоимость автообучения агента
      */
     async trainingPreview(requestParameters: TrainingPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TrainingPreviewResponseDto> {
         const response = await this.trainingPreviewRaw(requestParameters, initOverrides);
@@ -389,8 +305,8 @@ export class AgentTrainingApi extends runtime.BaseAPI {
     }
 
     /**
-     * . . , .
-     *
+     * Запускает автообучение агента по выбранным сайтам и переписке в каналах. Готовит варианты инструкции. При запуске агент становится неактивным, а варианты предыдущего обучения удаляются.
+     * Начать автообучение агента
      */
     async trainingStartRaw(requestParameters: TrainingStartRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StartTrainingResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -417,24 +333,7 @@ export class AgentTrainingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{id}/training/start`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -447,8 +346,8 @@ export class AgentTrainingApi extends runtime.BaseAPI {
     }
 
     /**
-     * . . , .
-     *
+     * Запускает автообучение агента по выбранным сайтам и переписке в каналах. Готовит варианты инструкции. При запуске агент становится неактивным, а варианты предыдущего обучения удаляются.
+     * Начать автообучение агента
      */
     async trainingStart(requestParameters: TrainingStartRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StartTrainingResponseDto> {
         const response = await this.trainingStartRaw(requestParameters, initOverrides);

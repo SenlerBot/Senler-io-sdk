@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -36,85 +36,85 @@ import {
 } from './AppVersionStepResponseDto';
 
 /**
- * AppVersionResponseDto.
+ * Поле AppVersionResponseDto.
  * @export
  * @interface AppVersionResponseDto
  */
 export interface AppVersionResponseDto {
     /**
-     * ID
+     * ID версии приложения
      * @type {string}
      * @memberof AppVersionResponseDto
      */
     id: string;
     /**
-     * ID
+     * ID приложения
      * @type {string}
      * @memberof AppVersionResponseDto
      */
     appId: string;
     /**
-     *
+     * Порядковый номер версии
      * @type {number}
      * @memberof AppVersionResponseDto
      */
     version: number;
     /**
-     *
+     * Статус версии
      * @type {string}
      * @memberof AppVersionResponseDto
      */
     status: AppVersionResponseDtoStatusEnum;
     /**
-     *
+     * Способ применения обновления
      * @type {string}
      * @memberof AppVersionResponseDto
      */
     updateMode: AppVersionResponseDtoUpdateModeEnum;
     /**
-     *
+     * Ресурсы версии
      * @type {Array<AppVersionResourceResponseDto>}
      * @memberof AppVersionResponseDto
      */
     resources: Array<AppVersionResourceResponseDto>;
     /**
-     * ,
+     * Минимальная версия, которую пользователь должен принять вручную
      * @type {number}
      * @memberof AppVersionResponseDto
      */
     requiredManualVersion: number | null;
     /**
-     *
+     * Последствия ручного обновления для пользовательской конфигурации
      * @type {Array<AppVersionUpdateImpactResponseDto>}
      * @memberof AppVersionResponseDto
      */
     updateImpacts: Array<AppVersionUpdateImpactResponseDto>;
     /**
-     *
+     * Шаги настройки версии
      * @type {Array<AppVersionStepResponseDto>}
      * @memberof AppVersionResponseDto
      */
     steps: Array<AppVersionStepResponseDto>;
     /**
-     *
+     * Описание изменений версии
      * @type {string}
      * @memberof AppVersionResponseDto
      */
     changelog: string;
     /**
-     *
+     * Дата и время публикации версии
      * @type {Date}
      * @memberof AppVersionResponseDto
      */
     publishedAt: Date | null;
     /**
-     *
+     * Дата и время создания версии
      * @type {Date}
      * @memberof AppVersionResponseDto
      */
     createdAt: Date;
     /**
-     *
+     * Дата и время последнего обновления версии
      * @type {Date}
      * @memberof AppVersionResponseDto
      */

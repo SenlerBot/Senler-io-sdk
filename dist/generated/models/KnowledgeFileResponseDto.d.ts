@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,145 +11,145 @@
  */
 import type { KnowledgeFileResolvedLinkDto } from './KnowledgeFileResolvedLinkDto';
 /**
- * KnowledgeFileResponseDto.
+ * Поле KnowledgeFileResponseDto.
  * @export
  * @interface KnowledgeFileResponseDto
  */
 export interface KnowledgeFileResponseDto {
     /**
-     * UUID
+     * UUID файла
      * @type {string}
      * @memberof KnowledgeFileResponseDto
      */
     id: string;
     /**
-     * UUID
+     * UUID проекта для ресурсов проекта
      * @type {string}
      * @memberof KnowledgeFileResponseDto
      */
     projectId?: string | null;
     /**
-     *
+     * Тип владельца ресурса базы данных
      * @type {string}
      * @memberof KnowledgeFileResponseDto
      */
     ownerType: KnowledgeFileResponseDtoOwnerTypeEnum;
     /**
-     * UUID
+     * UUID владельца ресурса базы данных
      * @type {string}
      * @memberof KnowledgeFileResponseDto
      */
     ownerId: string;
     /**
-     * ID -
+     * ID приложения-владельца документации
      * @type {string}
      * @memberof KnowledgeFileResponseDto
      */
     appId: string | null;
     /**
-     *
+     * Язык документации приложения
      * @type {string}
      * @memberof KnowledgeFileResponseDto
      */
     documentationLocale: string | null;
     /**
-     * UUID
+     * Общий UUID логической страницы для языковых вариантов документации приложения
      * @type {string}
      * @memberof KnowledgeFileResponseDto
      */
     documentationPageId: string | null;
     /**
-     *
+     * Позиция логической страницы в меню документации приложения
      * @type {number}
      * @memberof KnowledgeFileResponseDto
      */
     documentationSortOrder: number | null;
     /**
-     * UUID
+     * UUID папки
      * @type {string}
      * @memberof KnowledgeFileResponseDto
      */
     folderId: string | null;
     /**
-     *
+     * Название файла
      * @type {string}
      * @memberof KnowledgeFileResponseDto
      */
     title: string;
     /**
-     *
+     * Тип файла
      * @type {string}
      * @memberof KnowledgeFileResponseDto
      */
     fileKind: KnowledgeFileResponseDtoFileKindEnum;
     /**
-     * Markdown
+     * Markdown или текстовое содержимое
      * @type {string}
      * @memberof KnowledgeFileResponseDto
      */
     content: string;
     /**
-     *
+     * Текстовое содержимое без разметки
      * @type {string}
      * @memberof KnowledgeFileResponseDto
      */
     plainText: string | null;
     /**
-     *
+     * Исходное имя файла
      * @type {string}
      * @memberof KnowledgeFileResponseDto
      */
     originalFileName: string | null;
     /**
-     * MIME-
+     * Исходный MIME-тип файла
      * @type {string}
      * @memberof KnowledgeFileResponseDto
      */
     mimeType: string | null;
     /**
-     *
+     * Исходный размер файла в байтах
      * @type {string}
      * @memberof KnowledgeFileResponseDto
      */
     fileSize: string | null;
     /**
-     * S3
+     * Путь файла в S3
      * @type {string}
      * @memberof KnowledgeFileResponseDto
      */
     storagePath: string | null;
     /**
-     * URL
+     * Публичный URL файла
      * @type {string}
      * @memberof KnowledgeFileResponseDto
      */
     storageUrl: string | null;
     /**
-     *
+     * Статус извлечения текста
      * @type {string}
      * @memberof KnowledgeFileResponseDto
      */
     extractionStatus: KnowledgeFileResponseDtoExtractionStatusEnum;
     /**
-     *
+     * Прогресс извлечения текста в процентах
      * @type {number}
      * @memberof KnowledgeFileResponseDto
      */
     extractionProgressPercent: number;
     /**
-     *
+     * Ошибка извлечения текста
      * @type {string}
      * @memberof KnowledgeFileResponseDto
      */
     extractionError: string | null;
     /**
-     *
+     * Ключи контекста для выбора элемента виджета
      * @type {Array<string>}
      * @memberof KnowledgeFileResponseDto
      */
     aiContextIds: Array<string>;
     /**
-     * AI- frontmatter Markdown
+     * Служебные AI-метаданные из frontmatter Markdown
      * @type {{ [key: string]: any; }}
      * @memberof KnowledgeFileResponseDto
      */
@@ -157,37 +157,37 @@ export interface KnowledgeFileResponseDto {
         [key: string]: any;
     };
     /**
-     * AI- ,
+     * Производный AI-контекст изображения, включая распознанное описание
      * @type {string}
      * @memberof KnowledgeFileResponseDto
      */
     aiImageContext: string;
     /**
-     *
+     * Статус фонового распознавания изображения
      * @type {string}
      * @memberof KnowledgeFileResponseDto
      */
     imageRecognitionStatus: string | null;
     /**
-     * Markdown-
+     * Резолвнутые Markdown-ссылки файла
      * @type {Array<KnowledgeFileResolvedLinkDto>}
      * @memberof KnowledgeFileResponseDto
      */
     resolvedLinks?: Array<KnowledgeFileResolvedLinkDto>;
     /**
-     *
+     * Файл активен
      * @type {boolean}
      * @memberof KnowledgeFileResponseDto
      */
     isActive: boolean;
     /**
-     *
+     * Дата создания
      * @type {Date}
      * @memberof KnowledgeFileResponseDto
      */
     createdAt: Date;
     /**
-     *
+     * Дата последнего обновления
      * @type {Date}
      * @memberof KnowledgeFileResponseDto
      */

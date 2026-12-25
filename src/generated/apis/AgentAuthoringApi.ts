@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -231,8 +232,8 @@ export interface UpdateDraftWizardRequest {
 export class AgentAuthoringApi extends runtime.BaseAPI {
 
     /**
-     * . ; publishDraft. . , instruction, , markdown AgentInstructionReferences_resolve .
-     *
+     * Создаёт выключенного агента без автозапуска и автоназначения. Настройки сохраняются только методами черновика; для применения вызовите publishDraft. Включение агента выполняется отдельно после публикации. Если инструкция упоминает поддерживаемые ресурсы, создайте оболочку агента без instruction, подключите ресурсы, получите для каждого готовый markdown методом AgentInstructionReferences_resolve и только затем сохраните итоговую инструкцию.
+     * Создать безопасный черновик агента
      */
     async agentAuthoringDraftsRaw(requestParameters: AgentAuthoringDraftsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentSettingsResponseDto>> {
         if (requestParameters['createAgentAuthoringDraftDto'] == null) {
@@ -252,24 +253,7 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/drafts`,
             method: 'POST',
@@ -282,8 +266,8 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
     }
 
     /**
-     * . ; publishDraft. . , instruction, , markdown AgentInstructionReferences_resolve .
-     *
+     * Создаёт выключенного агента без автозапуска и автоназначения. Настройки сохраняются только методами черновика; для применения вызовите publishDraft. Включение агента выполняется отдельно после публикации. Если инструкция упоминает поддерживаемые ресурсы, создайте оболочку агента без instruction, подключите ресурсы, получите для каждого готовый markdown методом AgentInstructionReferences_resolve и только затем сохраните итоговую инструкцию.
+     * Создать безопасный черновик агента
      */
     async agentAuthoringDrafts(requestParameters: AgentAuthoringDraftsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentSettingsResponseDto> {
         const response = await this.agentAuthoringDraftsRaw(requestParameters, initOverrides);
@@ -291,8 +275,8 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
     }
 
     /**
-     * . : . . conflict_fields , ; agents.draft_conflict . . ; . .
-     *
+     * Публикует весь сохранённый черновик и связанные ресурсы. Сначала прочитайте рабочие настройки и текущий черновик: посторонние неопубликованные изменения не входят автоматически в согласованный объём. Сервер сохраняет новые рабочие значения нетронутых полей и объединяет независимые правки текста. conflict_fields указывает поля, которые нужно разрешить явной записью выбранного значения; неразрешённый конфликт возвращает agents.draft_conflict без публикации. Обязательные версии от вызывающего не требуются. Публикация сама по себе не активирует агента и не включает автоназначение; явно изменённые в черновике настройки назначения также публикуются. Уже явно запрошенная публикация согласованного набора изменений не требует повторного подтверждения.
+     * Опубликовать существующий черновик
      */
     async draftPublishRaw(requestParameters: DraftPublishRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentSettingsResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -319,24 +303,7 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{id}/draft/publish`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -349,8 +316,8 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
     }
 
     /**
-     * . : . . conflict_fields , ; agents.draft_conflict . . ; . .
-     *
+     * Публикует весь сохранённый черновик и связанные ресурсы. Сначала прочитайте рабочие настройки и текущий черновик: посторонние неопубликованные изменения не входят автоматически в согласованный объём. Сервер сохраняет новые рабочие значения нетронутых полей и объединяет независимые правки текста. conflict_fields указывает поля, которые нужно разрешить явной записью выбранного значения; неразрешённый конфликт возвращает agents.draft_conflict без публикации. Обязательные версии от вызывающего не требуются. Публикация сама по себе не активирует агента и не включает автоназначение; явно изменённые в черновике настройки назначения также публикуются. Уже явно запрошенная публикация согласованного набора изменений не требует повторного подтверждения.
+     * Опубликовать существующий черновик
      */
     async draftPublish(requestParameters: DraftPublishRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentSettingsResponseDto> {
         const response = await this.draftPublishRaw(requestParameters, initOverrides);
@@ -358,8 +325,8 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
     }
 
     /**
-     * . . . JSON null, .
-     *
+     * Создаёт черновик с серверным основанием для сравнения с рабочими настройками. Существующий черновик сохраняется. Метод не принимает тело. Если чтение инструкции черновика вернуло JSON null, используйте этот метод перед правкой черновика.
+     * Создать снимок опубликованных настроек в черновике
      */
     async draftSnapshotRaw(requestParameters: DraftSnapshotRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentDraftSettingsResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -377,24 +344,7 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{id}/draft/snapshot`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -406,8 +356,8 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
     }
 
     /**
-     * . . . JSON null, .
-     *
+     * Создаёт черновик с серверным основанием для сравнения с рабочими настройками. Существующий черновик сохраняется. Метод не принимает тело. Если чтение инструкции черновика вернуло JSON null, используйте этот метод перед правкой черновика.
+     * Создать снимок опубликованных настроек в черновике
      */
     async draftSnapshot(requestParameters: DraftSnapshotRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDraftSettingsResponseDto> {
         const response = await this.draftSnapshotRaw(requestParameters, initOverrides);
@@ -415,8 +365,8 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , , Markdown- . markdown . . patchDraftInstruction .
-     * @-
+     * Используйте после создания ресурса и настройки доступа к нему. Метод проверяет проект, активность и подключение ресурса, затем возвращает каноническую Markdown-ссылку редактора. Вставляйте markdown в инструкцию без ручного изменения. Для нескольких ресурсов вызовите метод параллельно. После этого сохраните инструкцию методом patchDraftInstruction вместе с источниками и правами базы данных.
+     * Получить готовую @-ссылку на подключённый ресурс агента
      */
     async getInstructionReferenceRaw(requestParameters: GetInstructionReferenceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentInstructionReferenceResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -460,24 +410,7 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{id}/instruction-reference`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -489,8 +422,8 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , , Markdown- . markdown . . patchDraftInstruction .
-     * @-
+     * Используйте после создания ресурса и настройки доступа к нему. Метод проверяет проект, активность и подключение ресурса, затем возвращает каноническую Markdown-ссылку редактора. Вставляйте markdown в инструкцию без ручного изменения. Для нескольких ресурсов вызовите метод параллельно. После этого сохраните инструкцию методом patchDraftInstruction вместе с источниками и правами базы данных.
+     * Получить готовую @-ссылку на подключённый ресурс агента
      */
     async getInstructionReference(requestParameters: GetInstructionReferenceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentInstructionReferenceResponseDto> {
         const response = await this.getInstructionReferenceRaw(requestParameters, initOverrides);
@@ -498,8 +431,8 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Сохраняет только автозапуск и автоназначение в черновик.
+     * Изменить назначение в черновике агента
      */
     async updateDraftAssignmentRaw(requestParameters: UpdateDraftAssignmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentDraftSettingsResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -526,24 +459,7 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{id}/draft/assignment`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -556,8 +472,8 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Сохраняет только автозапуск и автоназначение в черновик.
+     * Изменить назначение в черновике агента
      */
     async updateDraftAssignment(requestParameters: UpdateDraftAssignmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDraftSettingsResponseDto> {
         const response = await this.updateDraftAssignmentRaw(requestParameters, initOverrides);
@@ -565,8 +481,8 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     * -
+     * Задаёт разрешённые услуги и действия. Политика начинает действовать после публикации агента.
+     * Настроить доступ черновика агента к онлайн-записи
      */
     async updateDraftBookingRaw(requestParameters: UpdateDraftBookingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentDraftSettingsResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -593,24 +509,7 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{id}/draft/booking`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PUT',
@@ -623,8 +522,8 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     * -
+     * Задаёт разрешённые услуги и действия. Политика начинает действовать после публикации агента.
+     * Настроить доступ черновика агента к онлайн-записи
      */
     async updateDraftBooking(requestParameters: UpdateDraftBookingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDraftSettingsResponseDto> {
         const response = await this.updateDraftBookingRaw(requestParameters, initOverrides);
@@ -632,8 +531,8 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Сохраняет только флаги и модели возможностей в черновик.
+     * Изменить возможности в черновике агента
      */
     async updateDraftCapabilitiesRaw(requestParameters: UpdateDraftCapabilitiesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentDraftSettingsResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -660,24 +559,7 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{id}/draft/capabilities`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -690,8 +572,8 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Сохраняет только флаги и модели возможностей в черновик.
+     * Изменить возможности в черновике агента
      */
     async updateDraftCapabilities(requestParameters: UpdateDraftCapabilitiesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDraftSettingsResponseDto> {
         const response = await this.updateDraftCapabilitiesRaw(requestParameters, initOverrides);
@@ -699,8 +581,8 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Сохраняет метаданные черновика. Каналы настраиваются в правилах назначения агента.
+     * Изменить контекст в черновике агента
      */
     async updateDraftContextRaw(requestParameters: UpdateDraftContextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentDraftSettingsResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -727,24 +609,7 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{id}/draft/context`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -757,8 +622,8 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Сохраняет метаданные черновика. Каналы настраиваются в правилах назначения агента.
+     * Изменить контекст в черновике агента
      */
     async updateDraftContext(requestParameters: UpdateDraftContextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDraftSettingsResponseDto> {
         const response = await this.updateDraftContextRaw(requestParameters, initOverrides);
@@ -766,8 +631,8 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Сохраняет отдельно только режим ручного или автоматического создания.
+     * Изменить режим создания в черновике агента
      */
     async updateDraftCreationRaw(requestParameters: UpdateDraftCreationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentDraftSettingsResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -794,24 +659,7 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{id}/draft/creation`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -824,8 +672,8 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Сохраняет отдельно только режим ручного или автоматического создания.
+     * Изменить режим создания в черновике агента
      */
     async updateDraftCreation(requestParameters: UpdateDraftCreationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDraftSettingsResponseDto> {
         const response = await this.updateDraftCreationRaw(requestParameters, initOverrides);
@@ -833,8 +681,8 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
     }
 
     /**
-     * . AgentInstructionReferences_resolve resource_type=funnel_stage.
-     *
+     * Сохраняет разрешённые этапы в черновике. Для вставки этапа в инструкцию используйте AgentInstructionReferences_resolve с resource_type=funnel_stage.
+     * Настроить доступ черновика агента к этапам воронок
      */
     async updateDraftFunnelsRaw(requestParameters: UpdateDraftFunnelsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentDraftSettingsResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -861,24 +709,7 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{id}/draft/funnels`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PUT',
@@ -891,8 +722,8 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
     }
 
     /**
-     * . AgentInstructionReferences_resolve resource_type=funnel_stage.
-     *
+     * Сохраняет разрешённые этапы в черновике. Для вставки этапа в инструкцию используйте AgentInstructionReferences_resolve с resource_type=funnel_stage.
+     * Настроить доступ черновика агента к этапам воронок
      */
     async updateDraftFunnels(requestParameters: UpdateDraftFunnelsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDraftSettingsResponseDto> {
         const response = await this.updateDraftFunnelsRaw(requestParameters, initOverrides);
@@ -900,8 +731,8 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
     }
 
     /**
-     * . . . ; . . .
-     *
+     * Сохраняет только права и источники базы данных в черновик. При удалении или замене источников проверьте во всей актуальной инструкции упоминания прежних материалов и зависящие от них правила. Используйте текст из контекста или получите его отдельно. Исправляйте только затронутые места; новые источники и текст можно сохранить вместе методом изменения инструкции. После всех правок один раз перечитайте результат. Простое изменение прав или добавление источника без замены существующих не требует перечитывания всей инструкции.
+     * Изменить базу данных в черновике агента
      */
     async updateDraftKnowledgeBaseRaw(requestParameters: UpdateDraftKnowledgeBaseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentDraftSettingsResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -928,24 +759,7 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{id}/draft/knowledge-base`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -958,8 +772,8 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
     }
 
     /**
-     * . . . ; . . .
-     *
+     * Сохраняет только права и источники базы данных в черновик. При удалении или замене источников проверьте во всей актуальной инструкции упоминания прежних материалов и зависящие от них правила. Используйте текст из контекста или получите его отдельно. Исправляйте только затронутые места; новые источники и текст можно сохранить вместе методом изменения инструкции. После всех правок один раз перечитайте результат. Простое изменение прав или добавление источника без замены существующих не требует перечитывания всей инструкции.
+     * Изменить базу данных в черновике агента
      */
     async updateDraftKnowledgeBase(requestParameters: UpdateDraftKnowledgeBaseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDraftSettingsResponseDto> {
         const response = await this.updateDraftKnowledgeBaseRaw(requestParameters, initOverrides);
@@ -967,8 +781,8 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Сохраняет только настройки и выбранные метрики в черновик.
+     * Изменить метрики в черновике агента
      */
     async updateDraftMetricsRaw(requestParameters: UpdateDraftMetricsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentDraftSettingsResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -995,24 +809,7 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{id}/draft/metrics`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -1025,8 +822,8 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Сохраняет только настройки и выбранные метрики в черновик.
+     * Изменить метрики в черновике агента
      */
     async updateDraftMetrics(requestParameters: UpdateDraftMetricsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDraftSettingsResponseDto> {
         const response = await this.updateDraftMetricsRaw(requestParameters, initOverrides);
@@ -1034,8 +831,8 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Сохраняет только выбор модели в черновик.
+     * Изменить модель в черновике агента
      */
     async updateDraftModelRaw(requestParameters: UpdateDraftModelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentDraftSettingsResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -1062,24 +859,7 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{id}/draft/model`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -1092,8 +872,8 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Сохраняет только выбор модели в черновик.
+     * Изменить модель в черновике агента
      */
     async updateDraftModel(requestParameters: UpdateDraftModelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDraftSettingsResponseDto> {
         const response = await this.updateDraftModelRaw(requestParameters, initOverrides);
@@ -1101,8 +881,8 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Сохраняет выбранный этап подготовки в черновике агента.
+     * Изменить этап подготовки в черновике агента
      */
     async updateDraftPreparationStageRaw(requestParameters: UpdateDraftPreparationStageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentDraftSettingsResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -1127,24 +907,7 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{id}/draft/preparation-stage/{stage}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))).replace(`{${"stage"}}`, encodeURIComponent(String(requestParameters['stage']))),
             method: 'PATCH',
@@ -1156,8 +919,8 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Сохраняет выбранный этап подготовки в черновике агента.
+     * Изменить этап подготовки в черновике агента
      */
     async updateDraftPreparationStage(requestParameters: UpdateDraftPreparationStageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDraftSettingsResponseDto> {
         const response = await this.updateDraftPreparationStageRaw(requestParameters, initOverrides);
@@ -1165,8 +928,8 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Сохраняет только имя, аватар и тип в существующий или новый черновик.
+     * Изменить профиль в черновике агента
      */
     async updateDraftProfileRaw(requestParameters: UpdateDraftProfileRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentDraftSettingsResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -1193,24 +956,7 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{id}/draft/profile`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -1223,8 +969,8 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Сохраняет только имя, аватар и тип в существующий или новый черновик.
+     * Изменить профиль в черновике агента
      */
     async updateDraftProfile(requestParameters: UpdateDraftProfileRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDraftSettingsResponseDto> {
         const response = await this.updateDraftProfileRaw(requestParameters, initOverrides);
@@ -1232,8 +978,8 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
     }
 
     /**
-     * add/remove.
-     *
+     * Принимает только список разрешённых операций add/remove.
+     * Разрешить доступ ко всем сегментам в черновике агента
      */
     async updateDraftSegmentsAllRaw(requestParameters: UpdateDraftSegmentsAllRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentDraftSettingsResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -1260,24 +1006,7 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{id}/draft/segments/all`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PUT',
@@ -1290,8 +1019,8 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
     }
 
     /**
-     * add/remove.
-     *
+     * Принимает только список разрешённых операций add/remove.
+     * Разрешить доступ ко всем сегментам в черновике агента
      */
     async updateDraftSegmentsAll(requestParameters: UpdateDraftSegmentsAllRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDraftSettingsResponseDto> {
         const response = await this.updateDraftSegmentsAllRaw(requestParameters, initOverrides);
@@ -1299,8 +1028,8 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
     }
 
     /**
-     * none ; .
-     *
+     * Выбор none и пустой список прав определяются маршрутом; тело отсутствует.
+     * Запретить доступ к сегментам в черновике агента
      */
     async updateDraftSegmentsNoneRaw(requestParameters: UpdateDraftSegmentsNoneRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentDraftSettingsResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -1318,24 +1047,7 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{id}/draft/segments/none`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PUT',
@@ -1347,8 +1059,8 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
     }
 
     /**
-     * none ; .
-     *
+     * Выбор none и пустой список прав определяются маршрутом; тело отсутствует.
+     * Запретить доступ к сегментам в черновике агента
      */
     async updateDraftSegmentsNone(requestParameters: UpdateDraftSegmentsNoneRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDraftSettingsResponseDto> {
         const response = await this.updateDraftSegmentsNoneRaw(requestParameters, initOverrides);
@@ -1356,8 +1068,8 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
     }
 
     /**
-     * add/remove.
-     *
+     * Принимает непустой список сегментов и список разрешённых операций add/remove.
+     * Разрешить выбранные сегменты в черновике агента
      */
     async updateDraftSegmentsSelectedRaw(requestParameters: UpdateDraftSegmentsSelectedRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentDraftSettingsResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -1384,24 +1096,7 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{id}/draft/segments/selected`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PUT',
@@ -1414,8 +1109,8 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
     }
 
     /**
-     * add/remove.
-     *
+     * Принимает непустой список сегментов и список разрешённых операций add/remove.
+     * Разрешить выбранные сегменты в черновике агента
      */
     async updateDraftSegmentsSelected(requestParameters: UpdateDraftSegmentsSelectedRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDraftSettingsResponseDto> {
         const response = await this.updateDraftSegmentsSelectedRaw(requestParameters, initOverrides);
@@ -1423,8 +1118,8 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
     }
 
     /**
-     * MCP- .
-     * MCP-
+     * Сохраняет только привязку MCP-серверов в черновик.
+     * Изменить MCP-серверы в черновике агента
      */
     async updateDraftServersRaw(requestParameters: UpdateDraftServersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentDraftSettingsResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -1451,24 +1146,7 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{id}/draft/servers`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -1481,8 +1159,8 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
     }
 
     /**
-     * MCP- .
-     * MCP-
+     * Сохраняет только привязку MCP-серверов в черновик.
+     * Изменить MCP-серверы в черновике агента
      */
     async updateDraftServers(requestParameters: UpdateDraftServersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDraftSettingsResponseDto> {
         const response = await this.updateDraftServersRaw(requestParameters, initOverrides);
@@ -1490,8 +1168,8 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Сохраняет только состояние, конфигурацию и статистику обучения.
+     * Изменить обучение в черновике агента
      */
     async updateDraftTrainingRaw(requestParameters: UpdateDraftTrainingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentDraftSettingsResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -1518,24 +1196,7 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{id}/draft/training`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -1548,8 +1209,8 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Сохраняет только состояние, конфигурацию и статистику обучения.
+     * Изменить обучение в черновике агента
      */
     async updateDraftTraining(requestParameters: UpdateDraftTrainingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDraftSettingsResponseDto> {
         const response = await this.updateDraftTrainingRaw(requestParameters, initOverrides);
@@ -1557,8 +1218,8 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
     }
 
     /**
-     * enum .
-     *
+     * Сохраняет только один enum режима доступа.
+     * Изменить общий режим доступа к переменным в черновике агента
      */
     async updateDraftVariablesAccessModeRaw(requestParameters: UpdateDraftVariablesAccessModeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentDraftSettingsResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -1585,24 +1246,7 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{id}/draft/variables/access-mode`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -1615,8 +1259,8 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
     }
 
     /**
-     * enum .
-     *
+     * Сохраняет только один enum режима доступа.
+     * Изменить общий режим доступа к переменным в черновике агента
      */
     async updateDraftVariablesAccessMode(requestParameters: UpdateDraftVariablesAccessModeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDraftSettingsResponseDto> {
         const response = await this.updateDraftVariablesAccessModeRaw(requestParameters, initOverrides);
@@ -1624,8 +1268,8 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Четыре массива однозначно задают область, выбор и источник права.
+     * Заменить привязки переменных в черновике агента
      */
     async updateDraftVariablesBindingsRaw(requestParameters: UpdateDraftVariablesBindingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentDraftSettingsResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -1652,24 +1296,7 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{id}/draft/variables/bindings`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PUT',
@@ -1682,8 +1309,8 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Четыре массива однозначно задают область, выбор и источник права.
+     * Заменить привязки переменных в черновике агента
      */
     async updateDraftVariablesBindings(requestParameters: UpdateDraftVariablesBindingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDraftSettingsResponseDto> {
         const response = await this.updateDraftVariablesBindingsRaw(requestParameters, initOverrides);
@@ -1691,8 +1318,8 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Сохраняет только поля прогресса мастера создания.
+     * Изменить состояние мастера в черновике агента
      */
     async updateDraftWizardRaw(requestParameters: UpdateDraftWizardRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentDraftSettingsResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -1719,24 +1346,7 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{id}/draft/wizard`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -1749,8 +1359,8 @@ export class AgentAuthoringApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Сохраняет только поля прогресса мастера создания.
+     * Изменить состояние мастера в черновике агента
      */
     async updateDraftWizard(requestParameters: UpdateDraftWizardRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDraftSettingsResponseDto> {
         const response = await this.updateDraftWizardRaw(requestParameters, initOverrides);

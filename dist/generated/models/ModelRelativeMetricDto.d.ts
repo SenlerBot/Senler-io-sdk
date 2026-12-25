@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,43 +10,43 @@
  * Do not edit the class manually.
  */
 /**
- * ModelRelativeMetricDto.
+ * Поле ModelRelativeMetricDto.
  * @export
  * @interface ModelRelativeMetricDto
  */
 export interface ModelRelativeMetricDto {
     /**
-     *
+     * Относительный балл среди сопоставимых публичных моделей
      * @type {number}
      * @memberof ModelRelativeMetricDto
      */
     rating: number | null;
     /**
-     * ; (10000 = 1 )
+     * Исходное значение; стоимость в единицах кредитов (10000 = 1 кредит)
      * @type {number}
      * @memberof ModelRelativeMetricDto
      */
     value: number | null;
     /**
-     *
+     * Достоверность и применимость исходных измерений
      * @type {string}
      * @memberof ModelRelativeMetricDto
      */
     status: ModelRelativeMetricDtoStatusEnum;
     /**
-     * , ISO 8601
+     * Дата исходного измерения, ISO 8601
      * @type {string}
      * @memberof ModelRelativeMetricDto
      */
     observedAt: string | null;
     /**
-     *
+     * Режим модели в исходном измерении
      * @type {string}
      * @memberof ModelRelativeMetricDto
      */
     effort: string | null;
     /**
-     *
+     * Число моделей с сопоставимыми значениями
      * @type {number}
      * @memberof ModelRelativeMetricDto
      */

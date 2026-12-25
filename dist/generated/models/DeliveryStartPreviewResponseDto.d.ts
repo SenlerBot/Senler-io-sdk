@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,37 +10,37 @@
  * Do not edit the class manually.
  */
 /**
- * DeliveryStartPreviewResponseDto.
+ * Поле DeliveryStartPreviewResponseDto.
  * @export
  * @interface DeliveryStartPreviewResponseDto
  */
 export interface DeliveryStartPreviewResponseDto {
     /**
-     * ,
+     * Получателей, которым ещё не отправлено сообщение
      * @type {number}
      * @memberof DeliveryStartPreviewResponseDto
      */
     pendingRecipientCount: number;
     /**
-     *
+     * Суточный лимит сообщений текущего тарифа
      * @type {number}
      * @memberof DeliveryStartPreviewResponseDto
      */
     dailyLimit: number;
     /**
-     *
+     * Сообщений успешно отправлено или зарезервировано сегодня
      * @type {number}
      * @memberof DeliveryStartPreviewResponseDto
      */
     usedToday: number;
     /**
-     *
+     * Сколько сообщений можно отправить при подтверждении сейчас
      * @type {number}
      * @memberof DeliveryStartPreviewResponseDto
      */
     sendableNow: number;
     /**
-     *
+     * Продолжается ранее приостановленный запуск
      * @type {boolean}
      * @memberof DeliveryStartPreviewResponseDto
      */

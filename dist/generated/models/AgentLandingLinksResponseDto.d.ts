@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,37 +12,37 @@
 import type { LandingShareLinksChannelDto } from './LandingShareLinksChannelDto';
 import type { LandingGeneralLinkDto } from './LandingGeneralLinkDto';
 /**
- * AgentLandingLinksResponseDto.
+ * Поле AgentLandingLinksResponseDto.
  * @export
  * @interface AgentLandingLinksResponseDto
  */
 export interface AgentLandingLinksResponseDto {
     /**
-     *
+     * Есть ли текущая опубликованная версия
      * @type {boolean}
      * @memberof AgentLandingLinksResponseDto
      */
     isPublished: boolean;
     /**
-     * -. , .
+     * Основная веб-ссылка. Отсутствует, пока публикации нет.
      * @type {LandingGeneralLinkDto}
      * @memberof AgentLandingLinksResponseDto
      */
     generalLink: LandingGeneralLinkDto | null;
     /**
-     * channels.
+     * Список значений поля channels.
      * @type {Array<LandingShareLinksChannelDto>}
      * @memberof AgentLandingLinksResponseDto
      */
     channels: Array<LandingShareLinksChannelDto>;
     /**
-     * : ,
+     * Состояние лендинга: ещё не создан, черновик или опубликован
      * @type {string}
      * @memberof AgentLandingLinksResponseDto
      */
     state: AgentLandingLinksResponseDtoStateEnum;
     /**
-     * prepare_landing ensureAcquisition; publish_agent ; null . .
+     * prepare_landing — подготовить черновик методом ensureAcquisition; publish_agent — опубликовать агента; null — страница опубликована. Чтение ссылок не выполняет эти действия.
      * @type {string}
      * @memberof AgentLandingLinksResponseDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,115 +14,115 @@
 
 import { mapValues } from '../runtime';
 /**
- * ProjectTariffItemDto.
+ * Поле ProjectTariffItemDto.
  * @export
  * @interface ProjectTariffItemDto
  */
 export interface ProjectTariffItemDto {
     /**
-     * ID
+     * ID тарифа
      * @type {string}
      * @memberof ProjectTariffItemDto
      */
     id: string;
     /**
-     * (ru)
+     * Название (ru)
      * @type {string}
      * @memberof ProjectTariffItemDto
      */
     nameRu: string;
     /**
-     * (en)
+     * Название (en)
      * @type {string}
      * @memberof ProjectTariffItemDto
      */
     nameEn: string;
     /**
-     * (ru)
+     * Описание (ru)
      * @type {string}
      * @memberof ProjectTariffItemDto
      */
     descriptionRu?: string | null;
     /**
-     * (en)
+     * Описание (en)
      * @type {string}
      * @memberof ProjectTariffItemDto
      */
     descriptionEn?: string | null;
     /**
-     * , ; 1 = 10000 ; : 12.5 = 125000
+     * Кредитов в месяц, целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof ProjectTariffItemDto
      */
     creditsPerMonth: number;
     /**
-     *
+     * Суточный лимит сообщений в рассылках
      * @type {number}
      * @memberof ProjectTariffItemDto
      */
     mailingMessagesPerDay: number;
     /**
-     * API-
+     * Суточный лимит внешних API-запросов
      * @type {number}
      * @memberof ProjectTariffItemDto
      */
     apiRequestsPerDay: number;
     /**
-     *
+     * Максимальная скорость выполнения шагов автоматизаций в секунду
      * @type {number}
      * @memberof ProjectTariffItemDto
      */
     automationStepsPerSecond: number;
     /**
-     *
+     * Лимит файлового хранилища проекта в байтах
      * @type {number}
      * @memberof ProjectTariffItemDto
      */
     storageLimitBytes: number;
     /**
-     * ( )
+     * Пробный тариф (выдаётся автоматически один раз)
      * @type {boolean}
      * @memberof ProjectTariffItemDto
      */
     isFree: boolean;
     /**
-     * OpenAI OpenRouter
+     * Можно ли подключать собственные учётные данные OpenAI и OpenRouter
      * @type {boolean}
      * @memberof ProjectTariffItemDto
      */
     allowsCustomAiCredentials: boolean;
     /**
-     * , (/); : 1.25 = 125
+     * Цена за месяц, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof ProjectTariffItemDto
      */
     priceRubMonthly: number;
     /**
-     * , (/); : 1.25 = 125
+     * Цена за месяц, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof ProjectTariffItemDto
      */
     priceUsdMonthly: number;
     /**
-     * , (/); : 1.25 = 125
+     * Цена за год, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof ProjectTariffItemDto
      */
     priceRubYearly: number;
     /**
-     * , (/); : 1.25 = 125
+     * Цена за год, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof ProjectTariffItemDto
      */
     priceUsdYearly: number;
     /**
-     *
+     * Порядок сортировки
      * @type {number}
      * @memberof ProjectTariffItemDto
      */
     sortOrder: number;
     /**
-     * "current" , "upgrade" , "downgrade" . "upgrade".
+     * "current" — текущий тариф проекта, "upgrade" — выше текущего, "downgrade" — ниже текущего. Если подписки нет — все тарифы возвращаются как "upgrade".
      * @type {string}
      * @memberof ProjectTariffItemDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,79 +29,79 @@ import {
 } from './CustomMcpServerAuthHeaderDto';
 
 /**
- * UpdateServerBodyDto.
+ * Поле UpdateServerBodyDto.
  * @export
  * @interface UpdateServerBodyDto
  */
 export interface UpdateServerBodyDto {
     /**
-     *
+     * Заголовок подписанной авторизации контакта
      * @type {string}
      * @memberof UpdateServerBodyDto
      */
     contactAuthHeaderName?: string;
     /**
-     * JWT, Bearer;
+     * Префикс JWT, например Bearer; пустая строка означает отсутствие префикса
      * @type {string}
      * @memberof UpdateServerBodyDto
      */
     contactAuthHeaderPrefix?: string;
     /**
-     *
+     * Требовать подтверждённую внешнюю идентичность контакта
      * @type {boolean}
      * @memberof UpdateServerBodyDto
      */
     contactAuthRequireVerified?: boolean;
     /**
-     * MCP
+     * Способ авторизации пользовательского MCP сервера
      * @type {string}
      * @memberof UpdateServerBodyDto
      */
     customAuthMode?: UpdateServerBodyDtoCustomAuthModeEnum;
     /**
-     * MCP . API Authorization: Bearer <token>.
+     * Токен доступа для пользовательского MCP сервера. API передаёт его как Authorization: Bearer <token>.
      * @type {string}
      * @memberof UpdateServerBodyDto
      */
     authToken?: string;
     /**
-     * HTTP- MCP
+     * HTTP-заголовки для пользовательского MCP сервера
      * @type {Array<CustomMcpServerAuthHeaderDto>}
      * @memberof UpdateServerBodyDto
      */
     authHeaders?: Array<CustomMcpServerAuthHeaderDto>;
     /**
-     * MCP
+     * Отображаемое название подключения к MCP серверу
      * @type {string}
      * @memberof UpdateServerBodyDto
      */
     name?: string;
     /**
-     * HTTPS- MCP-
+     * Публичный HTTPS-адрес MCP-сервера
      * @type {string}
      * @memberof UpdateServerBodyDto
      */
     url?: string;
     /**
-     * MCP
+     * Описание MCP сервера
      * @type {string}
      * @memberof UpdateServerBodyDto
      */
     description?: string;
     /**
-     * MCP
+     * Активен ли MCP сервер
      * @type {boolean}
      * @memberof UpdateServerBodyDto
      */
     isActive?: boolean;
     /**
-     * MCP
+     * Параметры запроса для установленного MCP сервера
      * @type {{ [key: string]: any; }}
      * @memberof UpdateServerBodyDto
      */
     customQueryParams?: { [key: string]: any; };
     /**
-     * MCP
+     * Режим авторизации установленного MCP сервера
      * @type {string}
      * @memberof UpdateServerBodyDto
      */

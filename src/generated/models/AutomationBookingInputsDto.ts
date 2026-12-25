@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,127 +14,127 @@
 
 import { mapValues } from '../runtime';
 /**
- * AutomationBookingInputsDto.
+ * Поле AutomationBookingInputsDto.
  * @export
  * @interface AutomationBookingInputsDto
  */
 export interface AutomationBookingInputsDto {
     /**
-     *
+     * Имя поля в переменных конкретной записи
      * @type {string}
      * @memberof AutomationBookingInputsDto
      */
     variableName?: string;
     /**
-     * ID
+     * Записать текст с подстановками или ID выполняющегося процесса
      * @type {string}
      * @memberof AutomationBookingInputsDto
      */
     variableValueSource?: AutomationBookingInputsDtoVariableValueSourceEnum;
     /**
-     *
+     * Текст или шаблон значения поля записи
      * @type {string}
      * @memberof AutomationBookingInputsDto
      */
     variableValue?: string;
     /**
-     * , ;
+     * Точное начало занятия из результата поиска, на автоматическую запись в которое клиент явно согласился; значение или шаблон переменной
      * @type {string}
      * @memberof AutomationBookingInputsDto
      */
     waitlistConsentStartsAt?: string;
     /**
-     * : service_id
+     * Значение или шаблон переменной: service_id
      * @type {string}
      * @memberof AutomationBookingInputsDto
      */
     serviceId?: string;
     /**
-     * : specialist_id
+     * Значение или шаблон переменной: specialist_id
      * @type {string}
      * @memberof AutomationBookingInputsDto
      */
     specialistId?: string;
     /**
-     * : session_id
+     * Значение или шаблон переменной: session_id
      * @type {string}
      * @memberof AutomationBookingInputsDto
      */
     sessionId?: string;
     /**
-     * : id
+     * Значение или шаблон переменной: id
      * @type {string}
      * @memberof AutomationBookingInputsDto
      */
     id?: string;
     /**
-     * : expected_revision
+     * Значение или шаблон переменной: expected_revision
      * @type {string}
      * @memberof AutomationBookingInputsDto
      */
     expectedRevision?: string;
     /**
-     * : starts_at
+     * Значение или шаблон переменной: starts_at
      * @type {string}
      * @memberof AutomationBookingInputsDto
      */
     startsAt?: string;
     /**
-     * : date_from
+     * Значение или шаблон переменной: date_from
      * @type {string}
      * @memberof AutomationBookingInputsDto
      */
     dateFrom?: string;
     /**
-     * : date_to
+     * Значение или шаблон переменной: date_to
      * @type {string}
      * @memberof AutomationBookingInputsDto
      */
     dateTo?: string;
     /**
-     * ID , 24 . channel_id, . .
+     * ID контакта в проекте, 24 шестнадцатеричных символа. Канал указывается отдельно в channel_id, если метод поддерживает выбор канала. Также можно указать шаблон переменной.
      * @type {string}
      * @memberof AutomationBookingInputsDto
      */
     contactId?: string;
     /**
-     * . UUID , {{contact_data.channel_id}} . contact_id. , .
+     * Канал для уведомлений при создании записи или добавлении в лист ожидания. Укажите UUID канала контакта или шаблон переменной, например {{contact_data.channel_id}} в диалоговой автоматизации. Требуется contact_id. Если поле пропущено, канал не выбирается.
      * @type {string}
      * @memberof AutomationBookingInputsDto
      */
     channelId?: string;
     /**
-     * : client_name
+     * Значение или шаблон переменной: client_name
      * @type {string}
      * @memberof AutomationBookingInputsDto
      */
     clientName?: string;
     /**
-     * : client_phone
+     * Значение или шаблон переменной: client_phone
      * @type {string}
      * @memberof AutomationBookingInputsDto
      */
     clientPhone?: string;
     /**
-     * : client_email
+     * Значение или шаблон переменной: client_email
      * @type {string}
      * @memberof AutomationBookingInputsDto
      */
     clientEmail?: string;
     /**
-     * : seats
+     * Значение или шаблон переменной: seats
      * @type {string}
      * @memberof AutomationBookingInputsDto
      */
     seats?: string;
     /**
-     * : comment
+     * Значение или шаблон переменной: comment
      * @type {string}
      * @memberof AutomationBookingInputsDto
      */
     comment?: string;
     /**
-     * : before_id
+     * Значение или шаблон переменной: before_id
      * @type {string}
      * @memberof AutomationBookingInputsDto
      */

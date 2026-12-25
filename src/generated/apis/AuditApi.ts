@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -50,8 +51,8 @@ export interface GetInstructionRequest {
 export class AuditApi extends runtime.BaseAPI {
 
     /**
-     * - cursor-.  **:** - `entity_type` (project, agent, channel, member, mcp_server, ...) - `entity_id` - `actor_id`  **:** - `before` Mongo ID next_cursor - `limit` - (1-100, default 50)
-     *
+     * Возвращает ленту аудит-логов проекта с cursor-пагинацией.  **Фильтры:** - `entity_type` — тип сущности (project, agent, channel, member, mcp_server, ...) - `entity_id` — конкретная сущность - `actor_id` — кто менял  **Пагинация:** - `before` — Mongo ID из next_cursor предыдущей страницы - `limit` — кол-во записей (1-100, default 50)
+     * Журнал изменений проекта
      */
     async auditListRaw(requestParameters: AuditListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AuditLogListResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -93,24 +94,7 @@ export class AuditApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_view_audit"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_view_audit"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_view_audit"]],["oauth2-user",["can_view_audit"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/audit`,
             method: 'GET',
@@ -122,8 +106,8 @@ export class AuditApi extends runtime.BaseAPI {
     }
 
     /**
-     * - cursor-.  **:** - `entity_type` (project, agent, channel, member, mcp_server, ...) - `entity_id` - `actor_id`  **:** - `before` Mongo ID next_cursor - `limit` - (1-100, default 50)
-     *
+     * Возвращает ленту аудит-логов проекта с cursor-пагинацией.  **Фильтры:** - `entity_type` — тип сущности (project, agent, channel, member, mcp_server, ...) - `entity_id` — конкретная сущность - `actor_id` — кто менял  **Пагинация:** - `before` — Mongo ID из next_cursor предыдущей страницы - `limit` — кол-во записей (1-100, default 50)
+     * Журнал изменений проекта
      */
     async auditList(requestParameters: AuditListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AuditLogListResponseDto> {
         const response = await this.auditListRaw(requestParameters, initOverrides);
@@ -131,8 +115,8 @@ export class AuditApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , expected_updated_at . . 404.
-     *
+     * Возвращает сохранённые тексты до и после изменения. Для восстановления замените только текст инструкции черновика агента, передав expected_updated_at текущего черновика. Публикация выполняется отдельно. Старые записи без сохранённого текста возвращают 404.
+     * Текст изменения инструкции агента
      */
     async getInstructionRaw(requestParameters: GetInstructionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AuditInstructionHistoryDto>> {
         if (requestParameters['id'] == null) {
@@ -161,24 +145,7 @@ export class AuditApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_view_audit"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_view_audit"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_view_audit"]],["oauth2-user",["can_view_audit"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/audit/{id}/instruction`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -190,8 +157,8 @@ export class AuditApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , expected_updated_at . . 404.
-     *
+     * Возвращает сохранённые тексты до и после изменения. Для восстановления замените только текст инструкции черновика агента, передав expected_updated_at текущего черновика. Публикация выполняется отдельно. Старые записи без сохранённого текста возвращают 404.
+     * Текст изменения инструкции агента
      */
     async getInstruction(requestParameters: GetInstructionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AuditInstructionHistoryDto> {
         const response = await this.getInstructionRaw(requestParameters, initOverrides);

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,67 +10,67 @@
  * Do not edit the class manually.
  */
 /**
- * ChannelDeliveryRecoveryItemDto.
+ * Поле ChannelDeliveryRecoveryItemDto.
  * @export
  * @interface ChannelDeliveryRecoveryItemDto
  */
 export interface ChannelDeliveryRecoveryItemDto {
     /**
-     * ID
+     * ID ошибки отправки
      * @type {string}
      * @memberof ChannelDeliveryRecoveryItemDto
      */
     incidentId: string;
     /**
-     * ID
+     * ID неуспешного шага
      * @type {string}
      * @memberof ChannelDeliveryRecoveryItemDto
      */
     taskId: string;
     /**
-     * ID
+     * ID процесса
      * @type {string}
      * @memberof ChannelDeliveryRecoveryItemDto
      */
     runId: string;
     /**
-     * ID
+     * ID автоматизации
      * @type {string}
      * @memberof ChannelDeliveryRecoveryItemDto
      */
     automationId: string;
     /**
-     * ID
+     * ID диалога
      * @type {string}
      * @memberof ChannelDeliveryRecoveryItemDto
      */
     dialogId: string | null;
     /**
-     * ID
+     * ID исходящего сообщения
      * @type {string}
      * @memberof ChannelDeliveryRecoveryItemDto
      */
     eventId: string;
     /**
-     *
+     * Название шага
      * @type {string}
      * @memberof ChannelDeliveryRecoveryItemDto
      */
     nodeName: string | null;
     /**
-     *
+     * Причина неуспешной отправки
      * @type {string}
      * @memberof ChannelDeliveryRecoveryItemDto
      */
     message: string;
     /**
-     *
+     * Время ошибки
      * @type {Date}
      * @memberof ChannelDeliveryRecoveryItemDto
      */
     createdAt: Date;
     /**
-     *
+     * Процесс или его автоматизация приостановлены
      * @type {boolean}
      * @memberof ChannelDeliveryRecoveryItemDto
      */

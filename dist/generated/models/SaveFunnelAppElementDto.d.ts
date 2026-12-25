@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,67 +12,67 @@
 import type { FunnelIdentityBindingDto } from './FunnelIdentityBindingDto';
 import type { FunnelAnalyticsBindingDto } from './FunnelAnalyticsBindingDto';
 /**
- * SaveFunnelAppElementDto.
+ * Поле SaveFunnelAppElementDto.
  * @export
  * @interface SaveFunnelAppElementDto
  */
 export interface SaveFunnelAppElementDto {
     /**
-     *
+     * Название источника в воронке
      * @type {string}
      * @memberof SaveFunnelAppElementDto
      */
     title: string;
     /**
-     * . null .
+     * Показывать перед этим этапом. null — после всех этапов.
      * @type {string}
      * @memberof SaveFunnelAppElementDto
      */
     beforeStageId: string | null;
     /**
-     *
+     * Порядок среди источников перед тем же этапом
      * @type {number}
      * @memberof SaveFunnelAppElementDto
      */
     position: number;
     /**
-     * . identity_binding.
+     * Сопоставление по сохранённым идентификаторам аналитики. Используется вместо identity_binding.
      * @type {FunnelAnalyticsBindingDto}
      * @memberof SaveFunnelAppElementDto
      */
     analyticsBinding?: FunnelAnalyticsBindingDto | null;
     /**
-     * , metrika:counter:42. .
+     * Стабильный ключ набора данных от плагина, например metrika:counter:42. Смена ключа требует замены подключения.
      * @type {string}
      * @memberof SaveFunnelAppElementDto
      */
     dataSourceKey: string;
     /**
-     * , . .
+     * Конфигурация, возвращённая встроенной формой. Без токенов и секретов.
      * @type {object}
      * @memberof SaveFunnelAppElementDto
      */
     _configuration: object;
     /**
-     * ,
+     * Правило сопоставления, без копий значений переменных
      * @type {FunnelIdentityBindingDto}
      * @memberof SaveFunnelAppElementDto
      */
     identityBinding: FunnelIdentityBindingDto | null;
     /**
-     *
+     * Установка приложения
      * @type {string}
      * @memberof SaveFunnelAppElementDto
      */
     installationId: string;
     /**
-     *
+     * Определение элемента плагина
      * @type {string}
      * @memberof SaveFunnelAppElementDto
      */
     definitionId: string;
     /**
-     *
+     * Ключ выбранного показателя
      * @type {string}
      * @memberof SaveFunnelAppElementDto
      */

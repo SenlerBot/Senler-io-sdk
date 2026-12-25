@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,37 +22,37 @@ import {
 } from './AppOAuthPermissionPurposeDto';
 
 /**
- * UserAppOAuthAccessPolicyDto.
+ * Поле UserAppOAuthAccessPolicyDto.
  * @export
  * @interface UserAppOAuthAccessPolicyDto
  */
 export interface UserAppOAuthAccessPolicyDto {
     /**
-     * OAuth-
+     * Режим запроса прав в этом OAuth-сценарии
      * @type {string}
      * @memberof UserAppOAuthAccessPolicyDto
      */
     permissionMode: UserAppOAuthAccessPolicyDtoPermissionModeEnum;
     /**
-     *
+     * Разрешить пользователю выдавать только часть запрошенных прав
      * @type {boolean}
      * @memberof UserAppOAuthAccessPolicyDto
      */
     allowScopeSelection?: boolean;
     /**
-     *
+     * Обязательные права при включённом выборе разрешений
      * @type {Array<string>}
      * @memberof UserAppOAuthAccessPolicyDto
      */
     requiredPermissions?: Array<string>;
     /**
-     *
+     * Пояснения разработчика к запрашиваемым правам
      * @type {Array<AppOAuthPermissionPurposeDto>}
      * @memberof UserAppOAuthAccessPolicyDto
      */
     permissionPurposes?: Array<AppOAuthPermissionPurposeDto>;
     /**
-     * , OAuth-
+     * Права разных пользовательских доменов, которые OAuth-приложение может запросить
      * @type {Array<string>}
      * @memberof UserAppOAuthAccessPolicyDto
      */

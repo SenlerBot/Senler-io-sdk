@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,19 +22,19 @@ import {
 } from './ContactTableRowDto';
 
 /**
- * ContactTableDto.
+ * Поле ContactTableDto.
  * @export
  * @interface ContactTableDto
  */
 export interface ContactTableDto {
     /**
-     * columns.
+     * Список значений поля columns.
      * @type {Array<string>}
      * @memberof ContactTableDto
      */
     columns: Array<string>;
     /**
-     * rows.
+     * Список значений поля rows.
      * @type {Array<ContactTableRowDto>}
      * @memberof ContactTableDto
      */

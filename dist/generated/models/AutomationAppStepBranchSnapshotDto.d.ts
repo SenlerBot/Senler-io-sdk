@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * AutomationAppStepBranchSnapshotDto.
+ * Поле AutomationAppStepBranchSnapshotDto.
  * @export
  * @interface AutomationAppStepBranchSnapshotDto
  */
 export interface AutomationAppStepBranchSnapshotDto {
     /**
-     * UUID .
+     * Стабильный UUID выхода.
      * @type {string}
      * @memberof AutomationAppStepBranchSnapshotDto
      */
     branchId: string;
     /**
-     * .
+     * Ключ выхода в ответе приложения.
      * @type {string}
      * @memberof AutomationAppStepBranchSnapshotDto
      */
     key: string;
     /**
-     * .
+     * Название ветки в редакторе.
      * @type {string}
      * @memberof AutomationAppStepBranchSnapshotDto
      */

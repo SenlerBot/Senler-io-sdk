@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,19 +14,19 @@
 
 import { mapValues } from '../runtime';
 /**
- * UpdateLandingRealtimeFocusDto.
+ * Поле UpdateLandingRealtimeFocusDto.
  * @export
  * @interface UpdateLandingRealtimeFocusDto
  */
 export interface UpdateLandingRealtimeFocusDto {
     /**
-     * ID ; null .
+     * Логический ID редактируемого блока; null снимает отметку редактора.
      * @type {string}
      * @memberof UpdateLandingRealtimeFocusDto
      */
     blockId: string | null;
     /**
-     * .
+     * Запросить у остальных редакторов повторную отправку выбранных ими блоков.
      * @type {boolean}
      * @memberof UpdateLandingRealtimeFocusDto
      */

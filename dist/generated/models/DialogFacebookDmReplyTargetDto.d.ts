@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,25 +11,25 @@
  */
 import type { ReplyTargetFacebookDataDto } from './ReplyTargetFacebookDataDto';
 /**
- * DialogFacebookDmReplyTargetDto.
+ * Поле DialogFacebookDmReplyTargetDto.
  * @export
  * @interface DialogFacebookDmReplyTargetDto
  */
 export interface DialogFacebookDmReplyTargetDto {
     /**
-     *
+     * Тип канала доставки
      * @type {string}
      * @memberof DialogFacebookDmReplyTargetDto
      */
     channelType: DialogFacebookDmReplyTargetDtoChannelTypeEnum;
     /**
-     * Facebook
+     * Личная переписка в Facebook
      * @type {string}
      * @memberof DialogFacebookDmReplyTargetDto
      */
     kind: DialogFacebookDmReplyTargetDtoKindEnum;
     /**
-     * Facebook
+     * Аккаунт и получатель ответа в Facebook
      * @type {ReplyTargetFacebookDataDto}
      * @memberof DialogFacebookDmReplyTargetDto
      */

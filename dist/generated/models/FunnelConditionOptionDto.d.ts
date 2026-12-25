@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,43 +10,43 @@
  * Do not edit the class manually.
  */
 /**
- * FunnelConditionOptionDto.
+ * Поле FunnelConditionOptionDto.
  * @export
  * @interface FunnelConditionOptionDto
  */
 export interface FunnelConditionOptionDto {
     /**
-     *
+     * Ключ варианта
      * @type {string}
      * @memberof FunnelConditionOptionDto
      */
     id: string;
     /**
-     *
+     * Название
      * @type {string}
      * @memberof FunnelConditionOptionDto
      */
     name: string;
     /**
-     *
+     * Адрес аватара при выборе агента
      * @type {string}
      * @memberof FunnelConditionOptionDto
      */
     avatarUrl?: string | null;
     /**
-     * ID
+     * ID ресурса условия
      * @type {string}
      * @memberof FunnelConditionOptionDto
      */
     resourceId?: string;
     /**
-     * ID ,
+     * ID метрики, запуска рассылки или имя переменной
      * @type {string}
      * @memberof FunnelConditionOptionDto
      */
     key?: string;
     /**
-     *
+     * Тип значения
      * @type {string}
      * @memberof FunnelConditionOptionDto
      */

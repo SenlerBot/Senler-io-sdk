@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,55 +14,55 @@
 
 import { mapValues } from '../runtime';
 /**
- * AgentAppOriginDto.
+ * Поле AgentAppOriginDto.
  * @export
  * @interface AgentAppOriginDto
  */
 export interface AgentAppOriginDto {
     /**
-     * ID
+     * ID готового решения
      * @type {string}
      * @memberof AgentAppOriginDto
      */
     appId: string;
     /**
-     *
+     * Название готового решения
      * @type {string}
      * @memberof AgentAppOriginDto
      */
     appName: string;
     /**
-     * URL
+     * URL иконки готового решения
      * @type {string}
      * @memberof AgentAppOriginDto
      */
     appIconUrl?: string | null;
     /**
-     * ID
+     * ID установки готового решения
      * @type {string}
      * @memberof AgentAppOriginDto
      */
     installationId?: string | null;
     /**
-     *
+     * Статус установки готового решения
      * @type {string}
      * @memberof AgentAppOriginDto
      */
     installationStatus?: AgentAppOriginDtoInstallationStatusEnum | null;
     /**
-     *
+     * Установленная версия готового решения
      * @type {number}
      * @memberof AgentAppOriginDto
      */
     installedVersion?: number | null;
     /**
-     *
+     * Дата установки готового решения
      * @type {Date}
      * @memberof AgentAppOriginDto
      */
     installedAt?: Date | null;
     /**
-     *
+     * Можно ли показывать настройки установленного агента в проекте
      * @type {boolean}
      * @memberof AgentAppOriginDto
      */

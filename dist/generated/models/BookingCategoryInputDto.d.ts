@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * BookingCategoryInputDto.
+ * Поле BookingCategoryInputDto.
  * @export
  * @interface BookingCategoryInputDto
  */
 export interface BookingCategoryInputDto {
     /**
-     * ID ;
+     * ID существующей сущности; отсутствует при создании
      * @type {string}
      * @memberof BookingCategoryInputDto
      */
     id?: string;
     /**
-     * ;
+     * Версия прочитанной сущности; обязательна при изменении
      * @type {number}
      * @memberof BookingCategoryInputDto
      */
     expectedRevision?: number;
     /**
-     *
+     * Название категории услуг
      * @type {string}
      * @memberof BookingCategoryInputDto
      */

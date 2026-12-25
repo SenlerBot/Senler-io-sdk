@@ -3,7 +3,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -54,8 +54,8 @@ const index_1 = require("../models/index");
  */
 class CountriesApi extends runtime.BaseAPI {
     /**
-     * (ISO 3166-1 alpha-2)
-     *
+     * Возвращает справочник стран (ISO 3166-1 alpha-2) с названиями на русском и английском
+     * Получить список стран
      */
     async countriesListRaw(requestParameters, initOverrides) {
         const queryParameters = {};
@@ -72,16 +72,16 @@ class CountriesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.CountriesListResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * (ISO 3166-1 alpha-2)
-     *
+     * Возвращает справочник стран (ISO 3166-1 alpha-2) с названиями на русском и английском
+     * Получить список стран
      */
     async countriesList(requestParameters = {}, initOverrides) {
         const response = await this.countriesListRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * IP- (GeoIP). GeoIP fallback : RU, US. language RU.
-     * IP
+     * Определяет страну пользователя по IP-адресу (GeoIP). Если GeoIP не определил страну — fallback по языку браузера: русский → RU, остальные → US. Без параметра language — RU.
+     * Определить страну по IP
      */
     async getDetectRaw(requestParameters, initOverrides) {
         const queryParameters = {};
@@ -101,8 +101,8 @@ class CountriesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.DetectedCountryResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * IP- (GeoIP). GeoIP fallback : RU, US. language RU.
-     * IP
+     * Определяет страну пользователя по IP-адресу (GeoIP). Если GeoIP не определил страну — fallback по языку браузера: русский → RU, остальные → US. Без параметра language — RU.
+     * Определить страну по IP
      */
     async getDetect(requestParameters = {}, initOverrides) {
         const response = await this.getDetectRaw(requestParameters, initOverrides);

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,19 +10,19 @@
  * Do not edit the class manually.
  */
 /**
- * ContactConsentFilterDto.
+ * Поле ContactConsentFilterDto.
  * @export
  * @interface ContactConsentFilterDto
  */
 export interface ContactConsentFilterDto {
     /**
-     * ID ,
+     * ID документа соглашения, любая версия
      * @type {string}
      * @memberof ContactConsentFilterDto
      */
     documentId: string;
     /**
-     * (true) (false)
+     * Искать контактов с зафиксированным принятием (true) или без него (false)
      * @type {boolean}
      * @memberof ContactConsentFilterDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -36,55 +36,55 @@ import {
 } from './AnalysisStatus';
 
 /**
- * InsightHistoryItemDto.
+ * Поле InsightHistoryItemDto.
  * @export
  * @interface InsightHistoryItemDto
  */
 export interface InsightHistoryItemDto {
     /**
-     * , , .
+     * Постоянный идентификатор запуска, в том числе для отчётов, созданных до появления фоновых задач.
      * @type {string}
      * @memberof InsightHistoryItemDto
      */
     id: string;
     /**
-     * ; null .
+     * Идентификатор фоновой задачи для продолжения просмотра; null для ранее сохранённого отчёта.
      * @type {string}
      * @memberof InsightHistoryItemDto
      */
     jobId: string | null;
     /**
-     * ; null .
+     * Идентификатор сохранённой сводки; null до её готовности.
      * @type {string}
      * @memberof InsightHistoryItemDto
      */
     reportId: string | null;
     /**
-     * status.
+     * Поле status.
      * @type {AnalysisStatus}
      * @memberof InsightHistoryItemDto
      */
     status: AnalysisStatus;
     /**
-     * period.
+     * Поле period.
      * @type {AnalysisPeriod}
      * @memberof InsightHistoryItemDto
      */
     period: AnalysisPeriod;
     /**
-     * trigger.
+     * Поле trigger.
      * @type {SummarizationTrigger}
      * @memberof InsightHistoryItemDto
      */
     trigger: SummarizationTrigger;
     /**
-     * (1 = 10000 ).
+     * Фактические списания в минимальных единицах кредита (1 кредит = 10000 единиц).
      * @type {number}
      * @memberof InsightHistoryItemDto
      */
     creditsUsed: number;
     /**
-     * created at.
+     * Поле created at.
      * @type {Date}
      * @memberof InsightHistoryItemDto
      */

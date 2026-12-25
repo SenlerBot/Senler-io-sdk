@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,25 +11,25 @@
  */
 import type { ReplyTargetDiscordThreadDataDto } from './ReplyTargetDiscordThreadDataDto';
 /**
- * DialogDiscordThreadReplyTargetDto.
+ * Поле DialogDiscordThreadReplyTargetDto.
  * @export
  * @interface DialogDiscordThreadReplyTargetDto
  */
 export interface DialogDiscordThreadReplyTargetDto {
     /**
-     *
+     * Тип канала доставки
      * @type {string}
      * @memberof DialogDiscordThreadReplyTargetDto
      */
     channelType: DialogDiscordThreadReplyTargetDtoChannelTypeEnum;
     /**
-     * Discord reply target
+     * Тип Discord reply target
      * @type {string}
      * @memberof DialogDiscordThreadReplyTargetDto
      */
     kind: DialogDiscordThreadReplyTargetDtoKindEnum;
     /**
-     * Discord- thread
+     * Discord-данные маршрута ответа для thread
      * @type {ReplyTargetDiscordThreadDataDto}
      * @memberof DialogDiscordThreadReplyTargetDto
      */

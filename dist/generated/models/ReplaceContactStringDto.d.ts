@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,19 +10,19 @@
  * Do not edit the class manually.
  */
 /**
- * ReplaceContactStringDto.
+ * Поле ReplaceContactStringDto.
  * @export
  * @interface ReplaceContactStringDto
  */
 export interface ReplaceContactStringDto {
     /**
-     * previous.
+     * Поле previous.
      * @type {string}
      * @memberof ReplaceContactStringDto
      */
     previous: string;
     /**
-     * value.
+     * Поле value.
      * @type {string}
      * @memberof ReplaceContactStringDto
      */

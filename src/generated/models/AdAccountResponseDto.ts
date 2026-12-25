@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,73 +14,73 @@
 
 import { mapValues } from '../runtime';
 /**
- * AdAccountResponseDto.
+ * Поле AdAccountResponseDto.
  * @export
  * @interface AdAccountResponseDto
  */
 export interface AdAccountResponseDto {
     /**
-     * . active.
+     * Доступ к кампаниям. Для автоматического выбора требуется active.
      * @type {string}
      * @memberof AdAccountResponseDto
      */
     campaignsAccess: AdAccountResponseDtoCampaignsAccessEnum;
     /**
-     * . .
+     * Доступ к синхронизации аудиторий. В Яндексе подключается отдельно.
      * @type {string}
      * @memberof AdAccountResponseDto
      */
     audiencesAccess: AdAccountResponseDtoAudiencesAccessEnum;
     /**
-     *
+     * Выбранное подключение Яндекс Аудиторий текущего пользователя
      * @type {string}
      * @memberof AdAccountResponseDto
      */
     audiencesConnectionId?: string;
     /**
-     * Senler
+     * Кабинет Senler
      * @type {string}
      * @memberof AdAccountResponseDto
      */
     id: string;
     /**
-     *
+     * Рекламная площадка
      * @type {string}
      * @memberof AdAccountResponseDto
      */
     platform: AdAccountResponseDtoPlatformEnum;
     /**
-     *
+     * Идентификатор площадки
      * @type {string}
      * @memberof AdAccountResponseDto
      */
     externalAccountId: string;
     /**
-     *
+     * Название
      * @type {string}
      * @memberof AdAccountResponseDto
      */
     name: string;
     /**
-     *
+     * Валюта
      * @type {string}
      * @memberof AdAccountResponseDto
      */
     currency: string;
     /**
-     *
+     * Состояние оплаты
      * @type {string}
      * @memberof AdAccountResponseDto
      */
     billingStatus: string;
     /**
-     *
+     * Последний известный баланс в минимальных единицах
      * @type {number}
      * @memberof AdAccountResponseDto
      */
     balanceMinor?: number;
     /**
-     *
+     * Состояние
      * @type {string}
      * @memberof AdAccountResponseDto
      */

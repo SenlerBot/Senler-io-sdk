@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,85 +11,85 @@
  */
 import type { EmailChannelFilterDto } from './EmailChannelFilterDto';
 /**
- * EmailChannelDataDto.
+ * Поле EmailChannelDataDto.
  * @export
  * @interface EmailChannelDataDto
  */
 export interface EmailChannelDataDto {
     /**
-     * Email-
+     * Email-адрес канала
      * @type {string}
      * @memberof EmailChannelDataDto
      */
     emailAddress?: string;
     /**
-     *
+     * Логин почтового аккаунта
      * @type {string}
      * @memberof EmailChannelDataDto
      */
     login?: string;
     /**
-     * (null Email- )
+     * Кастомный адрес отправителя (null — от Email-адреса канала)
      * @type {string}
      * @memberof EmailChannelDataDto
      */
     sendFrom?: string | null;
     /**
-     * .
+     * Фильтры входящих писем. Пустой массив означает принимать все письма
      * @type {Array<EmailChannelFilterDto>}
      * @memberof EmailChannelDataDto
      */
     filters?: Array<EmailChannelFilterDto>;
     /**
-     * ID
+     * ID провайдера
      * @type {string}
      * @memberof EmailChannelDataDto
      */
     provider?: string;
     /**
-     * IMAP-
+     * IMAP-сервер
      * @type {string}
      * @memberof EmailChannelDataDto
      */
     imapHost?: string;
     /**
-     * IMAP-
+     * IMAP-порт
      * @type {number}
      * @memberof EmailChannelDataDto
      */
     imapPort?: number;
     /**
-     * SMTP-
+     * SMTP-сервер
      * @type {string}
      * @memberof EmailChannelDataDto
      */
     smtpHost?: string;
     /**
-     * SMTP-
+     * SMTP-порт
      * @type {number}
      * @memberof EmailChannelDataDto
      */
     smtpPort?: number;
     /**
-     * IMAP-
+     * Статус IMAP-соединения
      * @type {string}
      * @memberof EmailChannelDataDto
      */
     imapStatus?: EmailChannelDataDtoImapStatusEnum;
     /**
-     * SMTP-
+     * Статус SMTP-соединения
      * @type {string}
      * @memberof EmailChannelDataDto
      */
     smtpStatus?: EmailChannelDataDtoSmtpStatusEnum;
     /**
-     * ( )
+     * Ошибка подключения (если есть)
      * @type {string}
      * @memberof EmailChannelDataDto
      */
     imapError?: string;
     /**
-     * credentials email- ( )
+     * Ошибка credentials email-канала (если есть)
      * @type {string}
      * @memberof EmailChannelDataDto
      */

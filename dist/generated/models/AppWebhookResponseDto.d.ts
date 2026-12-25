@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,85 +11,85 @@
  */
 import type { LocalizedTextDto } from './LocalizedTextDto';
 /**
- * AppWebhookResponseDto.
+ * Поле AppWebhookResponseDto.
  * @export
  * @interface AppWebhookResponseDto
  */
 export interface AppWebhookResponseDto {
     /**
-     * ID
+     * ID настройки отправки событий
      * @type {string}
      * @memberof AppWebhookResponseDto
      */
     id: string;
     /**
-     *
+     * Назначение вебхука
      * @type {string}
      * @memberof AppWebhookResponseDto
      */
     purpose: AppWebhookResponseDtoPurposeEnum;
     /**
-     *
+     * Понятное пользователю название публичного вебхука
      * @type {string}
      * @memberof AppWebhookResponseDto
      */
     name: string | null;
     /**
-     * ID -
+     * ID инструмента-владельца для внутреннего вебхука
      * @type {string}
      * @memberof AppWebhookResponseDto
      */
     ownerToolId: string | null;
     /**
-     * -
+     * Отображаемое название инструмента-владельца для внутреннего вебхука
      * @type {LocalizedTextDto}
      * @memberof AppWebhookResponseDto
      */
     ownerToolDisplayName: LocalizedTextDto | null;
     /**
-     * ID -
+     * ID шага автоматизации-владельца для внутреннего вебхука
      * @type {string}
      * @memberof AppWebhookResponseDto
      */
     ownerAutomationStepId: string | null;
     /**
-     * -
+     * Отображаемое название шага автоматизации-владельца
      * @type {LocalizedTextDto}
      * @memberof AppWebhookResponseDto
      */
     ownerAutomationStepDisplayName: LocalizedTextDto | null;
     /**
-     * URL
+     * Внешний URL для получения событий
      * @type {string}
      * @memberof AppWebhookResponseDto
      */
     url: string;
     /**
-     * , URL
+     * Типы событий, которые отправляются на внешний URL
      * @type {Array<string>}
      * @memberof AppWebhookResponseDto
      */
     events: Array<AppWebhookResponseDtoEventsEnum>;
     /**
-     *
+     * Статус настройки отправки событий
      * @type {string}
      * @memberof AppWebhookResponseDto
      */
     status: AppWebhookResponseDtoStatusEnum;
     /**
-     *
+     * Дата и время последней отправки события
      * @type {Date}
      * @memberof AppWebhookResponseDto
      */
     lastTriggeredAt: Date | null;
     /**
-     * HTTP- URL
+     * Последний HTTP-статус ответа внешнего URL
      * @type {number}
      * @memberof AppWebhookResponseDto
      */
     lastStatusCode: number | null;
     /**
-     *
+     * Дата и время создания настройки
      * @type {Date}
      * @memberof AppWebhookResponseDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,25 +22,25 @@ import {
 } from './DialogDto';
 
 /**
- * CreateDialogResponseDto.
+ * Поле CreateDialogResponseDto.
  * @export
  * @interface CreateDialogResponseDto
  */
 export interface CreateDialogResponseDto {
     /**
-     * (1+ )
+     * Диалоги (1+ элемент)
      * @type {Array<DialogDto>}
      * @memberof CreateDialogResponseDto
      */
     dialogs: Array<DialogDto>;
     /**
-     * (true) (false)
+     * Диалог только что создан (true) или найден существующий (false)
      * @type {boolean}
      * @memberof CreateDialogResponseDto
      */
     created: boolean;
     /**
-     * ( true, false)
+     * Можно создать ещё диалог (виджет — true, мессенджер — false)
      * @type {boolean}
      * @memberof CreateDialogResponseDto
      */

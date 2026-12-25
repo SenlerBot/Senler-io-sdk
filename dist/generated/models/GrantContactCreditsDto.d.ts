@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,37 +10,37 @@
  * Do not edit the class manually.
  */
 /**
- * GrantContactCreditsDto.
+ * Поле GrantContactCreditsDto.
  * @export
  * @interface GrantContactCreditsDto
  */
 export interface GrantContactCreditsDto {
     /**
-     * . , .
+     * Канал покупки. Обязателен для покупки, если у контакта несколько каналов.
      * @type {string}
      * @memberof GrantContactCreditsDto
      */
     channelId?: string;
     /**
-     * ., ; 1 = 10000 ; : 12.5 = 125000
+     * Количество начисляемых кредитов., целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof GrantContactCreditsDto
      */
     credits: number;
     /**
-     * .
+     * Источник начисления.
      * @type {string}
      * @memberof GrantContactCreditsDto
      */
     type?: GrantContactCreditsDtoTypeEnum;
     /**
-     * .
+     * Комментарий оператора или платежа.
      * @type {string}
      * @memberof GrantContactCreditsDto
      */
     reason?: string;
     /**
-     * .
+     * Стабильный ключ для идемпотентного начисления.
      * @type {string}
      * @memberof GrantContactCreditsDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * InstallationSetupAgentResponseDto.
+ * Поле InstallationSetupAgentResponseDto.
  * @export
  * @interface InstallationSetupAgentResponseDto
  */
 export interface InstallationSetupAgentResponseDto {
     /**
-     * ID
+     * ID установленного агента
      * @type {string}
      * @memberof InstallationSetupAgentResponseDto
      */
     installedAgentId: string;
     /**
-     *
+     * Название агента
      * @type {string}
      * @memberof InstallationSetupAgentResponseDto
      */
     name: string;
     /**
-     * URL
+     * URL аватара агента
      * @type {string}
      * @memberof InstallationSetupAgentResponseDto
      */

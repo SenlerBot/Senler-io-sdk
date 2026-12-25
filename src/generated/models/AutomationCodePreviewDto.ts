@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,25 +22,25 @@ import {
 } from './AutomationCodePreviewConfigDto';
 
 /**
- * AutomationCodePreviewDto.
+ * Поле AutomationCodePreviewDto.
  * @export
  * @interface AutomationCodePreviewDto
  */
 export interface AutomationCodePreviewDto {
     /**
-     * , .
+     * Текущее содержимое редактора, включая несохранённые изменения.
      * @type {AutomationCodePreviewConfigDto}
      * @memberof AutomationCodePreviewDto
      */
     config: AutomationCodePreviewConfigDto;
     /**
-     * JSON: variables ( process/contact/dialog/project), context (contact/dialog/event), segments (), funnels ( ). . .
+     * Тестовый JSON: необязательные variables (словари process/contact/dialog/project), context (contact/dialog/event), segments (идентификаторы), funnels (воронка и этап). Для пропущенных значений используются пустые примеры. Реальные данные проекта не читаются.
      * @type {string}
      * @memberof AutomationCodePreviewDto
      */
     dataJson: string;
     /**
-     * . .
+     * Новый идентификатор для каждого запуска теста. Повторные запросы отклоняются в течение двух минут.
      * @type {string}
      * @memberof AutomationCodePreviewDto
      */

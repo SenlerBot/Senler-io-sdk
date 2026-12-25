@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,121 +14,121 @@ import type { ChannelAccessDto } from './ChannelAccessDto';
 import type { ChannelConnectionIssueDto } from './ChannelConnectionIssueDto';
 import type { ChannelMigrationStatusDto } from './ChannelMigrationStatusDto';
 /**
- * ChannelBriefDto.
+ * Поле ChannelBriefDto.
  * @export
  * @interface ChannelBriefDto
  */
 export interface ChannelBriefDto {
     /**
-     * ID
+     * ID канала
      * @type {string}
      * @memberof ChannelBriefDto
      */
     id: string;
     /**
-     * .
+     * Предупреждения о подключении по сохранённым результатам проверки доступа.
      * @type {Array<ChannelConnectionIssueDto>}
      * @memberof ChannelBriefDto
      */
     connectionIssues?: Array<ChannelConnectionIssueDto>;
     /**
-     * ID
+     * Короткий публичный ID канала
      * @type {string}
      * @memberof ChannelBriefDto
      */
     publicId: string;
     /**
-     * ID Senler
+     * ID канала Senler
      * @type {number}
      * @memberof ChannelBriefDto
      */
     senlerChannelId?: number | null;
     /**
-     *
+     * Название канала
      * @type {string}
      * @memberof ChannelBriefDto
      */
     name?: string | null;
     /**
-     *
+     * Тип канала
      * @type {string}
      * @memberof ChannelBriefDto
      */
     type?: ChannelBriefDtoTypeEnum | null;
     /**
-     * ID
+     * Внешний ID канала
      * @type {string}
      * @memberof ChannelBriefDto
      */
     externalId?: string | null;
     /**
-     * URL
+     * URL аватара канала
      * @type {string}
      * @memberof ChannelBriefDto
      */
     avatarUrl?: string | null;
     /**
-     *
+     * Временно приостановлен
      * @type {boolean}
      * @memberof ChannelBriefDto
      */
     isPaused: boolean;
     /**
-     * .
+     * Состояние подключения после длительного отсутствия тарифа.
      * @type {string}
      * @memberof ChannelBriefDto
      */
     billingStatus?: ChannelBriefDtoBillingStatusEnum;
     /**
-     * Username / (TG: bot_username, MAX: bot_username, VK: screen_name)
+     * Username бота/сообщества (TG: bot_username, MAX: bot_username, VK: screen_name)
      * @type {string}
      * @memberof ChannelBriefDto
      */
     botUsername?: string | null;
     /**
-     * (null )
+     * Статус миграции канала (null если миграции нет)
      * @type {ChannelMigrationStatusDto}
      * @memberof ChannelBriefDto
      */
     migration?: ChannelMigrationStatusDto | null;
     /**
-     *
+     * Доступность отложенной догрузки истории после переноса канала
      * @type {ChannelMigrationBackfillDto}
      * @memberof ChannelBriefDto
      */
     migrationBackfill?: ChannelMigrationBackfillDto | null;
     /**
-     *
+     * Эффективный доступ текущего пользователя к этому каналу
      * @type {ChannelAccessDto}
      * @memberof ChannelBriefDto
      */
     access?: ChannelAccessDto;
     /**
-     * API
+     * История канала может быть просканирована внешним API
      * @type {boolean}
      * @memberof ChannelBriefDto
      */
     historySupported?: boolean;
     /**
-     * scan
+     * Статус scan истории канала
      * @type {string}
      * @memberof ChannelBriefDto
      */
     historyScanStatus?: string;
     /**
-     *
+     * История покрыта с
      * @type {Date}
      * @memberof ChannelBriefDto
      */
     historyCoveredFrom?: Date | null;
     /**
-     *
+     * История покрыта по
      * @type {Date}
      * @memberof ChannelBriefDto
      */
     historyCoveredTo?: Date | null;
     /**
-     * scan
+     * Последняя ошибка scan истории
      * @type {string}
      * @memberof ChannelBriefDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,37 +14,37 @@
 
 import { mapValues } from '../runtime';
 /**
- * SubscriptionConfigurationDto.
+ * Поле SubscriptionConfigurationDto.
  * @export
  * @interface SubscriptionConfigurationDto
  */
 export interface SubscriptionConfigurationDto {
     /**
-     * , . .
+     * Резерв, созданный кнопкой «Использовать» в окне промокода. Отсутствует в обычной покупке.
      * @type {string}
      * @memberof SubscriptionConfigurationDto
      */
     promoApplicationId?: string;
     /**
-     *
+     * Базовый тариф
      * @type {string}
      * @memberof SubscriptionConfigurationDto
      */
     tariffId: string;
     /**
-     * : monthly, yearly.
+     * Допустимые значения: monthly, yearly.
      * @type {string}
      * @memberof SubscriptionConfigurationDto
      */
     period: SubscriptionConfigurationDtoPeriodEnum;
     /**
-     *
+     * Полный выбранный состав привязанных к тарифу дополнений
      * @type {Array<string>}
      * @memberof SubscriptionConfigurationDto
      */
     addonIds: Array<string>;
     /**
-     * use balance.
+     * Поле use balance.
      * @type {boolean}
      * @memberof SubscriptionConfigurationDto
      */

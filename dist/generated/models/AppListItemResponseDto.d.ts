@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -18,175 +18,175 @@ import type { AppCurrentAccessResponseDto } from './AppCurrentAccessResponseDto'
 import type { AppToolsSettingsResponseDto } from './AppToolsSettingsResponseDto';
 import type { AppAgentEventResponseDto } from './AppAgentEventResponseDto';
 /**
- * AppListItemResponseDto.
+ * Поле AppListItemResponseDto.
  * @export
  * @interface AppListItemResponseDto
  */
 export interface AppListItemResponseDto {
     /**
-     * ID
+     * ID приложения
      * @type {string}
      * @memberof AppListItemResponseDto
      */
     id: string;
     /**
-     *
+     * Название приложения
      * @type {string}
      * @memberof AppListItemResponseDto
      */
     name: string;
     /**
-     *
+     * Описание приложения на русском и английском языках
      * @type {AppDescriptionDto}
      * @memberof AppListItemResponseDto
      */
     description: AppDescriptionDto;
     /**
-     * URL
+     * URL иконки приложения
      * @type {string}
      * @memberof AppListItemResponseDto
      */
     iconUrl: string | null;
     /**
-     * URL 706x398.
+     * URL обложки приложения 706x398.
      * @type {string}
      * @memberof AppListItemResponseDto
      */
     coverUrl: string | null;
     /**
-     * URL
+     * URL сайта приложения
      * @type {string}
      * @memberof AppListItemResponseDto
      */
     websiteUrl: string | null;
     /**
-     * OAuth client_id
+     * OAuth client_id приложения
      * @type {string}
      * @memberof AppListItemResponseDto
      */
     clientId: string;
     /**
-     * OAuth-
+     * Независимые политики OAuth-доступа к проекту и от имени пользователя
      * @type {AppOAuthAccessDto}
      * @memberof AppListItemResponseDto
      */
     oauthAccess: AppOAuthAccessDto;
     /**
-     *
+     * Показывать ли настройки агентов готового решения в проектах установки
      * @type {boolean}
      * @memberof AppListItemResponseDto
      */
     allowInstalledAgentSettingsView: boolean;
     /**
-     * redirect URI OAuth
+     * Разрешённые redirect URI для OAuth
      * @type {Array<string>}
      * @memberof AppListItemResponseDto
      */
     redirectUris: Array<string>;
     /**
-     *
+     * Является ли приложение системным
      * @type {boolean}
      * @memberof AppListItemResponseDto
      */
     isFirstParty: boolean;
     /**
-     * : oauth , sales_funnel , plugin
+     * Тип приложения: oauth — интеграция на сайте, sales_funnel — готовое решение, plugin — плагин
      * @type {string}
      * @memberof AppListItemResponseDto
      */
     type: AppListItemResponseDtoTypeEnum;
     /**
-     * MCP-
+     * Настройки MCP-инструментов приложения
      * @type {AppToolsSettingsResponseDto}
      * @memberof AppListItemResponseDto
      */
     tools: AppToolsSettingsResponseDto | null;
     /**
-     * ,
+     * События, которые приложение может передавать агентам
      * @type {Array<AppAgentEventResponseDto>}
      * @memberof AppListItemResponseDto
      */
     agentEvents: Array<AppAgentEventResponseDto>;
     /**
-     *
+     * Настройки встроенной страницы приложения
      * @type {AppDeveloperEmbeddedPageSettingsResponseDto}
      * @memberof AppListItemResponseDto
      */
     embeddedPage: AppDeveloperEmbeddedPageSettingsResponseDto | null;
     /**
-     * MCP
+     * Настройки действий приложения для MCP проекта и пользователя
      * @type {AppActionSettingsResponseDto}
      * @memberof AppListItemResponseDto
      */
     appActions: AppActionSettingsResponseDto | null;
     /**
-     * ID -
+     * ID проекта-источника приложения
      * @type {string}
      * @memberof AppListItemResponseDto
      */
     sourceProjectId: string | null;
     /**
-     * -
+     * Проект-источник приложения
      * @type {AppSourceProjectResponseDto}
      * @memberof AppListItemResponseDto
      */
     sourceProject: AppSourceProjectResponseDto | null;
     /**
-     *
+     * Статус публикации приложения
      * @type {string}
      * @memberof AppListItemResponseDto
      */
     publicationStatus: AppListItemResponseDtoPublicationStatusEnum;
     /**
-     *
+     * Отображается ли приложение в публичном каталоге
      * @type {boolean}
      * @memberof AppListItemResponseDto
      */
     isCatalogVisible: boolean;
     /**
-     * slug ,
+     * Публичный slug документации, если разработчик его задал
      * @type {string}
      * @memberof AppListItemResponseDto
      */
     documentationSlug: string | null;
     /**
-     *
+     * Комментарий модератора
      * @type {string}
      * @memberof AppListItemResponseDto
      */
     moderationComment: string | null;
     /**
-     *
+     * Дата отправки на модерацию
      * @type {Date}
      * @memberof AppListItemResponseDto
      */
     moderationRequestedAt: Date | null;
     /**
-     *
+     * Дата проверки модератором
      * @type {Date}
      * @memberof AppListItemResponseDto
      */
     moderationReviewedAt: Date | null;
     /**
-     *
+     * Дата мягкого удаления приложения
      * @type {Date}
      * @memberof AppListItemResponseDto
      */
     deletedAt: Date | null;
     /**
-     *
+     * Дата создания приложения
      * @type {Date}
      * @memberof AppListItemResponseDto
      */
     createdAt: Date;
     /**
-     * . null API.
+     * Текущая роль и права пользователя. null в административном API.
      * @type {AppCurrentAccessResponseDto}
      * @memberof AppListItemResponseDto
      */
     currentAccess: AppCurrentAccessResponseDto | null;
     /**
-     * ,
+     * Типы автоматизаций, поддерживаемые настроенными шагами приложения
      * @type {Array<string>}
      * @memberof AppListItemResponseDto
      */

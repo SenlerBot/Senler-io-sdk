@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,61 +12,61 @@
 import type { AutomationPaymentTestSampleDtoOrderData } from './AutomationPaymentTestSampleDtoOrderData';
 import type { AutomationPaymentKind } from './AutomationPaymentKind';
 /**
- * AutomationPaymentTestSampleDto.
+ * Поле AutomationPaymentTestSampleDto.
  * @export
  * @interface AutomationPaymentTestSampleDto
  */
 export interface AutomationPaymentTestSampleDto {
     /**
-     * .
+     * Платформа платежа.
      * @type {string}
      * @memberof AutomationPaymentTestSampleDto
      */
     platform: AutomationPaymentTestSampleDtoPlatformEnum;
     /**
-     * UUID , .
+     * UUID подключения, через которое получен платёж.
      * @type {string}
      * @memberof AutomationPaymentTestSampleDto
      */
     channelId: string;
     /**
-     * .
+     * Идентификатор платежа на платформе.
      * @type {string}
      * @memberof AutomationPaymentTestSampleDto
      */
     paymentId: string;
     /**
-     * XTR Telegram Stars, RUB VK Donut.
+     * XTR для Telegram Stars, RUB для VK Donut.
      * @type {string}
      * @memberof AutomationPaymentTestSampleDto
      */
     currency: AutomationPaymentTestSampleDtoCurrencyEnum;
     /**
-     * Telegram VK Donut.
+     * Сумма в целых звёздах Telegram или рублях VK Donut.
      * @type {number}
      * @memberof AutomationPaymentTestSampleDto
      */
     amount: number;
     /**
-     * , .
+     * Разовый платёж, первая оплата подписки или её продление.
      * @type {AutomationPaymentKind}
      * @memberof AutomationPaymentTestSampleDto
      */
     kind: AutomationPaymentKind;
     /**
-     * Telegram.
+     * Метка счёта Telegram.
      * @type {string}
      * @memberof AutomationPaymentTestSampleDto
      */
     invoicePayload?: string;
     /**
-     * ID Telegram.
+     * ID выставленного в проекте счёта Telegram.
      * @type {string}
      * @memberof AutomationPaymentTestSampleDto
      */
     invoiceId?: string;
     /**
-     * UUID , .
+     * UUID шага, выставившего счёт в проекте.
      * @type {string}
      * @memberof AutomationPaymentTestSampleDto
      */

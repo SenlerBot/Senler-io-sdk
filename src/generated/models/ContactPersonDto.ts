@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,97 +29,97 @@ import {
 } from './ContactFunnelDto';
 
 /**
- * ContactPersonDto.
+ * Поле ContactPersonDto.
  * @export
  * @interface ContactPersonDto
  */
 export interface ContactPersonDto {
     /**
-     * . , .
+     * Используемая дата рождения. Если год неизвестен, он остаётся незаполненным.
      * @type {ContactBirthdayDateDto}
      * @memberof ContactPersonDto
      */
     birthday: ContactBirthdayDateDto | null;
     /**
-     * : channel, manual.
+     * Допустимые значения: channel, manual.
      * @type {string}
      * @memberof ContactPersonDto
      */
     birthdayMode: ContactPersonDtoBirthdayModeEnum;
     /**
-     * ; import
+     * Источник используемой даты рождения; import означает запасное значение из файла
      * @type {string}
      * @memberof ContactPersonDto
      */
     birthdaySource?: ContactPersonDtoBirthdaySourceEnum | null;
     /**
-     * , .
+     * Последняя доступная дата рождения из канала, независимо от ручного изменения.
      * @type {ContactBirthdayDateDto}
      * @memberof ContactPersonDto
      */
     birthdayChannel: ContactBirthdayDateDto | null;
     /**
-     *
+     * Время обновления используемого источника даты рождения
      * @type {Date}
      * @memberof ContactPersonDto
      */
     birthdayUpdatedAt?: Date | null;
     /**
-     *
+     * Время последней успешной проверки даты рождения в канале
      * @type {Date}
      * @memberof ContactPersonDto
      */
     birthdayChannelUpdatedAt?: Date | null;
     /**
-     *
+     * Текущие этапы неудалённых воронок контакта
      * @type {Array<ContactFunnelDto>}
      * @memberof ContactPersonDto
      */
     funnels: Array<ContactFunnelDto>;
     /**
-     * URL
+     * URL аватара
      * @type {string}
      * @memberof ContactPersonDto
      */
     avatarUrl?: string | null;
     /**
-     *
+     * Заметка оператора по контакту
      * @type {string}
      * @memberof ContactPersonDto
      */
     operatorNotes?: string | null;
     /**
-     * (-)
+     * В черном списке (бизнес-логика)
      * @type {boolean}
      * @memberof ContactPersonDto
      */
     isBlacklisted: boolean;
     /**
-     * : .
+     * Оператор проекта: агент не отвечает на сообщения этого пользователя.
      * @type {boolean}
      * @memberof ContactPersonDto
      */
     isProjectOperator: boolean;
     /**
-     *
+     * Дата добавления в ЧС
      * @type {Date}
      * @memberof ContactPersonDto
      */
     blacklistedAt?: Date | null;
     /**
-     *
+     * Причина добавления в ЧС
      * @type {string}
      * @memberof ContactPersonDto
      */
     blacklistReason?: string | null;
     /**
-     *
+     * Язык
      * @type {string}
      * @memberof ContactPersonDto
      */
     languageCode?: string | null;
     /**
-     *
+     * Дата отказа от рассылок всего проекта
      * @type {Date}
      * @memberof ContactPersonDto
      */

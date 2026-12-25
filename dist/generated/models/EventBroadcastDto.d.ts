@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,37 +10,37 @@
  * Do not edit the class manually.
  */
 /**
- * EventBroadcastDto.
+ * Поле EventBroadcastDto.
  * @export
  * @interface EventBroadcastDto
  */
 export interface EventBroadcastDto {
     /**
-     * ID
+     * ID рестрима
      * @type {string}
      * @memberof EventBroadcastDto
      */
     restreamId?: string;
     /**
-     *
+     * Платформа трансляции
      * @type {string}
      * @memberof EventBroadcastDto
      */
     platform?: string;
     /**
-     *
+     * Количество зрителей
      * @type {number}
      * @memberof EventBroadcastDto
      */
     viewers?: number;
     /**
-     * broadcast-
+     * Время broadcast-события
      * @type {Date}
      * @memberof EventBroadcastDto
      */
     timestamp?: Date;
     /**
-     * ID StreamVi
+     * ID события в StreamVi
      * @type {string}
      * @memberof EventBroadcastDto
      */

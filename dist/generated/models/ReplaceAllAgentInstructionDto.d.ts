@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,55 +11,55 @@
  */
 import type { KnowledgeBaseSourceBindingDto } from './KnowledgeBaseSourceBindingDto';
 /**
- * ReplaceAllAgentInstructionDto.
+ * Поле ReplaceAllAgentInstructionDto.
  * @export
  * @interface ReplaceAllAgentInstructionDto
  */
 export interface ReplaceAllAgentInstructionDto {
     /**
-     *
+     * Операция над текущей инструкцией
      * @type {string}
      * @memberof ReplaceAllAgentInstructionDto
      */
     operation: ReplaceAllAgentInstructionDtoOperationEnum;
     /**
-     * updated_at . , 409 . ; replace_all .
+     * Необязательный updated_at изменяемого черновика. Если передан, несовпадение возвращает 409 без записи. Без него операция применяется к текущей инструкции черновика в одной транзакции; replace_all заменяет текущий текст целиком.
      * @type {string}
      * @memberof ReplaceAllAgentInstructionDto
      */
     expectedUpdatedAt?: string;
     /**
-     * replace_all. . markdown AgentInstructionReferences_resolve; #/knowledge-base #/agent-reference .
+     * Полный новый текст для replace_all. Может быть пустым. Для подключённых ресурсов используйте только готовый markdown из AgentInstructionReferences_resolve; не собирайте #/knowledge-base или #/agent-reference ссылки вручную.
      * @type {string}
      * @memberof ReplaceAllAgentInstructionDto
      */
     instruction: string;
     /**
-     * . . .
+     * Полный список источников базы данных. Сохраняется атомарно с инструкцией и валидируется по ссылкам в ней. Подключите источник до получения его канонической ссылки.
      * @type {Array<KnowledgeBaseSourceBindingDto>}
      * @memberof ReplaceAllAgentInstructionDto
      */
     knowledgeBaseSources?: Array<KnowledgeBaseSourceBindingDto>;
     /**
-     * . .
+     * Глобальные права на источники базы данных. Сохраняются атомарно с инструкцией и списком источников.
      * @type {Array<string>}
      * @memberof ReplaceAllAgentInstructionDto
      */
     knowledgeBasePermissions?: Array<ReplaceAllAgentInstructionDtoKnowledgeBasePermissionsEnum>;
     /**
-     * append_if_missing. , .
+     * Фрагмент для append_if_missing. Добавляется в конец, только если его ещё нет целиком.
      * @type {string}
      * @memberof ReplaceAllAgentInstructionDto
      */
     content?: string;
     /**
-     * replace_exact. , .
+     * Фрагмент для replace_exact. Замена выполняется, только если он встречается ровно один раз.
      * @type {string}
      * @memberof ReplaceAllAgentInstructionDto
      */
     expectedText?: string;
     /**
-     * replace_exact. .
+     * Новый текст для replace_exact. Может быть пустым для удаления фрагмента.
      * @type {string}
      * @memberof ReplaceAllAgentInstructionDto
      */

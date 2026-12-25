@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -36,43 +36,43 @@ import {
 } from './LandingContactCaptureDto';
 
 /**
- * LandingSubscribeActionResponseDto.
+ * Поле LandingSubscribeActionResponseDto.
  * @export
  * @interface LandingSubscribeActionResponseDto
  */
 export interface LandingSubscribeActionResponseDto {
     /**
-     *
+     * Плагин кнопки подписки и его публичные настройки
      * @type {LandingAppBindingDto}
      * @memberof LandingSubscribeActionResponseDto
      */
     app?: LandingAppBindingDto;
     /**
-     * UUID
+     * Стабильный UUID действия
      * @type {string}
      * @memberof LandingSubscribeActionResponseDto
      */
     id: string;
     /**
-     *
+     * Подписать контакта в сегмент
      * @type {string}
      * @memberof LandingSubscribeActionResponseDto
      */
     type: LandingSubscribeActionResponseDtoTypeEnum;
     /**
-     * ID
+     * ID целевого сегмента
      * @type {string}
      * @memberof LandingSubscribeActionResponseDto
      */
     segmentId: string;
     /**
-     *
+     * Явные правила выбора каналов для этой кнопки
      * @type {LandingChannelSelectionResponseDto}
      * @memberof LandingSubscribeActionResponseDto
      */
     channelSelection: LandingChannelSelectionResponseDto;
     /**
-     *
+     * Настройки сбора контактов для действия подписки
      * @type {LandingContactCaptureDto}
      * @memberof LandingSubscribeActionResponseDto
      */

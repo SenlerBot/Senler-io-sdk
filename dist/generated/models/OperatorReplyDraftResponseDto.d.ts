@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,31 +10,31 @@
  * Do not edit the class manually.
  */
 /**
- * OperatorReplyDraftResponseDto.
+ * Поле OperatorReplyDraftResponseDto.
  * @export
  * @interface OperatorReplyDraftResponseDto
  */
 export interface OperatorReplyDraftResponseDto {
     /**
-     * . .
+     * Черновик ответа оператору. Сообщение не отправлено клиенту.
      * @type {string}
      * @memberof OperatorReplyDraftResponseDto
      */
     text: string;
     /**
-     * ID ,
+     * ID агента, по модели и контексту которого сгенерирован черновик
      * @type {string}
      * @memberof OperatorReplyDraftResponseDto
      */
     agentId: string;
     /**
-     * ID ,
+     * ID модели, использованной для генерации
      * @type {string}
      * @memberof OperatorReplyDraftResponseDto
      */
     modelId: string;
     /**
-     * Slug ,
+     * Slug модели, использованной для генерации
      * @type {string}
      * @memberof OperatorReplyDraftResponseDto
      */

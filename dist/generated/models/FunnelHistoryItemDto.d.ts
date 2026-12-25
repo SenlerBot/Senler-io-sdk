@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,73 +11,73 @@
  */
 import type { FunnelHistoryContactDto } from './FunnelHistoryContactDto';
 /**
- * FunnelHistoryItemDto.
+ * Поле FunnelHistoryItemDto.
  * @export
  * @interface FunnelHistoryItemDto
  */
 export interface FunnelHistoryItemDto {
     /**
-     * ID
+     * ID перехода
      * @type {string}
      * @memberof FunnelHistoryItemDto
      */
     id: string;
     /**
-     * , .
+     * Канал перехода, если он известен.
      * @type {string}
      * @memberof FunnelHistoryItemDto
      */
     channelId: string | null;
     /**
-     * ,
+     * Владелец перехода, если сохранён
      * @type {string}
      * @memberof FunnelHistoryItemDto
      */
     contactId?: string;
     /**
-     * . null
+     * Текущие данные контакта. При отсутствии контакта возвращается null
      * @type {FunnelHistoryContactDto}
      * @memberof FunnelHistoryItemDto
      */
     contact: FunnelHistoryContactDto | null;
     /**
-     *
+     * Время входа или зачёта этапа
      * @type {Date}
      * @memberof FunnelHistoryItemDto
      */
     occurredAt: Date;
     /**
-     * ; null
+     * Название исходного этапа на момент перехода; null при входе в воронку
      * @type {string}
      * @memberof FunnelHistoryItemDto
      */
     fromStageName: string | null;
     /**
-     *
+     * Название целевого этапа на момент перехода
      * @type {string}
      * @memberof FunnelHistoryItemDto
      */
     toStageName: string;
     /**
-     *
+     * Причина перехода
      * @type {string}
      * @memberof FunnelHistoryItemDto
      */
     reason: FunnelHistoryItemDtoReasonEnum;
     /**
-     *
+     * Название сработавшего правила на момент перехода
      * @type {string}
      * @memberof FunnelHistoryItemDto
      */
     ruleName: string | null;
     /**
-     *
+     * Название автоматизации на момент переноса
      * @type {string}
      * @memberof FunnelHistoryItemDto
      */
     automationName: string | null;
     /**
-     * , ; null
+     * Название последующего этапа, вместе с которым засчитан этот этап; null для фактического перехода
      * @type {string}
      * @memberof FunnelHistoryItemDto
      */

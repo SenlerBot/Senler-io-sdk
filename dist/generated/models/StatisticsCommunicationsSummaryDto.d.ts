@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,85 +12,85 @@
 import type { StatisticsNullableMetricDeltaDto } from './StatisticsNullableMetricDeltaDto';
 import type { StatisticsMetricDeltaDto } from './StatisticsMetricDeltaDto';
 /**
- * StatisticsCommunicationsSummaryDto.
+ * Поле StatisticsCommunicationsSummaryDto.
  * @export
  * @interface StatisticsCommunicationsSummaryDto
  */
 export interface StatisticsCommunicationsSummaryDto {
     /**
-     *
+     * Всего сообщений
      * @type {StatisticsMetricDeltaDto}
      * @memberof StatisticsCommunicationsSummaryDto
      */
     messagesTotal: StatisticsMetricDeltaDto;
     /**
-     *
+     * Сообщения контактов
      * @type {StatisticsMetricDeltaDto}
      * @memberof StatisticsCommunicationsSummaryDto
      */
     contactMessages: StatisticsMetricDeltaDto;
     /**
-     * , AI-; AI-
+     * Сообщения, созданные AI-ассистентом; это не количество полных циклов AI-ответа
      * @type {StatisticsMetricDeltaDto}
      * @memberof StatisticsCommunicationsSummaryDto
      */
     aiMessages: StatisticsMetricDeltaDto;
     /**
-     *
+     * Сообщения операторов
      * @type {StatisticsMetricDeltaDto}
      * @memberof StatisticsCommunicationsSummaryDto
      */
     operatorMessages: StatisticsMetricDeltaDto;
     /**
-     *
+     * Новые диалоги
      * @type {StatisticsMetricDeltaDto}
      * @memberof StatisticsCommunicationsSummaryDto
      */
     newDialogs: StatisticsMetricDeltaDto;
     /**
-     *
+     * Активные диалоги
      * @type {StatisticsMetricDeltaDto}
      * @memberof StatisticsCommunicationsSummaryDto
      */
     activeDialogs: StatisticsMetricDeltaDto;
     /**
-     * ,
+     * Диалоги, где операторская сторона сейчас не ответила
      * @type {StatisticsMetricDeltaDto}
      * @memberof StatisticsCommunicationsSummaryDto
      */
     unansweredDialogs: StatisticsMetricDeltaDto;
     /**
-     * ,
+     * Диалоги, назначенные оператору за период
      * @type {StatisticsMetricDeltaDto}
      * @memberof StatisticsCommunicationsSummaryDto
      */
     operatorAssignedDialogs: StatisticsMetricDeltaDto;
     /**
-     * , ; null
+     * Среднее время первого ответа, сек; null при отсутствии замеров
      * @type {StatisticsNullableMetricDeltaDto}
      * @memberof StatisticsCommunicationsSummaryDto
      */
     averageFirstResponseTimeSeconds: StatisticsNullableMetricDeltaDto;
     /**
-     * , ; null
+     * Среднее сырое время первого ответа без учета графика, сек; null при отсутствии замеров
      * @type {StatisticsNullableMetricDeltaDto}
      * @memberof StatisticsCommunicationsSummaryDto
      */
     averageFirstResponseRawTimeSeconds: StatisticsNullableMetricDeltaDto;
     /**
-     * , ; null
+     * Среднее время ответа, сек; null при отсутствии замеров
      * @type {StatisticsNullableMetricDeltaDto}
      * @memberof StatisticsCommunicationsSummaryDto
      */
     averageResponseTimeSeconds: StatisticsNullableMetricDeltaDto;
     /**
-     * , ; null
+     * Среднее сырое время ответа без учета графика, сек; null при отсутствии замеров
      * @type {StatisticsNullableMetricDeltaDto}
      * @memberof StatisticsCommunicationsSummaryDto
      */
     averageResponseRawTimeSeconds: StatisticsNullableMetricDeltaDto;
     /**
-     *
+     * Закрытые диалоги
      * @type {StatisticsMetricDeltaDto}
      * @memberof StatisticsCommunicationsSummaryDto
      */

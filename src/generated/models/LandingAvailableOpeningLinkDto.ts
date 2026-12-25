@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,25 +14,25 @@
 
 import { mapValues } from '../runtime';
 /**
- * LandingAvailableOpeningLinkDto.
+ * Поле LandingAvailableOpeningLinkDto.
  * @export
  * @interface LandingAvailableOpeningLinkDto
  */
 export interface LandingAvailableOpeningLinkDto {
     /**
-     * : channel_web, vk_app, telegram_bot_bridge, telegram_mini_app, max_mini_app.
+     * Допустимые значения: channel_web, vk_app, telegram_bot_bridge, telegram_mini_app, max_mini_app.
      * @type {string}
      * @memberof LandingAvailableOpeningLinkDto
      */
     kind: LandingAvailableOpeningLinkDtoKindEnum;
     /**
-     * : available.
+     * Допустимые значения: available.
      * @type {string}
      * @memberof LandingAvailableOpeningLinkDto
      */
     status: LandingAvailableOpeningLinkDtoStatusEnum;
     /**
-     *
+     * Готовая ссылка открытия лендинга
      * @type {string}
      * @memberof LandingAvailableOpeningLinkDto
      */

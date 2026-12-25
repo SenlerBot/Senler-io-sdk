@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,61 +22,61 @@ import {
 } from './AutomationHttpResponseSampleDto';
 
 /**
- * AutomationHttpPreviewResponseDto.
+ * Поле AutomationHttpPreviewResponseDto.
  * @export
  * @interface AutomationHttpPreviewResponseDto
  */
 export interface AutomationHttpPreviewResponseDto {
     /**
-     * status code.
+     * Поле status code.
      * @type {number}
      * @memberof AutomationHttpPreviewResponseDto
      */
     statusCode: number | null;
     /**
-     * duration ms.
+     * Поле duration ms.
      * @type {number}
      * @memberof AutomationHttpPreviewResponseDto
      */
     durationMs: number;
     /**
-     * attempts.
+     * Поле attempts.
      * @type {number}
      * @memberof AutomationHttpPreviewResponseDto
      */
     attempts: number;
     /**
-     * : invalid_request, dns_not_found, dns_unavailable, tls_certificate_invalid, destination_blocked, timeout, routing_unavailable, request_failed, capacity, rate_limit, http_status, delivery_unknown.
+     * Допустимые значения: invalid_request, dns_not_found, dns_unavailable, tls_certificate_invalid, destination_blocked, timeout, routing_unavailable, request_failed, capacity, rate_limit, http_status, delivery_unknown.
      * @type {string}
      * @memberof AutomationHttpPreviewResponseDto
      */
     errorCode: AutomationHttpPreviewResponseDtoErrorCodeEnum | null;
     /**
-     * error message.
+     * Поле error message.
      * @type {string}
      * @memberof AutomationHttpPreviewResponseDto
      */
     errorMessage: string | null;
     /**
-     * . JSON .
+     * Тело ответа. JSON возвращается текстом для сохранения исходного представления.
      * @type {string}
      * @memberof AutomationHttpPreviewResponseDto
      */
     body: string | null;
     /**
-     * headers.
+     * Поле headers.
      * @type {{ [key: string]: string; }}
      * @memberof AutomationHttpPreviewResponseDto
      */
     headers: { [key: string]: string; };
     /**
-     * JSON. null , .
+     * Сохранённый пример JSON. Значение null означает, что ответ не сохранён как пример.
      * @type {AutomationHttpResponseSampleDto}
      * @memberof AutomationHttpPreviewResponseDto
      */
     sample: AutomationHttpResponseSampleDto | null;
     /**
-     * , HTTP-.
+     * Ошибка сохранения примера, независимо от результата HTTP-запроса.
      * @type {string}
      * @memberof AutomationHttpPreviewResponseDto
      */

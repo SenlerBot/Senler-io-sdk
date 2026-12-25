@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,13 +14,13 @@
 
 import { mapValues } from '../runtime';
 /**
- * EstimateMessagesPricingDto.
+ * Поле EstimateMessagesPricingDto.
  * @export
  * @interface EstimateMessagesPricingDto
  */
 export interface EstimateMessagesPricingDto {
     /**
-     * , ; 1 = 10000 ; : 12.5 = 125000
+     * Цена за сообщение в кредитах, целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof EstimateMessagesPricingDto
      */

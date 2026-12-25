@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,55 +11,55 @@
  */
 import type { LandingPublicationErrorCode } from './LandingPublicationErrorCode';
 /**
- * LandingPublicationErrorDto.
+ * Поле LandingPublicationErrorDto.
  * @export
  * @interface LandingPublicationErrorDto
  */
 export interface LandingPublicationErrorDto {
     /**
-     * ,
+     * Вариант страницы, содержащий ошибку
      * @type {string}
      * @memberof LandingPublicationErrorDto
      */
     pageVariantId?: string;
     /**
-     * ,
+     * Вариант блока, содержащий ошибку
      * @type {string}
      * @memberof LandingPublicationErrorDto
      */
     blockVariantId?: string;
     /**
-     *
+     * Другие поля того же блока или элемента с тем же изображением и причиной
      * @type {Array<string>}
      * @memberof LandingPublicationErrorDto
      */
     relatedFields?: Array<string>;
     /**
-     *
+     * Причина блокировки публикации
      * @type {LandingPublicationErrorCode}
      * @memberof LandingPublicationErrorDto
      */
     code: LandingPublicationErrorCode;
     /**
-     * ID ; null
+     * ID проблемного блока; null для ошибки всей страницы
      * @type {string}
      * @memberof LandingPublicationErrorDto
      */
     blockId: string | null;
     /**
-     * ID ,
+     * ID проблемного элемента списка, если применимо
      * @type {string}
      * @memberof LandingPublicationErrorDto
      */
     itemId: string | null;
     /**
-     *
+     * Поле блока или элемента для перехода в редакторе
      * @type {string}
      * @memberof LandingPublicationErrorDto
      */
     field: string | null;
     /**
-     *
+     * Пояснение ошибки на языке запроса
      * @type {string}
      * @memberof LandingPublicationErrorDto
      */

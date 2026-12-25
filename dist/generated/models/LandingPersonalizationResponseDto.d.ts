@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -15,49 +15,49 @@ import type { LandingBlockVariantDto } from './LandingBlockVariantDto';
 import type { LandingRuleUsageDto } from './LandingRuleUsageDto';
 import type { LandingPageVariantDto } from './LandingPageVariantDto';
 /**
- * LandingPersonalizationResponseDto.
+ * Поле LandingPersonalizationResponseDto.
  * @export
  * @interface LandingPersonalizationResponseDto
  */
 export interface LandingPersonalizationResponseDto {
     /**
-     * rule id.
+     * Поле rule id.
      * @type {string}
      * @memberof LandingPersonalizationResponseDto
      */
     ruleId: string | null;
     /**
-     * fallback page variant id.
+     * Поле fallback page variant id.
      * @type {string}
      * @memberof LandingPersonalizationResponseDto
      */
     fallbackPageVariantId: string;
     /**
-     * rules.
+     * Список значений поля rules.
      * @type {Array<LandingRuleDto>}
      * @memberof LandingPersonalizationResponseDto
      */
     rules: Array<LandingRuleDto>;
     /**
-     * usages.
+     * Список значений поля usages.
      * @type {Array<LandingRuleUsageDto>}
      * @memberof LandingPersonalizationResponseDto
      */
     usages: Array<LandingRuleUsageDto>;
     /**
-     * page variants.
+     * Список значений поля page variants.
      * @type {Array<LandingPageVariantDto>}
      * @memberof LandingPersonalizationResponseDto
      */
     pageVariants: Array<LandingPageVariantDto>;
     /**
-     * blocks.
+     * Список значений поля blocks.
      * @type {Array<LandingBlockPlacementDto>}
      * @memberof LandingPersonalizationResponseDto
      */
     blocks: Array<LandingBlockPlacementDto>;
     /**
-     * block variants.
+     * Список значений поля block variants.
      * @type {Array<LandingBlockVariantDto>}
      * @memberof LandingPersonalizationResponseDto
      */

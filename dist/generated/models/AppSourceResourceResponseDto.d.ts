@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,49 +10,49 @@
  * Do not edit the class manually.
  */
 /**
- * AppSourceResourceResponseDto.
+ * Поле AppSourceResourceResponseDto.
  * @export
  * @interface AppSourceResourceResponseDto
  */
 export interface AppSourceResourceResponseDto {
     /**
-     *
+     * Тип ресурса
      * @type {string}
      * @memberof AppSourceResourceResponseDto
      */
     type: AppSourceResourceResponseDtoTypeEnum;
     /**
-     * ID
+     * ID сущности в исходном проекте приложения
      * @type {string}
      * @memberof AppSourceResourceResponseDto
      */
     sourceResourceId: string;
     /**
-     *
+     * Название сущности
      * @type {string}
      * @memberof AppSourceResourceResponseDto
      */
     name: string;
     /**
-     * ,
+     * Иконка или аватар сущности, если они предусмотрены
      * @type {string}
      * @memberof AppSourceResourceResponseDto
      */
     iconUrl: string | null;
     /**
-     * ID -
+     * ID агента-владельца для привязанной сущности
      * @type {string}
      * @memberof AppSourceResourceResponseDto
      */
     ownerAgentId: string | null;
     /**
-     *
+     * Активна ли сущность в исходном проекте
      * @type {boolean}
      * @memberof AppSourceResourceResponseDto
      */
     isActive: boolean;
     /**
-     *
+     * Можно ли выбрать сущность напрямую в версии приложения
      * @type {boolean}
      * @memberof AppSourceResourceResponseDto
      */

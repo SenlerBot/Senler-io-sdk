@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,37 +10,37 @@
  * Do not edit the class manually.
  */
 /**
- * ProjectAiCredentialRoutingStatusResponseDto.
+ * Поле ProjectAiCredentialRoutingStatusResponseDto.
  * @export
  * @interface ProjectAiCredentialRoutingStatusResponseDto
  */
 export interface ProjectAiCredentialRoutingStatusResponseDto {
     /**
-     *
+     * Включено ли использование собственных ключей в настройках проекта
      * @type {boolean}
      * @memberof ProjectAiCredentialRoutingStatusResponseDto
      */
     projectCredentialsConfigured: boolean;
     /**
-     *
+     * Есть ли сейчас хотя бы один рабочий собственный ключ
      * @type {boolean}
      * @memberof ProjectAiCredentialRoutingStatusResponseDto
      */
     projectCredentialsAvailable: boolean;
     /**
-     * Senler
+     * Включена ли подстановка аккаунтов Senler
      * @type {boolean}
      * @memberof ProjectAiCredentialRoutingStatusResponseDto
      */
     platformFallbackConfigured: boolean;
     /**
-     * Senler
+     * Можно ли сейчас выполнить запрос через аккаунты Senler
      * @type {boolean}
      * @memberof ProjectAiCredentialRoutingStatusResponseDto
      */
     platformCredentialsAvailable: boolean;
     /**
-     *
+     * Провайдеры с рабочими собственными ключами
      * @type {Array<string>}
      * @memberof ProjectAiCredentialRoutingStatusResponseDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,85 +14,85 @@
 
 import { mapValues } from '../runtime';
 /**
- * EventSourceTelegramChatDataDto.
+ * Поле EventSourceTelegramChatDataDto.
  * @export
  * @interface EventSourceTelegramChatDataDto
  */
 export interface EventSourceTelegramChatDataDto {
     /**
-     * ID Telegram-
+     * ID Telegram-чата
      * @type {string}
      * @memberof EventSourceTelegramChatDataDto
      */
     chatId: string;
     /**
-     * ID
+     * ID пользователя
      * @type {string}
      * @memberof EventSourceTelegramChatDataDto
      */
     userId?: string;
     /**
-     * ID
+     * ID отправителя на платформе
      * @type {string}
      * @memberof EventSourceTelegramChatDataDto
      */
     fromId?: string;
     /**
-     * ID
+     * ID сообщения на платформе
      * @type {string}
      * @memberof EventSourceTelegramChatDataDto
      */
     messageId?: string;
     /**
-     * ID Telegram-
+     * ID Telegram-медиагруппы
      * @type {string}
      * @memberof EventSourceTelegramChatDataDto
      */
     mediaGroupId?: string;
     /**
-     * Telegram-
+     * Состояние сборки Telegram-медиагруппы
      * @type {string}
      * @memberof EventSourceTelegramChatDataDto
      */
     mediaGroupStatus?: EventSourceTelegramChatDataDtoMediaGroupStatusEnum;
     /**
-     * ID -
+     * ID сообщения-родителя на платформе
      * @type {string}
      * @memberof EventSourceTelegramChatDataDto
      */
     replyToMessageId?: string;
     /**
-     * ID
+     * ID связанного чата
      * @type {string}
      * @memberof EventSourceTelegramChatDataDto
      */
     linkedChatId?: string;
     /**
-     *
+     * Тип чата
      * @type {string}
      * @memberof EventSourceTelegramChatDataDto
      */
     chatType?: EventSourceTelegramChatDataDtoChatTypeEnum;
     /**
-     * ID .
+     * ID действия кнопки.
      * @type {string}
      * @memberof EventSourceTelegramChatDataDto
      */
     callbackId?: string;
     /**
-     *
+     * Признак бота
      * @type {boolean}
      * @memberof EventSourceTelegramChatDataDto
      */
     isBot?: boolean;
     /**
-     * , Telegram. customer , context .
+     * Как обрабатывать сообщение, отправленное от имени чата или канала Telegram. Значение customer означает запрос клиента, context — дополнительный контекст беседы.
      * @type {string}
      * @memberof EventSourceTelegramChatDataDto
      */
     inboundActorPolicy?: EventSourceTelegramChatDataDtoInboundActorPolicyEnum;
     /**
-     * ID Telegram channel direct messages
+     * ID темы Telegram channel direct messages
      * @type {number}
      * @memberof EventSourceTelegramChatDataDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,31 +10,31 @@
  * Do not edit the class manually.
  */
 /**
- * ExecuteAppActionMethodDto.
+ * Поле ExecuteAppActionMethodDto.
  * @export
  * @interface ExecuteAppActionMethodDto
  */
 export interface ExecuteAppActionMethodDto {
     /**
-     * ID
+     * ID проекта
      * @type {string}
      * @memberof ExecuteAppActionMethodDto
      */
     projectId: string;
     /**
-     *
+     * Точное имя метода из каталога действий приложений
      * @type {string}
      * @memberof ExecuteAppActionMethodDto
      */
     methodName: string;
     /**
-     *
+     * Параметры метода
      * @type {object}
      * @memberof ExecuteAppActionMethodDto
      */
     parameters: object;
     /**
-     * MCP-
+     * Стабильный ключ безопасного повтора одного логического MCP-вызова
      * @type {string}
      * @memberof ExecuteAppActionMethodDto
      */

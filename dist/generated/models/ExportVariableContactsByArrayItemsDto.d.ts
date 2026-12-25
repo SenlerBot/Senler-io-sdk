@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,49 +10,49 @@
  * Do not edit the class manually.
  */
 /**
- * ExportVariableContactsByArrayItemsDto.
+ * Поле ExportVariableContactsByArrayItemsDto.
  * @export
  * @interface ExportVariableContactsByArrayItemsDto
  */
 export interface ExportVariableContactsByArrayItemsDto {
     /**
-     * UUID
+     * UUID проекта
      * @type {string}
      * @memberof ExportVariableContactsByArrayItemsDto
      */
     projectId: string;
     /**
-     * UUID . .
+     * UUID каналов. Без значения используются все доступные каналы.
      * @type {Array<string>}
      * @memberof ExportVariableContactsByArrayItemsDto
      */
     channelIds?: Array<string>;
     /**
-     * ID , 24 . channel_id, .
+     * ID контакта в проекте, 24 шестнадцатеричных символа. Канал указывается отдельно в channel_id, если метод поддерживает выбор канала.
      * @type {string}
      * @memberof ExportVariableContactsByArrayItemsDto
      */
     contactId?: string;
     /**
-     *
+     * Имя переменной контакта
      * @type {string}
      * @memberof ExportVariableContactsByArrayItemsDto
      */
     variableName: string;
     /**
-     *
+     * Формат экспорта
      * @type {string}
      * @memberof ExportVariableContactsByArrayItemsDto
      */
     format: ExportVariableContactsByArrayItemsDtoFormatEnum;
     /**
-     *
+     * Кодировка экспорта
      * @type {string}
      * @memberof ExportVariableContactsByArrayItemsDto
      */
     encoding: ExportVariableContactsByArrayItemsDtoEncodingEnum;
     /**
-     * .
+     * Непустой набор элементов для поиска в массиве.
      * @type {Array<{ [key: string]: any; }>}
      * @memberof ExportVariableContactsByArrayItemsDto
      */

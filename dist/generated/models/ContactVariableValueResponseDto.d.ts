@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,31 +10,31 @@
  * Do not edit the class manually.
  */
 /**
- * ContactVariableValueResponseDto.
+ * Поле ContactVariableValueResponseDto.
  * @export
  * @interface ContactVariableValueResponseDto
  */
 export interface ContactVariableValueResponseDto {
     /**
-     *
+     * Имя переменной
      * @type {string}
      * @memberof ContactVariableValueResponseDto
      */
     name: string;
     /**
-     *
+     * Тип переменной
      * @type {string}
      * @memberof ContactVariableValueResponseDto
      */
     type: ContactVariableValueResponseDtoTypeEnum;
     /**
-     * ; null
+     * Есть ли у контакта сохранённое значение; позволяет отличить отсутствие от null
      * @type {boolean}
      * @memberof ContactVariableValueResponseDto
      */
     isSet: boolean;
     /**
-     *  (mixed type)
+     * Текущее значение переменной (mixed type)
      * @type {{ [key: string]: any; }}
      * @memberof ContactVariableValueResponseDto
      */
@@ -42,13 +42,13 @@ export interface ContactVariableValueResponseDto {
         [key: string]: any;
     } | null;
     /**
-     *
+     * Краткое описание переменной
      * @type {string}
      * @memberof ContactVariableValueResponseDto
      */
     description?: string;
     /**
-     * AI
+     * Детальная инструкция для AI агента
      * @type {string}
      * @memberof ContactVariableValueResponseDto
      */

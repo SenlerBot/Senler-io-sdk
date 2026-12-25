@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,19 +14,19 @@
 
 import { mapValues } from '../runtime';
 /**
- * ResetContactCreditLimitsDto.
+ * Поле ResetContactCreditLimitsDto.
  * @export
  * @interface ResetContactCreditLimitsDto
  */
 export interface ResetContactCreditLimitsDto {
     /**
-     * ; .
+     * Ключи правил; отсутствие означает сброс всех периодов.
      * @type {Array<string>}
      * @memberof ResetContactCreditLimitsDto
      */
     ruleIds?: Array<string>;
     /**
-     * .
+     * Комментарий к ручному сбросу.
      * @type {string}
      * @memberof ResetContactCreditLimitsDto
      */

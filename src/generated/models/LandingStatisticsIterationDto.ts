@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,31 +22,31 @@ import {
 } from './LandingStatisticsRowDto';
 
 /**
- * LandingStatisticsIterationDto.
+ * Поле LandingStatisticsIterationDto.
  * @export
  * @interface LandingStatisticsIterationDto
  */
 export interface LandingStatisticsIterationDto {
     /**
-     * ID A/B
+     * ID итерации A/B
      * @type {string}
      * @memberof LandingStatisticsIterationDto
      */
     id: string;
     /**
-     *
+     * Итерация текущей опубликованной версии
      * @type {boolean}
      * @memberof LandingStatisticsIterationDto
      */
     current: boolean;
     /**
-     * , Unix ms; 0,
+     * Первый показ в выбранном периоде, Unix ms; 0, если показов нет
      * @type {number}
      * @memberof LandingStatisticsIterationDto
      */
     firstSeenAt: number;
     /**
-     * ,
+     * Те же показатели и период, что в общем отчёте
      * @type {Array<LandingStatisticsRowDto>}
      * @memberof LandingStatisticsIterationDto
      */

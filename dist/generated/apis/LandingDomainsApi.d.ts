@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -46,63 +46,63 @@ export interface LandingDomainsListRequest {
  */
 export declare class LandingDomainsApi extends runtime.BaseAPI {
     /**
-     * . ; . previous_address_id . .
-     *
+     * Назначает единственный собственный адрес страницы на готовом домене. При смене пути старые пути на том же домене перенаправляют на новый; при смене домена старые адреса удаляются. previous_address_id защищает от устаревшей формы. Сохранение не публикует черновик.
+     * Назначить короткий адрес лендинга
      */
     addressesRaw(requestParameters: AddressesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingDomainsResponseDto>>;
     /**
-     * . ; . previous_address_id . .
-     *
+     * Назначает единственный собственный адрес страницы на готовом домене. При смене пути старые пути на том же домене перенаправляют на новый; при смене домена старые адреса удаляются. previous_address_id защищает от устаревшей формы. Сохранение не публикует черновик.
+     * Назначить короткий адрес лендинга
      */
     addresses(requestParameters: AddressesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingDomainsResponseDto>;
     /**
-     * , DNS HTTPS- . .
-     *
+     * Проверяет владение, DNS и HTTPS-ответ сервера лендингов. Временная ошибка проверки сохраняет ранее подтверждённое подключение.
+     * Проверить подключение домена
      */
     checkRaw(requestParameters: CheckRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingDomainsResponseDto>>;
     /**
-     * , DNS HTTPS- . .
-     *
+     * Проверяет владение, DNS и HTTPS-ответ сервера лендингов. Временная ошибка проверки сохраняет ранее подтверждённое подключение.
+     * Проверить подключение домена
      */
     check(requestParameters: CheckRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingDomainsResponseDto>;
     /**
-     * . .
-     *
+     * Удаляет собственный адрес лендинга и его старые пути. Лендинг и стандартная ссылка сохраняются.
+     * Удалить короткий адрес
      */
     deleteAddressesRaw(requestParameters: DeleteAddressesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingDomainMutationResultDto>>;
     /**
-     * . .
-     *
+     * Удаляет собственный адрес лендинга и его старые пути. Лендинг и стандартная ссылка сохраняются.
+     * Удалить короткий адрес
      */
     deleteAddresses(requestParameters: DeleteAddressesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingDomainMutationResultDto>;
     /**
-     * . DNS HTTPS.
-     *
+     * Создаёт ожидающее подтверждения подключение. Адреса можно назначать после проверки DNS и HTTPS.
+     * Подключить свой домен
      */
     landingDomainsCreateRaw(requestParameters: LandingDomainsCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingDomainsResponseDto>>;
     /**
-     * . DNS HTTPS.
-     *
+     * Создаёт ожидающее подтверждения подключение. Адреса можно назначать после проверки DNS и HTTPS.
+     * Подключить свой домен
      */
     landingDomainsCreate(requestParameters: LandingDomainsCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingDomainsResponseDto>;
     /**
-     * . .
-     *
+     * Удаляет подключение и адреса на этом домене. Стандартные ссылки лендингов сохраняются.
+     * Отключить домен
      */
     landingDomainsDeactivateRaw(requestParameters: LandingDomainsDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingDomainMutationResultDto>>;
     /**
-     * . .
-     *
+     * Удаляет подключение и адреса на этом домене. Стандартные ссылки лендингов сохраняются.
+     * Отключить домен
      */
     landingDomainsDeactivate(requestParameters: LandingDomainsDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingDomainMutationResultDto>;
     /**
-     * 20 DNS- 50 .
-     *
+     * Возвращает до 20 доменов с DNS-инструкцией и до 50 адресов на домен.
+     * Домены лендингов проекта
      */
     landingDomainsListRaw(requestParameters: LandingDomainsListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingDomainsResponseDto>>;
     /**
-     * 20 DNS- 50 .
-     *
+     * Возвращает до 20 доменов с DNS-инструкцией и до 50 адресов на домен.
+     * Домены лендингов проекта
      */
     landingDomainsList(requestParameters: LandingDomainsListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingDomainsResponseDto>;
 }

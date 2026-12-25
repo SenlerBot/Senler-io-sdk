@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,37 +22,37 @@ import {
 } from './EventTelegramWidgetActionDto';
 
 /**
- * EventTelegramWidgetDto.
+ * Поле EventTelegramWidgetDto.
  * @export
  * @interface EventTelegramWidgetDto
  */
 export interface EventTelegramWidgetDto {
     /**
-     * html.
+     * Поле html.
      * @type {string}
      * @memberof EventTelegramWidgetDto
      */
     html: string;
     /**
-     * chat data.
+     * Поле chat data.
      * @type {string}
      * @memberof EventTelegramWidgetDto
      */
     chatData: string;
     /**
-     * actions.
+     * Список значений поля actions.
      * @type {Array<EventTelegramWidgetActionDto>}
      * @memberof EventTelegramWidgetDto
      */
     actions: Array<EventTelegramWidgetActionDto>;
     /**
-     * width.
+     * Поле width.
      * @type {number}
      * @memberof EventTelegramWidgetDto
      */
     width?: number;
     /**
-     * height.
+     * Поле height.
      * @type {number}
      * @memberof EventTelegramWidgetDto
      */

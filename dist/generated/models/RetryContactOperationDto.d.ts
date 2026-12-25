@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * RetryContactOperationDto.
+ * Поле RetryContactOperationDto.
  * @export
  * @interface RetryContactOperationDto
  */
 export interface RetryContactOperationDto {
     /**
-     * project id.
+     * Поле project id.
      * @type {string}
      * @memberof RetryContactOperationDto
      */
     projectId: string;
     /**
-     * process id.
+     * Поле process id.
      * @type {string}
      * @memberof RetryContactOperationDto
      */
     processId: string;
     /**
-     * expected run.
+     * Поле expected run.
      * @type {number}
      * @memberof RetryContactOperationDto
      */

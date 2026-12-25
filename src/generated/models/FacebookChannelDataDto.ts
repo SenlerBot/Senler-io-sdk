@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,37 +14,37 @@
 
 import { mapValues } from '../runtime';
 /**
- * FacebookChannelDataDto.
+ * Поле FacebookChannelDataDto.
  * @export
  * @interface FacebookChannelDataDto
  */
 export interface FacebookChannelDataDto {
     /**
-     *
+     * Подключён ли токен канала
      * @type {boolean}
      * @memberof FacebookChannelDataDto
      */
     hasToken: boolean;
     /**
-     *
+     * Действует ли токен канала
      * @type {boolean}
      * @memberof FacebookChannelDataDto
      */
     tokenValid: boolean;
     /**
-     *
+     * Статус подписки на входящие сообщения
      * @type {string}
      * @memberof FacebookChannelDataDto
      */
     webhookStatus: FacebookChannelDataDtoWebhookStatusEnum;
     /**
-     *
+     * Ошибка настройки входящих сообщений
      * @type {string}
      * @memberof FacebookChannelDataDto
      */
     webhookError: string | null;
     /**
-     *
+     * Дата окончания действия токена
      * @type {Date}
      * @memberof FacebookChannelDataDto
      */

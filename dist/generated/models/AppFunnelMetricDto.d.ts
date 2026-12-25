@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,43 +11,43 @@
  */
 import type { AppAgentEventLocalizedNameDto } from './AppAgentEventLocalizedNameDto';
 /**
- * AppFunnelMetricDto.
+ * Поле AppFunnelMetricDto.
  * @export
  * @interface AppFunnelMetricDto
  */
 export interface AppFunnelMetricDto {
     /**
-     *
+     * Ключ показателя
      * @type {string}
      * @memberof AppFunnelMetricDto
      */
     key: string;
     /**
-     *
+     * Название показателя
      * @type {AppAgentEventLocalizedNameDto}
      * @memberof AppFunnelMetricDto
      */
     title: AppAgentEventLocalizedNameDto;
     /**
-     * : visitors, visits, orders
+     * Единица учёта: visitors, visits, orders и другие
      * @type {string}
      * @memberof AppFunnelMetricDto
      */
     unit: string;
     /**
-     * . unique .
+     * Способ учёта. unique требует итога за весь интервал от источника.
      * @type {string}
      * @memberof AppFunnelMetricDto
      */
     aggregation: AppFunnelMetricDtoAggregationEnum;
     /**
-     *
+     * Доступные способы работы со временем
      * @type {Array<string>}
      * @memberof AppFunnelMetricDto
      */
     timeModes: Array<AppFunnelMetricDtoTimeModesEnum>;
     /**
-     *
+     * Идентификаторы в детализации показателя
      * @type {string}
      * @memberof AppFunnelMetricDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,43 +10,43 @@
  * Do not edit the class manually.
  */
 /**
- * AppliedFiltersDto.
+ * Поле AppliedFiltersDto.
  * @export
  * @interface AppliedFiltersDto
  */
 export interface AppliedFiltersDto {
     /**
-     *
+     * Режим оценки
      * @type {string}
      * @memberof AppliedFiltersDto
      */
     evaluationMode?: AppliedFiltersDtoEvaluationModeEnum;
     /**
-     * ( L0)
+     * Режим выборки (только L0)
      * @type {string}
      * @memberof AppliedFiltersDto
      */
     top?: AppliedFiltersDtoTopEnum;
     /**
-     *
+     * Фильтр по типу агента
      * @type {string}
      * @memberof AppliedFiltersDto
      */
     agentType?: string;
     /**
-     * ID
+     * Фильтр по ID канала
      * @type {string}
      * @memberof AppliedFiltersDto
      */
     channelId?: string;
     /**
-     *
+     * Фильтр по типу метрики
      * @type {string}
      * @memberof AppliedFiltersDto
      */
     metricType?: AppliedFiltersDtoMetricTypeEnum;
     /**
-     *
+     * Сравнение с агентами того же типа
      * @type {boolean}
      * @memberof AppliedFiltersDto
      */

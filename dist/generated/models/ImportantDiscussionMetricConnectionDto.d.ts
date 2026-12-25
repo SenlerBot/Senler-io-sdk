@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,55 +10,55 @@
  * Do not edit the class manually.
  */
 /**
- * ImportantDiscussionMetricConnectionDto.
+ * Поле ImportantDiscussionMetricConnectionDto.
  * @export
  * @interface ImportantDiscussionMetricConnectionDto
  */
 export interface ImportantDiscussionMetricConnectionDto {
     /**
-     * ID
+     * ID событийной метрики
      * @type {string}
      * @memberof ImportantDiscussionMetricConnectionDto
      */
     metricId: string;
     /**
-     *
+     * Ключ событийной метрики
      * @type {string}
      * @memberof ImportantDiscussionMetricConnectionDto
      */
     metricKey: string;
     /**
-     *
+     * Название событийной метрики
      * @type {string}
      * @memberof ImportantDiscussionMetricConnectionDto
      */
     metricName: string;
     /**
-     *
+     * Среднее значение по диалогам выбранной темы
      * @type {number}
      * @memberof ImportantDiscussionMetricConnectionDto
      */
     topicValue: number;
     /**
-     *
+     * Среднее значение по остальным диалогам периода
      * @type {number}
      * @memberof ImportantDiscussionMetricConnectionDto
      */
     comparisonValue: number;
     /**
-     * , %
+     * Относительное отличие темы от остальных диалогов, %
      * @type {number}
      * @memberof ImportantDiscussionMetricConnectionDto
      */
     changePercent: number;
     /**
-     *
+     * Количество диалогов темы в расчёте
      * @type {number}
      * @memberof ImportantDiscussionMetricConnectionDto
      */
     topicDialogs: number;
     /**
-     *
+     * Количество остальных диалогов в расчёте
      * @type {number}
      * @memberof ImportantDiscussionMetricConnectionDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,37 +10,37 @@
  * Do not edit the class manually.
  */
 /**
- * UpdateKnowledgeFileDto.
+ * Поле UpdateKnowledgeFileDto.
  * @export
  * @interface UpdateKnowledgeFileDto
  */
 export interface UpdateKnowledgeFileDto {
     /**
-     * UUID
+     * UUID папки
      * @type {string}
      * @memberof UpdateKnowledgeFileDto
      */
     folderId?: string | null;
     /**
-     *
+     * Название файла
      * @type {string}
      * @memberof UpdateKnowledgeFileDto
      */
     title?: string;
     /**
-     * Markdown
+     * Markdown или текстовое содержимое
      * @type {string}
      * @memberof UpdateKnowledgeFileDto
      */
     content?: string;
     /**
-     *
+     * Активен ли файл
      * @type {boolean}
      * @memberof UpdateKnowledgeFileDto
      */
     isActive?: boolean;
     /**
-     * data-ai-context-id
+     * Ключи контекста для выбора элементов виджетом через data-ai-context-id
      * @type {Array<string>}
      * @memberof UpdateKnowledgeFileDto
      */

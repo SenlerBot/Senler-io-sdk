@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,85 +10,85 @@
  * Do not edit the class manually.
  */
 /**
- * AutomationTransitionEventResponseDto.
+ * Поле AutomationTransitionEventResponseDto.
  * @export
  * @interface AutomationTransitionEventResponseDto
  */
 export interface AutomationTransitionEventResponseDto {
     /**
-     * , .
+     * Процесс, в истории которого произошёл переход.
      * @type {string}
      * @memberof AutomationTransitionEventResponseDto
      */
     runId: string;
     /**
-     * .
+     * Задача исходного шага.
      * @type {string}
      * @memberof AutomationTransitionEventResponseDto
      */
     sourceTaskId: string;
     /**
-     * Logical node ID .
+     * Logical node ID исходного шага.
      * @type {string}
      * @memberof AutomationTransitionEventResponseDto
      */
     sourceNodeId: string;
     /**
-     * : next, true, false, reply, button:<id> branch:<id>.
+     * Выбранный выход шага: next, true, false, reply, button:<id> или branch:<id>.
      * @type {string}
      * @memberof AutomationTransitionEventResponseDto
      */
     sourcePort: string;
     /**
-     * ID , .
+     * ID нажатой кнопки, если переход вызван кнопкой.
      * @type {string}
      * @memberof AutomationTransitionEventResponseDto
      */
     buttonId: string | null;
     /**
-     * .
+     * Неизменяемый снимок текста кнопки на момент нажатия.
      * @type {string}
      * @memberof AutomationTransitionEventResponseDto
      */
     buttonTextSnapshot: string | null;
     /**
-     * .
+     * Название выбранной ветки в исполнявшейся версии.
      * @type {string}
      * @memberof AutomationTransitionEventResponseDto
      */
     branchName?: string;
     /**
-     * .
+     * Операция шага записи на момент перехода.
      * @type {string}
      * @memberof AutomationTransitionEventResponseDto
      */
     bookingOperation?: string;
     /**
-     * ID , .
+     * ID внешнего события, вызвавшего переход.
      * @type {string}
      * @memberof AutomationTransitionEventResponseDto
      */
     sourceEventId: string | null;
     /**
-     * Logical node ID , .
+     * Logical node ID шагов, найденных по выбранному выходу.
      * @type {Array<string>}
      * @memberof AutomationTransitionEventResponseDto
      */
     targetNodeIds: Array<string>;
     /**
-     * .
+     * Результат попытки перехода.
      * @type {string}
      * @memberof AutomationTransitionEventResponseDto
      */
     outcome: AutomationTransitionEventResponseDtoOutcomeEnum;
     /**
-     * , .
+     * Причина отклонения перехода, если она известна.
      * @type {string}
      * @memberof AutomationTransitionEventResponseDto
      */
     rejectionReason?: AutomationTransitionEventResponseDtoRejectionReasonEnum;
     /**
-     * created at.
+     * Поле created at.
      * @type {Date}
      * @memberof AutomationTransitionEventResponseDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -78,7 +78,7 @@ import {
 
 /**
  * @type ApplyAutomationBatchDtoOperationsInner
- * : Mongo-.
+ * Элемент массива: Операции в порядке применения внутри одной Mongo-транзакции.
  * @export
  */
 export type ApplyAutomationBatchDtoOperationsInner = { kind: 'add_draft_node' } & AutomationBatchAddDraftNodeOperationDto | { kind: 'add_group' } & AutomationBatchAddGroupOperationDto | { kind: 'add_node' } & AutomationBatchAddNodeOperationDto | { kind: 'connect' } & AutomationBatchConnectOperationDto | { kind: 'disconnect' } & AutomationBatchDisconnectOperationDto | { kind: 'remove_group' } & AutomationBatchRemoveGroupOperationDto | { kind: 'remove_node' } & AutomationBatchRemoveNodeOperationDto | { kind: 'update_group' } & AutomationBatchUpdateGroupOperationDto | { kind: 'update_node' } & AutomationBatchUpdateNodeOperationDto;

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,25 +11,25 @@
  */
 import type { UpdateDialogSlaThresholdsByPriorityDto } from './UpdateDialogSlaThresholdsByPriorityDto';
 /**
- * UpdateDialogSlaSettingsDto.
+ * Поле UpdateDialogSlaSettingsDto.
  * @export
  * @interface UpdateDialogSlaSettingsDto
  */
 export interface UpdateDialogSlaSettingsDto {
     /**
-     * SLA
+     * Включить или выключить SLA для всех приоритетов
      * @type {boolean}
      * @memberof UpdateDialogSlaSettingsDto
      */
     enabled?: boolean;
     /**
-     * SLA: first_response , each_question
+     * Режим расчёта SLA: first_response — только до первого ответа операторской стороны, each_question — на каждое новое сообщение клиента
      * @type {string}
      * @memberof UpdateDialogSlaSettingsDto
      */
     mode?: UpdateDialogSlaSettingsDtoModeEnum;
     /**
-     * SLA
+     * Пороги SLA и включение по приоритетам диалогов
      * @type {UpdateDialogSlaThresholdsByPriorityDto}
      * @memberof UpdateDialogSlaSettingsDto
      */

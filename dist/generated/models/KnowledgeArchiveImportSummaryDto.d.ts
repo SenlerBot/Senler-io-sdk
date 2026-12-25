@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,55 +14,55 @@ import type { KnowledgeArchiveImportReplaceDeletionsSummaryDto } from './Knowled
 import type { KnowledgeArchiveImportFilesSummaryDto } from './KnowledgeArchiveImportFilesSummaryDto';
 import type { KnowledgeArchiveImportFoldersSummaryDto } from './KnowledgeArchiveImportFoldersSummaryDto';
 /**
- * KnowledgeArchiveImportSummaryDto.
+ * Поле KnowledgeArchiveImportSummaryDto.
  * @export
  * @interface KnowledgeArchiveImportSummaryDto
  */
 export interface KnowledgeArchiveImportSummaryDto {
     /**
-     *
+     * Подтверждение атомарной публикации готового архива
      * @type {KnowledgeArchivePublicationSummaryDto}
      * @memberof KnowledgeArchiveImportSummaryDto
      */
     publication?: KnowledgeArchivePublicationSummaryDto;
     /**
-     * ZIP-
+     * Имя загруженного ZIP-файла
      * @type {string}
      * @memberof KnowledgeArchiveImportSummaryDto
      */
     archiveFileName: string;
     /**
-     * ,
+     * Корневая папка, под которую разложен архив
      * @type {string}
      * @memberof KnowledgeArchiveImportSummaryDto
      */
     rootFolderName: string;
     /**
-     * UUID
+     * UUID корневой папки импортированного архива
      * @type {string}
      * @memberof KnowledgeArchiveImportSummaryDto
      */
     rootFolderId: string | null;
     /**
-     *
+     * Примененная стратегия дублей
      * @type {string}
      * @memberof KnowledgeArchiveImportSummaryDto
      */
     duplicateResolution: KnowledgeArchiveImportSummaryDtoDuplicateResolutionEnum;
     /**
-     *
+     * Сводка по папкам
      * @type {KnowledgeArchiveImportFoldersSummaryDto}
      * @memberof KnowledgeArchiveImportSummaryDto
      */
     folders: KnowledgeArchiveImportFoldersSummaryDto;
     /**
-     *
+     * Сводка по файлам
      * @type {KnowledgeArchiveImportFilesSummaryDto}
      * @memberof KnowledgeArchiveImportSummaryDto
      */
     files: KnowledgeArchiveImportFilesSummaryDto;
     /**
-     * duplicate_resolution=replace
+     * Что было удалено при duplicate_resolution=replace
      * @type {KnowledgeArchiveImportReplaceDeletionsSummaryDto}
      * @memberof KnowledgeArchiveImportSummaryDto
      */

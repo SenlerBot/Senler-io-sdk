@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * EventSourceWhatsAppDataDto.
+ * Поле EventSourceWhatsAppDataDto.
  * @export
  * @interface EventSourceWhatsAppDataDto
  */
 export interface EventSourceWhatsAppDataDto {
     /**
-     * WhatsApp
+     * Идентификатор профессионального аккаунта WhatsApp
      * @type {string}
      * @memberof EventSourceWhatsAppDataDto
      */
     accountId: string;
     /**
-     * WhatsApp
+     * Идентификатор собеседника в WhatsApp
      * @type {string}
      * @memberof EventSourceWhatsAppDataDto
      */
     recipientId: string;
     /**
-     * WhatsApp
+     * Идентификатор сообщения WhatsApp
      * @type {string}
      * @memberof EventSourceWhatsAppDataDto
      */

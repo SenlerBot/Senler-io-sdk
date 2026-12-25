@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,31 +14,31 @@
 
 import { mapValues } from '../runtime';
 /**
- * AutomationMessageContactDto.
+ * Поле AutomationMessageContactDto.
  * @export
  * @interface AutomationMessageContactDto
  */
 export interface AutomationMessageContactDto {
     /**
-     * : ,
+     * Чей контакт приложить: контакт запуска, выбранный контакт или контакт из переменной запуска
      * @type {string}
      * @memberof AutomationMessageContactDto
      */
     source: AutomationMessageContactDtoSourceEnum;
     /**
-     * ID , 24 . channel_id, . , .
+     * ID контакта в проекте, 24 шестнадцатеричных символа. Канал указывается отдельно в channel_id, если метод поддерживает выбор канала. Выберите контакт, чью карточку нужно приложить.
      * @type {string}
      * @memberof AutomationMessageContactDto
      */
     contactId?: string;
     /**
-     * source=variable
+     * Область переменной исходного запуска для source=variable
      * @type {string}
      * @memberof AutomationMessageContactDto
      */
     variableScope?: AutomationMessageContactDtoVariableScopeEnum;
     /**
-     * ID , source=variable
+     * Переменная или путь с ID прикладываемого контакта, обязательна для source=variable
      * @type {string}
      * @memberof AutomationMessageContactDto
      */

@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -63,8 +64,8 @@ export interface GetBillingProjectsAutomationPerformanceRequest {
 export class AutomationPerformanceApi extends runtime.BaseAPI {
 
     /**
-     * .
-     *
+     * Агрегирует показатели выполнения автоматизаций за период и по фильтрам аналитического запроса.
+     * Подробная статистика производительности автоматизаций
      */
     async getAnalyticsAutomationsRaw(requestParameters: GetAnalyticsAutomationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationPerformanceResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -101,24 +102,7 @@ export class AutomationPerformanceApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/analytics/automations`,
             method: 'GET',
@@ -130,8 +114,8 @@ export class AutomationPerformanceApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Агрегирует показатели выполнения автоматизаций за период и по фильтрам аналитического запроса.
+     * Подробная статистика производительности автоматизаций
      */
     async getAnalyticsAutomations(requestParameters: GetAnalyticsAutomationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationPerformanceResponseDto> {
         const response = await this.getAnalyticsAutomationsRaw(requestParameters, initOverrides);
@@ -139,8 +123,8 @@ export class AutomationPerformanceApi extends runtime.BaseAPI {
     }
 
     /**
-     * , 24 7 .
-     *
+     * Возвращает точные секундные пики, объём шагов и тарифные задержки за 24 часа или 7 дней.
+     * График использования одной автоматизации
      */
     async getAutomationPerformanceAutomationsRaw(requestParameters: GetAutomationPerformanceAutomationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationUsageResponseDto>> {
         if (requestParameters['automationId'] == null) {
@@ -173,24 +157,7 @@ export class AutomationPerformanceApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automation-performance/automations/{automationId}`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))),
             method: 'GET',
@@ -202,8 +169,8 @@ export class AutomationPerformanceApi extends runtime.BaseAPI {
     }
 
     /**
-     * , 24 7 .
-     *
+     * Возвращает точные секундные пики, объём шагов и тарифные задержки за 24 часа или 7 дней.
+     * График использования одной автоматизации
      */
     async getAutomationPerformanceAutomations(requestParameters: GetAutomationPerformanceAutomationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationUsageResponseDto> {
         const response = await this.getAutomationPerformanceAutomationsRaw(requestParameters, initOverrides);
@@ -211,8 +178,8 @@ export class AutomationPerformanceApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * 24
+     * Возвращает одним ответом часовые пики и сводные показатели активных автоматизаций.
+     * Нагрузка автоматизаций проекта за последние 24 часа
      */
     async getAutomationPerformanceProjectsOverviewRaw(requestParameters: GetAutomationPerformanceProjectsOverviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationUsageOverviewResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -234,24 +201,7 @@ export class AutomationPerformanceApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automation-performance/projects/{projectId}/overview`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'GET',
@@ -263,8 +213,8 @@ export class AutomationPerformanceApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * 24
+     * Возвращает одним ответом часовые пики и сводные показатели активных автоматизаций.
+     * Нагрузка автоматизаций проекта за последние 24 часа
      */
     async getAutomationPerformanceProjectsOverview(requestParameters: GetAutomationPerformanceProjectsOverviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationUsageOverviewResponseDto> {
         const response = await this.getAutomationPerformanceProjectsOverviewRaw(requestParameters, initOverrides);
@@ -272,8 +222,8 @@ export class AutomationPerformanceApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     * 24
+     * Возвращает показатели скорости, очередей и выполнения шагов выбранного проекта с учётом его часового пояса.
+     * Компактная статистика производительности автоматизаций за последние 24 часа
      */
     async getBillingProjectsAutomationPerformanceRaw(requestParameters: GetBillingProjectsAutomationPerformanceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationPerformanceResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -295,24 +245,7 @@ export class AutomationPerformanceApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/billing/projects/{projectId}/automation-performance`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'GET',
@@ -324,8 +257,8 @@ export class AutomationPerformanceApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     * 24
+     * Возвращает показатели скорости, очередей и выполнения шагов выбранного проекта с учётом его часового пояса.
+     * Компактная статистика производительности автоматизаций за последние 24 часа
      */
     async getBillingProjectsAutomationPerformance(requestParameters: GetBillingProjectsAutomationPerformanceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationPerformanceResponseDto> {
         const response = await this.getBillingProjectsAutomationPerformanceRaw(requestParameters, initOverrides);

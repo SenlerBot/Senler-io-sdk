@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * EventSourceFacebookDataDto.
+ * Поле EventSourceFacebookDataDto.
  * @export
  * @interface EventSourceFacebookDataDto
  */
 export interface EventSourceFacebookDataDto {
     /**
-     * Facebook
+     * Идентификатор профессионального аккаунта Facebook
      * @type {string}
      * @memberof EventSourceFacebookDataDto
      */
     accountId: string;
     /**
-     * Facebook
+     * Идентификатор собеседника в Facebook
      * @type {string}
      * @memberof EventSourceFacebookDataDto
      */
     recipientId: string;
     /**
-     * Facebook
+     * Идентификатор сообщения Facebook
      * @type {string}
      * @memberof EventSourceFacebookDataDto
      */

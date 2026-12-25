@@ -3,7 +3,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -20,7 +20,7 @@ exports.DialogAiBillingRecoveryAvailabilityFromJSONTyped = DialogAiBillingRecove
 exports.DialogAiBillingRecoveryAvailabilityToJSON = DialogAiBillingRecoveryAvailabilityToJSON;
 exports.DialogAiBillingRecoveryAvailabilityToJSONTyped = DialogAiBillingRecoveryAvailabilityToJSONTyped;
 /**
- * : available, tariff_expired, credits_exhausted.
+ * Допустимые значения: available, tariff_expired, credits_exhausted.
  * @export
  */
 exports.DialogAiBillingRecoveryAvailability = {

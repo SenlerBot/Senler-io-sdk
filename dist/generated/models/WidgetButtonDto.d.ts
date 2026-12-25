@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,43 +12,43 @@
 import type { WidgetButtonDtoAction } from './WidgetButtonDtoAction';
 import type { WidgetPollOptionDto } from './WidgetPollOptionDto';
 /**
- * WidgetButtonDto.
+ * Поле WidgetButtonDto.
  * @export
  * @interface WidgetButtonDto
  */
 export interface WidgetButtonDto {
     /**
-     *
+     * Текст кнопки
      * @type {string}
      * @memberof WidgetButtonDto
      */
     text: string;
     /**
-     * .
+     * Непрозрачный идентификатор экземпляра интерактивной кнопки.
      * @type {string}
      * @memberof WidgetButtonDto
      */
     buttonInstanceId?: string;
     /**
-     * .
+     * Можно ли повторно нажимать кнопку с действием.
      * @type {boolean}
      * @memberof WidgetButtonDto
      */
     isRepeatable?: boolean;
     /**
-     * .
+     * Недоступна ли одноразовая кнопка после нажатия.
      * @type {boolean}
      * @memberof WidgetButtonDto
      */
     isDisabled?: boolean;
     /**
-     * .
+     * Смысловой вид кнопки.
      * @type {string}
      * @memberof WidgetButtonDto
      */
     appearance?: WidgetButtonDtoAppearanceEnum;
     /**
-     * : text.
+     * Вариант опроса: отображается как чекбокс или радиокнопка с текстом text.
      * @type {WidgetPollOptionDto}
      * @memberof WidgetButtonDto
      */

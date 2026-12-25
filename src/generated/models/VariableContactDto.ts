@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,19 +29,19 @@ import {
 } from './ProjectContactDto';
 
 /**
- * VariableContactDto.
+ * Поле VariableContactDto.
  * @export
  * @interface VariableContactDto
  */
 export interface VariableContactDto {
     /**
-     *
+     * Контакт и доступные каналы
      * @type {ProjectContactDto}
      * @memberof VariableContactDto
      */
     contact?: ProjectContactDto;
     /**
-     * ,
+     * Переменная, по которой найден контакт
      * @type {ContactVariableSearchMatchDto}
      * @memberof VariableContactDto
      */

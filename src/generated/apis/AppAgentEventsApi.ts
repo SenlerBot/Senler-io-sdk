@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -39,8 +40,8 @@ export interface AppAgentEventsCreateRequest {
 export class AppAgentEventsApi extends runtime.BaseAPI {
 
     /**
-     * OAuth-, , .
-     *
+     * Проверяет OAuth-установку, схему и точный контекст диалога, затем идемпотентно запускает выбранного агента.
+     * Передать событие приложения назначенному агенту
      */
     async appAgentEventsCreateRaw(requestParameters: AppAgentEventsCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<EmitAppAgentEventResponseDto>> {
         if (requestParameters['emitAppAgentEventDto'] == null) {
@@ -60,19 +61,7 @@ export class AppAgentEventsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agent_events"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agent_events"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/app-agent-events`,
             method: 'POST',
@@ -85,8 +74,8 @@ export class AppAgentEventsApi extends runtime.BaseAPI {
     }
 
     /**
-     * OAuth-, , .
-     *
+     * Проверяет OAuth-установку, схему и точный контекст диалога, затем идемпотентно запускает выбранного агента.
+     * Передать событие приложения назначенному агенту
      */
     async appAgentEventsCreate(requestParameters: AppAgentEventsCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<EmitAppAgentEventResponseDto> {
         const response = await this.appAgentEventsCreateRaw(requestParameters, initOverrides);

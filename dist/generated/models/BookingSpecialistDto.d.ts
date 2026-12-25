@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,67 +10,67 @@
  * Do not edit the class manually.
  */
 /**
- * BookingSpecialistDto.
+ * Поле BookingSpecialistDto.
  * @export
  * @interface BookingSpecialistDto
  */
 export interface BookingSpecialistDto {
     /**
-     * ID
+     * ID сущности
      * @type {string}
      * @memberof BookingSpecialistDto
      */
     id: string;
     /**
-     *
+     * Версия для защиты от перезаписи чужих изменений
      * @type {number}
      * @memberof BookingSpecialistDto
      */
     revision: number;
     /**
-     *
+     * О специалисте
      * @type {string}
      * @memberof BookingSpecialistDto
      */
     description?: string;
     /**
-     *
+     * Публичная фотография специалиста
      * @type {string}
      * @memberof BookingSpecialistDto
      */
     photoUrl?: string | null;
     /**
-     *
+     * Отображаемое имя
      * @type {string}
      * @memberof BookingSpecialistDto
      */
     displayName: string;
     /**
-     * ;
+     * Связанный участник проекта; может отсутствовать
      * @type {string}
      * @memberof BookingSpecialistDto
      */
     projectMemberId: string | null;
     /**
-     *
+     * Услуги специалиста
      * @type {Array<string>}
      * @memberof BookingSpecialistDto
      */
     serviceIds: Array<string>;
     /**
-     *
+     * Специалист активен и доступен для новых записей
      * @type {boolean}
      * @memberof BookingSpecialistDto
      */
     isActive: boolean;
     /**
-     * ID
+     * ID специализации в проекте
      * @type {string}
      * @memberof BookingSpecialistDto
      */
     positionId: string | null;
     /**
-     *
+     * Название специализации или пустая строка
      * @type {string}
      * @memberof BookingSpecialistDto
      */

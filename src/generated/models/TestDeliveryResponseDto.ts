@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,19 +22,19 @@ import {
 } from './TestDeliveryRecipientResultDto';
 
 /**
- * TestDeliveryResponseDto.
+ * Поле TestDeliveryResponseDto.
  * @export
  * @interface TestDeliveryResponseDto
  */
 export interface TestDeliveryResponseDto {
     /**
-     *
+     * Количество успешно отправленных тестовых сообщений
      * @type {number}
      * @memberof TestDeliveryResponseDto
      */
     sentCount: number;
     /**
-     *
+     * Результаты отправки по получателям
      * @type {Array<TestDeliveryRecipientResultDto>}
      * @memberof TestDeliveryResponseDto
      */

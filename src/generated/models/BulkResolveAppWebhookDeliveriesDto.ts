@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,61 +14,61 @@
 
 import { mapValues } from '../runtime';
 /**
- * BulkResolveAppWebhookDeliveriesDto.
+ * Поле BulkResolveAppWebhookDeliveriesDto.
  * @export
  * @interface BulkResolveAppWebhookDeliveriesDto
  */
 export interface BulkResolveAppWebhookDeliveriesDto {
     /**
-     * : selected, all_matching.
+     * Допустимые значения: selected, all_matching.
      * @type {string}
      * @memberof BulkResolveAppWebhookDeliveriesDto
      */
     selection: BulkResolveAppWebhookDeliveriesDtoSelectionEnum;
     /**
-     * task ids.
+     * Список значений поля task ids.
      * @type {Array<string>}
      * @memberof BulkResolveAppWebhookDeliveriesDto
      */
     taskIds?: Array<string>;
     /**
-     * : queued, retry, dead, done.
+     * Допустимые значения: queued, retry, dead, done.
      * @type {string}
      * @memberof BulkResolveAppWebhookDeliveriesDto
      */
     status?: BulkResolveAppWebhookDeliveriesDtoStatusEnum;
     /**
-     * task_id event_id
+     * Точный task_id или event_id
      * @type {string}
      * @memberof BulkResolveAppWebhookDeliveriesDto
      */
     identifier?: string;
     /**
-     *
+     * Точное техническое имя события
      * @type {string}
      * @memberof BulkResolveAppWebhookDeliveriesDto
      */
     eventType?: string;
     /**
-     * created from.
+     * Поле created from.
      * @type {Date}
      * @memberof BulkResolveAppWebhookDeliveriesDto
      */
     createdFrom?: Date;
     /**
-     * created to.
+     * Поле created to.
      * @type {Date}
      * @memberof BulkResolveAppWebhookDeliveriesDto
      */
     createdTo?: Date;
     /**
-     * : obsolete, superseded, invalid_payload, accepted_loss, reviewed, fixed.
+     * Допустимые значения: obsolete, superseded, invalid_payload, accepted_loss, reviewed, fixed.
      * @type {string}
      * @memberof BulkResolveAppWebhookDeliveriesDto
      */
     resolutionCode: BulkResolveAppWebhookDeliveriesDtoResolutionCodeEnum;
     /**
-     * resolution comment.
+     * Поле resolution comment.
      * @type {string}
      * @memberof BulkResolveAppWebhookDeliveriesDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,31 +10,31 @@
  * Do not edit the class manually.
  */
 /**
- * SegmentReferenceResponseDto.
+ * Поле SegmentReferenceResponseDto.
  * @export
  * @interface SegmentReferenceResponseDto
  */
 export interface SegmentReferenceResponseDto {
     /**
-     * ID
+     * ID сегмента
      * @type {string}
      * @memberof SegmentReferenceResponseDto
      */
     id: string;
     /**
-     *
+     * Сохранённое название сегмента
      * @type {string}
      * @memberof SegmentReferenceResponseDto
      */
     name: string;
     /**
-     * -
+     * Агент-владелец сегмента
      * @type {string}
      * @memberof SegmentReferenceResponseDto
      */
     agentId: string | null;
     /**
-     *
+     * Дата мягкого удаления
      * @type {Date}
      * @memberof SegmentReferenceResponseDto
      */

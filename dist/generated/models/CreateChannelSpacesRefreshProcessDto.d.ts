@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,19 +10,19 @@
  * Do not edit the class manually.
  */
 /**
- * CreateChannelSpacesRefreshProcessDto.
+ * Поле CreateChannelSpacesRefreshProcessDto.
  * @export
  * @interface CreateChannelSpacesRefreshProcessDto
  */
 export interface CreateChannelSpacesRefreshProcessDto {
     /**
-     * UUID
+     * UUID проекта
      * @type {string}
      * @memberof CreateChannelSpacesRefreshProcessDto
      */
     projectId: string;
     /**
-     * UUID , spaces
+     * UUID канала, внутри которого нужно обновить spaces
      * @type {string}
      * @memberof CreateChannelSpacesRefreshProcessDto
      */

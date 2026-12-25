@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,37 +10,37 @@
  * Do not edit the class manually.
  */
 /**
- * WidgetWelcomeStepDto.
+ * Поле WidgetWelcomeStepDto.
  * @export
  * @interface WidgetWelcomeStepDto
  */
 export interface WidgetWelcomeStepDto {
     /**
-     * ID
+     * ID шага
      * @type {string}
      * @memberof WidgetWelcomeStepDto
      */
     nodeId: string;
     /**
-     *
+     * Название шага
      * @type {string}
      * @memberof WidgetWelcomeStepDto
      */
     name: string;
     /**
-     *
+     * Текст сообщения из опубликованного шага
      * @type {string}
      * @memberof WidgetWelcomeStepDto
      */
     text: string;
     /**
-     *
+     * Можно ли показать сообщение до создания диалога
      * @type {boolean}
      * @memberof WidgetWelcomeStepDto
      */
     available: boolean;
     /**
-     *
+     * Причина недоступности шага для приветствия
      * @type {string}
      * @memberof WidgetWelcomeStepDto
      */

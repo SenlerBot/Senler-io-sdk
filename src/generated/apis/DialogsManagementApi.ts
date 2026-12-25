@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -386,8 +387,8 @@ export interface UpdateUnarchiveRequest {
 export class DialogsManagementApi extends runtime.BaseAPI {
 
     /**
-     * . ; .
-     *
+     * Фиксирует цели перед выполнением. Процесс продолжает работу после закрытия вкладки; новые сообщения не отмечаются прочитанными.
+     * Создать массовый процесс для диалогов
      */
     async bulkRaw(requestParameters: BulkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>> {
         if (requestParameters['confirmBulkOperationDto'] == null) {
@@ -407,11 +408,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialogs"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_dialogs"]]]);
         const response = await this.request({
             path: `/api/dialogs/bulk`,
             method: 'POST',
@@ -424,8 +421,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * . ; .
-     *
+     * Фиксирует цели перед выполнением. Процесс продолжает работу после закрытия вкладки; новые сообщения не отмечаются прочитанными.
+     * Создать массовый процесс для диалогов
      */
     async bulk(requestParameters: BulkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto> {
         const response = await this.bulkRaw(requestParameters, initOverrides);
@@ -433,8 +430,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * , ID . . .
-     *
+     * Чтобы остановить массовую операцию с диалогами, передайте ID запущенного процесса. Обработка оставшихся диалогов прекращается. Уже выполненные изменения и история сохраняются.
+     * Отменить массовое действие с диалогами
      */
     async bulkCancelRaw(requestParameters: BulkCancelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -452,11 +449,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialogs"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_dialogs"]]]);
         const response = await this.request({
             path: `/api/dialogs/bulk/{id}/cancel`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -468,8 +461,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * , ID . . .
-     *
+     * Чтобы остановить массовую операцию с диалогами, передайте ID запущенного процесса. Обработка оставшихся диалогов прекращается. Уже выполненные изменения и история сохраняются.
+     * Отменить массовое действие с диалогами
      */
     async bulkCancel(requestParameters: BulkCancelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto> {
         const response = await this.bulkCancelRaw(requestParameters, initOverrides);
@@ -477,8 +470,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * prepare_id , . , . ready=true total . confirmation_path .
-     *
+     * По prepare_id показывает, какое действие предстоит подтвердить. Если подбор диалогов ещё идёт, продолжает его. При ready=true поле total содержит итоговое число диалогов. В confirmation_path возвращает путь к экрану подтверждения в кабинете.
+     * Проверить подготовку массового действия с диалогами
      */
     async bulkPreparationRaw(requestParameters: BulkPreparationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PreparedDialogOperationDto>> {
         if (requestParameters['confirmBulkOperationDto'] == null) {
@@ -498,11 +491,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialogs"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_dialogs"]]]);
         const response = await this.request({
             path: `/api/dialogs/bulk/preparation`,
             method: 'POST',
@@ -515,8 +504,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * prepare_id , . , . ready=true total . confirmation_path .
-     *
+     * По prepare_id показывает, какое действие предстоит подтвердить. Если подбор диалогов ещё идёт, продолжает его. При ready=true поле total содержит итоговое число диалогов. В confirmation_path возвращает путь к экрану подтверждения в кабинете.
+     * Проверить подготовку массового действия с диалогами
      */
     async bulkPreparation(requestParameters: BulkPreparationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PreparedDialogOperationDto> {
         const response = await this.bulkPreparationRaw(requestParameters, initOverrides);
@@ -524,8 +513,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * . prepare_id confirmation_path .
-     *
+     * Фиксирует выборку диалогов по фильтрам со всех страниц списка. Возвращает prepare_id для проверки готовности и confirmation_path для подтверждения действия пользователем в кабинете.
+     * Подготовить массовое действие с диалогами
      */
     async bulkPrepareRaw(requestParameters: BulkPrepareRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BulkPreparationViewDto>> {
         if (requestParameters['createDialogBulkOperationDto'] == null) {
@@ -545,11 +534,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialogs"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_dialogs"]]]);
         const response = await this.request({
             path: `/api/dialogs/bulk/prepare`,
             method: 'POST',
@@ -562,8 +547,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * . prepare_id confirmation_path .
-     *
+     * Фиксирует выборку диалогов по фильтрам со всех страниц списка. Возвращает prepare_id для проверки готовности и confirmation_path для подтверждения действия пользователем в кабинете.
+     * Подготовить массовое действие с диалогами
      */
     async bulkPrepare(requestParameters: BulkPrepareRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BulkPreparationViewDto> {
         const response = await this.bulkPrepareRaw(requestParameters, initOverrides);
@@ -571,8 +556,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Отвязывает агента от диалога.
+     * Отвязать агента от диалога
      */
     async deleteAgentRaw(requestParameters: DeleteAgentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogDto>> {
         if (requestParameters['id'] == null) {
@@ -601,24 +586,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialogs"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialogs"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialogs"]],["oauth2-user",["can_manage_dialogs"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialogs/{id}/agent`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'DELETE',
@@ -630,8 +598,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Отвязывает агента от диалога.
+     * Отвязать агента от диалога
      */
     async deleteAgent(requestParameters: DeleteAgentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogDto> {
         const response = await this.deleteAgentRaw(requestParameters, initOverrides);
@@ -639,8 +607,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * .  ** :** - **Telegram**: 48 ( + ) - **VK**: 24 ( ) - **MAX**: . Senler . 24 . - **Discord**: ( ) - **Widget**: ( )  **:** - (is_deleted=true) - ( ) - Centrifugo  ** :** HTTP 202 , . GET /api/events/{eventId}: message_interactions.platform_delete.state pending ( ), succeeded ( ), failed ( error/reason) not_required ( ). . , DELETE.
-     *
+     * Удаляет сообщение из диалога.  **Ограничения по каналам:** - **Telegram**: в течение 48 часов (свои + входящие в личке) - **VK**: в течение 24 часов (только свои сообщения) - **MAX**: только свои сообщения. В личном диалоге Senler отправляет запрос на удаление независимо от возраста сообщения. В остальных чатах действует ограничение в 24 часа. - **Discord**: без временного лимита (только свои сообщения) - **Widget**: без ограничений (можно удалять все)  **Примечание:** - Сообщение помечается как удалённое (is_deleted=true) - На платформе также выполняется удаление (если возможно) - Событие отправляется через Centrifugo всем подписчикам  **Проверка результата:** HTTP 202 подтверждает приём команды, а не удаление на платформе. Прочитайте GET /api/events/{eventId}: message_interactions.platform_delete.state показывает pending (ожидается результат), succeeded (подтверждено платформой), failed (ошибка в error/reason) или not_required (внешнее удаление не требуется). Отсутствие этого поля не подтверждает удаление. Для проверки используйте чтение события, а не повторный DELETE.
+     * Удалить сообщение
      */
     async deleteEventsRaw(requestParameters: DeleteEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeleteMessageResponseDto>> {
         if (requestParameters['dialogId'] == null) {
@@ -665,24 +633,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialogs"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialogs"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialogs"]],["oauth2-user",["can_manage_dialogs"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialogs/{dialogId}/events/{eventId}`.replace(`{${"dialogId"}}`, encodeURIComponent(String(requestParameters['dialogId']))).replace(`{${"eventId"}}`, encodeURIComponent(String(requestParameters['eventId']))),
             method: 'DELETE',
@@ -694,8 +645,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * .  ** :** - **Telegram**: 48 ( + ) - **VK**: 24 ( ) - **MAX**: . Senler . 24 . - **Discord**: ( ) - **Widget**: ( )  **:** - (is_deleted=true) - ( ) - Centrifugo  ** :** HTTP 202 , . GET /api/events/{eventId}: message_interactions.platform_delete.state pending ( ), succeeded ( ), failed ( error/reason) not_required ( ). . , DELETE.
-     *
+     * Удаляет сообщение из диалога.  **Ограничения по каналам:** - **Telegram**: в течение 48 часов (свои + входящие в личке) - **VK**: в течение 24 часов (только свои сообщения) - **MAX**: только свои сообщения. В личном диалоге Senler отправляет запрос на удаление независимо от возраста сообщения. В остальных чатах действует ограничение в 24 часа. - **Discord**: без временного лимита (только свои сообщения) - **Widget**: без ограничений (можно удалять все)  **Примечание:** - Сообщение помечается как удалённое (is_deleted=true) - На платформе также выполняется удаление (если возможно) - Событие отправляется через Centrifugo всем подписчикам  **Проверка результата:** HTTP 202 подтверждает приём команды, а не удаление на платформе. Прочитайте GET /api/events/{eventId}: message_interactions.platform_delete.state показывает pending (ожидается результат), succeeded (подтверждено платформой), failed (ошибка в error/reason) или not_required (внешнее удаление не требуется). Отсутствие этого поля не подтверждает удаление. Для проверки используйте чтение события, а не повторный DELETE.
+     * Удалить сообщение
      */
     async deleteEvents(requestParameters: DeleteEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeleteMessageResponseDto> {
         const response = await this.deleteEventsRaw(requestParameters, initOverrides);
@@ -703,8 +654,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Очищает назначение оператора для диалога.
+     * Снять оператора с диалога
      */
     async deleteOperatorAssignmentRaw(requestParameters: DeleteOperatorAssignmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogDto>> {
         if (requestParameters['id'] == null) {
@@ -722,24 +673,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialogs"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialogs"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialogs"]],["oauth2-user",["can_manage_dialogs"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialogs/{id}/operator-assignment`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'DELETE',
@@ -751,8 +685,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Очищает назначение оператора для диалога.
+     * Снять оператора с диалога
      */
     async deleteOperatorAssignment(requestParameters: DeleteOperatorAssignmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogDto> {
         const response = await this.deleteOperatorAssignmentRaw(requestParameters, initOverrides);
@@ -760,8 +694,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * AI-
+     * Продолжает сохранённый запрос или формирует ответ по результатам уже выполненных действий.
+     * Восстановить AI-ответ после ошибки
      */
     async eventsAiResponseRecoveryRetryRaw(requestParameters: EventsAiResponseRecoveryRetryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogAiResponseRecoveryRetryDto>> {
         if (requestParameters['dialogId'] == null) {
@@ -790,24 +724,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialogs"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialogs"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialogs"]],["oauth2-user",["can_manage_dialogs"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialogs/{dialogId}/events/{eventId}/ai-response-recovery/retry`.replace(`{${"dialogId"}}`, encodeURIComponent(String(requestParameters['dialogId']))).replace(`{${"eventId"}}`, encodeURIComponent(String(requestParameters['eventId']))),
             method: 'POST',
@@ -819,8 +736,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * AI-
+     * Продолжает сохранённый запрос или формирует ответ по результатам уже выполненных действий.
+     * Восстановить AI-ответ после ошибки
      */
     async eventsAiResponseRecoveryRetry(requestParameters: EventsAiResponseRecoveryRetryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogAiResponseRecoveryRetryDto> {
         const response = await this.eventsAiResponseRecoveryRetryRaw(requestParameters, initOverrides);
@@ -828,8 +745,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * AI-, .
-     * AI-
+     * Повторно запускает исходный AI-ответ, если после ошибки ещё не ответил оператор или другой агент.
+     * Повторить один AI-ответ после ошибки биллинга
      */
     async eventsBillingRecoveryRetryRaw(requestParameters: EventsBillingRecoveryRetryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogAiBillingRecoveryRetryResponseDto>> {
         if (requestParameters['dialogId'] == null) {
@@ -854,24 +771,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialogs"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialogs"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialogs"]],["oauth2-user",["can_manage_dialogs"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialogs/{dialogId}/events/{eventId}/billing-recovery/retry`.replace(`{${"dialogId"}}`, encodeURIComponent(String(requestParameters['dialogId']))).replace(`{${"eventId"}}`, encodeURIComponent(String(requestParameters['eventId']))),
             method: 'POST',
@@ -883,8 +783,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * AI-, .
-     * AI-
+     * Повторно запускает исходный AI-ответ, если после ошибки ещё не ответил оператор или другой агент.
+     * Повторить один AI-ответ после ошибки биллинга
      */
     async eventsBillingRecoveryRetry(requestParameters: EventsBillingRecoveryRetryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogAiBillingRecoveryRetryResponseDto> {
         const response = await this.eventsBillingRecoveryRetryRaw(requestParameters, initOverrides);
@@ -892,8 +792,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * id . , , .
-     *
+     * По id уже запущенного процесса возвращает статус массового действия с диалогами. Если доступны, показывает прогресс, результат или причину ошибки.
+     * Получить прогресс массового действия с диалогами
      */
     async getBulkRaw(requestParameters: GetBulkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -911,11 +811,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialogs"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_dialogs"]]]);
         const response = await this.request({
             path: `/api/dialogs/bulk/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -927,8 +823,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * id . , , .
-     *
+     * По id уже запущенного процесса возвращает статус массового действия с диалогами. Если доступны, показывает прогресс, результат или причину ошибки.
+     * Получить прогресс массового действия с диалогами
      */
     async getBulk(requestParameters: GetBulkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto> {
         const response = await this.getBulkRaw(requestParameters, initOverrides);
@@ -936,8 +832,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , . total. exact=false .
-     *
+     * Показывает, сколько диалогов попадёт под массовое действие, например архивирование. Возвращает количество в total. При exact=false это оценка по текстовому поиску.
+     * Оценить количество диалогов для массовой операции
      */
     async getBulkPreviewRaw(requestParameters: GetBulkPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogBulkPreviewDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1153,11 +1049,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/dialogs/bulk/preview`,
             method: 'GET',
@@ -1169,8 +1061,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , . total. exact=false .
-     *
+     * Показывает, сколько диалогов попадёт под массовое действие, например архивирование. Возвращает количество в total. При exact=false это оценка по текстовому поиску.
+     * Оценить количество диалогов для массовой операции
      */
     async getBulkPreview(requestParameters: GetBulkPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogBulkPreviewDto> {
         const response = await this.getBulkPreviewRaw(requestParameters, initOverrides);
@@ -1178,8 +1070,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * AI-
+     * Проверяет ошибку и последующую активность в диалоге.
+     * Проверить доступность восстановления AI-ответа
      */
     async getEventsAiResponseRecoveryRaw(requestParameters: GetEventsAiResponseRecoveryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogAiResponseRecoveryStatusDto>> {
         if (requestParameters['dialogId'] == null) {
@@ -1204,24 +1096,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialogs/{dialogId}/events/{eventId}/ai-response-recovery`.replace(`{${"dialogId"}}`, encodeURIComponent(String(requestParameters['dialogId']))).replace(`{${"eventId"}}`, encodeURIComponent(String(requestParameters['eventId']))),
             method: 'GET',
@@ -1233,8 +1108,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * AI-
+     * Проверяет ошибку и последующую активность в диалоге.
+     * Проверить доступность восстановления AI-ответа
      */
     async getEventsAiResponseRecovery(requestParameters: GetEventsAiResponseRecoveryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogAiResponseRecoveryStatusDto> {
         const response = await this.getEventsAiResponseRecoveryRaw(requestParameters, initOverrides);
@@ -1242,8 +1117,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     * AI-
+     * Проверяет состояние одного события ошибки, последующий ответ и текущую доступность точечного повтора.
+     * Проверить доступность повтора AI-ответа после ошибки биллинга
      */
     async getEventsBillingRecoveryRaw(requestParameters: GetEventsBillingRecoveryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogAiBillingRecoveryEventStatusDto>> {
         if (requestParameters['dialogId'] == null) {
@@ -1268,24 +1143,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialogs/{dialogId}/events/{eventId}/billing-recovery`.replace(`{${"dialogId"}}`, encodeURIComponent(String(requestParameters['dialogId']))).replace(`{${"eventId"}}`, encodeURIComponent(String(requestParameters['eventId']))),
             method: 'GET',
@@ -1297,8 +1155,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     * AI-
+     * Проверяет состояние одного события ошибки, последующий ответ и текущую доступность точечного повтора.
+     * Проверить доступность повтора AI-ответа после ошибки биллинга
      */
     async getEventsBillingRecovery(requestParameters: GetEventsBillingRecoveryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogAiBillingRecoveryEventStatusDto> {
         const response = await this.getEventsBillingRecoveryRaw(requestParameters, initOverrides);
@@ -1306,8 +1164,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , requestId request_id . confirmed , declined , pending .
-     *
+     * Чтобы узнать, дошла ли реакция, передайте в requestId значение request_id из запроса на постановку или снятие реакции. Статус confirmed означает подтверждение, declined — отказ, pending — подтверждения пока нет.
+     * Проверить статус доставки реакции
      */
     async getEventsReactionRaw(requestParameters: GetEventsReactionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MessageReactionDeliveryDto>> {
         if (requestParameters['dialogId'] == null) {
@@ -1339,24 +1197,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialogs"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialogs"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialogs"]],["oauth2-user",["can_manage_dialogs"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialogs/{dialogId}/events/{eventId}/reaction/{requestId}`.replace(`{${"dialogId"}}`, encodeURIComponent(String(requestParameters['dialogId']))).replace(`{${"eventId"}}`, encodeURIComponent(String(requestParameters['eventId']))).replace(`{${"requestId"}}`, encodeURIComponent(String(requestParameters['requestId']))),
             method: 'GET',
@@ -1368,8 +1209,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , requestId request_id . confirmed , declined , pending .
-     *
+     * Чтобы узнать, дошла ли реакция, передайте в requestId значение request_id из запроса на постановку или снятие реакции. Статус confirmed означает подтверждение, declined — отказ, pending — подтверждения пока нет.
+     * Проверить статус доставки реакции
      */
     async getEventsReaction(requestParameters: GetEventsReactionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MessageReactionDeliveryDto> {
         const response = await this.getEventsReactionRaw(requestParameters, initOverrides);
@@ -1377,8 +1218,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * emojis , . selected_emojis , .
-     * ,
+     * В emojis перечислены эмодзи, которые можно поставить на сообщение от имени канала. В selected_emojis — реакции канала, которые можно снять.
+     * Показать, какие реакции доступны для сообщения
      */
     async getEventsReactionOptionsRaw(requestParameters: GetEventsReactionOptionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MessageReactionOptionsDto>> {
         if (requestParameters['dialogId'] == null) {
@@ -1403,24 +1244,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialogs"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialogs"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialogs"]],["oauth2-user",["can_manage_dialogs"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialogs/{dialogId}/events/{eventId}/reaction-options`.replace(`{${"dialogId"}}`, encodeURIComponent(String(requestParameters['dialogId']))).replace(`{${"eventId"}}`, encodeURIComponent(String(requestParameters['eventId']))),
             method: 'GET',
@@ -1432,8 +1256,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * emojis , . selected_emojis , .
-     * ,
+     * В emojis перечислены эмодзи, которые можно поставить на сообщение от имени канала. В selected_emojis — реакции канала, которые можно снять.
+     * Показать, какие реакции доступны для сообщения
      */
     async getEventsReactionOptions(requestParameters: GetEventsReactionOptionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MessageReactionOptionsDto> {
         const response = await this.getEventsReactionOptionsRaw(requestParameters, initOverrides);
@@ -1441,8 +1265,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает участников диалога.
+     * Получить участников диалога
      */
     async getParticipantsRaw(requestParameters: GetParticipantsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogParticipantsResponseDto>> {
         if (requestParameters['dialogId'] == null) {
@@ -1460,24 +1284,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialogs/{dialogId}/participants`.replace(`{${"dialogId"}}`, encodeURIComponent(String(requestParameters['dialogId']))),
             method: 'GET',
@@ -1489,8 +1296,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает участников диалога.
+     * Получить участников диалога
      */
     async getParticipants(requestParameters: GetParticipantsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogParticipantsResponseDto> {
         const response = await this.getParticipantsRaw(requestParameters, initOverrides);
@@ -1498,8 +1305,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , .
-     * AI- -
+     * Возвращает ожидающие диалоги, задачи аналитики, доступность восстановления и прогресс сохранённого запуска.
+     * Получить сводку пропущенных AI-ответов из-за биллинга
      */
     async getProjectsBillingRecoveryRaw(requestParameters: GetProjectsBillingRecoveryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogAiBillingRecoverySummaryDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1517,24 +1324,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialogs/projects/{projectId}/billing-recovery`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'GET',
@@ -1546,8 +1336,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , .
-     * AI- -
+     * Возвращает ожидающие диалоги, задачи аналитики, доступность восстановления и прогресс сохранённого запуска.
+     * Получить сводку пропущенных AI-ответов из-за биллинга
      */
     async getProjectsBillingRecovery(requestParameters: GetProjectsBillingRecoveryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogAiBillingRecoverySummaryDto> {
         const response = await this.getProjectsBillingRecoveryRaw(requestParameters, initOverrides);
@@ -1555,8 +1345,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Справочник для выбора ответственного и фильтрации диалогов проекта.
+     * Операторы и группы для работы с диалогами
      */
     async getProjectsSupportOperatorsRaw(requestParameters: GetProjectsSupportOperatorsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SupportOperatorDirectoryDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1574,24 +1364,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialogs/projects/{projectId}/support-operators`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'GET',
@@ -1603,8 +1376,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Справочник для выбора ответственного и фильтрации диалогов проекта.
+     * Операторы и группы для работы с диалогами
      */
     async getProjectsSupportOperators(requestParameters: GetProjectsSupportOperatorsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SupportOperatorDirectoryDto> {
         const response = await this.getProjectsSupportOperatorsRaw(requestParameters, initOverrides);
@@ -1612,8 +1385,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * . 50 , .
-     *
+     * Показывает историю смены ответственного за диалог и изменения статуса. Возвращает до 50 последних изменений с указанием автора, прежней и новой группы и оператора.
+     * Получить историю статусов и ответственных за диалог
      */
     async getSupportHistoryRaw(requestParameters: GetSupportHistoryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<DialogSupportChangeDto>>> {
         if (requestParameters['dialogId'] == null) {
@@ -1631,24 +1404,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialogs/{dialogId}/support/history`.replace(`{${"dialogId"}}`, encodeURIComponent(String(requestParameters['dialogId']))),
             method: 'GET',
@@ -1660,8 +1416,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * . 50 , .
-     *
+     * Показывает историю смены ответственного за диалог и изменения статуса. Возвращает до 50 последних изменений с указанием автора, прежней и новой группы и оператора.
+     * Получить историю статусов и ответственных за диалог
      */
     async getSupportHistory(requestParameters: GetSupportHistoryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<DialogSupportChangeDto>> {
         const response = await this.getSupportHistoryRaw(requestParameters, initOverrides);
@@ -1669,8 +1425,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * . . .
-     *
+     * После подтверждения пользователем запускает очистку ожидающих ответов и аналитики ограниченными порциями. Новые ожидания сохраняются. Недоступно во время активного восстановления.
+     * Скрыть уведомление и отменить ожидающее восстановление проекта
      */
     async projectsBillingRecoveryDismissRaw(requestParameters: ProjectsBillingRecoveryDismissRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogAiBillingRecoveryBulkRetryResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1688,24 +1444,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialogs"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialogs"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialogs"]],["oauth2-user",["can_manage_dialogs"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialogs/projects/{projectId}/billing-recovery/dismiss`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'POST',
@@ -1717,8 +1456,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * . . .
-     *
+     * После подтверждения пользователем запускает очистку ожидающих ответов и аналитики ограниченными порциями. Новые ожидания сохраняются. Недоступно во время активного восстановления.
+     * Скрыть уведомление и отменить ожидающее восстановление проекта
      */
     async projectsBillingRecoveryDismiss(requestParameters: ProjectsBillingRecoveryDismissRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogAiBillingRecoveryBulkRetryResponseDto> {
         const response = await this.projectsBillingRecoveryDismissRaw(requestParameters, initOverrides);
@@ -1726,8 +1465,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * , include_metrics=true, . . ; .
-     * AI-
+     * Сохраняет фоновый запуск выбранных ответов и, при include_metrics=true, аналитики. Фильтр без ответов оператора или агента применяется только к диалогам. Пустой выбор отклоняется; параллельный запуск возвращает конфликт.
+     * Повторить пропущенные AI-ответы проекта
      */
     async projectsBillingRecoveryRetryRaw(requestParameters: ProjectsBillingRecoveryRetryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogAiBillingRecoveryBulkRetryResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1754,24 +1493,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialogs"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialogs"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialogs"]],["oauth2-user",["can_manage_dialogs"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialogs/projects/{projectId}/billing-recovery/retry`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'POST',
@@ -1784,8 +1506,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * , include_metrics=true, . . ; .
-     * AI-
+     * Сохраняет фоновый запуск выбранных ответов и, при include_metrics=true, аналитики. Фильтр без ответов оператора или агента применяется только к диалогам. Пустой выбор отклоняется; параллельный запуск возвращает конфликт.
+     * Повторить пропущенные AI-ответы проекта
      */
     async projectsBillingRecoveryRetry(requestParameters: ProjectsBillingRecoveryRetryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogAiBillingRecoveryBulkRetryResponseDto> {
         const response = await this.projectsBillingRecoveryRetryRaw(requestParameters, initOverrides);
@@ -1793,8 +1515,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * . ; .
-     *
+     * Завершает текущий вопрос. Сохраняет историю; новое сообщение клиента начинает новый вопрос в том же диалоге.
+     * Закрыть диалог
      */
     async supportCloseRaw(requestParameters: SupportCloseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogDto>> {
         if (requestParameters['dialogId'] == null) {
@@ -1821,24 +1543,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialogs"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialogs"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialogs"]],["oauth2-user",["can_manage_dialogs"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialogs/{dialogId}/support/close`.replace(`{${"dialogId"}}`, encodeURIComponent(String(requestParameters['dialogId']))),
             method: 'POST',
@@ -1851,8 +1556,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * . ; .
-     *
+     * Завершает текущий вопрос. Сохраняет историю; новое сообщение клиента начинает новый вопрос в том же диалоге.
+     * Закрыть диалог
      */
     async supportClose(requestParameters: SupportCloseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogDto> {
         const response = await this.supportCloseRaw(requestParameters, initOverrides);
@@ -1860,8 +1565,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Отключает агентов и их ожидающие ответы. Передаёт диалог группе операторов и запускает распределение обращений.
+     * Передать диалог человеку и отключить агентов
      */
     async supportHandoffRaw(requestParameters: SupportHandoffRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogDto>> {
         if (requestParameters['dialogId'] == null) {
@@ -1888,24 +1593,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialogs"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialogs"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialogs"]],["oauth2-user",["can_manage_dialogs"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialogs/{dialogId}/support/handoff`.replace(`{${"dialogId"}}`, encodeURIComponent(String(requestParameters['dialogId']))),
             method: 'POST',
@@ -1918,8 +1606,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Отключает агентов и их ожидающие ответы. Передаёт диалог группе операторов и запускает распределение обращений.
+     * Передать диалог человеку и отключить агентов
      */
     async supportHandoff(requestParameters: SupportHandoffRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogDto> {
         const response = await this.supportHandoffRaw(requestParameters, initOverrides);
@@ -1927,8 +1615,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Возобновляет отложенный диалог с прежним ответственным. Для закрытого диалога проверяет текущую смену прежнего оператора.
+     * Вернуть в работу закрытый или отложенный диалог
      */
     async supportReopenRaw(requestParameters: SupportReopenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogDto>> {
         if (requestParameters['dialogId'] == null) {
@@ -1946,24 +1634,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialogs"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialogs"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialogs"]],["oauth2-user",["can_manage_dialogs"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialogs/{dialogId}/support/reopen`.replace(`{${"dialogId"}}`, encodeURIComponent(String(requestParameters['dialogId']))),
             method: 'POST',
@@ -1975,8 +1646,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Возобновляет отложенный диалог с прежним ответственным. Для закрытого диалога проверяет текущую смену прежнего оператора.
+     * Вернуть в работу закрытый или отложенный диалог
      */
     async supportReopen(requestParameters: SupportReopenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogDto> {
         const response = await this.supportReopenRaw(requestParameters, initOverrides);
@@ -1984,8 +1655,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Убирает диалог из активной очереди до выбранного времени или нового сообщения клиента. Сроки ответа и ответственный сохраняются.
+     * Отложить диалог
      */
     async supportSnoozeRaw(requestParameters: SupportSnoozeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogDto>> {
         if (requestParameters['dialogId'] == null) {
@@ -2012,24 +1683,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialogs"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialogs"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialogs"]],["oauth2-user",["can_manage_dialogs"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialogs/{dialogId}/support/snooze`.replace(`{${"dialogId"}}`, encodeURIComponent(String(requestParameters['dialogId']))),
             method: 'POST',
@@ -2042,8 +1696,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Убирает диалог из активной очереди до выбранного времени или нового сообщения клиента. Сроки ответа и ответственный сохраняются.
+     * Отложить диалог
      */
     async supportSnooze(requestParameters: SupportSnoozeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogDto> {
         const response = await this.supportSnoozeRaw(requestParameters, initOverrides);
@@ -2051,8 +1705,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Привязывает агента к диалогу.
+     * Привязать агента к диалогу
      */
     async updateAgentRaw(requestParameters: UpdateAgentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogDto>> {
         if (requestParameters['id'] == null) {
@@ -2079,24 +1733,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialogs"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialogs"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialogs"]],["oauth2-user",["can_manage_dialogs"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialogs/{id}/agent`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -2109,8 +1746,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Привязывает агента к диалогу.
+     * Привязать агента к диалогу
      */
     async updateAgent(requestParameters: UpdateAgentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogDto> {
         const response = await this.updateAgentRaw(requestParameters, initOverrides);
@@ -2118,8 +1755,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Архивирует диалог и останавливает текущие автоматизации. Новое входящее сообщение автоматически возвращает диалог в работу.
+     * Архивировать диалог
      */
     async updateArchiveRaw(requestParameters: UpdateArchiveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogDto>> {
         if (requestParameters['id'] == null) {
@@ -2137,24 +1774,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialogs"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialogs"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialogs"]],["oauth2-user",["can_manage_dialogs"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialogs/{id}/archive`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -2166,8 +1786,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Архивирует диалог и останавливает текущие автоматизации. Новое входящее сообщение автоматически возвращает диалог в работу.
+     * Архивировать диалог
      */
     async updateArchive(requestParameters: UpdateArchiveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogDto> {
         const response = await this.updateArchiveRaw(requestParameters, initOverrides);
@@ -2175,8 +1795,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Включает или выключает повторную автопривязку агентов для конкретного диалога.
+     * Установить флаг отключения автопривязки для диалога
      */
     async updateAutoAssignDisabledRaw(requestParameters: UpdateAutoAssignDisabledRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogDto>> {
         if (requestParameters['id'] == null) {
@@ -2203,24 +1823,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialogs"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialogs"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialogs"]],["oauth2-user",["can_manage_dialogs"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialogs/{id}/auto-assign-disabled`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -2233,8 +1836,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Включает или выключает повторную автопривязку агентов для конкретного диалога.
+     * Установить флаг отключения автопривязки для диалога
      */
     async updateAutoAssignDisabled(requestParameters: UpdateAutoAssignDisabledRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogDto> {
         const response = await this.updateAutoAssignDisabledRaw(requestParameters, initOverrides);
@@ -2242,8 +1845,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * .  ** :** - **Telegram**: ( ) - **VK**: 24 ( ) - **MAX**: 24 ( ) - **Discord**: ( ) - **Widget**:  **:** - sender.type: assistant/system/segment/automation/user/admin/external_operator/channel - - - Centrifugo
-     *
+     * Редактирует текст сообщения в диалоге.  **Ограничения по каналам:** - **Telegram**: без временного лимита (только свои сообщения) - **VK**: в течение 24 часов (только свои сообщения) - **MAX**: в течение 24 часов (только свои сообщения) - **Discord**: без временного лимита (только свои сообщения) - **Widget**: без ограничений  **Примечание:** - Можно редактировать только сообщения sender.type: assistant/system/segment/automation/user/admin/external_operator/channel - Оригинальный текст сохраняется при первом редактировании - Счётчик редактирований инкрементируется - Событие отправляется через Centrifugo всем подписчикам
+     * Редактировать сообщение
      */
     async updateEventsRaw(requestParameters: UpdateEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<EditMessageResponseDto>> {
         if (requestParameters['dialogId'] == null) {
@@ -2277,24 +1880,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialogs"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialogs"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialogs"]],["oauth2-user",["can_manage_dialogs"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialogs/{dialogId}/events/{eventId}`.replace(`{${"dialogId"}}`, encodeURIComponent(String(requestParameters['dialogId']))).replace(`{${"eventId"}}`, encodeURIComponent(String(requestParameters['eventId']))),
             method: 'PATCH',
@@ -2307,8 +1893,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * .  ** :** - **Telegram**: ( ) - **VK**: 24 ( ) - **MAX**: 24 ( ) - **Discord**: ( ) - **Widget**:  **:** - sender.type: assistant/system/segment/automation/user/admin/external_operator/channel - - - Centrifugo
-     *
+     * Редактирует текст сообщения в диалоге.  **Ограничения по каналам:** - **Telegram**: без временного лимита (только свои сообщения) - **VK**: в течение 24 часов (только свои сообщения) - **MAX**: в течение 24 часов (только свои сообщения) - **Discord**: без временного лимита (только свои сообщения) - **Widget**: без ограничений  **Примечание:** - Можно редактировать только сообщения sender.type: assistant/system/segment/automation/user/admin/external_operator/channel - Оригинальный текст сохраняется при первом редактировании - Счётчик редактирований инкрементируется - Событие отправляется через Centrifugo всем подписчикам
+     * Редактировать сообщение
      */
     async updateEvents(requestParameters: UpdateEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<EditMessageResponseDto> {
         const response = await this.updateEventsRaw(requestParameters, initOverrides);
@@ -2316,8 +1902,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * , Telegram-. pending request_id.
-     *
+     * Добавляет или снимает реакцию от имени подключённого канала, например Telegram-бота. При статусе pending проверьте доставку реакции по тому же request_id.
+     * Поставить или снять реакцию на сообщение от имени канала
      */
     async updateEventsReactionRaw(requestParameters: UpdateEventsReactionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MessageReactionDeliveryDto>> {
         if (requestParameters['dialogId'] == null) {
@@ -2351,24 +1937,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialogs"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialogs"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialogs"]],["oauth2-user",["can_manage_dialogs"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialogs/{dialogId}/events/{eventId}/reaction`.replace(`{${"dialogId"}}`, encodeURIComponent(String(requestParameters['dialogId']))).replace(`{${"eventId"}}`, encodeURIComponent(String(requestParameters['eventId']))),
             method: 'PUT',
@@ -2381,8 +1950,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * , Telegram-. pending request_id.
-     *
+     * Добавляет или снимает реакцию от имени подключённого канала, например Telegram-бота. При статусе pending проверьте доставку реакции по тому же request_id.
+     * Поставить или снять реакцию на сообщение от имени канала
      */
     async updateEventsReaction(requestParameters: UpdateEventsReactionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MessageReactionDeliveryDto> {
         const response = await this.updateEventsReactionRaw(requestParameters, initOverrides);
@@ -2390,8 +1959,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * spam- email- , override spam-.
-     * email- \"\"
+     * Синхронизирует spam-статус выбранного входящего email-сообщения с почтовым провайдером, сохраняет override на отправителя и помечает диалог spam-тегом.
+     * Пометить email-сообщение как \"спам\"
      */
     async updateEventsSpamRaw(requestParameters: UpdateEventsSpamRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogDto>> {
         if (requestParameters['dialogId'] == null) {
@@ -2416,24 +1985,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialogs"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialogs"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialogs"]],["oauth2-user",["can_manage_dialogs"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialogs/{dialogId}/events/{eventId}/spam`.replace(`{${"dialogId"}}`, encodeURIComponent(String(requestParameters['dialogId']))).replace(`{${"eventId"}}`, encodeURIComponent(String(requestParameters['eventId']))),
             method: 'PATCH',
@@ -2445,8 +1997,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * spam- email- , override spam-.
-     * email- \"\"
+     * Синхронизирует spam-статус выбранного входящего email-сообщения с почтовым провайдером, сохраняет override на отправителя и помечает диалог spam-тегом.
+     * Пометить email-сообщение как \"спам\"
      */
     async updateEventsSpam(requestParameters: UpdateEventsSpamRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogDto> {
         const response = await this.updateEventsSpamRaw(requestParameters, initOverrides);
@@ -2454,8 +2006,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * spam- email-, override auto-assign .
-     * email- \" \"
+     * Снимает spam-статус с текущего email-диалога, сохраняет override на отправителя и повторно применяет auto-assign правила.
+     * Пометить email-диалог как \"не спам\"
      */
     async updateNotSpamRaw(requestParameters: UpdateNotSpamRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogDto>> {
         if (requestParameters['id'] == null) {
@@ -2473,24 +2025,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialogs"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialogs"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialogs"]],["oauth2-user",["can_manage_dialogs"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialogs/{id}/not-spam`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -2502,8 +2037,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * spam- email-, override auto-assign .
-     * email- \" \"
+     * Снимает spam-статус с текущего email-диалога, сохраняет override на отправителя и повторно применяет auto-assign правила.
+     * Пометить email-диалог как \"не спам\"
      */
     async updateNotSpam(requestParameters: UpdateNotSpamRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogDto> {
         const response = await this.updateNotSpamRaw(requestParameters, initOverrides);
@@ -2511,8 +2046,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Назначает текущего пользователя оператором, который отвечает на диалог.
+     * Взять диалог на себя
      */
     async updateOperatorAssignmentMeRaw(requestParameters: UpdateOperatorAssignmentMeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogDto>> {
         if (requestParameters['id'] == null) {
@@ -2530,24 +2065,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialogs"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialogs"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialogs"]],["oauth2-user",["can_manage_dialogs"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialogs/{id}/operator-assignment/me`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -2559,8 +2077,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Назначает текущего пользователя оператором, который отвечает на диалог.
+     * Взять диалог на себя
      */
     async updateOperatorAssignmentMe(requestParameters: UpdateOperatorAssignmentMeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogDto> {
         const response = await this.updateOperatorAssignmentMeRaw(requestParameters, initOverrides);
@@ -2568,8 +2086,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * operator_response_status answered unanswered.
-     *
+     * Вручную переводит operator_response_status в answered или unanswered.
+     * Изменить статус ответа операторской стороны
      */
     async updateOperatorResponseRaw(requestParameters: UpdateOperatorResponseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogDto>> {
         if (requestParameters['id'] == null) {
@@ -2594,24 +2112,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialogs"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialogs"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialogs"]],["oauth2-user",["can_manage_dialogs"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialogs/{id}/operator-response/{status}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))).replace(`{${"status"}}`, encodeURIComponent(String(requestParameters['status']))),
             method: 'PATCH',
@@ -2623,8 +2124,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * operator_response_status answered unanswered.
-     *
+     * Вручную переводит operator_response_status в answered или unanswered.
+     * Изменить статус ответа операторской стороны
      */
     async updateOperatorResponse(requestParameters: UpdateOperatorResponseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogDto> {
         const response = await this.updateOperatorResponseRaw(requestParameters, initOverrides);
@@ -2632,8 +2133,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * operator_response_status answered.
-     *
+     * Вручную переводит operator_response_status в answered.
+     * Пометить диалог отвеченным операторской стороной
      */
     async updateOperatorResponseAnsweredRaw(requestParameters: UpdateOperatorResponseAnsweredRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogDto>> {
         if (requestParameters['id'] == null) {
@@ -2651,24 +2152,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialogs"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialogs"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialogs"]],["oauth2-user",["can_manage_dialogs"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialogs/{id}/operator-response/answered`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -2680,8 +2164,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * operator_response_status answered.
-     *
+     * Вручную переводит operator_response_status в answered.
+     * Пометить диалог отвеченным операторской стороной
      */
     async updateOperatorResponseAnswered(requestParameters: UpdateOperatorResponseAnsweredRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogDto> {
         const response = await this.updateOperatorResponseAnsweredRaw(requestParameters, initOverrides);
@@ -2689,8 +2173,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * priority , .
-     *
+     * Обновляет priority диалога, который используется в очереди поддержки.
+     * Изменить приоритет диалога
      */
     async updatePriorityRaw(requestParameters: UpdatePriorityRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogDto>> {
         if (requestParameters['id'] == null) {
@@ -2717,24 +2201,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialogs"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialogs"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialogs"]],["oauth2-user",["can_manage_dialogs"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialogs/{id}/priority`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -2747,8 +2214,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * priority , .
-     *
+     * Обновляет priority диалога, который используется в очереди поддержки.
+     * Изменить приоритет диалога
      */
     async updatePriority(requestParameters: UpdatePriorityRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogDto> {
         const response = await this.updatePriorityRaw(requestParameters, initOverrides);
@@ -2756,8 +2223,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Обновляет флаг отключения звуковых уведомлений для конкретного диалога в интерфейсе.
+     * Включить или отключить звуковые уведомления диалога
      */
     async updateSoundMuteRaw(requestParameters: UpdateSoundMuteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogDto>> {
         if (requestParameters['id'] == null) {
@@ -2784,24 +2251,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialogs"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialogs"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialogs"]],["oauth2-user",["can_manage_dialogs"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialogs/{id}/sound-mute`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -2814,8 +2264,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Обновляет флаг отключения звуковых уведомлений для конкретного диалога в интерфейсе.
+     * Включить или отключить звуковые уведомления диалога
      */
     async updateSoundMute(requestParameters: UpdateSoundMuteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogDto> {
         const response = await this.updateSoundMuteRaw(requestParameters, initOverrides);
@@ -2823,8 +2273,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * , user_id. group_id. user_id . .
-     *
+     * Чтобы передать диалог другому оператору, укажите user_id. Для передачи группе укажите group_id. При смене группы без user_id прежний оператор снимается. Сообщения и сроки ответа сохраняются.
+     * Назначить ответственного или передать диалог группе
      */
     async updateSupportAssignmentRaw(requestParameters: UpdateSupportAssignmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogDto>> {
         if (requestParameters['dialogId'] == null) {
@@ -2851,24 +2301,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialogs"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialogs"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialogs"]],["oauth2-user",["can_manage_dialogs"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialogs/{dialogId}/support/assignment`.replace(`{${"dialogId"}}`, encodeURIComponent(String(requestParameters['dialogId']))),
             method: 'PATCH',
@@ -2881,8 +2314,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * , user_id. group_id. user_id . .
-     *
+     * Чтобы передать диалог другому оператору, укажите user_id. Для передачи группе укажите group_id. При смене группы без user_id прежний оператор снимается. Сообщения и сроки ответа сохраняются.
+     * Назначить ответственного или передать диалог группе
      */
     async updateSupportAssignment(requestParameters: UpdateSupportAssignmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogDto> {
         const response = await this.updateSupportAssignmentRaw(requestParameters, initOverrides);
@@ -2890,8 +2323,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Восстанавливает архивированный диалог. Остановленные автоматизации не возобновляются.
+     * Восстановить диалог из архива
      */
     async updateUnarchiveRaw(requestParameters: UpdateUnarchiveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogDto>> {
         if (requestParameters['id'] == null) {
@@ -2909,24 +2342,7 @@ export class DialogsManagementApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialogs"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialogs"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialogs"]],["oauth2-user",["can_manage_dialogs"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialogs/{id}/unarchive`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -2938,8 +2354,8 @@ export class DialogsManagementApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Восстанавливает архивированный диалог. Остановленные автоматизации не возобновляются.
+     * Восстановить диалог из архива
      */
     async updateUnarchive(requestParameters: UpdateUnarchiveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogDto> {
         const response = await this.updateUnarchiveRaw(requestParameters, initOverrides);

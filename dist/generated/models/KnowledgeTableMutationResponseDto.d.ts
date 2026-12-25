@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,157 +10,157 @@
  * Do not edit the class manually.
  */
 /**
- * KnowledgeTableMutationResponseDto.
+ * Поле KnowledgeTableMutationResponseDto.
  * @export
  * @interface KnowledgeTableMutationResponseDto
  */
 export interface KnowledgeTableMutationResponseDto {
     /**
-     * success.
+     * Поле success.
      * @type {boolean}
      * @memberof KnowledgeTableMutationResponseDto
      */
     success: boolean;
     /**
-     * table id.
+     * Поле table id.
      * @type {string}
      * @memberof KnowledgeTableMutationResponseDto
      */
     tableId: string;
     /**
-     * sheet id.
+     * Поле sheet id.
      * @type {string}
      * @memberof KnowledgeTableMutationResponseDto
      */
     sheetId: string;
     /**
-     * appended rows.
+     * Поле appended rows.
      * @type {number}
      * @memberof KnowledgeTableMutationResponseDto
      */
     appendedRows?: number;
     /**
-     * updated cells.
+     * Поле updated cells.
      * @type {number}
      * @memberof KnowledgeTableMutationResponseDto
      */
     updatedCells?: number;
     /**
-     * written range.
+     * Поле written range.
      * @type {string}
      * @memberof KnowledgeTableMutationResponseDto
      */
     writtenRange?: string;
     /**
-     * written rows.
+     * Поле written rows.
      * @type {number}
      * @memberof KnowledgeTableMutationResponseDto
      */
     writtenRows?: number;
     /**
-     * written columns.
+     * Поле written columns.
      * @type {number}
      * @memberof KnowledgeTableMutationResponseDto
      */
     writtenColumns?: number;
     /**
-     * deleted rows.
+     * Поле deleted rows.
      * @type {number}
      * @memberof KnowledgeTableMutationResponseDto
      */
     deletedRows?: number;
     /**
-     * inserted rows.
+     * Поле inserted rows.
      * @type {number}
      * @memberof KnowledgeTableMutationResponseDto
      */
     insertedRows?: number;
     /**
-     * inserted columns.
+     * Поле inserted columns.
      * @type {number}
      * @memberof KnowledgeTableMutationResponseDto
      */
     insertedColumns?: number;
     /**
-     * deleted columns.
+     * Поле deleted columns.
      * @type {number}
      * @memberof KnowledgeTableMutationResponseDto
      */
     deletedColumns?: number;
     /**
-     * moved rows.
+     * Поле moved rows.
      * @type {number}
      * @memberof KnowledgeTableMutationResponseDto
      */
     movedRows?: number;
     /**
-     * moved columns.
+     * Поле moved columns.
      * @type {number}
      * @memberof KnowledgeTableMutationResponseDto
      */
     movedColumns?: number;
     /**
-     * resized rows.
+     * Поле resized rows.
      * @type {number}
      * @memberof KnowledgeTableMutationResponseDto
      */
     resizedRows?: number;
     /**
-     * resized columns.
+     * Поле resized columns.
      * @type {number}
      * @memberof KnowledgeTableMutationResponseDto
      */
     resizedColumns?: number;
     /**
-     * hidden rows.
+     * Поле hidden rows.
      * @type {number}
      * @memberof KnowledgeTableMutationResponseDto
      */
     hiddenRows?: number;
     /**
-     * hidden columns.
+     * Поле hidden columns.
      * @type {number}
      * @memberof KnowledgeTableMutationResponseDto
      */
     hiddenColumns?: number;
     /**
-     * affected cells.
+     * Поле affected cells.
      * @type {number}
      * @memberof KnowledgeTableMutationResponseDto
      */
     affectedCells?: number;
     /**
-     * merged ranges.
+     * Поле merged ranges.
      * @type {number}
      * @memberof KnowledgeTableMutationResponseDto
      */
     mergedRanges?: number;
     /**
-     * unmerged ranges.
+     * Поле unmerged ranges.
      * @type {number}
      * @memberof KnowledgeTableMutationResponseDto
      */
     unmergedRanges?: number;
     /**
-     * formatted cells.
+     * Поле formatted cells.
      * @type {number}
      * @memberof KnowledgeTableMutationResponseDto
      */
     formattedCells?: number;
     /**
-     * dry run.
+     * Поле dry run.
      * @type {boolean}
      * @memberof KnowledgeTableMutationResponseDto
      */
     dryRun?: boolean;
     /**
-     * sheet would be created.
+     * Поле sheet would be created.
      * @type {boolean}
      * @memberof KnowledgeTableMutationResponseDto
      */
     sheetWouldBeCreated?: boolean;
     /**
-     * revision.
+     * Поле revision.
      * @type {number}
      * @memberof KnowledgeTableMutationResponseDto
      */

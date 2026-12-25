@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,31 +14,31 @@
 
 import { mapValues } from '../runtime';
 /**
- * ServerListMemberDto.
+ * Поле ServerListMemberDto.
  * @export
  * @interface ServerListMemberDto
  */
 export interface ServerListMemberDto {
     /**
-     * ID MCP
+     * ID MCP сервера
      * @type {string}
      * @memberof ServerListMemberDto
      */
     id: string;
     /**
-     * MCP
+     * Название MCP сервера
      * @type {string}
      * @memberof ServerListMemberDto
      */
     name: string;
     /**
-     * URL MCP
+     * URL MCP сервера
      * @type {string}
      * @memberof ServerListMemberDto
      */
     url: string;
     /**
-     * MCP
+     * Описание MCP сервера
      * @type {string}
      * @memberof ServerListMemberDto
      */

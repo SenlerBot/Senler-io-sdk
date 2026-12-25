@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,19 +10,19 @@
  * Do not edit the class manually.
  */
 /**
- * WidgetPaletteDto.
+ * Поле WidgetPaletteDto.
  * @export
  * @interface WidgetPaletteDto
  */
 export interface WidgetPaletteDto {
     /**
-     * (HEX).
+     * Основной фон окна (HEX). Отсутствие значения сохраняет стандартную палитру
      * @type {string}
      * @memberof WidgetPaletteDto
      */
     background?: string;
     /**
-     * (HEX).
+     * Акцент кнопок и ссылок (HEX). Не меняет отдельные настройки кнопки открытия
      * @type {string}
      * @memberof WidgetPaletteDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -500,903 +500,903 @@ export interface VerifySubscriptionRequest {
  */
 export declare class ContactsApi extends runtime.BaseAPI {
     /**
-     * (TXT/CSV). .
-     *
+     * Создать фоновую задачу для экспорта контактов в файл (TXT/CSV). Процесс выполняется асинхронно.
+     * Экспортировать контактов
      */
     _exportRaw(requestParameters: ExportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>>;
     /**
-     * (TXT/CSV). .
-     *
+     * Создать фоновую задачу для экспорта контактов в файл (TXT/CSV). Процесс выполняется асинхронно.
+     * Экспортировать контактов
      */
     _export(requestParameters: ExportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto>;
     /**
-     * . , . . , apply_segment_actions=false. channelId. , request_id action_result.
-     *
+     * Участие общее для всех каналов контакта. Можно добавить контакт без выбора канала, если есть право управления контактами хотя бы в одном действующем канале. По умолчанию вступление может запустить автоматизацию. Чтобы изменить только участие без запуска автоматизаций, передайте apply_segment_actions=false. Для назначения агента или ответа на подписку используйте метод с channelId. Возвращает карточку контакта, а при переданном request_id также action_result.
+     * Добавить контакта в сегмент
      */
     actionsAddToSegmentRaw(requestParameters: ActionsAddToSegmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AddContactToSegmentResultDto>>;
     /**
-     * . , . . , apply_segment_actions=false. channelId. , request_id action_result.
-     *
+     * Участие общее для всех каналов контакта. Можно добавить контакт без выбора канала, если есть право управления контактами хотя бы в одном действующем канале. По умолчанию вступление может запустить автоматизацию. Чтобы изменить только участие без запуска автоматизаций, передайте apply_segment_actions=false. Для назначения агента или ответа на подписку используйте метод с channelId. Возвращает карточку контакта, а при переданном request_id также action_result.
+     * Добавить контакта в сегмент
      */
     actionsAddToSegment(requestParameters: ActionsAddToSegmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AddContactToSegmentResultDto>;
     /**
-     * . , .
-     *
+     * Назначает активного агента в его свободную роль. Возвращает конфликт, если назначение невозможно.
+     * Назначить агента в личный диалог контакта
      */
     actionsAssignDialogAgentRaw(requestParameters: ActionsAssignDialogAgentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactAgentReceiptDto>>;
     /**
-     * . , .
-     *
+     * Назначает активного агента в его свободную роль. Возвращает конфликт, если назначение невозможно.
+     * Назначить агента в личный диалог контакта
      */
     actionsAssignDialogAgent(requestParameters: ActionsAssignDialogAgentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactAgentReceiptDto>;
     /**
-     * , contact_id segment_id . . . .
-     *
+     * Чтобы удалить контакт из состава сегмента, передайте contact_id в пути и segment_id в теле запроса. Контакт остаётся в проекте. Достаточно права управления контактами в одном действующем канале контакта. Сегмент должен разрешать ручное изменение состава.
+     * Убрать контакта из сегмента
      */
     actionsRemoveFromSegmentRaw(requestParameters: ActionsRemoveFromSegmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactResponseDto>>;
     /**
-     * , contact_id segment_id . . . .
-     *
+     * Чтобы удалить контакт из состава сегмента, передайте contact_id в пути и segment_id в теле запроса. Контакт остаётся в проекте. Достаточно права управления контактами в одном действующем канале контакта. Сегмент должен разрешать ручное изменение состава.
+     * Убрать контакта из сегмента
      */
     actionsRemoveFromSegment(requestParameters: ActionsRemoveFromSegmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactResponseDto>;
     /**
-     * request_id .
-     *
+     * Повтор с тем же request_id для этого контакта и автоматизации возвращает состояние исходного запуска.
+     * Запустить автоматизацию для контакта
      */
     actionsStartAutomationRaw(requestParameters: ActionsStartAutomationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactAutomationReceiptDto>>;
     /**
-     * request_id .
-     *
+     * Повтор с тем же request_id для этого контакта и автоматизации возвращает состояние исходного запуска.
+     * Запустить автоматизацию для контакта
      */
     actionsStartAutomation(requestParameters: ActionsStartAutomationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactAutomationReceiptDto>;
     /**
-     * UUID channel_id. , ID . (updated_fields). .
-     *
+     * Для выбора источника передайте UUID канала в channel_id. Если связь одна, достаточно ID контакта. Возвращает профиль контакта и список изменённых полей (updated_fields). По умолчанию доступно раз в час.
+     * Обновить профиль и аватар контакта из канала
      */
     actionsSyncProfileRaw(requestParameters: ActionsSyncProfileRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SyncContactProfileResponseDto>>;
     /**
-     * UUID channel_id. , ID . (updated_fields). .
-     *
+     * Для выбора источника передайте UUID канала в channel_id. Если связь одна, достаточно ID контакта. Возвращает профиль контакта и список изменённых полей (updated_fields). По умолчанию доступно раз в час.
+     * Обновить профиль и аватар контакта из канала
      */
     actionsSyncProfile(requestParameters: ActionsSyncProfileRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SyncContactProfileResponseDto>;
     /**
-     * prepare_id. .
-     *
+     * Требуется личное подтверждение и prepare_id. Повтор возвращает исходный процесс.
+     * Подтвердить подготовленное действие в кабинете
      */
     agentOperationRaw(requestParameters: AgentOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>>;
     /**
-     * prepare_id. .
-     *
+     * Требуется личное подтверждение и prepare_id. Повтор возвращает исходный процесс.
+     * Подтвердить подготовленное действие в кабинете
      */
     agentOperation(requestParameters: AgentOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto>;
     /**
-     * prepare_id. .
-     *
+     * Требуется личное подтверждение и prepare_id. Повтор возвращает исходный процесс.
+     * Подтвердить подготовленное действие в кабинете
      */
     automationOperationRaw(requestParameters: AutomationOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>>;
     /**
-     * prepare_id. .
-     *
+     * Требуется личное подтверждение и prepare_id. Повтор возвращает исходный процесс.
+     * Подтвердить подготовленное действие в кабинете
      */
     automationOperation(requestParameters: AutomationOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto>;
     /**
-     * prepare_id. .
-     *
+     * Требуется личное подтверждение и prepare_id. Повтор возвращает исходный процесс.
+     * Подтвердить подготовленное действие в кабинете
      */
     bulkConfirmRaw(requestParameters: BulkConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>>;
     /**
-     * prepare_id. .
-     *
+     * Требуется личное подтверждение и prepare_id. Повтор возвращает исходный процесс.
+     * Подтвердить подготовленное действие в кабинете
      */
     bulkConfirm(requestParameters: BulkConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto>;
     /**
-     * , .
-     *
+     * Повторяет обработку адресатов, для которых предыдущая операция не завершилась.
+     * Повторить только незавершённых адресатов прежнего процесса
      */
     bulkRetryRaw(requestParameters: BulkRetryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>>;
     /**
-     * , .
-     *
+     * Повторяет обработку адресатов, для которых предыдущая операция не завершилась.
+     * Повторить только незавершённых адресатов прежнего процесса
      */
     bulkRetry(requestParameters: BulkRetryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto>;
     /**
-     * JSON- .
-     * ,
+     * Сравнивает один JSON-элемент с учётом типа и возвращает только количество контактов.
+     * Посчитать контактов, чей массив содержит элемент
      */
     byVariableCountArrayContainsRaw(requestParameters: ByVariableCountArrayContainsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CountContactsByVariableResponseDto>>;
     /**
-     * JSON- .
-     * ,
+     * Сравнивает один JSON-элемент с учётом типа и возвращает только количество контактов.
+     * Посчитать контактов, чей массив содержит элемент
      */
     byVariableCountArrayContains(requestParameters: ByVariableCountArrayContainsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CountContactsByVariableResponseDto>;
     /**
-     * , JSON-.
-     * ,
+     * Возвращает количество контактов, массив которых содержит каждый переданный JSON-элемент.
+     * Посчитать контактов, чей массив содержит все переданные элементы
      */
     byVariableCountArrayContainsAllRaw(requestParameters: ByVariableCountArrayContainsAllRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CountContactsByVariableResponseDto>>;
     /**
-     * , JSON-.
-     * ,
+     * Возвращает количество контактов, массив которых содержит каждый переданный JSON-элемент.
+     * Посчитать контактов, чей массив содержит все переданные элементы
      */
     byVariableCountArrayContainsAll(requestParameters: ByVariableCountArrayContainsAllRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CountContactsByVariableResponseDto>;
     /**
-     * , JSON-.
-     * ,
+     * Возвращает количество контактов, у которых найдено хотя бы одно JSON-совпадение.
+     * Посчитать контактов, чей массив содержит любой переданный элемент
      */
     byVariableCountArrayContainsAnyRaw(requestParameters: ByVariableCountArrayContainsAnyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CountContactsByVariableResponseDto>>;
     /**
-     * , JSON-.
-     * ,
+     * Возвращает количество контактов, у которых найдено хотя бы одно JSON-совпадение.
+     * Посчитать контактов, чей массив содержит любой переданный элемент
      */
     byVariableCountArrayContainsAny(requestParameters: ByVariableCountArrayContainsAnyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CountContactsByVariableResponseDto>;
     /**
-     * JSON-. .
-     * ,
+     * Проверяет элемент с учётом его JSON-типа. Для объектов используется полное глубокое совпадение.
+     * Экспортировать контактов, чей массив содержит элемент
      */
     byVariableExportArrayContainsRaw(requestParameters: ByVariableExportArrayContainsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>>;
     /**
-     * JSON-. .
-     * ,
+     * Проверяет элемент с учётом его JSON-типа. Для объектов используется полное глубокое совпадение.
+     * Экспортировать контактов, чей массив содержит элемент
      */
     byVariableExportArrayContains(requestParameters: ByVariableExportArrayContainsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto>;
     /**
-     * , .
-     * ,
+     * Создаёт фоновый экспорт контактов, массив которых содержит все переданные элементы.
+     * Экспортировать контактов, чей массив содержит все переданные элементы
      */
     byVariableExportArrayContainsAllRaw(requestParameters: ByVariableExportArrayContainsAllRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>>;
     /**
-     * , .
-     * ,
+     * Создаёт фоновый экспорт контактов, массив которых содержит все переданные элементы.
+     * Экспортировать контактов, чей массив содержит все переданные элементы
      */
     byVariableExportArrayContainsAll(requestParameters: ByVariableExportArrayContainsAllRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto>;
     /**
-     * JSON-.
-     * ,
+     * Создаёт фоновый экспорт контактов с хотя бы одним совпавшим JSON-элементом.
+     * Экспортировать контактов, чей массив содержит любой переданный элемент
      */
     byVariableExportArrayContainsAnyRaw(requestParameters: ByVariableExportArrayContainsAnyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>>;
     /**
-     * JSON-.
-     * ,
+     * Создаёт фоновый экспорт контактов с хотя бы одним совпавшим JSON-элементом.
+     * Экспортировать контактов, чей массив содержит любой переданный элемент
      */
     byVariableExportArrayContainsAny(requestParameters: ByVariableExportArrayContainsAnyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto>;
     /**
-     * .
-     *
+     * Создаёт фоновый экспорт контактов с существующим пустым массивом.
+     * Экспортировать контактов с пустым массивом
      */
     byVariableExportArrayEmptyRaw(requestParameters: ByVariableExportArrayEmptyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>>;
     /**
-     * .
-     *
+     * Создаёт фоновый экспорт контактов с существующим пустым массивом.
+     * Экспортировать контактов с пустым массивом
      */
     byVariableExportArrayEmpty(requestParameters: ByVariableExportArrayEmptyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto>;
     /**
-     * .
-     * ,
+     * Создаёт фоновый экспорт контактов с длиной массива не меньше заданной.
+     * Экспортировать контактов, чьи массивы не короче заданной длины
      */
     byVariableExportArrayLengthAtLeastRaw(requestParameters: ByVariableExportArrayLengthAtLeastRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>>;
     /**
-     * .
-     * ,
+     * Создаёт фоновый экспорт контактов с длиной массива не меньше заданной.
+     * Экспортировать контактов, чьи массивы не короче заданной длины
      */
     byVariableExportArrayLengthAtLeast(requestParameters: ByVariableExportArrayLengthAtLeastRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto>;
     /**
-     * .
-     * ,
+     * Создаёт фоновый экспорт контактов с длиной массива не больше заданной.
+     * Экспортировать контактов, чьи массивы не длиннее заданного значения
      */
     byVariableExportArrayLengthAtMostRaw(requestParameters: ByVariableExportArrayLengthAtMostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>>;
     /**
-     * .
-     * ,
+     * Создаёт фоновый экспорт контактов с длиной массива не больше заданной.
+     * Экспортировать контактов, чьи массивы не длиннее заданного значения
      */
     byVariableExportArrayLengthAtMost(requestParameters: ByVariableExportArrayLengthAtMostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto>;
     /**
-     * .
-     *
+     * Создаёт фоновый экспорт контактов с точным количеством элементов массива.
+     * Экспортировать контактов с массивом заданной длины
      */
     byVariableExportArrayLengthEqualsRaw(requestParameters: ByVariableExportArrayLengthEqualsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>>;
     /**
-     * .
-     *
+     * Создаёт фоновый экспорт контактов с точным количеством элементов массива.
+     * Экспортировать контактов с массивом заданной длины
      */
     byVariableExportArrayLengthEquals(requestParameters: ByVariableExportArrayLengthEqualsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto>;
     /**
-     * , .
-     *
+     * Создаёт фоновый экспорт контактов, у которых массив содержит элементы.
+     * Экспортировать контактов с непустым массивом
      */
     byVariableExportArrayNotEmptyRaw(requestParameters: ByVariableExportArrayNotEmptyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>>;
     /**
-     * , .
-     *
+     * Создаёт фоновый экспорт контактов, у которых массив содержит элементы.
+     * Экспортировать контактов с непустым массивом
      */
     byVariableExportArrayNotEmpty(requestParameters: ByVariableExportArrayNotEmptyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto>;
     /**
-     * true false. ID . ID .
-     *
+     * Запускает фоновый экспорт контактов по значению переменной true или false. Возвращает ID процесса. После завершения по этому ID можно получить ссылку на файл экспорта.
+     * Экспортировать контактов по логическому значению переменной
      */
     byVariableExportEqualsBooleanRaw(requestParameters: ByVariableExportEqualsBooleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>>;
     /**
-     * true false. ID . ID .
-     *
+     * Запускает фоновый экспорт контактов по значению переменной true или false. Возвращает ID процесса. После завершения по этому ID можно получить ссылку на файл экспорта.
+     * Экспортировать контактов по логическому значению переменной
      */
     byVariableExportEqualsBoolean(requestParameters: ByVariableExportEqualsBooleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto>;
     /**
-     * , null. ID . ID .
-     * null
+     * Запускает фоновый экспорт контактов, у которых в переменной явно сохранено null. Возвращает ID процесса. После завершения по этому ID можно получить ссылку на файл экспорта.
+     * Экспортировать контактов со значением переменной null
      */
     byVariableExportEqualsNullRaw(requestParameters: ByVariableExportEqualsNullRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>>;
     /**
-     * , null. ID . ID .
-     * null
+     * Запускает фоновый экспорт контактов, у которых в переменной явно сохранено null. Возвращает ID процесса. После завершения по этому ID можно получить ссылку на файл экспорта.
+     * Экспортировать контактов со значением переменной null
      */
     byVariableExportEqualsNull(requestParameters: ByVariableExportEqualsNullRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto>;
     /**
-     * , . ID . ID .
-     *
+     * Запускает фоновый экспорт контактов, у которых переменная равна указанному числу. Возвращает ID процесса. После завершения по этому ID можно получить ссылку на файл экспорта.
+     * Экспортировать контактов по числовому значению переменной
      */
     byVariableExportEqualsNumberRaw(requestParameters: ByVariableExportEqualsNumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>>;
     /**
-     * , . ID . ID .
-     *
+     * Запускает фоновый экспорт контактов, у которых переменная равна указанному числу. Возвращает ID процесса. После завершения по этому ID можно получить ссылку на файл экспорта.
+     * Экспортировать контактов по числовому значению переменной
      */
     byVariableExportEqualsNumber(requestParameters: ByVariableExportEqualsNumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto>;
     /**
-     * , . ID . ID .
-     *
+     * Запускает фоновый экспорт контактов, у которых переменная равна указанной строке. Возвращает ID процесса. После завершения по этому ID можно получить ссылку на файл экспорта.
+     * Экспортировать контактов по строковому значению переменной
      */
     byVariableExportEqualsStringRaw(requestParameters: ByVariableExportEqualsStringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>>;
     /**
-     * , . ID . ID .
-     *
+     * Запускает фоновый экспорт контактов, у которых переменная равна указанной строке. Возвращает ID процесса. После завершения по этому ID можно получить ссылку на файл экспорта.
+     * Экспортировать контактов по строковому значению переменной
      */
     byVariableExportEqualsString(requestParameters: ByVariableExportEqualsStringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto>;
     /**
-     * . ID . ID .
-     * ,
+     * Запускает фоновый экспорт контактов с заполненным значением переменной. Возвращает ID процесса. После завершения по этому ID можно получить ссылку на файл экспорта.
+     * Экспортировать контактов, у которых существует переменная
      */
     byVariableExportExistsRaw(requestParameters: ByVariableExportExistsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>>;
     /**
-     * . ID . ID .
-     * ,
+     * Запускает фоновый экспорт контактов с заполненным значением переменной. Возвращает ID процесса. После завершения по этому ID можно получить ссылку на файл экспорта.
+     * Экспортировать контактов, у которых существует переменная
      */
     byVariableExportExists(requestParameters: ByVariableExportExistsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto>;
     /**
-     * JSON- .
-     * ,
+     * Возвращает страницу контактов с одним точным JSON-элементом в массиве.
+     * Найти контактов, чей массив содержит элемент
      */
     byVariableSearchArrayContainsRaw(requestParameters: ByVariableSearchArrayContainsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SearchContactsByVariableResponseDto>>;
     /**
-     * JSON- .
-     * ,
+     * Возвращает страницу контактов с одним точным JSON-элементом в массиве.
+     * Найти контактов, чей массив содержит элемент
      */
     byVariableSearchArrayContains(requestParameters: ByVariableSearchArrayContainsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SearchContactsByVariableResponseDto>;
     /**
-     * , JSON-.
-     * ,
+     * Возвращает страницу контактов, массив которых содержит каждый переданный JSON-элемент.
+     * Найти контактов, чей массив содержит все переданные элементы
      */
     byVariableSearchArrayContainsAllRaw(requestParameters: ByVariableSearchArrayContainsAllRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SearchContactsByVariableResponseDto>>;
     /**
-     * , JSON-.
-     * ,
+     * Возвращает страницу контактов, массив которых содержит каждый переданный JSON-элемент.
+     * Найти контактов, чей массив содержит все переданные элементы
      */
     byVariableSearchArrayContainsAll(requestParameters: ByVariableSearchArrayContainsAllRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SearchContactsByVariableResponseDto>;
     /**
-     * , JSON-.
-     * ,
+     * Возвращает страницу контактов, у которых совпал хотя бы один переданный JSON-элемент.
+     * Найти контактов, чей массив содержит любой переданный элемент
      */
     byVariableSearchArrayContainsAnyRaw(requestParameters: ByVariableSearchArrayContainsAnyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SearchContactsByVariableResponseDto>>;
     /**
-     * , JSON-.
-     * ,
+     * Возвращает страницу контактов, у которых совпал хотя бы один переданный JSON-элемент.
+     * Найти контактов, чей массив содержит любой переданный элемент
      */
     byVariableSearchArrayContainsAny(requestParameters: ByVariableSearchArrayContainsAnyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SearchContactsByVariableResponseDto>;
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Найти контактов по точному логическому значению переменной
      */
     byVariableSearchEqualsBooleanRaw(requestParameters: ByVariableSearchEqualsBooleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SearchContactsByVariableResponseDto>>;
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Найти контактов по точному логическому значению переменной
      */
     byVariableSearchEqualsBoolean(requestParameters: ByVariableSearchEqualsBooleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SearchContactsByVariableResponseDto>;
     /**
-     * , null.
-     * , null
+     * Возвращает контактов с существующей записью переменной, в которой явно сохранено null.
+     * Найти контактов, у которых явно сохранено null
      */
     byVariableSearchEqualsNullRaw(requestParameters: ByVariableSearchEqualsNullRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SearchContactsByVariableResponseDto>>;
     /**
-     * , null.
-     * , null
+     * Возвращает контактов с существующей записью переменной, в которой явно сохранено null.
+     * Найти контактов, у которых явно сохранено null
      */
     byVariableSearchEqualsNull(requestParameters: ByVariableSearchEqualsNullRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SearchContactsByVariableResponseDto>;
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Найти контактов по точному числовому значению переменной
      */
     byVariableSearchEqualsNumberRaw(requestParameters: ByVariableSearchEqualsNumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SearchContactsByVariableResponseDto>>;
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Найти контактов по точному числовому значению переменной
      */
     byVariableSearchEqualsNumber(requestParameters: ByVariableSearchEqualsNumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SearchContactsByVariableResponseDto>;
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Найти контактов по точному строковому значению переменной
      */
     byVariableSearchEqualsStringRaw(requestParameters: ByVariableSearchEqualsStringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SearchContactsByVariableResponseDto>>;
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Найти контактов по точному строковому значению переменной
      */
     byVariableSearchEqualsString(requestParameters: ByVariableSearchEqualsStringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SearchContactsByVariableResponseDto>;
     /**
-     * . 0, false .
-     * ,
+     * Возвращает контактов с заполненным значением переменной. Значения 0, false и пустая строка тоже считаются заданными.
+     * Найти контактов, у которых задано значение переменной
      */
     byVariableSearchExistsRaw(requestParameters: ByVariableSearchExistsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SearchContactsByVariableResponseDto>>;
     /**
-     * . 0, false .
-     * ,
+     * Возвращает контактов с заполненным значением переменной. Значения 0, false и пустая строка тоже считаются заданными.
+     * Найти контактов, у которых задано значение переменной
      */
     byVariableSearchExists(requestParameters: ByVariableSearchExistsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SearchContactsByVariableResponseDto>;
     /**
-     * , , .
-     *
+     * Считает контакты, подходящие под заданное условие, с учётом доступных каналов.
+     * Количество контактов по условию переменной
      */
     byVariableSelectionCountRaw(requestParameters: ByVariableSelectionCountRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CountContactsByVariableResponseDto>>;
     /**
-     * , , .
-     *
+     * Считает контакты, подходящие под заданное условие, с учётом доступных каналов.
+     * Количество контактов по условию переменной
      */
     byVariableSelectionCount(requestParameters: ByVariableSelectionCountRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CountContactsByVariableResponseDto>;
     /**
-     * , , .
-     *
+     * Использует те же границы, оператор и доступные каналы, что поиск и подсчёт.
+     * Экспортировать выборку по условию переменной
      */
     byVariableSelectionExportRaw(requestParameters: ByVariableSelectionExportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>>;
     /**
-     * , , .
-     *
+     * Использует те же границы, оператор и доступные каналы, что поиск и подсчёт.
+     * Экспортировать выборку по условию переменной
      */
     byVariableSelectionExport(requestParameters: ByVariableSelectionExportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto>;
     /**
-     * . operator=not_set null.
-     * ,
+     * Можно проверить условие для значения или найти контактов без значения переменной. Для operator=not_set подходят контакты без записи и с сохранённым null.
+     * Найти контактов, у которых значение переменной не задано или соответствует условию
      */
     byVariableSelectionSearchRaw(requestParameters: ByVariableSelectionSearchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SearchContactsByVariableResponseDto>>;
     /**
-     * . operator=not_set null.
-     * ,
+     * Можно проверить условие для значения или найти контактов без значения переменной. Для operator=not_set подходят контакты без записи и с сохранённым null.
+     * Найти контактов, у которых значение переменной не задано или соответствует условию
      */
     byVariableSelectionSearch(requestParameters: ByVariableSelectionSearchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SearchContactsByVariableResponseDto>;
     /**
-     * . contactId channelId . , . apply_segment_actions=false . contact_id channel_id, request_id action_result.
-     *
+     * Участие общее для всех каналов контакта. Передайте contactId и channelId раздельно. Канал нужен, чтобы назначить агента или отправить ответ на подписку. При apply_segment_actions=false меняется только участие. Возвращает contact_id и channel_id, при наличии request_id также action_result.
+     * Добавить в сегмент с выбором канала для агента и ответа на подписку
      */
     channelsActionsAddToSegmentRaw(requestParameters: ChannelsActionsAddToSegmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactSegmentReceiptDto>>;
     /**
-     * . contactId channelId . , . apply_segment_actions=false . contact_id channel_id, request_id action_result.
-     *
+     * Участие общее для всех каналов контакта. Передайте contactId и channelId раздельно. Канал нужен, чтобы назначить агента или отправить ответ на подписку. При apply_segment_actions=false меняется только участие. Возвращает contact_id и channel_id, при наличии request_id также action_result.
+     * Добавить в сегмент с выбором канала для агента и ответа на подписку
      */
     channelsActionsAddToSegment(requestParameters: ChannelsActionsAddToSegmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactSegmentReceiptDto>;
     /**
-     * . ID .
-     *
+     * Назначает агента в диалог через указанную связь. Возвращает ID контакта и канала отдельно.
+     * Назначить агента в диалог контакта в канале
      */
     channelsActionsAssignDialogAgentRaw(requestParameters: ChannelsActionsAssignDialogAgentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactAgentReceiptDto>>;
     /**
-     * . ID .
-     *
+     * Назначает агента в диалог через указанную связь. Возвращает ID контакта и канала отдельно.
+     * Назначить агента в диалог контакта в канале
      */
     channelsActionsAssignDialogAgent(requestParameters: ChannelsActionsAssignDialogAgentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactAgentReceiptDto>;
     /**
-     * . ID .
-     *
+     * Запускает сценарий через выбранный канал. Возвращает ID контакта и канала отдельно.
+     * Запустить автоматизацию для контакта в канале
      */
     channelsActionsStartAutomationRaw(requestParameters: ChannelsActionsStartAutomationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactAutomationReceiptDto>>;
     /**
-     * . ID .
-     *
+     * Запускает сценарий через выбранный канал. Возвращает ID контакта и канала отдельно.
+     * Запустить автоматизацию для контакта в канале
      */
     channelsActionsStartAutomation(requestParameters: ChannelsActionsStartAutomationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactAutomationReceiptDto>;
     /**
-     * , . prepare_id , . ready=false prepare_id . ready=true total .
-     *
+     * Показывает, готова ли выборка контактов для массового действия. По prepare_id возвращает выбранное действие, аудиторию и число адресатов. При ready=false повторите вызов с тем же prepare_id для продолжения сбора. При ready=true поле total содержит окончательное число адресатов.
+     * Проверить подготовку массового действия с контактами
      */
     contactsBulkPreparationRaw(requestParameters: ContactsBulkPreparationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactBulkPreparationViewDto>>;
     /**
-     * , . prepare_id , . ready=false prepare_id . ready=true total .
-     *
+     * Показывает, готова ли выборка контактов для массового действия. По prepare_id возвращает выбранное действие, аудиторию и число адресатов. При ready=false повторите вызов с тем же prepare_id для продолжения сбора. При ready=true поле total содержит окончательное число адресатов.
+     * Проверить подготовку массового действия с контактами
      */
     contactsBulkPreparation(requestParameters: ContactsBulkPreparationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactBulkPreparationViewDto>;
     /**
-     * . . . . , . channel_ids. , action.automation.one_channel_per_recipient=false. . action.automation.repeat_active_automation=true , . prepare_id confirmation_path. . .
-     *
+     * При изменении сегмента каждый контакт учитывается один раз. Дополнительные действия выполняются в одном выбранном канале. При обновлении профилей учитывается каждый подходящий канал контакта. При прямом назначении агента для каждого подходящего канала выбирается отдельный личный диалог. Если включён вызов агента и подходят два канала, один контакт может получить два ответа. Для автоматизации по умолчанию выбирается один канал на получателя даже при нескольких channel_ids. Чтобы выбрать все подходящие каналы, передайте action.automation.one_channel_per_recipient=false. Без повтора запуск в другом канале того же контакта может быть пропущен. Значение action.automation.repeat_active_automation=true разрешает повтор для всей выборки, включая ранее добавленных участников. Возвращает prepare_id и confirmation_path. Покажите пользователю путь для подтверждения в кабинете. До подтверждения действие не выполняется.
+     * Подготовить массовое действие с контактами
      */
     contactsBulkPrepareRaw(requestParameters: ContactsBulkPrepareRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactBulkPreparationViewDto>>;
     /**
-     * . . . . , . channel_ids. , action.automation.one_channel_per_recipient=false. . action.automation.repeat_active_automation=true , . prepare_id confirmation_path. . .
-     *
+     * При изменении сегмента каждый контакт учитывается один раз. Дополнительные действия выполняются в одном выбранном канале. При обновлении профилей учитывается каждый подходящий канал контакта. При прямом назначении агента для каждого подходящего канала выбирается отдельный личный диалог. Если включён вызов агента и подходят два канала, один контакт может получить два ответа. Для автоматизации по умолчанию выбирается один канал на получателя даже при нескольких channel_ids. Чтобы выбрать все подходящие каналы, передайте action.automation.one_channel_per_recipient=false. Без повтора запуск в другом канале того же контакта может быть пропущен. Значение action.automation.repeat_active_automation=true разрешает повтор для всей выборки, включая ранее добавленных участников. Возвращает prepare_id и confirmation_path. Покажите пользователю путь для подтверждения в кабинете. До подтверждения действие не выполняется.
+     * Подготовить массовое действие с контактами
      */
     contactsBulkPrepare(requestParameters: ContactsBulkPrepareRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactBulkPreparationViewDto>;
     /**
-     * external_user_ids . MAX chatId, VK Telegram userId. ID .
-     * ID
+     * Загружает контакты в выбранный канал по списку external_user_ids с проверкой подписки. Для MAX нужны chatId, для VK и Telegram — userId. Возвращает ID фонового процесса.
+     * Импортировать контактов по списку внешних ID
      */
     contactsImportRaw(requestParameters: ContactsImportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>>;
     /**
-     * external_user_ids . MAX chatId, VK Telegram userId. ID .
-     * ID
+     * Загружает контакты в выбранный канал по списку external_user_ids с проверкой подписки. Для MAX нужны chatId, для VK и Telegram — userId. Возвращает ID фонового процесса.
+     * Импортировать контактов по списку внешних ID
      */
     contactsImport(requestParameters: ContactsImportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto>;
     /**
-     * source_id , CSV, TSV TXT. 50 .
-     *
+     * По source_id подтверждает загрузку файла с контактами, определяет кодировку и разделитель CSV, TSV или TXT. Возвращает до 50 примеров строк для настройки импорта.
+     * Показать столбцы и первые строки загруженного файла
      */
     contactsImportFileInspectRaw(requestParameters: ContactsImportFileInspectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ParsedContactTableDto>>;
     /**
-     * source_id , CSV, TSV TXT. 50 .
-     *
+     * По source_id подтверждает загрузку файла с контактами, определяет кодировку и разделитель CSV, TSV или TXT. Возвращает до 50 примеров строк для настройки импорта.
+     * Показать столбцы и первые строки загруженного файла
      */
     contactsImportFileInspect(requestParameters: ContactsImportFileInspectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ParsedContactTableDto>;
     /**
-     * . CSV, TSV TXT . process_id . .
-     *
+     * Проверяет файл перед импортом контактов. В фоне ищет дубликаты по всему загруженному файлу CSV, TSV или TXT и составляет план импорта. Возвращает process_id проверки. Для записи контактов нужен отдельный запуск.
+     * Подготовить предпросмотр импорта контактов из файла
      */
     contactsImportFilePreviewRaw(requestParameters: ContactsImportFilePreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactFilePreviewStateDto>>;
     /**
-     * . CSV, TSV TXT . process_id . .
-     *
+     * Проверяет файл перед импортом контактов. В фоне ищет дубликаты по всему загруженному файлу CSV, TSV или TXT и составляет план импорта. Возвращает process_id проверки. Для записи контактов нужен отдельный запуск.
+     * Подготовить предпросмотр импорта контактов из файла
      */
     contactsImportFilePreview(requestParameters: ContactsImportFilePreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactFilePreviewStateDto>;
     /**
-     * process_id . , . .
-     *
+     * Укажите process_id прерванного импорта. Запись контактов возобновится с последней сохранённой порции, пока файл доступен. Уже применённые изменения не повторяются.
+     * Продолжить импорт контактов из файла после сбоя
      */
     contactsImportFileResumeRaw(requestParameters: ContactsImportFileResumeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>>;
     /**
-     * process_id . , . .
-     *
+     * Укажите process_id прерванного импорта. Запись контактов возобновится с последней сохранённой порции, пока файл доступен. Уже применённые изменения не повторяются.
+     * Продолжить импорт контактов из файла после сбоя
      */
     contactsImportFileResume(requestParameters: ContactsImportFileResumeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto>;
     /**
-     * process_id , . , . .
-     *
+     * Передайте process_id проверки, чтобы продолжить подготовку предпросмотра импорта контактов. Пока файл доступен, проверка продолжится с сохранённой позиции. Найденные дубликаты сохраняются.
+     * Возобновить подготовку и проверку файла после сбоя
      */
     contactsImportFileRetryRaw(requestParameters: ContactsImportFileRetryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactFilePreviewStateDto>>;
     /**
-     * process_id , . , . .
-     *
+     * Передайте process_id проверки, чтобы продолжить подготовку предпросмотра импорта контактов. Пока файл доступен, проверка продолжится с сохранённой позиции. Найденные дубликаты сохраняются.
+     * Возобновить подготовку и проверку файла после сбоя
      */
     contactsImportFileRetry(requestParameters: ContactsImportFileRetryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactFilePreviewStateDto>;
     /**
-     * . process_id fingerprint . skip_invalid=true. . .
-     *
+     * После проверки файла запускает запись контактов и переменных с сохранением прогресса. Передайте process_id проверки и fingerprint из предпросмотра. Пропуск ошибочных строк требует skip_invalid=true. Новые правки операторов сохраняются. Разрешение на сообщения не выдаётся.
+     * Запустить подтверждённый импорт контактов из файла
      */
     contactsImportFileStartRaw(requestParameters: ContactsImportFileStartRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>>;
     /**
-     * . process_id fingerprint . skip_invalid=true. . .
-     *
+     * После проверки файла запускает запись контактов и переменных с сохранением прогресса. Передайте process_id проверки и fingerprint из предпросмотра. Пропуск ошибочных строк требует skip_invalid=true. Новые правки операторов сохраняются. Разрешение на сообщения не выдаётся.
+     * Запустить подтверждённый импорт контактов из файла
      */
     contactsImportFileStart(requestParameters: ContactsImportFileStartRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto>;
     /**
-     * source_id upload_url CSV, TSV TXT 2 . PUT . .
-     *
+     * Возвращает source_id и ссылку upload_url для импорта контактов из CSV, TSV или TXT до 2 ГиБ. Загрузите файл по ссылке методом PUT в течение часа. Файл доступен для импорта семь дней.
+     * Получить ссылку для загрузки файла с контактами
      */
     contactsImportFileUploadRaw(requestParameters: ContactsImportFileUploadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactFileUploadDto>>;
     /**
-     * source_id upload_url CSV, TSV TXT 2 . PUT . .
-     *
+     * Возвращает source_id и ссылку upload_url для импорта контактов из CSV, TSV или TXT до 2 ГиБ. Загрузите файл по ссылке методом PUT в течение часа. Файл доступен для импорта семь дней.
+     * Получить ссылку для загрузки файла с контактами
      */
     contactsImportFileUpload(requestParameters: ContactsImportFileUploadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactFileUploadDto>;
     /**
-     * 10 , 10 000 64 . , ID. . .
-     * CSV, TSV TXT
+     * Принимает небольшую таблицу до 10 МиБ, 10 000 строк и 64 столбцов. Определяет кодировку и разделитель, сохраняет текстовые ID. Контакты не изменяются. Для больших баз используйте загрузку файла импорта.
+     * Прочитать небольшую таблицу CSV, TSV или TXT
      */
     contactsImportTableParseRaw(requestParameters: ContactsImportTableParseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ParsedContactTableDto>>;
     /**
-     * 10 , 10 000 64 . , ID. . .
-     * CSV, TSV TXT
+     * Принимает небольшую таблицу до 10 МиБ, 10 000 строк и 64 столбцов. Определяет кодировку и разделитель, сохраняет текстовые ID. Контакты не изменяются. Для больших баз используйте загрузку файла импорта.
+     * Прочитать небольшую таблицу CSV, TSV или TXT
      */
     contactsImportTableParse(requestParameters: ContactsImportTableParseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ParsedContactTableDto>;
     /**
-     * , , . . .
-     *
+     * Проверяет таблицу, дубликаты и значения, сравнивает план с контактами выбранного канала. Изменения не сохраняются. Для запуска передайте контрольную сумму предпросмотра.
+     * Проверить строки таблицы и подготовить предпросмотр
      */
     contactsImportTablePreviewRaw(requestParameters: ContactsImportTablePreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactTablePreviewDto>>;
     /**
-     * , , . . .
-     *
+     * Проверяет таблицу, дубликаты и значения, сравнивает план с контактами выбранного канала. Изменения не сохраняются. Для запуска передайте контрольную сумму предпросмотра.
+     * Проверить строки таблицы и подготовить предпросмотр
      */
     contactsImportTablePreview(requestParameters: ContactsImportTablePreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactTablePreviewDto>;
     /**
-     * . , . , , .
-     *
+     * Проверяет предпросмотр и явное согласие пропустить ошибки. Фоновый процесс сохраняет контакты, типизированные переменные и прогресс порциями. Пустые ячейки не стирают данные, автоматизации не запускаются, известный статус подписки и чёрный список сохраняются.
+     * Запустить подтверждённый импорт таблицы
      */
     contactsImportTableStartRaw(requestParameters: ContactsImportTableStartRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>>;
     /**
-     * . , . , , .
-     *
+     * Проверяет предпросмотр и явное согласие пропустить ошибки. Фоновый процесс сохраняет контакты, типизированные переменные и прогресс порциями. Пустые ячейки не стирают данные, автоматизации не запускаются, известный статус подписки и чёрный список сохраняются.
+     * Запустить подтверждённый импорт таблицы
      */
     contactsImportTableStart(requestParameters: ContactsImportTableStartRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto>;
     /**
-     * . . GPT Luna ; .
-     * GPT Luna
+     * Определяет заголовки первой строки и назначение столбцов по небольшой выборке с маскированными значениями. Поддерживает автоматический и явный выбор наличия заголовков. GPT Luna возвращает редактируемые предложения; при недоступности модели остаётся ручной выбор.
+     * Предложить сопоставление столбцов с GPT Luna
      */
     contactsImportTableSuggestRaw(requestParameters: ContactsImportTableSuggestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SuggestedContactTableDto>>;
     /**
-     * . . GPT Luna ; .
-     * GPT Luna
+     * Определяет заголовки первой строки и назначение столбцов по небольшой выборке с маскированными значениями. Поддерживает автоматический и явный выбор наличия заголовков. GPT Luna возвращает редактируемые предложения; при недоступности модели остаётся ручной выбор.
+     * Предложить сопоставление столбцов с GPT Luna
      */
     contactsImportTableSuggest(requestParameters: ContactsImportTableSuggestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuggestedContactTableDto>;
     /**
-     * contact_id segmentId . . . .
-     * ID
+     * По contact_id и segmentId исключает одного участника из сегмента. Контакт остаётся в проекте. Достаточно права управления контактами в одном действующем канале контакта. Сегмент должен быть из того же проекта и разрешать ручное изменение состава.
+     * Убрать контакт из сегмента по ID контакта
      */
     deleteSegmentsRaw(requestParameters: DeleteSegmentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactResponseDto>>;
     /**
-     * contact_id segmentId . . . .
-     * ID
+     * По contact_id и segmentId исключает одного участника из сегмента. Контакт остаётся в проекте. Достаточно права управления контактами в одном действующем канале контакта. Сегмент должен быть из того же проекта и разрешать ручное изменение состава.
+     * Убрать контакт из сегмента по ID контакта
      */
     deleteSegments(requestParameters: DeleteSegmentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactResponseDto>;
     /**
-     * run_id. , . CSV TXT. ID .
-     *
+     * Выгружает в файл список контактов конкретного запуска рассылки по run_id. Можно отобрать адресатов по каналу, контакту и результату отправки. Выберите формат CSV или TXT. Сразу возвращает ID фонового процесса экспорта.
+     * Экспортировать получателей запуска рассылки в файл
      */
     exportByDeliveryRaw(requestParameters: ExportByDeliveryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>>;
     /**
-     * run_id. , . CSV TXT. ID .
-     *
+     * Выгружает в файл список контактов конкретного запуска рассылки по run_id. Можно отобрать адресатов по каналу, контакту и результату отправки. Выберите формат CSV или TXT. Сразу возвращает ID фонового процесса экспорта.
+     * Экспортировать получателей запуска рассылки в файл
      */
     exportByDelivery(requestParameters: ExportByDeliveryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto>;
     /**
-     * , .
-     *
+     * Возвращает только метаданные активных контекстных автоматизаций проекта, принимающих новые запуски.
+     * Выбрать опубликованную автоматизацию для запуска контактов
      */
     getAutomationOptionsRaw(requestParameters: GetAutomationOptionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationOptionsResponseDto>>;
     /**
-     * , .
-     *
+     * Возвращает только метаданные активных контекстных автоматизаций проекта, принимающих новые запуски.
+     * Выбрать опубликованную автоматизацию для запуска контактов
      */
     getAutomationOptions(requestParameters: GetAutomationOptionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationOptionsResponseDto>;
     /**
-     * .
-     * ,
+     * Проверяет доступные пользователю каналы проекта для выбора одного канала на человека.
+     * Проверить, доступен ли выбор одного канала на получателя
      */
     getBulkRecipientChannelScopeRaw(requestParameters: GetBulkRecipientChannelScopeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactRecipientChannelScopeDto>>;
     /**
-     * .
-     * ,
+     * Проверяет доступные пользователю каналы проекта для выбора одного канала на человека.
+     * Проверить, доступен ли выбор одного канала на получателя
      */
     getBulkRecipientChannelScope(requestParameters: GetBulkRecipientChannelScopeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactRecipientChannelScopeDto>;
     /**
-     * , .
-     *
+     * Возвращает количество контактов, у которых переменная существует и содержит пустой массив.
+     * Посчитать контактов с пустым массивом
      */
     getByVariableCountArrayEmptyRaw(requestParameters: GetByVariableCountArrayEmptyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CountContactsByVariableResponseDto>>;
     /**
-     * , .
-     *
+     * Возвращает количество контактов, у которых переменная существует и содержит пустой массив.
+     * Посчитать контактов с пустым массивом
      */
     getByVariableCountArrayEmpty(requestParameters: GetByVariableCountArrayEmptyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CountContactsByVariableResponseDto>;
     /**
-     * .
-     * ,
+     * Возвращает количество контактов с длиной массива больше либо равной заданной.
+     * Посчитать контактов, чьи массивы не короче заданной длины
      */
     getByVariableCountArrayLengthAtLeastRaw(requestParameters: GetByVariableCountArrayLengthAtLeastRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CountContactsByVariableResponseDto>>;
     /**
-     * .
-     * ,
+     * Возвращает количество контактов с длиной массива больше либо равной заданной.
+     * Посчитать контактов, чьи массивы не короче заданной длины
      */
     getByVariableCountArrayLengthAtLeast(requestParameters: GetByVariableCountArrayLengthAtLeastRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CountContactsByVariableResponseDto>;
     /**
-     * .
-     * ,
+     * Возвращает количество контактов с длиной массива меньше либо равной заданной.
+     * Посчитать контактов, чьи массивы не длиннее заданного значения
      */
     getByVariableCountArrayLengthAtMostRaw(requestParameters: GetByVariableCountArrayLengthAtMostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CountContactsByVariableResponseDto>>;
     /**
-     * .
-     * ,
+     * Возвращает количество контактов с длиной массива меньше либо равной заданной.
+     * Посчитать контактов, чьи массивы не длиннее заданного значения
      */
     getByVariableCountArrayLengthAtMost(requestParameters: GetByVariableCountArrayLengthAtMostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CountContactsByVariableResponseDto>;
     /**
-     * .
-     *
+     * Сравнивает сохранённую длину массива с точным целым значением.
+     * Посчитать контактов с массивом заданной длины
      */
     getByVariableCountArrayLengthEqualsRaw(requestParameters: GetByVariableCountArrayLengthEqualsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CountContactsByVariableResponseDto>>;
     /**
-     * .
-     *
+     * Сравнивает сохранённую длину массива с точным целым значением.
+     * Посчитать контактов с массивом заданной длины
      */
     getByVariableCountArrayLengthEquals(requestParameters: GetByVariableCountArrayLengthEqualsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CountContactsByVariableResponseDto>;
     /**
-     * , .
-     *
+     * Возвращает количество контактов, у которых массив содержит хотя бы один элемент.
+     * Посчитать контактов с непустым массивом
      */
     getByVariableCountArrayNotEmptyRaw(requestParameters: GetByVariableCountArrayNotEmptyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CountContactsByVariableResponseDto>>;
     /**
-     * , .
-     *
+     * Возвращает количество контактов, у которых массив содержит хотя бы один элемент.
+     * Посчитать контактов с непустым массивом
      */
     getByVariableCountArrayNotEmpty(requestParameters: GetByVariableCountArrayNotEmptyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CountContactsByVariableResponseDto>;
     /**
-     * , .
-     *
+     * Возвращает только общее количество контактов, у которых логическая переменная точно равна переданному значению.
+     * Посчитать контактов по точному логическому значению переменной
      */
     getByVariableCountEqualsBooleanRaw(requestParameters: GetByVariableCountEqualsBooleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CountContactsByVariableResponseDto>>;
     /**
-     * , .
-     *
+     * Возвращает только общее количество контактов, у которых логическая переменная точно равна переданному значению.
+     * Посчитать контактов по точному логическому значению переменной
      */
     getByVariableCountEqualsBoolean(requestParameters: GetByVariableCountEqualsBooleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CountContactsByVariableResponseDto>;
     /**
-     * , null.
-     * , null
+     * Возвращает только общее количество контактов, у которых переменная существует и содержит явное значение null.
+     * Посчитать контактов, у которых значение переменной равно null
      */
     getByVariableCountEqualsNullRaw(requestParameters: GetByVariableCountEqualsNullRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CountContactsByVariableResponseDto>>;
     /**
-     * , null.
-     * , null
+     * Возвращает только общее количество контактов, у которых переменная существует и содержит явное значение null.
+     * Посчитать контактов, у которых значение переменной равно null
      */
     getByVariableCountEqualsNull(requestParameters: GetByVariableCountEqualsNullRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CountContactsByVariableResponseDto>;
     /**
-     * , .
-     *
+     * Возвращает только общее количество контактов, у которых числовая переменная точно равна переданному значению.
+     * Посчитать контактов по точному числовому значению переменной
      */
     getByVariableCountEqualsNumberRaw(requestParameters: GetByVariableCountEqualsNumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CountContactsByVariableResponseDto>>;
     /**
-     * , .
-     *
+     * Возвращает только общее количество контактов, у которых числовая переменная точно равна переданному значению.
+     * Посчитать контактов по точному числовому значению переменной
      */
     getByVariableCountEqualsNumber(requestParameters: GetByVariableCountEqualsNumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CountContactsByVariableResponseDto>;
     /**
-     * , .
-     *
+     * Возвращает только общее количество контактов, у которых строковая переменная точно равна переданному значению.
+     * Посчитать контактов по точному строковому значению переменной
      */
     getByVariableCountEqualsStringRaw(requestParameters: GetByVariableCountEqualsStringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CountContactsByVariableResponseDto>>;
     /**
-     * , .
-     *
+     * Возвращает только общее количество контактов, у которых строковая переменная точно равна переданному значению.
+     * Посчитать контактов по точному строковому значению переменной
      */
     getByVariableCountEqualsString(requestParameters: GetByVariableCountEqualsStringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CountContactsByVariableResponseDto>;
     /**
-     * . .
-     * ,
+     * Возвращает только общее количество контактов с заданной переменной. Подсчёт выполняется отдельно от загрузки страниц списка.
+     * Посчитать контактов, у которых существует переменная
      */
     getByVariableCountExistsRaw(requestParameters: GetByVariableCountExistsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CountContactsByVariableResponseDto>>;
     /**
-     * . .
-     * ,
+     * Возвращает только общее количество контактов с заданной переменной. Подсчёт выполняется отдельно от загрузки страниц списка.
+     * Посчитать контактов, у которых существует переменная
      */
     getByVariableCountExists(requestParameters: GetByVariableCountExistsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CountContactsByVariableResponseDto>;
     /**
-     * - .
-     *
+     * Возвращает страницу контактов с существующей переменной-массивом без элементов.
+     * Найти контактов с пустым массивом
      */
     getByVariableSearchArrayEmptyRaw(requestParameters: GetByVariableSearchArrayEmptyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SearchContactsByVariableResponseDto>>;
     /**
-     * - .
-     *
+     * Возвращает страницу контактов с существующей переменной-массивом без элементов.
+     * Найти контактов с пустым массивом
      */
     getByVariableSearchArrayEmpty(requestParameters: GetByVariableSearchArrayEmptyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SearchContactsByVariableResponseDto>;
     /**
-     * .
-     * ,
+     * Возвращает страницу контактов с длиной массива больше либо равной заданной.
+     * Найти контактов, чьи массивы не короче заданной длины
      */
     getByVariableSearchArrayLengthAtLeastRaw(requestParameters: GetByVariableSearchArrayLengthAtLeastRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SearchContactsByVariableResponseDto>>;
     /**
-     * .
-     * ,
+     * Возвращает страницу контактов с длиной массива больше либо равной заданной.
+     * Найти контактов, чьи массивы не короче заданной длины
      */
     getByVariableSearchArrayLengthAtLeast(requestParameters: GetByVariableSearchArrayLengthAtLeastRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SearchContactsByVariableResponseDto>;
     /**
-     * .
-     * ,
+     * Возвращает страницу контактов с длиной массива меньше либо равной заданной.
+     * Найти контактов, чьи массивы не длиннее заданного значения
      */
     getByVariableSearchArrayLengthAtMostRaw(requestParameters: GetByVariableSearchArrayLengthAtMostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SearchContactsByVariableResponseDto>>;
     /**
-     * .
-     * ,
+     * Возвращает страницу контактов с длиной массива меньше либо равной заданной.
+     * Найти контактов, чьи массивы не длиннее заданного значения
      */
     getByVariableSearchArrayLengthAtMost(requestParameters: GetByVariableSearchArrayLengthAtMostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SearchContactsByVariableResponseDto>;
     /**
-     * .
-     *
+     * Возвращает страницу контактов с точным количеством элементов массива.
+     * Найти контактов с массивом заданной длины
      */
     getByVariableSearchArrayLengthEqualsRaw(requestParameters: GetByVariableSearchArrayLengthEqualsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SearchContactsByVariableResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает страницу контактов с точным количеством элементов массива.
+     * Найти контактов с массивом заданной длины
      */
     getByVariableSearchArrayLengthEquals(requestParameters: GetByVariableSearchArrayLengthEqualsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SearchContactsByVariableResponseDto>;
     /**
-     * , .
-     *
+     * Возвращает страницу контактов, у которых массив содержит хотя бы один элемент.
+     * Найти контактов с непустым массивом
      */
     getByVariableSearchArrayNotEmptyRaw(requestParameters: GetByVariableSearchArrayNotEmptyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SearchContactsByVariableResponseDto>>;
     /**
-     * , .
-     *
+     * Возвращает страницу контактов, у которых массив содержит хотя бы один элемент.
+     * Найти контактов с непустым массивом
      */
     getByVariableSearchArrayNotEmpty(requestParameters: GetByVariableSearchArrayNotEmptyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SearchContactsByVariableResponseDto>;
     /**
-     * , .
-     *
+     * Возвращает историю документов согласий, принятых контактом в сегментах проекта.
+     * Принятые согласия контакта
      */
     getConsentAcceptancesRaw(requestParameters: GetConsentAcceptancesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SegmentContactConsentAcceptancesResponseDto>>;
     /**
-     * , .
-     *
+     * Возвращает историю документов согласий, принятых контактом в сегментах проекта.
+     * Принятые согласия контакта
      */
     getConsentAcceptances(requestParameters: GetConsentAcceptancesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SegmentContactConsentAcceptancesResponseDto>;
     /**
-     * ID . . , API HTTP 503.
-     *
+     * В проекте связи одной платформы с одинаковым внешним ID пользователя объединяются в один контакт. Возвращаются только доступные каналы. Если контакты проекта временно недоступны, API возвращает HTTP 503.
+     * Получить контакты проекта
      */
     getContactsRaw(requestParameters: GetContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactsPageDto>>;
     /**
-     * ID . . , API HTTP 503.
-     *
+     * В проекте связи одной платформы с одинаковым внешним ID пользователя объединяются в один контакт. Возвращаются только доступные каналы. Если контакты проекта временно недоступны, API возвращает HTTP 503.
+     * Получить контакты проекта
      */
     getContacts(requestParameters: GetContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactsPageDto>;
     /**
-     * 1000 CSV, TSV TXT . process_id . chunk=0 offset=0, next_chunk next_offset chunk offset done=true.
-     *
+     * Возвращает до 1000 ошибок проверки CSV, TSV или TXT и конфликтов записи за страницу. Укажите process_id проверки или импорта. Начните с chunk=0 и offset=0, затем передавайте next_chunk и next_offset в chunk и offset до done=true.
+     * Получить отчёт об ошибках импорта контактов из файла
      */
     getContactsImportFileErrorsRaw(requestParameters: GetContactsImportFileErrorsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactFileErrorsPageDto>>;
     /**
-     * 1000 CSV, TSV TXT . process_id . chunk=0 offset=0, next_chunk next_offset chunk offset done=true.
-     *
+     * Возвращает до 1000 ошибок проверки CSV, TSV или TXT и конфликтов записи за страницу. Укажите process_id проверки или импорта. Начните с chunk=0 и offset=0, затем передавайте next_chunk и next_offset в chunk и offset до done=true.
+     * Получить отчёт об ошибках импорта контактов из файла
      */
     getContactsImportFileErrors(requestParameters: GetContactsImportFileErrorsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactFileErrorsPageDto>;
     /**
-     * process_id CSV, TSV TXT. processed_rows , , total_rows . (phase=ready), preview , preview.fingerprint .
-     *
+     * По process_id показывает состояние проверки загруженного CSV, TSV или TXT. В processed_rows видно, сколько строк уже проверено, в total_rows — сколько прочитано. Когда предпросмотр готов (phase=ready), в preview доступны итоги, а в preview.fingerprint — контрольная сумма для запуска импорта.
+     * Показать прогресс проверки строк файла и предпросмотр импорта
      */
     getContactsImportFileStatusRaw(requestParameters: GetContactsImportFileStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactFilePreviewStateDto>>;
     /**
-     * process_id CSV, TSV TXT. processed_rows , , total_rows . (phase=ready), preview , preview.fingerprint .
-     *
+     * По process_id показывает состояние проверки загруженного CSV, TSV или TXT. В processed_rows видно, сколько строк уже проверено, в total_rows — сколько прочитано. Когда предпросмотр готов (phase=ready), в preview доступны итоги, а в preview.fingerprint — контрольная сумма для запуска импорта.
+     * Показать прогресс проверки строк файла и предпросмотр импорта
      */
     getContactsImportFileStatus(requestParameters: GetContactsImportFileStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactFilePreviewStateDto>;
     /**
-     * . 20 .
-     *
+     * Ответы на момент отправки по доступным каналам проекта. До 20 заявок на страницу.
+     * Заявки контакта с лендингов
      */
     getLandingFormsRaw(requestParameters: GetLandingFormsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingFormHistoryDto>>;
     /**
-     * . 20 .
-     *
+     * Ответы на момент отправки по доступным каналам проекта. До 20 заявок на страницу.
+     * Заявки контакта с лендингов
      */
     getLandingForms(requestParameters: GetLandingFormsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingFormHistoryDto>;
     /**
-     * parent_id utm_source, parent_id . q . , , .
-     * UTM-
+     * Без parent_id возвращает utm_source, с parent_id — следующий уровень выбранной ветки. Поиск q возвращает полные подходящие пути. Результат учитывает каналы, сегменты, состояние членства и права пользователя.
+     * Получить доступные UTM-метки контактов
      */
     getSubscriptionUtmTreeRaw(requestParameters: GetSubscriptionUtmTreeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactSubscriptionUtmTreeResponseDto>>;
     /**
-     * parent_id utm_source, parent_id . q . , , .
-     * UTM-
+     * Без parent_id возвращает utm_source, с parent_id — следующий уровень выбранной ветки. Поиск q возвращает полные подходящие пути. Результат учитывает каналы, сегменты, состояние членства и права пользователя.
+     * Получить доступные UTM-метки контактов
      */
     getSubscriptionUtmTree(requestParameters: GetSubscriptionUtmTreeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactSubscriptionUtmTreeResponseDto>;
     /**
-     * ID contact_id. UUID channel_id. channel_id , . dialog_id .
-     *
+     * Укажите ID контакта в contact_id. Для отправки через конкретный канал укажите его полный UUID отдельно в channel_id. Без channel_id система выберет доступный личный диалог с учётом входящих сообщений, подписки и прав на отправку. В ответе вернётся dialog_id выбранной переписки.
+     * Отправить сообщение контакту
      */
     messagesRaw(requestParameters: MessagesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactMessageResultDto>>;
     /**
-     * ID contact_id. UUID channel_id. channel_id , . dialog_id .
-     *
+     * Укажите ID контакта в contact_id. Для отправки через конкретный канал укажите его полный UUID отдельно в channel_id. Без channel_id система выберет доступный личный диалог с учётом входящих сообщений, подписки и прав на отправку. В ответе вернётся dialog_id выбранной переписки.
+     * Отправить сообщение контакту
      */
     messages(requestParameters: MessagesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactMessageResultDto>;
     /**
-     * prepare_id. .
-     *
+     * Требуется личное подтверждение и prepare_id. Повтор возвращает исходный процесс.
+     * Подтвердить подготовленное действие в кабинете
      */
     refreshRaw(requestParameters: RefreshRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>>;
     /**
-     * prepare_id. .
-     *
+     * Требуется личное подтверждение и prepare_id. Повтор возвращает исходный процесс.
+     * Подтвердить подготовленное действие в кабинете
      */
     refresh(requestParameters: RefreshRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto>;
     /**
-     * . 50 contact_ids selection_ref . channel_ids. total include_total.
-     *
+     * Ищет контакты по фильтрам и доступным каналам. Для точного выбора передайте до 50 contact_ids или selection_ref временной выборки. Для выбора канала задайте channel_ids. Точный total вычисляется по include_total.
+     * Поиск контактов
      */
     searchRaw(requestParameters: SearchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactSearchPageDto>>;
     /**
-     * . 50 contact_ids selection_ref . channel_ids. total include_total.
-     *
+     * Ищет контакты по фильтрам и доступным каналам. Для точного выбора передайте до 50 contact_ids или selection_ref временной выборки. Для выбора канала задайте channel_ids. Точный total вычисляется по include_total.
+     * Поиск контактов
      */
     search(requestParameters: SearchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactSearchPageDto>;
     /**
-     * , . .
-     *
+     * Возвращает отдельную выборку контактов по автоматизации, шагу и статусу. Общие фильтры контактов к ней не применяются.
+     * Найти контактов по состоянию автоматизации
      */
     searchByAutomationRaw(requestParameters: SearchByAutomationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SearchContactsByAutomationResponseDto>>;
     /**
-     * , . .
-     *
+     * Возвращает отдельную выборку контактов по автоматизации, шагу и статусу. Общие фильтры контактов к ней не применяются.
+     * Найти контактов по состоянию автоматизации
      */
     searchByAutomation(requestParameters: SearchByAutomationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SearchContactsByAutomationResponseDto>;
     /**
-     * , , . run_id . , contact_id result, delivered read.
-     *
+     * Показывает, кому доставили сообщение рассылки, кто его прочитал и у кого отправка завершилась ошибкой. По run_id возвращает страницу получателей запуска и итоги по каналам. Можно выбрать каналы, проверить одного контакта по contact_id или отобрать получателей по result, например delivered или read.
+     * Показать результаты отправки по получателям запуска рассылки
      */
     searchByDeliveryRaw(requestParameters: SearchByDeliveryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SearchContactsByDeliveryResponseDto>>;
     /**
-     * , , . run_id . , contact_id result, delivered read.
-     *
+     * Показывает, кому доставили сообщение рассылки, кто его прочитал и у кого отправка завершилась ошибкой. По run_id возвращает страницу получателей запуска и итоги по каналам. Можно выбрать каналы, проверить одного контакта по contact_id или отобрать получателей по result, например delivered или read.
+     * Показать результаты отправки по получателям запуска рассылки
      */
     searchByDelivery(requestParameters: SearchByDeliveryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SearchContactsByDeliveryResponseDto>;
     /**
-     * prepare_id. .
-     *
+     * Требуется личное подтверждение и prepare_id. Повтор возвращает исходный процесс.
+     * Подтвердить подготовленное действие в кабинете
      */
     segmentOperationRaw(requestParameters: SegmentOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>>;
     /**
-     * prepare_id. .
-     *
+     * Требуется личное подтверждение и prepare_id. Повтор возвращает исходный процесс.
+     * Подтвердить подготовленное действие в кабинете
      */
     segmentOperation(requestParameters: SegmentOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto>;
     /**
-     * . . . . .
-     *
+     * Добавляет контакт в сегмент сразу для всех его каналов. Достаточно права управления контактами в одном действующем канале контакта. Вступление может запустить автоматизацию. Без указания канала или диалога агент не назначается и ответ на подписку не отправляется. Сегмент должен быть из того же проекта и допускать ручное изменение состава.
+     * Добавить доступного контакта в сегмент
      */
     segmentsRaw(requestParameters: SegmentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactResponseDto>>;
     /**
-     * . . . . .
-     *
+     * Добавляет контакт в сегмент сразу для всех его каналов. Достаточно права управления контактами в одном действующем канале контакта. Вступление может запустить автоматизацию. Без указания канала или диалога агент не назначается и ответ на подписку не отправляется. Сегмент должен быть из того же проекта и допускать ручное изменение состава.
+     * Добавить доступного контакта в сегмент
      */
     segments(requestParameters: SegmentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactResponseDto>;
     /**
-     * , , 50 ID. total selection_ref 24 . . filters.selection_ref, selection_ref senler.openContacts.
-     * ID
+     * Для точного списка, который нельзя выразить обычными фильтрами, в том числе для более чем 50 ID. Возвращает total и selection_ref на 24 часа. При просмотре заново проверяются права на каналы. Для поиска передайте filters.selection_ref, для открытия списка в кабинете — selection_ref в senler.openContacts.
+     * Создать временную выборку контактов по ID
      */
     selectionsRaw(requestParameters: SelectionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactSelectionDto>>;
     /**
-     * , , 50 ID. total selection_ref 24 . . filters.selection_ref, selection_ref senler.openContacts.
-     * ID
+     * Для точного списка, который нельзя выразить обычными фильтрами, в том числе для более чем 50 ID. Возвращает total и selection_ref на 24 часа. При просмотре заново проверяются права на каналы. Для поиска передайте filters.selection_ref, для открытия списка в кабинете — selection_ref в senler.openContacts.
+     * Создать временную выборку контактов по ID
      */
     selections(requestParameters: SelectionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactSelectionDto>;
     /**
-     * id . , POST /api/contacts/{contact_id}/actions/{action}.
-     *
+     * В поле id возвращается идентификатор процесса. Чтобы применить действие напрямую, используйте POST /api/contacts/{contact_id}/actions/{action}.
+     * Создать процесс для действия приложения над одним контактом
      */
     singleOperationRaw(requestParameters: SingleOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>>;
     /**
-     * id . , POST /api/contacts/{contact_id}/actions/{action}.
-     *
+     * В поле id возвращается идентификатор процесса. Чтобы применить действие напрямую, используйте POST /api/contacts/{contact_id}/actions/{action}.
+     * Создать процесс для действия приложения над одним контактом
      */
     singleOperation(requestParameters: SingleOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto>;
     /**
-     * .
-     *
+     * Читает результат ранее запущенного действия без повторного выполнения.
+     * Получить результат действия приложения для одного контакта
      */
     singleOperationResultRaw(requestParameters: SingleOperationResultRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SingleContactOperationResultDto>>;
     /**
-     * .
-     *
+     * Читает результат ранее запущенного действия без повторного выполнения.
+     * Получить результат действия приложения для одного контакта
      */
     singleOperationResult(requestParameters: SingleOperationResultRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SingleContactOperationResultDto>;
     /**
-     * . . .
-     *
+     * Укажите проект и контакт. Одним запросом меняйте одно поле. Для изменения достаточно права управления контактами хотя бы в одном из каналов контакта.
+     * Изменить общее поле контакта
      */
     updateProfileRaw(requestParameters: UpdateProfileRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<EditedContactDto>>;
     /**
-     * . . .
-     *
+     * Укажите проект и контакт. Одним запросом меняйте одно поле. Для изменения достаточно права управления контактами хотя бы в одном из каналов контакта.
+     * Изменить общее поле контакта
      */
     updateProfile(requestParameters: UpdateProfileRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<EditedContactDto>;
     /**
-     * , (VK), .  ** :** VK  **:** - ( ) - 403 Forbidden - (is_new: false) - , (is_new: false)
-     *
+     * Проверяет, разрешил ли пользователь сообщения от сообщества (VK), и добавляет контакта в канал.  **Поддерживаемые платформы:** VK  **Поведение:** - Если пользователь разрешил сообщения → создаёт контакта (или обновляет существующего) и возвращает данные - Если пользователь НЕ разрешил → 403 Forbidden - Если контакт уже существует и подписан → возвращает существующего (is_new: false) - Если контакт существует, но отписан → обновляет статус подписки и возвращает (is_new: false)
+     * Проверить подписку и добавить контакта
      */
     verifySubscriptionRaw(requestParameters: VerifySubscriptionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<VerifySubscriptionAndAddResponseDto>>;
     /**
-     * , (VK), .  ** :** VK  **:** - ( ) - 403 Forbidden - (is_new: false) - , (is_new: false)
-     *
+     * Проверяет, разрешил ли пользователь сообщения от сообщества (VK), и добавляет контакта в канал.  **Поддерживаемые платформы:** VK  **Поведение:** - Если пользователь разрешил сообщения → создаёт контакта (или обновляет существующего) и возвращает данные - Если пользователь НЕ разрешил → 403 Forbidden - Если контакт уже существует и подписан → возвращает существующего (is_new: false) - Если контакт существует, но отписан → обновляет статус подписки и возвращает (is_new: false)
+     * Проверить подписку и добавить контакта
      */
     verifySubscription(requestParameters: VerifySubscriptionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<VerifySubscriptionAndAddResponseDto>;
 }

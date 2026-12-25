@@ -3,7 +3,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -54,8 +54,8 @@ const index_1 = require("../models/index");
  */
 class LandingsPublicApi extends runtime.BaseAPI {
     /**
-     * , .
-     *
+     * Возвращает активную публикацию, блоки и публичные цели действий для рендеринга.
+     * Получить опубликованный лендинг и действия его блоков
      */
     async getLandingsRaw(requestParameters, initOverrides) {
         if (requestParameters['landingPublicId'] == null) {
@@ -75,16 +75,16 @@ class LandingsPublicApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingPublicResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * , .
-     *
+     * Возвращает активную публикацию, блоки и публичные цели действий для рендеринга.
+     * Получить опубликованный лендинг и действия его блоков
      */
     async getLandings(requestParameters, initOverrides) {
         const response = await this.getLandingsRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * HTTPS-. 200 TXT- DNS-.
-     *
+     * Проверка разрешения на выпуск сертификата домена для входящего HTTPS-трафика. Возвращает 200 только для подключённого домена с действующим TXT-подтверждением и DNS-маршрутизацией.
+     * Разрешение выпуска сертификата домена
      */
     async getLandingsDomainsCertificateRaw(requestParameters, initOverrides) {
         if (requestParameters['domain'] == null) {
@@ -107,16 +107,16 @@ class LandingsPublicApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingDomainMutationResultDtoFromJSON)(jsonValue));
     }
     /**
-     * HTTPS-. 200 TXT- DNS-.
-     *
+     * Проверка разрешения на выпуск сертификата домена для входящего HTTPS-трафика. Возвращает 200 только для подключённого домена с действующим TXT-подтверждением и DNS-маршрутизацией.
+     * Разрешение выпуска сертификата домена
      */
     async getLandingsDomainsCertificate(requestParameters, initOverrides) {
         const response = await this.getLandingsDomainsCertificateRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * .
-     *
+     * Разрешает путь только на подтверждённом домене и только для опубликованного включённого лендинга его проекта.
+     * Открыть короткий адрес
      */
     async getLandingsDomainsResolveRaw(requestParameters, initOverrides) {
         if (requestParameters['hostname'] == null) {
@@ -145,16 +145,16 @@ class LandingsPublicApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingDomainResolutionDtoFromJSON)(jsonValue));
     }
     /**
-     * .
-     *
+     * Разрешает путь только на подтверждённом домене и только для опубликованного включённого лендинга его проекта.
+     * Открыть короткий адрес
      */
     async getLandingsDomainsResolve(requestParameters, initOverrides) {
         const response = await this.getLandingsDomainsResolveRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * .
-     *
+     * Принимает подписанный токен или короткий серверный контекст и возвращает действие только для текущей активной публикации.
+     * Разрешить контекст запуска лендинга
      */
     async getLandingsLaunchRaw(requestParameters, initOverrides) {
         if (requestParameters['token'] == null) {
@@ -174,16 +174,16 @@ class LandingsPublicApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingLaunchContextResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * .
-     *
+     * Принимает подписанный токен или короткий серверный контекст и возвращает действие только для текущей активной публикации.
+     * Разрешить контекст запуска лендинга
      */
     async getLandingsLaunch(requestParameters, initOverrides) {
         const response = await this.getLandingsLaunchRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * ID .
-     * SDK
+     * Возвращает публичный ID только активного опубликованного лендинга того же проекта.
+     * Разрешить переход SDK на лендинг проекта
      */
     async getLandingsSdkLandingRaw(requestParameters, initOverrides) {
         if (requestParameters['landingPublicId'] == null) {
@@ -206,16 +206,16 @@ class LandingsPublicApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingSdkNavigationResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * ID .
-     * SDK
+     * Возвращает публичный ID только активного опубликованного лендинга того же проекта.
+     * Разрешить переход SDK на лендинг проекта
      */
     async getLandingsSdkLanding(requestParameters, initOverrides) {
         const response = await this.getLandingsSdkLandingRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * channel_public_id . channel_public_id .
-     *
+     * Без channel_public_id возвращает содержимое публичной страницы проекта. С channel_public_id применяет настройку указанного канала.
+     * Содержимое публичной страницы проекта или каталога канала
      */
     async getProjectsLandingsRaw(requestParameters, initOverrides) {
         if (requestParameters['projectPublicId'] == null) {
@@ -238,16 +238,16 @@ class LandingsPublicApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingPublicCatalogResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * channel_public_id . channel_public_id .
-     *
+     * Без channel_public_id возвращает содержимое публичной страницы проекта. С channel_public_id применяет настройку указанного канала.
+     * Содержимое публичной страницы проекта или каталога канала
      */
     async getProjectsLandings(requestParameters, initOverrides) {
         const response = await this.getProjectsLandingsRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * - .
-     *
+     * Возвращает только включённые идентификаторы аналитики для публичных веб-лендингов и каталога проекта.
+     * Активные счётчики публичных лендингов
      */
     async getProjectsLandingsAnalyticsRaw(requestParameters, initOverrides) {
         if (requestParameters['projectPublicId'] == null) {
@@ -267,16 +267,16 @@ class LandingsPublicApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingPublicAnalyticsDtoFromJSON)(jsonValue));
     }
     /**
-     * - .
-     *
+     * Возвращает только включённые идентификаторы аналитики для публичных веб-лендингов и каталога проекта.
+     * Активные счётчики публичных лендингов
      */
     async getProjectsLandingsAnalytics(requestParameters, initOverrides) {
         const response = await this.getProjectsLandingsAnalyticsRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * , . 60 .
-     * iframe-
+     * Проверяет активное подключение, опубликованный блок и его настройки. Подтверждение действует 60 секунд и предназначено только серверу указанного плагина.
+     * Выдать подтверждение посетителя для iframe-блока плагина
      */
     async landingsAppsAuthorizeRaw(requestParameters, initOverrides) {
         if (requestParameters['landingPublicId'] == null) {
@@ -304,16 +304,16 @@ class LandingsPublicApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingAppAuthorizationDtoFromJSON)(jsonValue));
     }
     /**
-     * , . 60 .
-     * iframe-
+     * Проверяет активное подключение, опубликованный блок и его настройки. Подтверждение действует 60 секунд и предназначено только серверу указанного плагина.
+     * Выдать подтверждение посетителя для iframe-блока плагина
      */
     async landingsAppsAuthorize(requestParameters, initOverrides) {
         const response = await this.landingsAppsAuthorizeRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * . operation_id. Idempotency-Key; 15 .
-     * visitor-
+     * Настройки и проверенная личность восстанавливаются из серверного контекста. Повтор операции использует прежний operation_id. Приложение обязано дедуплицировать запросы по Idempotency-Key; ожидание ограничено 15 секундами.
+     * Выполнить visitor-действие опубликованной кнопки
      */
     async landingsAppsExecuteRaw(requestParameters, initOverrides) {
         if (requestParameters['landingPublicId'] == null) {
@@ -341,16 +341,16 @@ class LandingsPublicApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingAppResultDtoFromJSON)(jsonValue));
     }
     /**
-     * . operation_id. Idempotency-Key; 15 .
-     * visitor-
+     * Настройки и проверенная личность восстанавливаются из серверного контекста. Повтор операции использует прежний operation_id. Приложение обязано дедуплицировать запросы по Idempotency-Key; ожидание ограничено 15 секундами.
+     * Выполнить visitor-действие опубликованной кнопки
      */
     async landingsAppsExecute(requestParameters, initOverrides) {
         const response = await this.landingsAppsExecuteRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * , . .
-     * iframe
+     * Проверяет публикацию, выбор варианта и активное подключение. Не выполняет действие плагина и не создаёт сессию кабинета.
+     * Получить iframe плагина для выбранного опубликованного блока
      */
     async landingsAppsFrameRaw(requestParameters, initOverrides) {
         if (requestParameters['landingPublicId'] == null) {
@@ -378,16 +378,16 @@ class LandingsPublicApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingAppFrameDtoFromJSON)(jsonValue));
     }
     /**
-     * , . .
-     * iframe
+     * Проверяет публикацию, выбор варианта и активное подключение. Не выполняет действие плагина и не создаёт сессию кабинета.
+     * Получить iframe плагина для выбранного опубликованного блока
      */
     async landingsAppsFrame(requestParameters, initOverrides) {
         const response = await this.landingsAppsFrameRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * , .
-     *
+     * Обновляет доступ к странице, которую посетитель получил при исходном переходе.
+     * Возобновить доступ исходного посещения без повторного выбора страницы
      */
     async landingsContextRenewRaw(requestParameters, initOverrides) {
         if (requestParameters['landingPublicId'] == null) {
@@ -412,16 +412,16 @@ class LandingsPublicApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingRuntimeTokensDtoFromJSON)(jsonValue));
     }
     /**
-     * , .
-     *
+     * Обновляет доступ к странице, которую посетитель получил при исходном переходе.
+     * Возобновить доступ исходного посещения без повторного выбора страницы
      */
     async landingsContextRenew(requestParameters, initOverrides) {
         const response = await this.landingsContextRenewRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * -. operation_id.
-     *
+     * Принимает ответы по показанному блоку от подтверждённого посетителя мини-приложения. Для повторной отправки того же запроса сохраните operation_id.
+     * Отправить заявку с лендинга
      */
     async landingsFormsRaw(requestParameters, initOverrides) {
         if (requestParameters['landingPublicId'] == null) {
@@ -449,16 +449,16 @@ class LandingsPublicApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingFormReceiptDtoFromJSON)(jsonValue));
     }
     /**
-     * -. operation_id.
-     *
+     * Принимает ответы по показанному блоку от подтверждённого посетителя мини-приложения. Для повторной отправки того же запроса сохраните operation_id.
+     * Отправить заявку с лендинга
      */
     async landingsForms(requestParameters, initOverrides) {
         const response = await this.landingsFormsRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * UTM , start ID.
-     * Telegram- MAX-
+     * Сохраняет контекст действия и UTM на сервере, а в start передаёт только короткий непрозрачный ID.
+     * Получить прямую ссылку подписки через Telegram- или MAX-бота
      */
     async landingsLaunchBotSubscriptionLinkRaw(requestParameters, initOverrides) {
         if (requestParameters['token'] == null) {
@@ -489,16 +489,16 @@ class LandingsPublicApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingBotSubscriptionLinkResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * UTM , start ID.
-     * Telegram- MAX-
+     * Сохраняет контекст действия и UTM на сервере, а в start передаёт только короткий непрозрачный ID.
+     * Получить прямую ссылку подписки через Telegram- или MAX-бота
      */
     async landingsLaunchBotSubscriptionLink(requestParameters, initOverrides) {
         const response = await this.landingsLaunchBotSubscriptionLinkRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * . Telegram MAX , VK UTM.
-     * UTM-
+     * Разрешает сохранённую метку на сервере. Для Telegram и MAX возвращает короткий контекст, для VK — обычные UTM.
+     * Создать запуск приложения с проверенной UTM-атрибуцией
      */
     async landingsLaunchMiniAppLaunchRaw(requestParameters, initOverrides) {
         if (requestParameters['token'] == null) {
@@ -529,16 +529,16 @@ class LandingsPublicApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingMiniAppLaunchResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * . Telegram MAX , VK UTM.
-     * UTM-
+     * Разрешает сохранённую метку на сервере. Для Telegram и MAX возвращает короткий контекст, для VK — обычные UTM.
+     * Создать запуск приложения с проверенной UTM-атрибуцией
      */
     async landingsLaunchMiniAppLaunch(requestParameters, initOverrides) {
         const response = await this.landingsLaunchMiniAppLaunchRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * .
-     *
+     * Целевой сегмент и действие определяются только по подписанному токену текущей публикации.
+     * Подписаться через действие лендинга
      */
     async landingsLaunchSubscribeRaw(requestParameters, initOverrides) {
         if (requestParameters['token'] == null) {
@@ -569,16 +569,16 @@ class LandingsPublicApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingSubscriptionResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * .
-     *
+     * Целевой сегмент и действие определяются только по подписанному токену текущей публикации.
+     * Подписаться через действие лендинга
      */
     async landingsLaunchSubscribe(requestParameters, initOverrides) {
         const response = await this.landingsLaunchSubscribeRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * .
-     *
+     * Проверяет платформенную подпись и возвращает членство контакта в сегменте действия.
+     * Получить текущее состояние подписки проверенного контакта
      */
     async landingsLaunchSubscriptionStatusRaw(requestParameters, initOverrides) {
         if (requestParameters['token'] == null) {
@@ -603,16 +603,16 @@ class LandingsPublicApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingSubscriptionStatusResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * .
-     *
+     * Проверяет платформенную подпись и возвращает членство контакта в сегменте действия.
+     * Получить текущее состояние подписки проверенного контакта
      */
     async landingsLaunchSubscriptionStatus(requestParameters, initOverrides) {
         const response = await this.landingsLaunchSubscriptionStatusRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * .
-     *
+     * Целевой сегмент и действие определяются только по подписанному токену текущей публикации.
+     * Отписаться через действие лендинга
      */
     async landingsLaunchUnsubscribeRaw(requestParameters, initOverrides) {
         if (requestParameters['token'] == null) {
@@ -637,16 +637,16 @@ class LandingsPublicApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingSubscriptionResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * .
-     *
+     * Целевой сегмент и действие определяются только по подписанному токену текущей публикации.
+     * Отписаться через действие лендинга
      */
     async landingsLaunchUnsubscribe(requestParameters, initOverrides) {
         const response = await this.landingsLaunchUnsubscribeRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * .
-     *
+     * Разрешает переменные контакта только через подписанный токен текущей публикации и проверенный контекст приложения.
+     * Получить переменные текущего запуска лендинга
      */
     async landingsLaunchVariablesRaw(requestParameters, initOverrides) {
         if (requestParameters['token'] == null) {
@@ -671,16 +671,16 @@ class LandingsPublicApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingVariablesDtoFromJSON)(jsonValue));
     }
     /**
-     * .
-     *
+     * Разрешает переменные контакта только через подписанный токен текущей публикации и проверенный контекст приложения.
+     * Получить переменные текущего запуска лендинга
      */
     async landingsLaunchVariables(requestParameters, initOverrides) {
         const response = await this.landingsLaunchVariablesRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * VK . ref ref_source; .
-     * VK
+     * Проверяет подпись VK и данные формы. Возвращает ссылку с ref сегмента и коротким ref_source; подписка завершается после личного сообщения этого пользователя.
+     * Подготовить подписку через сообщение сообществу VK
      */
     async landingsLaunchVkMessageSubscriptionLinkRaw(requestParameters, initOverrides) {
         if (requestParameters['token'] == null) {
@@ -711,16 +711,16 @@ class LandingsPublicApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingBotSubscriptionLinkResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * VK . ref ref_source; .
-     * VK
+     * Проверяет подпись VK и данные формы. Возвращает ссылку с ref сегмента и коротким ref_source; подписка завершается после личного сообщения этого пользователя.
+     * Подготовить подписку через сообщение сообществу VK
      */
     async landingsLaunchVkMessageSubscriptionLink(requestParameters, initOverrides) {
         const response = await this.landingsLaunchVkMessageSubscriptionLinkRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * VK, Telegram MAX , . . ; - 3 .
-     *
+     * Проверяет подписи VK, Telegram или MAX и выбирает страницу, затем блоки. Конфигурация правил остаётся на сервере. Результат закрепляется за посещением; общий бюджет ИИ-условий — 3 секунды.
+     * Выбрать страницу и содержимое блоков для посещения
      */
     async landingsResolveRaw(requestParameters, initOverrides) {
         if (requestParameters['landingPublicId'] == null) {
@@ -745,16 +745,16 @@ class LandingsPublicApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingResolvedResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * VK, Telegram MAX , . . ; - 3 .
-     *
+     * Проверяет подписи VK, Telegram или MAX и выбирает страницу, затем блоки. Конфигурация правил остаётся на сервере. Результат закрепляется за посещением; общий бюджет ИИ-условий — 3 секунды.
+     * Выбрать страницу и содержимое блоков для посещения
      */
     async landingsResolve(requestParameters, initOverrides) {
         const response = await this.landingsResolveRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * . ; . .
-     * SDK ID
+     * Проверяет разрешённые группы и поля опубликованного лендинга. Данные формы сохраняются на сервере на один час; подписанный контекст переносит их при переходе в приложение платформы. Запрос не подписывает контакта до проверки его личности и согласий.
+     * Подготовить публичную подписку SDK по ID сегмента
      */
     async landingsSdkSubscriptionRaw(requestParameters, initOverrides) {
         if (requestParameters['landingPublicId'] == null) {
@@ -779,16 +779,16 @@ class LandingsPublicApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingSdkSubscriptionResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * . ; . .
-     * SDK ID
+     * Проверяет разрешённые группы и поля опубликованного лендинга. Данные формы сохраняются на сервере на один час; подписанный контекст переносит их при переходе в приложение платформы. Запрос не подписывает контакта до проверки его личности и согласий.
+     * Подготовить публичную подписку SDK по ID сегмента
      */
     async landingsSdkSubscription(requestParameters, initOverrides) {
         const response = await this.landingsSdkSubscriptionRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * . ; .
-     *
+     * Принимает событие с непрозрачным токеном выбранной публикации. Привязки экспериментов восстанавливаются на сервере; повторная доставка не увеличивает число уникальных участников и конверсий.
+     * Учесть появление тестируемого содержимого на экране или клик по кнопке
      */
     async landingsVariantEventsRaw(requestParameters, initOverrides) {
         if (requestParameters['landingPublicId'] == null) {
@@ -813,8 +813,8 @@ class LandingsPublicApi extends runtime.BaseAPI {
         return new runtime.VoidApiResponse(response);
     }
     /**
-     * . ; .
-     *
+     * Принимает событие с непрозрачным токеном выбранной публикации. Привязки экспериментов восстанавливаются на сервере; повторная доставка не увеличивает число уникальных участников и конверсий.
+     * Учесть появление тестируемого содержимого на экране или клик по кнопке
      */
     async landingsVariantEvents(requestParameters, initOverrides) {
         await this.landingsVariantEventsRaw(requestParameters, initOverrides);

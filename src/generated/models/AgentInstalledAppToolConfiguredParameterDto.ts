@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,37 +22,37 @@ import {
 } from './AgentInstalledAppToolConfiguredParameterDtoAllowedValuesInner';
 
 /**
- * AgentInstalledAppToolConfiguredParameterDto.
+ * Поле AgentInstalledAppToolConfiguredParameterDto.
  * @export
  * @interface AgentInstalledAppToolConfiguredParameterDto
  */
 export interface AgentInstalledAppToolConfiguredParameterDto {
     /**
-     * ,
+     * Имя параметра, объявленного разработчиком инструмента
      * @type {string}
      * @memberof AgentInstalledAppToolConfiguredParameterDto
      */
     name: string;
     /**
-     * : string, number, boolean.
+     * Допустимые значения: string, number, boolean.
      * @type {string}
      * @memberof AgentInstalledAppToolConfiguredParameterDto
      */
     type: AgentInstalledAppToolConfiguredParameterDtoTypeEnum;
     /**
-     *
+     * Описание параметра для агента
      * @type {string}
      * @memberof AgentInstalledAppToolConfiguredParameterDto
      */
     description?: string;
     /**
-     *
+     * Обязателен ли параметр при вызове экземпляра
      * @type {boolean}
      * @memberof AgentInstalledAppToolConfiguredParameterDto
      */
     required: boolean;
     /**
-     * . .
+     * Разрешённые значения. Пустой массив не ограничивает значения перечислением.
      * @type {Array<AgentInstalledAppToolConfiguredParameterDtoAllowedValuesInner>}
      * @memberof AgentInstalledAppToolConfiguredParameterDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,25 +12,25 @@
 import type { StatisticsNullableMetricDeltaDto } from './StatisticsNullableMetricDeltaDto';
 import type { StatisticsAiResponseCostComponentDto } from './StatisticsAiResponseCostComponentDto';
 /**
- * StatisticsAiResponseTextOutputBreakdownDto.
+ * Поле StatisticsAiResponseTextOutputBreakdownDto.
  * @export
  * @interface StatisticsAiResponseTextOutputBreakdownDto
  */
 export interface StatisticsAiResponseTextOutputBreakdownDto {
     /**
-     *
+     * Стоимость генерации выходных токенов
      * @type {StatisticsAiResponseCostComponentDto}
      * @memberof StatisticsAiResponseTextOutputBreakdownDto
      */
     cost: StatisticsAiResponseCostComponentDto;
     /**
-     * , reasoning_tokens
+     * Выходные токены текстовой модели, включая reasoning_tokens
      * @type {StatisticsNullableMetricDeltaDto}
      * @memberof StatisticsAiResponseTextOutputBreakdownDto
      */
     tokens: StatisticsNullableMetricDeltaDto;
     /**
-     * tokens. , tokens
+     * Токены рассуждения внутри tokens. Это включённый объём, который нельзя складывать с tokens повторно
      * @type {StatisticsNullableMetricDeltaDto}
      * @memberof StatisticsAiResponseTextOutputBreakdownDto
      */

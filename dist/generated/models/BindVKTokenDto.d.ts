@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,31 +11,31 @@
  */
 import type { VkBindGroupInfoDto } from './VkBindGroupInfoDto';
 /**
- * BindVKTokenDto.
+ * Поле BindVKTokenDto.
  * @export
  * @interface BindVKTokenDto
  */
 export interface BindVKTokenDto {
     /**
-     * ID
+     * ID группы ВКонтакте
      * @type {number}
      * @memberof BindVKTokenDto
      */
     vkGroupId: number;
     /**
-     * VK
+     * Токен доступа VK
      * @type {string}
      * @memberof BindVKTokenDto
      */
     accessToken: string;
     /**
-     * Screen name ( ) VK
+     * Screen name (короткий адрес) VK группы
      * @type {string}
      * @memberof BindVKTokenDto
      */
     screenName?: string;
     /**
-     * ()
+     * Информация о группе (опционально)
      * @type {VkBindGroupInfoDto}
      * @memberof BindVKTokenDto
      */

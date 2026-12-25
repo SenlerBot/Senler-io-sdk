@@ -3,7 +3,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -54,8 +54,8 @@ const index_1 = require("../models/index");
  */
 class AppCatalogApi extends runtime.BaseAPI {
     /**
-     * .
-     *
+     * Возвращает данные опубликованного приложения из каталога.
+     * Получить приложение каталога
      */
     async appCatalogGetByIdRaw(requestParameters, initOverrides) {
         if (requestParameters['id'] == null) {
@@ -75,16 +75,16 @@ class AppCatalogApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AppCatalogResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * .
-     *
+     * Возвращает данные опубликованного приложения из каталога.
+     * Получить приложение каталога
      */
     async appCatalogGetById(requestParameters, initOverrides) {
         const response = await this.appCatalogGetByIdRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * .
-     *
+     * Возвращает опубликованные приложения из каталога.
+     * Получить публичные приложения каталога
      */
     async appCatalogListRaw(requestParameters, initOverrides) {
         const queryParameters = {};
@@ -107,8 +107,8 @@ class AppCatalogApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(index_1.AppCatalogResponseDtoFromJSON));
     }
     /**
-     * .
-     *
+     * Возвращает опубликованные приложения из каталога.
+     * Получить публичные приложения каталога
      */
     async appCatalogList(requestParameters = {}, initOverrides) {
         const response = await this.appCatalogListRaw(requestParameters, initOverrides);

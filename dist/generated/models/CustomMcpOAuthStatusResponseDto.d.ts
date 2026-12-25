@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,49 +10,49 @@
  * Do not edit the class manually.
  */
 /**
- * CustomMcpOAuthStatusResponseDto.
+ * Поле CustomMcpOAuthStatusResponseDto.
  * @export
  * @interface CustomMcpOAuthStatusResponseDto
  */
 export interface CustomMcpOAuthStatusResponseDto {
     /**
-     * UUID MCP
+     * UUID MCP сервера
      * @type {string}
      * @memberof CustomMcpOAuthStatusResponseDto
      */
     mcpServerId: string;
     /**
-     * OAuth- MCP
+     * Доступны ли стандартные OAuth-метаданные MCP сервера
      * @type {boolean}
      * @memberof CustomMcpOAuthStatusResponseDto
      */
     supportsOauth: boolean;
     /**
-     * URL OAuth-
+     * URL начала OAuth-авторизации из метаданных сервера
      * @type {string}
      * @memberof CustomMcpOAuthStatusResponseDto
      */
     authorizationEndpoint?: string;
     /**
-     * URL OAuth-
+     * URL выдачи OAuth-токена из метаданных сервера
      * @type {string}
      * @memberof CustomMcpOAuthStatusResponseDto
      */
     tokenEndpoint?: string;
     /**
-     * URL OAuth-
+     * URL динамической регистрации OAuth-клиента из метаданных сервера
      * @type {string}
      * @memberof CustomMcpOAuthStatusResponseDto
      */
     registrationEndpoint?: string;
     /**
-     * OAuth-,
+     * Количество OAuth-разрешений, объявленных сервером
      * @type {number}
      * @memberof CustomMcpOAuthStatusResponseDto
      */
     scopesCount?: number;
     /**
-     * OAuth-
+     * Ошибка проверки OAuth-метаданных
      * @type {string}
      * @memberof CustomMcpOAuthStatusResponseDto
      */

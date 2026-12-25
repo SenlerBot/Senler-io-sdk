@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,49 +14,49 @@
 
 import { mapValues } from '../runtime';
 /**
- * SetKnowledgeTableRangeBordersDto.
+ * Поле SetKnowledgeTableRangeBordersDto.
  * @export
  * @interface SetKnowledgeTableRangeBordersDto
  */
 export interface SetKnowledgeTableRangeBordersDto {
     /**
-     * . , .
+     * Идентификатор листа. Если не передан, используется первый лист.
      * @type {string}
      * @memberof SetKnowledgeTableRangeBordersDto
      */
     sheetId?: string;
     /**
-     * .
+     * Проверить запрос и вернуть предварительный результат без изменения таблицы.
      * @type {boolean}
      * @memberof SetKnowledgeTableRangeBordersDto
      */
     dryRun?: boolean;
     /**
-     * A1, A1:D20.
+     * Диапазон ячеек в формате A1, например A1:D20.
      * @type {string}
      * @memberof SetKnowledgeTableRangeBordersDto
      */
     range: string;
     /**
-     * .
+     * Какие линии диапазона изменить.
      * @type {string}
      * @memberof SetKnowledgeTableRangeBordersDto
      */
     scope?: SetKnowledgeTableRangeBordersDtoScopeEnum;
     /**
-     * . , .
+     * Стороны ячеек для изменения. Если не передано, используются все стороны.
      * @type {Array<string>}
      * @memberof SetKnowledgeTableRangeBordersDto
      */
     sides?: Array<SetKnowledgeTableRangeBordersDtoSidesEnum>;
     /**
-     * . none .
+     * Толщина линии. none очищает рамки диапазона.
      * @type {string}
      * @memberof SetKnowledgeTableRangeBordersDto
      */
     lineStyle?: SetKnowledgeTableRangeBordersDtoLineStyleEnum;
     /**
-     * HEX-.
+     * Цвет линии в HEX-формате.
      * @type {string}
      * @memberof SetKnowledgeTableRangeBordersDto
      */

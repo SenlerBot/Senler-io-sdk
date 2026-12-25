@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,25 +14,25 @@
 
 import { mapValues } from '../runtime';
 /**
- * CreateAppWebhookDto.
+ * Поле CreateAppWebhookDto.
  * @export
  * @interface CreateAppWebhookDto
  */
 export interface CreateAppWebhookDto {
     /**
-     *
+     * Понятное пользователю название исходящего уведомления
      * @type {string}
      * @memberof CreateAppWebhookDto
      */
     name: string;
     /**
-     * URL,
+     * Внешний URL, куда приложение будет получать события
      * @type {string}
      * @memberof CreateAppWebhookDto
      */
     url: string;
     /**
-     * ,
+     * Типы событий, которые получит подписчик вебхука
      * @type {Array<string>}
      * @memberof CreateAppWebhookDto
      */

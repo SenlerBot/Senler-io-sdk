@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,19 +11,19 @@
  */
 import type { OrderResponseDto } from './OrderResponseDto';
 /**
- * OrderListResponseDto.
+ * Поле OrderListResponseDto.
  * @export
  * @interface OrderListResponseDto
  */
 export interface OrderListResponseDto {
     /**
-     *
+     * Список заказов
      * @type {Array<OrderResponseDto>}
      * @memberof OrderListResponseDto
      */
     items: Array<OrderResponseDto>;
     /**
-     *
+     * Общее количество заказов
      * @type {number}
      * @memberof OrderListResponseDto
      */

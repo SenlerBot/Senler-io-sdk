@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -204,163 +204,163 @@ import {
 } from './EventAttachmentCabinetDto';
 
 /**
- * CabinetEventDetailDto.
+ * Поле CabinetEventDetailDto.
  * @export
  * @interface CabinetEventDetailDto
  */
 export interface CabinetEventDetailDto {
     /**
-     *
+     * Связь с карточкой живого разговора
      * @type {EventLiveVoiceDto}
      * @memberof CabinetEventDetailDto
      */
     liveVoice?: EventLiveVoiceDto;
     /**
-     *
+     * Фактический переход воронки
      * @type {EventFunnelDto}
      * @memberof CabinetEventDetailDto
      */
     funnel?: EventFunnelDto;
     /**
-     *
+     * Исходное изменение статуса автоматизации
      * @type {AutomationFunnelObservationDto}
      * @memberof CabinetEventDetailDto
      */
     automationObservation?: AutomationFunnelObservationDto;
     /**
-     * ID
+     * ID события
      * @type {string}
      * @memberof CabinetEventDetailDto
      */
     id: string;
     /**
-     * ID ;
+     * ID диалога; отсутствует у системных событий без диалога
      * @type {string}
      * @memberof CabinetEventDetailDto
      */
     dialogId?: string;
     /**
-     * ID MCP
+     * ID MCP сервера
      * @type {string}
      * @memberof CabinetEventDetailDto
      */
     mcpServerId?: string;
     /**
-     * ID
+     * ID канала
      * @type {string}
      * @memberof CabinetEventDetailDto
      */
     channelId?: string;
     /**
-     *
+     * Тип платформы
      * @type {string}
      * @memberof CabinetEventDetailDto
      */
     platformType?: CabinetEventDetailDtoPlatformTypeEnum;
     /**
-     * ID
+     * ID проекта
      * @type {string}
      * @memberof CabinetEventDetailDto
      */
     projectId?: string;
     /**
-     * ID
+     * ID агента
      * @type {string}
      * @memberof CabinetEventDetailDto
      */
     agentId?: string;
     /**
-     * ID
+     * ID приложения
      * @type {string}
      * @memberof CabinetEventDetailDto
      */
     appId?: string;
     /**
-     * ID
+     * ID контакта — автора события
      * @type {string}
      * @memberof CabinetEventDetailDto
      */
     contactId?: string;
     /**
-     * ID
+     * ID владельца личного диалога независимо от автора события
      * @type {string}
      * @memberof CabinetEventDetailDto
      */
     dialogContactId?: string;
     /**
-     *
+     * Тип события
      * @type {string}
      * @memberof CabinetEventDetailDto
      */
     actionType: CabinetEventDetailDtoActionTypeEnum;
     /**
-     *
+     * Крупная категория цели события
      * @type {string}
      * @memberof CabinetEventDetailDto
      */
     targetType: CabinetEventDetailDtoTargetTypeEnum;
     /**
-     * ID ,
+     * Устойчивый ID конкретной цели, если он существует
      * @type {string}
      * @memberof CabinetEventDetailDto
      */
     targetId?: string;
     /**
-     * ID
+     * ID сообщения на внешней платформе
      * @type {string}
      * @memberof CabinetEventDetailDto
      */
     externalMessageId?: string;
     /**
-     *
+     * Отправитель события
      * @type {EventSenderDto}
      * @memberof CabinetEventDetailDto
      */
     sender?: EventSenderDto;
     /**
-     *
+     * Структурированное сообщение
      * @type {EventMessageDto}
      * @memberof CabinetEventDetailDto
      */
     message?: EventMessageDto;
     /**
-     * cabinet-safe
+     * Вложения события в cabinet-safe формате
      * @type {Array<EventAttachmentCabinetDto>}
      * @memberof CabinetEventDetailDto
      */
     attachments: Array<EventAttachmentCabinetDto>;
     /**
-     *
+     * Кнопки сообщения
      * @type {Array<EventButtonDto>}
      * @memberof CabinetEventDetailDto
      */
     buttons: Array<EventButtonDto>;
     /**
-     *
+     * Данные нажатия кнопки
      * @type {EventButtonClickDto}
      * @memberof CabinetEventDetailDto
      */
     buttonClick?: EventButtonClickDto;
     /**
-     *
+     * Данные выполнения инструмента
      * @type {EventToolDto}
      * @memberof CabinetEventDetailDto
      */
     tool?: EventToolDto;
     /**
-     *
+     * Затраты события без служебных полей администратора
      * @type {EventCostsCabinetDto}
      * @memberof CabinetEventDetailDto
      */
     costs?: EventCostsCabinetDto;
     /**
-     *
+     * Взаимодействия с сообщением
      * @type {EventMessageInteractionsDto}
      * @memberof CabinetEventDetailDto
      */
     messageInteractions?: EventMessageInteractionsDto;
     /**
-     *
+     * Статус события
      * @type {EventStatusDto}
      * @memberof CabinetEventDetailDto
      */
@@ -378,127 +378,127 @@ export interface CabinetEventDetailDto {
      */
     deliveryRef?: DialogChatEventDtoDeliveryRef;
     /**
-     * AI-
+     * Контекст AI-обработки
      * @type {EventAiDto}
      * @memberof CabinetEventDetailDto
      */
     ai?: EventAiDto;
     /**
-     *
+     * Контекст индикатора набора текста
      * @type {EventTypingDto}
      * @memberof CabinetEventDetailDto
      */
     typing?: EventTypingDto;
     /**
-     *
+     * Контекст таймера
      * @type {EventTimerDto}
      * @memberof CabinetEventDetailDto
      */
     timer?: EventTimerDto;
     /**
-     *
+     * Контекст источника события
      * @type {EventTriggerContextDto}
      * @memberof CabinetEventDetailDto
      */
     triggerContext?: EventTriggerContextDto;
     /**
-     *
+     * Контекст модерации
      * @type {EventModerationDto}
      * @memberof CabinetEventDetailDto
      */
     moderation?: EventModerationDto;
     /**
-     *
+     * Контекст трансляции
      * @type {EventBroadcastDto}
      * @memberof CabinetEventDetailDto
      */
     broadcast?: EventBroadcastDto;
     /**
-     *
+     * Контекст реакции
      * @type {EventReactionDto}
      * @memberof CabinetEventDetailDto
      */
     reaction?: EventReactionDto;
     /**
-     *
+     * Контекст ответа в опросе
      * @type {EventPollAnswerChangeDto}
      * @memberof CabinetEventDetailDto
      */
     pollAnswer?: EventPollAnswerChangeDto;
     /**
-     *
+     * Контекст голоса в опросе
      * @type {EventPollVoteDto}
      * @memberof CabinetEventDetailDto
      */
     pollVote?: EventPollVoteDto;
     /**
-     *
+     * Контекст изменения чата
      * @type {EventChatChangeDto}
      * @memberof CabinetEventDetailDto
      */
     chatChange?: EventChatChangeDto;
     /**
-     *
+     * Ошибка события
      * @type {EventErrorDto}
      * @memberof CabinetEventDetailDto
      */
     error?: EventErrorDto;
     /**
-     *
+     * Иерархия события
      * @type {EventHierarchyDto}
      * @memberof CabinetEventDetailDto
      */
     hierarchy?: EventHierarchyDto;
     /**
-     * :
+     * Данные генерации: краткое содержание и метрики
      * @type {EventGenerationDto}
      * @memberof CabinetEventDetailDto
      */
     generation?: EventGenerationDto;
     /**
-     *
+     * Теги события
      * @type {Array<string>}
      * @memberof CabinetEventDetailDto
      */
     tags: Array<string>;
     /**
-     * ID
+     * ID кредитной транзакции
      * @type {string}
      * @memberof CabinetEventDetailDto
      */
     creditTransactionId?: string;
     /**
-     *
+     * Временная метка события
      * @type {Date}
      * @memberof CabinetEventDetailDto
      */
     timestamp: Date;
     /**
-     *
+     * Когда событие было создано
      * @type {Date}
      * @memberof CabinetEventDetailDto
      */
     createdAt: Date;
     /**
-     *
+     * Когда состояние события обновлялось последний раз
      * @type {Date}
      * @memberof CabinetEventDetailDto
      */
     updatedAt: Date;
     /**
-     *
+     * Монотонная версия состояния события
      * @type {number}
      * @memberof CabinetEventDetailDto
      */
     eventVersion: number;
     /**
-     * . message_created; , .
+     * Направление сообщения относительно проекта. Только для message_created; отсутствует, если направление неизвестно.
      * @type {string}
      * @memberof CabinetEventDetailDto
      */
     messageDirection?: CabinetEventDetailDtoMessageDirectionEnum;
     /**
-     * : -, , .
+     * Категория отправителя исходящего сообщения: ИИ-агент, оператор, автоматизация или другой источник проекта.
      * @type {string}
      * @memberof CabinetEventDetailDto
      */

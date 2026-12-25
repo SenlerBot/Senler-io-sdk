@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,19 +12,19 @@
 import type { SupportDirectoryOperatorDto } from './SupportDirectoryOperatorDto';
 import type { SupportOperatorGroupDto } from './SupportOperatorGroupDto';
 /**
- * SupportOperatorDirectoryDto.
+ * Поле SupportOperatorDirectoryDto.
  * @export
  * @interface SupportOperatorDirectoryDto
  */
 export interface SupportOperatorDirectoryDto {
     /**
-     * ,
+     * Группы операторов, включая отключенные для отображения истории
      * @type {Array<SupportOperatorGroupDto>}
      * @memberof SupportOperatorDirectoryDto
      */
     groups: Array<SupportOperatorGroupDto>;
     /**
-     *
+     * Активные операторы проекта
      * @type {Array<SupportDirectoryOperatorDto>}
      * @memberof SupportOperatorDirectoryDto
      */

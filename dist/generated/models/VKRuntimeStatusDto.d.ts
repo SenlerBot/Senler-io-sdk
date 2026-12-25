@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,25 +11,25 @@
  */
 import type { VKCommunityTokenStatusDto } from './VKCommunityTokenStatusDto';
 /**
- * VKRuntimeStatusDto.
+ * Поле VKRuntimeStatusDto.
  * @export
  * @interface VKRuntimeStatusDto
  */
 export interface VKRuntimeStatusDto {
     /**
-     * VK-.
+     * Итоговое состояние доступов VK-канала.
      * @type {string}
      * @memberof VKRuntimeStatusDto
      */
     status?: VKRuntimeStatusDtoStatusEnum;
     /**
-     * . User-token/capability VK user accounts.
+     * Статус токена сообщества. User-token/capability статусы вычисляются отдельно из VK user accounts.
      * @type {VKCommunityTokenStatusDto}
      * @memberof VKRuntimeStatusDto
      */
     communityToken?: VKCommunityTokenStatusDto;
     /**
-     * VK-.
+     * Причины ограниченной доступности VK-канала.
      * @type {Array<string>}
      * @memberof VKRuntimeStatusDto
      */

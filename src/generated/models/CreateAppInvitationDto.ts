@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,25 +22,25 @@ import {
 } from './AppRole';
 
 /**
- * CreateAppInvitationDto.
+ * Поле CreateAppInvitationDto.
  * @export
  * @interface CreateAppInvitationDto
  */
 export interface CreateAppInvitationDto {
     /**
-     * UUID . user_id email.
+     * UUID пользователя. Для приглашения передайте ровно одно поле из user_id и email.
      * @type {string}
      * @memberof CreateAppInvitationDto
      */
     userId?: string;
     /**
-     * Email . user_id.
+     * Email пользователя. Взаимоисключающее с user_id.
      * @type {string}
      * @memberof CreateAppInvitationDto
      */
     email?: string;
     /**
-     * ,
+     * Роль, которая будет назначена при принятии приглашения
      * @type {AppRole}
      * @memberof CreateAppInvitationDto
      */

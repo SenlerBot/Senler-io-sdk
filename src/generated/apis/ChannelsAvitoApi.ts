@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -48,8 +49,8 @@ export interface TokensAvitoWebhookSetupRequest {
 export class ChannelsAvitoApi extends runtime.BaseAPI {
 
     /**
-     * Avito API .
-     * Avito
+     * Проверяет текущий статус входящих уведомлений через Avito API и обновляет канал.
+     * Проверить статус входящих уведомлений Avito
      */
     async tokensAvitoCheckWebhookStatusRaw(requestParameters: TokensAvitoCheckWebhookStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CheckWebhookStatusResultDto>> {
         if (requestParameters['channelId'] == null) {
@@ -67,24 +68,7 @@ export class ChannelsAvitoApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_channels"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_channels"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_channels"]],["oauth2-user",["can_manage_channels"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/channels/{channelId}/tokens/avito/check-webhook-status`.replace(`{${"channelId"}}`, encodeURIComponent(String(requestParameters['channelId']))),
             method: 'POST',
@@ -96,8 +80,8 @@ export class ChannelsAvitoApi extends runtime.BaseAPI {
     }
 
     /**
-     * Avito API .
-     * Avito
+     * Проверяет текущий статус входящих уведомлений через Avito API и обновляет канал.
+     * Проверить статус входящих уведомлений Avito
      */
     async tokensAvitoCheckWebhookStatus(requestParameters: TokensAvitoCheckWebhookStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CheckWebhookStatusResultDto> {
         const response = await this.tokensAvitoCheckWebhookStatusRaw(requestParameters, initOverrides);
@@ -105,8 +89,8 @@ export class ChannelsAvitoApi extends runtime.BaseAPI {
     }
 
     /**
-     * Avito Messenger API.
-     * Avito
+     * Включает или отключает входящие уведомления через Avito Messenger API.
+     * Настроить входящие уведомления Avito
      */
     async tokensAvitoWebhookSetupRaw(requestParameters: TokensAvitoWebhookSetupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SetupWebhookResultDto>> {
         if (requestParameters['channelId'] == null) {
@@ -133,24 +117,7 @@ export class ChannelsAvitoApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_channels"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_channels"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_channels"]],["oauth2-user",["can_manage_channels"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/channels/{channelId}/tokens/avito/webhook/setup`.replace(`{${"channelId"}}`, encodeURIComponent(String(requestParameters['channelId']))),
             method: 'POST',
@@ -163,8 +130,8 @@ export class ChannelsAvitoApi extends runtime.BaseAPI {
     }
 
     /**
-     * Avito Messenger API.
-     * Avito
+     * Включает или отключает входящие уведомления через Avito Messenger API.
+     * Настроить входящие уведомления Avito
      */
     async tokensAvitoWebhookSetup(requestParameters: TokensAvitoWebhookSetupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SetupWebhookResultDto> {
         const response = await this.tokensAvitoWebhookSetupRaw(requestParameters, initOverrides);

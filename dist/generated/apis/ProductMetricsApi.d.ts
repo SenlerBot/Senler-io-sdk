@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -21,13 +21,13 @@ export interface ProductMetricsListRequest {
  */
 export declare class ProductMetricsApi extends runtime.BaseAPI {
     /**
-     * . .
-     *
+     * Общие для кабинета и админки счётчики сущностей. Себестоимость платформы и оплаты других проектов не возвращаются.
+     * Использование продукта в проекте
      */
     productMetricsListRaw(requestParameters: ProductMetricsListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProductMetricsResponseDto>>;
     /**
-     * . .
-     *
+     * Общие для кабинета и админки счётчики сущностей. Себестоимость платформы и оплаты других проектов не возвращаются.
+     * Использование продукта в проекте
      */
     productMetricsList(requestParameters: ProductMetricsListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProductMetricsResponseDto>;
 }

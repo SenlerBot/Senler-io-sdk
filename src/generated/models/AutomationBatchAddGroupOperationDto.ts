@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,43 +22,43 @@ import {
 } from './AutomationGroupBoundsDto';
 
 /**
- * AutomationBatchAddGroupOperationDto.
+ * Поле AutomationBatchAddGroupOperationDto.
  * @export
  * @interface AutomationBatchAddGroupOperationDto
  */
 export interface AutomationBatchAddGroupOperationDto {
     /**
-     * .
+     * Добавить визуальную группу.
      * @type {string}
      * @memberof AutomationBatchAddGroupOperationDto
      */
     kind: AutomationBatchAddGroupOperationDtoKindEnum;
     /**
-     * UUID . , API .
+     * UUID группы. Если не передан, API создаст его.
      * @type {string}
      * @memberof AutomationBatchAddGroupOperationDto
      */
     groupId?: string;
     /**
-     * .
+     * Заголовок группы.
      * @type {string}
      * @memberof AutomationBatchAddGroupOperationDto
      */
     title: string;
     /**
-     * .
+     * Описание группы.
      * @type {string}
      * @memberof AutomationBatchAddGroupOperationDto
      */
     description?: string;
     /**
-     * .
+     * Положение и размер подложки.
      * @type {AutomationGroupBoundsDto}
      * @memberof AutomationBatchAddGroupOperationDto
      */
     bounds: AutomationGroupBoundsDto;
     /**
-     * UUID .
+     * UUID шагов внутри группы.
      * @type {Array<string>}
      * @memberof AutomationBatchAddGroupOperationDto
      */

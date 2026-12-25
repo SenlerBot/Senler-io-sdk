@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,49 +14,49 @@
 
 import { mapValues } from '../runtime';
 /**
- * BookingSettingsInputDto.
+ * Поле BookingSettingsInputDto.
  * @export
  * @interface BookingSettingsInputDto
  */
 export interface BookingSettingsInputDto {
     /**
-     * ; 0
+     * Версия прочитанных настроек; 0 для первоначального сохранения
      * @type {number}
      * @memberof BookingSettingsInputDto
      */
     expectedRevision: number;
     /**
-     * . , . .
+     * Валюта новых услуг. Если поле пропущено, сохраняется текущий выбор. По умолчанию используется валюта оплаты проекта.
      * @type {string}
      * @memberof BookingSettingsInputDto
      */
     currencyCode?: string;
     /**
-     *
+     * Шаг доступных интервалов в минутах
      * @type {number}
      * @memberof BookingSettingsInputDto
      */
     slotStepMinutes: number;
     /**
-     *
+     * Горизонт записи в днях
      * @type {number}
      * @memberof BookingSettingsInputDto
      */
     bookingHorizonDays: number;
     /**
-     *
+     * Минимальное время до начала в минутах
      * @type {number}
      * @memberof BookingSettingsInputDto
      */
     minAdvanceMinutes: number;
     /**
-     *
+     * Клиентская отмена не позднее указанного количества минут до начала
      * @type {number}
      * @memberof BookingSettingsInputDto
      */
     cancelBeforeMinutes: number;
     /**
-     *
+     * Автоматически подтверждать новые записи
      * @type {boolean}
      * @memberof BookingSettingsInputDto
      */

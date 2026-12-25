@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,25 +22,25 @@ import {
 } from './LandingPublicationBlockRevisionDto';
 
 /**
- * LandingPublicationSnapshotDto.
+ * Поле LandingPublicationSnapshotDto.
  * @export
  * @interface LandingPublicationSnapshotDto
  */
 export interface LandingPublicationSnapshotDto {
     /**
-     * ,
+     * Ревизия настроек, правил и привязок проверенного черновика
      * @type {number}
      * @memberof LandingPublicationSnapshotDto
      */
     settingsRevision: number;
     /**
-     * ID
+     * ID проверенного черновика
      * @type {string}
      * @memberof LandingPublicationSnapshotDto
      */
     draftVersionId: string;
     /**
-     * ,
+     * Ревизии всех проверенных блоков в порядке черновика, включая скрытые
      * @type {Array<LandingPublicationBlockRevisionDto>}
      * @memberof LandingPublicationSnapshotDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,49 +14,49 @@
 
 import { mapValues } from '../runtime';
 /**
- * HermesCredentialsResponseDto.
+ * Поле HermesCredentialsResponseDto.
  * @export
  * @interface HermesCredentialsResponseDto
  */
 export interface HermesCredentialsResponseDto {
     /**
-     * ID
+     * ID подписки
      * @type {string}
      * @memberof HermesCredentialsResponseDto
      */
     webhookId: string;
     /**
-     * ID ,
+     * ID проекта, разрешённого этой подписке
      * @type {string}
      * @memberof HermesCredentialsResponseDto
      */
     projectId: string;
     /**
-     * WebSocket- Senler Relay
+     * WebSocket-адрес Senler Relay
      * @type {string}
      * @memberof HermesCredentialsResponseDto
      */
     relayUrl: string;
     /**
-     * Hermes Relay
+     * Идентификатор подключения для Hermes Relay
      * @type {string}
      * @memberof HermesCredentialsResponseDto
      */
     gatewayId: string;
     /**
-     * . , .
+     * Секрет только этой подписки. Передать плагину, не показывать в сообщениях и журналах.
      * @type {string}
      * @memberof HermesCredentialsResponseDto
      */
     gatewaySecret: string;
     /**
-     *
+     * Разрешённые события
      * @type {Array<string>}
      * @memberof HermesCredentialsResponseDto
      */
     events: Array<string>;
     /**
-     *
+     * Версия настроек
      * @type {number}
      * @memberof HermesCredentialsResponseDto
      */

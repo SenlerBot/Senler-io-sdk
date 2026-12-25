@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,79 +10,79 @@
  * Do not edit the class manually.
  */
 /**
- * AgentMetricItemDto.
+ * Поле AgentMetricItemDto.
  * @export
  * @interface AgentMetricItemDto
  */
 export interface AgentMetricItemDto {
     /**
-     * ID (UUID)
+     * ID метрики (UUID)
      * @type {string}
      * @memberof AgentMetricItemDto
      */
     metricId: string;
     /**
-     *
+     * Уникальный ключ метрики
      * @type {string}
      * @memberof AgentMetricItemDto
      */
     metricKey: string;
     /**
-     *
+     * Название метрики
      * @type {string}
      * @memberof AgentMetricItemDto
      */
     metricName: string;
     /**
-     * : builtin, agent_type, custom
+     * Тип метрики: builtin, agent_type, custom
      * @type {string}
      * @memberof AgentMetricItemDto
      */
     metricType: AgentMetricItemDtoMetricTypeEnum;
     /**
-     * : number, string, boolean, array
+     * Тип значения: number, string, boolean, array
      * @type {string}
      * @memberof AgentMetricItemDto
      */
     valueType: string;
     /**
-     * baseline %. = , =
+     * Отклонение от baseline в %. Положительное = выше, отрицательное = ниже
      * @type {number}
      * @memberof AgentMetricItemDto
      */
     deviationPercent: number;
     /**
-     * Score (||) . >= 0
+     * Score (|отклонение|) для сортировки. Всегда >= 0
      * @type {number}
      * @memberof AgentMetricItemDto
      */
     score: number;
     /**
-     * . deviation_percent good/bad. null non-analyzable.
+     * Нормализованное направление метрики. Вместе с deviation_percent определяет good/bad. null если non-analyzable.
      * @type {string}
      * @memberof AgentMetricItemDto
      */
     direction: AgentMetricItemDtoDirectionEnum | null;
     /**
-     *
+     * Значение метрики у агента
      * @type {number}
      * @memberof AgentMetricItemDto
      */
     value: number;
     /**
-     * Baseline: , ( evaluation_mode)
+     * Baseline: среднее, предыдущее или норма (зависит от evaluation_mode)
      * @type {number}
      * @memberof AgentMetricItemDto
      */
     baseline: number;
     /**
-     * vs %
+     * Изменение vs предыдущий период в %
      * @type {number}
      * @memberof AgentMetricItemDto
      */
     changePercent: number;
     /**
-     *
+     * Количество наблюдений метрики
      * @type {number}
      * @memberof AgentMetricItemDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,85 +14,85 @@
 
 import { mapValues } from '../runtime';
 /**
- * FunnelPreviewContactDetailsDto.
+ * Поле FunnelPreviewContactDetailsDto.
  * @export
  * @interface FunnelPreviewContactDetailsDto
  */
 export interface FunnelPreviewContactDetailsDto {
     /**
-     * ID
+     * ID контакта
      * @type {string}
      * @memberof FunnelPreviewContactDetailsDto
      */
     id: string;
     /**
-     * UUID
+     * UUID канала
      * @type {string}
      * @memberof FunnelPreviewContactDetailsDto
      */
     channelId: string;
     /**
-     *
+     * Тип канала
      * @type {string}
      * @memberof FunnelPreviewContactDetailsDto
      */
     channelType: FunnelPreviewContactDetailsDtoChannelTypeEnum;
     /**
-     * ID
+     * ID пользователя на платформе
      * @type {string}
      * @memberof FunnelPreviewContactDetailsDto
      */
     externalUserId: string;
     /**
-     *
+     * Имя
      * @type {string}
      * @memberof FunnelPreviewContactDetailsDto
      */
     firstName?: string | null;
     /**
-     *
+     * Фамилия
      * @type {string}
      * @memberof FunnelPreviewContactDetailsDto
      */
     lastName?: string | null;
     /**
-     *
+     * Имя пользователя
      * @type {string}
      * @memberof FunnelPreviewContactDetailsDto
      */
     username?: string | null;
     /**
-     * URL
+     * URL аватара
      * @type {string}
      * @memberof FunnelPreviewContactDetailsDto
      */
     avatarUrl?: string | null;
     /**
-     * ; null
+     * Подтвердила ли платформа возможность отправлять контакту сообщения; null — статус не проверен
      * @type {boolean}
      * @memberof FunnelPreviewContactDetailsDto
      */
     isSubscribed: boolean | null;
     /**
-     * (-)
+     * В черном списке (бизнес-логика)
      * @type {boolean}
      * @memberof FunnelPreviewContactDetailsDto
      */
     isBlacklisted: boolean;
     /**
-     *
+     * Причина добавления в ЧС
      * @type {string}
      * @memberof FunnelPreviewContactDetailsDto
      */
     blacklistReason?: string | null;
     /**
-     * , . .
+     * Событие, при обработке которого контакт впервые создан в канале. Фиксируется при создании и не меняется при последующих событиях.
      * @type {string}
      * @memberof FunnelPreviewContactDetailsDto
      */
     contactSource: FunnelPreviewContactDetailsDtoContactSourceEnum;
     /**
-     *
+     * Дата создания
      * @type {Date}
      * @memberof FunnelPreviewContactDetailsDto
      */

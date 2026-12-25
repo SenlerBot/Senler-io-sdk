@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,37 +14,37 @@
 
 import { mapValues } from '../runtime';
 /**
- * ResizeKnowledgeTableColumnsDto.
+ * Поле ResizeKnowledgeTableColumnsDto.
  * @export
  * @interface ResizeKnowledgeTableColumnsDto
  */
 export interface ResizeKnowledgeTableColumnsDto {
     /**
-     * . , .
+     * Идентификатор листа. Если не передан, используется первый лист.
      * @type {string}
      * @memberof ResizeKnowledgeTableColumnsDto
      */
     sheetId?: string;
     /**
-     * .
+     * Проверить запрос и вернуть предварительный результат без изменения таблицы.
      * @type {boolean}
      * @memberof ResizeKnowledgeTableColumnsDto
      */
     dryRun?: boolean;
     /**
-     * , A C.
+     * Первая колонка для изменения ширины, например A или C.
      * @type {string}
      * @memberof ResizeKnowledgeTableColumnsDto
      */
     startColumn: string;
     /**
-     * .
+     * Количество колонок.
      * @type {number}
      * @memberof ResizeKnowledgeTableColumnsDto
      */
     count: number;
     /**
-     * .
+     * Ширина колонки в пикселях.
      * @type {number}
      * @memberof ResizeKnowledgeTableColumnsDto
      */

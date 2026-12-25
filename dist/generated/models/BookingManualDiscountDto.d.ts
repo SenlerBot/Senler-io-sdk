@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,43 +10,43 @@
  * Do not edit the class manually.
  */
 /**
- * BookingManualDiscountDto.
+ * Поле BookingManualDiscountDto.
  * @export
  * @interface BookingManualDiscountDto
  */
 export interface BookingManualDiscountDto {
     /**
-     *
+     * Скидка задана в процентах
      * @type {boolean}
      * @memberof BookingManualDiscountDto
      */
     percent: boolean;
     /**
-     *
+     * Процент или сумма в минимальных единицах валюты за услугу
      * @type {number}
      * @memberof BookingManualDiscountDto
      */
     value: number;
     /**
-     *
+     * Валюта фиксированной скидки
      * @type {string}
      * @memberof BookingManualDiscountDto
      */
     currencyCode: string;
     /**
-     *
+     * Основание скидки
      * @type {string}
      * @memberof BookingManualDiscountDto
      */
     reason: string;
     /**
-     * ,
+     * Распределить фиксированную сумму один раз между услугами без отдельной скидки, пропорционально их стоимости
      * @type {boolean}
      * @memberof BookingManualDiscountDto
      */
     perVisit?: boolean;
     /**
-     * ,
+     * Услуги для скидки, пустой список означает весь визит
      * @type {Array<string>}
      * @memberof BookingManualDiscountDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,34 +10,34 @@
  * Do not edit the class manually.
  */
 /**
- * NumberValidationDto.
+ * Поле NumberValidationDto.
  * @export
  * @interface NumberValidationDto
  */
 export interface NumberValidationDto {
     /**
-     *
+     * Минимальное значение
      * @type {number}
      * @memberof NumberValidationDto
      */
     minimum?: number;
     /**
-     *
+     * Максимальное значение
      * @type {number}
      * @memberof NumberValidationDto
      */
     maximum?: number;
     /**
-     * (integer)
+     * Только целые числа (integer)
      * @type {boolean}
      * @memberof NumberValidationDto
      */
     integer?: boolean;
     /**
-     * ( is_analyzable = true).
+     * Направление для аналитики (обязателен если is_analyzable = true).
      *
-     * - higher_is_better: = (satisfaction_score, conversion_rate)
-     * - lower_is_better: = (response_time, error_count)
+     * - higher_is_better: большее число = лучше (satisfaction_score, conversion_rate)
+     * - lower_is_better: меньшее число = лучше (response_time, error_count)
      * @type {string}
      * @memberof NumberValidationDto
      */

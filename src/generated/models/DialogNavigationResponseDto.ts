@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,49 +22,49 @@ import {
 } from './DialogNavigationSegmentDto';
 
 /**
- * DialogNavigationResponseDto.
+ * Поле DialogNavigationResponseDto.
  * @export
  * @interface DialogNavigationResponseDto
  */
 export interface DialogNavigationResponseDto {
     /**
-     *
+     * Статус готовности навигации
      * @type {string}
      * @memberof DialogNavigationResponseDto
      */
     status: DialogNavigationResponseDtoStatusEnum;
     /**
-     * summary
+     * Ревизия набора summary для клиентского кэширования
      * @type {string}
      * @memberof DialogNavigationResponseDto
      */
     revision: string;
     /**
-     *
+     * Смысловые сегменты в хронологическом порядке
      * @type {Array<DialogNavigationSegmentDto>}
      * @memberof DialogNavigationResponseDto
      */
     segments: Array<DialogNavigationSegmentDto>;
     /**
-     * completed summary
+     * Общее количество доступных completed summary в диалоге
      * @type {number}
      * @memberof DialogNavigationResponseDto
      */
     totalSummaries: number;
     /**
-     * summary,
+     * Количество summary, прочитанных после серверного прореживания
      * @type {number}
      * @memberof DialogNavigationResponseDto
      */
     sampledSummaries: number;
     /**
-     *
+     * Фактическое количество возвращённых сегментов
      * @type {number}
      * @memberof DialogNavigationResponseDto
      */
     segmentsCount: number;
     /**
-     *
+     * Запрошенный верхний предел количества сегментов
      * @type {number}
      * @memberof DialogNavigationResponseDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,19 +10,19 @@
  * Do not edit the class manually.
  */
 /**
- * ContactVariableArrayMutationResponseDto.
+ * Поле ContactVariableArrayMutationResponseDto.
  * @export
  * @interface ContactVariableArrayMutationResponseDto
  */
 export interface ContactVariableArrayMutationResponseDto {
     /**
-     * . false.
+     * Изменился ли массив. Для повторной уникальной вставки или удаления отсутствующих элементов равно false.
      * @type {boolean}
      * @memberof ContactVariableArrayMutationResponseDto
      */
     applied: boolean;
     /**
-     * null, include_value=false.
+     * Значение массива после операции или null, если include_value=false.
      * @type {Array<{ [key: string]: any; }>}
      * @memberof ContactVariableArrayMutationResponseDto
      */
@@ -30,7 +30,7 @@ export interface ContactVariableArrayMutationResponseDto {
         [key: string]: any;
     }> | null;
     /**
-     * .
+     * Количество элементов после операции.
      * @type {number}
      * @memberof ContactVariableArrayMutationResponseDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,43 +12,43 @@
 import type { ContactTableMappingDto } from './ContactTableMappingDto';
 import type { ContactTableDto } from './ContactTableDto';
 /**
- * PreviewContactTableDto.
+ * Поле PreviewContactTableDto.
  * @export
  * @interface PreviewContactTableDto
  */
 export interface PreviewContactTableDto {
     /**
-     *
+     * Идентификатор канала импорта
      * @type {string}
      * @memberof PreviewContactTableDto
      */
     channelId: string;
     /**
-     *
+     * Столбцы и строки таблицы для сопоставления полей и проверки импорта
      * @type {ContactTableDto}
      * @memberof PreviewContactTableDto
      */
     table: ContactTableDto;
     /**
-     * GPT Luna .
+     * Использовать GPT Luna для неоднозначных столбцов. Ручной выбор доступен всегда
      * @type {boolean}
      * @memberof PreviewContactTableDto
      */
     useAi?: boolean;
     /**
-     * mappings.
+     * Список значений поля mappings.
      * @type {Array<ContactTableMappingDto>}
      * @memberof PreviewContactTableDto
      */
     mappings: Array<ContactTableMappingDto>;
     /**
-     * create , . update , . upsert . ID .
+     * create добавляет только тех, кого ещё нет в выбранном канале. update дополняет тех, кто в нём уже есть. upsert выполняет оба действия. При совпадении платформы и внешнего ID используется та же карточка проекта.
      * @type {string}
      * @memberof PreviewContactTableDto
      */
     mode: PreviewContactTableDtoModeEnum;
     /**
-     * fill , keep , replace . . .
+     * fill заполняет пустые поля, keep сохраняет текущие значения, replace заменяет их непустыми значениями из файла. Правило поля имеет приоритет. Переменные контакта общие для всех его каналов.
      * @type {string}
      * @memberof PreviewContactTableDto
      */

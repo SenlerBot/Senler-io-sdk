@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,37 +11,37 @@
  */
 import type { AppAutomationEventRoutingDto } from './AppAutomationEventRoutingDto';
 /**
- * EmitAppAutomationEventDto.
+ * Поле EmitAppAutomationEventDto.
  * @export
  * @interface EmitAppAutomationEventDto
  */
 export interface EmitAppAutomationEventDto {
     /**
-     * ID .
+     * Идемпотентный ID события приложения.
      * @type {string}
      * @memberof EmitAppAutomationEventDto
      */
     externalEventId: string;
     /**
-     * .
+     * Системное имя объявленного события.
      * @type {string}
      * @memberof EmitAppAutomationEventDto
      */
     type: string;
     /**
-     * .
+     * Время события в системе приложения.
      * @type {Date}
      * @memberof EmitAppAutomationEventDto
      */
     occurredAt?: Date;
     /**
-     * ,
+     * Правила выбора контакта, диалога и канала для события приложения
      * @type {AppAutomationEventRoutingDto}
      * @memberof EmitAppAutomationEventDto
      */
     routing: AppAutomationEventRoutingDto;
     /**
-     * .
+     * Данные события согласно объявленной схеме.
      * @type {object}
      * @memberof EmitAppAutomationEventDto
      */

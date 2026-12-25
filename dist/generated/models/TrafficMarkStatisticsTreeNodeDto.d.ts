@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,43 +10,43 @@
  * Do not edit the class manually.
  */
 /**
- * TrafficMarkStatisticsTreeNodeDto.
+ * Поле TrafficMarkStatisticsTreeNodeDto.
  * @export
  * @interface TrafficMarkStatisticsTreeNodeDto
  */
 export interface TrafficMarkStatisticsTreeNodeDto {
     /**
-     * ID
+     * Непрозрачный ID узла для запроса следующего уровня
      * @type {string}
      * @memberof TrafficMarkStatisticsTreeNodeDto
      */
     id: string;
     /**
-     * UTM
+     * Уровень узла в дереве UTM
      * @type {string}
      * @memberof TrafficMarkStatisticsTreeNodeDto
      */
     level: TrafficMarkStatisticsTreeNodeDtoLevelEnum;
     /**
-     * UTM
+     * Значение UTM на этом уровне
      * @type {string}
      * @memberof TrafficMarkStatisticsTreeNodeDto
      */
     value: string | null;
     /**
-     * UTM
+     * Успешные вступления в этой ветке UTM
      * @type {number}
      * @memberof TrafficMarkStatisticsTreeNodeDto
      */
     subscriptions: number;
     /**
-     *
+     * Уникальные контакты среди этих вступлений
      * @type {number}
      * @memberof TrafficMarkStatisticsTreeNodeDto
      */
     uniqueContacts: number;
     /**
-     * UTM-
+     * Есть ли у узла более глубокие UTM-уровни
      * @type {boolean}
      * @memberof TrafficMarkStatisticsTreeNodeDto
      */

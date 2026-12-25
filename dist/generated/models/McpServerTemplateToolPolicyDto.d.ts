@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * McpServerTemplateToolPolicyDto.
+ * Поле McpServerTemplateToolPolicyDto.
  * @export
  * @interface McpServerTemplateToolPolicyDto
  */
 export interface McpServerTemplateToolPolicyDto {
     /**
-     * . allow , deny , .
+     * Режим политики. allow разрешает только перечисленные инструменты и методы, deny разрешает всё, кроме перечисленного.
      * @type {string}
      * @memberof McpServerTemplateToolPolicyDto
      */
     mode: McpServerTemplateToolPolicyDtoModeEnum;
     /**
-     * MCP-, , search execute.
+     * Имена MCP-инструментов, на которые действует политика, например search или execute.
      * @type {Array<string>}
      * @memberof McpServerTemplateToolPolicyDto
      */
     toolNames?: Array<string>;
     /**
-     * execute-. OpenAPI MCP execute.arguments.method_name.
+     * Имена методов операций для универсальных execute-инструментов. Для OpenAPI MCP серверов это execute.arguments.method_name.
      * @type {Array<string>}
      * @memberof McpServerTemplateToolPolicyDto
      */

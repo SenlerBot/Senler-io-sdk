@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -52,63 +52,63 @@ export interface ContactVariableDefinitionsUpdateRequest {
  */
 export declare class ContactVariableDefinitionsApi extends runtime.BaseAPI {
     /**
-     *
-     *
+     * Создает новое определение переменной для контактов проекта
+     * Создать определение переменной контакта
      */
     contactVariableDefinitionsCreateRaw(requestParameters: ContactVariableDefinitionsCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactVariableDefinitionResponseDto>>;
     /**
-     *
-     *
+     * Создает новое определение переменной для контактов проекта
+     * Создать определение переменной контакта
      */
     contactVariableDefinitionsCreate(requestParameters: ContactVariableDefinitionsCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactVariableDefinitionResponseDto>;
     /**
-     * . . , .
-     * ,
+     * Скрывает определение в проекте. Уже записанные значения у контактов сохраняются. Для восстановления создайте определение с прежним именем, типом и схемой.
+     * Удалить определение переменной контакта, сохранив значения
      */
     contactVariableDefinitionsDeactivateRaw(requestParameters: ContactVariableDefinitionsDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariablesDeactivate200Response>>;
     /**
-     * . . , .
-     * ,
+     * Скрывает определение в проекте. Уже записанные значения у контактов сохраняются. Для восстановления создайте определение с прежним именем, типом и схемой.
+     * Удалить определение переменной контакта, сохранив значения
      */
     contactVariableDefinitionsDeactivate(requestParameters: ContactVariableDefinitionsDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariablesDeactivate200Response>;
     /**
-     * , . , , .
-     *
+     * Позволяет посмотреть определение переменной контакта и узнать, как она настроена в проекте. Возвращает тип, схему проверки, описание и инструкцию для агента.
+     * Получить определение и схему переменной контакта по имени
      */
     contactVariableDefinitionsGetByIdRaw(requestParameters: ContactVariableDefinitionsGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactVariableDefinitionResponseDto>>;
     /**
-     * , . , , .
-     *
+     * Позволяет посмотреть определение переменной контакта и узнать, как она настроена в проекте. Возвращает тип, схему проверки, описание и инструкцию для агента.
+     * Получить определение и схему переменной контакта по имени
      */
     contactVariableDefinitionsGetById(requestParameters: ContactVariableDefinitionsGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactVariableDefinitionResponseDto>;
     /**
-     * ID
-     * ID
+     * Возвращает существующие в проекте определения пользовательских переменных для переданных ID
+     * Получить определения переменных контакта по стабильным ID
      */
     contactVariableDefinitionsGetByIdsRaw(requestParameters: ContactVariableDefinitionsGetByIdsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<ContactVariableDefinitionResponseDto>>>;
     /**
-     * ID
-     * ID
+     * Возвращает существующие в проекте определения пользовательских переменных для переданных ID
+     * Получить определения переменных контакта по стабильным ID
      */
     contactVariableDefinitionsGetByIds(requestParameters: ContactVariableDefinitionsGetByIdsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<ContactVariableDefinitionResponseDto>>;
     /**
-     * , .
-     *
+     * Возвращает активные проектные определения переменных контактов с пагинацией и необязательным поиском по имени, описанию или инструкции агента.
+     * Получить список определений переменных контактов
      */
     contactVariableDefinitionsListRaw(requestParameters: ContactVariableDefinitionsListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactVariableDefinitionListResponseDto>>;
     /**
-     * , .
-     *
+     * Возвращает активные проектные определения переменных контактов с пагинацией и необязательным поиском по имени, описанию или инструкции агента.
+     * Получить список определений переменных контактов
      */
     contactVariableDefinitionsList(requestParameters: ContactVariableDefinitionsListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactVariableDefinitionListResponseDto>;
     /**
-     * , , . , .
-     *
+     * Позволяет отредактировать описание, инструкцию для агента, тип или схему проверки переменной для всех контактов проекта. Смена типа или схемы может быть недоступна, если переменная уже используется или есть несовместимые значения.
+     * Изменить определение и схему переменной контакта
      */
     contactVariableDefinitionsUpdateRaw(requestParameters: ContactVariableDefinitionsUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactVariableDefinitionResponseDto>>;
     /**
-     * , , . , .
-     *
+     * Позволяет отредактировать описание, инструкцию для агента, тип или схему проверки переменной для всех контактов проекта. Смена типа или схемы может быть недоступна, если переменная уже используется или есть несовместимые значения.
+     * Изменить определение и схему переменной контакта
      */
     contactVariableDefinitionsUpdate(requestParameters: ContactVariableDefinitionsUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactVariableDefinitionResponseDto>;
 }

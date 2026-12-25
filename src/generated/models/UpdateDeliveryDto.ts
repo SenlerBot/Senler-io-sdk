@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,43 +29,43 @@ import {
 } from './DeliveryAudienceFilterDto';
 
 /**
- * UpdateDeliveryDto.
+ * Поле UpdateDeliveryDto.
  * @export
  * @interface UpdateDeliveryDto
  */
 export interface UpdateDeliveryDto {
     /**
-     * . .
+     * Название рассылки. Пустая строка очищает название.
      * @type {string}
      * @memberof UpdateDeliveryDto
      */
     name?: string;
     /**
-     * . filters.utm_paths UTM-, filters.utm_channel_ids . filters.channel_ids. filters.exclude_segment_ids ID. . filters , .
+     * Полный набор условий. В filters.utm_paths укажите UTM-метки, в filters.utm_channel_ids при необходимости укажите каналы перехода. Каналы доставки выбираются отдельно в filters.channel_ids. Для исключения участников сегментов передайте filters.exclude_segment_ids со списком их ID. Пустой объект выбирает всех доступных получателей. Если поле filters пропущено, прежний отбор сохраняется.
      * @type {DeliveryAudienceFilterDto}
      * @memberof UpdateDeliveryDto
      */
     filters?: DeliveryAudienceFilterDto;
     /**
-     * . . {{delivery.unsubscribe}}. {{contact_data.first_name}}. , {{#if contact_data.first_name}}, {{contact_data.first_name}}!{{else}}!{{/if}}. , {first_name}, : , . https://senler.io/help/ru/deliveries/message; .
+     * Текст сообщения рассылки. Может быть пустым у черновика. Для ссылки на отписку от рассылок во всех каналах проекта используйте {{delivery.unsubscribe}}. Для подстановки имени из профиля используйте {{contact_data.first_name}}. Если имя может отсутствовать, используйте {{#if contact_data.first_name}}Здравствуйте, {{contact_data.first_name}}!{{else}}Здравствуйте!{{/if}}. Одинарные скобки, например {first_name}, остаются буквальным текстом: сохраняйте их, если пользователь явно просит именно такой текст. Перед составлением сообщения прочитайте правила https://senler.io/help/ru/deliveries/message; не придумывайте синтаксис и имена переменных.
      * @type {string}
      * @memberof UpdateDeliveryDto
      */
     messageText?: string;
     /**
-     * . .
+     * Отключить карточки предпросмотра ссылок в сообщении. Ссылки остаются кликабельными в поддерживаемых каналах.
      * @type {boolean}
      * @memberof UpdateDeliveryDto
      */
     disableLinkPreview?: boolean;
     /**
-     * . . false . {{delivery.unsubscribe}} . disable_link_preview.
+     * Учитывать переходы по обычным ссылкам. В новой рассылке учёт включён. При false исходные адреса сохраняются. Подстановка {{delivery.unsubscribe}} работает при обоих значениях. Показ карточек ссылок регулируется отдельно через disable_link_preview.
      * @type {boolean}
      * @memberof UpdateDeliveryDto
      */
     trackLinkClicks?: boolean;
     /**
-     * ID
+     * ID подтверждённых загрузок или уже прикреплённых к этой рассылке файлов
      * @type {Array<MessageAttachmentReferenceDto>}
      * @memberof UpdateDeliveryDto
      */

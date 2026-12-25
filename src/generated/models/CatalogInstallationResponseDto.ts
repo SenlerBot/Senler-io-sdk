@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,91 +22,91 @@ import {
 } from './CatalogInstallationAppSummaryDto';
 
 /**
- * CatalogInstallationResponseDto.
+ * Поле CatalogInstallationResponseDto.
  * @export
  * @interface CatalogInstallationResponseDto
  */
 export interface CatalogInstallationResponseDto {
     /**
-     * ID
+     * ID установки приложения
      * @type {string}
      * @memberof CatalogInstallationResponseDto
      */
     id: string;
     /**
-     * ID
+     * ID приложения
      * @type {string}
      * @memberof CatalogInstallationResponseDto
      */
     appId: string;
     /**
-     * ID
+     * ID проекта
      * @type {string}
      * @memberof CatalogInstallationResponseDto
      */
     projectId: string;
     /**
-     * ID ,
+     * ID пользователя, который установил приложение
      * @type {string}
      * @memberof CatalogInstallationResponseDto
      */
     installedByUserId: string;
     /**
-     *
+     * Выданные права доступа приложения
      * @type {Array<string>}
      * @memberof CatalogInstallationResponseDto
      */
     grantedPermissions: Array<string>;
     /**
-     *
+     * Включён ли доступ разработчика к диалогам этого готового решения в текущей установке
      * @type {boolean}
      * @memberof CatalogInstallationResponseDto
      */
     developerDialogAccessEnabled: boolean;
     /**
-     *
+     * Статус установки приложения
      * @type {string}
      * @memberof CatalogInstallationResponseDto
      */
     installationStatus: CatalogInstallationResponseDtoInstallationStatusEnum;
     /**
-     *
+     * Номер установленной версии приложения
      * @type {number}
      * @memberof CatalogInstallationResponseDto
      */
     installedVersion: number | null;
     /**
-     *
+     * Краткие данные приложения
      * @type {CatalogInstallationAppSummaryDto}
      * @memberof CatalogInstallationResponseDto
      */
     app: CatalogInstallationAppSummaryDto;
     /**
-     *
+     * Можно ли изменить доступ разработчика к связанным диалогам
      * @type {boolean}
      * @memberof CatalogInstallationResponseDto
      */
     canUpdateDeveloperDialogAccess: boolean;
     /**
-     *
+     * Можно ли удалить установку приложения
      * @type {boolean}
      * @memberof CatalogInstallationResponseDto
      */
     canUninstall: boolean;
     /**
-     *
+     * Есть ли шаги настройки установки
      * @type {boolean}
      * @memberof CatalogInstallationResponseDto
      */
     hasSetup: boolean;
     /**
-     *
+     * Дата и время создания установки
      * @type {Date}
      * @memberof CatalogInstallationResponseDto
      */
     createdAt: Date;
     /**
-     *
+     * Дата и время последнего обновления установки
      * @type {Date}
      * @memberof CatalogInstallationResponseDto
      */

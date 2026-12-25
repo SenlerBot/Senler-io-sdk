@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,19 +14,19 @@
 
 import { mapValues } from '../runtime';
 /**
- * WidgetEventStatusDeletionDto.
+ * Поле WidgetEventStatusDeletionDto.
  * @export
  * @interface WidgetEventStatusDeletionDto
  */
 export interface WidgetEventStatusDeletionDto {
     /**
-     *
+     * Сообщение удалено
      * @type {boolean}
      * @memberof WidgetEventStatusDeletionDto
      */
     isDeleted?: boolean;
     /**
-     * (ISO 8601)
+     * Дата и время удаления сообщения (ISO 8601)
      * @type {string}
      * @memberof WidgetEventStatusDeletionDto
      */

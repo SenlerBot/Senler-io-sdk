@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,19 +11,19 @@
  */
 import type { ReplaceAppVersionResourceDto } from './ReplaceAppVersionResourceDto';
 /**
- * ApplyAppVersionResourceReplacementsDto.
+ * Поле ApplyAppVersionResourceReplacementsDto.
  * @export
  * @interface ApplyAppVersionResourceReplacementsDto
  */
 export interface ApplyAppVersionResourceReplacementsDto {
     /**
-     * ,
+     * Полный набор замен, который нужно проверить или применить атомарно
      * @type {Array<ReplaceAppVersionResourceDto>}
      * @memberof ApplyAppVersionResourceReplacementsDto
      */
     replacements: Array<ReplaceAppVersionResourceDto>;
     /**
-     * SHA-256 ,
+     * SHA-256 хеш итогового графа, полученный из метода предпросмотра
      * @type {string}
      * @memberof ApplyAppVersionResourceReplacementsDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,43 +12,43 @@
 import type { AutomationNodeConfigDto } from './AutomationNodeConfigDto';
 import type { AutomationNodePositionDto } from './AutomationNodePositionDto';
 /**
- * AutomationBatchAddNodeOperationDto.
+ * Поле AutomationBatchAddNodeOperationDto.
  * @export
  * @interface AutomationBatchAddNodeOperationDto
  */
 export interface AutomationBatchAddNodeOperationDto {
     /**
-     * .
+     * Добавить новый шаг.
      * @type {string}
      * @memberof AutomationBatchAddNodeOperationDto
      */
     kind: AutomationBatchAddNodeOperationDtoKindEnum;
     /**
-     * UUID . , API UUID.
+     * UUID нового шага. Если не передан, API создаст стабильный UUID.
      * @type {string}
      * @memberof AutomationBatchAddNodeOperationDto
      */
     nodeId?: string;
     /**
-     * .
+     * Тип создаваемого шага.
      * @type {string}
      * @memberof AutomationBatchAddNodeOperationDto
      */
     nodeType: AutomationBatchAddNodeOperationDtoNodeTypeEnum;
     /**
-     * .
+     * Название шага.
      * @type {string}
      * @memberof AutomationBatchAddNodeOperationDto
      */
     name: string;
     /**
-     * .
+     * Типизированная конфигурация узла.
      * @type {AutomationNodeConfigDto}
      * @memberof AutomationBatchAddNodeOperationDto
      */
     config: AutomationNodeConfigDto;
     /**
-     * . : layoutAutomation. API 220 180 . x y.
+     * Позиция на холсте. Для новой схемы можно не передавать: после создания шагов и связей вызовите layoutAutomation. До этого API использует временную сетку из четырёх столбцов с шагом 220 × 180 по порядку добавления. Рекомендации для ручного перемещения указаны в x и y.
      * @type {AutomationNodePositionDto}
      * @memberof AutomationBatchAddNodeOperationDto
      */

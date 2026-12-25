@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,109 +14,109 @@
 
 import { mapValues } from '../runtime';
 /**
- * SegmentContactConsentAcceptanceResponseDto.
+ * Поле SegmentContactConsentAcceptanceResponseDto.
  * @export
  * @interface SegmentContactConsentAcceptanceResponseDto
  */
 export interface SegmentContactConsentAcceptanceResponseDto {
     /**
-     * ID .
+     * ID принятия согласия.
      * @type {string}
      * @memberof SegmentContactConsentAcceptanceResponseDto
      */
     id: string;
     /**
-     * ID .
+     * ID проекта.
      * @type {string}
      * @memberof SegmentContactConsentAcceptanceResponseDto
      */
     projectId: string;
     /**
-     * ID , .
+     * ID контакта, принявшего документ.
      * @type {string}
      * @memberof SegmentContactConsentAcceptanceResponseDto
      */
     contactId?: string;
     /**
-     * ID .
+     * ID сегмента.
      * @type {string}
      * @memberof SegmentContactConsentAcceptanceResponseDto
      */
     segmentId: string;
     /**
-     * UUID , .
+     * UUID канала, через который принято согласие.
      * @type {string}
      * @memberof SegmentContactConsentAcceptanceResponseDto
      */
     channelId: string | null;
     /**
-     * ID .
+     * ID документа согласия.
      * @type {string}
      * @memberof SegmentContactConsentAcceptanceResponseDto
      */
     documentId: string;
     /**
-     * .
+     * Версия принятого документа.
      * @type {number}
      * @memberof SegmentContactConsentAcceptanceResponseDto
      */
     documentVersion: number;
     /**
-     * .
+     * Название документа на момент принятия.
      * @type {string}
      * @memberof SegmentContactConsentAcceptanceResponseDto
      */
     documentName: string;
     /**
-     * PDF- .
+     * PDF-файл документа на момент принятия.
      * @type {string}
      * @memberof SegmentContactConsentAcceptanceResponseDto
      */
     fileUrl: string | null;
     /**
-     * .
+     * Текст документа на момент принятия.
      * @type {string}
      * @memberof SegmentContactConsentAcceptanceResponseDto
      */
     content: string | null;
     /**
-     * .
+     * Источник принятия согласия.
      * @type {string}
      * @memberof SegmentContactConsentAcceptanceResponseDto
      */
     source: SegmentContactConsentAcceptanceResponseDtoSourceEnum;
     /**
-     * .
+     * Данные источника принятия согласия.
      * @type {{ [key: string]: any; }}
      * @memberof SegmentContactConsentAcceptanceResponseDto
      */
     sourcePayload: { [key: string]: any; };
     /**
-     * IP- .
+     * IP-адрес на момент принятия.
      * @type {string}
      * @memberof SegmentContactConsentAcceptanceResponseDto
      */
     ip: string | null;
     /**
-     * User-Agent .
+     * User-Agent на момент принятия.
      * @type {string}
      * @memberof SegmentContactConsentAcceptanceResponseDto
      */
     userAgent: string | null;
     /**
-     * .
+     * Дата принятия согласия.
      * @type {Date}
      * @memberof SegmentContactConsentAcceptanceResponseDto
      */
     acceptedAt: Date;
     /**
-     * .
+     * Дата создания записи.
      * @type {Date}
      * @memberof SegmentContactConsentAcceptanceResponseDto
      */
     createdAt: Date;
     /**
-     * .
+     * Дата обновления записи.
      * @type {Date}
      * @memberof SegmentContactConsentAcceptanceResponseDto
      */

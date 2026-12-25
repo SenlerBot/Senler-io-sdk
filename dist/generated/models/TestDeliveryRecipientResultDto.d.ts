@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,31 +10,31 @@
  * Do not edit the class manually.
  */
 /**
- * TestDeliveryRecipientResultDto.
+ * Поле TestDeliveryRecipientResultDto.
  * @export
  * @interface TestDeliveryRecipientResultDto
  */
 export interface TestDeliveryRecipientResultDto {
     /**
-     * ID
+     * ID контакта
      * @type {string}
      * @memberof TestDeliveryRecipientResultDto
      */
     contactId: string;
     /**
-     * UUID
+     * UUID канала тестовой отправки
      * @type {string}
      * @memberof TestDeliveryRecipientResultDto
      */
     channelId: string;
     /**
-     * ID
+     * ID диалога
      * @type {string}
      * @memberof TestDeliveryRecipientResultDto
      */
     dialogId: string;
     /**
-     * ID
+     * ID события
      * @type {string}
      * @memberof TestDeliveryRecipientResultDto
      */

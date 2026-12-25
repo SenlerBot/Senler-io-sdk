@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,31 +10,31 @@
  * Do not edit the class manually.
  */
 /**
- * EventMessageRepliesDto.
+ * Поле EventMessageRepliesDto.
  * @export
  * @interface EventMessageRepliesDto
  */
 export interface EventMessageRepliesDto {
     /**
-     * reply
+     * Это reply
      * @type {boolean}
      * @memberof EventMessageRepliesDto
      */
     isReply?: boolean;
     /**
-     * ID ,
+     * ID события, на которое ответили
      * @type {string}
      * @memberof EventMessageRepliesDto
      */
     replyToId?: string;
     /**
-     *
+     * Количество ответов
      * @type {number}
      * @memberof EventMessageRepliesDto
      */
     replyCount?: number;
     /**
-     * ID
+     * ID треда
      * @type {string}
      * @memberof EventMessageRepliesDto
      */

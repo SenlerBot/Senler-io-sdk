@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,25 +29,25 @@ import {
 } from './LandingCoverBlockResponseDtoAction';
 
 /**
- * LandingImageBlockResponseDto.
+ * Поле LandingImageBlockResponseDto.
  * @export
  * @interface LandingImageBlockResponseDto
  */
 export interface LandingImageBlockResponseDto {
     /**
-     * ID
+     * Стабильный логический ID блока
      * @type {string}
      * @memberof LandingImageBlockResponseDto
      */
     id: string;
     /**
-     * ID
+     * ID физического документа текущей версии блока
      * @type {string}
      * @memberof LandingImageBlockResponseDto
      */
     documentId: string;
     /**
-     *
+     * Ключ позиции для сортировки
      * @type {string}
      * @memberof LandingImageBlockResponseDto
      */
@@ -59,25 +59,25 @@ export interface LandingImageBlockResponseDto {
      */
     action: LandingCoverBlockResponseDtoAction | null;
     /**
-     *
+     * Показывать блок на странице
      * @type {boolean}
      * @memberof LandingImageBlockResponseDto
      */
     isVisible: boolean;
     /**
-     * optimistic locking
+     * Ревизия блока для optimistic locking
      * @type {number}
      * @memberof LandingImageBlockResponseDto
      */
     revision: number;
     /**
-     *
+     * Тип блока
      * @type {string}
      * @memberof LandingImageBlockResponseDto
      */
     type: LandingImageBlockResponseDtoTypeEnum;
     /**
-     *
+     * Содержимое изображения
      * @type {LandingImageBlockPayloadDto}
      * @memberof LandingImageBlockResponseDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,31 +10,31 @@
  * Do not edit the class manually.
  */
 /**
- * WidgetContextItemDisplayDto.
+ * Поле WidgetContextItemDisplayDto.
  * @export
  * @interface WidgetContextItemDisplayDto
  */
 export interface WidgetContextItemDisplayDto {
     /**
-     *
+     * Короткая подпись тега контекста
      * @type {string}
      * @memberof WidgetContextItemDisplayDto
      */
     label: string;
     /**
-     *
+     * Дополнительная подпись тега
      * @type {string}
      * @memberof WidgetContextItemDisplayDto
      */
     subtitle?: string;
     /**
-     * UI
+     * Имя иконки для UI
      * @type {string}
      * @memberof WidgetContextItemDisplayDto
      */
     icon?: string;
     /**
-     * URL
+     * URL аватарки для тега контекста
      * @type {string}
      * @memberof WidgetContextItemDisplayDto
      */

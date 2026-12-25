@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,55 +10,55 @@
  * Do not edit the class manually.
  */
 /**
- * SpeechRecModelStats.
+ * Поле SpeechRecModelStats.
  * @export
  * @interface SpeechRecModelStats
  */
 export interface SpeechRecModelStats {
     /**
-     *
+     * Название модели
      * @type {string}
      * @memberof SpeechRecModelStats
      */
     model: string;
     /**
-     * -
+     * Тип аудио-тарификации
      * @type {string}
      * @memberof SpeechRecModelStats
      */
     pricingType?: SpeechRecModelStatsPricingTypeEnum;
     /**
-     *
+     * Количество распознаваний
      * @type {number}
      * @memberof SpeechRecModelStats
      */
     count: number;
     /**
-     *
+     * Распознано секунд аудио
      * @type {number}
      * @memberof SpeechRecModelStats
      */
     durationSeconds: number;
     /**
-     * Text input prompt
+     * Text input токенов prompt использовано
      * @type {number}
      * @memberof SpeechRecModelStats
      */
     textInputTokens: number;
     /**
-     * Text output
+     * Text output токенов транскрипта получено
      * @type {number}
      * @memberof SpeechRecModelStats
      */
     textOutputTokens: number;
     /**
-     * Audio input
+     * Audio input токенов обработано
      * @type {number}
      * @memberof SpeechRecModelStats
      */
     audioInputTokens: number;
     /**
-     * , (/); : 1.25 = 125
+     * Затраты провайдера, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof SpeechRecModelStats
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,19 +10,19 @@
  * Do not edit the class manually.
  */
 /**
- * LandingBookingNotificationConnectionDto.
+ * Поле LandingBookingNotificationConnectionDto.
  * @export
  * @interface LandingBookingNotificationConnectionDto
  */
 export interface LandingBookingNotificationConnectionDto {
     /**
-     *
+     * Результат подключения канала к сохранённой записи
      * @type {string}
      * @memberof LandingBookingNotificationConnectionDto
      */
     state: LandingBookingNotificationConnectionDtoStateEnum;
     /**
-     *
+     * Ссылка на диалог или запуск бота для продолжения подключения
      * @type {string}
      * @memberof LandingBookingNotificationConnectionDto
      */

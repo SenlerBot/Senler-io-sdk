@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * MigrationProgressDto.
+ * Поле MigrationProgressDto.
  * @export
  * @interface MigrationProgressDto
  */
 export interface MigrationProgressDto {
     /**
-     *
+     * Общее количество элементов
      * @type {number}
      * @memberof MigrationProgressDto
      */
     total: number | null;
     /**
-     *
+     * Обработано элементов
      * @type {number}
      * @memberof MigrationProgressDto
      */
     processed: number;
     /**
-     * (0-100)
+     * Процент выполнения (0-100)
      * @type {number}
      * @memberof MigrationProgressDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -74,8 +74,8 @@ export interface ProjectsLandingsPlatformTelegramMiniAppVerificationConfirmReque
 export class LandingsPublicPlatformApi extends runtime.BaseAPI {
 
     /**
-     * VK App .
-     * VK App
+     * Проверяет подписанный контекст VK App и возвращает публичные идентификаторы проекта и канала запуска.
+     * Определить проект и канал запуска VK App лендингов
      */
     async landingsPlatformVkAppContextResolveRaw(requestParameters: LandingsPlatformVkAppContextResolveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingVkAppContextResponseDto>> {
         if (requestParameters['resolveLandingVkAppContextDto'] == null) {
@@ -107,8 +107,8 @@ export class LandingsPublicPlatformApi extends runtime.BaseAPI {
     }
 
     /**
-     * VK App .
-     * VK App
+     * Проверяет подписанный контекст VK App и возвращает публичные идентификаторы проекта и канала запуска.
+     * Определить проект и канал запуска VK App лендингов
      */
     async landingsPlatformVkAppContextResolve(requestParameters: LandingsPlatformVkAppContextResolveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingVkAppContextResponseDto> {
         const response = await this.landingsPlatformVkAppContextResolveRaw(requestParameters, initOverrides);
@@ -116,8 +116,8 @@ export class LandingsPublicPlatformApi extends runtime.BaseAPI {
     }
 
     /**
-     * VK App .
-     * VK App
+     * Проверяет контекст запуска VK App и сохраняет подтвержденную установку приложения для сообщества.
+     * Подтвердить установку VK App лендингов
      */
     async landingsPlatformVkAppInstallationConfirmRaw(requestParameters: LandingsPlatformVkAppInstallationConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingVkAppInstallationResponseDto>> {
         if (requestParameters['confirmLandingVkAppInstallationDto'] == null) {
@@ -149,8 +149,8 @@ export class LandingsPublicPlatformApi extends runtime.BaseAPI {
     }
 
     /**
-     * VK App .
-     * VK App
+     * Проверяет контекст запуска VK App и сохраняет подтвержденную установку приложения для сообщества.
+     * Подтвердить установку VK App лендингов
      */
     async landingsPlatformVkAppInstallationConfirm(requestParameters: LandingsPlatformVkAppInstallationConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingVkAppInstallationResponseDto> {
         const response = await this.landingsPlatformVkAppInstallationConfirmRaw(requestParameters, initOverrides);
@@ -158,8 +158,8 @@ export class LandingsPublicPlatformApi extends runtime.BaseAPI {
     }
 
     /**
-     * MAX Mini App .
-     * MAX Mini App
+     * Проверяет одноразовый код из MAX Mini App и завершает привязку приложения к каналу проекта.
+     * Подтвердить MAX Mini App лендингов
      */
     async projectsLandingsPlatformMaxMiniAppVerificationConfirmRaw(requestParameters: ProjectsLandingsPlatformMaxMiniAppVerificationConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingMaxMiniAppVerificationConfirmResponseDto>> {
         if (requestParameters['projectPublicId'] == null) {
@@ -198,8 +198,8 @@ export class LandingsPublicPlatformApi extends runtime.BaseAPI {
     }
 
     /**
-     * MAX Mini App .
-     * MAX Mini App
+     * Проверяет одноразовый код из MAX Mini App и завершает привязку приложения к каналу проекта.
+     * Подтвердить MAX Mini App лендингов
      */
     async projectsLandingsPlatformMaxMiniAppVerificationConfirm(requestParameters: ProjectsLandingsPlatformMaxMiniAppVerificationConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingMaxMiniAppVerificationConfirmResponseDto> {
         const response = await this.projectsLandingsPlatformMaxMiniAppVerificationConfirmRaw(requestParameters, initOverrides);
@@ -207,8 +207,8 @@ export class LandingsPublicPlatformApi extends runtime.BaseAPI {
     }
 
     /**
-     * Telegram Mini App .
-     * Telegram Mini App
+     * Проверяет одноразовый код из Telegram Mini App и завершает привязку приложения к каналу проекта.
+     * Подтвердить Telegram Mini App лендингов
      */
     async projectsLandingsPlatformTelegramMiniAppVerificationConfirmRaw(requestParameters: ProjectsLandingsPlatformTelegramMiniAppVerificationConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingTelegramMiniAppVerificationConfirmResponseDto>> {
         if (requestParameters['projectPublicId'] == null) {
@@ -247,8 +247,8 @@ export class LandingsPublicPlatformApi extends runtime.BaseAPI {
     }
 
     /**
-     * Telegram Mini App .
-     * Telegram Mini App
+     * Проверяет одноразовый код из Telegram Mini App и завершает привязку приложения к каналу проекта.
+     * Подтвердить Telegram Mini App лендингов
      */
     async projectsLandingsPlatformTelegramMiniAppVerificationConfirm(requestParameters: ProjectsLandingsPlatformTelegramMiniAppVerificationConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingTelegramMiniAppVerificationConfirmResponseDto> {
         const response = await this.projectsLandingsPlatformTelegramMiniAppVerificationConfirmRaw(requestParameters, initOverrides);

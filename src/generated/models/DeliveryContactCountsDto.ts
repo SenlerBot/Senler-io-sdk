@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,85 +14,85 @@
 
 import { mapValues } from '../runtime';
 /**
- * DeliveryContactCountsDto.
+ * Поле DeliveryContactCountsDto.
  * @export
  * @interface DeliveryContactCountsDto
  */
 export interface DeliveryContactCountsDto {
     /**
-     *
+     * Все контакты запуска
      * @type {number}
      * @memberof DeliveryContactCountsDto
      */
     all: number;
     /**
-     * ; . delivered.
+     * Сообщение передано на отправку без зафиксированного отказа; включает ожидание подтверждения платформы. Для подтверждённой доставки используйте delivered.
      * @type {number}
      * @memberof DeliveryContactCountsDto
      */
     sent: number;
     /**
-     * . .
+     * Платформа подтвердила приём сообщения. Это не подтверждение прочтения получателем.
      * @type {number}
      * @memberof DeliveryContactCountsDto
      */
     delivered: number;
     /**
-     * , .
+     * Сообщение передано на отправку, но подтверждение платформы ещё не получено.
      * @type {number}
      * @memberof DeliveryContactCountsDto
      */
     pendingDelivery: number;
     /**
-     *
+     * Есть подтверждение прочтения
      * @type {number}
      * @memberof DeliveryContactCountsDto
      */
     read: number;
     /**
-     * ,
+     * Отправлено, подтверждение прочтения не зарегистрировано
      * @type {number}
      * @memberof DeliveryContactCountsDto
      */
     readUnconfirmed: number;
     /**
-     * ,
+     * Количество получателей, перешедших по персональной ссылке
      * @type {number}
      * @memberof DeliveryContactCountsDto
      */
     clicked: number;
     /**
-     * ,
+     * Количество всех переходов, включая повторные
      * @type {number}
      * @memberof DeliveryContactCountsDto
      */
     clicks: number;
     /**
-     * ,
+     * Получатели, подтвердившие отписку по ссылке запуска
      * @type {number}
      * @memberof DeliveryContactCountsDto
      */
     unsubscribed: number;
     /**
-     *
+     * Получатели сообщений с отслеживаемыми ссылками
      * @type {number}
      * @memberof DeliveryContactCountsDto
      */
     withLinks: number;
     /**
-     *
+     * Получатели сообщений с персональной ссылкой отписки
      * @type {number}
      * @memberof DeliveryContactCountsDto
      */
     withUnsubscribe: number;
     /**
-     *
+     * Отправка или доставка завершилась ошибкой
      * @type {number}
      * @memberof DeliveryContactCountsDto
      */
     failed: number;
     /**
-     *
+     * Сообщение не отправлялось
      * @type {number}
      * @memberof DeliveryContactCountsDto
      */

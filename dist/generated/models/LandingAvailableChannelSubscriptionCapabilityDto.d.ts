@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,37 +10,37 @@
  * Do not edit the class manually.
  */
 /**
- * LandingAvailableChannelSubscriptionCapabilityDto.
+ * Поле LandingAvailableChannelSubscriptionCapabilityDto.
  * @export
  * @interface LandingAvailableChannelSubscriptionCapabilityDto
  */
 export interface LandingAvailableChannelSubscriptionCapabilityDto {
     /**
-     * ID
+     * Публичный ID канала
      * @type {string}
      * @memberof LandingAvailableChannelSubscriptionCapabilityDto
      */
     channelPublicId: string;
     /**
-     *
+     * Канонический способ подписки
      * @type {string}
      * @memberof LandingAvailableChannelSubscriptionCapabilityDto
      */
     method: LandingAvailableChannelSubscriptionCapabilityDtoMethodEnum;
     /**
-     *
+     * Название канала
      * @type {string}
      * @memberof LandingAvailableChannelSubscriptionCapabilityDto
      */
     label: string;
     /**
-     *
+     * Канал готов к запуску
      * @type {string}
      * @memberof LandingAvailableChannelSubscriptionCapabilityDto
      */
     status: LandingAvailableChannelSubscriptionCapabilityDtoStatusEnum;
     /**
-     * Mini App
+     * Ссылка запуска канонического Mini App
      * @type {string}
      * @memberof LandingAvailableChannelSubscriptionCapabilityDto
      */

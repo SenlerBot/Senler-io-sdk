@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,25 +11,25 @@
  */
 import type { DialogAutomationRunResponseDto } from './DialogAutomationRunResponseDto';
 /**
- * DialogAutomationRunsResponseDto.
+ * Поле DialogAutomationRunsResponseDto.
  * @export
  * @interface DialogAutomationRunsResponseDto
  */
 export interface DialogAutomationRunsResponseDto {
     /**
-     * .
+     * Список элементов ответа.
      * @type {Array<DialogAutomationRunResponseDto>}
      * @memberof DialogAutomationRunsResponseDto
      */
     items: Array<DialogAutomationRunResponseDto>;
     /**
-     * .
+     * Общее число процессов в диалоге.
      * @type {number}
      * @memberof DialogAutomationRunsResponseDto
      */
     total: number;
     /**
-     * .
+     * Курсор следующей страницы.
      * @type {string}
      * @memberof DialogAutomationRunsResponseDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,37 +22,37 @@ import {
 } from './ChannelsTreeRefreshErrorDto';
 
 /**
- * ChannelsTreeRefreshProcessResultDto.
+ * Поле ChannelsTreeRefreshProcessResultDto.
  * @export
  * @interface ChannelsTreeRefreshProcessResultDto
  */
 export interface ChannelsTreeRefreshProcessResultDto {
     /**
-     *
+     * Количество успешно обновленных каналов
      * @type {number}
      * @memberof ChannelsTreeRefreshProcessResultDto
      */
     refreshed: number;
     /**
-     *
+     * Количество пропущенных каналов
      * @type {number}
      * @memberof ChannelsTreeRefreshProcessResultDto
      */
     skipped: number;
     /**
-     *
+     * Количество каналов с ошибкой
      * @type {number}
      * @memberof ChannelsTreeRefreshProcessResultDto
      */
     failed: number;
     /**
-     *
+     * Список ошибок по каналам
      * @type {Array<ChannelsTreeRefreshErrorDto>}
      * @memberof ChannelsTreeRefreshProcessResultDto
      */
     channelErrors?: Array<ChannelsTreeRefreshErrorDto>;
     /**
-     *
+     * Время выполнения в миллисекундах
      * @type {number}
      * @memberof ChannelsTreeRefreshProcessResultDto
      */

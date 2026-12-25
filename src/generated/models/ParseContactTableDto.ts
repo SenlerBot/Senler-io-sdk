@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,43 +14,43 @@
 
 import { mapValues } from '../runtime';
 /**
- * ParseContactTableDto.
+ * Поле ParseContactTableDto.
  * @export
  * @interface ParseContactTableDto
  */
 export interface ParseContactTableDto {
     /**
-     * ,
+     * Канал, в который импортируются контакты
      * @type {string}
      * @memberof ParseContactTableDto
      */
     channelId: string;
     /**
-     * CSV, TSV TXT
+     * Имя исходного файла CSV, TSV или TXT
      * @type {string}
      * @memberof ParseContactTableDto
      */
     filename: string;
     /**
-     * Base64, 10 .
+     * Небольшой файл в Base64, до 10 МиБ. Для больших файлов используйте загрузку файла импорта
      * @type {string}
      * @memberof ParseContactTableDto
      */
     contentBase64: string;
     /**
-     * : auto, utf-8, windows-1251.
+     * Допустимые значения: auto, utf-8, windows-1251.
      * @type {string}
      * @memberof ParseContactTableDto
      */
     encoding?: ParseContactTableDtoEncodingEnum;
     /**
-     * : auto, ,, ;, .
+     * Допустимые значения: auto, ,, ;, .
      * @type {string}
      * @memberof ParseContactTableDto
      */
     delimiter?: ParseContactTableDtoDelimiterEnum;
     /**
-     * has header.
+     * Поле has header.
      * @type {boolean}
      * @memberof ParseContactTableDto
      */

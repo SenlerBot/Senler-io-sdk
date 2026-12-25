@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,31 +11,31 @@
  */
 import type { DialogBulkResultItemDto } from './DialogBulkResultItemDto';
 /**
- * DialogBulkProcessResultDto.
+ * Поле DialogBulkProcessResultDto.
  * @export
  * @interface DialogBulkProcessResultDto
  */
 export interface DialogBulkProcessResultDto {
     /**
-     *
+     * Изменено диалогов
      * @type {number}
      * @memberof DialogBulkProcessResultDto
      */
     updated: number;
     /**
-     *
+     * Пропущено диалогов
      * @type {number}
      * @memberof DialogBulkProcessResultDto
      */
     skipped: number;
     /**
-     *
+     * Диалогов с ошибками
      * @type {number}
      * @memberof DialogBulkProcessResultDto
      */
     failed: number;
     /**
-     * 100
+     * Последние 100 причин пропуска или ошибки
      * @type {Array<DialogBulkResultItemDto>}
      * @memberof DialogBulkProcessResultDto
      */

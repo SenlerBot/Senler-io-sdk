@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,43 +14,43 @@
 
 import { mapValues } from '../runtime';
 /**
- * EventMessageForwardingDto.
+ * Поле EventMessageForwardingDto.
  * @export
  * @interface EventMessageForwardingDto
  */
 export interface EventMessageForwardingDto {
     /**
-     *
+     * Сообщение переслано
      * @type {boolean}
      * @memberof EventMessageForwardingDto
      */
     isForwarded?: boolean;
     /**
-     *
+     * Количество пересылок
      * @type {number}
      * @memberof EventMessageForwardingDto
      */
     forwardCount?: number;
     /**
-     * :
+     * Откуда переслано: чат
      * @type {string}
      * @memberof EventMessageForwardingDto
      */
     fromChat?: string;
     /**
-     * :
+     * Откуда переслано: пользователь
      * @type {string}
      * @memberof EventMessageForwardingDto
      */
     fromUser?: string;
     /**
-     * UI AI-
+     * Короткий текстовый предпросмотр пересланного сообщения для UI и AI-контекста
      * @type {string}
      * @memberof EventMessageForwardingDto
      */
     previewText?: string;
     /**
-     *
+     * Время последней пересылки
      * @type {Date}
      * @memberof EventMessageForwardingDto
      */

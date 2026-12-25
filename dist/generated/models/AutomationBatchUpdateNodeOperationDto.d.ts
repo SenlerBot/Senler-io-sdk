@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,55 +12,55 @@
 import type { AutomationNodeConfigDto } from './AutomationNodeConfigDto';
 import type { AutomationNodePositionDto } from './AutomationNodePositionDto';
 /**
- * AutomationBatchUpdateNodeOperationDto.
+ * Поле AutomationBatchUpdateNodeOperationDto.
  * @export
  * @interface AutomationBatchUpdateNodeOperationDto
  */
 export interface AutomationBatchUpdateNodeOperationDto {
     /**
-     * .
+     * Изменить существующий шаг.
      * @type {string}
      * @memberof AutomationBatchUpdateNodeOperationDto
      */
     kind: AutomationBatchUpdateNodeOperationDtoKindEnum;
     /**
-     * instance_id , . expected_draft_revision.
+     * instance_id исходного шага, если форма редактирования открыта до чтения текущей ревизии черновика. Проверяется вместе с expected_draft_revision.
      * @type {string}
      * @memberof AutomationBatchUpdateNodeOperationDto
      */
     expectedInstanceId?: string;
     /**
-     * UUID .
+     * UUID изменяемого шага.
      * @type {string}
      * @memberof AutomationBatchUpdateNodeOperationDto
      */
     nodeId: string;
     /**
-     * .
+     * Новое название шага.
      * @type {string}
      * @memberof AutomationBatchUpdateNodeOperationDto
      */
     name?: string;
     /**
-     * .
+     * Полная новая конфигурация шага.
      * @type {AutomationNodeConfigDto}
      * @memberof AutomationBatchUpdateNodeOperationDto
      */
     config?: AutomationNodeConfigDto;
     /**
-     * x y. position expected_position_revision, config.
+     * Новая позиция на холсте по рекомендациям x и y. Для изменения только раскладки передайте position и expected_position_revision, не переписывая config.
      * @type {AutomationNodePositionDto}
      * @memberof AutomationBatchUpdateNodeOperationDto
      */
     position?: AutomationNodePositionDto;
     /**
-     * .
+     * Ожидаемая ревизия содержимого узла.
      * @type {number}
      * @memberof AutomationBatchUpdateNodeOperationDto
      */
     expectedContentRevision?: number;
     /**
-     * .
+     * Ожидаемая ревизия позиции узла.
      * @type {number}
      * @memberof AutomationBatchUpdateNodeOperationDto
      */

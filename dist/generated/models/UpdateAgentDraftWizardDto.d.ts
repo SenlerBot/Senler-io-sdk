@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,43 +12,43 @@
 import type { TrainingMode } from './TrainingMode';
 import type { WizardStep } from './WizardStep';
 /**
- * UpdateAgentDraftWizardDto.
+ * Поле UpdateAgentDraftWizardDto.
  * @export
  * @interface UpdateAgentDraftWizardDto
  */
 export interface UpdateAgentDraftWizardDto {
     /**
-     *
+     * Текущий шаг мастера создания агента
      * @type {WizardStep}
      * @memberof UpdateAgentDraftWizardDto
      */
     wizardCurrentStep?: WizardStep | null;
     /**
-     *
+     * Время обновления мастера создания агента
      * @type {Date}
      * @memberof UpdateAgentDraftWizardDto
      */
     wizardUpdatedAt?: Date | null;
     /**
-     * ID
+     * ID источников сайтов для мастера создания агента
      * @type {Array<string>}
      * @memberof UpdateAgentDraftWizardDto
      */
     wizardWebsiteSourceIds?: Array<string> | null;
     /**
-     * ID
+     * ID подключённых каналов для мастера создания агента
      * @type {Array<string>}
      * @memberof UpdateAgentDraftWizardDto
      */
     wizardChannelIds?: Array<string> | null;
     /**
-     *
+     * Глубина истории каналов в днях
      * @type {number}
      * @memberof UpdateAgentDraftWizardDto
      */
     wizardHistoryDepthDays?: number;
     /**
-     *
+     * Режим обучения мастера создания агента
      * @type {TrainingMode}
      * @memberof UpdateAgentDraftWizardDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,31 +14,31 @@
 
 import { mapValues } from '../runtime';
 /**
- * DeliveryHistoryRunDto.
+ * Поле DeliveryHistoryRunDto.
  * @export
  * @interface DeliveryHistoryRunDto
  */
 export interface DeliveryHistoryRunDto {
     /**
-     * ID
+     * ID запуска рассылки
      * @type {string}
      * @memberof DeliveryHistoryRunDto
      */
     id: string;
     /**
-     *
+     * Статус запуска рассылки
      * @type {string}
      * @memberof DeliveryHistoryRunDto
      */
     status: DeliveryHistoryRunDtoStatusEnum;
     /**
-     *
+     * Дата начала запуска
      * @type {Date}
      * @memberof DeliveryHistoryRunDto
      */
     startedAt: Date | null;
     /**
-     *
+     * Дата создания запуска
      * @type {Date}
      * @memberof DeliveryHistoryRunDto
      */

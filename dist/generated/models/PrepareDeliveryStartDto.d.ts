@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,19 +11,19 @@
  */
 import type { DeliveryAudienceFilterDto } from './DeliveryAudienceFilterDto';
 /**
- * PrepareDeliveryStartDto.
+ * Поле PrepareDeliveryStartDto.
  * @export
  * @interface PrepareDeliveryStartDto
  */
 export interface PrepareDeliveryStartDto {
     /**
-     * request id.
+     * Поле request id.
      * @type {string}
      * @memberof PrepareDeliveryStartDto
      */
     requestId: string;
     /**
-     * , . . {}. , API 409 . , ID , . .
+     * Полный набор условий аудитории, согласованный с пользователем. Обязателен для нового запуска через помощника. Для всей доступной базы передайте {}. Если условия отличаются от сохранённых, API вернёт 409 без ссылки на запуск. Сравниваются сами условия, включая все ID исключаемых сегментов, независимо от количества получателей. Поле не изменяет настройки.
      * @type {DeliveryAudienceFilterDto}
      * @memberof PrepareDeliveryStartDto
      */

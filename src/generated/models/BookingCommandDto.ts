@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -127,109 +127,109 @@ import {
 } from './BookingServiceInputDto';
 
 /**
- * BookingCommandDto.
+ * Поле BookingCommandDto.
  * @export
  * @interface BookingCommandDto
  */
 export interface BookingCommandDto {
     /**
-     *
+     * Изменить одну акцию или правило гибкой цены
      * @type {BookingPriceChangeDto}
      * @memberof BookingCommandDto
      */
     pricing?: BookingPriceChangeDto;
     /**
-     *
+     * Атомарное создание нескольких последовательных услуг в одном визите
      * @type {BookingCreateVisitDto}
      * @memberof BookingCommandDto
      */
     visit?: BookingCreateVisitDto;
     /**
-     * ;
+     * Стабильный ключ запроса; сохраняется при повторной попытке
      * @type {string}
      * @memberof BookingCommandDto
      */
     requestKey: string;
     /**
-     * ;
+     * Операция; передается только соответствующий ей объект
      * @type {BookingAction}
      * @memberof BookingCommandDto
      */
     action: BookingAction;
     /**
-     *
+     * Настройки
      * @type {BookingSettingsInputDto}
      * @memberof BookingCommandDto
      */
     settings?: BookingSettingsInputDto;
     /**
-     *
+     * Услуга
      * @type {BookingServiceInputDto}
      * @memberof BookingCommandDto
      */
     service?: BookingServiceInputDto;
     /**
-     *
+     * Категория услуг
      * @type {BookingCategoryInputDto}
      * @memberof BookingCommandDto
      */
     category?: BookingCategoryInputDto;
     /**
-     *
+     * Специализация
      * @type {BookingPositionInputDto}
      * @memberof BookingCommandDto
      */
     position?: BookingPositionInputDto;
     /**
-     *
+     * Специалист
      * @type {BookingSpecialistInputDto}
      * @memberof BookingCommandDto
      */
     specialist?: BookingSpecialistInputDto;
     /**
-     *
+     * Ресурс
      * @type {BookingResourceInputDto}
      * @memberof BookingCommandDto
      */
     resource?: BookingResourceInputDto;
     /**
-     *
+     * Удаление карточки каталога
      * @type {BookingCatalogDeleteDto}
      * @memberof BookingCommandDto
      */
     remove?: BookingCatalogDeleteDto;
     /**
-     *
+     * День недельного расписания
      * @type {BookingScheduleInputDto}
      * @memberof BookingCommandDto
      */
     schedule?: BookingScheduleInputDto;
     /**
-     *
+     * Исключение расписания на дату
      * @type {BookingExceptionInputDto}
      * @memberof BookingCommandDto
      */
     exception?: BookingExceptionInputDto;
     /**
-     *
+     * Занятие
      * @type {BookingSessionInputDto}
      * @memberof BookingCommandDto
      */
     session?: BookingSessionInputDto;
     /**
-     *
+     * Серия занятий
      * @type {BookingSeriesInputDto}
      * @memberof BookingCommandDto
      */
     series?: BookingSeriesInputDto;
     /**
-     *
+     * Новая запись
      * @type {BookingCreateAppointmentDto}
      * @memberof BookingCommandDto
      */
     appointment?: BookingCreateAppointmentDto;
     /**
-     * id
+     * Изменение записи или отмена занятия по id и версии
      * @type {BookingChangeAppointmentDto}
      * @memberof BookingCommandDto
      */

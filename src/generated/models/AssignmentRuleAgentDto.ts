@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,31 +14,31 @@
 
 import { mapValues } from '../runtime';
 /**
- * AssignmentRuleAgentDto.
+ * Поле AssignmentRuleAgentDto.
  * @export
  * @interface AssignmentRuleAgentDto
  */
 export interface AssignmentRuleAgentDto {
     /**
-     * ID
+     * ID агента
      * @type {string}
      * @memberof AssignmentRuleAgentDto
      */
     id: string;
     /**
-     *
+     * Название агента
      * @type {string}
      * @memberof AssignmentRuleAgentDto
      */
     name: string;
     /**
-     *
+     * Аватар агента
      * @type {string}
      * @memberof AssignmentRuleAgentDto
      */
     avatarUrl?: string | null;
     /**
-     *
+     * Активен ли агент
      * @type {boolean}
      * @memberof AssignmentRuleAgentDto
      */

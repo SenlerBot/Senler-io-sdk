@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,49 +29,49 @@ import {
 } from './AutomationNodePositionDto';
 
 /**
- * UpdateAutomationNodeDto.
+ * Поле UpdateAutomationNodeDto.
  * @export
  * @interface UpdateAutomationNodeDto
  */
 export interface UpdateAutomationNodeDto {
     /**
-     * instance_id . .
+     * instance_id шага из прочитанного черновика. Меняется после восстановления версии.
      * @type {string}
      * @memberof UpdateAutomationNodeDto
      */
     expectedInstanceId: string;
     /**
-     * .
+     * Новое отображаемое название.
      * @type {string}
      * @memberof UpdateAutomationNodeDto
      */
     name?: string;
     /**
-     * .
+     * Новые настройки узла.
      * @type {AutomationNodeConfigDto}
      * @memberof UpdateAutomationNodeDto
      */
     config?: AutomationNodeConfigDto;
     /**
-     * x y. position expected_position_revision, config.
+     * Новая позиция на холсте по рекомендациям x и y. Для изменения только раскладки передайте position и expected_position_revision, не переписывая config.
      * @type {AutomationNodePositionDto}
      * @memberof UpdateAutomationNodeDto
      */
     position?: AutomationNodePositionDto;
     /**
-     * .
+     * Ожидаемая ревизия содержимого.
      * @type {number}
      * @memberof UpdateAutomationNodeDto
      */
     expectedContentRevision?: number;
     /**
-     * .
+     * Ожидаемая ревизия позиции.
      * @type {number}
      * @memberof UpdateAutomationNodeDto
      */
     expectedPositionRevision?: number;
     /**
-     * UUID .
+     * Идемпотентный UUID операции.
      * @type {string}
      * @memberof UpdateAutomationNodeDto
      */

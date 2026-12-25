@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,43 +11,43 @@
  */
 import type { LandingVariantInitialContentDtoAction } from './LandingVariantInitialContentDtoAction';
 /**
- * CreateLandingActionBlockDto.
+ * Поле CreateLandingActionBlockDto.
  * @export
  * @interface CreateLandingActionBlockDto
  */
 export interface CreateLandingActionBlockDto {
     /**
-     * ID . ID .
+     * Постоянный ID нового блока. Повтор с тем же ID возвращает существующий блок без повторного создания.
      * @type {string}
      * @memberof CreateLandingActionBlockDto
      */
     blockId?: string;
     /**
-     * ;
+     * Вариант страницы; по умолчанию запасная страница
      * @type {string}
      * @memberof CreateLandingActionBlockDto
      */
     pageVariantId?: string;
     /**
-     * order_revision . 409 .
+     * Текущая order_revision из последнего чтения или ответа записи. При конфликте 409 перечитайте порядок перед повтором.
      * @type {number}
      * @memberof CreateLandingActionBlockDto
      */
     expectedOrderRevision: number;
     /**
-     *
+     * Тип блока с поддержкой визуальной кнопки и действия
      * @type {string}
      * @memberof CreateLandingActionBlockDto
      */
     type: CreateLandingActionBlockDtoTypeEnum;
     /**
-     *
+     * Показывать блок на странице
      * @type {boolean}
      * @memberof CreateLandingActionBlockDto
      */
     isVisible: boolean;
     /**
-     * ; type (mixed type)
+     * Типизированное содержимое блока; вариант определяется полем type блока (mixed type)
      * @type {{ [key: string]: any; }}
      * @memberof CreateLandingActionBlockDto
      */
@@ -61,13 +61,13 @@ export interface CreateLandingActionBlockDto {
      */
     action?: LandingVariantInitialContentDtoAction | null;
     /**
-     *
+     * Поставить новый блок после указанного логического блока
      * @type {string}
      * @memberof CreateLandingActionBlockDto
      */
     afterBlockId?: string;
     /**
-     *
+     * Поставить новый блок перед указанным логическим блоком
      * @type {string}
      * @memberof CreateLandingActionBlockDto
      */

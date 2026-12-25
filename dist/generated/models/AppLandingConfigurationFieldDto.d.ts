@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,37 +10,37 @@
  * Do not edit the class manually.
  */
 /**
- * AppLandingConfigurationFieldDto.
+ * Поле AppLandingConfigurationFieldDto.
  * @export
  * @interface AppLandingConfigurationFieldDto
  */
 export interface AppLandingConfigurationFieldDto {
     /**
-     * ,
+     * Ключ настройки, передаваемый обработчику приложения
      * @type {string}
      * @memberof AppLandingConfigurationFieldDto
      */
     key: string;
     /**
-     *
+     * Название поля в редакторе лендинга
      * @type {string}
      * @memberof AppLandingConfigurationFieldDto
      */
     title: string;
     /**
-     *
+     * Подсказка владельцу лендинга
      * @type {string}
      * @memberof AppLandingConfigurationFieldDto
      */
     description: string;
     /**
-     *
+     * Тип значения настройки
      * @type {string}
      * @memberof AppLandingConfigurationFieldDto
      */
     type: AppLandingConfigurationFieldDtoTypeEnum;
     /**
-     *
+     * Обязательно заполнить до публикации лендинга
      * @type {boolean}
      * @memberof AppLandingConfigurationFieldDto
      */

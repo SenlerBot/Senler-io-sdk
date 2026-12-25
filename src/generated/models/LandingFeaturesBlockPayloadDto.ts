@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,19 +29,19 @@ import {
 } from './LandingFeatureItemDto';
 
 /**
- * LandingFeaturesBlockPayloadDto.
+ * Поле LandingFeaturesBlockPayloadDto.
  * @export
  * @interface LandingFeaturesBlockPayloadDto
  */
 export interface LandingFeaturesBlockPayloadDto {
     /**
-     *
+     * Заголовок и вводный текст списка преимуществ
      * @type {LandingTextContentDto}
      * @memberof LandingFeaturesBlockPayloadDto
      */
     content: LandingTextContentDto;
     /**
-     * .
+     * Список элементов ответа.
      * @type {Array<LandingFeatureItemDto>}
      * @memberof LandingFeaturesBlockPayloadDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,67 +14,67 @@
 
 import { mapValues } from '../runtime';
 /**
- * SupportScheduleAssignmentDto.
+ * Поле SupportScheduleAssignmentDto.
  * @export
  * @interface SupportScheduleAssignmentDto
  */
 export interface SupportScheduleAssignmentDto {
     /**
-     * : (is_day_off)
+     * Отпуск: всегда также является нерабочим днем (is_day_off)
      * @type {boolean}
      * @memberof SupportScheduleAssignmentDto
      */
     isVacation: boolean;
     /**
-     * ( ):
+     * Нерабочий день (выходной или отпуск): не учитывается как рабочий интервал
      * @type {boolean}
      * @memberof SupportScheduleAssignmentDto
      */
     isDayOff: boolean;
     /**
-     * ; null , []
+     * Ограничение групп на смену; null означает все текущие группы оператора, [] — без групп
      * @type {Array<string>}
      * @memberof SupportScheduleAssignmentDto
      */
     groupIds: Array<string> | null;
     /**
-     * ID
+     * ID назначения
      * @type {string}
      * @memberof SupportScheduleAssignmentDto
      */
     id: string;
     /**
-     * ID
+     * ID проекта
      * @type {string}
      * @memberof SupportScheduleAssignmentDto
      */
     projectId: string;
     /**
-     *
+     * Начало назначения оператора
      * @type {Date}
      * @memberof SupportScheduleAssignmentDto
      */
     startsAt: Date;
     /**
-     *
+     * Конец назначения оператора
      * @type {Date}
      * @memberof SupportScheduleAssignmentDto
      */
     endsAt: Date;
     /**
-     * ID -
+     * ID участника проекта-оператора
      * @type {string}
      * @memberof SupportScheduleAssignmentDto
      */
     projectMemberId: string;
     /**
-     * ID ,
+     * ID смены, если назначение сделано по шаблону
      * @type {string}
      * @memberof SupportScheduleAssignmentDto
      */
     shiftId: string | null;
     /**
-     *
+     * Заметка календаря
      * @type {string}
      * @memberof SupportScheduleAssignmentDto
      */

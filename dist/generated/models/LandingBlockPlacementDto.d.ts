@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,49 +10,49 @@
  * Do not edit the class manually.
  */
 /**
- * LandingBlockPlacementDto.
+ * Поле LandingBlockPlacementDto.
  * @export
  * @interface LandingBlockPlacementDto
  */
 export interface LandingBlockPlacementDto {
     /**
-     * block id.
+     * Поле block id.
      * @type {string}
      * @memberof LandingBlockPlacementDto
      */
     blockId: string;
     /**
-     * page variant id.
+     * Поле page variant id.
      * @type {string}
      * @memberof LandingBlockPlacementDto
      */
     pageVariantId: string;
     /**
-     * position key.
+     * Поле position key.
      * @type {string}
      * @memberof LandingBlockPlacementDto
      */
     positionKey: string;
     /**
-     * is visible.
+     * Поле is visible.
      * @type {boolean}
      * @memberof LandingBlockPlacementDto
      */
     isVisible: boolean;
     /**
-     * rule id.
+     * Поле rule id.
      * @type {string}
      * @memberof LandingBlockPlacementDto
      */
     ruleId: string | null;
     /**
-     * null ,
+     * null — скрыть, если результат не связан с вариантом
      * @type {string}
      * @memberof LandingBlockPlacementDto
      */
     fallbackVariantId: string | null;
     /**
-     * revision.
+     * Поле revision.
      * @type {number}
      * @memberof LandingBlockPlacementDto
      */

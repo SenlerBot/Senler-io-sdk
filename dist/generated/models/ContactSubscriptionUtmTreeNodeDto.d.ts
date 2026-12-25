@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,37 +11,37 @@
  */
 import type { ContactSubscriptionUtmPathDto } from './ContactSubscriptionUtmPathDto';
 /**
- * ContactSubscriptionUtmTreeNodeDto.
+ * Поле ContactSubscriptionUtmTreeNodeDto.
  * @export
  * @interface ContactSubscriptionUtmTreeNodeDto
  */
 export interface ContactSubscriptionUtmTreeNodeDto {
     /**
-     * ID
+     * Непрозрачный ID узла для запроса следующего уровня
      * @type {string}
      * @memberof ContactSubscriptionUtmTreeNodeDto
      */
     id: string;
     /**
-     * UTM
+     * Уровень узла в дереве UTM
      * @type {string}
      * @memberof ContactSubscriptionUtmTreeNodeDto
      */
     level: ContactSubscriptionUtmTreeNodeDtoLevelEnum;
     /**
-     * UTM
+     * Значение UTM на этом уровне
      * @type {string}
      * @memberof ContactSubscriptionUtmTreeNodeDto
      */
     value: string | null;
     /**
-     * utm_source
+     * Канонический путь от utm_source до этого узла
      * @type {ContactSubscriptionUtmPathDto}
      * @memberof ContactSubscriptionUtmTreeNodeDto
      */
     path: ContactSubscriptionUtmPathDto;
     /**
-     * UTM-
+     * Есть ли у узла более глубокие UTM-уровни
      * @type {boolean}
      * @memberof ContactSubscriptionUtmTreeNodeDto
      */

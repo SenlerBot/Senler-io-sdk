@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,19 +10,19 @@
  * Do not edit the class manually.
  */
 /**
- * DialogVariableArrayMutationResponseDto.
+ * Поле DialogVariableArrayMutationResponseDto.
  * @export
  * @interface DialogVariableArrayMutationResponseDto
  */
 export interface DialogVariableArrayMutationResponseDto {
     /**
-     *
+     * Изменился ли массив
      * @type {boolean}
      * @memberof DialogVariableArrayMutationResponseDto
      */
     applied: boolean;
     /**
-     * value.
+     * Список значений поля value.
      * @type {Array<{ [key: string]: any; }>}
      * @memberof DialogVariableArrayMutationResponseDto
      */
@@ -30,7 +30,7 @@ export interface DialogVariableArrayMutationResponseDto {
         [key: string]: any;
     }> | null;
     /**
-     *
+     * Количество элементов
      * @type {number}
      * @memberof DialogVariableArrayMutationResponseDto
      */

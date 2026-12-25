@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,25 +14,25 @@
 
 import { mapValues } from '../runtime';
 /**
- * error.
+ * Поле error.
  * @export
  * @interface Publish409ResponseErrorOneOf1
  */
 export interface Publish409ResponseErrorOneOf1 {
     /**
-     * : automation.edit_conflict.
+     * Допустимые значения: automation.edit_conflict.
      * @type {string}
      * @memberof Publish409ResponseErrorOneOf1
      */
     name: Publish409ResponseErrorOneOf1NameEnum;
     /**
-     * msg.
+     * Поле msg.
      * @type {string}
      * @memberof Publish409ResponseErrorOneOf1
      */
     msg: string;
     /**
-     * , .
+     * Основной объект с данными, возвращенными методом.
      * @type {{ [key: string]: any; }}
      * @memberof Publish409ResponseErrorOneOf1
      */

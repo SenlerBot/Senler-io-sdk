@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -49,63 +49,63 @@ export interface TrafficMarksListRequest {
  */
 export declare class TrafficMarksApi extends runtime.BaseAPI {
     /**
-     * parent_id utm_source. UTM-; .
-     * UTM
+     * Без parent_id возвращает utm_source. При раскрытии узла возвращает только следующий UTM-уровень; соседние узлы загружаются страницами.
+     * Получить страницу узлов дерева UTM
      */
     getStatisticsTreeRaw(requestParameters: GetStatisticsTreeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TrafficMarkStatisticsTreeResponseDto>>;
     /**
-     * parent_id utm_source. UTM-; .
-     * UTM
+     * Без parent_id возвращает utm_source. При раскрытии узла возвращает только следующий UTM-уровень; соседние узлы загружаются страницами.
+     * Получить страницу узлов дерева UTM
      */
     getStatisticsTree(requestParameters: GetStatisticsTreeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TrafficMarkStatisticsTreeResponseDto>;
     /**
-     * .
-     *
+     * Возвращает архивную метку в список активных меток проекта.
+     * Восстановить архивную метку трафика
      */
     restoreRaw(requestParameters: RestoreRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TrafficMarkResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает архивную метку в список активных меток проекта.
+     * Восстановить архивную метку трафика
      */
     restore(requestParameters: RestoreRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TrafficMarkResponseDto>;
     /**
-     * UTM-.
-     * UTM-
+     * Создаёт метку либо восстанавливает архивную метку с тем же названием и полностью совпадающими UTM-значениями.
+     * Создать переиспользуемую UTM-метку проекта
      */
     trafficMarksCreateRaw(requestParameters: TrafficMarksCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TrafficMarkResponseDto>>;
     /**
-     * UTM-.
-     * UTM-
+     * Создаёт метку либо восстанавливает архивную метку с тем же названием и полностью совпадающими UTM-значениями.
+     * Создать переиспользуемую UTM-метку проекта
      */
     trafficMarksCreate(requestParameters: TrafficMarksCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TrafficMarkResponseDto>;
     /**
-     * . ID .
-     *
+     * Мягко архивирует метку. Ранее опубликованные ссылки с её публичным ID продолжают распознаваться.
+     * Архивировать метку трафика
      */
     trafficMarksDeactivateRaw(requestParameters: TrafficMarksDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TrafficMarkResponseDto>>;
     /**
-     * . ID .
-     *
+     * Мягко архивирует метку. Ранее опубликованные ссылки с её публичным ID продолжают распознаваться.
+     * Архивировать метку трафика
      */
     trafficMarksDeactivate(requestParameters: TrafficMarksDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TrafficMarkResponseDto>;
     /**
-     * . , , , . , : . . ; UTM .
-     *
+     * Возвращает только успешные вступления через прямые ссылки и лендинги за период вступлений. Клики, посещения, ручные добавления, ключевые слова и автоматизации в эту статистику не входят. Это события вступления, а не уникальные браузеры: не приравнивайте результат к подпискам в статистике лендинга даже при одинаковых датах. Статистика лендинга использует период показов и семидневное окно атрибуции. Для сравнения явно укажите обе границы периода и единицу подсчёта; для разбивки по UTM используйте дерево статистики меток.
+     * Получить статистику вступлений по меткам трафика
      */
     trafficMarksGetStatisticsRaw(requestParameters: TrafficMarksGetStatisticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TrafficMarkStatisticsResponseDto>>;
     /**
-     * . , , , . , : . . ; UTM .
-     *
+     * Возвращает только успешные вступления через прямые ссылки и лендинги за период вступлений. Клики, посещения, ручные добавления, ключевые слова и автоматизации в эту статистику не входят. Это события вступления, а не уникальные браузеры: не приравнивайте результат к подпискам в статистике лендинга даже при одинаковых датах. Статистика лендинга использует период показов и семидневное окно атрибуции. Для сравнения явно укажите обе границы периода и единицу подсчёта; для разбивки по UTM используйте дерево статистики меток.
+     * Получить статистику вступлений по меткам трафика
      */
     trafficMarksGetStatistics(requestParameters: TrafficMarksGetStatisticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TrafficMarkStatisticsResponseDto>;
     /**
-     * .
-     * UTM-
+     * Возвращает активные и архивные метки проекта для выбора и восстановления.
+     * Получить переиспользуемые UTM-метки проекта
      */
     trafficMarksListRaw(requestParameters: TrafficMarksListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TrafficMarksListResponseDto>>;
     /**
-     * .
-     * UTM-
+     * Возвращает активные и архивные метки проекта для выбора и восстановления.
+     * Получить переиспользуемые UTM-метки проекта
      */
     trafficMarksList(requestParameters: TrafficMarksListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TrafficMarksListResponseDto>;
 }

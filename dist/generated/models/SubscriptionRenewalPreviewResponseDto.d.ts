@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,61 +11,61 @@
  */
 import type { SubscriptionInvoiceLineDto } from './SubscriptionInvoiceLineDto';
 /**
- * SubscriptionRenewalPreviewResponseDto.
+ * Поле SubscriptionRenewalPreviewResponseDto.
  * @export
  * @interface SubscriptionRenewalPreviewResponseDto
  */
 export interface SubscriptionRenewalPreviewResponseDto {
     /**
-     *
+     * Отпечаток расчёта для подтверждения именно этой покупки
      * @type {string}
      * @memberof SubscriptionRenewalPreviewResponseDto
      */
     quoteHash: string;
     /**
-     *
+     * Выбранный общий период продления
      * @type {string}
      * @memberof SubscriptionRenewalPreviewResponseDto
      */
     period: SubscriptionRenewalPreviewResponseDtoPeriodEnum;
     /**
-     * : USD, RUB.
+     * Допустимые значения: USD, RUB.
      * @type {string}
      * @memberof SubscriptionRenewalPreviewResponseDto
      */
     currency: SubscriptionRenewalPreviewResponseDtoCurrencyEnum;
     /**
-     * , (/); : 1.25 = 125
+     * Полная сумма ближайшего продления, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof SubscriptionRenewalPreviewResponseDto
      */
     totalAmount: number;
     /**
-     * , , (/); : 1.25 = 125
+     * Часть суммы, оплачиваемая с баланса проекта, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof SubscriptionRenewalPreviewResponseDto
      */
     balanceAmount: number;
     /**
-     * , , (/); : 1.25 = 125
+     * Часть суммы, которую нужно оплатить через платёжную систему, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof SubscriptionRenewalPreviewResponseDto
      */
     externalAmount: number;
     /**
-     *
+     * Дата начала оплачиваемого продления
      * @type {Date}
      * @memberof SubscriptionRenewalPreviewResponseDto
      */
     renewalAt: Date;
     /**
-     * ,
+     * Общая дата, до которой выравниваются позиции
      * @type {Date}
      * @memberof SubscriptionRenewalPreviewResponseDto
      */
     renewalUntil: Date;
     /**
-     * lines.
+     * Список значений поля lines.
      * @type {Array<SubscriptionInvoiceLineDto>}
      * @memberof SubscriptionRenewalPreviewResponseDto
      */

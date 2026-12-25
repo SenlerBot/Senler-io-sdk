@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,49 +14,49 @@
 
 import { mapValues } from '../runtime';
 /**
- * SupportShiftDto.
+ * Поле SupportShiftDto.
  * @export
  * @interface SupportShiftDto
  */
 export interface SupportShiftDto {
     /**
-     * ID
+     * ID смены
      * @type {string}
      * @memberof SupportShiftDto
      */
     id: string;
     /**
-     * ID
+     * ID проекта
      * @type {string}
      * @memberof SupportShiftDto
      */
     projectId: string;
     /**
-     *
+     * Название смены
      * @type {string}
      * @memberof SupportShiftDto
      */
     name: string;
     /**
-     * 00:00
+     * Начало шаблона смены в минутах от локального 00:00 на клиенте
      * @type {number}
      * @memberof SupportShiftDto
      */
     startMinute: number;
     /**
-     * 00:00
+     * Конец шаблона смены в минутах от локального 00:00 на клиенте
      * @type {number}
      * @memberof SupportShiftDto
      */
     endMinute: number;
     /**
-     *
+     * Шаблон смены заканчивается на следующий день
      * @type {boolean}
      * @memberof SupportShiftDto
      */
     endsNextDay: boolean;
     /**
-     *
+     * Смена активна
      * @type {boolean}
      * @memberof SupportShiftDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * EventDeliveryEmailDataDto.
+ * Поле EventDeliveryEmailDataDto.
  * @export
  * @interface EventDeliveryEmailDataDto
  */
 export interface EventDeliveryEmailDataDto {
     /**
-     * Email Message-ID In-Reply-To
+     * Email Message-ID для заголовка In-Reply-To
      * @type {string}
      * @memberof EventDeliveryEmailDataDto
      */
     messageId: string;
     /**
-     * References
+     * Цепочка заголовка References с исходным сообщением
      * @type {Array<string>}
      * @memberof EventDeliveryEmailDataDto
      */
     references?: Array<string>;
     /**
-     * email-
+     * Адрес получателя ответа из исходного email-события
      * @type {string}
      * @memberof EventDeliveryEmailDataDto
      */

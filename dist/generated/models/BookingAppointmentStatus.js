@@ -3,7 +3,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -20,7 +20,7 @@ exports.BookingAppointmentStatusFromJSONTyped = BookingAppointmentStatusFromJSON
 exports.BookingAppointmentStatusToJSON = BookingAppointmentStatusToJSON;
 exports.BookingAppointmentStatusToJSONTyped = BookingAppointmentStatusToJSONTyped;
 /**
- * : pending, confirmed, arrived, completed, cancelled, no_show, waiting.
+ * Допустимые значения: pending, confirmed, arrived, completed, cancelled, no_show, waiting.
  * @export
  */
 exports.BookingAppointmentStatus = {

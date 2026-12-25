@@ -3,7 +3,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -54,8 +54,8 @@ const index_1 = require("../models/index");
  */
 class ModelsApi extends runtime.BaseAPI {
     /**
-     * ,
-     *
+     * Возвращает список доступных моделей с возможностью фильтрации по типу, назначению и специальной возможности
+     * Получить доступные модели
      */
     async modelsListRaw(requestParameters, initOverrides) {
         const queryParameters = {};
@@ -81,8 +81,8 @@ class ModelsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AvailableModelsResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * ,
-     *
+     * Возвращает список доступных моделей с возможностью фильтрации по типу, назначению и специальной возможности
+     * Получить доступные модели
      */
     async modelsList(requestParameters = {}, initOverrides) {
         const response = await this.modelsListRaw(requestParameters, initOverrides);

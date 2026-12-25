@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * AppSubscriptionLinkCapabilityResponseDto.
+ * Поле AppSubscriptionLinkCapabilityResponseDto.
  * @export
  * @interface AppSubscriptionLinkCapabilityResponseDto
  */
 export interface AppSubscriptionLinkCapabilityResponseDto {
     /**
-     *
+     * Способ открытия или создания подписки
      * @type {string}
      * @memberof AppSubscriptionLinkCapabilityResponseDto
      */
     kind: AppSubscriptionLinkCapabilityResponseDtoKindEnum;
     /**
-     * ,
+     * Точный тип ресурса, который должен быть сохранён в шаге
      * @type {string}
      * @memberof AppSubscriptionLinkCapabilityResponseDto
      */
     resourceType: AppSubscriptionLinkCapabilityResponseDtoResourceTypeEnum;
     /**
-     * ; -
+     * Совместимые типы каналов; пустой список означает общую веб-ссылку
      * @type {Array<string>}
      * @memberof AppSubscriptionLinkCapabilityResponseDto
      */

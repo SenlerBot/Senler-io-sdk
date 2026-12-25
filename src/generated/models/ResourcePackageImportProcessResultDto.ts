@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,79 +22,79 @@ import {
 } from './ResourcePackagePlanItemDto';
 
 /**
- * ResourcePackageImportProcessResultDto.
+ * Поле ResourcePackageImportProcessResultDto.
  * @export
  * @interface ResourcePackageImportProcessResultDto
  */
 export interface ResourcePackageImportProcessResultDto {
     /**
-     *
+     * Все ресурсы пакета проверены и включены
      * @type {boolean}
      * @memberof ResourcePackageImportProcessResultDto
      */
     activated: boolean;
     /**
-     * UUID
+     * UUID импорта
      * @type {string}
      * @memberof ResourcePackageImportProcessResultDto
      */
     importId: string;
     /**
-     * UUID
+     * UUID пакета
      * @type {string}
      * @memberof ResourcePackageImportProcessResultDto
      */
     packageId: string;
     /**
-     * UUID
+     * UUID целевого проекта
      * @type {string}
      * @memberof ResourcePackageImportProcessResultDto
      */
     targetProjectId: string;
     /**
-     *
+     * Статус импорта
      * @type {string}
      * @memberof ResourcePackageImportProcessResultDto
      */
     status: ResourcePackageImportProcessResultDtoStatusEnum;
     /**
-     *
+     * Последний завершённый этап импорта
      * @type {string}
      * @memberof ResourcePackageImportProcessResultDto
      */
     stage: ResourcePackageImportProcessResultDtoStageEnum;
     /**
-     * ID
+     * ID созданного или сопоставленного корневого ресурса
      * @type {string}
      * @memberof ResourcePackageImportProcessResultDto
      */
     rootResourceId?: string | null;
     /**
-     * ID
+     * Карта ID внутри пакета
      * @type {{ [key: string]: string; }}
      * @memberof ResourcePackageImportProcessResultDto
      */
     idMap: { [key: string]: string; };
     /**
-     *
+     * Созданные ресурсы
      * @type {Array<ResourcePackagePlanItemDto>}
      * @memberof ResourcePackageImportProcessResultDto
      */
     created: Array<ResourcePackagePlanItemDto>;
     /**
-     *
+     * Пропущенные ресурсы
      * @type {Array<ResourcePackagePlanItemDto>}
      * @memberof ResourcePackageImportProcessResultDto
      */
     skipped: Array<ResourcePackagePlanItemDto>;
     /**
-     *
+     * Ресурсы с ошибками
      * @type {Array<ResourcePackagePlanItemDto>}
      * @memberof ResourcePackageImportProcessResultDto
      */
     failed: Array<ResourcePackagePlanItemDto>;
     /**
-     *
+     * Время выполнения в миллисекундах
      * @type {number}
      * @memberof ResourcePackageImportProcessResultDto
      */

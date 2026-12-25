@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,31 +10,31 @@
  * Do not edit the class manually.
  */
 /**
- * AutomationGroupBoundsDto.
+ * Поле AutomationGroupBoundsDto.
  * @export
  * @interface AutomationGroupBoundsDto
  */
 export interface AutomationGroupBoundsDto {
     /**
-     * .
+     * Координата левой границы группы.
      * @type {number}
      * @memberof AutomationGroupBoundsDto
      */
     x: number;
     /**
-     * .
+     * Координата верхней границы группы.
      * @type {number}
      * @memberof AutomationGroupBoundsDto
      */
     y: number;
     /**
-     * .
+     * Ширина группы.
      * @type {number}
      * @memberof AutomationGroupBoundsDto
      */
     width: number;
     /**
-     * .
+     * Высота группы.
      * @type {number}
      * @memberof AutomationGroupBoundsDto
      */

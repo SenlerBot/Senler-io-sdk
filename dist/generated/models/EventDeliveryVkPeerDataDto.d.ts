@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,19 +10,19 @@
  * Do not edit the class manually.
  */
 /**
- * EventDeliveryVkPeerDataDto.
+ * Поле EventDeliveryVkPeerDataDto.
  * @export
  * @interface EventDeliveryVkPeerDataDto
  */
 export interface EventDeliveryVkPeerDataDto {
     /**
-     * VK-
+     * Тип VK-доставки
      * @type {string}
      * @memberof EventDeliveryVkPeerDataDto
      */
     kind: EventDeliveryVkPeerDataDtoKindEnum;
     /**
-     * ID VK,
+     * ID сообщения VK, на которое дан ответ
      * @type {string}
      * @memberof EventDeliveryVkPeerDataDto
      */

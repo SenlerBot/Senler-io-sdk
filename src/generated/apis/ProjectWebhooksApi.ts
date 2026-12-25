@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -179,8 +180,8 @@ export interface SecretRotateRequest {
 export class ProjectWebhooksApi extends runtime.BaseAPI {
 
     /**
-     * .
-     *
+     * Возвращает страницу истории уведомлений выбранного вебхука с параметрами фильтрации запроса.
+     * История доставки вебхука проекта
      */
     async getDeliveriesRaw(requestParameters: GetDeliveriesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppWebhookDeliveryTaskPageResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -241,11 +242,7 @@ export class ProjectWebhooksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/project-webhooks/{id}/deliveries`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -257,8 +254,8 @@ export class ProjectWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает страницу истории уведомлений выбранного вебхука с параметрами фильтрации запроса.
+     * История доставки вебхука проекта
      */
     async getDeliveries(requestParameters: GetDeliveriesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppWebhookDeliveryTaskPageResponseDto> {
         const response = await this.getDeliveriesRaw(requestParameters, initOverrides);
@@ -266,8 +263,8 @@ export class ProjectWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает сведения об одном уведомлении, включая отправленный запрос и результат доставки.
+     * Запрос и ответ доставки вебхука проекта
      */
     async getDeliveries2Raw(requestParameters: GetDeliveries2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectWebhookDeliveryTaskResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -303,11 +300,7 @@ export class ProjectWebhooksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/project-webhooks/{id}/deliveries/{taskId}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))).replace(`{${"taskId"}}`, encodeURIComponent(String(requestParameters['taskId']))),
             method: 'GET',
@@ -319,8 +312,8 @@ export class ProjectWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает сведения об одном уведомлении, включая отправленный запрос и результат доставки.
+     * Запрос и ответ доставки вебхука проекта
      */
     async getDeliveries2(requestParameters: GetDeliveries2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectWebhookDeliveryTaskResponseDto> {
         const response = await this.getDeliveries2Raw(requestParameters, initOverrides);
@@ -328,8 +321,8 @@ export class ProjectWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает отдельные попытки отправки выбранного уведомления и их результаты.
+     * Попытки доставки запроса вебхука проекта
      */
     async getDeliveriesAttemptsRaw(requestParameters: GetDeliveriesAttemptsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<ProjectWebhookDeliveryAttemptResponseDto>>> {
         if (requestParameters['id'] == null) {
@@ -365,11 +358,7 @@ export class ProjectWebhooksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/project-webhooks/{id}/deliveries/{taskId}/attempts`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))).replace(`{${"taskId"}}`, encodeURIComponent(String(requestParameters['taskId']))),
             method: 'GET',
@@ -381,8 +370,8 @@ export class ProjectWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает отдельные попытки отправки выбранного уведомления и их результаты.
+     * Попытки доставки запроса вебхука проекта
      */
     async getDeliveriesAttempts(requestParameters: GetDeliveriesAttemptsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<ProjectWebhookDeliveryAttemptResponseDto>> {
         const response = await this.getDeliveriesAttemptsRaw(requestParameters, initOverrides);
@@ -390,8 +379,8 @@ export class ProjectWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * 50 . queued Senler; received Hermes; processing ; completed/failed ; expired . 7 . 24 , 1000 . .
-     * Hermes
+     * До 50 записей с курсорной пагинацией. queued — в очереди Senler; received — сохранено в локальной очереди Hermes; processing — обработка начата; completed/failed — обработка завершена; expired — срок обработки истёк. История хранится 7 дней. Данные незавершённых событий сохраняются до 24 часов с постановки в очередь, до 1000 событий на подписку. Повторное подключение не запускает начатую обработку заново.
+     * Получение и обработка событий Hermes
      */
     async getHermesDeliveriesRaw(requestParameters: GetHermesDeliveriesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HermesDeliveryPageDto>> {
         if (requestParameters['projectId'] == null) {
@@ -424,11 +413,7 @@ export class ProjectWebhooksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/project-webhooks/{id}/hermes/deliveries`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -440,8 +425,8 @@ export class ProjectWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * 50 . queued Senler; received Hermes; processing ; completed/failed ; expired . 7 . 24 , 1000 . .
-     * Hermes
+     * До 50 записей с курсорной пагинацией. queued — в очереди Senler; received — сохранено в локальной очереди Hermes; processing — обработка начата; completed/failed — обработка завершена; expired — срок обработки истёк. История хранится 7 дней. Данные незавершённых событий сохраняются до 24 часов с постановки в очередь, до 1000 событий на подписку. Повторное подключение не запускает начатую обработку заново.
+     * Получение и обработка событий Hermes
      */
     async getHermesDeliveries(requestParameters: GetHermesDeliveriesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HermesDeliveryPageDto> {
         const response = await this.getHermesDeliveriesRaw(requestParameters, initOverrides);
@@ -449,8 +434,8 @@ export class ProjectWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает текущий секрет для проверки подписи уведомлений этого вебхука.
+     * Получить секрет подписи вебхука проекта
      */
     async getSecretRaw(requestParameters: GetSecretRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectWebhookSecretResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -479,11 +464,7 @@ export class ProjectWebhooksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_webhooks"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_webhooks"]]]);
         const response = await this.request({
             path: `/api/project-webhooks/{id}/secret`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -495,8 +476,8 @@ export class ProjectWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает текущий секрет для проверки подписи уведомлений этого вебхука.
+     * Получить секрет подписи вебхука проекта
      */
     async getSecret(requestParameters: GetSecretRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectWebhookSecretResponseDto> {
         const response = await this.getSecretRaw(requestParameters, initOverrides);
@@ -504,8 +485,8 @@ export class ProjectWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * scoped credentials. client_id . ; . stdin, . MCP ; .
-     * Hermes
+     * Закрепляет подписку за одной установкой и возвращает scoped credentials. client_id генерирует плагин и хранит между запусками. Повторный вызов той же установки обновляет настройки; чужая установка получает конфликт. Секрет передавать локальному помощнику через stdin, не показывать в чате. Авторизация MCP остаётся пользовательской; этот секрет даёт доступ только к событиям подписки.
+     * Подключить установку Hermes
      */
     async hermesConnectionRaw(requestParameters: HermesConnectionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HermesCredentialsResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -543,11 +524,7 @@ export class ProjectWebhooksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_webhooks"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_webhooks"]]]);
         const response = await this.request({
             path: `/api/project-webhooks/{id}/hermes/connection`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -560,8 +537,8 @@ export class ProjectWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * scoped credentials. client_id . ; . stdin, . MCP ; .
-     * Hermes
+     * Закрепляет подписку за одной установкой и возвращает scoped credentials. client_id генерирует плагин и хранит между запусками. Повторный вызов той же установки обновляет настройки; чужая установка получает конфликт. Секрет передавать локальному помощнику через stdin, не показывать в чате. Авторизация MCP остаётся пользовательской; этот секрет даёт доступ только к событиям подписки.
+     * Подключить установку Hermes
      */
     async hermesConnection(requestParameters: HermesConnectionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HermesCredentialsResponseDto> {
         const response = await this.hermesConnectionRaw(requestParameters, initOverrides);
@@ -569,8 +546,8 @@ export class ProjectWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . , . .
-     * Hermes
+     * Отзывает ключ старой установки, останавливает доставку и позволяет привязать другую установку. Если подписка была включена, она включится после проверки нового подключения. Ручная пауза сохраняется.
+     * Сбросить подключение Hermes
      */
     async hermesResetRaw(requestParameters: HermesResetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
         if (requestParameters['projectId'] == null) {
@@ -599,11 +576,7 @@ export class ProjectWebhooksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_webhooks"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_webhooks"]]]);
         const response = await this.request({
             path: `/api/project-webhooks/{id}/hermes/reset`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -615,16 +588,16 @@ export class ProjectWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . , . .
-     * Hermes
+     * Отзывает ключ старой установки, останавливает доставку и позволяет привязать другую установку. Если подписка была включена, она включится после проверки нового подключения. Ручная пауза сохраняется.
+     * Сбросить подключение Hermes
      */
     async hermesReset(requestParameters: HermesResetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.hermesResetRaw(requestParameters, initOverrides);
     }
 
     /**
-     * kind=hermes URL: hermes.connection_url. Senler, bindHermes client_id, relay_url. , status=disabled. . . kind=http ( ): HTTP- HTTPS- . signature_scheme=standard-webhooks: webhook-id / webhook-timestamp / webhook-signature. senler-v1 ( Senler) . , . status=disabled , update. x-project-id ID ; event_id . senler-v1 x-webhook-signature: HMAC-SHA256 hex v1.timestamp.event_id.canonicalJson(payload), . canonicalJson , . MCP: . , .
-     *
+     * kind=hermes создаёт подписку без URL: ответ содержит hermes.connection_url. Плагин авторизуется в Senler, вызывает bindHermes со стабильным client_id, сохраняет настройки и подключается к relay_url. После автоматической проверки всех типов событий доставка включается сама, если при создании не передан status=disabled. Повторное подключение сохраняет ручную паузу. Изменение набора событий автоматически синхронизируется с подключённым плагином и запускает повторную проверку доставки. kind=http (по умолчанию): Отправляет выбранные события проекта на HTTP- или HTTPS-адрес получателя. По умолчанию signature_scheme=standard-webhooks: webhook-id / webhook-timestamp / webhook-signature. Альтернатива senler-v1 (стандарт Senler) доступна при создании и обновлении. Смена формата применяется к следующим отправкам и повторам, не перевыпуская ключ. status=disabled позволяет сначала настроить получателя, вызвать тест и затем включить доставку через update. Заголовок x-project-id содержит ID проекта; event_id сохраняется при повторных попытках. Для senler-v1 получатель проверяет x-webhook-signature: HMAC-SHA256 в hex от строки v1.timestamp.event_id.canonicalJson(payload), используя секрет этого вебхука. canonicalJson рекурсивно сортирует ключи объектов, сохраняет порядок массивов и не добавляет пробелы. Вебхук не предоставляет доступ к MCP: авторизация бота на действия настраивается отдельно. Доставка прекращается после отключения вебхука, деактивации проекта или отзыва прав управления вебхуками у создателя.
+     * Подключить вебхук к проекту
      */
     async projectWebhooksCreateRaw(requestParameters: ProjectWebhooksCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectWebhookResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -655,11 +628,7 @@ export class ProjectWebhooksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_webhooks"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_webhooks"]]]);
         const response = await this.request({
             path: `/api/project-webhooks`,
             method: 'POST',
@@ -672,8 +641,8 @@ export class ProjectWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * kind=hermes URL: hermes.connection_url. Senler, bindHermes client_id, relay_url. , status=disabled. . . kind=http ( ): HTTP- HTTPS- . signature_scheme=standard-webhooks: webhook-id / webhook-timestamp / webhook-signature. senler-v1 ( Senler) . , . status=disabled , update. x-project-id ID ; event_id . senler-v1 x-webhook-signature: HMAC-SHA256 hex v1.timestamp.event_id.canonicalJson(payload), . canonicalJson , . MCP: . , .
-     *
+     * kind=hermes создаёт подписку без URL: ответ содержит hermes.connection_url. Плагин авторизуется в Senler, вызывает bindHermes со стабильным client_id, сохраняет настройки и подключается к relay_url. После автоматической проверки всех типов событий доставка включается сама, если при создании не передан status=disabled. Повторное подключение сохраняет ручную паузу. Изменение набора событий автоматически синхронизируется с подключённым плагином и запускает повторную проверку доставки. kind=http (по умолчанию): Отправляет выбранные события проекта на HTTP- или HTTPS-адрес получателя. По умолчанию signature_scheme=standard-webhooks: webhook-id / webhook-timestamp / webhook-signature. Альтернатива senler-v1 (стандарт Senler) доступна при создании и обновлении. Смена формата применяется к следующим отправкам и повторам, не перевыпуская ключ. status=disabled позволяет сначала настроить получателя, вызвать тест и затем включить доставку через update. Заголовок x-project-id содержит ID проекта; event_id сохраняется при повторных попытках. Для senler-v1 получатель проверяет x-webhook-signature: HMAC-SHA256 в hex от строки v1.timestamp.event_id.canonicalJson(payload), используя секрет этого вебхука. canonicalJson рекурсивно сортирует ключи объектов, сохраняет порядок массивов и не добавляет пробелы. Вебхук не предоставляет доступ к MCP: авторизация бота на действия настраивается отдельно. Доставка прекращается после отключения вебхука, деактивации проекта или отзыва прав управления вебхуками у создателя.
+     * Подключить вебхук к проекту
      */
     async projectWebhooksCreate(requestParameters: ProjectWebhooksCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectWebhookResponseDto> {
         const response = await this.projectWebhooksCreateRaw(requestParameters, initOverrides);
@@ -681,8 +650,8 @@ export class ProjectWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Удаляет выбранного получателя событий из проекта.
+     * Удалить вебхук проекта
      */
     async projectWebhooksDeactivateRaw(requestParameters: ProjectWebhooksDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
         if (requestParameters['projectId'] == null) {
@@ -711,11 +680,7 @@ export class ProjectWebhooksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_webhooks"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_webhooks"]]]);
         const response = await this.request({
             path: `/api/project-webhooks/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'DELETE',
@@ -727,16 +692,16 @@ export class ProjectWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Удаляет выбранного получателя событий из проекта.
+     * Удалить вебхук проекта
      */
     async projectWebhooksDeactivate(requestParameters: ProjectWebhooksDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.projectWebhooksDeactivateRaw(requestParameters, initOverrides);
     }
 
     /**
-     * .
-     *
+     * Возвращает показатели доставки вебхуков выбранного проекта за заданный период.
+     * Статистика доставки вебхуков проекта за период
      */
     async projectWebhooksGetAnalyticsRaw(requestParameters: ProjectWebhooksGetAnalyticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppWebhooksAnalyticsResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -780,11 +745,7 @@ export class ProjectWebhooksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/project-webhooks/analytics`,
             method: 'GET',
@@ -796,8 +757,8 @@ export class ProjectWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает показатели доставки вебхуков выбранного проекта за заданный период.
+     * Статистика доставки вебхуков проекта за период
      */
     async projectWebhooksGetAnalytics(requestParameters: ProjectWebhooksGetAnalyticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppWebhooksAnalyticsResponseDto> {
         const response = await this.projectWebhooksGetAnalyticsRaw(requestParameters, initOverrides);
@@ -805,8 +766,8 @@ export class ProjectWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает одного получателя событий без секретов и значений заголовков.
+     * Получить настройки вебхука проекта
      */
     async projectWebhooksGetByIdRaw(requestParameters: ProjectWebhooksGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectWebhookResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -835,11 +796,7 @@ export class ProjectWebhooksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/project-webhooks/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -851,8 +808,8 @@ export class ProjectWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает одного получателя событий без секретов и значений заголовков.
+     * Получить настройки вебхука проекта
      */
     async projectWebhooksGetById(requestParameters: ProjectWebhooksGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectWebhookResponseDto> {
         const response = await this.projectWebhooksGetByIdRaw(requestParameters, initOverrides);
@@ -860,8 +817,8 @@ export class ProjectWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает типы событий, на которые можно подписать вебхук проекта.
+     * Доступные события вебхуков проекта
      */
     async projectWebhooksGetEventsRaw(requestParameters: ProjectWebhooksGetEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<WebhookEventInfoDto>>> {
         if (requestParameters['projectId'] == null) {
@@ -883,11 +840,7 @@ export class ProjectWebhooksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/project-webhooks/events`,
             method: 'GET',
@@ -899,8 +852,8 @@ export class ProjectWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает типы событий, на которые можно подписать вебхук проекта.
+     * Доступные события вебхуков проекта
      */
     async projectWebhooksGetEvents(requestParameters: ProjectWebhooksGetEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<WebhookEventInfoDto>> {
         const response = await this.projectWebhooksGetEventsRaw(requestParameters, initOverrides);
@@ -908,8 +861,8 @@ export class ProjectWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Получатели событий, подключённые напрямую к выбранному проекту.
+     * Вебхуки проекта
      */
     async projectWebhooksListRaw(requestParameters: ProjectWebhooksListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<ProjectWebhookResponseDto>>> {
         if (requestParameters['projectId'] == null) {
@@ -931,11 +884,7 @@ export class ProjectWebhooksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/project-webhooks`,
             method: 'GET',
@@ -947,8 +896,8 @@ export class ProjectWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Получатели событий, подключённые напрямую к выбранному проекту.
+     * Вебхуки проекта
      */
     async projectWebhooksList(requestParameters: ProjectWebhooksListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<ProjectWebhookResponseDto>> {
         const response = await this.projectWebhooksListRaw(requestParameters, initOverrides);
@@ -956,8 +905,8 @@ export class ProjectWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * test: true, disabled. event_type test. HTTP- contact_id , channel_id dialog_id null. test: true . HTTP 2xx . response_body .
-     *
+     * Отправляет синтетическое событие с test: true, в том числе при disabled. Выберите event_type из подписки или пропустите для отправки test. В HTTP-тесте поле contact_id отсутствует, channel_id и dialog_id равны null. При test: true пропустите изменение карточек. HTTP 2xx подтверждает приём запроса. Проверьте response_body перед включением вебхука.
+     * Отправить тестовое событие вебхука проекта
      */
     async projectWebhooksTestRaw(requestParameters: ProjectWebhooksTestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<WebhookTestResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -995,11 +944,7 @@ export class ProjectWebhooksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_webhooks"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_webhooks"]]]);
         const response = await this.request({
             path: `/api/project-webhooks/{id}/test`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -1012,8 +957,8 @@ export class ProjectWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * test: true, disabled. event_type test. HTTP- contact_id , channel_id dialog_id null. test: true . HTTP 2xx . response_body .
-     *
+     * Отправляет синтетическое событие с test: true, в том числе при disabled. Выберите event_type из подписки или пропустите для отправки test. В HTTP-тесте поле contact_id отсутствует, channel_id и dialog_id равны null. При test: true пропустите изменение карточек. HTTP 2xx подтверждает приём запроса. Проверьте response_body перед включением вебхука.
+     * Отправить тестовое событие вебхука проекта
      */
     async projectWebhooksTest(requestParameters: ProjectWebhooksTestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<WebhookTestResponseDto> {
         const response = await this.projectWebhooksTestRaw(requestParameters, initOverrides);
@@ -1021,8 +966,8 @@ export class ProjectWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Обновляет переданные настройки получателя и подписок вебхука в выбранном проекте.
+     * Изменить вебхук проекта
      */
     async projectWebhooksUpdateRaw(requestParameters: ProjectWebhooksUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectWebhookResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1060,11 +1005,7 @@ export class ProjectWebhooksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_webhooks"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_webhooks"]]]);
         const response = await this.request({
             path: `/api/project-webhooks/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -1077,8 +1018,8 @@ export class ProjectWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Обновляет переданные настройки получателя и подписок вебхука в выбранном проекте.
+     * Изменить вебхук проекта
      */
     async projectWebhooksUpdate(requestParameters: ProjectWebhooksUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectWebhookResponseDto> {
         const response = await this.projectWebhooksUpdateRaw(requestParameters, initOverrides);
@@ -1086,8 +1027,8 @@ export class ProjectWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Создаёт и возвращает новый секрет подписи для последующих уведомлений этого вебхука.
+     * Заменить секрет подписи вебхука проекта
      */
     async secretRotateRaw(requestParameters: SecretRotateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectWebhookSecretResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1116,11 +1057,7 @@ export class ProjectWebhooksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_webhooks"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_webhooks"]]]);
         const response = await this.request({
             path: `/api/project-webhooks/{id}/secret/rotate`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -1132,8 +1069,8 @@ export class ProjectWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Создаёт и возвращает новый секрет подписи для последующих уведомлений этого вебхука.
+     * Заменить секрет подписи вебхука проекта
      */
     async secretRotate(requestParameters: SecretRotateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectWebhookSecretResponseDto> {
         const response = await this.secretRotateRaw(requestParameters, initOverrides);

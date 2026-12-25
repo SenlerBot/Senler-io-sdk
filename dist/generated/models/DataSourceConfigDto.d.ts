@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,31 +10,31 @@
  * Do not edit the class manually.
  */
 /**
- * DataSourceConfigDto.
+ * Поле DataSourceConfigDto.
  * @export
  * @interface DataSourceConfigDto
  */
 export interface DataSourceConfigDto {
     /**
-     * [Website] .
+     * [Website] Макс. страниц
      * @type {number}
      * @memberof DataSourceConfigDto
      */
     maxPages?: number;
     /**
-     * [Website]
+     * [Website] Глубина обхода
      * @type {number}
      * @memberof DataSourceConfigDto
      */
     crawlDepth?: number;
     /**
-     * [Website] URL
+     * [Website] URL паттерны для включения
      * @type {Array<string>}
      * @memberof DataSourceConfigDto
      */
     includePatterns?: Array<string>;
     /**
-     * [Website] URL
+     * [Website] URL паттерны для исключения
      * @type {Array<string>}
      * @memberof DataSourceConfigDto
      */

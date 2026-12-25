@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,43 +10,43 @@
  * Do not edit the class manually.
  */
 /**
- * AutomationAttachmentItemDto.
+ * Поле AutomationAttachmentItemDto.
  * @export
  * @interface AutomationAttachmentItemDto
  */
 export interface AutomationAttachmentItemDto {
     /**
-     * UUID message_attachments.
+     * UUID файла для message_attachments.
      * @type {string}
      * @memberof AutomationAttachmentItemDto
      */
     attachmentId: string;
     /**
-     * .
+     * Исходное имя файла.
      * @type {string}
      * @memberof AutomationAttachmentItemDto
      */
     fileName: string;
     /**
-     * MIME- .
+     * MIME-тип файла.
      * @type {string}
      * @memberof AutomationAttachmentItemDto
      */
     mimeType: string;
     /**
-     * .
+     * Размер файла в байтах.
      * @type {number}
      * @memberof AutomationAttachmentItemDto
      */
     fileSize: number;
     /**
-     * URL .
+     * URL для просмотра файла в редакторе.
      * @type {string}
      * @memberof AutomationAttachmentItemDto
      */
     contentUrl: string;
     /**
-     * .
+     * Длительность аудио или видео в секундах.
      * @type {number}
      * @memberof AutomationAttachmentItemDto
      */

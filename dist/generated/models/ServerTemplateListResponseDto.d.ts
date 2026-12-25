@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,31 +11,31 @@
  */
 import type { ServerTemplateResponseDto } from './ServerTemplateResponseDto';
 /**
- * ServerTemplateListResponseDto.
+ * Поле ServerTemplateListResponseDto.
  * @export
  * @interface ServerTemplateListResponseDto
  */
 export interface ServerTemplateListResponseDto {
     /**
-     * MCP
+     * Список готовых MCP серверов
      * @type {Array<ServerTemplateResponseDto>}
      * @memberof ServerTemplateListResponseDto
      */
     items: Array<ServerTemplateResponseDto>;
     /**
-     * MCP
+     * Общее количество готовых MCP серверов
      * @type {number}
      * @memberof ServerTemplateListResponseDto
      */
     total: number;
     /**
-     *
+     * Текущая страница
      * @type {number}
      * @memberof ServerTemplateListResponseDto
      */
     page: number;
     /**
-     *
+     * Количество элементов на странице
      * @type {number}
      * @memberof ServerTemplateListResponseDto
      */

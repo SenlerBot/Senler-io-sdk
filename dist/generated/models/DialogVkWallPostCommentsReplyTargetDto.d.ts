@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,25 +11,25 @@
  */
 import type { ReplyTargetVkWallPostCommentsDataDto } from './ReplyTargetVkWallPostCommentsDataDto';
 /**
- * DialogVkWallPostCommentsReplyTargetDto.
+ * Поле DialogVkWallPostCommentsReplyTargetDto.
  * @export
  * @interface DialogVkWallPostCommentsReplyTargetDto
  */
 export interface DialogVkWallPostCommentsReplyTargetDto {
     /**
-     *
+     * Тип канала доставки
      * @type {string}
      * @memberof DialogVkWallPostCommentsReplyTargetDto
      */
     channelType: DialogVkWallPostCommentsReplyTargetDtoChannelTypeEnum;
     /**
-     * VK reply target
+     * Тип VK reply target
      * @type {string}
      * @memberof DialogVkWallPostCommentsReplyTargetDto
      */
     kind: DialogVkWallPostCommentsReplyTargetDtoKindEnum;
     /**
-     * VK-
+     * VK-данные маршрута ответа для комментариев к посту
      * @type {ReplyTargetVkWallPostCommentsDataDto}
      * @memberof DialogVkWallPostCommentsReplyTargetDto
      */

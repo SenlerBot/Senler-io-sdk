@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,43 +14,43 @@
 
 import { mapValues } from '../runtime';
 /**
- * ServerUsageStats.
+ * Поле ServerUsageStats.
  * @export
  * @interface ServerUsageStats
  */
 export interface ServerUsageStats {
     /**
-     * ID
+     * ID сервера
      * @type {string}
      * @memberof ServerUsageStats
      */
     mcpServerId: string;
     /**
-     *
+     * Название сервера
      * @type {string}
      * @memberof ServerUsageStats
      */
     serverName?: string;
     /**
-     *
+     * Количество событий
      * @type {number}
      * @memberof ServerUsageStats
      */
     count: number;
     /**
-     *
+     * Процент от общего количества
      * @type {number}
      * @memberof ServerUsageStats
      */
     percentage: number;
     /**
-     * , (/); : 1.25 = 125
+     * Затраты провайдера, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof ServerUsageStats
      */
     providerCost?: number;
     /**
-     * : RUB USD . ; financial.client.rub_projects_money, usd_projects_money total_rub.
+     * Сумма минимальных денежных единиц событий без конвертации: копейки RUB и центы USD могут смешиваться. Не трактуйте как сумму в одной валюте; используйте financial.client.rub_projects_money, usd_projects_money или total_rub.
      * @type {number}
      * @memberof ServerUsageStats
      */

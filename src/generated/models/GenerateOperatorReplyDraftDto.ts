@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,31 +14,31 @@
 
 import { mapValues } from '../runtime';
 /**
- * GenerateOperatorReplyDraftDto.
+ * Поле GenerateOperatorReplyDraftDto.
  * @export
  * @interface GenerateOperatorReplyDraftDto
  */
 export interface GenerateOperatorReplyDraftDto {
     /**
-     *
+     * Сделка контакта в текущем диалоге
      * @type {string}
      * @memberof GenerateOperatorReplyDraftDto
      */
     dealId?: string;
     /**
-     * ID , . Telegram-.
+     * ID события, относительно которого строится история. Обязателен вызывающему коду для изоляции черновика в комментариях конкретного Telegram-поста.
      * @type {string}
      * @memberof GenerateOperatorReplyDraftDto
      */
     sourceEventId?: string;
     /**
-     *
+     * Действие с черновиком ответа оператора
      * @type {string}
      * @memberof GenerateOperatorReplyDraftDto
      */
     action?: GenerateOperatorReplyDraftDtoActionEnum;
     /**
-     * . write ; improve/shorten/fix_errors .
+     * Текущий черновик оператора. Для write может быть пустым; для improve/shorten/fix_errors используется как исходный текст.
      * @type {string}
      * @memberof GenerateOperatorReplyDraftDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -13,61 +13,61 @@ import type { PublicStatusLoadedRangeDto } from './PublicStatusLoadedRangeDto';
 import type { PublicStatusOverallDto } from './PublicStatusOverallDto';
 import type { PublicStatusGroupDto } from './PublicStatusGroupDto';
 /**
- * PublicStatusSnapshotDto.
+ * Поле PublicStatusSnapshotDto.
  * @export
  * @interface PublicStatusSnapshotDto
  */
 export interface PublicStatusSnapshotDto {
     /**
-     * API.
+     * Время формирования ответа API.
      * @type {Date}
      * @memberof PublicStatusSnapshotDto
      */
     generatedAt: Date;
     /**
-     * .
+     * Начало возвращённого периода.
      * @type {Date}
      * @memberof PublicStatusSnapshotDto
      */
     rangeStartedAt: Date;
     /**
-     * .
+     * Конец возвращённого периода.
      * @type {Date}
      * @memberof PublicStatusSnapshotDto
      */
     rangeEndedAt: Date;
     /**
-     * , . . , .
+     * Успешно загруженные участки истории, включая участки без измерений. Вне этих интервалов история ещё не получена. Пустой массив означает, что история не загружена.
      * @type {Array<PublicStatusLoadedRangeDto>}
      * @memberof PublicStatusSnapshotDto
      */
     historyLoadedRanges: Array<PublicStatusLoadedRangeDto>;
     /**
-     * .
+     * Выбранный период истории.
      * @type {string}
      * @memberof PublicStatusSnapshotDto
      */
     period: PublicStatusSnapshotDtoPeriodEnum;
     /**
-     * .
+     * Рекомендуемый интервал обновления страницы в секундах.
      * @type {number}
      * @memberof PublicStatusSnapshotDto
      */
     refreshAfterSeconds: number;
     /**
-     * Prometheus.
+     * Признак устаревших либо временно недоступных данных Prometheus.
      * @type {boolean}
      * @memberof PublicStatusSnapshotDto
      */
     stale: boolean;
     /**
-     * .
+     * Общий клиентский статус.
      * @type {PublicStatusOverallDto}
      * @memberof PublicStatusSnapshotDto
      */
     overall: PublicStatusOverallDto;
     /**
-     * .
+     * Статусы клиентских функций по группам.
      * @type {Array<PublicStatusGroupDto>}
      * @memberof PublicStatusSnapshotDto
      */

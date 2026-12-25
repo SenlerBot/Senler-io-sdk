@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -36,49 +36,49 @@ import {
 } from './DealAssigneeDto';
 
 /**
- * DealFunnelsDto.
+ * Поле DealFunnelsDto.
  * @export
  * @interface DealFunnelsDto
  */
 export interface DealFunnelsDto {
     /**
-     *
+     * Записи текущей страницы
      * @type {Array<DealFunnelDto>}
      * @memberof DealFunnelsDto
      */
     items: Array<DealFunnelDto>;
     /**
-     *
+     * Ответственные
      * @type {Array<DealAssigneeDto>}
      * @memberof DealFunnelsDto
      */
     assignees: Array<DealAssigneeDto>;
     /**
-     *
+     * Сохранённые представления
      * @type {Array<DealSavedViewDto>}
      * @memberof DealFunnelsDto
      */
     views: Array<DealSavedViewDto>;
     /**
-     *
+     * Доступно изменение сделок
      * @type {boolean}
      * @memberof DealFunnelsDto
      */
     canManage: boolean;
     /**
-     *
+     * Доступна регистрация оплат
      * @type {boolean}
      * @memberof DealFunnelsDto
      */
     canPay: boolean;
     /**
-     *
+     * Доступна настройка воронок
      * @type {boolean}
      * @memberof DealFunnelsDto
      */
     canConfigure: boolean;
     /**
-     *
+     * Доступен просмотр сумм
      * @type {boolean}
      * @memberof DealFunnelsDto
      */

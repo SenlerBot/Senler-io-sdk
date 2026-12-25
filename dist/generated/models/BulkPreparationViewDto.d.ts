@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,37 +10,37 @@
  * Do not edit the class manually.
  */
 /**
- * BulkPreparationViewDto.
+ * Поле BulkPreparationViewDto.
  * @export
  * @interface BulkPreparationViewDto
  */
 export interface BulkPreparationViewDto {
     /**
-     * prepare id.
+     * Поле prepare id.
      * @type {string}
      * @memberof BulkPreparationViewDto
      */
     prepareId: string;
     /**
-     * ready.
+     * Поле ready.
      * @type {boolean}
      * @memberof BulkPreparationViewDto
      */
     ready: boolean;
     /**
-     * . ready=true.
+     * Число уникальных адресатов. Окончательно после ready=true.
      * @type {number}
      * @memberof BulkPreparationViewDto
      */
     total: number;
     /**
-     * expires at.
+     * Поле expires at.
      * @type {Date}
      * @memberof BulkPreparationViewDto
      */
     expiresAt: Date;
     /**
-     * .
+     * Путь к экрану подтверждения в кабинете.
      * @type {string}
      * @memberof BulkPreparationViewDto
      */

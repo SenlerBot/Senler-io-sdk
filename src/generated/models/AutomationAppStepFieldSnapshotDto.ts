@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,37 +14,37 @@
 
 import { mapValues } from '../runtime';
 /**
- * AutomationAppStepFieldSnapshotDto.
+ * Поле AutomationAppStepFieldSnapshotDto.
  * @export
  * @interface AutomationAppStepFieldSnapshotDto
  */
 export interface AutomationAppStepFieldSnapshotDto {
     /**
-     * .
+     * Техническое имя поля.
      * @type {string}
      * @memberof AutomationAppStepFieldSnapshotDto
      */
     name: string;
     /**
-     * .
+     * Название поля в редакторе.
      * @type {string}
      * @memberof AutomationAppStepFieldSnapshotDto
      */
     title: string;
     /**
-     * .
+     * Подсказка к полю.
      * @type {string}
      * @memberof AutomationAppStepFieldSnapshotDto
      */
     description: string;
     /**
-     * .
+     * Тип значения.
      * @type {string}
      * @memberof AutomationAppStepFieldSnapshotDto
      */
     type: AutomationAppStepFieldSnapshotDtoTypeEnum;
     /**
-     * .
+     * Обязательно ли значение.
      * @type {boolean}
      * @memberof AutomationAppStepFieldSnapshotDto
      */

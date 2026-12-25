@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,97 +22,97 @@ import {
 } from './SubscriptionScheduledChangeDto';
 
 /**
- * SubscriptionPositionDto.
+ * Поле SubscriptionPositionDto.
  * @export
  * @interface SubscriptionPositionDto
  */
 export interface SubscriptionPositionDto {
     /**
-     * period id.
+     * Поле period id.
      * @type {string}
      * @memberof SubscriptionPositionDto
      */
     periodId: string;
     /**
-     * : base_tariff, credits, automation_speed, mailing_daily, api_daily, storage.
+     * Допустимые значения: base_tariff, credits, automation_speed, mailing_daily, api_daily, storage.
      * @type {string}
      * @memberof SubscriptionPositionDto
      */
     kind: SubscriptionPositionDtoKindEnum;
     /**
-     * product id.
+     * Поле product id.
      * @type {string}
      * @memberof SubscriptionPositionDto
      */
     productId: string;
     /**
-     * name ru.
+     * Поле name ru.
      * @type {string}
      * @memberof SubscriptionPositionDto
      */
     nameRu: string;
     /**
-     * name en.
+     * Поле name en.
      * @type {string}
      * @memberof SubscriptionPositionDto
      */
     nameEn: string;
     /**
-     * : monthly, yearly.
+     * Допустимые значения: monthly, yearly.
      * @type {string}
      * @memberof SubscriptionPositionDto
      */
     period: SubscriptionPositionDtoPeriodEnum;
     /**
-     * , (/); : 1.25 = 125
+     * Фактически оплаченная стоимость позиции, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof SubscriptionPositionDto
      */
     pricePaid: number;
     /**
-     * . Null, .
+     * Валюта фактической оплаты. Null, если запланированная позиция ещё не оплачена.
      * @type {string}
      * @memberof SubscriptionPositionDto
      */
     pricePaidCurrency: SubscriptionPositionDtoPricePaidCurrencyEnum | null;
     /**
-     * . ., (/); : 1.25 = 125
+     * Полная текущая цена выбранного месяца или года в валюте подписки. Не зависит от суммы моста и прошлой оплаты., целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof SubscriptionPositionDto
      */
     periodPrice: number;
     /**
-     * .
+     * Валюта текущей цены и будущего продления.
      * @type {string}
      * @memberof SubscriptionPositionDto
      */
     currency: SubscriptionPositionDtoCurrencyEnum;
     /**
-     * paid until.
+     * Поле paid until.
      * @type {Date}
      * @memberof SubscriptionPositionDto
      */
     paidUntil: Date;
     /**
-     * starts at.
+     * Поле starts at.
      * @type {Date}
      * @memberof SubscriptionPositionDto
      */
     startsAt: Date;
     /**
-     * : active, scheduled.
+     * Допустимые значения: active, scheduled.
      * @type {string}
      * @memberof SubscriptionPositionDto
      */
     state: SubscriptionPositionDtoStateEnum;
     /**
-     * limit increment.
+     * Поле limit increment.
      * @type {number}
      * @memberof SubscriptionPositionDto
      */
     limitIncrement: number | null;
     /**
-     * scheduled change.
+     * Поле scheduled change.
      * @type {SubscriptionScheduledChangeDto}
      * @memberof SubscriptionPositionDto
      */

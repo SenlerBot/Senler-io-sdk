@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,37 +11,37 @@
  */
 import type { AutomationVersionInitiatorDto } from './AutomationVersionInitiatorDto';
 /**
- * AutomationVersionAuthorDto.
+ * Поле AutomationVersionAuthorDto.
  * @export
  * @interface AutomationVersionAuthorDto
  */
 export interface AutomationVersionAuthorDto {
     /**
-     * ID .
+     * ID инициатора публикации.
      * @type {string}
      * @memberof AutomationVersionAuthorDto
      */
     id: string;
     /**
-     * .
+     * Тип инициатора публикации.
      * @type {string}
      * @memberof AutomationVersionAuthorDto
      */
     type: AutomationVersionAuthorDtoTypeEnum;
     /**
-     * .
+     * Имя инициатора публикации.
      * @type {string}
      * @memberof AutomationVersionAuthorDto
      */
     name: string | null;
     /**
-     * .
+     * Аватар инициатора публикации.
      * @type {string}
      * @memberof AutomationVersionAuthorDto
      */
     avatarUrl: string | null;
     /**
-     * , .
+     * Пользователь, инициировавший делегированную публикацию.
      * @type {AutomationVersionInitiatorDto}
      * @memberof AutomationVersionAuthorDto
      */

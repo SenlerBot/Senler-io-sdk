@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -18,85 +18,85 @@ import type { TaskDetailDto } from './TaskDetailDto';
 import type { TrainingProgressDetailDto } from './TrainingProgressDetailDto';
 import type { AgentVariantDto } from './AgentVariantDto';
 /**
- * TrainingStatusResponseDto.
+ * Поле TrainingStatusResponseDto.
  * @export
  * @interface TrainingStatusResponseDto
  */
 export interface TrainingStatusResponseDto {
     /**
-     * ID
+     * ID агента
      * @type {string}
      * @memberof TrainingStatusResponseDto
      */
     agentId: string;
     /**
-     *
+     * Этап подготовки агента
      * @type {AgentPreparationStage}
      * @memberof TrainingStatusResponseDto
      */
     preparationStage: AgentPreparationStage;
     /**
-     *
+     * Режим обучения
      * @type {TrainingMode}
      * @memberof TrainingStatusResponseDto
      */
     mode: TrainingMode;
     /**
-     * (0-100)
+     * Общий прогресс (0-100)
      * @type {number}
      * @memberof TrainingStatusResponseDto
      */
     overallProgress: number;
     /**
-     *
+     * Статистика задач
      * @type {TasksStatsDto}
      * @memberof TrainingStatusResponseDto
      */
     tasksStats: TasksStatsDto;
     /**
-     *
+     * Детали задач
      * @type {Array<TaskDetailDto>}
      * @memberof TrainingStatusResponseDto
      */
     tasks: Array<TaskDetailDto>;
     /**
-     *
+     * Неизменяемая конфигурация текущего или последнего запуска
      * @type {TrainingConfigurationSnapshotDto}
      * @memberof TrainingStatusResponseDto
      */
     _configuration?: TrainingConfigurationSnapshotDto;
     /**
-     *
+     * Сгенерированные варианты агентов
      * @type {Array<AgentVariantDto>}
      * @memberof TrainingStatusResponseDto
      */
     generatedVariants?: Array<AgentVariantDto>;
     /**
-     *
+     * Время старта обучения
      * @type {string}
      * @memberof TrainingStatusResponseDto
      */
     trainingStartedAt?: string;
     /**
-     *
+     * Время завершения обучения
      * @type {string}
      * @memberof TrainingStatusResponseDto
      */
     trainingCompletedAt?: string;
     /**
-     *
+     * Оценочное время завершения
      * @type {string}
      * @memberof TrainingStatusResponseDto
      */
     estimatedCompletion?: string;
     /**
-     *
+     * Плановые и фактические затраты текущего запуска
      * @type {TrainingRunBillingSummaryDto}
      * @memberof TrainingStatusResponseDto
      */
     billing?: TrainingRunBillingSummaryDto;
     /**
-     *
+     * Детальный прогресс обучения
      * @type {TrainingProgressDetailDto}
      * @memberof TrainingStatusResponseDto
      */

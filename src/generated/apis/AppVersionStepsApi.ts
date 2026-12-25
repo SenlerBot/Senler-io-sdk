@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -225,8 +226,8 @@ export interface VersionsStepsSubscriptionLinksRequest {
 export class AppVersionStepsApi extends runtime.BaseAPI {
 
     /**
-     * .
-     *
+     * Удаляет шаг настройки черновой версии приложения.
+     * Удалить шаг черновой версии
      */
     async deleteVersionsStepsRaw(requestParameters: DeleteVersionsStepsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SuccessResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -258,11 +259,7 @@ export class AppVersionStepsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/versions/{versionId}/steps/{stepId}`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"versionId"}}`, encodeURIComponent(String(requestParameters['versionId']))).replace(`{${"stepId"}}`, encodeURIComponent(String(requestParameters['stepId']))),
             method: 'DELETE',
@@ -274,8 +271,8 @@ export class AppVersionStepsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Удаляет шаг настройки черновой версии приложения.
+     * Удалить шаг черновой версии
      */
     async deleteVersionsSteps(requestParameters: DeleteVersionsStepsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuccessResponseDto> {
         const response = await this.deleteVersionsStepsRaw(requestParameters, initOverrides);
@@ -283,8 +280,8 @@ export class AppVersionStepsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает шаги настройки версии приложения.
+     * Получить шаги версии приложения
      */
     async getVersionsStepsRaw(requestParameters: GetVersionsStepsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AppVersionStepResponseDto>>> {
         if (requestParameters['appId'] == null) {
@@ -309,11 +306,7 @@ export class AppVersionStepsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/versions/{versionId}/steps`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"versionId"}}`, encodeURIComponent(String(requestParameters['versionId']))),
             method: 'GET',
@@ -325,8 +318,8 @@ export class AppVersionStepsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает шаги настройки версии приложения.
+     * Получить шаги версии приложения
      */
     async getVersionsSteps(requestParameters: GetVersionsStepsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AppVersionStepResponseDto>> {
         const response = await this.getVersionsStepsRaw(requestParameters, initOverrides);
@@ -334,8 +327,8 @@ export class AppVersionStepsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * assign_agent_to_dialog
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Изменить шаг assign_agent_to_dialog без смены типа
      */
     async updateVersionsStepsAssignAgentToDialogRaw(requestParameters: UpdateVersionsStepsAssignAgentToDialogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppVersionStepResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -376,11 +369,7 @@ export class AppVersionStepsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/versions/{versionId}/steps/{stepId}/assign-agent-to-dialog`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"versionId"}}`, encodeURIComponent(String(requestParameters['versionId']))).replace(`{${"stepId"}}`, encodeURIComponent(String(requestParameters['stepId']))),
             method: 'PATCH',
@@ -393,8 +382,8 @@ export class AppVersionStepsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * assign_agent_to_dialog
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Изменить шаг assign_agent_to_dialog без смены типа
      */
     async updateVersionsStepsAssignAgentToDialog(requestParameters: UpdateVersionsStepsAssignAgentToDialogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVersionStepResponseDto> {
         const response = await this.updateVersionsStepsAssignAgentToDialogRaw(requestParameters, initOverrides);
@@ -402,8 +391,8 @@ export class AppVersionStepsApi extends runtime.BaseAPI {
     }
 
     /**
-     * configure_consents .
-     *
+     * Меняет сегмент и общие поля шага configure_consents в черновике версии.
+     * Изменить шаг настройки согласий
      */
     async updateVersionsStepsConfigureConsentsRaw(requestParameters: UpdateVersionsStepsConfigureConsentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppVersionStepResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -444,11 +433,7 @@ export class AppVersionStepsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/versions/{versionId}/steps/{stepId}/configure-consents`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"versionId"}}`, encodeURIComponent(String(requestParameters['versionId']))).replace(`{${"stepId"}}`, encodeURIComponent(String(requestParameters['stepId']))),
             method: 'PATCH',
@@ -461,8 +446,8 @@ export class AppVersionStepsApi extends runtime.BaseAPI {
     }
 
     /**
-     * configure_consents .
-     *
+     * Меняет сегмент и общие поля шага configure_consents в черновике версии.
+     * Изменить шаг настройки согласий
      */
     async updateVersionsStepsConfigureConsents(requestParameters: UpdateVersionsStepsConfigureConsentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVersionStepResponseDto> {
         const response = await this.updateVersionsStepsConfigureConsentsRaw(requestParameters, initOverrides);
@@ -470,8 +455,8 @@ export class AppVersionStepsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Обновляет снимок шаблона и поля шага в черновике версии.
+     * Изменить шаг создания из шаблона
      */
     async updateVersionsStepsCreateFromTemplateRaw(requestParameters: UpdateVersionsStepsCreateFromTemplateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppVersionStepResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -512,11 +497,7 @@ export class AppVersionStepsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/versions/{versionId}/steps/{stepId}/create-from-template`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"versionId"}}`, encodeURIComponent(String(requestParameters['versionId']))).replace(`{${"stepId"}}`, encodeURIComponent(String(requestParameters['stepId']))),
             method: 'PATCH',
@@ -529,8 +510,8 @@ export class AppVersionStepsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Обновляет снимок шаблона и поля шага в черновике версии.
+     * Изменить шаг создания из шаблона
      */
     async updateVersionsStepsCreateFromTemplate(requestParameters: UpdateVersionsStepsCreateFromTemplateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVersionStepResponseDto> {
         const response = await this.updateVersionsStepsCreateFromTemplateRaw(requestParameters, initOverrides);
@@ -538,8 +519,8 @@ export class AppVersionStepsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * custom_instruction
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Изменить шаг custom_instruction без смены типа
      */
     async updateVersionsStepsCustomInstructionRaw(requestParameters: UpdateVersionsStepsCustomInstructionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppVersionStepResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -580,11 +561,7 @@ export class AppVersionStepsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/versions/{versionId}/steps/{stepId}/custom-instruction`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"versionId"}}`, encodeURIComponent(String(requestParameters['versionId']))).replace(`{${"stepId"}}`, encodeURIComponent(String(requestParameters['stepId']))),
             method: 'PATCH',
@@ -597,8 +574,8 @@ export class AppVersionStepsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * custom_instruction
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Изменить шаг custom_instruction без смены типа
      */
     async updateVersionsStepsCustomInstruction(requestParameters: UpdateVersionsStepsCustomInstructionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVersionStepResponseDto> {
         const response = await this.updateVersionsStepsCustomInstructionRaw(requestParameters, initOverrides);
@@ -606,8 +583,8 @@ export class AppVersionStepsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * fill_variables
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Изменить шаг fill_variables без смены типа
      */
     async updateVersionsStepsFillVariablesRaw(requestParameters: UpdateVersionsStepsFillVariablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppVersionStepResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -648,11 +625,7 @@ export class AppVersionStepsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/versions/{versionId}/steps/{stepId}/fill-variables`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"versionId"}}`, encodeURIComponent(String(requestParameters['versionId']))).replace(`{${"stepId"}}`, encodeURIComponent(String(requestParameters['stepId']))),
             method: 'PATCH',
@@ -665,8 +638,8 @@ export class AppVersionStepsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * fill_variables
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Изменить шаг fill_variables без смены типа
      */
     async updateVersionsStepsFillVariables(requestParameters: UpdateVersionsStepsFillVariablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVersionStepResponseDto> {
         const response = await this.updateVersionsStepsFillVariablesRaw(requestParameters, initOverrides);
@@ -674,8 +647,8 @@ export class AppVersionStepsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Атомарно меняет порядок всех шагов выбранного сценария настройки.
+     * Изменить порядок шагов черновой версии
      */
     async updateVersionsStepsReorderRaw(requestParameters: UpdateVersionsStepsReorderRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SuccessResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -709,11 +682,7 @@ export class AppVersionStepsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/versions/{versionId}/steps/reorder`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"versionId"}}`, encodeURIComponent(String(requestParameters['versionId']))),
             method: 'PATCH',
@@ -726,8 +695,8 @@ export class AppVersionStepsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Атомарно меняет порядок всех шагов выбранного сценария настройки.
+     * Изменить порядок шагов черновой версии
      */
     async updateVersionsStepsReorder(requestParameters: UpdateVersionsStepsReorderRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuccessResponseDto> {
         const response = await this.updateVersionsStepsReorderRaw(requestParameters, initOverrides);
@@ -735,8 +704,8 @@ export class AppVersionStepsApi extends runtime.BaseAPI {
     }
 
     /**
-     * select_recipient .
-     *
+     * Меняет заголовок и переменную результата шага select_recipient в черновике версии.
+     * Изменить шаг выбора получателя
      */
     async updateVersionsStepsSelectRecipientRaw(requestParameters: UpdateVersionsStepsSelectRecipientRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppVersionStepResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -777,11 +746,7 @@ export class AppVersionStepsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/versions/{versionId}/steps/{stepId}/select-recipient`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"versionId"}}`, encodeURIComponent(String(requestParameters['versionId']))).replace(`{${"stepId"}}`, encodeURIComponent(String(requestParameters['stepId']))),
             method: 'PATCH',
@@ -794,8 +759,8 @@ export class AppVersionStepsApi extends runtime.BaseAPI {
     }
 
     /**
-     * select_recipient .
-     *
+     * Меняет заголовок и переменную результата шага select_recipient в черновике версии.
+     * Изменить шаг выбора получателя
      */
     async updateVersionsStepsSelectRecipient(requestParameters: UpdateVersionsStepsSelectRecipientRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVersionStepResponseDto> {
         const response = await this.updateVersionsStepsSelectRecipientRaw(requestParameters, initOverrides);
@@ -803,8 +768,8 @@ export class AppVersionStepsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * set_default_agent
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Изменить шаг set_default_agent без смены типа
      */
     async updateVersionsStepsSetDefaultAgentRaw(requestParameters: UpdateVersionsStepsSetDefaultAgentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppVersionStepResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -845,11 +810,7 @@ export class AppVersionStepsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/versions/{versionId}/steps/{stepId}/set-default-agent`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"versionId"}}`, encodeURIComponent(String(requestParameters['versionId']))).replace(`{${"stepId"}}`, encodeURIComponent(String(requestParameters['stepId']))),
             method: 'PATCH',
@@ -862,8 +823,8 @@ export class AppVersionStepsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * set_default_agent
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Изменить шаг set_default_agent без смены типа
      */
     async updateVersionsStepsSetDefaultAgent(requestParameters: UpdateVersionsStepsSetDefaultAgentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVersionStepResponseDto> {
         const response = await this.updateVersionsStepsSetDefaultAgentRaw(requestParameters, initOverrides);
@@ -871,8 +832,8 @@ export class AppVersionStepsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * subscription_links
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Изменить шаг subscription_links без смены типа
      */
     async updateVersionsStepsSubscriptionLinksRaw(requestParameters: UpdateVersionsStepsSubscriptionLinksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppVersionStepResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -913,11 +874,7 @@ export class AppVersionStepsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/versions/{versionId}/steps/{stepId}/subscription-links`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"versionId"}}`, encodeURIComponent(String(requestParameters['versionId']))).replace(`{${"stepId"}}`, encodeURIComponent(String(requestParameters['stepId']))),
             method: 'PATCH',
@@ -930,8 +887,8 @@ export class AppVersionStepsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * subscription_links
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Изменить шаг subscription_links без смены типа
      */
     async updateVersionsStepsSubscriptionLinks(requestParameters: UpdateVersionsStepsSubscriptionLinksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVersionStepResponseDto> {
         const response = await this.updateVersionsStepsSubscriptionLinksRaw(requestParameters, initOverrides);
@@ -939,8 +896,8 @@ export class AppVersionStepsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * assign_agent_to_dialog
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать шаг assign_agent_to_dialog
      */
     async versionsStepsAssignAgentToDialogRaw(requestParameters: VersionsStepsAssignAgentToDialogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppVersionStepResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -974,11 +931,7 @@ export class AppVersionStepsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/versions/{versionId}/steps/assign-agent-to-dialog`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"versionId"}}`, encodeURIComponent(String(requestParameters['versionId']))),
             method: 'POST',
@@ -991,8 +944,8 @@ export class AppVersionStepsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * assign_agent_to_dialog
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать шаг assign_agent_to_dialog
      */
     async versionsStepsAssignAgentToDialog(requestParameters: VersionsStepsAssignAgentToDialogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVersionStepResponseDto> {
         const response = await this.versionsStepsAssignAgentToDialogRaw(requestParameters, initOverrides);
@@ -1000,8 +953,8 @@ export class AppVersionStepsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Автор выбирает сегмент из ресурсов версии. При установке пользователь выбирает документы своего проекта.
+     * Создать шаг настройки согласий
      */
     async versionsStepsConfigureConsentsRaw(requestParameters: VersionsStepsConfigureConsentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppVersionStepResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -1035,11 +988,7 @@ export class AppVersionStepsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/versions/{versionId}/steps/configure-consents`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"versionId"}}`, encodeURIComponent(String(requestParameters['versionId']))),
             method: 'POST',
@@ -1052,8 +1001,8 @@ export class AppVersionStepsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Автор выбирает сегмент из ресурсов версии. При установке пользователь выбирает документы своего проекта.
+     * Создать шаг настройки согласий
      */
     async versionsStepsConfigureConsents(requestParameters: VersionsStepsConfigureConsentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVersionStepResponseDto> {
         const response = await this.versionsStepsConfigureConsentsRaw(requestParameters, initOverrides);
@@ -1061,8 +1010,8 @@ export class AppVersionStepsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Сохраняет снимок выбранных ресурсов и их зависимостей без публичной ссылки.
+     * Создать шаг создания из шаблона
      */
     async versionsStepsCreateFromTemplateRaw(requestParameters: VersionsStepsCreateFromTemplateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppVersionStepResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -1096,11 +1045,7 @@ export class AppVersionStepsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/versions/{versionId}/steps/create-from-template`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"versionId"}}`, encodeURIComponent(String(requestParameters['versionId']))),
             method: 'POST',
@@ -1113,8 +1058,8 @@ export class AppVersionStepsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Сохраняет снимок выбранных ресурсов и их зависимостей без публичной ссылки.
+     * Создать шаг создания из шаблона
      */
     async versionsStepsCreateFromTemplate(requestParameters: VersionsStepsCreateFromTemplateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVersionStepResponseDto> {
         const response = await this.versionsStepsCreateFromTemplateRaw(requestParameters, initOverrides);
@@ -1122,8 +1067,8 @@ export class AppVersionStepsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * custom_instruction
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать шаг custom_instruction
      */
     async versionsStepsCustomInstructionRaw(requestParameters: VersionsStepsCustomInstructionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppVersionStepResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -1157,11 +1102,7 @@ export class AppVersionStepsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/versions/{versionId}/steps/custom-instruction`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"versionId"}}`, encodeURIComponent(String(requestParameters['versionId']))),
             method: 'POST',
@@ -1174,8 +1115,8 @@ export class AppVersionStepsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * custom_instruction
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать шаг custom_instruction
      */
     async versionsStepsCustomInstruction(requestParameters: VersionsStepsCustomInstructionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVersionStepResponseDto> {
         const response = await this.versionsStepsCustomInstructionRaw(requestParameters, initOverrides);
@@ -1183,8 +1124,8 @@ export class AppVersionStepsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Автор решения выбирает переменные, которые пользователь сможет заполнить при настройке установленного решения.
+     * Добавить в черновик версии решения шаг заполнения переменных
      */
     async versionsStepsFillVariablesRaw(requestParameters: VersionsStepsFillVariablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppVersionStepResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -1218,11 +1159,7 @@ export class AppVersionStepsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/versions/{versionId}/steps/fill-variables`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"versionId"}}`, encodeURIComponent(String(requestParameters['versionId']))),
             method: 'POST',
@@ -1235,8 +1172,8 @@ export class AppVersionStepsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Автор решения выбирает переменные, которые пользователь сможет заполнить при настройке установленного решения.
+     * Добавить в черновик версии решения шаг заполнения переменных
      */
     async versionsStepsFillVariables(requestParameters: VersionsStepsFillVariablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVersionStepResponseDto> {
         const response = await this.versionsStepsFillVariablesRaw(requestParameters, initOverrides);
@@ -1244,8 +1181,8 @@ export class AppVersionStepsApi extends runtime.BaseAPI {
     }
 
     /**
-     * ID .
-     *
+     * Сохраняет ID выбранного диалога в строковую переменную проекта установки.
+     * Создать шаг выбора получателя
      */
     async versionsStepsSelectRecipientRaw(requestParameters: VersionsStepsSelectRecipientRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppVersionStepResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -1279,11 +1216,7 @@ export class AppVersionStepsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/versions/{versionId}/steps/select-recipient`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"versionId"}}`, encodeURIComponent(String(requestParameters['versionId']))),
             method: 'POST',
@@ -1296,8 +1229,8 @@ export class AppVersionStepsApi extends runtime.BaseAPI {
     }
 
     /**
-     * ID .
-     *
+     * Сохраняет ID выбранного диалога в строковую переменную проекта установки.
+     * Создать шаг выбора получателя
      */
     async versionsStepsSelectRecipient(requestParameters: VersionsStepsSelectRecipientRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVersionStepResponseDto> {
         const response = await this.versionsStepsSelectRecipientRaw(requestParameters, initOverrides);
@@ -1305,8 +1238,8 @@ export class AppVersionStepsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * set_default_agent
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать шаг set_default_agent
      */
     async versionsStepsSetDefaultAgentRaw(requestParameters: VersionsStepsSetDefaultAgentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppVersionStepResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -1340,11 +1273,7 @@ export class AppVersionStepsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/versions/{versionId}/steps/set-default-agent`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"versionId"}}`, encodeURIComponent(String(requestParameters['versionId']))),
             method: 'POST',
@@ -1357,8 +1286,8 @@ export class AppVersionStepsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * set_default_agent
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать шаг set_default_agent
      */
     async versionsStepsSetDefaultAgent(requestParameters: VersionsStepsSetDefaultAgentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVersionStepResponseDto> {
         const response = await this.versionsStepsSetDefaultAgentRaw(requestParameters, initOverrides);
@@ -1366,8 +1295,8 @@ export class AppVersionStepsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * subscription_links
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать шаг subscription_links
      */
     async versionsStepsSubscriptionLinksRaw(requestParameters: VersionsStepsSubscriptionLinksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppVersionStepResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -1401,11 +1330,7 @@ export class AppVersionStepsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/versions/{versionId}/steps/subscription-links`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"versionId"}}`, encodeURIComponent(String(requestParameters['versionId']))),
             method: 'POST',
@@ -1418,8 +1343,8 @@ export class AppVersionStepsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * subscription_links
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать шаг subscription_links
      */
     async versionsStepsSubscriptionLinks(requestParameters: VersionsStepsSubscriptionLinksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVersionStepResponseDto> {
         const response = await this.versionsStepsSubscriptionLinksRaw(requestParameters, initOverrides);

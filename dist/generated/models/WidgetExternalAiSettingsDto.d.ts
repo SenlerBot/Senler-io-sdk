@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,31 +11,31 @@
  */
 import type { WidgetExternalAiCodexPluginSettingsDto } from './WidgetExternalAiCodexPluginSettingsDto';
 /**
- * WidgetExternalAiSettingsDto.
+ * Поле WidgetExternalAiSettingsDto.
  * @export
  * @interface WidgetExternalAiSettingsDto
  */
 export interface WidgetExternalAiSettingsDto {
     /**
-     * MCP WebMCP
+     * Публиковать инструменты выбранного MCP через WebMCP
      * @type {boolean}
      * @memberof WidgetExternalAiSettingsDto
      */
     webmcpEnabled?: boolean;
     /**
-     * MCP
+     * Показывать ли в виджете возможность подключить выбранный MCP к своему ИИ
      * @type {boolean}
      * @memberof WidgetExternalAiSettingsDto
      */
     enabled: boolean;
     /**
-     * UUID MCP ,
+     * UUID MCP сервера проекта, адрес которого будет показан в виджете
      * @type {string}
      * @memberof WidgetExternalAiSettingsDto
      */
     mcpServerId?: string;
     /**
-     * Codex
+     * Необязательная инструкция установки плагина для Codex
      * @type {WidgetExternalAiCodexPluginSettingsDto}
      * @memberof WidgetExternalAiSettingsDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,31 +14,31 @@
 
 import { mapValues } from '../runtime';
 /**
- * NamedAutomationActionDto.
+ * Поле NamedAutomationActionDto.
  * @export
  * @interface NamedAutomationActionDto
  */
 export interface NamedAutomationActionDto {
     /**
-     * , . . .
+     * Разрешить ещё один запуск для контакта, который уже состоит в автоматизации или ожидает запуска. Проверка охватывает все каналы контакта. Завершение процесса сохраняет участие.
      * @type {boolean}
      * @memberof NamedAutomationActionDto
      */
     repeatActiveAutomation?: boolean;
     /**
-     * , channel_ids. . false . repeat_active_automation.
+     * По умолчанию для одного получателя выбирается один из подходящих каналов одной платформы, в том числе при выборе нескольких channel_ids. Приоритет у последней обновлённой записи. Значение false включает все подходящие каналы в выборку. Повтор регулирует repeat_active_automation.
      * @type {boolean}
      * @memberof NamedAutomationActionDto
      */
     oneChannelPerRecipient?: boolean;
     /**
-     * : start-automation.
+     * Допустимые значения: start-automation.
      * @type {string}
      * @memberof NamedAutomationActionDto
      */
     type: NamedAutomationActionDtoTypeEnum;
     /**
-     * automation id.
+     * Поле automation id.
      * @type {string}
      * @memberof NamedAutomationActionDto
      */

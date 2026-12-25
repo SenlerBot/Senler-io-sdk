@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -101,163 +101,163 @@ export interface UpdateLandingRealtimeFocusRequest {
  */
 export declare class AgentsLandingApi extends runtime.BaseAPI {
     /**
-     * .
-     *
+     * Мягко удаляет один блок после проверки ревизии порядка.
+     * Удалить блок лендинга агента
      */
     deleteLandingBlocksRaw(requestParameters: DeleteLandingBlocksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockDeleteMutationResponseDto>>;
     /**
-     * .
-     *
+     * Мягко удаляет один блок после проверки ревизии порядка.
+     * Удалить блок лендинга агента
      */
     deleteLandingBlocks(requestParameters: DeleteLandingBlocksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockDeleteMutationResponseDto>;
     /**
-     * . AgentsUser ensureAcquisition; . MCP .
-     *
+     * Читает черновик и текущую публикацию лендинга агента без изменений. Перед первым редактированием подготовьте черновик через AgentsUser ensureAcquisition; публикация агента не создает лендинг автоматически. Подготовка доступна через MCP без открытия редактора в браузере.
+     * Получить лендинг агента
      */
     getLandingRaw(requestParameters: GetLandingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingResponseDto>>;
     /**
-     * . AgentsUser ensureAcquisition; . MCP .
-     *
+     * Читает черновик и текущую публикацию лендинга агента без изменений. Перед первым редактированием подготовьте черновик через AgentsUser ensureAcquisition; публикация агента не создает лендинг автоматически. Подготовка доступна через MCP без открытия редактора в браузере.
+     * Получить лендинг агента
      */
     getLanding(requestParameters: GetLandingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingResponseDto>;
     /**
-     * . snapshot. valid , JavaScript; .
-     *
+     * Проверяет сохранённый черновик лендинга по правилам публикации агента без изменения данных. Результат относится к ревизиям в snapshot. valid не подтверждает внешний вид, адаптивность и работу JavaScript; для них нужна проверка в браузере.
+     * Проверить лендинг агента перед публикацией
      */
     getLandingPublicationValidationRaw(requestParameters: GetLandingPublicationValidationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingPublicationValidationDto>>;
     /**
-     * . snapshot. valid , JavaScript; .
-     *
+     * Проверяет сохранённый черновик лендинга по правилам публикации агента без изменения данных. Результат относится к ревизиям в snapshot. valid не подтверждает внешний вид, адаптивность и работу JavaScript; для них нужна проверка в браузере.
+     * Проверить лендинг агента перед публикацией
      */
     getLandingPublicationValidation(requestParameters: GetLandingPublicationValidationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingPublicationValidationDto>;
     /**
-     * .
-     *
+     * Возвращает метаданные опубликованных версий без содержимого блоков.
+     * История публикаций лендинга агента
      */
     getLandingPublicationsRaw(requestParameters: GetLandingPublicationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingPublicationsListResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает метаданные опубликованных версий без содержимого блоков.
+     * История публикаций лендинга агента
      */
     getLandingPublications(requestParameters: GetLandingPublicationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingPublicationsListResponseDto>;
     /**
-     * 10 . kind=app_release. next_cursor cursor .
-     *
+     * По умолчанию — 10 последних публикаций. Для снимков готовых решений укажите kind=app_release. Передайте next_cursor в cursor для продолжения.
+     * Получить страницу истории публикаций лендинга агента
      */
     getLandingPublicationsPageRaw(requestParameters: GetLandingPublicationsPageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingPublicationsPageResponseDto>>;
     /**
-     * 10 . kind=app_release. next_cursor cursor .
-     *
+     * По умолчанию — 10 последних публикаций. Для снимков готовых решений укажите kind=app_release. Передайте next_cursor в cursor для продолжения.
+     * Получить страницу истории публикаций лендинга агента
      */
     getLandingPublicationsPage(requestParameters: GetLandingPublicationsPageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingPublicationsPageResponseDto>;
     /**
-     * : . state next_action, . prepare_landing AgentsUser ensureAcquisition, publish_agent . AgentsUser getSubscriptionLinks. VK, Telegram MAX.
-     *
+     * Только чтение: не создает и не публикует страницу. Возвращает state и next_action, даже если лендинг ещё не создан. prepare_landing означает подготовку черновика через AgentsUser ensureAcquisition, publish_agent — публикацию агента. Для прямой ссылки подписки без лендинга используйте AgentsUser getSubscriptionLinks. У опубликованной страницы возвращает браузерную ссылку и способы открытия в VK, Telegram и MAX.
+     * Получить ссылку на лендинг агента
      */
     getLandingShareLinksRaw(requestParameters: GetLandingShareLinksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentLandingLinksResponseDto>>;
     /**
-     * : . state next_action, . prepare_landing AgentsUser ensureAcquisition, publish_agent . AgentsUser getSubscriptionLinks. VK, Telegram MAX.
-     *
+     * Только чтение: не создает и не публикует страницу. Возвращает state и next_action, даже если лендинг ещё не создан. prepare_landing означает подготовку черновика через AgentsUser ensureAcquisition, publish_agent — публикацию агента. Для прямой ссылки подписки без лендинга используйте AgentsUser getSubscriptionLinks. У опубликованной страницы возвращает браузерную ссылку и способы открытия в VK, Telegram и MAX.
+     * Получить ссылку на лендинг агента
      */
     getLandingShareLinks(requestParameters: GetLandingShareLinksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentLandingLinksResponseDto>;
     /**
-     * , . . : UTM- . .
-     * ,
+     * Общая сводка по всем источникам трафика и показатели по вариантам страниц, блокам и результатам правил за выбранный период показов. Подписки учитываются по подтверждённому событию в пределах семи дней. Это не отчёт отдельного объявления: для выводов об источнике нужны UTM-метки и данные рекламной системы. Разница кликов и подписок не доказывает причину отказа.
+     * Статистика лендинга агента, вариантов и всех типов правил
      */
     getLandingStatisticsRaw(requestParameters: GetLandingStatisticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingStatisticsReportDto>>;
     /**
-     * , . . : UTM- . .
-     * ,
+     * Общая сводка по всем источникам трафика и показатели по вариантам страниц, блокам и результатам правил за выбранный период показов. Подписки учитываются по подтверждённому событию в пределах семи дней. Это не отчёт отдельного объявления: для выводов об источнике нужны UTM-метки и данные рекламной системы. Разница кликов и подписок не доказывает причину отказа.
+     * Статистика лендинга агента, вариантов и всех типов правил
      */
     getLandingStatistics(requestParameters: GetLandingStatisticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingStatisticsReportDto>;
     /**
-     * S3- . url .
-     *
+     * Проверяет и публикует S3-изображение только в пространстве лендинга этого агента. Используйте поле url из ответа во всех полях изображений блоков и настроек лендинга.
+     * Подтвердить загрузку изображения лендинга агента
      */
     landingAssetsConfirmRaw(requestParameters: LandingAssetsConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingAssetUploadResponseDto>>;
     /**
-     * S3- . url .
-     *
+     * Проверяет и публикует S3-изображение только в пространстве лендинга этого агента. Используйте поле url из ответа во всех полях изображений блоков и настроек лендинга.
+     * Подтвердить загрузку изображения лендинга агента
      */
     landingAssetsConfirm(requestParameters: LandingAssetsConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingAssetUploadResponseDto>;
     /**
-     * url attachment_id PNG, JPEG, WebP PDF 10 . . PDF url , . , . 8000 40 . .
-     * PDF URL attachment_id
+     * Импортирует по url или attachment_id изображения PNG, JPEG, WebP и документы PDF до 10 МБ. Загруженный файл будет публичным. Для PDF используйте только url из успешного ответа как ссылку, например в кнопке. Если импорт не удался, не подставляйте вымышленную ссылку. Для изображений действуют ограничения до 8000 пикселей по стороне и до 40 мегапикселей. Сохранение и публикация лендинга выполняются отдельно.
+     * Загрузить изображение или PDF для лендинга агента по URL или attachment_id
      */
     landingAssetsFromUrlRaw(requestParameters: LandingAssetsFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingAssetUploadResponseDto>>;
     /**
-     * url attachment_id PNG, JPEG, WebP PDF 10 . . PDF url , . , . 8000 40 . .
-     * PDF URL attachment_id
+     * Импортирует по url или attachment_id изображения PNG, JPEG, WebP и документы PDF до 10 МБ. Загруженный файл будет публичным. Для PDF используйте только url из успешного ответа как ссылку, например в кнопке. Если импорт не удался, не подставляйте вымышленную ссылку. Для изображений действуют ограничения до 8000 пикселей по стороне и до 40 мегапикселей. Сохранение и публикация лендинга выполняются отдельно.
+     * Загрузить изображение или PDF для лендинга агента по URL или attachment_id
      */
     landingAssetsFromUrl(requestParameters: LandingAssetsFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingAssetUploadResponseDto>;
     /**
-     * S3. PNG, JPEG WebP PUT- uploadUrl Authorization, . URL .
-     *
+     * Первый шаг обязательной загрузки изображения лендинга агента в S3. Загрузите PNG, JPEG или WebP PUT-запросом по полученному uploadUrl без заголовка Authorization, затем вызовите метод подтверждения. Сторонние URL нельзя передавать в блоки или настройки лендинга.
+     * Получить ссылку для загрузки изображения лендинга агента
      */
     landingAssetsUploadUrlRaw(requestParameters: LandingAssetsUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<S3UploadUrlResponseDto>>;
     /**
-     * S3. PNG, JPEG WebP PUT- uploadUrl Authorization, . URL .
-     *
+     * Первый шаг обязательной загрузки изображения лендинга агента в S3. Загрузите PNG, JPEG или WebP PUT-запросом по полученному uploadUrl без заголовка Authorization, затем вызовите метод подтверждения. Сторонние URL нельзя передавать в блоки или настройки лендинга.
+     * Получить ссылку для загрузки изображения лендинга агента
      */
     landingAssetsUploadUrl(requestParameters: LandingAssetsUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<S3UploadUrlResponseDto>;
     /**
-     * .
-     *
+     * Атомарно изменяет позиционный ключ одного блока.
+     * Переместить блок лендинга агента
      */
     landingBlocksMoveRaw(requestParameters: LandingBlocksMoveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockOrderMutationResponseDto>>;
     /**
-     * .
-     *
+     * Атомарно изменяет позиционный ключ одного блока.
+     * Переместить блок лендинга агента
      */
     landingBlocksMove(requestParameters: LandingBlocksMoveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockOrderMutationResponseDto>;
     /**
-     * . ; expected_revision .
-     *
+     * Изменяет единый снимок черновика под блокировкой набора ресурсов агента. Сегмент подписки определяется сервером; expected_revision защищает от параллельных правок.
+     * Изменить правила и варианты лендинга агента
      */
     landingPersonalizationRaw(requestParameters: LandingPersonalizationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingPersonalizationMutationResponseDto>>;
     /**
-     * . ; expected_revision .
-     *
+     * Изменяет единый снимок черновика под блокировкой набора ресурсов агента. Сегмент подписки определяется сервером; expected_revision защищает от параллельных правок.
+     * Изменить правила и варианты лендинга агента
      */
     landingPersonalization(requestParameters: LandingPersonalizationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingPersonalizationMutationResponseDto>;
     /**
-     * rule_outcomes ; input_data . . A/B-.
-     *
+     * rule_outcomes выбирает результаты без вызова ИИ; input_data эмулирует входные данные и вычисляет правила черновика. Тестовые данные не сохраняются в контакт. Предпросмотр исключён из A/B-статистики.
+     * Предпросмотр вариантов лендинга агента по результатам правил или тестовым данным
      */
     landingPreviewRaw(requestParameters: LandingPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingPreviewResponseDto>>;
     /**
-     * rule_outcomes ; input_data . . A/B-.
-     *
+     * rule_outcomes выбирает результаты без вызова ИИ; input_data эмулирует входные данные и вычисляет правила черновика. Тестовые данные не сохраняются в контакт. Предпросмотр исключён из A/B-статистики.
+     * Предпросмотр вариантов лендинга агента по результатам правил или тестовым данным
      */
     landingPreview(requestParameters: LandingPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingPreviewResponseDto>;
     /**
-     * input_data ; . - . A/B-; . can_view_dialogs .
-     *
+     * input_data переопределяет данные только для проверки правил; контакт не изменяется. ИИ-условия могут выполнить платный запрос. Предпросмотр исключён из A/B-статистики; требуется доступ к контакту в действующем канале. Для истории и переменных диалога дополнительно требуется can_view_dialogs в выбранном канале.
+     * Предпросмотр вариантов лендинга агента на данных выбранного контакта
      */
     landingPreviewContactRaw(requestParameters: LandingPreviewContactRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingPreviewResponseDto>>;
     /**
-     * input_data ; . - . A/B-; . can_view_dialogs .
-     *
+     * input_data переопределяет данные только для проверки правил; контакт не изменяется. ИИ-условия могут выполнить платный запрос. Предпросмотр исключён из A/B-статистики; требуется доступ к контакту в действующем канале. Для истории и переменных диалога дополнительно требуется can_view_dialogs в выбранном канале.
+     * Предпросмотр вариантов лендинга агента на данных выбранного контакта
      */
     landingPreviewContact(requestParameters: LandingPreviewContactRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingPreviewResponseDto>;
     /**
-     * settings expected_settings_revision; . .
-     *
+     * Заменяет settings полным снимком с проверкой expected_settings_revision; сохраните существующие поля вне запрошенной правки. Изменения применяются при публикации агента вместе с остальными изменениями его черновика.
+     * Изменить настройки черновика лендинга агента
      */
     updateLandingDraftRaw(requestParameters: UpdateLandingDraftRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingResponseDto>>;
     /**
-     * settings expected_settings_revision; . .
-     *
+     * Заменяет settings полным снимком с проверкой expected_settings_revision; сохраните существующие поля вне запрошенной правки. Изменения применяются при публикации агента вместе с остальными изменениями его черновика.
+     * Изменить настройки черновика лендинга агента
      */
     updateLandingDraft(requestParameters: UpdateLandingDraftRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingResponseDto>;
     /**
-     * .
-     *
+     * Передает другим редакторам краткоживущую отметку выбранного блока.
+     * Обновить текущий блок редактора лендинга агента
      */
     updateLandingRealtimeFocusRaw(requestParameters: UpdateLandingRealtimeFocusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingRealtimeFocusResponseDto>>;
     /**
-     * .
-     *
+     * Передает другим редакторам краткоживущую отметку выбранного блока.
+     * Обновить текущий блок редактора лендинга агента
      */
     updateLandingRealtimeFocus(requestParameters: UpdateLandingRealtimeFocusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingRealtimeFocusResponseDto>;
 }

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,19 +14,19 @@
 
 import { mapValues } from '../runtime';
 /**
- * AutomationBatchDisconnectOperationDto.
+ * Поле AutomationBatchDisconnectOperationDto.
  * @export
  * @interface AutomationBatchDisconnectOperationDto
  */
 export interface AutomationBatchDisconnectOperationDto {
     /**
-     * .
+     * Удалить одну связь.
      * @type {string}
      * @memberof AutomationBatchDisconnectOperationDto
      */
     kind: AutomationBatchDisconnectOperationDtoKindEnum;
     /**
-     * UUID .
+     * UUID удаляемой связи.
      * @type {string}
      * @memberof AutomationBatchDisconnectOperationDto
      */

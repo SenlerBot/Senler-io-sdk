@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,43 +10,43 @@
  * Do not edit the class manually.
  */
 /**
- * BookingReminderDto.
+ * Поле BookingReminderDto.
  * @export
  * @interface BookingReminderDto
  */
 export interface BookingReminderDto {
     /**
-     * appointment id.
+     * Поле appointment id.
      * @type {string}
      * @memberof BookingReminderDto
      */
     appointmentId: string;
     /**
-     * ; null, .
+     * Занятие на момент постановки ожидания; null, если запись уже недействительна.
      * @type {string}
      * @memberof BookingReminderDto
      */
     sessionId: string | null;
     /**
-     * starts at.
+     * Поле starts at.
      * @type {Date}
      * @memberof BookingReminderDto
      */
     startsAt: Date | null;
     /**
-     * ends at.
+     * Поле ends at.
      * @type {Date}
      * @memberof BookingReminderDto
      */
     endsAt: Date | null;
     /**
-     * ; .
+     * Маркер переноса записи; не меняется при подтверждении.
      * @type {number}
      * @memberof BookingReminderDto
      */
     appointmentScheduleRevision: number | null;
     /**
-     * , .
+     * Маркер изменения времени, специалиста или ресурса занятия.
      * @type {number}
      * @memberof BookingReminderDto
      */

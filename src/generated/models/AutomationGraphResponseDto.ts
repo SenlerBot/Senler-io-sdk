@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -64,55 +64,55 @@ import {
 } from './AutomationGroupResponseDto';
 
 /**
- * AutomationGraphResponseDto.
+ * Поле AutomationGraphResponseDto.
  * @export
  * @interface AutomationGraphResponseDto
  */
 export interface AutomationGraphResponseDto {
     /**
-     * . .
+     * Подтверждённая операция данного сохранения. Снимок схемы может уже включать более поздние операции других редакторов.
      * @type {AutomationDraftOperationResponseDto}
      * @memberof AutomationGraphResponseDto
      */
     appliedOperation?: AutomationDraftOperationResponseDto;
     /**
-     * .
+     * Метаданные автоматизации.
      * @type {AutomationResponseDto}
      * @memberof AutomationGraphResponseDto
      */
     automation: AutomationResponseDto;
     /**
-     * .
+     * Метаданные черновика.
      * @type {AutomationDraftInfoDto}
      * @memberof AutomationGraphResponseDto
      */
     draft?: AutomationDraftInfoDto;
     /**
-     * .
+     * Метаданные опубликованной версии.
      * @type {AutomationVersionInfoDto}
      * @memberof AutomationGraphResponseDto
      */
     version?: AutomationVersionInfoDto;
     /**
-     * , .
+     * Есть ли в текущем черновике смысловые изменения узлов или связей, которых нет в активной опубликованной версии.
      * @type {boolean}
      * @memberof AutomationGraphResponseDto
      */
     hasUnpublishedChanges: boolean;
     /**
-     * .
+     * Нормализованные смысловые узлы.
      * @type {Array<AutomationNodeResponseDto>}
      * @memberof AutomationGraphResponseDto
      */
     nodes: Array<AutomationNodeResponseDto>;
     /**
-     * .
+     * Нормализованные связи.
      * @type {Array<AutomationEdgeResponseDto>}
      * @memberof AutomationGraphResponseDto
      */
     edges: Array<AutomationEdgeResponseDto>;
     /**
-     * .
+     * Визуальные группы редактора.
      * @type {Array<AutomationGroupResponseDto>}
      * @memberof AutomationGraphResponseDto
      */

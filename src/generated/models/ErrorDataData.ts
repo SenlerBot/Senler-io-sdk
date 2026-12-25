@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,14 +22,14 @@ import {
 } from './ValidationErrorDto';
 
 /**
- * ; {}. validation_errors; .
+ * Дополнительные сведения об ошибке; без них возвращается пустой объект {}. При ошибках проверки полей может содержать validation_errors; для остальных ошибок этот список может отсутствовать.
  * @export
  * @interface ErrorDataData
  */
 export interface ErrorDataData {
     [key: string]: any | any;
     /**
-     * , . , .
+     * Ошибки проверки полей запроса, включая вложенные поля. Список присутствует, когда ошибка содержит подробности проверки.
      * @type {Array<ValidationErrorDto>}
      * @memberof ErrorDataData
      */

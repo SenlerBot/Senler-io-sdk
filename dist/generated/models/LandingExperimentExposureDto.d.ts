@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,19 +10,19 @@
  * Do not edit the class manually.
  */
 /**
- * LandingExperimentExposureDto.
+ * Поле LandingExperimentExposureDto.
  * @export
  * @interface LandingExperimentExposureDto
  */
 export interface LandingExperimentExposureDto {
     /**
-     * experiment id.
+     * Поле experiment id.
      * @type {string}
      * @memberof LandingExperimentExposureDto
      */
     experimentId: string;
     /**
-     * block ids.
+     * Список значений поля block ids.
      * @type {Array<string>}
      * @memberof LandingExperimentExposureDto
      */

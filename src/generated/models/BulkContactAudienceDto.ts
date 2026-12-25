@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -43,25 +43,25 @@ import {
 } from './ContactAutomationAudienceFiltersDto';
 
 /**
- * BulkContactAudienceDto.
+ * Поле BulkContactAudienceDto.
  * @export
  * @interface BulkContactAudienceDto
  */
 export interface BulkContactAudienceDto {
     /**
-     * . filters.contact_ids, filters.channel_ids.
+     * Фильтр списка. Для одного контакта укажите filters.contact_ids, для сообщества — filters.channel_ids.
      * @type {ContactAutomationAudienceFiltersDto}
      * @memberof BulkContactAudienceDto
      */
     filters?: ContactAutomationAudienceFiltersDto;
     /**
-     * .
+     * Явно выбрать все доступные контакты проекта.
      * @type {boolean}
      * @memberof BulkContactAudienceDto
      */
     allRecipients?: boolean;
     /**
-     * .
+     * Получатели конкретного запуска рассылки.
      * @type {BulkDeliverySelectionDto}
      * @memberof BulkContactAudienceDto
      */
@@ -73,7 +73,7 @@ export interface BulkContactAudienceDto {
      */
     variable?: BulkVariableSelectionDto;
     /**
-     * .
+     * Контакты по шагу и статусу автоматизации.
      * @type {BulkAutomationSelectionDto}
      * @memberof BulkContactAudienceDto
      */

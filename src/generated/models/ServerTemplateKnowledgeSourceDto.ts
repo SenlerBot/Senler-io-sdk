@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -36,67 +36,67 @@ import {
 } from './KnowledgeFolderResponseDto';
 
 /**
- * ServerTemplateKnowledgeSourceDto.
+ * Поле ServerTemplateKnowledgeSourceDto.
  * @export
  * @interface ServerTemplateKnowledgeSourceDto
  */
 export interface ServerTemplateKnowledgeSourceDto {
     /**
-     * UUID
+     * UUID связи
      * @type {string}
      * @memberof ServerTemplateKnowledgeSourceDto
      */
     id: string;
     /**
-     * UUID MCP
+     * UUID готового MCP сервера
      * @type {string}
      * @memberof ServerTemplateKnowledgeSourceDto
      */
     mcpServerTemplateId: string;
     /**
-     *
+     * Тип источника базы данных
      * @type {string}
      * @memberof ServerTemplateKnowledgeSourceDto
      */
     sourceType: ServerTemplateKnowledgeSourceDtoSourceTypeEnum;
     /**
-     * UUID
+     * UUID источника
      * @type {string}
      * @memberof ServerTemplateKnowledgeSourceDto
      */
     sourceId: string;
     /**
-     *
+     * Порядок отображения
      * @type {number}
      * @memberof ServerTemplateKnowledgeSourceDto
      */
     orderNum: number;
     /**
-     *
+     * Ресурс папки
      * @type {KnowledgeFolderResponseDto}
      * @memberof ServerTemplateKnowledgeSourceDto
      */
     folder?: KnowledgeFolderResponseDto;
     /**
-     *
+     * Ресурс файла
      * @type {KnowledgeFileResponseDto}
      * @memberof ServerTemplateKnowledgeSourceDto
      */
     file?: KnowledgeFileResponseDto;
     /**
-     *
+     * Ресурс таблицы
      * @type {KnowledgeTableResponseDto}
      * @memberof ServerTemplateKnowledgeSourceDto
      */
     table?: KnowledgeTableResponseDto;
     /**
-     *
+     * Дата создания
      * @type {Date}
      * @memberof ServerTemplateKnowledgeSourceDto
      */
     createdAt: Date;
     /**
-     *
+     * Дата последнего обновления
      * @type {Date}
      * @memberof ServerTemplateKnowledgeSourceDto
      */

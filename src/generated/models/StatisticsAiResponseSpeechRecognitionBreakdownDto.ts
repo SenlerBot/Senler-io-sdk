@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,43 +29,43 @@ import {
 } from './StatisticsAiResponseCostComponentDto';
 
 /**
- * StatisticsAiResponseSpeechRecognitionBreakdownDto.
+ * Поле StatisticsAiResponseSpeechRecognitionBreakdownDto.
  * @export
  * @interface StatisticsAiResponseSpeechRecognitionBreakdownDto
  */
 export interface StatisticsAiResponseSpeechRecognitionBreakdownDto {
     /**
-     *
+     * Стоимость распознавания речи
      * @type {StatisticsAiResponseCostComponentDto}
      * @memberof StatisticsAiResponseSpeechRecognitionBreakdownDto
      */
     cost: StatisticsAiResponseCostComponentDto;
     /**
-     *
+     * Количество операций распознавания речи
      * @type {StatisticsNullableMetricDeltaDto}
      * @memberof StatisticsAiResponseSpeechRecognitionBreakdownDto
      */
     operations: StatisticsNullableMetricDeltaDto;
     /**
-     * ,
+     * Суммарная длительность распознанного аудио, секунды
      * @type {StatisticsNullableMetricDeltaDto}
      * @memberof StatisticsAiResponseSpeechRecognitionBreakdownDto
      */
     durationSeconds: StatisticsNullableMetricDeltaDto;
     /**
-     *
+     * Текстовые входные токены модели распознавания речи
      * @type {StatisticsNullableMetricDeltaDto}
      * @memberof StatisticsAiResponseSpeechRecognitionBreakdownDto
      */
     textInputTokens: StatisticsNullableMetricDeltaDto;
     /**
-     *
+     * Текстовые выходные токены модели распознавания речи
      * @type {StatisticsNullableMetricDeltaDto}
      * @memberof StatisticsAiResponseSpeechRecognitionBreakdownDto
      */
     textOutputTokens: StatisticsNullableMetricDeltaDto;
     /**
-     *
+     * Аудиотокены на входе модели распознавания речи
      * @type {StatisticsNullableMetricDeltaDto}
      * @memberof StatisticsAiResponseSpeechRecognitionBreakdownDto
      */

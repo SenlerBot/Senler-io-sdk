@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,49 +14,49 @@
 
 import { mapValues } from '../runtime';
 /**
- * BulkAutomationSelectionDto.
+ * Поле BulkAutomationSelectionDto.
  * @export
  * @interface BulkAutomationSelectionDto
  */
 export interface BulkAutomationSelectionDto {
     /**
-     *
+     * История подходящих шагов или только последний шаг контакта
      * @type {string}
      * @memberof BulkAutomationSelectionDto
      */
     taskScope?: BulkAutomationSelectionDtoTaskScopeEnum;
     /**
-     * UUID
+     * UUID нажатой кнопки шага
      * @type {string}
      * @memberof BulkAutomationSelectionDto
      */
     buttonId?: string;
     /**
-     * ID
+     * ID автоматизации
      * @type {string}
      * @memberof BulkAutomationSelectionDto
      */
     automationId: string;
     /**
-     * UUID . ; .
+     * UUID каналов. Без значения используются все доступные каналы; пустой массив не возвращает контактов.
      * @type {Array<string>}
      * @memberof BulkAutomationSelectionDto
      */
     channelIds?: Array<string>;
     /**
-     * UUID
+     * UUID шага автоматизации
      * @type {string}
      * @memberof BulkAutomationSelectionDto
      */
     nodeId?: string;
     /**
-     * . .
+     * Статус шага. Без значения возвращаются контакты с любым статусом.
      * @type {string}
      * @memberof BulkAutomationSelectionDto
      */
     status?: BulkAutomationSelectionDtoStatusEnum;
     /**
-     * ID , 24 . channel_id, .
+     * ID контакта в проекте, 24 шестнадцатеричных символа. Канал указывается отдельно в channel_id, если метод поддерживает выбор канала.
      * @type {string}
      * @memberof BulkAutomationSelectionDto
      */

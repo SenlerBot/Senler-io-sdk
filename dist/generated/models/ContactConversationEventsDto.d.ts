@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,85 +14,85 @@ import type { ContactConversationSourceDto } from './ContactConversationSourceDt
 import type { DialogChatEventDto } from './DialogChatEventDto';
 import type { DialogChannelInfoDto } from './DialogChannelInfoDto';
 /**
- * ContactConversationEventsDto.
+ * Поле ContactConversationEventsDto.
  * @export
  * @interface ContactConversationEventsDto
  */
 export interface ContactConversationEventsDto {
     /**
-     *
+     * Список событий диалога
      * @type {Array<DialogChatEventDto>}
      * @memberof ContactConversationEventsDto
      */
     items: Array<DialogChatEventDto>;
     /**
-     * compact_history. event_ids activity_ids 20.
+     * Сводки действий между событиями при compact_history. Для раскрытия передайте event_ids группы в activity_ids порциями до 20.
      * @type {Array<DialogActivityGroupDto>}
      * @memberof ContactConversationEventsDto
      */
     activityGroups?: Array<DialogActivityGroupDto>;
     /**
-     * (null ). sender.type=channel
+     * Информация о канале диалога (null если диалог без канала). Используй для отображения sender.type=channel
      * @type {DialogChannelInfoDto}
      * @memberof ContactConversationEventsDto
      */
     channel: DialogChannelInfoDto | null;
     /**
-     * (cursor = )
+     * Тип пагинации (cursor = бесконечный скролл)
      * @type {string}
      * @memberof ContactConversationEventsDto
      */
     paginationType: ContactConversationEventsDtoPaginationTypeEnum;
     /**
-     *
+     * Есть ли ещё старые события для загрузки
      * @type {boolean}
      * @memberof ContactConversationEventsDto
      */
     hasMore: boolean;
     /**
-     * . before
+     * Курсор для загрузки следующей порции старых событий. Передай в параметр before
      * @type {string}
      * @memberof ContactConversationEventsDto
      */
     nextCursor?: string;
     /**
-     * . after
+     * Курсор для загрузки следующей порции новых событий. Передай в параметр after
      * @type {string}
      * @memberof ContactConversationEventsDto
      */
     prevCursor?: string;
     /**
-     * anchor items jump-around
+     * Индекс anchor события в items для jump-around ответа
      * @type {number}
      * @memberof ContactConversationEventsDto
      */
     anchorIndex?: number;
     /**
-     * jump-around
+     * Есть ли более старые события до текущего jump-around окна
      * @type {boolean}
      * @memberof ContactConversationEventsDto
      */
     hasMoreBefore?: boolean;
     /**
-     * jump-around
+     * Есть ли более новые события после текущего jump-around окна
      * @type {boolean}
      * @memberof ContactConversationEventsDto
      */
     hasMoreAfter?: boolean;
     /**
-     * ( )
+     * Поисковый запрос (если использовался)
      * @type {string}
      * @memberof ContactConversationEventsDto
      */
     query?: string;
     /**
-     * ()
+     * Время выполнения запроса (мс)
      * @type {number}
      * @memberof ContactConversationEventsDto
      */
     queryTimeMs: number;
     /**
-     *
+     * Исходные диалоги только для событий текущей страницы
      * @type {Array<ContactConversationSourceDto>}
      * @memberof ContactConversationEventsDto
      */

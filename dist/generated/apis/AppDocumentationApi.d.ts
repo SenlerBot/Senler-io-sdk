@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -163,253 +163,253 @@ export interface UpdateDocumentationTablesRequest {
  */
 export declare class AppDocumentationApi extends runtime.BaseAPI {
     /**
-     * .
-     *
+     * Удаляет файл приложения вместе с его поисковым документом.
+     * Удалить файл документации приложения
      */
     deleteDocumentationFilesRaw(requestParameters: DeleteDocumentationFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
     /**
-     * .
-     *
+     * Удаляет файл приложения вместе с его поисковым документом.
+     * Удалить файл документации приложения
      */
     deleteDocumentationFiles(requestParameters: DeleteDocumentationFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
     /**
-     * . , .
-     *
+     * Помечает выбранную папку удалённой. Вложенные страницы, таблицы и подпапки удаляются отдельно.
+     * Удалить папку документации приложения
      */
     deleteDocumentationFoldersRaw(requestParameters: DeleteDocumentationFoldersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
     /**
-     * . , .
-     *
+     * Помечает выбранную папку удалённой. Вложенные страницы, таблицы и подпапки удаляются отдельно.
+     * Удалить папку документации приложения
      */
     deleteDocumentationFolders(requestParameters: DeleteDocumentationFoldersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
     /**
-     * Markdown-.
-     *
+     * Удаляет все языковые варианты одной логической Markdown-страницы.
+     * Удалить страницу документации приложения
      */
     deleteDocumentationPagesRaw(requestParameters: DeleteDocumentationPagesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
     /**
-     * Markdown-.
-     *
+     * Удаляет все языковые варианты одной логической Markdown-страницы.
+     * Удалить страницу документации приложения
      */
     deleteDocumentationPages(requestParameters: DeleteDocumentationPagesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
     /**
-     * .
-     *
+     * Удаляет таблицу приложения вместе с её поисковым документом.
+     * Удалить таблицу документации приложения
      */
     deleteDocumentationTablesRaw(requestParameters: DeleteDocumentationTablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
     /**
-     * .
-     *
+     * Удаляет таблицу приложения вместе с её поисковым документом.
+     * Удалить таблицу документации приложения
      */
     deleteDocumentationTables(requestParameters: DeleteDocumentationTablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
     /**
-     * Markdown- .
-     * Markdown-
+     * Создаёт редактируемую Markdown-страницу на выбранном языке.
+     * Создать Markdown-файл документации приложения
      */
     documentationFilesRaw(requestParameters: DocumentationFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeFileResponseDto>>;
     /**
-     * Markdown- .
-     * Markdown-
+     * Создаёт редактируемую Markdown-страницу на выбранном языке.
+     * Создать Markdown-файл документации приложения
      */
     documentationFiles(requestParameters: DocumentationFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeFileResponseDto>;
     /**
-     * PNG, JPEG, WebP GIF . 20 40 . , JSON.
-     * URL attachment_id
+     * Сохраняет оригинал PNG, JPEG, WebP или GIF в документацию приложения через обычную загрузку базы данных. Максимум 20 МБ и 40 мегапикселей. Язык, папка и распознавание задаются в JSON.
+     * Загрузить изображение документации приложения по URL или attachment_id
      */
     documentationFilesFromUrlRaw(requestParameters: DocumentationFilesFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeFileResponseDto>>;
     /**
-     * PNG, JPEG, WebP GIF . 20 40 . , JSON.
-     * URL attachment_id
+     * Сохраняет оригинал PNG, JPEG, WebP или GIF в документацию приложения через обычную загрузку базы данных. Максимум 20 МБ и 40 мегапикселей. Язык, папка и распознавание задаются в JSON.
+     * Загрузить изображение документации приложения по URL или attachment_id
      */
     documentationFilesFromUrl(requestParameters: DocumentationFilesFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeFileResponseDto>;
     /**
-     * ZIP .
-     *
+     * Сканирует файл или ZIP без импорта и возвращает варианты затрат.
+     * Оценить распознавание изображений документации приложения
      */
     documentationFilesRecognitionEstimateRaw(requestParameters: DocumentationFilesRecognitionEstimateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeImageRecognitionEstimateResponseDto>>;
     /**
-     * ZIP .
-     *
+     * Сканирует файл или ZIP без импорта и возвращает варианты затрат.
+     * Оценить распознавание изображений документации приложения
      */
     documentationFilesRecognitionEstimate(requestParameters: DocumentationFilesRecognitionEstimateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeImageRecognitionEstimateResponseDto>;
     /**
-     * , .
-     *
+     * Загружает один файл, назначает ему язык и запускает извлечение содержимого.
+     * Загрузить файл документации приложения
      */
     documentationFilesUploadRaw(requestParameters: DocumentationFilesUploadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeFileResponseDto>>;
     /**
-     * , .
-     *
+     * Загружает один файл, назначает ему язык и запускает извлечение содержимого.
+     * Загрузить файл документации приложения
      */
     documentationFilesUpload(requestParameters: DocumentationFilesUploadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeFileResponseDto>;
     /**
-     * ZIP .
-     * ZIP-
+     * Импортирует структуру папок и файлов из ZIP с единым выбранным языком.
+     * Загрузить ZIP-архив документации приложения
      */
     documentationFilesUploadArchiveRaw(requestParameters: DocumentationFilesUploadArchiveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<UploadKnowledgeArchiveResponseDto>>;
     /**
-     * ZIP .
-     * ZIP-
+     * Импортирует структуру папок и файлов из ZIP с единым выбранным языком.
+     * Загрузить ZIP-архив документации приложения
      */
     documentationFilesUploadArchive(requestParameters: DocumentationFilesUploadArchiveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UploadKnowledgeArchiveResponseDto>;
     /**
-     * .
-     *
+     * Создаёт папку в документации приложения после проверки права на управление.
+     * Создать папку документации приложения
      */
     documentationFoldersRaw(requestParameters: DocumentationFoldersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeFolderResponseDto>>;
     /**
-     * .
-     *
+     * Создаёт папку в документации приложения после проверки права на управление.
+     * Создать папку документации приложения
      */
     documentationFolders(requestParameters: DocumentationFoldersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeFolderResponseDto>;
     /**
-     * .
-     *
+     * Создаёт таблицу базы данных приложения на выбранном языке.
+     * Создать таблицу документации приложения
      */
     documentationTablesRaw(requestParameters: DocumentationTablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableResponseDto>>;
     /**
-     * .
-     *
+     * Создаёт таблицу базы данных приложения на выбранном языке.
+     * Создать таблицу документации приложения
      */
     documentationTables(requestParameters: DocumentationTablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableResponseDto>;
     /**
-     * .
-     *
+     * Импортирует табличный файл в базу данных приложения и назначает ему язык.
+     * Загрузить таблицу документации приложения
      */
     documentationTablesUploadRaw(requestParameters: DocumentationTablesUploadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableResponseDto>>;
     /**
-     * .
-     *
+     * Импортирует табличный файл в базу данных приложения и назначает ему язык.
+     * Загрузить таблицу документации приложения
      */
     documentationTablesUpload(requestParameters: DocumentationTablesUploadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableResponseDto>;
     /**
-     * slug, URL, .
-     *
+     * Возвращает slug, публичный URL, доступные языки и состояние публикации.
+     * Получить настройки документации приложения
      */
     getDocumentationRaw(requestParameters: GetDocumentationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppDocumentationSettingsResponseDto>>;
     /**
-     * slug, URL, .
-     *
+     * Возвращает slug, публичный URL, доступные языки и состояние публикации.
+     * Получить настройки документации приложения
      */
     getDocumentation(requestParameters: GetDocumentationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppDocumentationSettingsResponseDto>;
     /**
-     * .
-     *
+     * Возвращает файл только после проверки его принадлежности выбранному приложению.
+     * Получить файл документации приложения
      */
     getDocumentationFilesRaw(requestParameters: GetDocumentationFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeFileResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает файл только после проверки его принадлежности выбранному приложению.
+     * Получить файл документации приложения
      */
     getDocumentationFiles(requestParameters: GetDocumentationFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeFileResponseDto>;
     /**
-     * Markdown-.
-     *
+     * Возвращает русскую и английскую версии одной Markdown-страницы.
+     * Получить логическую страницу документации приложения
      */
     getDocumentationPagesRaw(requestParameters: GetDocumentationPagesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppDocumentationPageResponseDto>>;
     /**
-     * Markdown-.
-     *
+     * Возвращает русскую и английскую версии одной Markdown-страницы.
+     * Получить логическую страницу документации приложения
      */
     getDocumentationPages(requestParameters: GetDocumentationPagesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppDocumentationPageResponseDto>;
     /**
-     * , .
-     *
+     * Возвращает папки, файлы и таблицы внутри вычисленной сервером области приложения.
+     * Получить ресурсы документации приложения
      */
     getDocumentationResourcesRaw(requestParameters: GetDocumentationResourcesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeResourceListResponseDto>>;
     /**
-     * , .
-     *
+     * Возвращает папки, файлы и таблицы внутри вычисленной сервером области приложения.
+     * Получить ресурсы документации приложения
      */
     getDocumentationResources(requestParameters: GetDocumentationResourcesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeResourceListResponseDto>;
     /**
-     * .
-     *
+     * Возвращает ресурсы приложения по переданным идентификаторам без смены владельца.
+     * Получить выбранные ресурсы документации приложения
      */
     getDocumentationResourcesResolveRaw(requestParameters: GetDocumentationResourcesResolveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeResourcesResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает ресурсы приложения по переданным идентификаторам без смены владельца.
+     * Получить выбранные ресурсы документации приложения
      */
     getDocumentationResourcesResolve(requestParameters: GetDocumentationResourcesResolveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeResourcesResponseDto>;
     /**
-     * .
-     *
+     * Ищет файлы и таблицы только в базе данных выбранного приложения.
+     * Искать в документации приложения
      */
     getDocumentationSearchRaw(requestParameters: GetDocumentationSearchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PaginatedKnowledgeBaseSearchResponseDto>>;
     /**
-     * .
-     *
+     * Ищет файлы и таблицы только в базе данных выбранного приложения.
+     * Искать в документации приложения
      */
     getDocumentationSearch(requestParameters: GetDocumentationSearchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PaginatedKnowledgeBaseSearchResponseDto>;
     /**
-     * .
-     *
+     * Возвращает таблицу только из области документации выбранного приложения.
+     * Получить таблицу документации приложения
      */
     getDocumentationTablesRaw(requestParameters: GetDocumentationTablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает таблицу только из области документации выбранного приложения.
+     * Получить таблицу документации приложения
      */
     getDocumentationTables(requestParameters: GetDocumentationTablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableResponseDto>;
     /**
-     * slug, redirect-.
-     * slug
+     * Сохраняет уникальный публичный slug, оставляя прежнее значение redirect-алиасом.
+     * Обновить публичный slug документации приложения
      */
     updateDocumentationRaw(requestParameters: UpdateDocumentationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppDocumentationSettingsResponseDto>>;
     /**
-     * slug, redirect-.
-     * slug
+     * Сохраняет уникальный публичный slug, оставляя прежнее значение redirect-алиасом.
+     * Обновить публичный slug документации приложения
      */
     updateDocumentation(requestParameters: UpdateDocumentationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppDocumentationSettingsResponseDto>;
     /**
-     * , , .
-     *
+     * Обновляет заголовок, содержимое, язык или расположение файла приложения.
+     * Обновить файл документации приложения
      */
     updateDocumentationFilesRaw(requestParameters: UpdateDocumentationFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeFileResponseDto>>;
     /**
-     * , , .
-     *
+     * Обновляет заголовок, содержимое, язык или расположение файла приложения.
+     * Обновить файл документации приложения
      */
     updateDocumentationFiles(requestParameters: UpdateDocumentationFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeFileResponseDto>;
     /**
-     * .
-     *
+     * Изменяет название или родительскую папку внутри документации приложения.
+     * Обновить папку документации приложения
      */
     updateDocumentationFoldersRaw(requestParameters: UpdateDocumentationFoldersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeFolderResponseDto>>;
     /**
-     * .
-     *
+     * Изменяет название или родительскую папку внутри документации приложения.
+     * Обновить папку документации приложения
      */
     updateDocumentationFolders(requestParameters: UpdateDocumentationFoldersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeFolderResponseDto>;
     /**
-     * Markdown- .
-     *
+     * Сохраняет полный порядок папок и логических Markdown-страниц внутри выбранной папки.
+     * Изменить порядок публичного меню документации приложения
      */
     updateDocumentationOrderRaw(requestParameters: UpdateDocumentationOrderRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
     /**
-     * Markdown- .
-     *
+     * Сохраняет полный порядок папок и логических Markdown-страниц внутри выбранной папки.
+     * Изменить порядок публичного меню документации приложения
      */
     updateDocumentationOrder(requestParameters: UpdateDocumentationOrderRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
     /**
-     * , Markdown-.
-     *
+     * Одним запросом создаёт, обновляет или удаляет языковые варианты общей Markdown-страницы.
+     * Обновить переводы страницы документации приложения
      */
     updateDocumentationPagesRaw(requestParameters: UpdateDocumentationPagesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppDocumentationPageResponseDto>>;
     /**
-     * , Markdown-.
-     *
+     * Одним запросом создаёт, обновляет или удаляет языковые варианты общей Markdown-страницы.
+     * Обновить переводы страницы документации приложения
      */
     updateDocumentationPages(requestParameters: UpdateDocumentationPagesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppDocumentationPageResponseDto>;
     /**
-     * , .
-     *
+     * Обновляет название, язык или расположение таблицы приложения.
+     * Обновить таблицу документации приложения
      */
     updateDocumentationTablesRaw(requestParameters: UpdateDocumentationTablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableResponseDto>>;
     /**
-     * , .
-     *
+     * Обновляет название, язык или расположение таблицы приложения.
+     * Обновить таблицу документации приложения
      */
     updateDocumentationTables(requestParameters: UpdateDocumentationTablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableResponseDto>;
 }

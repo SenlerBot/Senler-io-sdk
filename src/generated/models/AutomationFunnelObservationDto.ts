@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,67 +14,67 @@
 
 import { mapValues } from '../runtime';
 /**
- * AutomationFunnelObservationDto.
+ * Поле AutomationFunnelObservationDto.
  * @export
  * @interface AutomationFunnelObservationDto
  */
 export interface AutomationFunnelObservationDto {
     /**
-     *
+     * Хеш постоянного идентификатора изменения
      * @type {string}
      * @memberof AutomationFunnelObservationDto
      */
     sourceKey: string;
     /**
-     *
+     * Проект
      * @type {string}
      * @memberof AutomationFunnelObservationDto
      */
     projectId: string;
     /**
-     * ID
+     * ID контакта в контексте запуска
      * @type {string}
      * @memberof AutomationFunnelObservationDto
      */
     contactId: string;
     /**
-     *
+     * Канал запуска
      * @type {string}
      * @memberof AutomationFunnelObservationDto
      */
     channelId?: string;
     /**
-     *
+     * Автоматизация
      * @type {string}
      * @memberof AutomationFunnelObservationDto
      */
     automationId: string;
     /**
-     *
+     * Запуск
      * @type {string}
      * @memberof AutomationFunnelObservationDto
      */
     runId: string;
     /**
-     * ;
+     * Задача; отсутствует для статуса запуска
      * @type {string}
      * @memberof AutomationFunnelObservationDto
      */
     taskId?: string;
     /**
-     * ;
+     * Узел; отсутствует для статуса запуска
      * @type {string}
      * @memberof AutomationFunnelObservationDto
      */
     nodeId?: string;
     /**
-     *
+     * Сохранённый статус задачи или запуска
      * @type {string}
      * @memberof AutomationFunnelObservationDto
      */
     status: AutomationFunnelObservationDtoStatusEnum;
     /**
-     *
+     * Время фактического изменения
      * @type {Date}
      * @memberof AutomationFunnelObservationDto
      */

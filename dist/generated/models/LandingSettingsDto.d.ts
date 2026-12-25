@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,61 +12,61 @@
 import type { LandingSdkPermissionsDto } from './LandingSdkPermissionsDto';
 import type { LandingTheme } from './LandingTheme';
 /**
- * LandingSettingsDto.
+ * Поле LandingSettingsDto.
  * @export
  * @interface LandingSettingsDto
  */
 export interface LandingSettingsDto {
     /**
-     * HTML- : , . SDK.
+     * Разрешения HTML-блоков для всего лендинга: сегменты, данные и переменные контакта. Пустой список сегментов запрещает подписки SDK.
      * @type {LandingSdkPermissionsDto}
      * @memberof LandingSettingsDto
      */
     sdkPermissions?: LandingSdkPermissionsDto;
     /**
-     * CSS . :scope .
+     * CSS всего лендинга. :scope — корень страницы.
      * @type {string}
      * @memberof LandingSettingsDto
      */
     customCss?: string;
     /**
-     * . null
+     * Название для посетителей. null или отсутствие поля означает использование основного названия
      * @type {string}
      * @memberof LandingSettingsDto
      */
     visitorName?: string | null;
     /**
-     * . null
+     * Язык системных надписей лендинга. null означает наследование языка проекта
      * @type {string}
      * @memberof LandingSettingsDto
      */
     language: LandingSettingsDtoLanguageEnum | null;
     /**
-     *
+     * Показывать опубликованный лендинг в публичном каталоге
      * @type {boolean}
      * @memberof LandingSettingsDto
      */
     listVisible: boolean;
     /**
-     * . auto VK,
+     * Тема лендинга. auto наследует тему VK, а при её отсутствии — тему браузера
      * @type {LandingTheme}
      * @memberof LandingSettingsDto
      */
     theme: LandingTheme;
     /**
-     * HEX-. ; auto
+     * Цвет фона вокруг блоков в HEX-формате. Используется только в светлой или тёмной теме; в auto фон определяется темой посетителя
      * @type {string}
      * @memberof LandingSettingsDto
      */
     backgroundColor: string;
     /**
-     * . URL . URL attachment_id LandingsController_importAssetFromUrl; AgentLandingController_importAssetFromUrl. . PNG, JPEG WebP getAssetUploadUrl, PUT uploadUrl confirmAssetUpload . url ; URL .
+     * Иконка лендинга для публичного списка с иконками. Публичный URL подтверждённого изображения лендинга. Для исходного URL или attachment_id вызовите LandingsController_importAssetFromUrl; для лендинга агента — AgentLandingController_importAssetFromUrl. Эти методы сами скачивают и подтверждают файл. Для прямой загрузки локального PNG, JPEG или WebP используйте getAssetUploadUrl, PUT по uploadUrl и confirmAssetUpload соответствующего контроллера. В поле изображения передавайте url из ответа импорта или подтверждения; исходный сторонний URL нужно сначала импортировать.
      * @type {string}
      * @memberof LandingSettingsDto
      */
     iconUrl: string | null;
     /**
-     * . URL . URL attachment_id LandingsController_importAssetFromUrl; AgentLandingController_importAssetFromUrl. . PNG, JPEG WebP getAssetUploadUrl, PUT uploadUrl confirmAssetUpload . url ; URL .
+     * Баннер лендинга для публичного списка в виде плитки. Публичный URL подтверждённого изображения лендинга. Для исходного URL или attachment_id вызовите LandingsController_importAssetFromUrl; для лендинга агента — AgentLandingController_importAssetFromUrl. Эти методы сами скачивают и подтверждают файл. Для прямой загрузки локального PNG, JPEG или WebP используйте getAssetUploadUrl, PUT по uploadUrl и confirmAssetUpload соответствующего контроллера. В поле изображения передавайте url из ответа импорта или подтверждения; исходный сторонний URL нужно сначала импортировать.
      * @type {string}
      * @memberof LandingSettingsDto
      */

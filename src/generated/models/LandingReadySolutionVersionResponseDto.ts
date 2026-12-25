@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,55 +14,55 @@
 
 import { mapValues } from '../runtime';
 /**
- * LandingReadySolutionVersionResponseDto.
+ * Поле LandingReadySolutionVersionResponseDto.
  * @export
  * @interface LandingReadySolutionVersionResponseDto
  */
 export interface LandingReadySolutionVersionResponseDto {
     /**
-     * ID
+     * ID неизменяемого снимка лендинга
      * @type {string}
      * @memberof LandingReadySolutionVersionResponseDto
      */
     id: string;
     /**
-     * ID
+     * ID готового решения
      * @type {string}
      * @memberof LandingReadySolutionVersionResponseDto
      */
     appId: string;
     /**
-     *
+     * Название готового решения
      * @type {string}
      * @memberof LandingReadySolutionVersionResponseDto
      */
     appName: string;
     /**
-     * URL
+     * URL иконки готового решения
      * @type {string}
      * @memberof LandingReadySolutionVersionResponseDto
      */
     appIconUrl: string | null;
     /**
-     * ID
+     * ID версии готового решения
      * @type {string}
      * @memberof LandingReadySolutionVersionResponseDto
      */
     appVersionId: string;
     /**
-     *
+     * Номер версии готового решения
      * @type {number}
      * @memberof LandingReadySolutionVersionResponseDto
      */
     appVersion: number;
     /**
-     * ID
+     * Стабильный ID лендинга внутри готового решения
      * @type {string}
      * @memberof LandingReadySolutionVersionResponseDto
      */
     appResourceId: string;
     /**
-     *
+     * Дата сохранения снимка для готового решения
      * @type {Date}
      * @memberof LandingReadySolutionVersionResponseDto
      */

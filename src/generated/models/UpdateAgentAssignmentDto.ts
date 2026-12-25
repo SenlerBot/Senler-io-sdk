@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,103 +14,103 @@
 
 import { mapValues } from '../runtime';
 /**
- * UpdateAgentAssignmentDto.
+ * Поле UpdateAgentAssignmentDto.
  * @export
  * @interface UpdateAgentAssignmentDto
  */
 export interface UpdateAgentAssignmentDto {
     /**
-     * ( )
+     * Ключевые слова для автопривязки агента (массив строк)
      * @type {Array<string>}
      * @memberof UpdateAgentAssignmentDto
      */
     triggerKeywords?: Array<string>;
     /**
-     * , .
+     * Включить вход по кнопке «Начать», сохраняя его фильтр при выключении.
      * @type {boolean}
      * @memberof UpdateAgentAssignmentDto
      */
     startButtonEnabled?: boolean;
     /**
-     * : .
+     * Совместимость старых ключевых слов: также проверять параметры ссылки ВК.
      * @type {boolean}
      * @memberof UpdateAgentAssignmentDto
      */
     keywordIncludeLinkParameters?: boolean;
     /**
-     * . .
+     * Учитывать регистр ключевых слов входящих сообщений. По умолчанию выключено.
      * @type {boolean}
      * @memberof UpdateAgentAssignmentDto
      */
     keywordCaseSensitive?: boolean;
     /**
-     * . .
+     * Учитывать регистр параметра кнопки «Начать». По умолчанию выключено.
      * @type {boolean}
      * @memberof UpdateAgentAssignmentDto
      */
     startButtonCaseSensitive?: boolean;
     /**
-     * : . null .
+     * Нажатие на кнопку «Начать»: условие параметра. null — выключено.
      * @type {string}
      * @memberof UpdateAgentAssignmentDto
      */
     startButtonMatchMode?: UpdateAgentAssignmentDtoStartButtonMatchModeEnum | null;
     /**
-     * .
+     * Значения параметра кнопки «Начать».
      * @type {Array<string>}
      * @memberof UpdateAgentAssignmentDto
      */
     startButtonValues?: Array<string> | null;
     /**
-     *
+     * Режим автозапуска агента
      * @type {string}
      * @memberof UpdateAgentAssignmentDto
      */
     autostartMode?: UpdateAgentAssignmentDtoAutostartModeEnum;
     /**
-     * . , trigger_keywords.
+     * Роль автопривязки по ключевым словам. Обязательна, если в запросе передан непустой trigger_keywords.
      * @type {string}
      * @memberof UpdateAgentAssignmentDto
      */
     keywordAssignmentRole?: UpdateAgentAssignmentDtoKeywordAssignmentRoleEnum;
     /**
-     * . all = ( ), private = (1-on-1), group = (2+ )
+     * Категория диалогов для ключевых слов. all = все (по умолчанию), private = только личные (1-on-1), group = только групповые (2+ участника)
      * @type {string}
      * @memberof UpdateAgentAssignmentDto
      */
     keywordDialogScope?: UpdateAgentAssignmentDtoKeywordDialogScopeEnum | null;
     /**
-     * ID , . null/ =
+     * ID каналов, в которых работают ключевые слова. null/пусто = все каналы
      * @type {Array<string>}
      * @memberof UpdateAgentAssignmentDto
      */
     keywordChannelIds?: Array<string> | null;
     /**
-     *
+     * Режим автоназначения агента
      * @type {string}
      * @memberof UpdateAgentAssignmentDto
      */
     autoAssignmentMode?: UpdateAgentAssignmentDtoAutoAssignmentModeEnum;
     /**
-     * ID selected_channels. .
+     * ID каналов для режима selected_channels. Для сохранения опубликованного агента требуется хотя бы один канал.
      * @type {Array<string>}
      * @memberof UpdateAgentAssignmentDto
      */
     autoAssignmentChannelIds?: Array<string> | null;
     /**
-     * . all = ( ), private = (1-on-1), group = (2+ )
+     * Категория диалогов для автоназначения на все сообщения. all = все (по умолчанию), private = только личные (1-on-1), group = только групповые (2+ участника)
      * @type {string}
      * @memberof UpdateAgentAssignmentDto
      */
     autoAssignmentDialogScope?: UpdateAgentAssignmentDtoAutoAssignmentDialogScopeEnum | null;
     /**
-     *
+     * Роль агента в правилах автоназначения
      * @type {string}
      * @memberof UpdateAgentAssignmentDto
      */
     autoAssignmentRole?: UpdateAgentAssignmentDtoAutoAssignmentRoleEnum;
     /**
-     * . preview/publish 409.
+     * Подтвердить перезапись конфликтующих правил автоназначения. Используется если preview/publish вернул 409.
      * @type {boolean}
      * @memberof UpdateAgentAssignmentDto
      */

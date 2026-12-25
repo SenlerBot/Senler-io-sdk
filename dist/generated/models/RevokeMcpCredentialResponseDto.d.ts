@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,13 +10,13 @@
  * Do not edit the class manually.
  */
 /**
- * RevokeMcpCredentialResponseDto.
+ * Поле RevokeMcpCredentialResponseDto.
  * @export
  * @interface RevokeMcpCredentialResponseDto
  */
 export interface RevokeMcpCredentialResponseDto {
     /**
-     *
+     * Признак успешного отзыва учётных данных
      * @type {boolean}
      * @memberof RevokeMcpCredentialResponseDto
      */

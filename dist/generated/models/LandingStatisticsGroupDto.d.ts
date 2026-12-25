@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,49 +12,49 @@
 import type { LandingStatisticsIterationDto } from './LandingStatisticsIterationDto';
 import type { LandingStatisticsRowDto } from './LandingStatisticsRowDto';
 /**
- * LandingStatisticsGroupDto.
+ * Поле LandingStatisticsGroupDto.
  * @export
  * @interface LandingStatisticsGroupDto
  */
 export interface LandingStatisticsGroupDto {
     /**
-     * ID ,
+     * ID лендинга, блока или правила
      * @type {string}
      * @memberof LandingStatisticsGroupDto
      */
     id: string;
     /**
-     *
+     * Уровень детализации
      * @type {string}
      * @memberof LandingStatisticsGroupDto
      */
     scope: LandingStatisticsGroupDtoScopeEnum;
     /**
-     * ;
+     * Название правила или тип блока; для группы страниц пустая строка
      * @type {string}
      * @memberof LandingStatisticsGroupDto
      */
     name: string;
     /**
-     * ,
+     * Название варианта страницы, которому принадлежит блок
      * @type {string}
      * @memberof LandingStatisticsGroupDto
      */
     parentName: string;
     /**
-     *
+     * Тип правила или пустая строка для вариантов
      * @type {string}
      * @memberof LandingStatisticsGroupDto
      */
     ruleKind: LandingStatisticsGroupDtoRuleKindEnum;
     /**
-     * rows.
+     * Список значений поля rows.
      * @type {Array<LandingStatisticsRowDto>}
      * @memberof LandingStatisticsGroupDto
      */
     rows: Array<LandingStatisticsRowDto>;
     /**
-     * A/B ;
+     * Детализация A/B по итерациям в выбранном периоде; для остальных правил пустой список
      * @type {Array<LandingStatisticsIterationDto>}
      * @memberof LandingStatisticsGroupDto
      */

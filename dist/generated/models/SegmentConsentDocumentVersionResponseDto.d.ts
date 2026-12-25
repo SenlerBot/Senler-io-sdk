@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,61 +10,61 @@
  * Do not edit the class manually.
  */
 /**
- * SegmentConsentDocumentVersionResponseDto.
+ * Поле SegmentConsentDocumentVersionResponseDto.
  * @export
  * @interface SegmentConsentDocumentVersionResponseDto
  */
 export interface SegmentConsentDocumentVersionResponseDto {
     /**
-     * ID .
+     * ID версии документа согласия.
      * @type {string}
      * @memberof SegmentConsentDocumentVersionResponseDto
      */
     id: string;
     /**
-     * ID .
+     * ID проекта.
      * @type {string}
      * @memberof SegmentConsentDocumentVersionResponseDto
      */
     projectId: string;
     /**
-     * ID .
+     * ID документа согласия.
      * @type {string}
      * @memberof SegmentConsentDocumentVersionResponseDto
      */
     documentId: string;
     /**
-     * .
+     * Версия документа.
      * @type {number}
      * @memberof SegmentConsentDocumentVersionResponseDto
      */
     version: number;
     /**
-     * .
+     * Название документа согласия на момент версии.
      * @type {string}
      * @memberof SegmentConsentDocumentVersionResponseDto
      */
     name: string;
     /**
-     * .
+     * Описание документа на момент версии.
      * @type {string}
      * @memberof SegmentConsentDocumentVersionResponseDto
      */
     description: string | null;
     /**
-     * .
+     * Ссылка на файл документа на момент версии.
      * @type {string}
      * @memberof SegmentConsentDocumentVersionResponseDto
      */
     fileUrl: string | null;
     /**
-     * .
+     * Текст документа на момент версии.
      * @type {string}
      * @memberof SegmentConsentDocumentVersionResponseDto
      */
     content: string | null;
     /**
-     * .
+     * Дата создания версии.
      * @type {Date}
      * @memberof SegmentConsentDocumentVersionResponseDto
      */

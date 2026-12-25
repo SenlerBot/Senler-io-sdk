@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,37 +22,37 @@ import {
 } from './LocalizedTextDto';
 
 /**
- * StepVariableBindingWithoutExampleDto.
+ * Поле StepVariableBindingWithoutExampleDto.
  * @export
  * @interface StepVariableBindingWithoutExampleDto
  */
 export interface StepVariableBindingWithoutExampleDto {
     /**
-     *
+     * Куда будет подставлено значение переменной при настройке
      * @type {string}
      * @memberof StepVariableBindingWithoutExampleDto
      */
     target: StepVariableBindingWithoutExampleDtoTargetEnum;
     /**
-     *
+     * Название переменной приложения в исходном проекте
      * @type {string}
      * @memberof StepVariableBindingWithoutExampleDto
      */
     variableName: string;
     /**
-     * ,
+     * Подпись поля, которую увидит пользователь при установке
      * @type {LocalizedTextDto}
      * @memberof StepVariableBindingWithoutExampleDto
      */
     label: LocalizedTextDto;
     /**
-     *
+     * Необязательная подсказка под полем ввода
      * @type {LocalizedTextDto}
      * @memberof StepVariableBindingWithoutExampleDto
      */
     description?: LocalizedTextDto;
     /**
-     *
+     * Обязательно ли пользователь должен заполнить значение
      * @type {boolean}
      * @memberof StepVariableBindingWithoutExampleDto
      */

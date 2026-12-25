@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,19 +11,19 @@
  */
 import type { AutomationCatalogTypeSummaryDto } from './AutomationCatalogTypeSummaryDto';
 /**
- * AutomationCatalogOverviewDto.
+ * Поле AutomationCatalogOverviewDto.
  * @export
  * @interface AutomationCatalogOverviewDto
  */
 export interface AutomationCatalogOverviewDto {
     /**
-     * .
+     * Доступные для добавления типы шагов на этой странице.
      * @type {Array<AutomationCatalogTypeSummaryDto>}
      * @memberof AutomationCatalogOverviewDto
      */
     types: Array<AutomationCatalogTypeSummaryDto>;
     /**
-     * cursor . null .
+     * Передайте в cursor для следующей страницы каталога. null означает конец списка.
      * @type {string}
      * @memberof AutomationCatalogOverviewDto
      */

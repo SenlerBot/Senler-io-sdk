@@ -3,7 +3,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -54,8 +54,8 @@ const index_1 = require("../models/index");
  */
 class ChannelsMetaApi extends runtime.BaseAPI {
     /**
-     * OAuth flow, .
-     * facebook
+     * Одноразовый OAuth flow, привязанный к действующей сессии администратора сервиса.
+     * Окно подключения facebook
      */
     async facebookCompleteRaw(requestParameters, initOverrides) {
         if (requestParameters['facebookCompleteDto'] == null) {
@@ -82,16 +82,16 @@ class ChannelsMetaApi extends runtime.BaseAPI {
         }
     }
     /**
-     * OAuth flow, .
-     * facebook
+     * Одноразовый OAuth flow, привязанный к действующей сессии администратора сервиса.
+     * Окно подключения facebook
      */
     async facebookComplete(requestParameters, initOverrides) {
         const response = await this.facebookCompleteRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * OAuth flow, .
-     * whatsapp
+     * Одноразовый OAuth flow, привязанный к действующей сессии администратора сервиса.
+     * Окно подключения whatsapp
      */
     async getWhatsappSignupRaw(requestParameters, initOverrides) {
         if (requestParameters['state'] == null) {
@@ -119,8 +119,8 @@ class ChannelsMetaApi extends runtime.BaseAPI {
         }
     }
     /**
-     * OAuth flow, .
-     * whatsapp
+     * Одноразовый OAuth flow, привязанный к действующей сессии администратора сервиса.
+     * Окно подключения whatsapp
      */
     async getWhatsappSignup(requestParameters, initOverrides) {
         const response = await this.getWhatsappSignupRaw(requestParameters, initOverrides);

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,49 +29,49 @@ import {
 } from './AgentPreparationStage';
 
 /**
- * StartTrainingResponseDto.
+ * Поле StartTrainingResponseDto.
  * @export
  * @interface StartTrainingResponseDto
  */
 export interface StartTrainingResponseDto {
     /**
-     * ID
+     * ID агента
      * @type {string}
      * @memberof StartTrainingResponseDto
      */
     agentId: string;
     /**
-     *
+     * Этап подготовки агента после запуска обучения
      * @type {AgentPreparationStage}
      * @memberof StartTrainingResponseDto
      */
     preparationStage: AgentPreparationStage;
     /**
-     *
+     * Количество созданных задач
      * @type {number}
      * @memberof StartTrainingResponseDto
      */
     tasksCreated: number;
     /**
-     *
+     * Режим обучения
      * @type {TrainingMode}
      * @memberof StartTrainingResponseDto
      */
     mode: TrainingMode;
     /**
-     * ID
+     * ID созданных задач
      * @type {Array<string>}
      * @memberof StartTrainingResponseDto
      */
     taskIds: Array<string>;
     /**
-     * ID
+     * ID неизменяемой записи запуска обучения
      * @type {string}
      * @memberof StartTrainingResponseDto
      */
     trainingRunId: string;
     /**
-     *
+     * Запуск не списывает кредиты
      * @type {boolean}
      * @memberof StartTrainingResponseDto
      */

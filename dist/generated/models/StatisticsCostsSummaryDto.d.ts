@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -13,25 +13,25 @@ import type { StatisticsAiResponseCostsDto } from './StatisticsAiResponseCostsDt
 import type { StatisticsCreditsMetricDeltaDto } from './StatisticsCreditsMetricDeltaDto';
 import type { StatisticsMetricDeltaDto } from './StatisticsMetricDeltaDto';
 /**
- * StatisticsCostsSummaryDto.
+ * Поле StatisticsCostsSummaryDto.
  * @export
  * @interface StatisticsCostsSummaryDto
  */
 export interface StatisticsCostsSummaryDto {
     /**
-     * timestamp . , AI-
+     * Сумма кредитов всех логических событий с timestamp внутри выбранного периода и с учётом фильтров. Это метрика уровня событий всего проекта, а не только завершённых AI-ответов
      * @type {StatisticsCreditsMetricDeltaDto}
      * @memberof StatisticsCostsSummaryDto
      */
     creditsUsed: StatisticsCreditsMetricDeltaDto;
     /**
-     * AI-. 1200000 / 12 = 100000
+     * Экономика полных циклов AI-ответов. В примере 1200000 / 12 = 100000 единиц кредита на один завершённый ответ
      * @type {StatisticsAiResponseCostsDto}
      * @memberof StatisticsCostsSummaryDto
      */
     aiResponseCosts: StatisticsAiResponseCostsDto;
     /**
-     *
+     * Использовано токенов
      * @type {StatisticsMetricDeltaDto}
      * @memberof StatisticsCostsSummaryDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,70 +12,70 @@
 import type { ChannelRoleDto } from './ChannelRoleDto';
 import type { ProjectRole } from './ProjectRole';
 /**
- * UpdateProjectMemberDto.
+ * Поле UpdateProjectMemberDto.
  * @export
  * @interface UpdateProjectMemberDto
  */
 export interface UpdateProjectMemberDto {
     /**
-     * ;
+     * Полный список групп оператора; пустой массив убирает все группы
      * @type {Array<string>}
      * @memberof UpdateProjectMemberDto
      */
     supportGroupIds?: Array<string>;
     /**
-     * . (can_manage_projects, can_manage_access, can_manage_channels ..) .
+     * Роль пользователя в проекте. При изменении роли все права (can_manage_projects, can_manage_access, can_manage_channels и т.д.) автоматически обновляются на основе пресета роли.
      *
-     * :
-     * - owner: ,
-     * - admin: ,
-     * - member: ,
-     * - viewer: ,
+     * Роли:
+     * - owner: Владелец проекта, все права включая удаление проекта
+     * - admin: Администратор, все права кроме удаления проекта
+     * - member: Участник, работа с ресурсами без управления участниками
+     * - viewer: Наблюдатель, только просмотр данных
      * @type {ProjectRole}
      * @memberof UpdateProjectMemberDto
      */
     role?: ProjectRole;
     /**
-     * ( ).
+     * Доступ ко всем каналам проекта (текущим и будущим).
      *
-     * true:
-     * -
-     * -
-     * -
-     * - channel_roles
+     * Если true:
+     * - Участник автоматически видит ВСЕ каналы проекта
+     * - Получает доступ к новым каналам автоматически
+     * - Права в каналах соответствуют роли в проекте
+     * - Поле channel_roles игнорируется
      *
-     * false:
-     * - , channel_roles
-     * -
-     * -
+     * Если false:
+     * - Участник видит только каналы, указанные в channel_roles
+     * - Доступ к новым каналам НЕ предоставляется автоматически
+     * - Можно установить разные роли для разных каналов
      *
-     * : true ( )
+     * По умолчанию: true (для всех ролей)
      * @type {boolean}
      * @memberof UpdateProjectMemberDto
      */
     hasAccessToAllChannels?: boolean;
     /**
-     * . permission, .
+     * Отмечает участника как оператора техподдержки. Это не роль и не permission, а рабочий статус для графиков и операторской статистики.
      * @type {boolean}
      * @memberof UpdateProjectMemberDto
      */
     isSupportOperator?: boolean;
     /**
-     * .
+     * Массив ролей участника в конкретных каналах.
      *
-     * has_access_to_all_channels = false.
+     * Используется ТОЛЬКО когда has_access_to_all_channels = false.
      *
-     * :
-     * - , /
-     * - , ( )
-     * - has_access_to_all_channels = false
+     * Поведение:
+     * - Каналы, указанные в массиве → создать/обновить доступ с указанной ролью
+     * - Каналы, НЕ указанные в массиве → удалить доступ (если был)
+     * - Если массив пустой и has_access_to_all_channels = false → удалить весь доступ к каналам
      *
-     * :
-     * - : 0 ( )
-     * - : 100 ( )
-     * -
+     * Ограничения:
+     * - Минимум: 0 каналов (можно оставить пустым для удаления всех доступов)
+     * - Максимум: 100 каналов (за один запрос)
+     * - Можно указать разные роли для каждого канала
      *
-     * :
+     * Пример:
      * [
      * { "channel_id": "uuid1", "role": "admin" },
      * { "channel_id": "uuid2", "role": "member" },

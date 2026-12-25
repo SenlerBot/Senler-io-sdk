@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -31,33 +31,33 @@ export interface AvatarUploadUrlRequest {
  */
 export declare class ProjectsAvatarApi extends runtime.BaseAPI {
     /**
-     * avatar_url S3.
-     *
+     * Обновляет avatar_url проекта после успешной загрузки в S3.
+     * Подтвердить загрузку аватарки проекта
      */
     avatarConfirmRaw(requestParameters: AvatarConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectConfirmAvatarUploadResponseDto>>;
     /**
-     * avatar_url S3.
-     *
+     * Обновляет avatar_url проекта после успешной загрузки в S3.
+     * Подтвердить загрузку аватарки проекта
      */
     avatarConfirm(requestParameters: AvatarConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectConfirmAvatarUploadResponseDto>;
     /**
-     * PNG, JPEG WebP, avatar_url . 20 40 . PUT .
-     * URL attachment_id
+     * Скачивает PNG, JPEG или WebP, сохраняет собственную копию и обновляет avatar_url проекта. Максимум 20 МБ и 40 мегапикселей. PUT и подтверждение не нужны.
+     * Установить аватар проекта по URL или attachment_id
      */
     avatarFromUrlRaw(requestParameters: AvatarFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectConfirmAvatarUploadResponseDto>>;
     /**
-     * PNG, JPEG WebP, avatar_url . 20 40 . PUT .
-     * URL attachment_id
+     * Скачивает PNG, JPEG или WebP, сохраняет собственную копию и обновляет avatar_url проекта. Максимум 20 МБ и 40 мегапикселей. PUT и подтверждение не нужны.
+     * Установить аватар проекта по URL или attachment_id
      */
     avatarFromUrl(requestParameters: AvatarFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectConfirmAvatarUploadResponseDto>;
     /**
-     * S3- .
-     * S3-
+     * Генерирует временную S3-ссылку для прямой загрузки аватарки проекта.
+     * Получить временную S3-ссылку для аватарки проекта
      */
     avatarUploadUrlRaw(requestParameters: AvatarUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<S3UploadUrlResponseDto>>;
     /**
-     * S3- .
-     * S3-
+     * Генерирует временную S3-ссылку для прямой загрузки аватарки проекта.
+     * Получить временную S3-ссылку для аватарки проекта
      */
     avatarUploadUrl(requestParameters: AvatarUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<S3UploadUrlResponseDto>;
 }

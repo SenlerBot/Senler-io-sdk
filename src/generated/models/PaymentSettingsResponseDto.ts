@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,91 +22,91 @@ import {
 } from './PaySystemResponseDto';
 
 /**
- * PaymentSettingsResponseDto.
+ * Поле PaymentSettingsResponseDto.
  * @export
  * @interface PaymentSettingsResponseDto
  */
 export interface PaymentSettingsResponseDto {
     /**
-     * ID
+     * ID проекта
      * @type {string}
      * @memberof PaymentSettingsResponseDto
      */
     projectId: string;
     /**
-     * (ISO 3166-1 alpha-2)
+     * Код страны (ISO 3166-1 alpha-2)
      * @type {string}
      * @memberof PaymentSettingsResponseDto
      */
     country: string;
     /**
-     * ID
+     * ID выбранной платёжной системы
      * @type {string}
      * @memberof PaymentSettingsResponseDto
      */
     paySystemId: string | null;
     /**
-     * E-mail
+     * E-mail для чеков и уведомлений
      * @type {string}
      * @memberof PaymentSettingsResponseDto
      */
     email: string;
     /**
-     * /
+     * Область / регион
      * @type {string}
      * @memberof PaymentSettingsResponseDto
      */
     state: string | null;
     /**
-     *
+     * Город
      * @type {string}
      * @memberof PaymentSettingsResponseDto
      */
     city: string | null;
     /**
-     *
+     * Улица
      * @type {string}
      * @memberof PaymentSettingsResponseDto
      */
     street: string | null;
     /**
-     *
+     * Индекс
      * @type {string}
      * @memberof PaymentSettingsResponseDto
      */
     zip: string | null;
     /**
-     *
+     * Номер дома
      * @type {string}
      * @memberof PaymentSettingsResponseDto
      */
     houseNumber: string | null;
     /**
-     *
+     * Название компании
      * @type {string}
      * @memberof PaymentSettingsResponseDto
      */
     companyName: string | null;
     /**
-     * .
+     * Доп. платёжная информация
      * @type {string}
      * @memberof PaymentSettingsResponseDto
      */
     description: string | null;
     /**
-     *
+     * Дата создания
      * @type {Date}
      * @memberof PaymentSettingsResponseDto
      */
     createdAt: Date;
     /**
-     *
+     * Дата обновления
      * @type {Date}
      * @memberof PaymentSettingsResponseDto
      */
     updatedAt: Date;
     /**
-     * ( )
+     * Выбранная платёжная система (если указана)
      * @type {PaySystemResponseDto}
      * @memberof PaymentSettingsResponseDto
      */

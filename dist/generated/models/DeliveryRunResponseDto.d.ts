@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,91 +10,91 @@
  * Do not edit the class manually.
  */
 /**
- * DeliveryRunResponseDto.
+ * Поле DeliveryRunResponseDto.
  * @export
  * @interface DeliveryRunResponseDto
  */
 export interface DeliveryRunResponseDto {
     /**
-     * UUID
+     * UUID запуска
      * @type {string}
      * @memberof DeliveryRunResponseDto
      */
     id: string;
     /**
-     * UUID
+     * UUID рассылки
      * @type {string}
      * @memberof DeliveryRunResponseDto
      */
     deliveryId: string;
     /**
-     * Mongo ID
+     * Mongo ID фонового процесса
      * @type {string}
      * @memberof DeliveryRunResponseDto
      */
     processId: string | null;
     /**
-     * . completed ; .
+     * Статус обработки запуска. completed означает завершение передачи сообщений на отправку; результаты доставки смотрите в отчёте по получателям.
      * @type {string}
      * @memberof DeliveryRunResponseDto
      */
     status: DeliveryRunResponseDtoStatusEnum;
     /**
-     *
+     * Всего получателей
      * @type {number}
      * @memberof DeliveryRunResponseDto
      */
     totalCount: number;
     /**
-     * . : .
+     * Передано на отправку. Не является числом подтверждённых доставок: результаты платформ учитываются в отчёте по получателям.
      * @type {number}
      * @memberof DeliveryRunResponseDto
      */
     sentCount: number;
     /**
-     * . .
+     * Ошибок при подготовке и передаче на отправку. Последующие отказы платформ смотрите в отчёте по получателям.
      * @type {number}
      * @memberof DeliveryRunResponseDto
      */
     failedCount: number;
     /**
-     *
+     * Пропущено
      * @type {number}
      * @memberof DeliveryRunResponseDto
      */
     skippedCount: number;
     /**
-     *
+     * Ошибка запуска
      * @type {string}
      * @memberof DeliveryRunResponseDto
      */
     errorMessage: string | null;
     /**
-     *
+     * Причина приостановки запуска
      * @type {string}
      * @memberof DeliveryRunResponseDto
      */
     pauseReason: string | null;
     /**
-     *
+     * Дата старта
      * @type {Date}
      * @memberof DeliveryRunResponseDto
      */
     startedAt: Date | null;
     /**
-     *
+     * Дата завершения
      * @type {Date}
      * @memberof DeliveryRunResponseDto
      */
     completedAt: Date | null;
     /**
-     *
+     * Дата ручной паузы
      * @type {Date}
      * @memberof DeliveryRunResponseDto
      */
     pausedAt: Date | null;
     /**
-     *
+     * Дата создания
      * @type {Date}
      * @memberof DeliveryRunResponseDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,43 +10,43 @@
  * Do not edit the class manually.
  */
 /**
- * VisionCostCabinetDto.
+ * Поле VisionCostCabinetDto.
  * @export
  * @interface VisionCostCabinetDto
  */
 export interface VisionCostCabinetDto {
     /**
-     *
+     * Модель
      * @type {string}
      * @memberof VisionCostCabinetDto
      */
     model?: string;
     /**
-     * Prompt
+     * Prompt токены
      * @type {number}
      * @memberof VisionCostCabinetDto
      */
     promptTokens?: number;
     /**
-     * Completion
+     * Completion токены
      * @type {number}
      * @memberof VisionCostCabinetDto
      */
     completionTokens?: number;
     /**
-     *
+     * Всего токенов
      * @type {number}
      * @memberof VisionCostCabinetDto
      */
     totalTokens?: number;
     /**
-     *
+     * Кешированные токены
      * @type {number}
      * @memberof VisionCostCabinetDto
      */
     cachedTokens?: number;
     /**
-     *
+     * Некешированные токены
      * @type {number}
      * @memberof VisionCostCabinetDto
      */

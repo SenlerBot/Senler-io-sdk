@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -192,8 +193,8 @@ export interface UpdateConsentDocumentsRequest {
 export class SegmentsApi extends runtime.BaseAPI {
 
     /**
-     * .
-     *
+     * Создает активный документ согласия проекта с первой версией.
+     * Создать документ согласия для сегментов
      */
     async consentDocumentsRaw(requestParameters: ConsentDocumentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SegmentConsentDocumentResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -224,24 +225,7 @@ export class SegmentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_segments"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_segments"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_segments"]],["oauth2-user",["can_manage_segments"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/segments/consent-documents`,
             method: 'POST',
@@ -254,8 +238,8 @@ export class SegmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Создает активный документ согласия проекта с первой версией.
+     * Создать документ согласия для сегментов
      */
     async consentDocuments(requestParameters: ConsentDocumentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SegmentConsentDocumentResponseDto> {
         const response = await this.consentDocumentsRaw(requestParameters, initOverrides);
@@ -263,8 +247,8 @@ export class SegmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * S3 .
-     * PDF-
+     * Проверяет объект в S3 и возвращает публичную ссылку для документа согласия.
+     * Подтвердить загрузку PDF-документа согласия
      */
     async consentDocumentsAssetsConfirmRaw(requestParameters: ConsentDocumentsAssetsConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SegmentConsentDocumentUploadResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -295,24 +279,7 @@ export class SegmentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_segments"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_segments"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_segments"]],["oauth2-user",["can_manage_segments"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/segments/consent-documents/assets/confirm`,
             method: 'POST',
@@ -325,8 +292,8 @@ export class SegmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * S3 .
-     * PDF-
+     * Проверяет объект в S3 и возвращает публичную ссылку для документа согласия.
+     * Подтвердить загрузку PDF-документа согласия
      */
     async consentDocumentsAssetsConfirm(requestParameters: ConsentDocumentsAssetsConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SegmentConsentDocumentUploadResponseDto> {
         const response = await this.consentDocumentsAssetsConfirmRaw(requestParameters, initOverrides);
@@ -334,8 +301,8 @@ export class SegmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * PDF S3- .
-     * S3- PDF-
+     * Возвращает временную ссылку для прямой загрузки PDF в S3-хранилище ассетов.
+     * Получить S3-ссылку для PDF-документа согласия
      */
     async consentDocumentsAssetsUploadUrlRaw(requestParameters: ConsentDocumentsAssetsUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<S3UploadUrlResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -366,24 +333,7 @@ export class SegmentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_segments"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_segments"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_segments"]],["oauth2-user",["can_manage_segments"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/segments/consent-documents/assets/upload-url`,
             method: 'POST',
@@ -396,8 +346,8 @@ export class SegmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * PDF S3- .
-     * S3- PDF-
+     * Возвращает временную ссылку для прямой загрузки PDF в S3-хранилище ассетов.
+     * Получить S3-ссылку для PDF-документа согласия
      */
     async consentDocumentsAssetsUploadUrl(requestParameters: ConsentDocumentsAssetsUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<S3UploadUrlResponseDto> {
         const response = await this.consentDocumentsAssetsUploadUrlRaw(requestParameters, initOverrides);
@@ -405,8 +355,8 @@ export class SegmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * manual. . .
-     *
+     * Добавляет контакт в сегмент для всех его каналов и регистрирует событие с источником manual. Вступление может запустить автоматизацию. Этот метод не выбирает диалог для назначения агента или ответа на подписку.
+     * Добавить контакта в сегмент вручную
      */
     async contactsRaw(requestParameters: ContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -431,24 +381,7 @@ export class SegmentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_segments"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_segments"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_segments"]],["oauth2-user",["can_manage_segments"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/segments/{id}/contacts/{contact_id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))).replace(`{${"contact_id"}}`, encodeURIComponent(String(requestParameters['contactId']))),
             method: 'POST',
@@ -460,8 +393,8 @@ export class SegmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * manual. . .
-     *
+     * Добавляет контакт в сегмент для всех его каналов и регистрирует событие с источником manual. Вступление может запустить автоматизацию. Этот метод не выбирает диалог для назначения агента или ответа на подписку.
+     * Добавить контакта в сегмент вручную
      */
     async contacts(requestParameters: ContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactResponseDto> {
         const response = await this.contactsRaw(requestParameters, initOverrides);
@@ -469,8 +402,8 @@ export class SegmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * deleted_at. .
-     *
+     * Мягко удаляет документ согласия через deleted_at. Версии документа и история принятий сохраняются.
+     * Удалить документ согласия
      */
     async deleteConsentDocumentsRaw(requestParameters: DeleteConsentDocumentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SegmentConsentDocumentResponseDto>> {
         if (requestParameters['documentId'] == null) {
@@ -488,24 +421,7 @@ export class SegmentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_segments"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_segments"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_segments"]],["oauth2-user",["can_manage_segments"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/segments/consent-documents/{documentId}`.replace(`{${"documentId"}}`, encodeURIComponent(String(requestParameters['documentId']))),
             method: 'DELETE',
@@ -517,8 +433,8 @@ export class SegmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * deleted_at. .
-     *
+     * Мягко удаляет документ согласия через deleted_at. Версии документа и история принятий сохраняются.
+     * Удалить документ согласия
      */
     async deleteConsentDocuments(requestParameters: DeleteConsentDocumentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SegmentConsentDocumentResponseDto> {
         const response = await this.deleteConsentDocumentsRaw(requestParameters, initOverrides);
@@ -526,8 +442,8 @@ export class SegmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * id contact_id. . . (manual).
-     *
+     * Позволяет удалить один контакт из состава сегмента по id сегмента и contact_id. Контакт и сам сегмент сохраняются. Требуется управление сегментами. Изменение участия фиксируется как ручное (manual).
+     * Убрать участника из сегмента
      */
     async deleteContactsRaw(requestParameters: DeleteContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -552,24 +468,7 @@ export class SegmentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_segments"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_segments"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_segments"]],["oauth2-user",["can_manage_segments"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/segments/{id}/contacts/{contact_id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))).replace(`{${"contact_id"}}`, encodeURIComponent(String(requestParameters['contactId']))),
             method: 'DELETE',
@@ -581,8 +480,8 @@ export class SegmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * id contact_id. . . (manual).
-     *
+     * Позволяет удалить один контакт из состава сегмента по id сегмента и contact_id. Контакт и сам сегмент сохраняются. Требуется управление сегментами. Изменение участия фиксируется как ручное (manual).
+     * Убрать участника из сегмента
      */
     async deleteContacts(requestParameters: DeleteContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactResponseDto> {
         const response = await this.deleteContactsRaw(requestParameters, initOverrides);
@@ -590,8 +489,8 @@ export class SegmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает активные документы согласий проекта.
+     * Список документов согласий для сегментов
      */
     async getConsentDocumentsRaw(requestParameters: GetConsentDocumentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SegmentConsentDocumentsListResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -613,24 +512,7 @@ export class SegmentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/segments/consent-documents`,
             method: 'GET',
@@ -642,8 +524,8 @@ export class SegmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает активные документы согласий проекта.
+     * Список документов согласий для сегментов
      */
     async getConsentDocuments(requestParameters: GetConsentDocumentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SegmentConsentDocumentsListResponseDto> {
         const response = await this.getConsentDocumentsRaw(requestParameters, initOverrides);
@@ -651,8 +533,8 @@ export class SegmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает настройки и актуальную версию одного документа согласия проекта.
+     * Получить документ согласия
      */
     async getConsentDocuments2Raw(requestParameters: GetConsentDocuments2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SegmentConsentDocumentResponseDto>> {
         if (requestParameters['documentId'] == null) {
@@ -670,24 +552,7 @@ export class SegmentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/segments/consent-documents/{documentId}`.replace(`{${"documentId"}}`, encodeURIComponent(String(requestParameters['documentId']))),
             method: 'GET',
@@ -699,8 +564,8 @@ export class SegmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает настройки и актуальную версию одного документа согласия проекта.
+     * Получить документ согласия
      */
     async getConsentDocuments2(requestParameters: GetConsentDocuments2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SegmentConsentDocumentResponseDto> {
         const response = await this.getConsentDocuments2Raw(requestParameters, initOverrides);
@@ -708,8 +573,8 @@ export class SegmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает неизменяемые версии документа согласия проекта.
+     * Версии документа согласия
      */
     async getConsentDocumentsVersionsRaw(requestParameters: GetConsentDocumentsVersionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SegmentConsentDocumentVersionsListResponseDto>> {
         if (requestParameters['documentId'] == null) {
@@ -727,24 +592,7 @@ export class SegmentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/segments/consent-documents/{documentId}/versions`.replace(`{${"documentId"}}`, encodeURIComponent(String(requestParameters['documentId']))),
             method: 'GET',
@@ -756,8 +604,8 @@ export class SegmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает неизменяемые версии документа согласия проекта.
+     * Версии документа согласия
      */
     async getConsentDocumentsVersions(requestParameters: GetConsentDocumentsVersionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SegmentConsentDocumentVersionsListResponseDto> {
         const response = await this.getConsentDocumentsVersionsRaw(requestParameters, initOverrides);
@@ -765,8 +613,8 @@ export class SegmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , .
-     *
+     * Возвращает глобальные шаблоны согласий для выбранного языка. Если язык не указан, используется язык проекта.
+     * Шаблоны документов согласий
      */
     async getConsentTemplatesRaw(requestParameters: GetConsentTemplatesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SegmentConsentTemplatesListResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -792,24 +640,7 @@ export class SegmentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/segments/consent-templates`,
             method: 'GET',
@@ -821,8 +652,8 @@ export class SegmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , .
-     *
+     * Возвращает глобальные шаблоны согласий для выбранного языка. Если язык не указан, используется язык проекта.
+     * Шаблоны документов согласий
      */
     async getConsentTemplates(requestParameters: GetConsentTemplatesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SegmentConsentTemplatesListResponseDto> {
         const response = await this.getConsentTemplatesRaw(requestParameters, initOverrides);
@@ -830,8 +661,8 @@ export class SegmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает историю подписок и отписок от выбранного сегмента.
+     * История членства в сегменте
      */
     async getMembershipEventsRaw(requestParameters: GetMembershipEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SegmentMembershipEventsListResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -849,24 +680,7 @@ export class SegmentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/segments/{id}/membership-events`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -878,8 +692,8 @@ export class SegmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает историю подписок и отписок от выбранного сегмента.
+     * История членства в сегменте
      */
     async getMembershipEvents(requestParameters: GetMembershipEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SegmentMembershipEventsListResponseDto> {
         const response = await this.getMembershipEventsRaw(requestParameters, initOverrides);
@@ -887,8 +701,8 @@ export class SegmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     * ID
+     * Для указанных сегментов проекта возвращает название и дату удаления. В результат попадают и ранее удалённые сегменты.
+     * Получить названия сегментов по списку ID
      */
     async getReferencesRaw(requestParameters: GetReferencesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SegmentReferencesListResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -921,24 +735,7 @@ export class SegmentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/segments/references`,
             method: 'GET',
@@ -950,8 +747,8 @@ export class SegmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     * ID
+     * Для указанных сегментов проекта возвращает название и дату удаления. В результат попадают и ранее удалённые сегменты.
+     * Получить названия сегментов по списку ID
      */
     async getReferences(requestParameters: GetReferencesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SegmentReferencesListResponseDto> {
         const response = await this.getReferencesRaw(requestParameters, initOverrides);
@@ -959,8 +756,8 @@ export class SegmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , . Mini App- .
-     *
+     * Возвращает прямые ссылки подписки через сообщения и ботов для каждого канала проекта. Ссылка позволяет вступить в сегмент после необходимых согласий, но не проверяет оплату и не подтверждает платный доступ. Mini App-ссылки принадлежат лендингам.
+     * Получить прямые ссылки подписки на сегмент
      */
     async getSubscriptionLinksRaw(requestParameters: GetSubscriptionLinksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SegmentSubscriptionLinksResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -978,24 +775,7 @@ export class SegmentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/segments/{id}/subscription-links`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -1007,8 +787,8 @@ export class SegmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , . Mini App- .
-     *
+     * Возвращает прямые ссылки подписки через сообщения и ботов для каждого канала проекта. Ссылка позволяет вступить в сегмент после необходимых согласий, но не проверяет оплату и не подтверждает платный доступ. Mini App-ссылки принадлежат лендингам.
+     * Получить прямые ссылки подписки на сегмент
      */
     async getSubscriptionLinks(requestParameters: GetSubscriptionLinksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SegmentSubscriptionLinksResponseDto> {
         const response = await this.getSubscriptionLinksRaw(requestParameters, initOverrides);
@@ -1016,8 +796,8 @@ export class SegmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . ; .
-     *
+     * Создаёт сегмент проекта с настройками членства и согласий. Членство в сегменте само по себе не подтверждает оплату; настроек приёма или проверки оплаты у этого метода нет.
+     * Создать сегмент
      */
     async segmentsCreateRaw(requestParameters: SegmentsCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SegmentResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1048,24 +828,7 @@ export class SegmentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_segments"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_segments"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_segments"]],["oauth2-user",["can_manage_segments"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/segments`,
             method: 'POST',
@@ -1078,8 +841,8 @@ export class SegmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . ; .
-     *
+     * Создаёт сегмент проекта с настройками членства и согласий. Членство в сегменте само по себе не подтверждает оплату; настроек приёма или проверки оплаты у этого метода нет.
+     * Создать сегмент
      */
     async segmentsCreate(requestParameters: SegmentsCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SegmentResponseDto> {
         const response = await this.segmentsCreateRaw(requestParameters, initOverrides);
@@ -1087,8 +850,8 @@ export class SegmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Помечает сегмент как удалённый и скрывает публичную подписку.
+     * Удалить сегмент целиком
      */
     async segmentsDeactivateRaw(requestParameters: SegmentsDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SegmentResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -1106,24 +869,7 @@ export class SegmentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_segments"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_segments"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_segments"]],["oauth2-user",["can_manage_segments"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/segments/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'DELETE',
@@ -1135,8 +881,8 @@ export class SegmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Помечает сегмент как удалённый и скрывает публичную подписку.
+     * Удалить сегмент целиком
      */
     async segmentsDeactivate(requestParameters: SegmentsDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SegmentResponseDto> {
         const response = await this.segmentsDeactivateRaw(requestParameters, initOverrides);
@@ -1144,8 +890,8 @@ export class SegmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает настройки и состояние конкретного сегмента проекта.
+     * Получить сегмент
      */
     async segmentsGetByIdRaw(requestParameters: SegmentsGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SegmentResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -1163,24 +909,7 @@ export class SegmentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/segments/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -1192,8 +921,8 @@ export class SegmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает настройки и состояние конкретного сегмента проекта.
+     * Получить сегмент
      */
     async segmentsGetById(requestParameters: SegmentsGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SegmentResponseDto> {
         const response = await this.segmentsGetByIdRaw(requestParameters, initOverrides);
@@ -1201,8 +930,8 @@ export class SegmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает контактов, которые сейчас состоят в выбранном сегменте.
+     * Текущие участники сегмента
      */
     async segmentsGetMembersRaw(requestParameters: SegmentsGetMembersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<ContactResponseDto>>> {
         if (requestParameters['id'] == null) {
@@ -1220,24 +949,7 @@ export class SegmentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/segments/{id}/members`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -1249,8 +961,8 @@ export class SegmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает контактов, которые сейчас состоят в выбранном сегменте.
+     * Текущие участники сегмента
      */
     async segmentsGetMembers(requestParameters: SegmentsGetMembersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<ContactResponseDto>> {
         const response = await this.segmentsGetMembersRaw(requestParameters, initOverrides);
@@ -1258,8 +970,8 @@ export class SegmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Возвращает все неудалённые сегменты проекта. Сегменты агентов помечены как доступные только для чтения.
+     * Список сегментов проекта
      */
     async segmentsListRaw(requestParameters: SegmentsListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SegmentsListResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1281,24 +993,7 @@ export class SegmentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/segments`,
             method: 'GET',
@@ -1310,8 +1005,8 @@ export class SegmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Возвращает все неудалённые сегменты проекта. Сегменты агентов помечены как доступные только для чтения.
+     * Список сегментов проекта
      */
     async segmentsList(requestParameters: SegmentsListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SegmentsListResponseDto> {
         const response = await this.segmentsListRaw(requestParameters, initOverrides);
@@ -1319,8 +1014,8 @@ export class SegmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Сохраняет и сразу применяет текущие настройки сегмента.
+     * Сохранить сегмент
      */
     async segmentsUpdateRaw(requestParameters: SegmentsUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SegmentResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -1347,24 +1042,7 @@ export class SegmentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_segments"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_segments"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_segments"]],["oauth2-user",["can_manage_segments"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/segments/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -1377,8 +1055,8 @@ export class SegmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Сохраняет и сразу применяет текущие настройки сегмента.
+     * Сохранить сегмент
      */
     async segmentsUpdate(requestParameters: SegmentsUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SegmentResponseDto> {
         const response = await this.segmentsUpdateRaw(requestParameters, initOverrides);
@@ -1386,8 +1064,8 @@ export class SegmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Обновляет документ согласия и увеличивает его версию.
+     * Обновить документ согласия
      */
     async updateConsentDocumentsRaw(requestParameters: UpdateConsentDocumentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SegmentConsentDocumentResponseDto>> {
         if (requestParameters['documentId'] == null) {
@@ -1414,24 +1092,7 @@ export class SegmentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_segments"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_segments"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_segments"]],["oauth2-user",["can_manage_segments"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/segments/consent-documents/{documentId}`.replace(`{${"documentId"}}`, encodeURIComponent(String(requestParameters['documentId']))),
             method: 'PATCH',
@@ -1444,8 +1105,8 @@ export class SegmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Обновляет документ согласия и увеличивает его версию.
+     * Обновить документ согласия
      */
     async updateConsentDocuments(requestParameters: UpdateConsentDocumentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SegmentConsentDocumentResponseDto> {
         const response = await this.updateConsentDocumentsRaw(requestParameters, initOverrides);

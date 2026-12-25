@@ -3,7 +3,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -54,8 +54,8 @@ const index_1 = require("../models/index");
  */
 class ReferralProgramApi extends runtime.BaseAPI {
     /**
-     * 24 . .
-     *
+     * Выдаёт квитанцию на 24 часа до регистрации. Персональные данные пригласившего не раскрываются.
+     * Зафиксировать переход по реферальной ссылке
      */
     async referralProgramCreateRaw(requestParameters, initOverrides) {
         if (requestParameters['referralVisitDto'] == null) {
@@ -77,8 +77,8 @@ class ReferralProgramApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ReferralVisitResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * 24 . .
-     *
+     * Выдаёт квитанцию на 24 часа до регистрации. Персональные данные пригласившего не раскрываются.
+     * Зафиксировать переход по реферальной ссылке
      */
     async referralProgramCreate(requestParameters, initOverrides) {
         const response = await this.referralProgramCreateRaw(requestParameters, initOverrides);

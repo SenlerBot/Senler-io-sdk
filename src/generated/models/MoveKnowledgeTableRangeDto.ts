@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,37 +14,37 @@
 
 import { mapValues } from '../runtime';
 /**
- * MoveKnowledgeTableRangeDto.
+ * Поле MoveKnowledgeTableRangeDto.
  * @export
  * @interface MoveKnowledgeTableRangeDto
  */
 export interface MoveKnowledgeTableRangeDto {
     /**
-     * . , .
+     * Идентификатор листа. Если не передан, используется первый лист.
      * @type {string}
      * @memberof MoveKnowledgeTableRangeDto
      */
     sheetId?: string;
     /**
-     * .
+     * Проверить запрос и вернуть предварительный результат без изменения таблицы.
      * @type {boolean}
      * @memberof MoveKnowledgeTableRangeDto
      */
     dryRun?: boolean;
     /**
-     * A1, A1:D20.
+     * Исходный диапазон в формате A1, например A1:D20.
      * @type {string}
      * @memberof MoveKnowledgeTableRangeDto
      */
     sourceRange: string;
     /**
-     * A1, H1.
+     * Левая верхняя ячейка назначения в формате A1, например H1.
      * @type {string}
      * @memberof MoveKnowledgeTableRangeDto
      */
     targetCell: string;
     /**
-     * . , .
+     * Идентификатор листа назначения. Если не передан, используется исходный лист.
      * @type {string}
      * @memberof MoveKnowledgeTableRangeDto
      */

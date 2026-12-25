@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,19 +22,19 @@ import {
 } from './LandingSelectedChannelInputDto';
 
 /**
- * LandingChannelSelectionInputDto.
+ * Поле LandingChannelSelectionInputDto.
  * @export
  * @interface LandingChannelSelectionInputDto
  */
 export interface LandingChannelSelectionInputDto {
     /**
-     *
+     * Показывать все подходящие каналы проекта или только выбранные
      * @type {string}
      * @memberof LandingChannelSelectionInputDto
      */
     mode: LandingChannelSelectionInputDtoModeEnum;
     /**
-     * . all , selected .
+     * Именованные каналы. Для режима all массив должен быть пустым, для selected — непустым.
      * @type {Array<LandingSelectedChannelInputDto>}
      * @memberof LandingChannelSelectionInputDto
      */

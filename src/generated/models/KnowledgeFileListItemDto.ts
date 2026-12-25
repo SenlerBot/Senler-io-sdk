@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,133 +14,133 @@
 
 import { mapValues } from '../runtime';
 /**
- * KnowledgeFileListItemDto.
+ * Поле KnowledgeFileListItemDto.
  * @export
  * @interface KnowledgeFileListItemDto
  */
 export interface KnowledgeFileListItemDto {
     /**
-     * UUID
+     * UUID файла
      * @type {string}
      * @memberof KnowledgeFileListItemDto
      */
     id: string;
     /**
-     * UUID
+     * UUID проекта для ресурсов проекта
      * @type {string}
      * @memberof KnowledgeFileListItemDto
      */
     projectId?: string | null;
     /**
-     *
+     * Тип владельца ресурса базы данных
      * @type {string}
      * @memberof KnowledgeFileListItemDto
      */
     ownerType: KnowledgeFileListItemDtoOwnerTypeEnum;
     /**
-     * UUID
+     * UUID владельца ресурса базы данных
      * @type {string}
      * @memberof KnowledgeFileListItemDto
      */
     ownerId: string;
     /**
-     * ID -
+     * ID приложения-владельца документации
      * @type {string}
      * @memberof KnowledgeFileListItemDto
      */
     appId: string | null;
     /**
-     *
+     * Язык документации приложения
      * @type {string}
      * @memberof KnowledgeFileListItemDto
      */
     documentationLocale: string | null;
     /**
-     * UUID
+     * Общий UUID логической страницы для языковых вариантов документации приложения
      * @type {string}
      * @memberof KnowledgeFileListItemDto
      */
     documentationPageId: string | null;
     /**
-     *
+     * Позиция логической страницы в меню документации приложения
      * @type {number}
      * @memberof KnowledgeFileListItemDto
      */
     documentationSortOrder: number | null;
     /**
-     * UUID
+     * UUID папки
      * @type {string}
      * @memberof KnowledgeFileListItemDto
      */
     folderId: string | null;
     /**
-     *
+     * Название файла
      * @type {string}
      * @memberof KnowledgeFileListItemDto
      */
     title: string;
     /**
-     *
+     * Тип файла
      * @type {string}
      * @memberof KnowledgeFileListItemDto
      */
     fileKind: KnowledgeFileListItemDtoFileKindEnum;
     /**
-     *
+     * Исходное имя файла
      * @type {string}
      * @memberof KnowledgeFileListItemDto
      */
     originalFileName: string | null;
     /**
-     * MIME-
+     * Исходный MIME-тип файла
      * @type {string}
      * @memberof KnowledgeFileListItemDto
      */
     mimeType: string | null;
     /**
-     *
+     * Исходный размер файла в байтах
      * @type {string}
      * @memberof KnowledgeFileListItemDto
      */
     fileSize: string | null;
     /**
-     *
+     * Статус извлечения текста
      * @type {string}
      * @memberof KnowledgeFileListItemDto
      */
     extractionStatus: KnowledgeFileListItemDtoExtractionStatusEnum;
     /**
-     *
+     * Прогресс извлечения текста в процентах
      * @type {number}
      * @memberof KnowledgeFileListItemDto
      */
     extractionProgressPercent: number;
     /**
-     *
+     * Ошибка извлечения текста
      * @type {string}
      * @memberof KnowledgeFileListItemDto
      */
     extractionError: string | null;
     /**
-     *
+     * Статус фонового распознавания изображения
      * @type {string}
      * @memberof KnowledgeFileListItemDto
      */
     imageRecognitionStatus: string | null;
     /**
-     *
+     * Файл активен
      * @type {boolean}
      * @memberof KnowledgeFileListItemDto
      */
     isActive: boolean;
     /**
-     *
+     * Дата создания
      * @type {Date}
      * @memberof KnowledgeFileListItemDto
      */
     createdAt: Date;
     /**
-     *
+     * Дата последнего обновления
      * @type {Date}
      * @memberof KnowledgeFileListItemDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,37 +29,37 @@ import {
 } from './WidgetThemeDto';
 
 /**
- * PreviewWidgetCodeDto.
+ * Поле PreviewWidgetCodeDto.
  * @export
  * @interface PreviewWidgetCodeDto
  */
 export interface PreviewWidgetCodeDto {
     /**
-     * (, , )
+     * Визуальные настройки виджета (позиция, приветствие, цвета кнопки)
      * @type {WidgetThemeDto}
      * @memberof PreviewWidgetCodeDto
      */
     theme?: WidgetThemeDto;
     /**
-     * ( , , , )
+     * Функциональные настройки (загрузка файлов, голосовые, эмодзи, выбор элемента)
      * @type {WidgetFeaturesDto}
      * @memberof PreviewWidgetCodeDto
      */
     features?: WidgetFeaturesDto;
     /**
-     * HMAC identity verification ( user_hash)
+     * Включить HMAC identity verification в сгенерированном коде виджета (добавляет user_hash)
      * @type {boolean}
      * @memberof PreviewWidgetCodeDto
      */
     identityVerification?: boolean;
     /**
-     * : ru, en auto ()
+     * Язык виджета: ru, en или auto (автоопределение)
      * @type {string}
      * @memberof PreviewWidgetCodeDto
      */
     language?: PreviewWidgetCodeDtoLanguageEnum;
     /**
-     * :
+     * Режим отображения виджета: всплывающее окно или встроенный блок
      * @type {string}
      * @memberof PreviewWidgetCodeDto
      */

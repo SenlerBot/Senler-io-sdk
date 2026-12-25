@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -38,157 +38,157 @@ import type { EventPollVoteDto } from './EventPollVoteDto';
 import type { EventSearchMetadataDto } from './EventSearchMetadataDto';
 import type { EventAttachmentCabinetDto } from './EventAttachmentCabinetDto';
 /**
- * DialogChatSearchEventDto.
+ * Поле DialogChatSearchEventDto.
  * @export
  * @interface DialogChatSearchEventDto
  */
 export interface DialogChatSearchEventDto {
     /**
-     *
+     * Связь с карточкой живого разговора
      * @type {EventLiveVoiceDto}
      * @memberof DialogChatSearchEventDto
      */
     liveVoice?: EventLiveVoiceDto;
     /**
-     *
+     * Фактический переход воронки
      * @type {EventFunnelDto}
      * @memberof DialogChatSearchEventDto
      */
     funnel?: EventFunnelDto;
     /**
-     *
+     * Исходное изменение статуса автоматизации
      * @type {AutomationFunnelObservationDto}
      * @memberof DialogChatSearchEventDto
      */
     automationObservation?: AutomationFunnelObservationDto;
     /**
-     * ID
+     * ID события
      * @type {string}
      * @memberof DialogChatSearchEventDto
      */
     id: string;
     /**
-     * ID ;
+     * ID диалога; отсутствует у системных событий без диалога
      * @type {string}
      * @memberof DialogChatSearchEventDto
      */
     dialogId?: string;
     /**
-     * ID MCP
+     * ID MCP сервера
      * @type {string}
      * @memberof DialogChatSearchEventDto
      */
     mcpServerId?: string;
     /**
-     * ID
+     * ID канала
      * @type {string}
      * @memberof DialogChatSearchEventDto
      */
     channelId?: string;
     /**
-     *
+     * Тип платформы
      * @type {string}
      * @memberof DialogChatSearchEventDto
      */
     platformType?: DialogChatSearchEventDtoPlatformTypeEnum;
     /**
-     * ID
+     * ID проекта
      * @type {string}
      * @memberof DialogChatSearchEventDto
      */
     projectId?: string;
     /**
-     * ID
+     * ID агента
      * @type {string}
      * @memberof DialogChatSearchEventDto
      */
     agentId?: string;
     /**
-     * ID
+     * ID приложения
      * @type {string}
      * @memberof DialogChatSearchEventDto
      */
     appId?: string;
     /**
-     * ID
+     * ID контакта — автора события
      * @type {string}
      * @memberof DialogChatSearchEventDto
      */
     contactId?: string;
     /**
-     * ID
+     * ID владельца личного диалога независимо от автора события
      * @type {string}
      * @memberof DialogChatSearchEventDto
      */
     dialogContactId?: string;
     /**
-     *
+     * Крупная категория цели события
      * @type {string}
      * @memberof DialogChatSearchEventDto
      */
     targetType: DialogChatSearchEventDtoTargetTypeEnum;
     /**
-     * ID ,
+     * Устойчивый ID конкретной цели, если он существует
      * @type {string}
      * @memberof DialogChatSearchEventDto
      */
     targetId?: string;
     /**
-     * ID
+     * ID сообщения на внешней платформе
      * @type {string}
      * @memberof DialogChatSearchEventDto
      */
     externalMessageId?: string;
     /**
-     *
+     * Отправитель события
      * @type {EventSenderDto}
      * @memberof DialogChatSearchEventDto
      */
     sender?: EventSenderDto;
     /**
-     *
+     * Структурированное сообщение
      * @type {EventMessageDto}
      * @memberof DialogChatSearchEventDto
      */
     message?: EventMessageDto;
     /**
-     * cabinet-safe
+     * Вложения события в cabinet-safe формате
      * @type {Array<EventAttachmentCabinetDto>}
      * @memberof DialogChatSearchEventDto
      */
     attachments: Array<EventAttachmentCabinetDto>;
     /**
-     *
+     * Кнопки сообщения
      * @type {Array<EventButtonDto>}
      * @memberof DialogChatSearchEventDto
      */
     buttons: Array<EventButtonDto>;
     /**
-     *
+     * Данные нажатия кнопки
      * @type {EventButtonClickDto}
      * @memberof DialogChatSearchEventDto
      */
     buttonClick?: EventButtonClickDto;
     /**
-     *
+     * Данные выполнения инструмента
      * @type {EventToolDto}
      * @memberof DialogChatSearchEventDto
      */
     tool?: EventToolDto;
     /**
-     *
+     * Затраты события без служебных полей администратора
      * @type {EventCostsCabinetDto}
      * @memberof DialogChatSearchEventDto
      */
     costs?: EventCostsCabinetDto;
     /**
-     *
+     * Взаимодействия с сообщением
      * @type {EventMessageInteractionsDto}
      * @memberof DialogChatSearchEventDto
      */
     messageInteractions?: EventMessageInteractionsDto;
     /**
-     *
+     * Статус события
      * @type {EventStatusDto}
      * @memberof DialogChatSearchEventDto
      */
@@ -206,127 +206,127 @@ export interface DialogChatSearchEventDto {
      */
     deliveryRef?: DialogChatEventDtoDeliveryRef;
     /**
-     * AI-
+     * Контекст AI-обработки
      * @type {EventAiDto}
      * @memberof DialogChatSearchEventDto
      */
     ai?: EventAiDto;
     /**
-     *
+     * Контекст индикатора набора текста
      * @type {EventTypingDto}
      * @memberof DialogChatSearchEventDto
      */
     typing?: EventTypingDto;
     /**
-     *
+     * Контекст таймера
      * @type {EventTimerDto}
      * @memberof DialogChatSearchEventDto
      */
     timer?: EventTimerDto;
     /**
-     *
+     * Контекст источника события
      * @type {EventTriggerContextDto}
      * @memberof DialogChatSearchEventDto
      */
     triggerContext?: EventTriggerContextDto;
     /**
-     *
+     * Контекст модерации
      * @type {EventModerationDto}
      * @memberof DialogChatSearchEventDto
      */
     moderation?: EventModerationDto;
     /**
-     *
+     * Контекст трансляции
      * @type {EventBroadcastDto}
      * @memberof DialogChatSearchEventDto
      */
     broadcast?: EventBroadcastDto;
     /**
-     *
+     * Контекст реакции
      * @type {EventReactionDto}
      * @memberof DialogChatSearchEventDto
      */
     reaction?: EventReactionDto;
     /**
-     *
+     * Контекст ответа в опросе
      * @type {EventPollAnswerChangeDto}
      * @memberof DialogChatSearchEventDto
      */
     pollAnswer?: EventPollAnswerChangeDto;
     /**
-     *
+     * Контекст голоса в опросе
      * @type {EventPollVoteDto}
      * @memberof DialogChatSearchEventDto
      */
     pollVote?: EventPollVoteDto;
     /**
-     *
+     * Контекст изменения чата
      * @type {EventChatChangeDto}
      * @memberof DialogChatSearchEventDto
      */
     chatChange?: EventChatChangeDto;
     /**
-     *
+     * Ошибка события
      * @type {EventErrorDto}
      * @memberof DialogChatSearchEventDto
      */
     error?: EventErrorDto;
     /**
-     *
+     * Иерархия события
      * @type {EventHierarchyDto}
      * @memberof DialogChatSearchEventDto
      */
     hierarchy?: EventHierarchyDto;
     /**
-     * :
+     * Данные генерации: краткое содержание и метрики
      * @type {EventGenerationDto}
      * @memberof DialogChatSearchEventDto
      */
     generation?: EventGenerationDto;
     /**
-     *
+     * Теги события
      * @type {Array<string>}
      * @memberof DialogChatSearchEventDto
      */
     tags: Array<string>;
     /**
-     * ID
+     * ID кредитной транзакции
      * @type {string}
      * @memberof DialogChatSearchEventDto
      */
     creditTransactionId?: string;
     /**
-     *
+     * Временная метка события
      * @type {Date}
      * @memberof DialogChatSearchEventDto
      */
     timestamp: Date;
     /**
-     *
+     * Когда событие было создано
      * @type {Date}
      * @memberof DialogChatSearchEventDto
      */
     createdAt: Date;
     /**
-     *
+     * Когда состояние события обновлялось последний раз
      * @type {Date}
      * @memberof DialogChatSearchEventDto
      */
     updatedAt: Date;
     /**
-     *
+     * Монотонная версия состояния события
      * @type {number}
      * @memberof DialogChatSearchEventDto
      */
     eventVersion: number;
     /**
-     *
+     * Тип события диалоговой истории
      * @type {string}
      * @memberof DialogChatSearchEventDto
      */
     actionType: DialogChatSearchEventDtoActionTypeEnum;
     /**
-     * chat event
+     * Метаданные поиска для диалогового chat event
      * @type {EventSearchMetadataDto}
      * @memberof DialogChatSearchEventDto
      */

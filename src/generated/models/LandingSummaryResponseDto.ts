@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,67 +14,67 @@
 
 import { mapValues } from '../runtime';
 /**
- * LandingSummaryResponseDto.
+ * Поле LandingSummaryResponseDto.
  * @export
  * @interface LandingSummaryResponseDto
  */
 export interface LandingSummaryResponseDto {
     /**
-     * ID
+     * ID лендинга
      * @type {string}
      * @memberof LandingSummaryResponseDto
      */
     id: string;
     /**
-     * ID
+     * ID проекта
      * @type {string}
      * @memberof LandingSummaryResponseDto
      */
     projectId: string;
     /**
-     *
+     * Название лендинга
      * @type {string}
      * @memberof LandingSummaryResponseDto
      */
     name: string;
     /**
-     * ID
+     * Публичный ID лендинга
      * @type {string}
      * @memberof LandingSummaryResponseDto
      */
     publicId: string;
     /**
-     *
+     * Разрешена ли работа опубликованного лендинга
      * @type {boolean}
      * @memberof LandingSummaryResponseDto
      */
     isEnabled: boolean;
     /**
-     *
+     * Дата мягкого удаления лендинга
      * @type {Date}
      * @memberof LandingSummaryResponseDto
      */
     deletedAt: Date | null;
     /**
-     * -
+     * Агент-владелец лендинга
      * @type {string}
      * @memberof LandingSummaryResponseDto
      */
     agentId: string | null;
     /**
-     *
+     * Доступен ли лендинг только для чтения в ручном редакторе
      * @type {boolean}
      * @memberof LandingSummaryResponseDto
      */
     isReadOnly: boolean;
     /**
-     * ID
+     * ID текущего черновика
      * @type {string}
      * @memberof LandingSummaryResponseDto
      */
     draftVersionId: string;
     /**
-     * ID
+     * ID активной опубликованной версии
      * @type {string}
      * @memberof LandingSummaryResponseDto
      */

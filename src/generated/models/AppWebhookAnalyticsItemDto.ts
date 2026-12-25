@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,61 +14,61 @@
 
 import { mapValues } from '../runtime';
 /**
- * AppWebhookAnalyticsItemDto.
+ * Поле AppWebhookAnalyticsItemDto.
  * @export
  * @interface AppWebhookAnalyticsItemDto
  */
 export interface AppWebhookAnalyticsItemDto {
     /**
-     * ,
+     * Количество операций, принятых к доставке
      * @type {number}
      * @memberof AppWebhookAnalyticsItemDto
      */
     accepted: number;
     /**
-     *
+     * Количество успешно завершённых операций
      * @type {number}
      * @memberof AppWebhookAnalyticsItemDto
      */
     successful: number;
     /**
-     *
+     * Количество завершённых операций с ошибкой
      * @type {number}
      * @memberof AppWebhookAnalyticsItemDto
      */
     failed: number;
     /**
-     *
+     * Количество ошибок по причине платформы доставки
      * @type {number}
      * @memberof AppWebhookAnalyticsItemDto
      */
     platformFailed: number;
     /**
-     *
+     * Количество ошибок на стороне адреса назначения
      * @type {number}
      * @memberof AppWebhookAnalyticsItemDto
      */
     destinationFailed: number;
     /**
-     *
+     * Количество принятых операций без финального результата
      * @type {number}
      * @memberof AppWebhookAnalyticsItemDto
      */
     processing: number;
     /**
-     * ,
+     * Количество операций, отменённых до финального результата
      * @type {number}
      * @memberof AppWebhookAnalyticsItemDto
      */
     cancelled: number;
     /**
-     * HTTP-
+     * Количество HTTP-попыток доставки
      * @type {number}
      * @memberof AppWebhookAnalyticsItemDto
      */
     attempts: number;
     /**
-     * ID
+     * ID вебхука
      * @type {string}
      * @memberof AppWebhookAnalyticsItemDto
      */

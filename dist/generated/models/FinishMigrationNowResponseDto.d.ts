@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,19 +10,19 @@
  * Do not edit the class manually.
  */
 /**
- * FinishMigrationNowResponseDto.
+ * Поле FinishMigrationNowResponseDto.
  * @export
  * @interface FinishMigrationNowResponseDto
  */
 export interface FinishMigrationNowResponseDto {
     /**
-     * ID
+     * ID процесса миграции
      * @type {string}
      * @memberof FinishMigrationNowResponseDto
      */
     processId: string;
     /**
-     * ,
+     * Флаг, что миграция будет завершена без оставшейся истории
      * @type {boolean}
      * @memberof FinishMigrationNowResponseDto
      */

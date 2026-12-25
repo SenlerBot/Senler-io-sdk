@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,37 +14,37 @@
 
 import { mapValues } from '../runtime';
 /**
- * KnowledgeTableSheetSchemaDto.
+ * Поле KnowledgeTableSheetSchemaDto.
  * @export
  * @interface KnowledgeTableSheetSchemaDto
  */
 export interface KnowledgeTableSheetSchemaDto {
     /**
-     * id.
+     * Поле id.
      * @type {string}
      * @memberof KnowledgeTableSheetSchemaDto
      */
     id: string;
     /**
-     * name.
+     * Поле name.
      * @type {string}
      * @memberof KnowledgeTableSheetSchemaDto
      */
     name: string;
     /**
-     * row count.
+     * Поле row count.
      * @type {number}
      * @memberof KnowledgeTableSheetSchemaDto
      */
     rowCount: number;
     /**
-     * column count.
+     * Поле column count.
      * @type {number}
      * @memberof KnowledgeTableSheetSchemaDto
      */
     columnCount: number;
     /**
-     * headers.
+     * Список значений поля headers.
      * @type {Array<string>}
      * @memberof KnowledgeTableSheetSchemaDto
      */

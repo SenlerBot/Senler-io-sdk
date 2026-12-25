@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,49 +14,49 @@
 
 import { mapValues } from '../runtime';
 /**
- * SubscriptionRenewalConfirmDto.
+ * Поле SubscriptionRenewalConfirmDto.
  * @export
  * @interface SubscriptionRenewalConfirmDto
  */
 export interface SubscriptionRenewalConfirmDto {
     /**
-     * , . .
+     * Резерв, созданный кнопкой «Использовать» в окне промокода. Отсутствует в обычной покупке.
      * @type {string}
      * @memberof SubscriptionRenewalConfirmDto
      */
     promoApplicationId?: string;
     /**
-     * ,
+     * Общий период, до конца которого выравниваются позиции подписки
      * @type {string}
      * @memberof SubscriptionRenewalConfirmDto
      */
     period: SubscriptionRenewalConfirmDtoPeriodEnum;
     /**
-     *
+     * Использовать денежный баланс проекта перед внешней оплатой
      * @type {boolean}
      * @memberof SubscriptionRenewalConfirmDto
      */
     useBalance?: boolean;
     /**
-     *
+     * Платёжная система для разовой оплаты
      * @type {string}
      * @memberof SubscriptionRenewalConfirmDto
      */
     paySystemId?: string;
     /**
-     *
+     * Собственная сохранённая карта для этой покупки
      * @type {string}
      * @memberof SubscriptionRenewalConfirmDto
      */
     paymentMethodId?: string;
     /**
-     *
+     * Дата начала продления из подтверждаемого расчёта
      * @type {Date}
      * @memberof SubscriptionRenewalConfirmDto
      */
     renewalAt: Date;
     /**
-     * , preview
+     * Отпечаток показанных дат, состава и сумм оплаты из preview
      * @type {string}
      * @memberof SubscriptionRenewalConfirmDto
      */

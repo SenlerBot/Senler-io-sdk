@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,37 +14,37 @@
 
 import { mapValues } from '../runtime';
 /**
- * FunnelPlacementDto.
+ * Поле FunnelPlacementDto.
  * @export
  * @interface FunnelPlacementDto
  */
 export interface FunnelPlacementDto {
     /**
-     * ID , 24 . channel_id, .
+     * ID контакта в проекте, 24 шестнадцатеричных символа. Канал указывается отдельно в channel_id, если метод поддерживает выбор канала.
      * @type {string}
      * @memberof FunnelPlacementDto
      */
     contactId: string;
     /**
-     * , ; null,
+     * Этап, показанный при выборе контакта; null, если контакт вне воронки
      * @type {string}
      * @memberof FunnelPlacementDto
      */
     expectedStageId: string | null;
     /**
-     * ; null
+     * Последний переход при выборе; null для нового участия
      * @type {string}
      * @memberof FunnelPlacementDto
      */
     expectedTransitionId: string | null;
     /**
-     * .
+     * Версия состояния воронок контакта при выборе. Сохраняется после выхода и защищает от устаревшего переноса
      * @type {number}
      * @memberof FunnelPlacementDto
      */
     expectedRevision: number;
     /**
-     * preview-contacts; null, . expected_revision
+     * Версия участия в выбранной воронке из preview-contacts; null, если участия нет. Без этого поля проверяется общая expected_revision
      * @type {number}
      * @memberof FunnelPlacementDto
      */

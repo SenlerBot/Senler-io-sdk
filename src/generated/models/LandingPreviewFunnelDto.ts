@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,31 +14,31 @@
 
 import { mapValues } from '../runtime';
 /**
- * LandingPreviewFunnelDto.
+ * Поле LandingPreviewFunnelDto.
  * @export
  * @interface LandingPreviewFunnelDto
  */
 export interface LandingPreviewFunnelDto {
     /**
-     * id.
+     * Поле id.
      * @type {string}
      * @memberof LandingPreviewFunnelDto
      */
     id: string;
     /**
-     * name.
+     * Поле name.
      * @type {string}
      * @memberof LandingPreviewFunnelDto
      */
     name: string;
     /**
-     * stage id.
+     * Поле stage id.
      * @type {string}
      * @memberof LandingPreviewFunnelDto
      */
     stageId: string;
     /**
-     * stage name.
+     * Поле stage name.
      * @type {string}
      * @memberof LandingPreviewFunnelDto
      */

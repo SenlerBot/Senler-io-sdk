@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,25 +12,25 @@
 import type { LandingSdkSubscriptionResponseDtoSubscription } from './LandingSdkSubscriptionResponseDtoSubscription';
 import type { LandingContactCaptureDto } from './LandingContactCaptureDto';
 /**
- * LandingSdkSubscriptionResponseDto.
+ * Поле LandingSdkSubscriptionResponseDto.
  * @export
  * @interface LandingSdkSubscriptionResponseDto
  */
 export interface LandingSdkSubscriptionResponseDto {
     /**
-     * ID
+     * ID действия
      * @type {string}
      * @memberof LandingSdkSubscriptionResponseDto
      */
     id: string;
     /**
-     *
+     * Подписать контакта в сегмент
      * @type {string}
      * @memberof LandingSdkSubscriptionResponseDto
      */
     type: LandingSdkSubscriptionResponseDtoTypeEnum;
     /**
-     *
+     * Настройки сбора контактов для действия подписки
      * @type {LandingContactCaptureDto}
      * @memberof LandingSdkSubscriptionResponseDto
      */
@@ -42,19 +42,19 @@ export interface LandingSdkSubscriptionResponseDto {
      */
     subscription: LandingSdkSubscriptionResponseDtoSubscription;
     /**
-     * HTML- ; .
+     * Данные HTML-формы сохранены на сервере; продолжение требует приложения платформы.
      * @type {boolean}
      * @memberof LandingSdkSubscriptionResponseDto
      */
     hasFormData?: boolean;
     /**
-     * SDK
+     * Целевой сегмент SDK
      * @type {string}
      * @memberof LandingSdkSubscriptionResponseDto
      */
     segmentId: string;
     /**
-     * SDK ; null
+     * Выбранный в SDK канал; null разрешает все доступные каналы проекта
      * @type {string}
      * @memberof LandingSdkSubscriptionResponseDto
      */

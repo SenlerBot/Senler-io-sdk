@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,97 +11,97 @@
  */
 import type { MetricValueDistributionItemDto } from './MetricValueDistributionItemDto';
 /**
- * TopMetricItemDto.
+ * Поле TopMetricItemDto.
  * @export
  * @interface TopMetricItemDto
  */
 export interface TopMetricItemDto {
     /**
-     * ID (UUID)
+     * ID метрики (UUID)
      * @type {string}
      * @memberof TopMetricItemDto
      */
     metricId: string;
     /**
-     *
+     * Уникальный ключ метрики
      * @type {string}
      * @memberof TopMetricItemDto
      */
     metricKey: string;
     /**
-     *
+     * Название метрики
      * @type {string}
      * @memberof TopMetricItemDto
      */
     metricName: string;
     /**
-     * : builtin, agent_type, custom
+     * Тип метрики: builtin, agent_type, custom
      * @type {string}
      * @memberof TopMetricItemDto
      */
     metricType: TopMetricItemDtoMetricTypeEnum;
     /**
-     * ( agent_type-)
+     * Тип агента (для agent_type-метрик)
      * @type {string}
      * @memberof TopMetricItemDto
      */
     agentType?: string;
     /**
-     * : number, string, boolean, array
+     * Тип значения: number, string, boolean, array
      * @type {string}
      * @memberof TopMetricItemDto
      */
     valueType: string;
     /**
-     * Score % .
+     * Score — % агентов с отклонением. Чем выше — тем больше проблема
      * @type {number}
      * @memberof TopMetricItemDto
      */
     score: number;
     /**
-     * .
+     * Нормализованное направление метрики. Определяет что считать «хорошо» и «плохо»
      * @type {string}
      * @memberof TopMetricItemDto
      */
     direction: TopMetricItemDtoDirectionEnum | null;
     /**
-     *
+     * Текущее среднее значение метрики по всем агентам
      * @type {number}
      * @memberof TopMetricItemDto
      */
     value: number;
     /**
-     * ( )
+     * Среднее за предыдущий период (для сравнения)
      * @type {number}
      * @memberof TopMetricItemDto
      */
     baseline: number;
     /**
-     * vs %
+     * Изменение vs предыдущий период в %
      * @type {number}
      * @memberof TopMetricItemDto
      */
     changePercent: number;
     /**
-     *
+     * Количество агентов с данными по этой метрике
      * @type {number}
      * @memberof TopMetricItemDto
      */
     affectedAgentsCount: number;
     /**
-     *
+     * Количество наблюдений метрики
      * @type {number}
      * @memberof TopMetricItemDto
      */
     observationsCount: number;
     /**
-     * enum/boolean/array-
+     * Распределение исходных enum/boolean/array-значений
      * @type {Array<MetricValueDistributionItemDto>}
      * @memberof TopMetricItemDto
      */
     valueDistribution: Array<MetricValueDistributionItemDto>;
     /**
-     * UI-
+     * Краткое описание для UI-карточки
      * @type {string}
      * @memberof TopMetricItemDto
      */

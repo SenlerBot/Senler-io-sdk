@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,43 +29,43 @@ import {
 } from './DialogAiBillingRecoveryRunMode';
 
 /**
- * DialogAiBillingRecoveryBulkRetryResponseDto.
+ * Поле DialogAiBillingRecoveryBulkRetryResponseDto.
  * @export
  * @interface DialogAiBillingRecoveryBulkRetryResponseDto
  */
 export interface DialogAiBillingRecoveryBulkRetryResponseDto {
     /**
-     *
+     * Идентификатор сохранённого запуска восстановления
      * @type {string}
      * @memberof DialogAiBillingRecoveryBulkRetryResponseDto
      */
     runId: string;
     /**
-     * status.
+     * Поле status.
      * @type {DialogAiBillingRecoveryRunStatus}
      * @memberof DialogAiBillingRecoveryBulkRetryResponseDto
      */
     status: DialogAiBillingRecoveryRunStatus;
     /**
-     * mode.
+     * Поле mode.
      * @type {DialogAiBillingRecoveryRunMode}
      * @memberof DialogAiBillingRecoveryBulkRetryResponseDto
      */
     mode: DialogAiBillingRecoveryRunMode;
     /**
-     *
+     * Количество завершённых ответов в этом запуске
      * @type {number}
      * @memberof DialogAiBillingRecoveryBulkRetryResponseDto
      */
     submitted: number;
     /**
-     *
+     * Количество завершённых задач аналитики в этом запуске
      * @type {number}
      * @memberof DialogAiBillingRecoveryBulkRetryResponseDto
      */
     metricsResumed: number;
     /**
-     * ,
+     * Количество повторов, которые не удалось запустить
      * @type {number}
      * @memberof DialogAiBillingRecoveryBulkRetryResponseDto
      */

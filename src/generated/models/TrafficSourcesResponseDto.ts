@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,37 +22,37 @@ import {
 } from './TrafficSourceItemDto';
 
 /**
- * TrafficSourcesResponseDto.
+ * Поле TrafficSourcesResponseDto.
  * @export
  * @interface TrafficSourcesResponseDto
  */
 export interface TrafficSourcesResponseDto {
     /**
-     *
+     * Период
      * @type {string}
      * @memberof TrafficSourcesResponseDto
      */
     period: string;
     /**
-     *
+     * Дата начала
      * @type {string}
      * @memberof TrafficSourcesResponseDto
      */
     dateFrom: string;
     /**
-     *
+     * Дата окончания
      * @type {string}
      * @memberof TrafficSourcesResponseDto
      */
     dateTo: string;
     /**
-     *
+     * Количество записей
      * @type {number}
      * @memberof TrafficSourcesResponseDto
      */
     total: number;
     /**
-     *
+     * Источники трафика
      * @type {Array<TrafficSourceItemDto>}
      * @memberof TrafficSourcesResponseDto
      */

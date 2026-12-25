@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,19 +10,19 @@
  * Do not edit the class manually.
  */
 /**
- * CurrentAutomationTestDialogDataDto.
+ * Поле CurrentAutomationTestDialogDataDto.
  * @export
  * @interface CurrentAutomationTestDialogDataDto
  */
 export interface CurrentAutomationTestDialogDataDto {
     /**
-     * null,
+     * Последний общий тестовый диалог или null, если истории ещё нет
      * @type {string}
      * @memberof CurrentAutomationTestDialogDataDto
      */
     dialogId: string | null;
     /**
-     * null, .
+     * Стартовый узел последнего тестового диалога или null, если подходящего диалога ещё нет.
      * @type {string}
      * @memberof CurrentAutomationTestDialogDataDto
      */

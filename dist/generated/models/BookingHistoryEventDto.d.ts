@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,49 +11,49 @@
  */
 import type { BookingHistoryChangeDto } from './BookingHistoryChangeDto';
 /**
- * BookingHistoryEventDto.
+ * Поле BookingHistoryEventDto.
  * @export
  * @interface BookingHistoryEventDto
  */
 export interface BookingHistoryEventDto {
     /**
-     * ID
+     * ID события
      * @type {string}
      * @memberof BookingHistoryEventDto
      */
     eventId: string;
     /**
-     *
+     * Тип события
      * @type {string}
      * @memberof BookingHistoryEventDto
      */
     eventType: string;
     /**
-     *
+     * Тип инициатора
      * @type {string}
      * @memberof BookingHistoryEventDto
      */
     actorType: string;
     /**
-     * ID
+     * ID инициатора
      * @type {string}
      * @memberof BookingHistoryEventDto
      */
     actorId: string;
     /**
-     *
+     * Время события
      * @type {Date}
      * @memberof BookingHistoryEventDto
      */
     occurredAt: Date;
     /**
-     *
+     * Версия измененной сущности
      * @type {number}
      * @memberof BookingHistoryEventDto
      */
     revision: number;
     /**
-     * -
+     * Изменения бизнес-полей
      * @type {Array<BookingHistoryChangeDto>}
      * @memberof BookingHistoryEventDto
      */

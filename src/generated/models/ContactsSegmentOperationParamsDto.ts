@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,73 +14,73 @@
 
 import { mapValues } from '../runtime';
 /**
- * ContactsSegmentOperationParamsDto.
+ * Поле ContactsSegmentOperationParamsDto.
  * @export
  * @interface ContactsSegmentOperationParamsDto
  */
 export interface ContactsSegmentOperationParamsDto {
     /**
-     *
+     * Вид массовой операции по диалогам контактов
      * @type {string}
      * @memberof ContactsSegmentOperationParamsDto
      */
     operationKind: ContactsSegmentOperationParamsDtoOperationKindEnum;
     /**
-     * Mongo ID
+     * Mongo ID сегмента
      * @type {string}
      * @memberof ContactsSegmentOperationParamsDto
      */
     segmentId?: string;
     /**
-     *
+     * Действие с членством контактов в сегменте
      * @type {string}
      * @memberof ContactsSegmentOperationParamsDto
      */
     action?: ContactsSegmentOperationParamsDtoActionEnum;
     /**
-     *
+     * Назначить агентов сегмента
      * @type {boolean}
      * @memberof ContactsSegmentOperationParamsDto
      */
     assignSegmentAgents: boolean;
     /**
-     *
+     * Запустить назначаемых агентов
      * @type {boolean}
      * @memberof ContactsSegmentOperationParamsDto
      */
     invokeAgents: boolean;
     /**
-     *
+     * Запустить также уже назначенных агентов
      * @type {boolean}
      * @memberof ContactsSegmentOperationParamsDto
      */
     invokeAlreadyAssignedAgents: boolean;
     /**
-     *
+     * Запустить автоматизации входа в сегмент
      * @type {boolean}
      * @memberof ContactsSegmentOperationParamsDto
      */
     startSegmentAutomations: boolean;
     /**
-     * , . .
+     * Разрешён ли повтор для контактов, которые уже состоят в автоматизации или ожидают запуска в любом канале. Завершение процесса сохраняет участие.
      * @type {boolean}
      * @memberof ContactsSegmentOperationParamsDto
      */
     repeatActiveAutomations: boolean;
     /**
-     *
+     * Агент прямой массовой операции
      * @type {string}
      * @memberof ContactsSegmentOperationParamsDto
      */
     agentId: string | null;
     /**
-     *
+     * Автоматизация прямой массовой операции
      * @type {string}
      * @memberof ContactsSegmentOperationParamsDto
      */
     automationId?: string;
     /**
-     * ,
+     * Пользователь, запустивший операцию
      * @type {string}
      * @memberof ContactsSegmentOperationParamsDto
      */

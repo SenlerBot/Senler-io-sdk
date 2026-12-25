@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,85 +22,85 @@ import {
 } from './EmailChannelFilterDto';
 
 /**
- * CreateEmailChannelDto.
+ * Поле CreateEmailChannelDto.
  * @export
  * @interface CreateEmailChannelDto
  */
 export interface CreateEmailChannelDto {
     /**
-     * UUID
+     * UUID проекта
      * @type {string}
      * @memberof CreateEmailChannelDto
      */
     projectId: string;
     /**
-     * Email-
+     * Email-адрес канала
      * @type {string}
      * @memberof CreateEmailChannelDto
      */
     emailAddress: string;
     /**
-     * . , email_address. 360 ; IMAP/SMTP .
+     * Логин почтового аккаунта. Если не указан, используется email_address. Для общих ящиков Яндекс 360 укажите обычный логин аккаунта с доступом; технический IMAP/SMTP логин будет сформирован автоматически.
      * @type {string}
      * @memberof CreateEmailChannelDto
      */
     login?: string;
     /**
-     *
+     * Пароль или пароль приложения
      * @type {string}
      * @memberof CreateEmailChannelDto
      */
     password: string;
     /**
-     * ID (yandex, gmail, mailru, outlook). , IMAP/SMTP
+     * ID провайдера (yandex, gmail, mailru, outlook). Если указан, IMAP/SMTP настройки заполняются автоматически
      * @type {string}
      * @memberof CreateEmailChannelDto
      */
     provider?: string;
     /**
-     * IMAP- ( provider )
+     * IMAP-сервер (обязателен если provider не указан)
      * @type {string}
      * @memberof CreateEmailChannelDto
      */
     imapHost?: string;
     /**
-     * IMAP-
+     * IMAP-порт
      * @type {number}
      * @memberof CreateEmailChannelDto
      */
     imapPort?: number;
     /**
-     * SMTP- ( provider )
+     * SMTP-сервер (обязателен если provider не указан)
      * @type {string}
      * @memberof CreateEmailChannelDto
      */
     smtpHost?: string;
     /**
-     * SMTP-
+     * SMTP-порт
      * @type {number}
      * @memberof CreateEmailChannelDto
      */
     smtpPort?: number;
     /**
-     * TLS
+     * Использовать TLS
      * @type {boolean}
      * @memberof CreateEmailChannelDto
      */
     tls?: boolean;
     /**
-     * . Email-
+     * Кастомный адрес отправителя. Если не указан — отправляется от Email-адреса канала
      * @type {string}
      * @memberof CreateEmailChannelDto
      */
     sendFrom?: string;
     /**
-     * .
+     * Фильтры входящих писем. Пустой массив или отсутствие поля означает принимать все письма
      * @type {Array<EmailChannelFilterDto>}
      * @memberof CreateEmailChannelDto
      */
     filters?: Array<EmailChannelFilterDto>;
     /**
-     * aibot. email , display name.
+     * Читаемое имя канала внутри aibot. Для email оно задается вручную, потому что платформа не отдает отдельное display name.
      * @type {string}
      * @memberof CreateEmailChannelDto
      */

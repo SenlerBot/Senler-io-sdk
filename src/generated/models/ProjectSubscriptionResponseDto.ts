@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -43,61 +43,61 @@ import {
 } from './EffectiveSubscriptionLimitsDto';
 
 /**
- * ProjectSubscriptionResponseDto.
+ * Поле ProjectSubscriptionResponseDto.
  * @export
  * @interface ProjectSubscriptionResponseDto
  */
 export interface ProjectSubscriptionResponseDto {
     /**
-     * subscription id.
+     * Поле subscription id.
      * @type {string}
      * @memberof ProjectSubscriptionResponseDto
      */
     subscriptionId: string | null;
     /**
-     *
+     * Автопродление подписки включено
      * @type {boolean}
      * @memberof ProjectSubscriptionResponseDto
      */
     autoRenewEnabled: boolean;
     /**
-     * next action.
+     * Поле next action.
      * @type {SubscriptionNextActionDto}
      * @memberof ProjectSubscriptionResponseDto
      */
     nextAction: SubscriptionNextActionDto | null;
     /**
-     * : USD, RUB.
+     * Допустимые значения: USD, RUB.
      * @type {string}
      * @memberof ProjectSubscriptionResponseDto
      */
     currency: ProjectSubscriptionResponseDtoCurrencyEnum;
     /**
-     * OpenAI OpenRouter
+     * Можно ли подключать собственные ключи OpenAI и OpenRouter
      * @type {boolean}
      * @memberof ProjectSubscriptionResponseDto
      */
     allowsCustomAiCredentials: boolean;
     /**
-     * positions.
+     * Список значений поля positions.
      * @type {Array<SubscriptionPositionDto>}
      * @memberof ProjectSubscriptionResponseDto
      */
     positions: Array<SubscriptionPositionDto>;
     /**
-     * .
+     * Итоговые лимиты подписки с учётом действующего тарифа и подключённых дополнений.
      * @type {EffectiveSubscriptionLimitsDto}
      * @memberof ProjectSubscriptionResponseDto
      */
     effectiveLimits: EffectiveSubscriptionLimitsDto;
     /**
-     * purchased mailing messages.
+     * Поле purchased mailing messages.
      * @type {number}
      * @memberof ProjectSubscriptionResponseDto
      */
     purchasedMailingMessages: number;
     /**
-     * next invoice lines.
+     * Список значений поля next invoice lines.
      * @type {Array<SubscriptionInvoiceLineDto>}
      * @memberof ProjectSubscriptionResponseDto
      */

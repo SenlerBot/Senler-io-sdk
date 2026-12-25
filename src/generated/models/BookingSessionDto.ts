@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,175 +29,175 @@ import {
 } from './BookingSessionStatus';
 
 /**
- * BookingSessionDto.
+ * Поле BookingSessionDto.
  * @export
  * @interface BookingSessionDto
  */
 export interface BookingSessionDto {
     /**
-     * ID
+     * ID сущности
      * @type {string}
      * @memberof BookingSessionDto
      */
     id: string;
     /**
-     *
+     * Версия для защиты от перезаписи чужих изменений
      * @type {number}
      * @memberof BookingSessionDto
      */
     revision: number;
     /**
-     *
+     * Длительность в минутах
      * @type {number}
      * @memberof BookingSessionDto
      */
     durationMinutes: number;
     /**
-     *
+     * Цена места в минимальных единицах валюты
      * @type {number}
      * @memberof BookingSessionDto
      */
     priceMinor: number;
     /**
-     * ID
+     * ID услуги
      * @type {string}
      * @memberof BookingSessionDto
      */
     serviceId: string;
     /**
-     *
+     * Название занятия
      * @type {string}
      * @memberof BookingSessionDto
      */
     title: string;
     /**
-     *
+     * Мастер или ведущий
      * @type {string}
      * @memberof BookingSessionDto
      */
     specialistId: string | null;
     /**
-     *
+     * Занимаемый ресурс
      * @type {string}
      * @memberof BookingSessionDto
      */
     resourceId: string | null;
     /**
-     *
+     * Абсолютное время начала с часовым поясом
      * @type {Date}
      * @memberof BookingSessionDto
      */
     startsAt: Date;
     /**
-     *
+     * Вместимость занятия
      * @type {number}
      * @memberof BookingSessionDto
      */
     capacity: number;
     /**
-     *
+     * Доступно на лендинге
      * @type {boolean}
      * @memberof BookingSessionDto
      */
     onlineEnabled: boolean;
     /**
-     *
+     * Разрешен лист ожидания
      * @type {boolean}
      * @memberof BookingSessionDto
      */
     waitlistEnabled: boolean;
     /**
-     *
+     * Автоматически записывать согласившихся клиентов из листа ожидания
      * @type {boolean}
      * @memberof BookingSessionDto
      */
     waitlistAutoPromote?: boolean;
     /**
-     *
+     * Имя клиента индивидуальной записи в журнале сотрудника
      * @type {string}
      * @memberof BookingSessionDto
      */
     clientName?: string;
     /**
-     * ,
+     * В журнале есть записи, ожидающие подтверждения
      * @type {boolean}
      * @memberof BookingSessionDto
      */
     hasPending?: boolean;
     /**
-     *
+     * Перерыв после занятия в минутах
      * @type {number}
      * @memberof BookingSessionDto
      */
     bufferMinutes?: number;
     /**
-     * ,
+     * Имя специалиста, включая удалённый профиль
      * @type {string}
      * @memberof BookingSessionDto
      */
     specialistName?: string;
     /**
-     *
+     * Фото специалиста
      * @type {string}
      * @memberof BookingSessionDto
      */
     specialistPhotoUrl?: string | null;
     /**
-     * ,
+     * Название ресурса, включая удалённый
      * @type {string}
      * @memberof BookingSessionDto
      */
     resourceName?: string;
     /**
-     * ID
+     * ID серии повторений
      * @type {string}
      * @memberof BookingSessionDto
      */
     seriesId: string | null;
     /**
-     *
+     * Формат занятия
      * @type {BookingServiceType}
      * @memberof BookingSessionDto
      */
     type: BookingServiceType;
     /**
-     *
+     * Время окончания
      * @type {Date}
      * @memberof BookingSessionDto
      */
     endsAt: Date;
     /**
-     * IANA
+     * Часовой пояс IANA
      * @type {string}
      * @memberof BookingSessionDto
      */
     timezone: string;
     /**
-     *
+     * Количество занятых мест
      * @type {number}
      * @memberof BookingSessionDto
      */
     occupiedSeats: number;
     /**
-     *
+     * Количество свободных мест
      * @type {number}
      * @memberof BookingSessionDto
      */
     availableSeats: number;
     /**
-     *
+     * Максимум мест в одной записи
      * @type {number}
      * @memberof BookingSessionDto
      */
     maxSeatsPerBooking: number;
     /**
-     *
+     * Валюта занятия
      * @type {string}
      * @memberof BookingSessionDto
      */
     currencyCode: string;
     /**
-     *
+     * Состояние занятия
      * @type {BookingSessionStatus}
      * @memberof BookingSessionDto
      */

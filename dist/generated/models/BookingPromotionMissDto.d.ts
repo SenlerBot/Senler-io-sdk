@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * BookingPromotionMissDto.
+ * Поле BookingPromotionMissDto.
  * @export
  * @interface BookingPromotionMissDto
  */
 export interface BookingPromotionMissDto {
     /**
-     * ,
+     * Услуга, для которой проверялась акция
      * @type {string}
      * @memberof BookingPromotionMissDto
      */
     serviceId: string;
     /**
-     *
+     * Начало этой услуги
      * @type {Date}
      * @memberof BookingPromotionMissDto
      */
     startsAt: Date;
     /**
-     *
+     * Невыполненное условие акции или выбор более выгодной скидки
      * @type {string}
      * @memberof BookingPromotionMissDto
      */

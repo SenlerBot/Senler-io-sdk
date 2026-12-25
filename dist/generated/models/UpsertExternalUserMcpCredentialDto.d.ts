@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,73 +11,73 @@
  */
 import type { McpCredentialConnectedIdentityDto } from './McpCredentialConnectedIdentityDto';
 /**
- * UpsertExternalUserMcpCredentialDto.
+ * Поле UpsertExternalUserMcpCredentialDto.
  * @export
  * @interface UpsertExternalUserMcpCredentialDto
  */
 export interface UpsertExternalUserMcpCredentialDto {
     /**
-     * ID
+     * ID проекта
      * @type {string}
      * @memberof UpsertExternalUserMcpCredentialDto
      */
     projectId: string;
     /**
-     * ID -,
+     * ID виджет-канала, который использует внешний сайт
      * @type {string}
      * @memberof UpsertExternalUserMcpCredentialDto
      */
     channelId: string;
     /**
-     * ID
+     * ID пользователя внешнего сайта из подписанных данных инициализации виджета
      * @type {string}
      * @memberof UpsertExternalUserMcpCredentialDto
      */
     externalUserId: string;
     /**
-     * ID MCP
+     * ID установленного MCP сервера в режиме привязки к контакту
      * @type {string}
      * @memberof UpsertExternalUserMcpCredentialDto
      */
     mcpServerId: string;
     /**
-     * ID , 24 . channel_id, .
+     * ID контакта в проекте, 24 шестнадцатеричных символа. Канал указывается отдельно в channel_id, если метод поддерживает выбор канала.
      * @type {string}
      * @memberof UpsertExternalUserMcpCredentialDto
      */
     contactId?: string;
     /**
-     * MCP
+     * Тип учётных данных внешнего пользователя для MCP
      * @type {string}
      * @memberof UpsertExternalUserMcpCredentialDto
      */
     credentialType: UpsertExternalUserMcpCredentialDtoCredentialTypeEnum;
     /**
-     * . . OAuth access_token, , X-Session-Id.
+     * Секретные данные для учётной записи контакта. Передавайте только между серверами. Для OAuth или ручного токена используйте access_token, для заголовков из шаблона используйте имя заголовка как ключ, например X-Session-Id.
      * @type {object}
      * @memberof UpsertExternalUserMcpCredentialDto
      */
     secretPayload: object;
     /**
-     * ID . logout ; hash.
+     * Опциональный ID пользовательской сессии во внешней системе. Нужен для поиска связанных учётных данных при logout или очистке сессии; хранится только hash.
      * @type {string}
      * @memberof UpsertExternalUserMcpCredentialDto
      */
     sourceSessionId?: string;
     /**
-     * MCP
+     * Способ авторизации учётных данных внешнего пользователя для MCP
      * @type {string}
      * @memberof UpsertExternalUserMcpCredentialDto
      */
     authMethod: UpsertExternalUserMcpCredentialDtoAuthMethodEnum;
     /**
-     *
+     * Дата и время истечения учётных данных
      * @type {string}
      * @memberof UpsertExternalUserMcpCredentialDto
      */
     expiresAt?: string;
     /**
-     * identity ,
+     * Публичная identity внешней сущности, подключенной через эти учётные данные
      * @type {McpCredentialConnectedIdentityDto}
      * @memberof UpsertExternalUserMcpCredentialDto
      */

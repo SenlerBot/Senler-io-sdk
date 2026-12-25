@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,25 +14,25 @@
 
 import { mapValues } from '../runtime';
 /**
- * AgentAutomationCallDto.
+ * Поле AgentAutomationCallDto.
  * @export
  * @interface AgentAutomationCallDto
  */
 export interface AgentAutomationCallDto {
     /**
-     * ID
+     * ID автоматизации этого проекта
      * @type {string}
      * @memberof AgentAutomationCallDto
      */
     automationId: string;
     /**
-     * ; .
+     * Ждать шаг «Вернуть результат»; иначе подтвердить только запуск.
      * @type {boolean}
      * @memberof AgentAutomationCallDto
      */
     waitResult: boolean;
     /**
-     * , . 60 . ; .
+     * Срок ожидания результата этим агентом, включая очередь. По умолчанию 60 секунд. После таймаута автоматизация продолжает работу; поздний результат не вызывает агента повторно.
      * @type {number}
      * @memberof AgentAutomationCallDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,43 +14,43 @@
 
 import { mapValues } from '../runtime';
 /**
- * SpaceDetailsChannelDto.
+ * Поле SpaceDetailsChannelDto.
  * @export
  * @interface SpaceDetailsChannelDto
  */
 export interface SpaceDetailsChannelDto {
     /**
-     * UUID
+     * UUID канала
      * @type {string}
      * @memberof SpaceDetailsChannelDto
      */
     id: string;
     /**
-     *
+     * Название канала
      * @type {string}
      * @memberof SpaceDetailsChannelDto
      */
     name?: string | null;
     /**
-     * .
+     * Тип канала.
      * @type {string}
      * @memberof SpaceDetailsChannelDto
      */
     type?: SpaceDetailsChannelDtoTypeEnum | null;
     /**
-     * ID .
+     * Внешний ID канала на платформе.
      * @type {string}
      * @memberof SpaceDetailsChannelDto
      */
     externalId?: string | null;
     /**
-     * URL
+     * URL аватара канала
      * @type {string}
      * @memberof SpaceDetailsChannelDto
      */
     avatarUrl?: string | null;
     /**
-     *
+     * Канал приостановлен
      * @type {boolean}
      * @memberof SpaceDetailsChannelDto
      */

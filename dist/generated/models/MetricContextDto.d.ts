@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,37 +10,37 @@
  * Do not edit the class manually.
  */
 /**
- * MetricContextDto.
+ * Поле MetricContextDto.
  * @export
  * @interface MetricContextDto
  */
 export interface MetricContextDto {
     /**
-     * ID (UUID)
+     * ID метрики (UUID)
      * @type {string}
      * @memberof MetricContextDto
      */
     metricId: string;
     /**
-     *
+     * Уникальный ключ метрики
      * @type {string}
      * @memberof MetricContextDto
      */
     metricKey: string;
     /**
-     *
+     * Название метрики
      * @type {string}
      * @memberof MetricContextDto
      */
     metricName: string;
     /**
-     *
+     * Описание метрики
      * @type {string}
      * @memberof MetricContextDto
      */
     description?: string | null;
     /**
-     * : number, string, boolean, array
+     * Тип значения: number, string, boolean, array
      * @type {string}
      * @memberof MetricContextDto
      */

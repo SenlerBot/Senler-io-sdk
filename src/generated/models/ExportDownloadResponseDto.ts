@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,19 +14,19 @@
 
 import { mapValues } from '../runtime';
 /**
- * ExportDownloadResponseDto.
+ * Поле ExportDownloadResponseDto.
  * @export
  * @interface ExportDownloadResponseDto
  */
 export interface ExportDownloadResponseDto {
     /**
-     *
+     * Временная ссылка на файл после проверки доступа
      * @type {string}
      * @memberof ExportDownloadResponseDto
      */
     url: string;
     /**
-     *
+     * Срок действия ссылки в секундах
      * @type {number}
      * @memberof ExportDownloadResponseDto
      */

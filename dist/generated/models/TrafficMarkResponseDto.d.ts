@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,73 +10,73 @@
  * Do not edit the class manually.
  */
 /**
- * TrafficMarkResponseDto.
+ * Поле TrafficMarkResponseDto.
  * @export
  * @interface TrafficMarkResponseDto
  */
 export interface TrafficMarkResponseDto {
     /**
-     * UUID
+     * Внутренний UUID метки
      * @type {string}
      * @memberof TrafficMarkResponseDto
      */
     id: string;
     /**
-     * ID
+     * Короткий публичный ID для ссылок
      * @type {string}
      * @memberof TrafficMarkResponseDto
      */
     publicId: string;
     /**
-     * UUID
+     * UUID проекта
      * @type {string}
      * @memberof TrafficMarkResponseDto
      */
     projectId: string;
     /**
-     *
+     * Название метки
      * @type {string}
      * @memberof TrafficMarkResponseDto
      */
     name: string;
     /**
-     * (utm_source)
+     * Источник трафика (utm_source)
      * @type {string}
      * @memberof TrafficMarkResponseDto
      */
     utmSource: string;
     /**
-     * (utm_medium)
+     * Тип трафика (utm_medium)
      * @type {string}
      * @memberof TrafficMarkResponseDto
      */
     utmMedium: string | null;
     /**
-     * (utm_campaign)
+     * Кампания (utm_campaign)
      * @type {string}
      * @memberof TrafficMarkResponseDto
      */
     utmCampaign: string | null;
     /**
-     * (utm_content)
+     * Вариант материала (utm_content)
      * @type {string}
      * @memberof TrafficMarkResponseDto
      */
     utmContent: string | null;
     /**
-     * (utm_term)
+     * Ключ или аудитория (utm_term)
      * @type {string}
      * @memberof TrafficMarkResponseDto
      */
     utmTerm: string | null;
     /**
-     *
+     * Дата создания
      * @type {Date}
      * @memberof TrafficMarkResponseDto
      */
     createdAt: Date;
     /**
-     * ; null
+     * Дата архивации; null для активной метки
      * @type {Date}
      * @memberof TrafficMarkResponseDto
      */

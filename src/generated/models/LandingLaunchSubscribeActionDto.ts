@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,25 +22,25 @@ import {
 } from './LandingContactCaptureDto';
 
 /**
- * LandingLaunchSubscribeActionDto.
+ * Поле LandingLaunchSubscribeActionDto.
  * @export
  * @interface LandingLaunchSubscribeActionDto
  */
 export interface LandingLaunchSubscribeActionDto {
     /**
-     * ID
+     * ID действия
      * @type {string}
      * @memberof LandingLaunchSubscribeActionDto
      */
     id: string;
     /**
-     *
+     * Подписать контакта в сегмент
      * @type {string}
      * @memberof LandingLaunchSubscribeActionDto
      */
     type: LandingLaunchSubscribeActionDtoTypeEnum;
     /**
-     *
+     * Настройки сбора контактов для действия подписки
      * @type {LandingContactCaptureDto}
      * @memberof LandingLaunchSubscribeActionDto
      */

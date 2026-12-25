@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,61 +10,61 @@
  * Do not edit the class manually.
  */
 /**
- * TelegramChannelDataDto.
+ * Поле TelegramChannelDataDto.
  * @export
  * @interface TelegramChannelDataDto
  */
 export interface TelegramChannelDataDto {
     /**
-     * ID Telegram
+     * ID Telegram бота
      * @type {string}
      * @memberof TelegramChannelDataDto
      */
     botId?: string;
     /**
-     * Username Telegram
+     * Username Telegram бота
      * @type {string}
      * @memberof TelegramChannelDataDto
      */
     botUsername?: string;
     /**
-     * Telegram
+     * Имя Telegram бота
      * @type {string}
      * @memberof TelegramChannelDataDto
      */
     botName?: string;
     /**
-     * URL Telegram
+     * URL аватара Telegram бота
      * @type {string}
      * @memberof TelegramChannelDataDto
      */
     botAvatarUrl?: string;
     /**
-     *
+     * Включен ли вебхук
      * @type {boolean}
      * @memberof TelegramChannelDataDto
      */
     webhookEnabled?: boolean;
     /**
-     *
+     * Статус вебхука
      * @type {string}
      * @memberof TelegramChannelDataDto
      */
     webhookStatus?: TelegramChannelDataDtoWebhookStatusEnum;
     /**
-     * ( )
+     * Ошибка вебхука (если есть)
      * @type {string}
      * @memberof TelegramChannelDataDto
      */
     webhookError?: string;
     /**
-     * ( )
+     * Предупреждение вебхука (если есть)
      * @type {string}
      * @memberof TelegramChannelDataDto
      */
     webhookWarning?: string;
     /**
-     *
+     * Время последней фактической проверки вебхука на стороне платформы
      * @type {string}
      * @memberof TelegramChannelDataDto
      */

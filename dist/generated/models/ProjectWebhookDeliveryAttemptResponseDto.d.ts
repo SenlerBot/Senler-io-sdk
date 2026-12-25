@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,85 +10,85 @@
  * Do not edit the class manually.
  */
 /**
- * ProjectWebhookDeliveryAttemptResponseDto.
+ * Поле ProjectWebhookDeliveryAttemptResponseDto.
  * @export
  * @interface ProjectWebhookDeliveryAttemptResponseDto
  */
 export interface ProjectWebhookDeliveryAttemptResponseDto {
     /**
-     * id.
+     * Поле id.
      * @type {string}
      * @memberof ProjectWebhookDeliveryAttemptResponseDto
      */
     id: string;
     /**
-     * task id.
+     * Поле task id.
      * @type {string}
      * @memberof ProjectWebhookDeliveryAttemptResponseDto
      */
     taskId: string;
     /**
-     * event id.
+     * Поле event id.
      * @type {string}
      * @memberof ProjectWebhookDeliveryAttemptResponseDto
      */
     eventId: string;
     /**
-     * ID
+     * ID исходящего уведомления
      * @type {string}
      * @memberof ProjectWebhookDeliveryAttemptResponseDto
      */
     webhookId: string;
     /**
-     * : instant, wait_result, background.
+     * Допустимые значения: instant, wait_result, background.
      * @type {string}
      * @memberof ProjectWebhookDeliveryAttemptResponseDto
      */
     executionMode: ProjectWebhookDeliveryAttemptResponseDtoExecutionModeEnum;
     /**
-     * : sent, failed, manual_retry.
+     * Допустимые значения: sent, failed, manual_retry.
      * @type {string}
      * @memberof ProjectWebhookDeliveryAttemptResponseDto
      */
     status: ProjectWebhookDeliveryAttemptResponseDtoStatusEnum;
     /**
-     * status code.
+     * Поле status code.
      * @type {number}
      * @memberof ProjectWebhookDeliveryAttemptResponseDto
      */
     statusCode: number | null;
     /**
-     * retryable.
+     * Поле retryable.
      * @type {boolean}
      * @memberof ProjectWebhookDeliveryAttemptResponseDto
      */
     retryable: boolean;
     /**
-     * error message.
+     * Поле error message.
      * @type {string}
      * @memberof ProjectWebhookDeliveryAttemptResponseDto
      */
     errorMessage: string | null;
     /**
-     * response body.
+     * Поле response body.
      * @type {string}
      * @memberof ProjectWebhookDeliveryAttemptResponseDto
      */
     responseBody: string | null;
     /**
-     * duration ms.
+     * Поле duration ms.
      * @type {number}
      * @memberof ProjectWebhookDeliveryAttemptResponseDto
      */
     durationMs: number;
     /**
-     * created at.
+     * Поле created at.
      * @type {Date}
      * @memberof ProjectWebhookDeliveryAttemptResponseDto
      */
     createdAt: Date;
     /**
-     * ID ,
+     * ID проекта, которому принадлежит доставка
      * @type {string}
      * @memberof ProjectWebhookDeliveryAttemptResponseDto
      */

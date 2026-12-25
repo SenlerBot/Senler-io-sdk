@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,49 +11,49 @@
  */
 import type { DialogTestingOptionsDto } from './DialogTestingOptionsDto';
 /**
- * GenerateDiagnosticsDto.
+ * Поле GenerateDiagnosticsDto.
  * @export
  * @interface GenerateDiagnosticsDto
  */
 export interface GenerateDiagnosticsDto {
     /**
-     * ID .
+     * ID проекта.
      * @type {string}
      * @memberof GenerateDiagnosticsDto
      */
     projectId: string;
     /**
-     * ID .
+     * ID снимка диагностики.
      * @type {string}
      * @memberof GenerateDiagnosticsDto
      */
     snapshotId: string;
     /**
-     * . dialog_tests.
+     * Из редактора можно запустить только тестовые разговоры. Требует dialog_tests.
      * @type {string}
      * @memberof GenerateDiagnosticsDto
      */
     checkMode?: GenerateDiagnosticsDtoCheckModeEnum;
     /**
-     * . .
+     * Дополнительно проверить выбранные элементы в новых тестовых диалогах. По умолчанию выключено.
      * @type {DialogTestingOptionsDto}
      * @memberof GenerateDiagnosticsDto
      */
     dialogTests?: DialogTestingOptionsDto;
     /**
-     * (1 = 10000 ). .
+     * Предел суммарных расходов на всю проверку в минимальных единицах кредита (1 кредит = 10000 единиц). Уже потраченная сумма учитывается при продолжении.
      * @type {number}
      * @memberof GenerateDiagnosticsDto
      */
     maxCredits: number;
     /**
-     * ID . ID. ID snapshot_id model_id.
+     * ID команды запуска для защиты от повторного создания проверки. При повторе запроса используйте тот же ID. Для явного продолжения остановленной проверки передайте новый ID с тем же snapshot_id и model_id.
      * @type {string}
      * @memberof GenerateDiagnosticsDto
      */
     operationId: string;
     /**
-     * .
+     * Настроенная в проекте модель для анализа.
      * @type {string}
      * @memberof GenerateDiagnosticsDto
      */

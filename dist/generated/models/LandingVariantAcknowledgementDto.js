@@ -3,7 +3,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -18,7 +18,7 @@ exports.LandingVariantAcknowledgementDtoFromJSON = LandingVariantAcknowledgement
 exports.LandingVariantAcknowledgementDtoFromJSONTyped = LandingVariantAcknowledgementDtoFromJSONTyped;
 exports.LandingVariantAcknowledgementDtoToJSON = LandingVariantAcknowledgementDtoToJSON;
 exports.LandingVariantAcknowledgementDtoToJSONTyped = LandingVariantAcknowledgementDtoToJSONTyped;
-const LandingBlockVariantDtoBlock_1 = require("./LandingBlockVariantDtoBlock");
+const LandingVariantAcknowledgementDtoBlock_1 = require("./LandingVariantAcknowledgementDtoBlock");
 /**
  * Check if a given object implements the LandingVariantAcknowledgementDto interface.
  */
@@ -37,7 +37,7 @@ function LandingVariantAcknowledgementDtoFromJSONTyped(json, ignoreDiscriminator
         return json;
     }
     return {
-        'block': (0, LandingBlockVariantDtoBlock_1.LandingBlockVariantDtoBlockFromJSON)(json['block']),
+        'block': (0, LandingVariantAcknowledgementDtoBlock_1.LandingVariantAcknowledgementDtoBlockFromJSON)(json['block']),
         'blockVariantId': json['block_variant_id'],
     };
 }
@@ -49,7 +49,7 @@ function LandingVariantAcknowledgementDtoToJSONTyped(value, ignoreDiscriminator 
         return value;
     }
     return {
-        'block': (0, LandingBlockVariantDtoBlock_1.LandingBlockVariantDtoBlockToJSON)(value['block']),
+        'block': (0, LandingVariantAcknowledgementDtoBlock_1.LandingVariantAcknowledgementDtoBlockToJSON)(value['block']),
         'block_variant_id': value['blockVariantId'],
     };
 }

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,25 +14,25 @@
 
 import { mapValues } from '../runtime';
 /**
- * CountryResponseDto.
+ * Поле CountryResponseDto.
  * @export
  * @interface CountryResponseDto
  */
 export interface CountryResponseDto {
     /**
-     * ISO 3166-1 alpha-2
+     * ISO 3166-1 alpha-2 код
      * @type {string}
      * @memberof CountryResponseDto
      */
     code: string;
     /**
-     *
+     * Название на русском
      * @type {string}
      * @memberof CountryResponseDto
      */
     nameRu: string;
     /**
-     *
+     * Название на английском
      * @type {string}
      * @memberof CountryResponseDto
      */

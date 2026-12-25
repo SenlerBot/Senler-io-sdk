@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,37 +22,37 @@ import {
 } from './WidgetInteractiveActionDto';
 
 /**
- * WidgetInteractiveMessageDto.
+ * Поле WidgetInteractiveMessageDto.
  * @export
  * @interface WidgetInteractiveMessageDto
  */
 export interface WidgetInteractiveMessageDto {
     /**
-     * html.
+     * Поле html.
      * @type {string}
      * @memberof WidgetInteractiveMessageDto
      */
     html: string;
     /**
-     * chat data.
+     * Поле chat data.
      * @type {string}
      * @memberof WidgetInteractiveMessageDto
      */
     chatData: string;
     /**
-     * width.
+     * Поле width.
      * @type {number}
      * @memberof WidgetInteractiveMessageDto
      */
     width?: number;
     /**
-     * height.
+     * Поле height.
      * @type {number}
      * @memberof WidgetInteractiveMessageDto
      */
     height?: number;
     /**
-     * .
+     * Действия интерактивного сообщения.
      * @type {Array<WidgetInteractiveActionDto>}
      * @memberof WidgetInteractiveMessageDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,31 +14,31 @@
 
 import { mapValues } from '../runtime';
 /**
- * KnowledgeTableSheetSubscriptionTokensDto.
+ * Поле KnowledgeTableSheetSubscriptionTokensDto.
  * @export
  * @interface KnowledgeTableSheetSubscriptionTokensDto
  */
 export interface KnowledgeTableSheetSubscriptionTokensDto {
     /**
-     * JWT- Centrifugo
+     * JWT-токен подписки Centrifugo на канал операций
      * @type {string}
      * @memberof KnowledgeTableSheetSubscriptionTokensDto
      */
     ops: string;
     /**
-     * JWT- Centrifugo
+     * JWT-токен подписки Centrifugo на канал присутствия
      * @type {string}
      * @memberof KnowledgeTableSheetSubscriptionTokensDto
      */
     presence: string;
     /**
-     * JWT- Centrifugo
+     * JWT-токен подписки Centrifugo на канал курсоров
      * @type {string}
      * @memberof KnowledgeTableSheetSubscriptionTokensDto
      */
     cursors: string;
     /**
-     * JWT- Centrifugo
+     * JWT-токен подписки Centrifugo на канал пользовательских событий
      * @type {string}
      * @memberof KnowledgeTableSheetSubscriptionTokensDto
      */

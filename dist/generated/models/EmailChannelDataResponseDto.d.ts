@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,25 +11,25 @@
  */
 import type { ChannelResponseDto } from './ChannelResponseDto';
 /**
- * EmailChannelDataResponseDto.
+ * Поле EmailChannelDataResponseDto.
  * @export
  * @interface EmailChannelDataResponseDto
  */
 export interface EmailChannelDataResponseDto {
     /**
-     * email-.
+     * Созданный или обновлённый email-канал.
      * @type {ChannelResponseDto}
      * @memberof EmailChannelDataResponseDto
      */
     channel: ChannelResponseDto;
     /**
-     * IMAP
+     * Статус IMAP подключения
      * @type {string}
      * @memberof EmailChannelDataResponseDto
      */
     imapStatus: EmailChannelDataResponseDtoImapStatusEnum;
     /**
-     * SMTP
+     * Статус SMTP подключения
      * @type {string}
      * @memberof EmailChannelDataResponseDto
      */

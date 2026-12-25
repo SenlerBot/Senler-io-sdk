@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -28,33 +28,33 @@ export interface GetProvidersRequest {
  */
 export declare class ChannelsEmailApi extends runtime.BaseAPI {
     /**
-     * email- . IMAP SMTP .
-     * Email
+     * Подключает email-ящик к проекту. Проверяет IMAP и SMTP подключения.
+     * Создать Email канал
      */
     channelsEmailCreateRaw(requestParameters: ChannelsEmailCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<EmailChannelResponseDto>>;
     /**
-     * email- . IMAP SMTP .
-     * Email
+     * Подключает email-ящик к проекту. Проверяет IMAP и SMTP подключения.
+     * Создать Email канал
      */
     channelsEmailCreate(requestParameters: ChannelsEmailCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<EmailChannelResponseDto>;
     /**
-     * , , IMAP/SMTP Email . .
-     * Email
+     * Обновляет название, пароль, IMAP/SMTP настройки Email канала. Перепроверяет подключение только при изменении настроек соединения.
+     * Обновить настройки Email канала
      */
     channelsEmailUpdateRaw(requestParameters: ChannelsEmailUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<EmailChannelResponseDto>>;
     /**
-     * , , IMAP/SMTP Email . .
-     * Email
+     * Обновляет название, пароль, IMAP/SMTP настройки Email канала. Перепроверяет подключение только при изменении настроек соединения.
+     * Обновить настройки Email канала
      */
     channelsEmailUpdate(requestParameters: ChannelsEmailUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<EmailChannelResponseDto>;
     /**
-     * email- IMAP/SMTP
-     * email-
+     * Возвращает список поддерживаемых email-провайдеров с преднастроенными IMAP/SMTP параметрами
+     * Список пресетов email-провайдеров
      */
     getProvidersRaw(requestParameters: GetProvidersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<EmailProviderListResponseDto>>;
     /**
-     * email- IMAP/SMTP
-     * email-
+     * Возвращает список поддерживаемых email-провайдеров с преднастроенными IMAP/SMTP параметрами
+     * Список пресетов email-провайдеров
      */
     getProviders(requestParameters?: GetProvidersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<EmailProviderListResponseDto>;
 }

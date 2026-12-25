@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,43 +29,43 @@ import {
 } from './FunnelAnalyticsBindingDto';
 
 /**
- * ConfigureFunnelAppElementDto.
+ * Поле ConfigureFunnelAppElementDto.
  * @export
  * @interface ConfigureFunnelAppElementDto
  */
 export interface ConfigureFunnelAppElementDto {
     /**
-     * . identity_binding.
+     * Сопоставление по сохранённым идентификаторам аналитики. Используется вместо identity_binding.
      * @type {FunnelAnalyticsBindingDto}
      * @memberof ConfigureFunnelAppElementDto
      */
     analyticsBinding?: FunnelAnalyticsBindingDto | null;
     /**
-     * , metrika:counter:42. .
+     * Стабильный ключ набора данных от плагина, например metrika:counter:42. Смена ключа требует замены подключения.
      * @type {string}
      * @memberof ConfigureFunnelAppElementDto
      */
     dataSourceKey: string;
     /**
-     * , . .
+     * Конфигурация, возвращённая встроенной формой. Без токенов и секретов.
      * @type {object}
      * @memberof ConfigureFunnelAppElementDto
      */
     _configuration: object;
     /**
-     * ,
+     * Правило сопоставления, без копий значений переменных
      * @type {FunnelIdentityBindingDto}
      * @memberof ConfigureFunnelAppElementDto
      */
     identityBinding: FunnelIdentityBindingDto | null;
     /**
-     *
+     * Текущая ревизия подключения
      * @type {number}
      * @memberof ConfigureFunnelAppElementDto
      */
     revision: number;
     /**
-     * ID. ID , .
+     * Подтверждение атомарной замены при смене ключа данных или области внешних ID. Создаётся новый ID подключения, прежнее мягко удаляется.
      * @type {boolean}
      * @memberof ConfigureFunnelAppElementDto
      */

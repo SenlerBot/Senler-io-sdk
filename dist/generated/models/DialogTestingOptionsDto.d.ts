@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,37 +10,37 @@
  * Do not edit the class manually.
  */
 /**
- * DialogTestingOptionsDto.
+ * Поле DialogTestingOptionsDto.
  * @export
  * @interface DialogTestingOptionsDto
  */
 export interface DialogTestingOptionsDto {
     /**
-     * .
+     * Вариант настроек при запуске из тестового диалога конкретного агента.
      * @type {string}
      * @memberof DialogTestingOptionsDto
      */
     agentVariantId?: string;
     /**
-     * .
+     * Стартовый шаг при запуске из тестового диалога конкретной автоматизации.
      * @type {string}
      * @memberof DialogTestingOptionsDto
      */
     triggerNodeId?: string;
     /**
-     * .
+     * Количество новых тестовых диалогов для каждого выбранного элемента.
      * @type {number}
      * @memberof DialogTestingOptionsDto
      */
     variants: number;
     /**
-     * : .
+     * Максимум действий клиента в одном варианте: сообщений или нажатий кнопок.
      * @type {number}
      * @memberof DialogTestingOptionsDto
      */
     maxClientMessages: number;
     /**
-     * .
+     * На что обратить внимание при тестировании.
      * @type {string}
      * @memberof DialogTestingOptionsDto
      */

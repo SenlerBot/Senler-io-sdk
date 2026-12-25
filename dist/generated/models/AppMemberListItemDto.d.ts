@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,55 +12,55 @@
 import type { AppRole } from './AppRole';
 import type { AppMemberUserDto } from './AppMemberUserDto';
 /**
- * AppMemberListItemDto.
+ * Поле AppMemberListItemDto.
  * @export
  * @interface AppMemberListItemDto
  */
 export interface AppMemberListItemDto {
     /**
-     * ID
+     * ID участника приложения
      * @type {string}
      * @memberof AppMemberListItemDto
      */
     id: string;
     /**
-     * ID
+     * ID приложения
      * @type {string}
      * @memberof AppMemberListItemDto
      */
     appId: string;
     /**
-     * ID
+     * ID пользователя
      * @type {string}
      * @memberof AppMemberListItemDto
      */
     userId: string;
     /**
-     *
+     * Роль участника приложения
      * @type {AppRole}
      * @memberof AppMemberListItemDto
      */
     role: AppRole;
     /**
-     *
+     * Активен ли участник приложения
      * @type {boolean}
      * @memberof AppMemberListItemDto
      */
     isActive: boolean;
     /**
-     *
+     * Дата добавления участника
      * @type {string}
      * @memberof AppMemberListItemDto
      */
     createdAt: string;
     /**
-     * ID ,
+     * ID пользователя, который пригласил участника приложения
      * @type {string}
      * @memberof AppMemberListItemDto
      */
     invitedBy?: string | null;
     /**
-     *
+     * Пользователь участника приложения
      * @type {AppMemberUserDto}
      * @memberof AppMemberListItemDto
      */

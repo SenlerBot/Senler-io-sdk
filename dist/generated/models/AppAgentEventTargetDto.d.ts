@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,19 +10,19 @@
  * Do not edit the class manually.
  */
 /**
- * AppAgentEventTargetDto.
+ * Поле AppAgentEventTargetDto.
  * @export
  * @interface AppAgentEventTargetDto
  */
 export interface AppAgentEventTargetDto {
     /**
-     * ID ,
+     * ID диалога, в котором должен продолжить работу агент
      * @type {string}
      * @memberof AppAgentEventTargetDto
      */
     dialogId: string;
     /**
-     * ID ,
+     * ID агента, который должен обработать событие
      * @type {string}
      * @memberof AppAgentEventTargetDto
      */

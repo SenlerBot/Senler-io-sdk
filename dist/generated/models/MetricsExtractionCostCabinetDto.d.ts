@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,31 +10,31 @@
  * Do not edit the class manually.
  */
 /**
- * MetricsExtractionCostCabinetDto.
+ * Поле MetricsExtractionCostCabinetDto.
  * @export
  * @interface MetricsExtractionCostCabinetDto
  */
 export interface MetricsExtractionCostCabinetDto {
     /**
-     *
+     * Модель
      * @type {string}
      * @memberof MetricsExtractionCostCabinetDto
      */
     model?: string;
     /**
-     * Prompt
+     * Prompt токены
      * @type {number}
      * @memberof MetricsExtractionCostCabinetDto
      */
     promptTokens?: number;
     /**
-     * Completion
+     * Completion токены
      * @type {number}
      * @memberof MetricsExtractionCostCabinetDto
      */
     completionTokens?: number;
     /**
-     *
+     * Всего токенов
      * @type {number}
      * @memberof MetricsExtractionCostCabinetDto
      */

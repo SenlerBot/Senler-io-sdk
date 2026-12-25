@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,31 +10,31 @@
  * Do not edit the class manually.
  */
 /**
- * PaginationDto.
+ * Поле PaginationDto.
  * @export
  * @interface PaginationDto
  */
 export interface PaginationDto {
     /**
-     *
+     * Текущая страница
      * @type {number}
      * @memberof PaginationDto
      */
     page: number;
     /**
-     *
+     * Записей на странице
      * @type {number}
      * @memberof PaginationDto
      */
     limit: number;
     /**
-     *
+     * Всего записей
      * @type {number}
      * @memberof PaginationDto
      */
     total: number;
     /**
-     *
+     * Всего страниц
      * @type {number}
      * @memberof PaginationDto
      */

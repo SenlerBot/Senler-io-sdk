@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,49 +14,49 @@
 
 import { mapValues } from '../runtime';
 /**
- * CreateOAuthLoginContinuationRequestDto.
+ * Поле CreateOAuthLoginContinuationRequestDto.
  * @export
  * @interface CreateOAuthLoginContinuationRequestDto
  */
 export interface CreateOAuthLoginContinuationRequestDto {
     /**
-     * client_id OAuth-
+     * client_id OAuth-приложения
      * @type {string}
      * @memberof CreateOAuthLoginContinuationRequestDto
      */
     clientId: string;
     /**
-     * OAuth-. authorization code flow.
+     * Тип OAuth-ответа. Поддерживается только authorization code flow.
      * @type {string}
      * @memberof CreateOAuthLoginContinuationRequestDto
      */
     responseType: CreateOAuthLoginContinuationRequestDtoResponseTypeEnum;
     /**
-     * URL , OAuth-
+     * URL возврата, зарегистрированный для OAuth-приложения
      * @type {string}
      * @memberof CreateOAuthLoginContinuationRequestDto
      */
     redirectUri: string;
     /**
-     *
+     * Права доступа через пробел
      * @type {string}
      * @memberof CreateOAuthLoginContinuationRequestDto
      */
     scope?: string;
     /**
-     * state,
+     * Значение state, которое будет возвращено без изменений
      * @type {string}
      * @memberof CreateOAuthLoginContinuationRequestDto
      */
     state?: string;
     /**
-     * ID
+     * ID заранее выбранного проекта
      * @type {string}
      * @memberof CreateOAuthLoginContinuationRequestDto
      */
     projectId?: string;
     /**
-     * OAuth-. , project.
+     * Объект OAuth-доступа. Если не передан, используется project.
      * @type {string}
      * @memberof CreateOAuthLoginContinuationRequestDto
      */

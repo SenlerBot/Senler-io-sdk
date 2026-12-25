@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * EventAttachmentLinkDto.
+ * Поле EventAttachmentLinkDto.
  * @export
  * @interface EventAttachmentLinkDto
  */
 export interface EventAttachmentLinkDto {
     /**
-     * URL ,
+     * URL страницы, которой поделился пользователь
      * @type {string}
      * @memberof EventAttachmentLinkDto
      */
     url: string;
     /**
-     *
+     * Заголовок предпросмотра ссылки
      * @type {string}
      * @memberof EventAttachmentLinkDto
      */
     title?: string;
     /**
-     *
+     * Описание предпросмотра ссылки
      * @type {string}
      * @memberof EventAttachmentLinkDto
      */

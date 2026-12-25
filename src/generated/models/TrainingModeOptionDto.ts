@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,25 +22,25 @@ import {
 } from './TrainingMode';
 
 /**
- * TrainingModeOptionDto.
+ * Поле TrainingModeOptionDto.
  * @export
  * @interface TrainingModeOptionDto
  */
 export interface TrainingModeOptionDto {
     /**
-     *
+     * Режим обучения
      * @type {TrainingMode}
      * @memberof TrainingModeOptionDto
      */
     mode: TrainingMode;
     /**
-     *
+     * Максимум страниц сайта на один источник
      * @type {number}
      * @memberof TrainingModeOptionDto
      */
     maxWebsitePages: number;
     /**
-     *
+     * Количество создаваемых вариантов агента
      * @type {number}
      * @memberof TrainingModeOptionDto
      */

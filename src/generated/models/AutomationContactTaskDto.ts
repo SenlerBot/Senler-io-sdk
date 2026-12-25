@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,55 +14,55 @@
 
 import { mapValues } from '../runtime';
 /**
- * AutomationContactTaskDto.
+ * Поле AutomationContactTaskDto.
  * @export
  * @interface AutomationContactTaskDto
  */
 export interface AutomationContactTaskDto {
     /**
-     * ID
+     * ID задачи шага
      * @type {string}
      * @memberof AutomationContactTaskDto
      */
     taskId: string;
     /**
-     * ID
+     * ID запуска автоматизации
      * @type {string}
      * @memberof AutomationContactTaskDto
      */
     runId: string;
     /**
-     * UUID
+     * UUID шага автоматизации
      * @type {string}
      * @memberof AutomationContactTaskDto
      */
     nodeId: string;
     /**
-     *
+     * Статус шага
      * @type {string}
      * @memberof AutomationContactTaskDto
      */
     status: AutomationContactTaskDtoStatusEnum;
     /**
-     * ID
+     * ID диалога
      * @type {string}
      * @memberof AutomationContactTaskDto
      */
     dialogId: string | null;
     /**
-     * UUID
+     * UUID канала
      * @type {string}
      * @memberof AutomationContactTaskDto
      */
     channelId: string | null;
     /**
-     *
+     * Дата создания задачи
      * @type {Date}
      * @memberof AutomationContactTaskDto
      */
     createdAt: Date;
     /**
-     *
+     * Дата последнего изменения задачи
      * @type {Date}
      * @memberof AutomationContactTaskDto
      */

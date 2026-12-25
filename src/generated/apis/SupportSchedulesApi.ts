@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -109,8 +110,8 @@ export interface UpdateSupportScheduleShiftsRequest {
 export class SupportSchedulesApi extends runtime.BaseAPI {
 
     /**
-     * assignmentId. .
-     *
+     * Удаляет одно назначение из графика техподдержки по assignmentId. Шаблон смены и другие назначения сохраняются.
+     * Снять оператора со смены в графике
      */
     async deleteSupportScheduleAssignmentsRaw(requestParameters: DeleteSupportScheduleAssignmentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SuccessResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -135,24 +136,7 @@ export class SupportSchedulesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_access"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_access"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_access"]],["oauth2-user",["can_manage_access"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/access/{projectId}/support-schedule/assignments/{assignmentId}`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))).replace(`{${"assignmentId"}}`, encodeURIComponent(String(requestParameters['assignmentId']))),
             method: 'DELETE',
@@ -164,8 +148,8 @@ export class SupportSchedulesApi extends runtime.BaseAPI {
     }
 
     /**
-     * assignmentId. .
-     *
+     * Удаляет одно назначение из графика техподдержки по assignmentId. Шаблон смены и другие назначения сохраняются.
+     * Снять оператора со смены в графике
      */
     async deleteSupportScheduleAssignments(requestParameters: DeleteSupportScheduleAssignmentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuccessResponseDto> {
         const response = await this.deleteSupportScheduleAssignmentsRaw(requestParameters, initOverrides);
@@ -173,8 +157,8 @@ export class SupportSchedulesApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Отключает шаблон для новых назначений. Старые назначения сохраняют ссылку на него для отображения истории.
+     * Удалить шаблон смены техподдержки
      */
     async deleteSupportScheduleShiftsRaw(requestParameters: DeleteSupportScheduleShiftsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SuccessResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -199,24 +183,7 @@ export class SupportSchedulesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_access"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_access"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_access"]],["oauth2-user",["can_manage_access"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/access/{projectId}/support-schedule/shifts/{shiftId}`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))).replace(`{${"shiftId"}}`, encodeURIComponent(String(requestParameters['shiftId']))),
             method: 'DELETE',
@@ -228,8 +195,8 @@ export class SupportSchedulesApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Отключает шаблон для новых назначений. Старые назначения сохраняют ссылку на него для отображения истории.
+     * Удалить шаблон смены техподдержки
      */
     async deleteSupportScheduleShifts(requestParameters: DeleteSupportScheduleShiftsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuccessResponseDto> {
         const response = await this.deleteSupportScheduleShiftsRaw(requestParameters, initOverrides);
@@ -237,8 +204,8 @@ export class SupportSchedulesApi extends runtime.BaseAPI {
     }
 
     /**
-     * UTC, .
-     *
+     * Возвращает расписание смен операторов и их назначения за выбранный период в UTC, настройки графика и список операторов.
+     * Получить график работы операторов техподдержки
      */
     async getSupportScheduleRaw(requestParameters: GetSupportScheduleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SupportScheduleResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -264,24 +231,7 @@ export class SupportSchedulesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/access/{projectId}/support-schedule`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'GET',
@@ -293,8 +243,8 @@ export class SupportSchedulesApi extends runtime.BaseAPI {
     }
 
     /**
-     * UTC, .
-     *
+     * Возвращает расписание смен операторов и их назначения за выбранный период в UTC, настройки графика и список операторов.
+     * Получить график работы операторов техподдержки
      */
     async getSupportSchedule(requestParameters: GetSupportScheduleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SupportScheduleResponseDto> {
         const response = await this.getSupportScheduleRaw(requestParameters, initOverrides);
@@ -302,8 +252,8 @@ export class SupportSchedulesApi extends runtime.BaseAPI {
     }
 
     /**
-     * . project_member_id, starts_at ends_at . shift_id. , is_day_off is_vacation.
-     *
+     * Создаёт назначение в графике техподдержки. Передайте project_member_id, starts_at и ends_at с часовым поясом. Шаблон смены можно указать в shift_id. Чтобы поставить оператору выходной или отпуск, используйте is_day_off или is_vacation.
+     * Назначить оператора на смену
      */
     async supportScheduleAssignmentsRaw(requestParameters: SupportScheduleAssignmentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SupportScheduleAssignmentDto>> {
         if (requestParameters['projectId'] == null) {
@@ -330,24 +280,7 @@ export class SupportSchedulesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_access"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_access"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_access"]],["oauth2-user",["can_manage_access"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/access/{projectId}/support-schedule/assignments`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'POST',
@@ -360,8 +293,8 @@ export class SupportSchedulesApi extends runtime.BaseAPI {
     }
 
     /**
-     * . project_member_id, starts_at ends_at . shift_id. , is_day_off is_vacation.
-     *
+     * Создаёт назначение в графике техподдержки. Передайте project_member_id, starts_at и ends_at с часовым поясом. Шаблон смены можно указать в shift_id. Чтобы поставить оператору выходной или отпуск, используйте is_day_off или is_vacation.
+     * Назначить оператора на смену
      */
     async supportScheduleAssignments(requestParameters: SupportScheduleAssignmentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SupportScheduleAssignmentDto> {
         const response = await this.supportScheduleAssignmentsRaw(requestParameters, initOverrides);
@@ -369,8 +302,8 @@ export class SupportSchedulesApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , .
-     *
+     * Задаёт название и время смены. Чтобы поставить оператора на конкретную дату, создайте назначение в графике.
+     * Создать шаблон смены техподдержки
      */
     async supportScheduleShiftsRaw(requestParameters: SupportScheduleShiftsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SupportShiftDto>> {
         if (requestParameters['projectId'] == null) {
@@ -397,24 +330,7 @@ export class SupportSchedulesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_access"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_access"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_access"]],["oauth2-user",["can_manage_access"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/access/{projectId}/support-schedule/shifts`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'POST',
@@ -427,8 +343,8 @@ export class SupportSchedulesApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , .
-     *
+     * Задаёт название и время смены. Чтобы поставить оператора на конкретную дату, создайте назначение в графике.
+     * Создать шаблон смены техподдержки
      */
     async supportScheduleShifts(requestParameters: SupportScheduleShiftsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SupportShiftDto> {
         const response = await this.supportScheduleShiftsRaw(requestParameters, initOverrides);
@@ -436,8 +352,8 @@ export class SupportSchedulesApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , . . .
-     *
+     * Позволяет перенести смену, заменить оператора, изменить группы или заметку. Можно отметить назначенную смену как выходной. Проверяет пересечения с другими назначениями оператора.
+     * Изменить смену оператора в графике
      */
     async updateSupportScheduleAssignmentsRaw(requestParameters: UpdateSupportScheduleAssignmentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SupportScheduleAssignmentDto>> {
         if (requestParameters['projectId'] == null) {
@@ -471,24 +387,7 @@ export class SupportSchedulesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_access"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_access"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_access"]],["oauth2-user",["can_manage_access"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/access/{projectId}/support-schedule/assignments/{assignmentId}`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))).replace(`{${"assignmentId"}}`, encodeURIComponent(String(requestParameters['assignmentId']))),
             method: 'PATCH',
@@ -501,8 +400,8 @@ export class SupportSchedulesApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , . . .
-     *
+     * Позволяет перенести смену, заменить оператора, изменить группы или заметку. Можно отметить назначенную смену как выходной. Проверяет пересечения с другими назначениями оператора.
+     * Изменить смену оператора в графике
      */
     async updateSupportScheduleAssignments(requestParameters: UpdateSupportScheduleAssignmentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SupportScheduleAssignmentDto> {
         const response = await this.updateSupportScheduleAssignmentsRaw(requestParameters, initOverrides);
@@ -510,8 +409,8 @@ export class SupportSchedulesApi extends runtime.BaseAPI {
     }
 
     /**
-     * . enabled.
-     *
+     * Включает или выключает учёт графика техподдержки при расчёте времени ответа. Передайте enabled.
+     * Настроить расчёт времени ответа по графику техподдержки
      */
     async updateSupportScheduleSettingsRaw(requestParameters: UpdateSupportScheduleSettingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SupportScheduleSettingsDto>> {
         if (requestParameters['projectId'] == null) {
@@ -538,24 +437,7 @@ export class SupportSchedulesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_access"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_access"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_access"]],["oauth2-user",["can_manage_access"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/access/{projectId}/support-schedule/settings`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'PUT',
@@ -568,8 +450,8 @@ export class SupportSchedulesApi extends runtime.BaseAPI {
     }
 
     /**
-     * . enabled.
-     *
+     * Включает или выключает учёт графика техподдержки при расчёте времени ответа. Передайте enabled.
+     * Настроить расчёт времени ответа по графику техподдержки
      */
     async updateSupportScheduleSettings(requestParameters: UpdateSupportScheduleSettingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SupportScheduleSettingsDto> {
         const response = await this.updateSupportScheduleSettingsRaw(requestParameters, initOverrides);
@@ -577,8 +459,8 @@ export class SupportSchedulesApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Меняет название, рабочий интервал и оформление активной смены.
+     * Изменить шаблон смены техподдержки
      */
     async updateSupportScheduleShiftsRaw(requestParameters: UpdateSupportScheduleShiftsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SupportShiftDto>> {
         if (requestParameters['projectId'] == null) {
@@ -612,24 +494,7 @@ export class SupportSchedulesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_access"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_access"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_access"]],["oauth2-user",["can_manage_access"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/access/{projectId}/support-schedule/shifts/{shiftId}`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))).replace(`{${"shiftId"}}`, encodeURIComponent(String(requestParameters['shiftId']))),
             method: 'PATCH',
@@ -642,8 +507,8 @@ export class SupportSchedulesApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Меняет название, рабочий интервал и оформление активной смены.
+     * Изменить шаблон смены техподдержки
      */
     async updateSupportScheduleShifts(requestParameters: UpdateSupportScheduleShiftsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SupportShiftDto> {
         const response = await this.updateSupportScheduleShiftsRaw(requestParameters, initOverrides);

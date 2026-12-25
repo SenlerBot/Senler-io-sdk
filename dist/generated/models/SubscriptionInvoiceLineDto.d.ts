@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,115 +10,115 @@
  * Do not edit the class manually.
  */
 /**
- * SubscriptionInvoiceLineDto.
+ * Поле SubscriptionInvoiceLineDto.
  * @export
  * @interface SubscriptionInvoiceLineDto
  */
 export interface SubscriptionInvoiceLineDto {
     /**
-     * ID
+     * ID строки счёта
      * @type {string}
      * @memberof SubscriptionInvoiceLineDto
      */
     id: string;
     /**
-     *
+     * Тип строки
      * @type {string}
      * @memberof SubscriptionInvoiceLineDto
      */
     kind: SubscriptionInvoiceLineDtoKindEnum;
     /**
-     * ID
+     * ID оплачиваемого продукта
      * @type {string}
      * @memberof SubscriptionInvoiceLineDto
      */
     productId: string;
     /**
-     *
+     * Название на русском
      * @type {string}
      * @memberof SubscriptionInvoiceLineDto
      */
     nameRu: string;
     /**
-     *
+     * Название на английском
      * @type {string}
      * @memberof SubscriptionInvoiceLineDto
      */
     nameEn: string;
     /**
-     * , (/); : 1.25 = 125
+     * Сумма строки после зачёта, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof SubscriptionInvoiceLineDto
      */
     amount: number;
     /**
-     * , , (/); : 1.25 = 125
+     * Стоимость строки после промокода, до зачёта неиспользованного периода, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof SubscriptionInvoiceLineDto
      */
     grossAmount: number;
     /**
-     * . = gross_amount + promo_discount_amount., (/); : 1.25 = 125
+     * Одноразовая скидка по промокоду. Исходная цена = gross_amount + promo_discount_amount., целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof SubscriptionInvoiceLineDto
      */
     promoDiscountAmount?: number;
     /**
-     * , (/); : 1.25 = 125
+     * Зачтённая стоимость неиспользованного периода, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof SubscriptionInvoiceLineDto
      */
     creditAmount: number;
     /**
-     * , (/); : 1.25 = 125
+     * Часть строки для внешней оплаты, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof SubscriptionInvoiceLineDto
      */
     externalAmount: number;
     /**
-     * , (/); : 1.25 = 125
+     * Уже возвращённая сумма по строке, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof SubscriptionInvoiceLineDto
      */
     refundedAmount: number;
     /**
-     *
+     * Валюта
      * @type {string}
      * @memberof SubscriptionInvoiceLineDto
      */
     currency: SubscriptionInvoiceLineDtoCurrencyEnum;
     /**
-     *
+     * Период оплаты
      * @type {string}
      * @memberof SubscriptionInvoiceLineDto
      */
     period: SubscriptionInvoiceLineDtoPeriodEnum | null;
     /**
-     *
+     * Начало оплачиваемого интервала
      * @type {Date}
      * @memberof SubscriptionInvoiceLineDto
      */
     servicePeriodStart: Date | null;
     /**
-     *
+     * Конец оплачиваемого интервала
      * @type {Date}
      * @memberof SubscriptionInvoiceLineDto
      */
     servicePeriodEnd: Date | null;
     /**
-     *
+     * Прибавка к лимиту
      * @type {number}
      * @memberof SubscriptionInvoiceLineDto
      */
     valueIncrement: number | null;
     /**
-     *
+     * Статус строки
      * @type {string}
      * @memberof SubscriptionInvoiceLineDto
      */
     status: SubscriptionInvoiceLineDtoStatusEnum;
     /**
-     *
+     * Порядок строки в счёте
      * @type {number}
      * @memberof SubscriptionInvoiceLineDto
      */

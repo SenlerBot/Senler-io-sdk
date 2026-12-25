@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -53,53 +53,53 @@ export interface UpdateInstalledAppToolsInstancesPrivateDataRequest {
  */
 export declare class AgentInstalledAppToolsApi extends runtime.BaseAPI {
     /**
-     * . , .
-     *
+     * Удаляет у агента подключённый экземпляр инструмента приложения вместе с его настройками. Если у агента это был последний экземпляр инструмента, удаляет и само подключение.
+     * Отключить экземпляр инструмента приложения у агента
      */
     deleteInstalledAppToolsInstancesRaw(requestParameters: DeleteInstalledAppToolsInstancesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AgentInstalledAppToolsGroupDto>>>;
     /**
-     * . , .
-     *
+     * Удаляет у агента подключённый экземпляр инструмента приложения вместе с его настройками. Если у агента это был последний экземпляр инструмента, удаляет и само подключение.
+     * Отключить экземпляр инструмента приложения у агента
      */
     deleteInstalledAppToolsInstances(requestParameters: DeleteInstalledAppToolsInstancesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AgentInstalledAppToolsGroupDto>>;
     /**
-     * (private_data) , . has_private_data=false. , setup_required.
-     *
+     * Удаляет закрытые данные (private_data) выбранного экземпляра, например сохранённый ключ доступа. После очистки has_private_data=false. Если эти данные обязательны, статус экземпляра меняется на setup_required.
+     * Очистить закрытые данные экземпляра инструмента у агента
      */
     deleteInstalledAppToolsInstancesPrivateDataRaw(requestParameters: DeleteInstalledAppToolsInstancesPrivateDataRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AgentInstalledAppToolsGroupDto>>>;
     /**
-     * (private_data) , . has_private_data=false. , setup_required.
-     *
+     * Удаляет закрытые данные (private_data) выбранного экземпляра, например сохранённый ключ доступа. После очистки has_private_data=false. Если эти данные обязательны, статус экземпляра меняется на setup_required.
+     * Очистить закрытые данные экземпляра инструмента у агента
      */
     deleteInstalledAppToolsInstancesPrivateData(requestParameters: DeleteInstalledAppToolsInstancesPrivateDataRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AgentInstalledAppToolsGroupDto>>;
     /**
-     * . . , .
-     *
+     * Подключает к выбранному агенту инструмент из установленного приложения. Для настраиваемого инструмента можно задать экземпляру своё название и параметры. Возвращает обновлённый список инструментов агента, сгруппированный по приложениям.
+     * Подключить экземпляр инструмента приложения к агенту
      */
     installedAppToolsInstancesRaw(requestParameters: InstalledAppToolsInstancesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AgentInstalledAppToolsGroupDto>>>;
     /**
-     * . . , .
-     *
+     * Подключает к выбранному агенту инструмент из установленного приложения. Для настраиваемого инструмента можно задать экземпляру своё название и параметры. Возвращает обновлённый список инструментов агента, сгруппированный по приложениям.
+     * Подключить экземпляр инструмента приложения к агенту
      */
     installedAppToolsInstances(requestParameters: InstalledAppToolsInstancesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AgentInstalledAppToolsGroupDto>>;
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Изменить один экземпляр инструмента приложений
      */
     updateInstalledAppToolsInstancesRaw(requestParameters: UpdateInstalledAppToolsInstancesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AgentInstalledAppToolsGroupDto>>>;
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Изменить один экземпляр инструмента приложений
      */
     updateInstalledAppToolsInstances(requestParameters: UpdateInstalledAppToolsInstancesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AgentInstalledAppToolsGroupDto>>;
     /**
-     * private_data . has_private_data , .
-     *
+     * Сохраняет переданный объект private_data вместо всех прежних закрытых данных этого экземпляра инструмента. В ответе has_private_data показывает наличие данных, а их значения остаются скрытыми.
+     * Целиком заменить закрытые данные экземпляра инструмента у агента
      */
     updateInstalledAppToolsInstancesPrivateDataRaw(requestParameters: UpdateInstalledAppToolsInstancesPrivateDataRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AgentInstalledAppToolsGroupDto>>>;
     /**
-     * private_data . has_private_data , .
-     *
+     * Сохраняет переданный объект private_data вместо всех прежних закрытых данных этого экземпляра инструмента. В ответе has_private_data показывает наличие данных, а их значения остаются скрытыми.
+     * Целиком заменить закрытые данные экземпляра инструмента у агента
      */
     updateInstalledAppToolsInstancesPrivateData(requestParameters: UpdateInstalledAppToolsInstancesPrivateDataRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AgentInstalledAppToolsGroupDto>>;
 }

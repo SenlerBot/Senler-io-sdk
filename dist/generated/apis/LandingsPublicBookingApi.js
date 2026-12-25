@@ -3,7 +3,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -54,8 +54,8 @@ const index_1 = require("../models/index");
  */
 class LandingsPublicBookingApi extends runtime.BaseAPI {
     /**
-     * request_key . pending , , operations/result.
-     *
+     * Стабильный request_key обязателен при повторах. pending означает, что команда принята, но ответ нужно получить через operations/result.
+     * Записаться через опубликованный блок или кнопку
      */
     async bookingAppointmentsRaw(requestParameters, initOverrides) {
         if (requestParameters['landingPublicId'] == null) {
@@ -80,16 +80,16 @@ class LandingsPublicBookingApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.BookingOperationDtoFromJSON)(jsonValue));
     }
     /**
-     * request_key . pending , , operations/result.
-     *
+     * Стабильный request_key обязателен при повторах. pending означает, что команда принята, но ответ нужно получить через operations/result.
+     * Записаться через опубликованный блок или кнопку
      */
     async bookingAppointments(requestParameters, initOverrides) {
         const response = await this.bookingAppointmentsRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * 31 . .
-     *
+     * Период ограничен 31 днём и горизонтом записи. Доступность повторно проверяется при сохранении.
+     * Получить свободное время услуги или визита из нескольких услуг
      */
     async bookingAvailabilityRaw(requestParameters, initOverrides) {
         if (requestParameters['landingPublicId'] == null) {
@@ -114,16 +114,16 @@ class LandingsPublicBookingApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.BookingAvailabilityDtoFromJSON)(jsonValue));
     }
     /**
-     * 31 . .
-     *
+     * Период ограничен 31 днём и горизонтом записи. Доступность повторно проверяется при сохранении.
+     * Получить свободное время услуги или визита из нескольких услуг
      */
     async bookingAvailability(requestParameters, initOverrides) {
         const response = await this.bookingAvailabilityRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * 31 . .
-     *
+     * Возвращает локальные даты проекта за период до 31 дня. Учитывает все выбранные услуги и ограничения опубликованного блока или кнопки.
+     * Получить дни со свободным временем для визита
      */
     async bookingAvailabilityDaysRaw(requestParameters, initOverrides) {
         if (requestParameters['landingPublicId'] == null) {
@@ -148,16 +148,16 @@ class LandingsPublicBookingApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingBookingDaysDtoFromJSON)(jsonValue));
     }
     /**
-     * 31 . .
-     *
+     * Возвращает локальные даты проекта за период до 31 дня. Учитывает все выбранные услуги и ограничения опубликованного блока или кнопки.
+     * Получить дни со свободным временем для визита
      */
     async bookingAvailabilityDays(requestParameters, initOverrides) {
         const response = await this.bookingAvailabilityDaysRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * .
-     * -
+     * Токен показанной страницы ограничивает доступ опубликованной конфигурацией выбранного блока или действия.
+     * Получить разрешённый каталог онлайн-записи для показанного блока или кнопки
      */
     async bookingCatalogRaw(requestParameters, initOverrides) {
         if (requestParameters['landingPublicId'] == null) {
@@ -182,16 +182,16 @@ class LandingsPublicBookingApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingBookingCatalogDtoFromJSON)(jsonValue));
     }
     /**
-     * .
-     * -
+     * Токен показанной страницы ограничивает доступ опубликованной конфигурацией выбранного блока или действия.
+     * Получить разрешённый каталог онлайн-записи для показанного блока или кнопки
      */
     async bookingCatalog(requestParameters, initOverrides) {
         const response = await this.bookingCatalogRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * channel_public_id. , , launch_url .
-     *
+     * Проверяет принадлежность сохранённой записи посетителю и подключает уведомления через выбранный channel_public_id. Возвращает состояние подключения и, если требуется подтверждение в мессенджере, launch_url для перехода в канал.
+     * Подключить сообщения о сохранённой записи
      */
     async bookingNotificationsConnectRaw(requestParameters, initOverrides) {
         if (requestParameters['landingPublicId'] == null) {
@@ -216,16 +216,16 @@ class LandingsPublicBookingApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingBookingNotificationConnectionDtoFromJSON)(jsonValue));
     }
     /**
-     * channel_public_id. , , launch_url .
-     *
+     * Проверяет принадлежность сохранённой записи посетителю и подключает уведомления через выбранный channel_public_id. Возвращает состояние подключения и, если требуется подтверждение в мессенджере, launch_url для перехода в канал.
+     * Подключить сообщения о сохранённой записи
      */
     async bookingNotificationsConnect(requestParameters, initOverrides) {
         const response = await this.bookingNotificationsConnectRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * booking_token Telegram, VK MAX . request_key; channel_public_id.
-     *
+     * Проверяет контекст посетителя по booking_token и возвращает доступные каналы Telegram, VK и MAX вместе с состоянием подключения уведомлений. Для сохранённой записи передайте request_key; до сохранения укажите channel_public_id.
+     * Получить каналы для уведомлений о своей записи
      */
     async bookingNotificationsOptionsRaw(requestParameters, initOverrides) {
         if (requestParameters['landingPublicId'] == null) {
@@ -250,16 +250,16 @@ class LandingsPublicBookingApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingBookingNotificationOptionsDtoFromJSON)(jsonValue));
     }
     /**
-     * booking_token Telegram, VK MAX . request_key; channel_public_id.
-     *
+     * Проверяет контекст посетителя по booking_token и возвращает доступные каналы Telegram, VK и MAX вместе с состоянием подключения уведомлений. Для сохранённой записи передайте request_key; до сохранения укажите channel_public_id.
+     * Получить каналы для уведомлений о своей записи
      */
     async bookingNotificationsOptions(requestParameters, initOverrides) {
         const response = await this.bookingNotificationsOptionsRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * 404; request_key.
-     *
+     * До сохранения возвращает 404; повторный запрос использует тот же request_key.
+     * Получить результат своей команды после задержки или потери ответа
      */
     async bookingOperationsResultRaw(requestParameters, initOverrides) {
         if (requestParameters['landingPublicId'] == null) {
@@ -284,16 +284,16 @@ class LandingsPublicBookingApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingBookingOperationResultDtoFromJSON)(jsonValue));
     }
     /**
-     * 404; request_key.
-     *
+     * До сохранения возвращает 404; повторный запрос использует тот же request_key.
+     * Получить результат своей команды после задержки или потери ответа
      */
     async bookingOperationsResult(requestParameters, initOverrides) {
         const response = await this.bookingOperationsResultRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * . .
-     *
+     * Использует только услуги опубликованного блока и контакт подтверждённого посетителя. Возвращает цены без внутренних условий акций.
+     * Рассчитать стоимость выбранного визита
      */
     async bookingQuoteRaw(requestParameters, initOverrides) {
         if (requestParameters['landingPublicId'] == null) {
@@ -318,16 +318,16 @@ class LandingsPublicBookingApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingBookingQuoteDtoFromJSON)(jsonValue));
     }
     /**
-     * . .
-     *
+     * Использует только услуги опубликованного блока и контакт подтверждённого посетителя. Возвращает цены без внутренних условий акций.
+     * Рассчитать стоимость выбранного визита
      */
     async bookingQuote(requestParameters, initOverrides) {
         const response = await this.bookingQuoteRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * . .
-     *
+     * Проверяет принадлежность предыдущей записи посетителю. Сохраняет опубликованные ограничения и исходную операцию.
+     * Подготовить следующую запись с подтверждённым аккаунтом клиента
      */
     async bookingRestartRaw(requestParameters, initOverrides) {
         if (requestParameters['landingPublicId'] == null) {
@@ -352,16 +352,16 @@ class LandingsPublicBookingApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingBookingRestartDtoFromJSON)(jsonValue));
     }
     /**
-     * . .
-     *
+     * Проверяет принадлежность предыдущей записи посетителю. Сохраняет опубликованные ограничения и исходную операцию.
+     * Подготовить следующую запись с подтверждённым аккаунтом клиента
      */
     async bookingRestart(requestParameters, initOverrides) {
         const response = await this.bookingRestartRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * , , .
-     * 31
+     * Возвращает только занятия, разрешённые опубликованной конфигурацией, с количеством свободных мест.
+     * Получить доступные групповые занятия за период до 31 дня
      */
     async bookingSessionsRaw(requestParameters, initOverrides) {
         if (requestParameters['landingPublicId'] == null) {
@@ -386,8 +386,8 @@ class LandingsPublicBookingApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingBookingSessionsDtoFromJSON)(jsonValue));
     }
     /**
-     * , , .
-     * 31
+     * Возвращает только занятия, разрешённые опубликованной конфигурацией, с количеством свободных мест.
+     * Получить доступные групповые занятия за период до 31 дня
      */
     async bookingSessions(requestParameters, initOverrides) {
         const response = await this.bookingSessionsRaw(requestParameters, initOverrides);

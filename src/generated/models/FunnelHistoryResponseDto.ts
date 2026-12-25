@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,19 +22,19 @@ import {
 } from './FunnelHistoryItemDto';
 
 /**
- * FunnelHistoryResponseDto.
+ * Поле FunnelHistoryResponseDto.
  * @export
  * @interface FunnelHistoryResponseDto
  */
 export interface FunnelHistoryResponseDto {
     /**
-     * ,
+     * Входы в выбранный этап, от новых к старым
      * @type {Array<FunnelHistoryItemDto>}
      * @memberof FunnelHistoryResponseDto
      */
     items: Array<FunnelHistoryItemDto>;
     /**
-     * ; null,
+     * Курсор следующей страницы; null, если история закончилась
      * @type {string}
      * @memberof FunnelHistoryResponseDto
      */

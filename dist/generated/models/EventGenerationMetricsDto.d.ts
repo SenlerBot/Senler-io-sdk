@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,25 +11,25 @@
  */
 import type { EventMetricDto } from './EventMetricDto';
 /**
- * EventGenerationMetricsDto.
+ * Поле EventGenerationMetricsDto.
  * @export
  * @interface EventGenerationMetricsDto
  */
 export interface EventGenerationMetricsDto {
     /**
-     *
+     * Извлечённые метрики
      * @type {Array<EventMetricDto>}
      * @memberof EventGenerationMetricsDto
      */
     items?: Array<EventMetricDto>;
     /**
-     *
+     * Статус извлечения метрик
      * @type {string}
      * @memberof EventGenerationMetricsDto
      */
     status?: EventGenerationMetricsDtoStatusEnum;
     /**
-     * ID ,
+     * ID агента, выполнившего анализ метрик
      * @type {string}
      * @memberof EventGenerationMetricsDto
      */

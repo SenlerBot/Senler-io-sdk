@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -41,8 +41,8 @@ export interface GetWhatsappSignupRequest {
 export class ChannelsMetaApi extends runtime.BaseAPI {
 
     /**
-     * OAuth flow, .
-     * facebook
+     * Одноразовый OAuth flow, привязанный к действующей сессии администратора сервиса.
+     * Окно подключения facebook
      */
     async facebookCompleteRaw(requestParameters: FacebookCompleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<string>> {
         if (requestParameters['facebookCompleteDto'] == null) {
@@ -78,8 +78,8 @@ export class ChannelsMetaApi extends runtime.BaseAPI {
     }
 
     /**
-     * OAuth flow, .
-     * facebook
+     * Одноразовый OAuth flow, привязанный к действующей сессии администратора сервиса.
+     * Окно подключения facebook
      */
     async facebookComplete(requestParameters: FacebookCompleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<string> {
         const response = await this.facebookCompleteRaw(requestParameters, initOverrides);
@@ -87,8 +87,8 @@ export class ChannelsMetaApi extends runtime.BaseAPI {
     }
 
     /**
-     * OAuth flow, .
-     * whatsapp
+     * Одноразовый OAuth flow, привязанный к действующей сессии администратора сервиса.
+     * Окно подключения whatsapp
      */
     async getWhatsappSignupRaw(requestParameters: GetWhatsappSignupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<string>> {
         if (requestParameters['state'] == null) {
@@ -125,8 +125,8 @@ export class ChannelsMetaApi extends runtime.BaseAPI {
     }
 
     /**
-     * OAuth flow, .
-     * whatsapp
+     * Одноразовый OAuth flow, привязанный к действующей сессии администратора сервиса.
+     * Окно подключения whatsapp
      */
     async getWhatsappSignup(requestParameters: GetWhatsappSignupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<string> {
         const response = await this.getWhatsappSignupRaw(requestParameters, initOverrides);

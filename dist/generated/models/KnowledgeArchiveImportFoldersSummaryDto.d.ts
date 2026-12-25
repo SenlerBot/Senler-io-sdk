@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,31 +10,31 @@
  * Do not edit the class manually.
  */
 /**
- * KnowledgeArchiveImportFoldersSummaryDto.
+ * Поле KnowledgeArchiveImportFoldersSummaryDto.
  * @export
  * @interface KnowledgeArchiveImportFoldersSummaryDto
  */
 export interface KnowledgeArchiveImportFoldersSummaryDto {
     /**
-     *
+     * Всего папок в плане импорта
      * @type {number}
      * @memberof KnowledgeArchiveImportFoldersSummaryDto
      */
     total: number;
     /**
-     *
+     * Создано новых папок
      * @type {number}
      * @memberof KnowledgeArchiveImportFoldersSummaryDto
      */
     created: number;
     /**
-     *
+     * Переиспользовано существующих папок
      * @type {number}
      * @memberof KnowledgeArchiveImportFoldersSummaryDto
      */
     reused: number;
     /**
-     * duplicate_resolution=rename
+     * Переименовано папок при duplicate_resolution=rename
      * @type {number}
      * @memberof KnowledgeArchiveImportFoldersSummaryDto
      */

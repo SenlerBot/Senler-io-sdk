@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,31 +12,31 @@
 import type { LandingAvailablePublicSubscriptionCapabilityDtoChannelsInner } from './LandingAvailablePublicSubscriptionCapabilityDtoChannelsInner';
 import type { SegmentConsentSnapshotDto } from './SegmentConsentSnapshotDto';
 /**
- * LandingAvailablePublicSubscriptionCapabilityDto.
+ * Поле LandingAvailablePublicSubscriptionCapabilityDto.
  * @export
  * @interface LandingAvailablePublicSubscriptionCapabilityDto
  */
 export interface LandingAvailablePublicSubscriptionCapabilityDto {
     /**
-     *
+     * Действие подписки доступно
      * @type {string}
      * @memberof LandingAvailablePublicSubscriptionCapabilityDto
      */
     status: LandingAvailablePublicSubscriptionCapabilityDtoStatusEnum;
     /**
-     *
+     * Подписанный компактный контекст текущей публикации и действия
      * @type {string}
      * @memberof LandingAvailablePublicSubscriptionCapabilityDto
      */
     launchToken: string;
     /**
-     *
+     * Обязательные согласия целевого сегмента
      * @type {Array<SegmentConsentSnapshotDto>}
      * @memberof LandingAvailablePublicSubscriptionCapabilityDto
      */
     requiredConsents: Array<SegmentConsentSnapshotDto>;
     /**
-     *
+     * По одному каноническому способу для каждого разрешённого канала
      * @type {Array<LandingAvailablePublicSubscriptionCapabilityDtoChannelsInner>}
      * @memberof LandingAvailablePublicSubscriptionCapabilityDto
      */

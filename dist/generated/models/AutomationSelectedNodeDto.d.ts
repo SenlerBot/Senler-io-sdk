@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,61 +12,61 @@
 import type { AutomationNodeConfigDto } from './AutomationNodeConfigDto';
 import type { AutomationNodePositionDto } from './AutomationNodePositionDto';
 /**
- * AutomationSelectedNodeDto.
+ * Поле AutomationSelectedNodeDto.
  * @export
  * @interface AutomationSelectedNodeDto
  */
 export interface AutomationSelectedNodeDto {
     /**
-     * ID . ; .
+     * ID экземпляра шага в черновике. Меняется после восстановления версии или пересоздания шага; отсутствует у опубликованного графа.
      * @type {string}
      * @memberof AutomationSelectedNodeDto
      */
     instanceId?: string;
     /**
-     * UUID .
+     * UUID логического узла.
      * @type {string}
      * @memberof AutomationSelectedNodeDto
      */
     nodeId: string;
     /**
-     * .
+     * Смысловой тип узла.
      * @type {string}
      * @memberof AutomationSelectedNodeDto
      */
     type: AutomationSelectedNodeDtoTypeEnum;
     /**
-     * .
+     * Отображаемое название.
      * @type {string}
      * @memberof AutomationSelectedNodeDto
      */
     name: string;
     /**
-     * .
+     * Позиция в редакторе.
      * @type {AutomationNodePositionDto}
      * @memberof AutomationSelectedNodeDto
      */
     position: AutomationNodePositionDto;
     /**
-     * .
+     * Типизированные настройки узла.
      * @type {AutomationNodeConfigDto}
      * @memberof AutomationSelectedNodeDto
      */
     config: AutomationNodeConfigDto;
     /**
-     * .
+     * Ревизия настроек и названия.
      * @type {number}
      * @memberof AutomationSelectedNodeDto
      */
     contentRevision: number;
     /**
-     * .
+     * Ревизия позиции.
      * @type {number}
      * @memberof AutomationSelectedNodeDto
      */
     positionRevision: number;
     /**
-     * source_port . ID .
+     * Допустимые значения source_port для этого шага при текущих настройках. Динамические выходы содержат реальные ID кнопок и веток.
      * @type {Array<string>}
      * @memberof AutomationSelectedNodeDto
      */

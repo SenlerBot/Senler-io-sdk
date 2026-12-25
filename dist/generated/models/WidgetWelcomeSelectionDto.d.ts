@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * WidgetWelcomeSelectionDto.
+ * Поле WidgetWelcomeSelectionDto.
  * @export
  * @interface WidgetWelcomeSelectionDto
  */
 export interface WidgetWelcomeSelectionDto {
     /**
-     * :
+     * Вид приветствия: текст по центру или сообщение из автоматизации
      * @type {string}
      * @memberof WidgetWelcomeSelectionDto
      */
     mode: WidgetWelcomeSelectionDtoModeEnum;
     /**
-     *
+     * Опубликованная автоматизация того же проекта
      * @type {string}
      * @memberof WidgetWelcomeSelectionDto
      */
     automationId?: string;
     /**
-     *
+     * Шаг сообщения в опубликованной версии автоматизации
      * @type {string}
      * @memberof WidgetWelcomeSelectionDto
      */

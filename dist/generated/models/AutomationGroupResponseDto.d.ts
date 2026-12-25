@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,55 +11,55 @@
  */
 import type { AutomationGroupBoundsDto } from './AutomationGroupBoundsDto';
 /**
- * AutomationGroupResponseDto.
+ * Поле AutomationGroupResponseDto.
  * @export
  * @interface AutomationGroupResponseDto
  */
 export interface AutomationGroupResponseDto {
     /**
-     * ID . ; .
+     * ID экземпляра группы в черновике. Меняется после восстановления версии или пересоздания группы; отсутствует у опубликованного графа.
      * @type {string}
      * @memberof AutomationGroupResponseDto
      */
     instanceId?: string;
     /**
-     * UUID .
+     * UUID визуальной группы.
      * @type {string}
      * @memberof AutomationGroupResponseDto
      */
     groupId: string;
     /**
-     * .
+     * Заголовок группы.
      * @type {string}
      * @memberof AutomationGroupResponseDto
      */
     title: string;
     /**
-     * .
+     * Описание группы.
      * @type {string}
      * @memberof AutomationGroupResponseDto
      */
     description: string;
     /**
-     * .
+     * Положение и размер подложки.
      * @type {AutomationGroupBoundsDto}
      * @memberof AutomationGroupResponseDto
      */
     bounds: AutomationGroupBoundsDto;
     /**
-     * UUID .
+     * UUID шагов внутри группы.
      * @type {Array<string>}
      * @memberof AutomationGroupResponseDto
      */
     nodeIds: Array<string>;
     /**
-     * , .
+     * Ревизия заголовка, описания и состава.
      * @type {number}
      * @memberof AutomationGroupResponseDto
      */
     contentRevision: number;
     /**
-     * .
+     * Ревизия положения и размера.
      * @type {number}
      * @memberof AutomationGroupResponseDto
      */

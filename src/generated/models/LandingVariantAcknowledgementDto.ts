@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -13,28 +13,28 @@
  */
 
 import { mapValues } from '../runtime';
-import type { LandingBlockVariantDtoBlock } from './LandingBlockVariantDtoBlock';
+import type { LandingVariantAcknowledgementDtoBlock } from './LandingVariantAcknowledgementDtoBlock';
 import {
-    LandingBlockVariantDtoBlockFromJSON,
-    LandingBlockVariantDtoBlockFromJSONTyped,
-    LandingBlockVariantDtoBlockToJSON,
-    LandingBlockVariantDtoBlockToJSONTyped,
-} from './LandingBlockVariantDtoBlock';
+    LandingVariantAcknowledgementDtoBlockFromJSON,
+    LandingVariantAcknowledgementDtoBlockFromJSONTyped,
+    LandingVariantAcknowledgementDtoBlockToJSON,
+    LandingVariantAcknowledgementDtoBlockToJSONTyped,
+} from './LandingVariantAcknowledgementDtoBlock';
 
 /**
- * LandingVariantAcknowledgementDto.
+ * Поле LandingVariantAcknowledgementDto.
  * @export
  * @interface LandingVariantAcknowledgementDto
  */
 export interface LandingVariantAcknowledgementDto {
     /**
      *
-     * @type {LandingBlockVariantDtoBlock}
+     * @type {LandingVariantAcknowledgementDtoBlock}
      * @memberof LandingVariantAcknowledgementDto
      */
-    block: LandingBlockVariantDtoBlock;
+    block: LandingVariantAcknowledgementDtoBlock;
     /**
-     * ,
+     * Вариант, записанный именно этим запросом
      * @type {string}
      * @memberof LandingVariantAcknowledgementDto
      */
@@ -60,7 +60,7 @@ export function LandingVariantAcknowledgementDtoFromJSONTyped(json: any, ignoreD
     }
     return {
 
-        'block': LandingBlockVariantDtoBlockFromJSON(json['block']),
+        'block': LandingVariantAcknowledgementDtoBlockFromJSON(json['block']),
         'blockVariantId': json['block_variant_id'],
     };
 }
@@ -76,7 +76,7 @@ export function LandingVariantAcknowledgementDtoToJSONTyped(value?: LandingVaria
 
     return {
 
-        'block': LandingBlockVariantDtoBlockToJSON(value['block']),
+        'block': LandingVariantAcknowledgementDtoBlockToJSON(value['block']),
         'block_variant_id': value['blockVariantId'],
     };
 }

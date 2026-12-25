@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,43 +22,43 @@ import {
 } from './DialogAiBillingRecoveryAvailability';
 
 /**
- * DialogAiBillingRecoveryEventStatusDto.
+ * Поле DialogAiBillingRecoveryEventStatusDto.
  * @export
  * @interface DialogAiBillingRecoveryEventStatusDto
  */
 export interface DialogAiBillingRecoveryEventStatusDto {
     /**
-     *
+     * Событие является отслеживаемой ошибкой биллинга
      * @type {boolean}
      * @memberof DialogAiBillingRecoveryEventStatusDto
      */
     tracked: boolean;
     /**
-     *
+     * Ответ для этого случая ещё не был успешно создан
      * @type {boolean}
      * @memberof DialogAiBillingRecoveryEventStatusDto
      */
     active: boolean;
     /**
-     *
+     * После ошибки уже ответил оператор или другой агент
      * @type {boolean}
      * @memberof DialogAiBillingRecoveryEventStatusDto
      */
     answeredAfterFailure: boolean;
     /**
-     *
+     * Повтор уже выполняется
      * @type {boolean}
      * @memberof DialogAiBillingRecoveryEventStatusDto
      */
     retryInProgress: boolean;
     /**
-     *
+     * Можно ли показать и выполнить точечный повтор
      * @type {boolean}
      * @memberof DialogAiBillingRecoveryEventStatusDto
      */
     retryAvailable: boolean;
     /**
-     * availability.
+     * Поле availability.
      * @type {DialogAiBillingRecoveryAvailability}
      * @memberof DialogAiBillingRecoveryEventStatusDto
      */

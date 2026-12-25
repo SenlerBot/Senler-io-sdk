@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -109,163 +109,163 @@ export interface SecretRotateRequest {
  */
 export declare class ProjectWebhooksApi extends runtime.BaseAPI {
     /**
-     * .
-     *
+     * Возвращает страницу истории уведомлений выбранного вебхука с параметрами фильтрации запроса.
+     * История доставки вебхука проекта
      */
     getDeliveriesRaw(requestParameters: GetDeliveriesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppWebhookDeliveryTaskPageResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает страницу истории уведомлений выбранного вебхука с параметрами фильтрации запроса.
+     * История доставки вебхука проекта
      */
     getDeliveries(requestParameters: GetDeliveriesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppWebhookDeliveryTaskPageResponseDto>;
     /**
-     * , .
-     *
+     * Возвращает сведения об одном уведомлении, включая отправленный запрос и результат доставки.
+     * Запрос и ответ доставки вебхука проекта
      */
     getDeliveries2Raw(requestParameters: GetDeliveries2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectWebhookDeliveryTaskResponseDto>>;
     /**
-     * , .
-     *
+     * Возвращает сведения об одном уведомлении, включая отправленный запрос и результат доставки.
+     * Запрос и ответ доставки вебхука проекта
      */
     getDeliveries2(requestParameters: GetDeliveries2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectWebhookDeliveryTaskResponseDto>;
     /**
-     * .
-     *
+     * Возвращает отдельные попытки отправки выбранного уведомления и их результаты.
+     * Попытки доставки запроса вебхука проекта
      */
     getDeliveriesAttemptsRaw(requestParameters: GetDeliveriesAttemptsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<ProjectWebhookDeliveryAttemptResponseDto>>>;
     /**
-     * .
-     *
+     * Возвращает отдельные попытки отправки выбранного уведомления и их результаты.
+     * Попытки доставки запроса вебхука проекта
      */
     getDeliveriesAttempts(requestParameters: GetDeliveriesAttemptsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<ProjectWebhookDeliveryAttemptResponseDto>>;
     /**
-     * 50 . queued Senler; received Hermes; processing ; completed/failed ; expired . 7 . 24 , 1000 . .
-     * Hermes
+     * До 50 записей с курсорной пагинацией. queued — в очереди Senler; received — сохранено в локальной очереди Hermes; processing — обработка начата; completed/failed — обработка завершена; expired — срок обработки истёк. История хранится 7 дней. Данные незавершённых событий сохраняются до 24 часов с постановки в очередь, до 1000 событий на подписку. Повторное подключение не запускает начатую обработку заново.
+     * Получение и обработка событий Hermes
      */
     getHermesDeliveriesRaw(requestParameters: GetHermesDeliveriesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HermesDeliveryPageDto>>;
     /**
-     * 50 . queued Senler; received Hermes; processing ; completed/failed ; expired . 7 . 24 , 1000 . .
-     * Hermes
+     * До 50 записей с курсорной пагинацией. queued — в очереди Senler; received — сохранено в локальной очереди Hermes; processing — обработка начата; completed/failed — обработка завершена; expired — срок обработки истёк. История хранится 7 дней. Данные незавершённых событий сохраняются до 24 часов с постановки в очередь, до 1000 событий на подписку. Повторное подключение не запускает начатую обработку заново.
+     * Получение и обработка событий Hermes
      */
     getHermesDeliveries(requestParameters: GetHermesDeliveriesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HermesDeliveryPageDto>;
     /**
-     * .
-     *
+     * Возвращает текущий секрет для проверки подписи уведомлений этого вебхука.
+     * Получить секрет подписи вебхука проекта
      */
     getSecretRaw(requestParameters: GetSecretRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectWebhookSecretResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает текущий секрет для проверки подписи уведомлений этого вебхука.
+     * Получить секрет подписи вебхука проекта
      */
     getSecret(requestParameters: GetSecretRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectWebhookSecretResponseDto>;
     /**
-     * scoped credentials. client_id . ; . stdin, . MCP ; .
-     * Hermes
+     * Закрепляет подписку за одной установкой и возвращает scoped credentials. client_id генерирует плагин и хранит между запусками. Повторный вызов той же установки обновляет настройки; чужая установка получает конфликт. Секрет передавать локальному помощнику через stdin, не показывать в чате. Авторизация MCP остаётся пользовательской; этот секрет даёт доступ только к событиям подписки.
+     * Подключить установку Hermes
      */
     hermesConnectionRaw(requestParameters: HermesConnectionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HermesCredentialsResponseDto>>;
     /**
-     * scoped credentials. client_id . ; . stdin, . MCP ; .
-     * Hermes
+     * Закрепляет подписку за одной установкой и возвращает scoped credentials. client_id генерирует плагин и хранит между запусками. Повторный вызов той же установки обновляет настройки; чужая установка получает конфликт. Секрет передавать локальному помощнику через stdin, не показывать в чате. Авторизация MCP остаётся пользовательской; этот секрет даёт доступ только к событиям подписки.
+     * Подключить установку Hermes
      */
     hermesConnection(requestParameters: HermesConnectionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HermesCredentialsResponseDto>;
     /**
-     * , . , . .
-     * Hermes
+     * Отзывает ключ старой установки, останавливает доставку и позволяет привязать другую установку. Если подписка была включена, она включится после проверки нового подключения. Ручная пауза сохраняется.
+     * Сбросить подключение Hermes
      */
     hermesResetRaw(requestParameters: HermesResetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
     /**
-     * , . , . .
-     * Hermes
+     * Отзывает ключ старой установки, останавливает доставку и позволяет привязать другую установку. Если подписка была включена, она включится после проверки нового подключения. Ручная пауза сохраняется.
+     * Сбросить подключение Hermes
      */
     hermesReset(requestParameters: HermesResetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
     /**
-     * kind=hermes URL: hermes.connection_url. Senler, bindHermes client_id, relay_url. , status=disabled. . . kind=http ( ): HTTP- HTTPS- . signature_scheme=standard-webhooks: webhook-id / webhook-timestamp / webhook-signature. senler-v1 ( Senler) . , . status=disabled , update. x-project-id ID ; event_id . senler-v1 x-webhook-signature: HMAC-SHA256 hex v1.timestamp.event_id.canonicalJson(payload), . canonicalJson , . MCP: . , .
-     *
+     * kind=hermes создаёт подписку без URL: ответ содержит hermes.connection_url. Плагин авторизуется в Senler, вызывает bindHermes со стабильным client_id, сохраняет настройки и подключается к relay_url. После автоматической проверки всех типов событий доставка включается сама, если при создании не передан status=disabled. Повторное подключение сохраняет ручную паузу. Изменение набора событий автоматически синхронизируется с подключённым плагином и запускает повторную проверку доставки. kind=http (по умолчанию): Отправляет выбранные события проекта на HTTP- или HTTPS-адрес получателя. По умолчанию signature_scheme=standard-webhooks: webhook-id / webhook-timestamp / webhook-signature. Альтернатива senler-v1 (стандарт Senler) доступна при создании и обновлении. Смена формата применяется к следующим отправкам и повторам, не перевыпуская ключ. status=disabled позволяет сначала настроить получателя, вызвать тест и затем включить доставку через update. Заголовок x-project-id содержит ID проекта; event_id сохраняется при повторных попытках. Для senler-v1 получатель проверяет x-webhook-signature: HMAC-SHA256 в hex от строки v1.timestamp.event_id.canonicalJson(payload), используя секрет этого вебхука. canonicalJson рекурсивно сортирует ключи объектов, сохраняет порядок массивов и не добавляет пробелы. Вебхук не предоставляет доступ к MCP: авторизация бота на действия настраивается отдельно. Доставка прекращается после отключения вебхука, деактивации проекта или отзыва прав управления вебхуками у создателя.
+     * Подключить вебхук к проекту
      */
     projectWebhooksCreateRaw(requestParameters: ProjectWebhooksCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectWebhookResponseDto>>;
     /**
-     * kind=hermes URL: hermes.connection_url. Senler, bindHermes client_id, relay_url. , status=disabled. . . kind=http ( ): HTTP- HTTPS- . signature_scheme=standard-webhooks: webhook-id / webhook-timestamp / webhook-signature. senler-v1 ( Senler) . , . status=disabled , update. x-project-id ID ; event_id . senler-v1 x-webhook-signature: HMAC-SHA256 hex v1.timestamp.event_id.canonicalJson(payload), . canonicalJson , . MCP: . , .
-     *
+     * kind=hermes создаёт подписку без URL: ответ содержит hermes.connection_url. Плагин авторизуется в Senler, вызывает bindHermes со стабильным client_id, сохраняет настройки и подключается к relay_url. После автоматической проверки всех типов событий доставка включается сама, если при создании не передан status=disabled. Повторное подключение сохраняет ручную паузу. Изменение набора событий автоматически синхронизируется с подключённым плагином и запускает повторную проверку доставки. kind=http (по умолчанию): Отправляет выбранные события проекта на HTTP- или HTTPS-адрес получателя. По умолчанию signature_scheme=standard-webhooks: webhook-id / webhook-timestamp / webhook-signature. Альтернатива senler-v1 (стандарт Senler) доступна при создании и обновлении. Смена формата применяется к следующим отправкам и повторам, не перевыпуская ключ. status=disabled позволяет сначала настроить получателя, вызвать тест и затем включить доставку через update. Заголовок x-project-id содержит ID проекта; event_id сохраняется при повторных попытках. Для senler-v1 получатель проверяет x-webhook-signature: HMAC-SHA256 в hex от строки v1.timestamp.event_id.canonicalJson(payload), используя секрет этого вебхука. canonicalJson рекурсивно сортирует ключи объектов, сохраняет порядок массивов и не добавляет пробелы. Вебхук не предоставляет доступ к MCP: авторизация бота на действия настраивается отдельно. Доставка прекращается после отключения вебхука, деактивации проекта или отзыва прав управления вебхуками у создателя.
+     * Подключить вебхук к проекту
      */
     projectWebhooksCreate(requestParameters: ProjectWebhooksCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectWebhookResponseDto>;
     /**
-     * .
-     *
+     * Удаляет выбранного получателя событий из проекта.
+     * Удалить вебхук проекта
      */
     projectWebhooksDeactivateRaw(requestParameters: ProjectWebhooksDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
     /**
-     * .
-     *
+     * Удаляет выбранного получателя событий из проекта.
+     * Удалить вебхук проекта
      */
     projectWebhooksDeactivate(requestParameters: ProjectWebhooksDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
     /**
-     * .
-     *
+     * Возвращает показатели доставки вебхуков выбранного проекта за заданный период.
+     * Статистика доставки вебхуков проекта за период
      */
     projectWebhooksGetAnalyticsRaw(requestParameters: ProjectWebhooksGetAnalyticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppWebhooksAnalyticsResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает показатели доставки вебхуков выбранного проекта за заданный период.
+     * Статистика доставки вебхуков проекта за период
      */
     projectWebhooksGetAnalytics(requestParameters: ProjectWebhooksGetAnalyticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppWebhooksAnalyticsResponseDto>;
     /**
-     * .
-     *
+     * Возвращает одного получателя событий без секретов и значений заголовков.
+     * Получить настройки вебхука проекта
      */
     projectWebhooksGetByIdRaw(requestParameters: ProjectWebhooksGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectWebhookResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает одного получателя событий без секретов и значений заголовков.
+     * Получить настройки вебхука проекта
      */
     projectWebhooksGetById(requestParameters: ProjectWebhooksGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectWebhookResponseDto>;
     /**
-     * , .
-     *
+     * Возвращает типы событий, на которые можно подписать вебхук проекта.
+     * Доступные события вебхуков проекта
      */
     projectWebhooksGetEventsRaw(requestParameters: ProjectWebhooksGetEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<WebhookEventInfoDto>>>;
     /**
-     * , .
-     *
+     * Возвращает типы событий, на которые можно подписать вебхук проекта.
+     * Доступные события вебхуков проекта
      */
     projectWebhooksGetEvents(requestParameters: ProjectWebhooksGetEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<WebhookEventInfoDto>>;
     /**
-     * , .
-     *
+     * Получатели событий, подключённые напрямую к выбранному проекту.
+     * Вебхуки проекта
      */
     projectWebhooksListRaw(requestParameters: ProjectWebhooksListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<ProjectWebhookResponseDto>>>;
     /**
-     * , .
-     *
+     * Получатели событий, подключённые напрямую к выбранному проекту.
+     * Вебхуки проекта
      */
     projectWebhooksList(requestParameters: ProjectWebhooksListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<ProjectWebhookResponseDto>>;
     /**
-     * test: true, disabled. event_type test. HTTP- contact_id , channel_id dialog_id null. test: true . HTTP 2xx . response_body .
-     *
+     * Отправляет синтетическое событие с test: true, в том числе при disabled. Выберите event_type из подписки или пропустите для отправки test. В HTTP-тесте поле contact_id отсутствует, channel_id и dialog_id равны null. При test: true пропустите изменение карточек. HTTP 2xx подтверждает приём запроса. Проверьте response_body перед включением вебхука.
+     * Отправить тестовое событие вебхука проекта
      */
     projectWebhooksTestRaw(requestParameters: ProjectWebhooksTestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<WebhookTestResponseDto>>;
     /**
-     * test: true, disabled. event_type test. HTTP- contact_id , channel_id dialog_id null. test: true . HTTP 2xx . response_body .
-     *
+     * Отправляет синтетическое событие с test: true, в том числе при disabled. Выберите event_type из подписки или пропустите для отправки test. В HTTP-тесте поле contact_id отсутствует, channel_id и dialog_id равны null. При test: true пропустите изменение карточек. HTTP 2xx подтверждает приём запроса. Проверьте response_body перед включением вебхука.
+     * Отправить тестовое событие вебхука проекта
      */
     projectWebhooksTest(requestParameters: ProjectWebhooksTestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<WebhookTestResponseDto>;
     /**
-     * .
-     *
+     * Обновляет переданные настройки получателя и подписок вебхука в выбранном проекте.
+     * Изменить вебхук проекта
      */
     projectWebhooksUpdateRaw(requestParameters: ProjectWebhooksUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectWebhookResponseDto>>;
     /**
-     * .
-     *
+     * Обновляет переданные настройки получателя и подписок вебхука в выбранном проекте.
+     * Изменить вебхук проекта
      */
     projectWebhooksUpdate(requestParameters: ProjectWebhooksUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectWebhookResponseDto>;
     /**
-     * .
-     *
+     * Создаёт и возвращает новый секрет подписи для последующих уведомлений этого вебхука.
+     * Заменить секрет подписи вебхука проекта
      */
     secretRotateRaw(requestParameters: SecretRotateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectWebhookSecretResponseDto>>;
     /**
-     * .
-     *
+     * Создаёт и возвращает новый секрет подписи для последующих уведомлений этого вебхука.
+     * Заменить секрет подписи вебхука проекта
      */
     secretRotate(requestParameters: SecretRotateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectWebhookSecretResponseDto>;
 }

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,19 +22,19 @@ import {
 } from './AppDescriptionDto';
 
 /**
- * AppOAuthPermissionPurposeDto.
+ * Поле AppOAuthPermissionPurposeDto.
  * @export
  * @interface AppOAuthPermissionPurposeDto
  */
 export interface AppOAuthPermissionPurposeDto {
     /**
-     * ,
+     * Код разрешения, для которого приложение объясняет назначение
      * @type {string}
      * @memberof AppOAuthPermissionPurposeDto
      */
     permission: string;
     /**
-     *
+     * Зачем приложению нужно разрешение и что недоступно без него
      * @type {AppDescriptionDto}
      * @memberof AppOAuthPermissionPurposeDto
      */

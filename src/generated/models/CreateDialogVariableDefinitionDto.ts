@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,37 +22,37 @@ import {
 } from './VariableSchemaDto';
 
 /**
- * CreateDialogVariableDefinitionDto.
+ * Поле CreateDialogVariableDefinitionDto.
  * @export
  * @interface CreateDialogVariableDefinitionDto
  */
 export interface CreateDialogVariableDefinitionDto {
     /**
-     *
+     * Имя переменной
      * @type {string}
      * @memberof CreateDialogVariableDefinitionDto
      */
     name: string;
     /**
-     *
+     * Тип переменной
      * @type {string}
      * @memberof CreateDialogVariableDefinitionDto
      */
     type: CreateDialogVariableDefinitionDtoTypeEnum;
     /**
-     *
+     * Краткое описание
      * @type {string}
      * @memberof CreateDialogVariableDefinitionDto
      */
     description?: string;
     /**
-     * AI-
+     * Инструкция для AI-агента
      * @type {string}
      * @memberof CreateDialogVariableDefinitionDto
      */
     agentInstruction?: string;
     /**
-     *
+     * Схема валидации
      * @type {VariableSchemaDto}
      * @memberof CreateDialogVariableDefinitionDto
      */

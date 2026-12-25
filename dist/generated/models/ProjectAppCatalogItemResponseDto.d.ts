@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -13,139 +13,139 @@ import type { AppDescriptionDto } from './AppDescriptionDto';
 import type { AppDocumentationPublicUrlsDto } from './AppDocumentationPublicUrlsDto';
 import type { AppEmbeddedPageSettingsResponseDto } from './AppEmbeddedPageSettingsResponseDto';
 /**
- * ProjectAppCatalogItemResponseDto.
+ * Поле ProjectAppCatalogItemResponseDto.
  * @export
  * @interface ProjectAppCatalogItemResponseDto
  */
 export interface ProjectAppCatalogItemResponseDto {
     /**
-     * ID
+     * ID приложения
      * @type {string}
      * @memberof ProjectAppCatalogItemResponseDto
      */
     id: string;
     /**
-     *
+     * Название приложения
      * @type {string}
      * @memberof ProjectAppCatalogItemResponseDto
      */
     name: string;
     /**
-     *
+     * Описание приложения на русском и английском языках
      * @type {AppDescriptionDto}
      * @memberof ProjectAppCatalogItemResponseDto
      */
     description: AppDescriptionDto;
     /**
-     * URL
+     * URL иконки приложения
      * @type {string}
      * @memberof ProjectAppCatalogItemResponseDto
      */
     iconUrl: string | null;
     /**
-     * URL 706x398.
+     * URL обложки приложения 706x398.
      * @type {string}
      * @memberof ProjectAppCatalogItemResponseDto
      */
     coverUrl: string | null;
     /**
-     * URL
+     * URL сайта приложения
      * @type {string}
      * @memberof ProjectAppCatalogItemResponseDto
      */
     websiteUrl: string | null;
     /**
-     * URL Markdown-
+     * URL публичной Markdown-документации приложения по языкам
      * @type {AppDocumentationPublicUrlsDto}
      * @memberof ProjectAppCatalogItemResponseDto
      */
     documentationUrls: AppDocumentationPublicUrlsDto | null;
     /**
-     * : oauth , sales_funnel , plugin
+     * Тип приложения: oauth — интеграция на сайте, sales_funnel — готовое решение, plugin — плагин
      * @type {string}
      * @memberof ProjectAppCatalogItemResponseDto
      */
     type: ProjectAppCatalogItemResponseDtoTypeEnum;
     /**
-     *
+     * Предоставляет ли приложение инструменты агента
      * @type {boolean}
      * @memberof ProjectAppCatalogItemResponseDto
      */
     hasTools: boolean;
     /**
-     * ,
+     * Типы автоматизаций, поддерживаемые опубликованными шагами приложения
      * @type {Array<string>}
      * @memberof ProjectAppCatalogItemResponseDto
      */
     automationTypes: Array<ProjectAppCatalogItemResponseDtoAutomationTypesEnum>;
     /**
-     *
+     * Настройки встроенной страницы приложения
      * @type {AppEmbeddedPageSettingsResponseDto}
      * @memberof ProjectAppCatalogItemResponseDto
      */
     embeddedPage: AppEmbeddedPageSettingsResponseDto | null;
     /**
-     *
+     * Статус публикации приложения
      * @type {string}
      * @memberof ProjectAppCatalogItemResponseDto
      */
     publicationStatus: ProjectAppCatalogItemResponseDtoPublicationStatusEnum;
     /**
-     *
+     * Отображается ли приложение в каталоге
      * @type {boolean}
      * @memberof ProjectAppCatalogItemResponseDto
      */
     isCatalogVisible: boolean;
     /**
-     * ,
+     * Права доступа, которые приложение может запросить
      * @type {Array<string>}
      * @memberof ProjectAppCatalogItemResponseDto
      */
     allowedPermissions: Array<string>;
     /**
-     *
+     * Показывать ли настройки агентов готового решения в проектах установки
      * @type {boolean}
      * @memberof ProjectAppCatalogItemResponseDto
      */
     allowInstalledAgentSettingsView: boolean;
     /**
-     *
+     * Количество активных установок
      * @type {number}
      * @memberof ProjectAppCatalogItemResponseDto
      */
     installCount: number;
     /**
-     *
+     * Номер текущей опубликованной версии готового решения
      * @type {number}
      * @memberof ProjectAppCatalogItemResponseDto
      */
     latestPublishedVersion: number | null;
     /**
-     *
+     * Установлено ли приложение в текущем проекте
      * @type {boolean}
      * @memberof ProjectAppCatalogItemResponseDto
      */
     isInstalled: boolean;
     /**
-     * ID
+     * ID установки приложения в текущем проекте
      * @type {string}
      * @memberof ProjectAppCatalogItemResponseDto
      */
     installationId: string | null;
     /**
-     *
+     * Текущие права установленного приложения
      * @type {Array<string>}
      * @memberof ProjectAppCatalogItemResponseDto
      */
     currentGrantedPermissions: Array<string>;
     /**
-     *
+     * Включён ли доступ разработчика к диалогам этого готового решения в текущей установке
      * @type {boolean}
      * @memberof ProjectAppCatalogItemResponseDto
      */
     currentDeveloperDialogAccessEnabled: boolean;
     /**
-     *
+     * Дата и время создания приложения
      * @type {Date}
      * @memberof ProjectAppCatalogItemResponseDto
      */

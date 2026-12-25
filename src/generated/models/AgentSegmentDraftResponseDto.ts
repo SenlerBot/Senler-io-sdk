@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,49 +22,49 @@ import {
 } from './SegmentConsentSnapshotDto';
 
 /**
- * . ; , version_id: null, revision: 0 has_unpublished_changes: false.
+ * Текущие настройки подписки агента. При наличии черновика возвращаются его настройки; иначе — опубликованные настройки, version_id: null, revision: 0 и has_unpublished_changes: false.
  * @export
  * @interface AgentSegmentDraftResponseDto
  */
 export interface AgentSegmentDraftResponseDto {
     /**
-     * ID .
+     * ID автоматически управляемого сегмента агента.
      * @type {string}
      * @memberof AgentSegmentDraftResponseDto
      */
     segmentId: string;
     /**
-     * ID , null, . expected_version_id .
+     * ID текущего черновика, либо null, если возвращены опубликованные настройки. Передайте это значение в expected_version_id при сохранении.
      * @type {string}
      * @memberof AgentSegmentDraftResponseDto
      */
     versionId: string | null;
     /**
-     * , 0, . expected_revision .
+     * Текущая ревизия черновика, либо 0, если черновика нет. Передайте это значение в expected_revision при сохранении.
      * @type {number}
      * @memberof AgentSegmentDraftResponseDto
      */
     revision: number;
     /**
-     * , . , .
+     * Снимки обязательных соглашений из черновика, а при его отсутствии — из опубликованного сегмента. Пустой массив означает, что обязательных соглашений нет.
      * @type {Array<SegmentConsentSnapshotDto>}
      * @memberof AgentSegmentDraftResponseDto
      */
     requiredConsents: Array<SegmentConsentSnapshotDto>;
     /**
-     * . null , .
+     * Текст над системным сообщением со списком соглашений из текущих настроек. null означает, что дополнительный текст не задан.
      * @type {string}
      * @memberof AgentSegmentDraftResponseDto
      */
     consentPromptText: string | null;
     /**
-     * : primary , background ; null .
+     * Роль назначаемого после подписки агента: primary — основной, background — фоновый; null — не назначать агента.
      * @type {string}
      * @memberof AgentSegmentDraftResponseDto
      */
     subscriptionAssignmentRole: AgentSegmentDraftResponseDtoSubscriptionAssignmentRoleEnum | null;
     /**
-     * true, ; false, . .
+     * true, если существует черновик настроек подписки; false, если возвращены опубликованные настройки. Совпадение сохранённых настроек с опубликованными удаляет черновик.
      * @type {boolean}
      * @memberof AgentSegmentDraftResponseDto
      */

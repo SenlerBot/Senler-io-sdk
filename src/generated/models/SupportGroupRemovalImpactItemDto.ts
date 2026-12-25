@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,25 +14,25 @@
 
 import { mapValues } from '../runtime';
 /**
- * SupportGroupRemovalImpactItemDto.
+ * Поле SupportGroupRemovalImpactItemDto.
  * @export
  * @interface SupportGroupRemovalImpactItemDto
  */
 export interface SupportGroupRemovalImpactItemDto {
     /**
-     * ,
+     * Участник проекта, чьи смены потеряют доступные группы
      * @type {string}
      * @memberof SupportGroupRemovalImpactItemDto
      */
     projectMemberId: string;
     /**
-     * ,
+     * Количество текущих и будущих смен, которые перестанут участвовать в автоназначении
      * @type {number}
      * @memberof SupportGroupRemovalImpactItemDto
      */
     affectedAssignmentsCount: number;
     /**
-     *
+     * Начало первой затронутой смены
      * @type {Date}
      * @memberof SupportGroupRemovalImpactItemDto
      */

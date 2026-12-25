@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,31 +29,31 @@ import {
 } from './ContactCreditChannelOverrideDto';
 
 /**
- * UpdateProjectContactCreditLimitsDto.
+ * Поле UpdateProjectContactCreditLimitsDto.
  * @export
  * @interface UpdateProjectContactCreditLimitsDto
  */
 export interface UpdateProjectContactCreditLimitsDto {
     /**
-     * .
+     * Включены ли проектные правила по умолчанию.
      * @type {boolean}
      * @memberof UpdateProjectContactCreditLimitsDto
      */
     enabled: boolean;
     /**
-     * .
+     * Периоды по умолчанию для каналов проекта.
      * @type {Array<ContactCreditLimitRuleDto>}
      * @memberof UpdateProjectContactCreditLimitsDto
      */
     rules: Array<ContactCreditLimitRuleDto>;
     /**
-     * ID contextual-, .
+     * ID contextual-автоматизации, запускаемой при первом исчерпании лимита.
      * @type {string}
      * @memberof UpdateProjectContactCreditLimitsDto
      */
     exhaustionAutomationId?: string | null;
     /**
-     * .
+     * Индивидуальные настройки выбранных каналов.
      * @type {Array<ContactCreditChannelOverrideDto>}
      * @memberof UpdateProjectContactCreditLimitsDto
      */

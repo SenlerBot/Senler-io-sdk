@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,67 +14,67 @@
 
 import { mapValues } from '../runtime';
 /**
- * AgentStatDto.
+ * Поле AgentStatDto.
  * @export
  * @interface AgentStatDto
  */
 export interface AgentStatDto {
     /**
-     * ID
+     * ID агента
      * @type {string}
      * @memberof AgentStatDto
      */
     agentId: string;
     /**
-     *
+     * Тип агента
      * @type {string}
      * @memberof AgentStatDto
      */
     agentType: string;
     /**
-     *
+     * Название агента
      * @type {string}
      * @memberof AgentStatDto
      */
     agentName: string;
     /**
-     * usage-
+     * Количество usage-событий
      * @type {number}
      * @memberof AgentStatDto
      */
     usageEventsCount: number;
     /**
-     *
+     * Общее количество токенов
      * @type {number}
      * @memberof AgentStatDto
      */
     totalTokens: number;
     /**
-     * , (/); : 1.25 = 125
+     * Стоимость, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof AgentStatDto
      */
     cost: number;
     /**
-     * ; null,
+     * Процент входящих текстовых токенов из кэша; null, если детализация недоступна
      * @type {number}
      * @memberof AgentStatDto
      */
     cachedPercentage: number | null;
     /**
-     * Prompt ; null,
+     * Prompt токены; null, если детализация недоступна
      * @type {number}
      * @memberof AgentStatDto
      */
     promptTokens: number | null;
     /**
-     * Completion ; null,
+     * Completion токены; null, если детализация недоступна
      * @type {number}
      * @memberof AgentStatDto
      */
     completionTokens: number | null;
     /**
-     * ; null,
+     * Кэшированные токены; null, если детализация недоступна
      * @type {number}
      * @memberof AgentStatDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,31 +11,31 @@
  */
 import type { VariableSchemaDto } from './VariableSchemaDto';
 /**
- * CreateObjectVariableDto.
+ * Поле CreateObjectVariableDto.
  * @export
  * @interface CreateObjectVariableDto
  */
 export interface CreateObjectVariableDto {
     /**
-     *
+     * Имя переменной
      * @type {string}
      * @memberof CreateObjectVariableDto
      */
     name: string;
     /**
-     *
+     * Краткое описание
      * @type {string}
      * @memberof CreateObjectVariableDto
      */
     description?: string;
     /**
-     * AI
+     * Детальная инструкция для AI агента
      * @type {string}
      * @memberof CreateObjectVariableDto
      */
     agentInstruction?: string;
     /**
-     * value.
+     * Поле value.
      * @type {{ [key: string]: any; }}
      * @memberof CreateObjectVariableDto
      */
@@ -43,7 +43,7 @@ export interface CreateObjectVariableDto {
         [key: string]: any;
     };
     /**
-     * .
+     * Схема проверки полей объекта.
      * @type {VariableSchemaDto}
      * @memberof CreateObjectVariableDto
      */

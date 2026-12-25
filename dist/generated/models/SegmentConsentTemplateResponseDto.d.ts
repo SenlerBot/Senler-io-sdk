@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,67 +10,67 @@
  * Do not edit the class manually.
  */
 /**
- * SegmentConsentTemplateResponseDto.
+ * Поле SegmentConsentTemplateResponseDto.
  * @export
  * @interface SegmentConsentTemplateResponseDto
  */
 export interface SegmentConsentTemplateResponseDto {
     /**
-     * ID .
+     * ID шаблона согласия.
      * @type {string}
      * @memberof SegmentConsentTemplateResponseDto
      */
     id: string;
     /**
-     * .
+     * Стабильный ключ шаблона.
      * @type {string}
      * @memberof SegmentConsentTemplateResponseDto
      */
     key: string;
     /**
-     * .
+     * Язык шаблона.
      * @type {string}
      * @memberof SegmentConsentTemplateResponseDto
      */
     locale: SegmentConsentTemplateResponseDtoLocaleEnum;
     /**
-     * .
+     * Название шаблона.
      * @type {string}
      * @memberof SegmentConsentTemplateResponseDto
      */
     name: string;
     /**
-     * .
+     * Описание шаблона.
      * @type {string}
      * @memberof SegmentConsentTemplateResponseDto
      */
     description: string | null;
     /**
-     * .
+     * Текст шаблона документа.
      * @type {string}
      * @memberof SegmentConsentTemplateResponseDto
      */
     content: string;
     /**
-     * .
+     * Статус шаблона.
      * @type {string}
      * @memberof SegmentConsentTemplateResponseDto
      */
     status: SegmentConsentTemplateResponseDtoStatusEnum;
     /**
-     * .
+     * Сортировка шаблона.
      * @type {number}
      * @memberof SegmentConsentTemplateResponseDto
      */
     sort: number;
     /**
-     * .
+     * Дата создания.
      * @type {Date}
      * @memberof SegmentConsentTemplateResponseDto
      */
     createdAt: Date;
     /**
-     * .
+     * Дата обновления.
      * @type {Date}
      * @memberof SegmentConsentTemplateResponseDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,31 +11,31 @@
  */
 import type { ProjectRole } from './ProjectRole';
 /**
- * CreateInvitationDto.
+ * Поле CreateInvitationDto.
  * @export
  * @interface CreateInvitationDto
  */
 export interface CreateInvitationDto {
     /**
-     * UUID . user_id email.
+     * UUID пользователя. Для приглашения передайте ровно одно поле из user_id и email.
      * @type {string}
      * @memberof CreateInvitationDto
      */
     userId?: string;
     /**
-     * Email ( email). user_id.
+     * Email пользователя (для приглашения по email). Взаимоисключающее с user_id.
      * @type {string}
      * @memberof CreateInvitationDto
      */
     email?: string;
     /**
-     * ,
+     * Карточка специалиста этого проекта, которая свяжется с участником после принятия
      * @type {string}
      * @memberof CreateInvitationDto
      */
     bookingSpecialistId?: string;
     /**
-     * ,
+     * Роль, которая будет назначена при принятии приглашения
      * @type {ProjectRole}
      * @memberof CreateInvitationDto
      */

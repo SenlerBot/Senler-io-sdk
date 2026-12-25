@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -36,103 +36,103 @@ import {
 } from './DeliveryAttachmentResponseDto';
 
 /**
- * DeliveryResponseDto.
+ * Поле DeliveryResponseDto.
  * @export
  * @interface DeliveryResponseDto
  */
 export interface DeliveryResponseDto {
     /**
-     * UUID
+     * UUID рассылки
      * @type {string}
      * @memberof DeliveryResponseDto
      */
     id: string;
     /**
-     * UUID
+     * UUID проекта
      * @type {string}
      * @memberof DeliveryResponseDto
      */
     projectId: string;
     /**
-     *
+     * Название рассылки
      * @type {string}
      * @memberof DeliveryResponseDto
      */
     name: string;
     /**
-     *
+     * Статус рассылки
      * @type {string}
      * @memberof DeliveryResponseDto
      */
     status: DeliveryResponseDtoStatusEnum;
     /**
-     *
+     * Фильтры аудитории рассылки
      * @type {DeliveryAudienceFilterDto}
      * @memberof DeliveryResponseDto
      */
     filters: DeliveryAudienceFilterDto;
     /**
-     *
+     * Текст сообщения
      * @type {string}
      * @memberof DeliveryResponseDto
      */
     messageText: string;
     /**
-     *
+     * Отключён ли предпросмотр ссылок в сообщении
      * @type {boolean}
      * @memberof DeliveryResponseDto
      */
     disableLinkPreview: boolean;
     /**
-     *
+     * Включён ли учёт переходов по ссылкам
      * @type {boolean}
      * @memberof DeliveryResponseDto
      */
     trackLinkClicks: boolean;
     /**
-     *
+     * Вложения
      * @type {Array<DeliveryAttachmentResponseDto>}
      * @memberof DeliveryResponseDto
      */
     attachments: Array<DeliveryAttachmentResponseDto>;
     /**
-     *
+     * Дата запланированного запуска
      * @type {Date}
      * @memberof DeliveryResponseDto
      */
     scheduledAt: Date | null;
     /**
-     * ,
+     * Количество уникальных получателей по текущим фильтрам, если уже посчитано
      * @type {number}
      * @memberof DeliveryResponseDto
      */
     recipientCount: number | null;
     /**
-     * UUID
+     * UUID последнего запуска
      * @type {string}
      * @memberof DeliveryResponseDto
      */
     lastRunId: string | null;
     /**
-     * Mongo ID
+     * Mongo ID последнего процесса
      * @type {string}
      * @memberof DeliveryResponseDto
      */
     lastProcessId: string | null;
     /**
-     *
+     * Дата создания
      * @type {Date}
      * @memberof DeliveryResponseDto
      */
     createdAt: Date;
     /**
-     *
+     * Дата обновления
      * @type {Date}
      * @memberof DeliveryResponseDto
      */
     updatedAt: Date;
     /**
-     *
+     * Последний запуск
      * @type {DeliveryRunResponseDto}
      * @memberof DeliveryResponseDto
      */

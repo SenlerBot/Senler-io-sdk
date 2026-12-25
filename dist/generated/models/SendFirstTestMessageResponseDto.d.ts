@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,25 +11,25 @@
  */
 import type { DialogChatEventDto } from './DialogChatEventDto';
 /**
- * SendFirstTestMessageResponseDto.
+ * Поле SendFirstTestMessageResponseDto.
  * @export
  * @interface SendFirstTestMessageResponseDto
  */
 export interface SendFirstTestMessageResponseDto {
     /**
-     * chat-
+     * Созданное chat-событие диалога
      * @type {DialogChatEventDto}
      * @memberof SendFirstTestMessageResponseDto
      */
     event: DialogChatEventDto;
     /**
-     * AI
+     * AI ответ запланирован
      * @type {boolean}
      * @memberof SendFirstTestMessageResponseDto
      */
     aiResponseScheduled: boolean;
     /**
-     * ID
+     * ID общего тестового диалога
      * @type {string}
      * @memberof SendFirstTestMessageResponseDto
      */

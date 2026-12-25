@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,43 +11,43 @@
  */
 import type { WidgetContextItemDisplayDto } from './WidgetContextItemDisplayDto';
 /**
- * WidgetContextItemDto.
+ * Поле WidgetContextItemDto.
  * @export
  * @interface WidgetContextItemDto
  */
 export interface WidgetContextItemDto {
     /**
-     * ID
+     * Стабильный ID элемента контекста
      * @type {string}
      * @memberof WidgetContextItemDto
      */
     id: string;
     /**
-     * : project, page, selected_element, analytics_summary_recommendation ..
+     * Тип контекста: project, page, selected_element, analytics_summary_recommendation и т.д.
      * @type {string}
      * @memberof WidgetContextItemDto
      */
     kind: string;
     /**
-     *
+     * Роль контекста в сообщении
      * @type {string}
      * @memberof WidgetContextItemDto
      */
     role: WidgetContextItemDtoRoleEnum;
     /**
-     * , . false.
+     * Скрыть элемент в интерфейсе виджета, сохранив его в истории и контексте агента. По умолчанию false.
      * @type {boolean}
      * @memberof WidgetContextItemDto
      */
     hidden?: boolean;
     /**
-     *
+     * Данные для отображения тега
      * @type {WidgetContextItemDisplayDto}
      * @memberof WidgetContextItemDto
      */
     display: WidgetContextItemDisplayDto;
     /**
-     *
+     * Ссылка на актуальную сущность или маршрут для догрузки подробностей
      * @type {{ [key: string]: any; }}
      * @memberof WidgetContextItemDto
      */
@@ -55,7 +55,7 @@ export interface WidgetContextItemDto {
         [key: string]: any;
     };
     /**
-     * ,
+     * Снимок важных данных на момент отправки, если сущность станет недоступна
      * @type {{ [key: string]: any; }}
      * @memberof WidgetContextItemDto
      */
@@ -63,7 +63,7 @@ export interface WidgetContextItemDto {
         [key: string]: any;
     };
     /**
-     * payload
+     * Структурированный payload конкретного типа контекста
      * @type {{ [key: string]: any; }}
      * @memberof WidgetContextItemDto
      */

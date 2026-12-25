@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,31 +14,31 @@
 
 import { mapValues } from '../runtime';
 /**
- * BookingCategoryDto.
+ * Поле BookingCategoryDto.
  * @export
  * @interface BookingCategoryDto
  */
 export interface BookingCategoryDto {
     /**
-     * ID
+     * ID сущности
      * @type {string}
      * @memberof BookingCategoryDto
      */
     id: string;
     /**
-     *
+     * Версия для защиты от перезаписи чужих изменений
      * @type {number}
      * @memberof BookingCategoryDto
      */
     revision: number;
     /**
-     *
+     * Название категории услуг
      * @type {string}
      * @memberof BookingCategoryDto
      */
     name: string;
     /**
-     *
+     * Количество неудалённых услуг категории
      * @type {number}
      * @memberof BookingCategoryDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,43 +10,43 @@
  * Do not edit the class manually.
  */
 /**
- * KnowledgeArchiveImportOperationProgressDto.
+ * Поле KnowledgeArchiveImportOperationProgressDto.
  * @export
  * @interface KnowledgeArchiveImportOperationProgressDto
  */
 export interface KnowledgeArchiveImportOperationProgressDto {
     /**
-     *
+     * Текущий этап операции
      * @type {string}
      * @memberof KnowledgeArchiveImportOperationProgressDto
      */
     phase: KnowledgeArchiveImportOperationProgressDtoPhaseEnum;
     /**
-     * ; 0,
+     * Всего файлов; 0, пока архив ещё не разобран
      * @type {number}
      * @memberof KnowledgeArchiveImportOperationProgressDto
      */
     total: number;
     /**
-     *
+     * Обработано файлов
      * @type {number}
      * @memberof KnowledgeArchiveImportOperationProgressDto
      */
     processed: number;
     /**
-     *
+     * Создано файлов
      * @type {number}
      * @memberof KnowledgeArchiveImportOperationProgressDto
      */
     created: number;
     /**
-     *
+     * Заменено файлов
      * @type {number}
      * @memberof KnowledgeArchiveImportOperationProgressDto
      */
     replaced: number;
     /**
-     *
+     * Оставлено неизменившихся файлов
      * @type {number}
      * @memberof KnowledgeArchiveImportOperationProgressDto
      */

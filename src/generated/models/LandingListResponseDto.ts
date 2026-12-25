@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,31 +22,31 @@ import {
 } from './LandingSummaryResponseDto';
 
 /**
- * LandingListResponseDto.
+ * Поле LandingListResponseDto.
  * @export
  * @interface LandingListResponseDto
  */
 export interface LandingListResponseDto {
     /**
-     *
+     * Лендинги текущей страницы
      * @type {Array<LandingSummaryResponseDto>}
      * @memberof LandingListResponseDto
      */
     items: Array<LandingSummaryResponseDto>;
     /**
-     *
+     * Общее количество лендингов по фильтру
      * @type {number}
      * @memberof LandingListResponseDto
      */
     total: number;
     /**
-     *
+     * Количество запрошенных элементов на странице
      * @type {number}
      * @memberof LandingListResponseDto
      */
     limit: number;
     /**
-     *
+     * Смещение текущей страницы
      * @type {number}
      * @memberof LandingListResponseDto
      */

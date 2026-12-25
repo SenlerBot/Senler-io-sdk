@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,55 +14,55 @@
 
 import { mapValues } from '../runtime';
 /**
- * HermesConnectionResponseDto.
+ * Поле HermesConnectionResponseDto.
  * @export
  * @interface HermesConnectionResponseDto
  */
 export interface HermesConnectionResponseDto {
     /**
-     * Hermes. .
+     * Адрес подключения плагина Hermes. Сам адрес не предоставляет доступ.
      * @type {string}
      * @memberof HermesConnectionResponseDto
      */
     connectionUrl: string;
     /**
-     * ,
+     * Состояние соединения, независимо от паузы подписки
      * @type {string}
      * @memberof HermesConnectionResponseDto
      */
     status: HermesConnectionResponseDtoStatusEnum;
     /**
-     * Hermes
+     * Имя связанной установки Hermes
      * @type {string}
      * @memberof HermesConnectionResponseDto
      */
     clientName: string | null;
     /**
-     *
+     * После успешного теста подписка включится автоматически
      * @type {boolean}
      * @memberof HermesConnectionResponseDto
      */
     activationPending: boolean;
     /**
-     * Hermes
+     * Последняя проверка доставки до Hermes
      * @type {Date}
      * @memberof HermesConnectionResponseDto
      */
     verifiedAt: Date | null;
     /**
-     * ,
+     * Версия настроек, автоматически синхронизируемая с плагином
      * @type {number}
      * @memberof HermesConnectionResponseDto
      */
     revision: number;
     /**
-     * , -
+     * События, пропущенные из-за переполнения очереди или превышения размера
      * @type {number}
      * @memberof HermesConnectionResponseDto
      */
     droppedEvents: number;
     /**
-     *
+     * Последняя ошибка приёма событий в очередь
      * @type {string}
      * @memberof HermesConnectionResponseDto
      */

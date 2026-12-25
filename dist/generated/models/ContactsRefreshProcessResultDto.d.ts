@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,31 +10,31 @@
  * Do not edit the class manually.
  */
 /**
- * ContactsRefreshProcessResultDto.
+ * Поле ContactsRefreshProcessResultDto.
  * @export
  * @interface ContactsRefreshProcessResultDto
  */
 export interface ContactsRefreshProcessResultDto {
     /**
-     * . .
+     * Количество обновлённых профилей. Для одного контакта каждый подходящий канал учитывается отдельно.
      * @type {number}
      * @memberof ContactsRefreshProcessResultDto
      */
     refreshed: number;
     /**
-     *
+     * Количество пропущенных профилей по каналам
      * @type {number}
      * @memberof ContactsRefreshProcessResultDto
      */
     skipped: number;
     /**
-     * ,
+     * Количество профилей, которые не удалось обновить в соответствующем канале
      * @type {number}
      * @memberof ContactsRefreshProcessResultDto
      */
     failed: number;
     /**
-     *
+     * Время выполнения в миллисекундах
      * @type {number}
      * @memberof ContactsRefreshProcessResultDto
      */

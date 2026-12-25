@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,37 +10,37 @@
  * Do not edit the class manually.
  */
 /**
- * TrainingWebsitePageSummaryDto.
+ * Поле TrainingWebsitePageSummaryDto.
  * @export
  * @interface TrainingWebsitePageSummaryDto
  */
 export interface TrainingWebsitePageSummaryDto {
     /**
-     * URL
+     * Фактический URL страницы
      * @type {string}
      * @memberof TrainingWebsitePageSummaryDto
      */
     url: string;
     /**
-     *
+     * Заголовок страницы
      * @type {string}
      * @memberof TrainingWebsitePageSummaryDto
      */
     title: string;
     /**
-     * AI-
+     * Смысл страницы по результату AI-анализа
      * @type {string}
      * @memberof TrainingWebsitePageSummaryDto
      */
     summary: string;
     /**
-     *
+     * Смысловая категория страницы
      * @type {string}
      * @memberof TrainingWebsitePageSummaryDto
      */
     category: string;
     /**
-     * 0 1
+     * Оценка полезности страницы от 0 до 1
      * @type {number}
      * @memberof TrainingWebsitePageSummaryDto
      */

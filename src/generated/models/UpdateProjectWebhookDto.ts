@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,49 +22,49 @@ import {
 } from './ProjectWebhookHeaderDto';
 
 /**
- * UpdateProjectWebhookDto.
+ * Поле UpdateProjectWebhookDto.
  * @export
  * @interface UpdateProjectWebhookDto
  */
 export interface UpdateProjectWebhookDto {
     /**
-     *
+     * Понятное пользователю название исходящего уведомления
      * @type {string}
      * @memberof UpdateProjectWebhookDto
      */
     name?: string;
     /**
-     * ,
+     * Типы событий, которые получит подписчик вебхука
      * @type {Array<string>}
      * @memberof UpdateProjectWebhookDto
      */
     events?: Array<UpdateProjectWebhookDtoEventsEnum>;
     /**
-     * , . http. Senler ; . standard-webhooks whsec_ Base64- 2464 . ; . null .
+     * Секрет подписи, выданный получателем. Только для http. При создании без поля Senler генерирует секрет; при обновлении без поля сохраняется текущий. Для standard-webhooks укажите whsec_ и Base64-ключ длиной 24–64 байта. Хранится зашифрованным; обычные ответы не содержат секрет. Пустая строка и null не допускаются.
      * @type {string}
      * @memberof UpdateProjectWebhookDto
      */
     webhookSecret?: string;
     /**
-     * http. hermes : .
+     * Обязателен для http. Для hermes не передавать: адрес выдаётся в ответе.
      * @type {string}
      * @memberof UpdateProjectWebhookDto
      */
     url?: string;
     /**
-     * . ; [] , . 16 . HMAC .
+     * Дополнительные заголовки для каждой доставки и теста. При обновлении массив заменяет весь набор; [] удаляет все заголовки, отсутствие поля сохраняет набор. До 16 КиБ суммарно. HMAC и служебные заголовки менять нельзя.
      * @type {Array<ProjectWebhookHeaderDto>}
      * @memberof UpdateProjectWebhookDto
      */
     customHeaders?: Array<ProjectWebhookHeaderDto>;
     /**
-     * . . ; secret .
+     * Изменить формат подписи для следующих отправок и повторов. Без этого поля сохраняется текущий формат. Ключ не перевыпускается; получите его представление через secret после изменения.
      * @type {string}
      * @memberof UpdateProjectWebhookDto
      */
     signatureScheme?: UpdateProjectWebhookDtoSignatureSchemeEnum;
     /**
-     *
+     * Включить или отключить отправку
      * @type {string}
      * @memberof UpdateProjectWebhookDto
      */

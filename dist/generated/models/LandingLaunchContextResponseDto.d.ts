@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,61 +12,61 @@
 import type { LandingSdkSubscriptionResponseDto } from './LandingSdkSubscriptionResponseDto';
 import type { LandingLaunchSubscribeActionDto } from './LandingLaunchSubscribeActionDto';
 /**
- * LandingLaunchContextResponseDto.
+ * Поле LandingLaunchContextResponseDto.
  * @export
  * @interface LandingLaunchContextResponseDto
  */
 export interface LandingLaunchContextResponseDto {
     /**
-     * SDK
+     * Продолжение подписки SDK без привязки к блоку
      * @type {LandingSdkSubscriptionResponseDto}
      * @memberof LandingLaunchContextResponseDto
      */
     sdkSubscription?: LandingSdkSubscriptionResponseDto;
     /**
-     * ID
+     * Публичный ID проекта
      * @type {string}
      * @memberof LandingLaunchContextResponseDto
      */
     projectPublicId: string;
     /**
-     * ID
+     * Публичный ID лендинга
      * @type {string}
      * @memberof LandingLaunchContextResponseDto
      */
     landingPublicId: string;
     /**
-     * ,
+     * Действие подписки, для которого выпущен токен запуска
      * @type {LandingLaunchSubscribeActionDto}
      * @memberof LandingLaunchContextResponseDto
      */
     action: LandingLaunchSubscribeActionDto;
     /**
-     *
+     * Источник трафика серверного контекста
      * @type {string}
      * @memberof LandingLaunchContextResponseDto
      */
     utmSource: string | null;
     /**
-     *
+     * Тип трафика серверного контекста
      * @type {string}
      * @memberof LandingLaunchContextResponseDto
      */
     utmMedium: string | null;
     /**
-     *
+     * Кампания серверного контекста
      * @type {string}
      * @memberof LandingLaunchContextResponseDto
      */
     utmCampaign: string | null;
     /**
-     *
+     * Вариант материала серверного контекста
      * @type {string}
      * @memberof LandingLaunchContextResponseDto
      */
     utmContent: string | null;
     /**
-     *
+     * Ключ или аудитория серверного контекста
      * @type {string}
      * @memberof LandingLaunchContextResponseDto
      */

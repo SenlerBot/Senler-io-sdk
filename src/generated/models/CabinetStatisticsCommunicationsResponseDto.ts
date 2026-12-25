@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -50,55 +50,55 @@ import {
 } from './StatisticsCommunicationsSummaryDto';
 
 /**
- * CabinetStatisticsCommunicationsResponseDto.
+ * Поле CabinetStatisticsCommunicationsResponseDto.
  * @export
  * @interface CabinetStatisticsCommunicationsResponseDto
  */
 export interface CabinetStatisticsCommunicationsResponseDto {
     /**
-     * ;
+     * Актуальность источников; задержка не скрывает накопленные данные
      * @type {Array<StatisticsSourceFreshnessDto>}
      * @memberof CabinetStatisticsCommunicationsResponseDto
      */
     freshness: Array<StatisticsSourceFreshnessDto>;
     /**
-     *
+     * Начало периода
      * @type {Date}
      * @memberof CabinetStatisticsCommunicationsResponseDto
      */
     periodStart: Date;
     /**
-     *
+     * Конец периода
      * @type {Date}
      * @memberof CabinetStatisticsCommunicationsResponseDto
      */
     periodEnd: Date;
     /**
-     *
+     * Гранулярность временного графика
      * @type {string}
      * @memberof CabinetStatisticsCommunicationsResponseDto
      */
     granularity: CabinetStatisticsCommunicationsResponseDtoGranularityEnum;
     /**
-     *
+     * Карточки сообщений и диалогов
      * @type {StatisticsCommunicationsSummaryDto}
      * @memberof CabinetStatisticsCommunicationsResponseDto
      */
     summary: StatisticsCommunicationsSummaryDto;
     /**
-     * ,
+     * Графики сообщений, диалогов и активности
      * @type {StatisticsCommunicationsChartsDto}
      * @memberof CabinetStatisticsCommunicationsResponseDto
      */
     charts: StatisticsCommunicationsChartsDto;
     /**
-     *
+     * Статистика времени ответа по операторам
      * @type {Array<StatisticsOperatorResponseBreakdownDto>}
      * @memberof CabinetStatisticsCommunicationsResponseDto
      */
     operators: Array<StatisticsOperatorResponseBreakdownDto>;
     /**
-     * , operator_user_id
+     * Детализация выбранного оператора, если передан operator_user_id
      * @type {StatisticsOperatorResponseDetailDto}
      * @memberof CabinetStatisticsCommunicationsResponseDto
      */

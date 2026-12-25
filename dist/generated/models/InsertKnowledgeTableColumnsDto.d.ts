@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,31 +10,31 @@
  * Do not edit the class manually.
  */
 /**
- * InsertKnowledgeTableColumnsDto.
+ * Поле InsertKnowledgeTableColumnsDto.
  * @export
  * @interface InsertKnowledgeTableColumnsDto
  */
 export interface InsertKnowledgeTableColumnsDto {
     /**
-     * . , .
+     * Идентификатор листа. Если не передан, используется первый лист.
      * @type {string}
      * @memberof InsertKnowledgeTableColumnsDto
      */
     sheetId?: string;
     /**
-     * .
+     * Проверить запрос и вернуть предварительный результат без изменения таблицы.
      * @type {boolean}
      * @memberof InsertKnowledgeTableColumnsDto
      */
     dryRun?: boolean;
     /**
-     * , , A C.
+     * Колонка, перед которой вставить новые колонки, например A или C.
      * @type {string}
      * @memberof InsertKnowledgeTableColumnsDto
      */
     startColumn: string;
     /**
-     * .
+     * Количество вставляемых колонок.
      * @type {number}
      * @memberof InsertKnowledgeTableColumnsDto
      */

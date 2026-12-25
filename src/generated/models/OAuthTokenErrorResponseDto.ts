@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,19 +14,19 @@
 
 import { mapValues } from '../runtime';
 /**
- * OAuthTokenErrorResponseDto.
+ * Поле OAuthTokenErrorResponseDto.
  * @export
  * @interface OAuthTokenErrorResponseDto
  */
 export interface OAuthTokenErrorResponseDto {
     /**
-     * OAuth 2.0
+     * Стандартный OAuth 2.0 код ошибки при получении токена
      * @type {string}
      * @memberof OAuthTokenErrorResponseDto
      */
     error: OAuthTokenErrorResponseDtoErrorEnum;
     /**
-     *
+     * Понятное описание причины ошибки
      * @type {string}
      * @memberof OAuthTokenErrorResponseDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -36,43 +36,43 @@ export interface InvitationsResendRequest {
  */
 export declare class AccessInvitationsApi extends runtime.BaseAPI {
     /**
-     * pending-. /.
-     *
+     * Отменяет pending-приглашение. Нельзя отменить уже принятое/отклонённое.
+     * Отменить приглашение
      */
     accessInvitationsDeleteInvitationsRaw(requestParameters: AccessInvitationsDeleteInvitationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SuccessResponseDto>>;
     /**
-     * pending-. /.
-     *
+     * Отменяет pending-приглашение. Нельзя отменить уже принятое/отклонённое.
+     * Отменить приглашение
      */
     accessInvitationsDeleteInvitations(requestParameters: AccessInvitationsDeleteInvitationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuccessResponseDto>;
     /**
-     * . ?status=pending|accepted|declined|expired|cancelled.
-     *
+     * Возвращает приглашения проекта. Можно фильтровать по ?status=pending|accepted|declined|expired|cancelled.
+     * Список приглашений проекта
      */
     accessInvitationsGetInvitationsRaw(requestParameters: AccessInvitationsGetInvitationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<InvitationListItemDto>>>;
     /**
-     * . ?status=pending|accepted|declined|expired|cancelled.
-     *
+     * Возвращает приглашения проекта. Можно фильтровать по ?status=pending|accepted|declined|expired|cancelled.
+     * Список приглашений проекта
      */
     accessInvitationsGetInvitations(requestParameters: AccessInvitationsGetInvitationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<InvitationListItemDto>>;
     /**
-     * user_id email. pending- ( 4 ). . can_manage_bookings.
-     *
+     * Создаёт приглашение по user_id или email. Если pending-приглашение уже существует — повторно отправляет (не чаще раз в 4 часа). Возвращает ссылку. Для привязки карточки специалиста требуется право can_manage_bookings.
+     * Создать приглашение в проект
      */
     accessInvitationsInvitationsRaw(requestParameters: AccessInvitationsInvitationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<InvitationCreatedResponseDto>>;
     /**
-     * user_id email. pending- ( 4 ). . can_manage_bookings.
-     *
+     * Создаёт приглашение по user_id или email. Если pending-приглашение уже существует — повторно отправляет (не чаще раз в 4 часа). Возвращает ссылку. Для привязки карточки специалиста требуется право can_manage_bookings.
+     * Создать приглашение в проект
      */
     accessInvitationsInvitations(requestParameters: AccessInvitationsInvitationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<InvitationCreatedResponseDto>;
     /**
-     * ID 4 . can_manage_bookings.
-     *
+     * Отправляет действующее приглашение по его ID с интервалом не менее 4 часов. Для приглашения специалиста требуется право can_manage_bookings.
+     * Повторно отправить приглашение в проект
      */
     invitationsResendRaw(requestParameters: InvitationsResendRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<InvitationCreatedResponseDto>>;
     /**
-     * ID 4 . can_manage_bookings.
-     *
+     * Отправляет действующее приглашение по его ID с интервалом не менее 4 часов. Для приглашения специалиста требуется право can_manage_bookings.
+     * Повторно отправить приглашение в проект
      */
     invitationsResend(requestParameters: InvitationsResendRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<InvitationCreatedResponseDto>;
 }

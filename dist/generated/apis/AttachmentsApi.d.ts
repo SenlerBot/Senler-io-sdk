@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -99,163 +99,163 @@ export interface SendToSelfRecipientVkConfirmRequest {
  */
 export declare class AttachmentsApi extends runtime.BaseAPI {
     /**
-     * .
-     *
+     * Подтверждает завершённую загрузку и создаёт ссылку на вложение канала.
+     * Подтвердить вложение канала
      */
     channelsConfirmRaw(requestParameters: ChannelsConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ConfirmUploadResponseDto>>;
     /**
-     * .
-     *
+     * Подтверждает завершённую загрузку и создаёт ссылку на вложение канала.
+     * Подтвердить вложение канала
      */
     channelsConfirm(requestParameters: ChannelsConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ConfirmUploadResponseDto>;
     /**
-     * URL attachment_id , PDF, , , . URL Content-Type, HTML-. . 20 40 URL, ; . fileId . .
-     * URL attachment_id
+     * По прямому публичному URL или attachment_id загружает изображение, PDF, документ, аудио, видео или архив разрешённого для загрузки типа. URL должен возвращать файл с корректным Content-Type, а не HTML-страницу. Подтверждает файл с учётом квоты проекта. Максимум 20 МБ и 40 мегапикселей для изображений по URL, включая кадры анимации; меньший лимит проекта сохраняется. Передайте fileId из ответа в существующий метод отправки. Сообщение автоматически не отправляется.
+     * Импортировать вложение канала по URL или attachment_id
      */
     channelsFromUrlRaw(requestParameters: ChannelsFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ConfirmUploadResponseDto>>;
     /**
-     * URL attachment_id , PDF, , , . URL Content-Type, HTML-. . 20 40 URL, ; . fileId . .
-     * URL attachment_id
+     * По прямому публичному URL или attachment_id загружает изображение, PDF, документ, аудио, видео или архив разрешённого для загрузки типа. URL должен возвращать файл с корректным Content-Type, а не HTML-страницу. Подтверждает файл с учётом квоты проекта. Максимум 20 МБ и 40 мегапикселей для изображений по URL, включая кадры анимации; меньший лимит проекта сохраняется. Передайте fileId из ответа в существующий метод отправки. Сообщение автоматически не отправляется.
+     * Импортировать вложение канала по URL или attachment_id
      */
     channelsFromUrl(requestParameters: ChannelsFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ConfirmUploadResponseDto>;
     /**
-     * S3- .
-     * S3-
+     * Создаёт временную S3-ссылку для загрузки вложения в указанном канале.
+     * Получить S3-ссылку для вложения канала
      */
     channelsUploadUrlRaw(requestParameters: ChannelsUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetUploadUrlResponseDto>>;
     /**
-     * S3- .
-     * S3-
+     * Создаёт временную S3-ссылку для загрузки вложения в указанном канале.
+     * Получить S3-ссылку для вложения канала
      */
     channelsUploadUrl(requestParameters: ChannelsUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetUploadUrlResponseDto>;
     /**
-     * .
-     *
+     * Подтверждает завершённую загрузку и создаёт вложение существующего диалога.
+     * Подтвердить вложение существующего диалога
      */
     dialogsConfirmRaw(requestParameters: DialogsConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ConfirmUploadResponseDto>>;
     /**
-     * .
-     *
+     * Подтверждает завершённую загрузку и создаёт вложение существующего диалога.
+     * Подтвердить вложение существующего диалога
      */
     dialogsConfirm(requestParameters: DialogsConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ConfirmUploadResponseDto>;
     /**
-     * URL attachment_id , PDF, , , . URL Content-Type, HTML-. . 20 40 URL, ; . fileId . .
-     * URL attachment_id
+     * По прямому публичному URL или attachment_id загружает изображение, PDF, документ, аудио, видео или архив разрешённого для загрузки типа. URL должен возвращать файл с корректным Content-Type, а не HTML-страницу. Подтверждает файл с учётом квоты проекта. Максимум 20 МБ и 40 мегапикселей для изображений по URL, включая кадры анимации; меньший лимит проекта сохраняется. Передайте fileId из ответа в существующий метод отправки. Сообщение автоматически не отправляется.
+     * Импортировать вложение диалога по URL или attachment_id
      */
     dialogsFromUrlRaw(requestParameters: DialogsFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ConfirmUploadResponseDto>>;
     /**
-     * URL attachment_id , PDF, , , . URL Content-Type, HTML-. . 20 40 URL, ; . fileId . .
-     * URL attachment_id
+     * По прямому публичному URL или attachment_id загружает изображение, PDF, документ, аудио, видео или архив разрешённого для загрузки типа. URL должен возвращать файл с корректным Content-Type, а не HTML-страницу. Подтверждает файл с учётом квоты проекта. Максимум 20 МБ и 40 мегапикселей для изображений по URL, включая кадры анимации; меньший лимит проекта сохраняется. Передайте fileId из ответа в существующий метод отправки. Сообщение автоматически не отправляется.
+     * Импортировать вложение диалога по URL или attachment_id
      */
     dialogsFromUrl(requestParameters: DialogsFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ConfirmUploadResponseDto>;
     /**
-     * S3- .
-     * S3-
+     * Создаёт временную S3-ссылку для загрузки вложения в существующий диалог.
+     * Получить S3-ссылку для вложения существующего диалога
      */
     dialogsUploadUrlRaw(requestParameters: DialogsUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetUploadUrlResponseDto>>;
     /**
-     * S3- .
-     * S3-
+     * Создаёт временную S3-ссылку для загрузки вложения в существующий диалог.
+     * Получить S3-ссылку для вложения существующего диалога
      */
     dialogsUploadUrl(requestParameters: DialogsUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetUploadUrlResponseDto>;
     /**
-     * . .
-     *
+     * Скачивает вложение по короткоживущему токену. Токен создаётся авторизованным запросом и живёт несколько минут.
+     * Скачать вложение по короткому токену
      */
     getDownloadRaw(requestParameters: GetDownloadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Blob>>;
     /**
-     * . .
-     *
+     * Скачивает вложение по короткоживущему токену. Токен создаётся авторизованным запросом и живёт несколько минут.
+     * Скачать вложение по короткому токену
      */
     getDownload(requestParameters: GetDownloadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Blob>;
     /**
-     * .
-     *
+     * Создаёт короткоживущую ссылку для скачивания файла из хранилища или напрямую с платформы без раскрытия токенов платформы.
+     * Получить ссылку для скачивания вложения
      */
     getDownloadUrlRaw(requestParameters: GetDownloadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AttachmentDownloadUrlResponseDto>>;
     /**
-     * .
-     *
+     * Создаёт короткоживущую ссылку для скачивания файла из хранилища или напрямую с платформы без раскрытия токенов платформы.
+     * Получить ссылку для скачивания вложения
      */
     getDownloadUrl(requestParameters: GetDownloadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AttachmentDownloadUrlResponseDto>;
     /**
-     * .
-     *
+     * Возвращает активных участников проекта с правом управления диалогами и привязкой к платформе исходного сообщения.
+     * Получить получателей для пересылки вложения себе
      */
     getSendToSelfRecipientsRaw(requestParameters: GetSendToSelfRecipientsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AttachmentSendToSelfRecipientsResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает активных участников проекта с правом управления диалогами и привязкой к платформе исходного сообщения.
+     * Получить получателей для пересылки вложения себе
      */
     getSendToSelfRecipients(requestParameters: GetSendToSelfRecipientsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AttachmentSendToSelfRecipientsResponseDto>;
     /**
-     * . AI-.
-     *
+     * Запускает загрузку выбранного файла из исходного сообщения. Операция идемпотентна и не запускает AI-распознавание.
+     * Загрузить отложенное историческое вложение
      */
     loadRaw(requestParameters: LoadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AttachmentLoadResponseDto>>;
     /**
-     * . AI-.
-     *
+     * Запускает загрузку выбранного файла из исходного сообщения. Операция идемпотентна и не запускает AI-распознавание.
+     * Загрузить отложенное историческое вложение
      */
     load(requestParameters: LoadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AttachmentLoadResponseDto>;
     /**
-     * .
-     *
+     * Подтверждает завершённую загрузку и создаёт вложение локального тестового черновика.
+     * Подтвердить вложение локального тестового черновика
      */
     projectsDraftsConfirmRaw(requestParameters: ProjectsDraftsConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ConfirmUploadResponseDto>>;
     /**
-     * .
-     *
+     * Подтверждает завершённую загрузку и создаёт вложение локального тестового черновика.
+     * Подтвердить вложение локального тестового черновика
      */
     projectsDraftsConfirm(requestParameters: ProjectsDraftsConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ConfirmUploadResponseDto>;
     /**
-     * URL attachment_id , PDF , . URL Content-Type. fileId . 20 , 40 URL . .
-     * URL attachment_id
+     * По прямому публичному URL или attachment_id загружает вложение, включая PDF и другие разрешённые типы файлов, для указанного черновика. URL должен возвращать файл с корректным Content-Type. Возвращает fileId для дальнейшей отправки. Максимум 20 МБ, 40 мегапикселей для изображений по URL и действующие лимиты проекта. Тест не запускается.
+     * Импортировать вложение тестового черновика по URL или attachment_id
      */
     projectsDraftsFromUrlRaw(requestParameters: ProjectsDraftsFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ConfirmUploadResponseDto>>;
     /**
-     * URL attachment_id , PDF , . URL Content-Type. fileId . 20 , 40 URL . .
-     * URL attachment_id
+     * По прямому публичному URL или attachment_id загружает вложение, включая PDF и другие разрешённые типы файлов, для указанного черновика. URL должен возвращать файл с корректным Content-Type. Возвращает fileId для дальнейшей отправки. Максимум 20 МБ, 40 мегапикселей для изображений по URL и действующие лимиты проекта. Тест не запускается.
+     * Импортировать вложение тестового черновика по URL или attachment_id
      */
     projectsDraftsFromUrl(requestParameters: ProjectsDraftsFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ConfirmUploadResponseDto>;
     /**
-     * S3- .
-     * S3-
+     * Создаёт временную S3-ссылку для загрузки вложения в локальный тестовый черновик.
+     * Получить S3-ссылку для вложения локального тестового черновика
      */
     projectsDraftsUploadUrlRaw(requestParameters: ProjectsDraftsUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetUploadUrlResponseDto>>;
     /**
-     * S3- .
-     * S3-
+     * Создаёт временную S3-ссылку для загрузки вложения в локальный тестовый черновик.
+     * Получить S3-ссылку для вложения локального тестового черновика
      */
     projectsDraftsUploadUrl(requestParameters: ProjectsDraftsUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetUploadUrlResponseDto>;
     /**
-     * API. read-like : .
-     *
+     * Пересылает или копирует исходное сообщение с вложением выбранному участнику проекта средствами платформы без скачивания файла в API. Это read-like операция: она не меняет диалог и только передаёт уже доступное пользователю вложение.
+     * Переслать исходное сообщение с вложением выбранному получателю
      */
     sendToSelfRaw(requestParameters: SendToSelfRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AttachmentSendToSelfResponseDto>>;
     /**
-     * API. read-like : .
-     *
+     * Пересылает или копирует исходное сообщение с вложением выбранному участнику проекта средствами платформы без скачивания файла в API. Это read-like операция: она не меняет диалог и только передаёт уже доступное пользователю вложение.
+     * Переслать исходное сообщение с вложением выбранному получателю
      */
     sendToSelf(requestParameters: SendToSelfRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AttachmentSendToSelfResponseDto>;
     /**
-     * Telegram/MAX deep-link . VK ID AllowMessagesFromCommunity; VK ID , VK_AUTH_REQUIRED.
-     *
+     * Для Telegram/MAX создаёт deep-link текущего бота. Для VK возвращает ID сообщества для виджета AllowMessagesFromCommunity; если VK ID не привязан, возвращает VK_AUTH_REQUIRED.
+     * Получить ссылку добавления получателя для пересылки себе
      */
     sendToSelfRecipientLinkRaw(requestParameters: SendToSelfRecipientLinkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AttachmentSendToSelfRecipientLinkResponseDto>>;
     /**
-     * Telegram/MAX deep-link . VK ID AllowMessagesFromCommunity; VK ID , VK_AUTH_REQUIRED.
-     *
+     * Для Telegram/MAX создаёт deep-link текущего бота. Для VK возвращает ID сообщества для виджета AllowMessagesFromCommunity; если VK ID не привязан, возвращает VK_AUTH_REQUIRED.
+     * Получить ссылку добавления получателя для пересылки себе
      */
     sendToSelfRecipientLink(requestParameters: SendToSelfRecipientLinkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AttachmentSendToSelfRecipientLinkResponseDto>;
     /**
-     * VK, .
-     * VK-
+     * Проверяет разрешение сообщений от сообщества VK, создаёт или обновляет контакта канала и связывает его с текущим участником проекта.
+     * Подтвердить VK-получателя для пересылки вложения себе
      */
     sendToSelfRecipientVkConfirmRaw(requestParameters: SendToSelfRecipientVkConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AttachmentSendToSelfRecipientDto>>;
     /**
-     * VK, .
-     * VK-
+     * Проверяет разрешение сообщений от сообщества VK, создаёт или обновляет контакта канала и связывает его с текущим участником проекта.
+     * Подтвердить VK-получателя для пересылки вложения себе
      */
     sendToSelfRecipientVkConfirm(requestParameters: SendToSelfRecipientVkConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AttachmentSendToSelfRecipientDto>;
 }

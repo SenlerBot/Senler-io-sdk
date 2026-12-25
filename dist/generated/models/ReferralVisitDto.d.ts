@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,19 +10,19 @@
  * Do not edit the class manually.
  */
 /**
- * ReferralVisitDto.
+ * Поле ReferralVisitDto.
  * @export
  * @interface ReferralVisitDto
  */
 export interface ReferralVisitDto {
     /**
-     * ID /r/ /p/
+     * Публичный ID проекта для /r/ или псевдоним для /p/
      * @type {string}
      * @memberof ReferralVisitDto
      */
     code: string;
     /**
-     * project /r/<public_id>, alias /p/<>
+     * project для /r/<public_id>, alias для /p/<имя>
      * @type {string}
      * @memberof ReferralVisitDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,49 +10,49 @@
  * Do not edit the class manually.
  */
 /**
- * ProjectAiProviderCredentialResponseDto.
+ * Поле ProjectAiProviderCredentialResponseDto.
  * @export
  * @interface ProjectAiProviderCredentialResponseDto
  */
 export interface ProjectAiProviderCredentialResponseDto {
     /**
-     * id.
+     * Поле id.
      * @type {string}
      * @memberof ProjectAiProviderCredentialResponseDto
      */
     id: string;
     /**
-     * : openai, openrouter.
+     * Допустимые значения: openai, openrouter.
      * @type {string}
      * @memberof ProjectAiProviderCredentialResponseDto
      */
     provider: ProjectAiProviderCredentialResponseDtoProviderEnum;
     /**
-     *
+     * Безопасная маска подключённого ключа
      * @type {string}
      * @memberof ProjectAiProviderCredentialResponseDto
      */
     keyHint: string;
     /**
-     * : valid, invalid, unverified.
+     * Допустимые значения: valid, invalid, unverified.
      * @type {string}
      * @memberof ProjectAiProviderCredentialResponseDto
      */
     status: ProjectAiProviderCredentialResponseDtoStatusEnum;
     /**
-     * checked at.
+     * Поле checked at.
      * @type {Date}
      * @memberof ProjectAiProviderCredentialResponseDto
      */
     checkedAt: Date | null;
     /**
-     * created at.
+     * Поле created at.
      * @type {Date}
      * @memberof ProjectAiProviderCredentialResponseDto
      */
     createdAt: Date;
     /**
-     * updated at.
+     * Поле updated at.
      * @type {Date}
      * @memberof ProjectAiProviderCredentialResponseDto
      */

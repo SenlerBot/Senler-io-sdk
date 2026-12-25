@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,37 +10,37 @@
  * Do not edit the class manually.
  */
 /**
- * EventChatChangeDto.
+ * Поле EventChatChangeDto.
  * @export
  * @interface EventChatChangeDto
  */
 export interface EventChatChangeDto {
     /**
-     * /
+     * Кто добавил участника/бота
      * @type {string}
      * @memberof EventChatChangeDto
      */
     addedByUserId?: string;
     /**
-     *
+     * Имя участника
      * @type {string}
      * @memberof EventChatChangeDto
      */
     memberFirstName?: string;
     /**
-     *
+     * Фамилия участника
      * @type {string}
      * @memberof EventChatChangeDto
      */
     memberLastName?: string;
     /**
-     *
+     * Текущий заголовок чата
      * @type {string}
      * @memberof EventChatChangeDto
      */
     chatTitle?: string;
     /**
-     *
+     * Новый заголовок чата
      * @type {string}
      * @memberof EventChatChangeDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,19 +10,19 @@
  * Do not edit the class manually.
  */
 /**
- * InstallationSetupStepStateResponseDto.
+ * Поле InstallationSetupStepStateResponseDto.
  * @export
  * @interface InstallationSetupStepStateResponseDto
  */
 export interface InstallationSetupStepStateResponseDto {
     /**
-     *
+     * Статус шага настройки
      * @type {string}
      * @memberof InstallationSetupStepStateResponseDto
      */
     status: InstallationSetupStepStateResponseDtoStatusEnum;
     /**
-     * , (mixed type)
+     * Данные, отправленные пользователем на шаге (mixed type)
      * @type {{ [key: string]: any; }}
      * @memberof InstallationSetupStepStateResponseDto
      */
@@ -30,7 +30,7 @@ export interface InstallationSetupStepStateResponseDto {
         [key: string]: any;
     } | null;
     /**
-     *  (mixed type)
+     * Результат выполнения шага настройки (mixed type)
      * @type {{ [key: string]: any; }}
      * @memberof InstallationSetupStepStateResponseDto
      */
@@ -38,13 +38,13 @@ export interface InstallationSetupStepStateResponseDto {
         [key: string]: any;
     } | null;
     /**
-     *
+     * Дата и время завершения шага
      * @type {Date}
      * @memberof InstallationSetupStepStateResponseDto
      */
     completedAt?: Date | null;
     /**
-     *
+     * Дата и время пропуска шага
      * @type {Date}
      * @memberof InstallationSetupStepStateResponseDto
      */

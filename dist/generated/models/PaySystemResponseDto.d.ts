@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,73 +10,73 @@
  * Do not edit the class manually.
  */
 /**
- * PaySystemResponseDto.
+ * Поле PaySystemResponseDto.
  * @export
  * @interface PaySystemResponseDto
  */
 export interface PaySystemResponseDto {
     /**
-     * ID
+     * ID платёжной системы
      * @type {string}
      * @memberof PaySystemResponseDto
      */
     id: string;
     /**
-     *
+     * Название
      * @type {string}
      * @memberof PaySystemResponseDto
      */
     name: string;
     /**
-     *
+     * Стабильный код провайдера
      * @type {string}
      * @memberof PaySystemResponseDto
      */
     provider: PaySystemResponseDtoProviderEnum;
     /**
-     * checkout: redirect
+     * Тип checkout: redirect или встроенный криптоплатёж
      * @type {string}
      * @memberof PaySystemResponseDto
      */
     checkoutType: PaySystemResponseDtoCheckoutTypeEnum;
     /**
-     * (ISO 4217)
+     * Валюта (ISO 4217)
      * @type {string}
      * @memberof PaySystemResponseDto
      */
     currency: string;
     /**
-     * , (/); : 1.25 = 125
+     * Минимальная сумма, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof PaySystemResponseDto
      */
     minAmount: number;
     /**
-     * , (/); : 1.25 = 125
+     * Максимальная сумма, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof PaySystemResponseDto
      */
     maxAmount: number;
     /**
-     *
+     * Поддержка пополнения баланса
      * @type {boolean}
      * @memberof PaySystemResponseDto
      */
     topup: boolean;
     /**
-     *
+     * Поддержка автоматических возвратов
      * @type {boolean}
      * @memberof PaySystemResponseDto
      */
     supportsRefunds: boolean;
     /**
-     * payment_settings
+     * Обязательные поля в payment_settings для данной платёжной системы
      * @type {Array<string>}
      * @memberof PaySystemResponseDto
      */
     requiredSettings: Array<string>;
     /**
-     *
+     * Описание способов оплаты
      * @type {string}
      * @memberof PaySystemResponseDto
      */

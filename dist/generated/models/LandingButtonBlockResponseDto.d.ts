@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,25 +12,25 @@
 import type { LandingCoverBlockResponseDtoAction } from './LandingCoverBlockResponseDtoAction';
 import type { LandingButtonBlockPayloadDto } from './LandingButtonBlockPayloadDto';
 /**
- * LandingButtonBlockResponseDto.
+ * Поле LandingButtonBlockResponseDto.
  * @export
  * @interface LandingButtonBlockResponseDto
  */
 export interface LandingButtonBlockResponseDto {
     /**
-     * ID
+     * Стабильный логический ID блока
      * @type {string}
      * @memberof LandingButtonBlockResponseDto
      */
     id: string;
     /**
-     * ID
+     * ID физического документа текущей версии блока
      * @type {string}
      * @memberof LandingButtonBlockResponseDto
      */
     documentId: string;
     /**
-     *
+     * Ключ позиции для сортировки
      * @type {string}
      * @memberof LandingButtonBlockResponseDto
      */
@@ -42,25 +42,25 @@ export interface LandingButtonBlockResponseDto {
      */
     action: LandingCoverBlockResponseDtoAction | null;
     /**
-     *
+     * Показывать блок на странице
      * @type {boolean}
      * @memberof LandingButtonBlockResponseDto
      */
     isVisible: boolean;
     /**
-     * optimistic locking
+     * Ревизия блока для optimistic locking
      * @type {number}
      * @memberof LandingButtonBlockResponseDto
      */
     revision: number;
     /**
-     *
+     * Тип блока
      * @type {string}
      * @memberof LandingButtonBlockResponseDto
      */
     type: LandingButtonBlockResponseDtoTypeEnum;
     /**
-     *
+     * Содержимое кнопки
      * @type {LandingButtonBlockPayloadDto}
      * @memberof LandingButtonBlockResponseDto
      */

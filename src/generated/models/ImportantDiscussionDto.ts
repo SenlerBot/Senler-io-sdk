@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,109 +22,109 @@ import {
 } from './ImportantDiscussionMetricConnectionDto';
 
 /**
- * ImportantDiscussionDto.
+ * Поле ImportantDiscussionDto.
  * @export
  * @interface ImportantDiscussionDto
  */
 export interface ImportantDiscussionDto {
     /**
-     *
+     * Краткое название темы
      * @type {string}
      * @memberof ImportantDiscussionDto
      */
     title: string;
     /**
-     *
+     * Что происходило в диалогах по теме
      * @type {string}
      * @memberof ImportantDiscussionDto
      */
     summary: string;
     /**
-     *
+     * Количество уникальных диалогов по теме
      * @type {number}
      * @memberof ImportantDiscussionDto
      */
     dialogCount: number;
     /**
-     *
+     * Доля темы среди диалогов периода в процентах
      * @type {number}
      * @memberof ImportantDiscussionDto
      */
     sharePercent: number;
     /**
-     *
+     * Первое появление темы
      * @type {Date}
      * @memberof ImportantDiscussionDto
      */
     firstSeen: Date;
     /**
-     *
+     * Последнее появление темы
      * @type {Date}
      * @memberof ImportantDiscussionDto
      */
     lastSeen: Date;
     /**
-     *
+     * Динамика темы внутри периода
      * @type {string}
      * @memberof ImportantDiscussionDto
      */
     trend: ImportantDiscussionDtoTrendEnum;
     /**
-     *
+     * Универсальный тип обсуждения
      * @type {string}
      * @memberof ImportantDiscussionDto
      */
     kind: ImportantDiscussionDtoKindEnum;
     /**
-     *
+     * Состояние обсуждения или намерения
      * @type {string}
      * @memberof ImportantDiscussionDto
      */
     state: ImportantDiscussionDtoStateEnum;
     /**
-     * ; kind=issue
+     * Предполагаемая область причины; только для kind=issue
      * @type {string}
      * @memberof ImportantDiscussionDto
      */
     likelyCauseScope?: ImportantDiscussionDtoLikelyCauseScopeEnum;
     /**
-     *
+     * Влияние темы на клиентов или бизнес
      * @type {string}
      * @memberof ImportantDiscussionDto
      */
     businessImpact: string;
     /**
-     *
+     * Конкретные действия по теме
      * @type {Array<string>}
      * @memberof ImportantDiscussionDto
      */
     recommendations: Array<string>;
     /**
-     * ID ,
+     * ID диалогов, подтверждающих тему
      * @type {Array<string>}
      * @memberof ImportantDiscussionDto
      */
     dialogIds: Array<string>;
     /**
-     * , dialog_ids
+     * Непрозрачная ссылка на полную выборку диалогов, если она не помещается в dialog_ids
      * @type {string}
      * @memberof ImportantDiscussionDto
      */
     selectionRef?: string;
     /**
-     *
+     * Приоритет темы
      * @type {string}
      * @memberof ImportantDiscussionDto
      */
     priority: ImportantDiscussionDtoPriorityEnum;
     /**
-     *
+     * Уверенность определения темы
      * @type {string}
      * @memberof ImportantDiscussionDto
      */
     confidence: ImportantDiscussionDtoConfidenceEnum;
     /**
-     *
+     * Проверенные связи темы с событийными метриками на уровне диалогов
      * @type {Array<ImportantDiscussionMetricConnectionDto>}
      * @memberof ImportantDiscussionDto
      */

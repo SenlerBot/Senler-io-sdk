@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -130,233 +130,233 @@ export interface UpdateDraftWizardRequest {
  */
 export declare class AgentAuthoringApi extends runtime.BaseAPI {
     /**
-     * . ; publishDraft. . , instruction, , markdown AgentInstructionReferences_resolve .
-     *
+     * Создаёт выключенного агента без автозапуска и автоназначения. Настройки сохраняются только методами черновика; для применения вызовите publishDraft. Включение агента выполняется отдельно после публикации. Если инструкция упоминает поддерживаемые ресурсы, создайте оболочку агента без instruction, подключите ресурсы, получите для каждого готовый markdown методом AgentInstructionReferences_resolve и только затем сохраните итоговую инструкцию.
+     * Создать безопасный черновик агента
      */
     agentAuthoringDraftsRaw(requestParameters: AgentAuthoringDraftsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentSettingsResponseDto>>;
     /**
-     * . ; publishDraft. . , instruction, , markdown AgentInstructionReferences_resolve .
-     *
+     * Создаёт выключенного агента без автозапуска и автоназначения. Настройки сохраняются только методами черновика; для применения вызовите publishDraft. Включение агента выполняется отдельно после публикации. Если инструкция упоминает поддерживаемые ресурсы, создайте оболочку агента без instruction, подключите ресурсы, получите для каждого готовый markdown методом AgentInstructionReferences_resolve и только затем сохраните итоговую инструкцию.
+     * Создать безопасный черновик агента
      */
     agentAuthoringDrafts(requestParameters: AgentAuthoringDraftsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentSettingsResponseDto>;
     /**
-     * . : . . conflict_fields , ; agents.draft_conflict . . ; . .
-     *
+     * Публикует весь сохранённый черновик и связанные ресурсы. Сначала прочитайте рабочие настройки и текущий черновик: посторонние неопубликованные изменения не входят автоматически в согласованный объём. Сервер сохраняет новые рабочие значения нетронутых полей и объединяет независимые правки текста. conflict_fields указывает поля, которые нужно разрешить явной записью выбранного значения; неразрешённый конфликт возвращает agents.draft_conflict без публикации. Обязательные версии от вызывающего не требуются. Публикация сама по себе не активирует агента и не включает автоназначение; явно изменённые в черновике настройки назначения также публикуются. Уже явно запрошенная публикация согласованного набора изменений не требует повторного подтверждения.
+     * Опубликовать существующий черновик
      */
     draftPublishRaw(requestParameters: DraftPublishRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentSettingsResponseDto>>;
     /**
-     * . : . . conflict_fields , ; agents.draft_conflict . . ; . .
-     *
+     * Публикует весь сохранённый черновик и связанные ресурсы. Сначала прочитайте рабочие настройки и текущий черновик: посторонние неопубликованные изменения не входят автоматически в согласованный объём. Сервер сохраняет новые рабочие значения нетронутых полей и объединяет независимые правки текста. conflict_fields указывает поля, которые нужно разрешить явной записью выбранного значения; неразрешённый конфликт возвращает agents.draft_conflict без публикации. Обязательные версии от вызывающего не требуются. Публикация сама по себе не активирует агента и не включает автоназначение; явно изменённые в черновике настройки назначения также публикуются. Уже явно запрошенная публикация согласованного набора изменений не требует повторного подтверждения.
+     * Опубликовать существующий черновик
      */
     draftPublish(requestParameters: DraftPublishRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentSettingsResponseDto>;
     /**
-     * . . . JSON null, .
-     *
+     * Создаёт черновик с серверным основанием для сравнения с рабочими настройками. Существующий черновик сохраняется. Метод не принимает тело. Если чтение инструкции черновика вернуло JSON null, используйте этот метод перед правкой черновика.
+     * Создать снимок опубликованных настроек в черновике
      */
     draftSnapshotRaw(requestParameters: DraftSnapshotRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentDraftSettingsResponseDto>>;
     /**
-     * . . . JSON null, .
-     *
+     * Создаёт черновик с серверным основанием для сравнения с рабочими настройками. Существующий черновик сохраняется. Метод не принимает тело. Если чтение инструкции черновика вернуло JSON null, используйте этот метод перед правкой черновика.
+     * Создать снимок опубликованных настроек в черновике
      */
     draftSnapshot(requestParameters: DraftSnapshotRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDraftSettingsResponseDto>;
     /**
-     * . , , Markdown- . markdown . . patchDraftInstruction .
-     * @-
+     * Используйте после создания ресурса и настройки доступа к нему. Метод проверяет проект, активность и подключение ресурса, затем возвращает каноническую Markdown-ссылку редактора. Вставляйте markdown в инструкцию без ручного изменения. Для нескольких ресурсов вызовите метод параллельно. После этого сохраните инструкцию методом patchDraftInstruction вместе с источниками и правами базы данных.
+     * Получить готовую @-ссылку на подключённый ресурс агента
      */
     getInstructionReferenceRaw(requestParameters: GetInstructionReferenceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentInstructionReferenceResponseDto>>;
     /**
-     * . , , Markdown- . markdown . . patchDraftInstruction .
-     * @-
+     * Используйте после создания ресурса и настройки доступа к нему. Метод проверяет проект, активность и подключение ресурса, затем возвращает каноническую Markdown-ссылку редактора. Вставляйте markdown в инструкцию без ручного изменения. Для нескольких ресурсов вызовите метод параллельно. После этого сохраните инструкцию методом patchDraftInstruction вместе с источниками и правами базы данных.
+     * Получить готовую @-ссылку на подключённый ресурс агента
      */
     getInstructionReference(requestParameters: GetInstructionReferenceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentInstructionReferenceResponseDto>;
     /**
-     * .
-     *
+     * Сохраняет только автозапуск и автоназначение в черновик.
+     * Изменить назначение в черновике агента
      */
     updateDraftAssignmentRaw(requestParameters: UpdateDraftAssignmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentDraftSettingsResponseDto>>;
     /**
-     * .
-     *
+     * Сохраняет только автозапуск и автоназначение в черновик.
+     * Изменить назначение в черновике агента
      */
     updateDraftAssignment(requestParameters: UpdateDraftAssignmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDraftSettingsResponseDto>;
     /**
-     * . .
-     * -
+     * Задаёт разрешённые услуги и действия. Политика начинает действовать после публикации агента.
+     * Настроить доступ черновика агента к онлайн-записи
      */
     updateDraftBookingRaw(requestParameters: UpdateDraftBookingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentDraftSettingsResponseDto>>;
     /**
-     * . .
-     * -
+     * Задаёт разрешённые услуги и действия. Политика начинает действовать после публикации агента.
+     * Настроить доступ черновика агента к онлайн-записи
      */
     updateDraftBooking(requestParameters: UpdateDraftBookingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDraftSettingsResponseDto>;
     /**
-     * .
-     *
+     * Сохраняет только флаги и модели возможностей в черновик.
+     * Изменить возможности в черновике агента
      */
     updateDraftCapabilitiesRaw(requestParameters: UpdateDraftCapabilitiesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentDraftSettingsResponseDto>>;
     /**
-     * .
-     *
+     * Сохраняет только флаги и модели возможностей в черновик.
+     * Изменить возможности в черновике агента
      */
     updateDraftCapabilities(requestParameters: UpdateDraftCapabilitiesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDraftSettingsResponseDto>;
     /**
-     * . .
-     *
+     * Сохраняет метаданные черновика. Каналы настраиваются в правилах назначения агента.
+     * Изменить контекст в черновике агента
      */
     updateDraftContextRaw(requestParameters: UpdateDraftContextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentDraftSettingsResponseDto>>;
     /**
-     * . .
-     *
+     * Сохраняет метаданные черновика. Каналы настраиваются в правилах назначения агента.
+     * Изменить контекст в черновике агента
      */
     updateDraftContext(requestParameters: UpdateDraftContextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDraftSettingsResponseDto>;
     /**
-     * .
-     *
+     * Сохраняет отдельно только режим ручного или автоматического создания.
+     * Изменить режим создания в черновике агента
      */
     updateDraftCreationRaw(requestParameters: UpdateDraftCreationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentDraftSettingsResponseDto>>;
     /**
-     * .
-     *
+     * Сохраняет отдельно только режим ручного или автоматического создания.
+     * Изменить режим создания в черновике агента
      */
     updateDraftCreation(requestParameters: UpdateDraftCreationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDraftSettingsResponseDto>;
     /**
-     * . AgentInstructionReferences_resolve resource_type=funnel_stage.
-     *
+     * Сохраняет разрешённые этапы в черновике. Для вставки этапа в инструкцию используйте AgentInstructionReferences_resolve с resource_type=funnel_stage.
+     * Настроить доступ черновика агента к этапам воронок
      */
     updateDraftFunnelsRaw(requestParameters: UpdateDraftFunnelsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentDraftSettingsResponseDto>>;
     /**
-     * . AgentInstructionReferences_resolve resource_type=funnel_stage.
-     *
+     * Сохраняет разрешённые этапы в черновике. Для вставки этапа в инструкцию используйте AgentInstructionReferences_resolve с resource_type=funnel_stage.
+     * Настроить доступ черновика агента к этапам воронок
      */
     updateDraftFunnels(requestParameters: UpdateDraftFunnelsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDraftSettingsResponseDto>;
     /**
-     * . . . ; . . .
-     *
+     * Сохраняет только права и источники базы данных в черновик. При удалении или замене источников проверьте во всей актуальной инструкции упоминания прежних материалов и зависящие от них правила. Используйте текст из контекста или получите его отдельно. Исправляйте только затронутые места; новые источники и текст можно сохранить вместе методом изменения инструкции. После всех правок один раз перечитайте результат. Простое изменение прав или добавление источника без замены существующих не требует перечитывания всей инструкции.
+     * Изменить базу данных в черновике агента
      */
     updateDraftKnowledgeBaseRaw(requestParameters: UpdateDraftKnowledgeBaseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentDraftSettingsResponseDto>>;
     /**
-     * . . . ; . . .
-     *
+     * Сохраняет только права и источники базы данных в черновик. При удалении или замене источников проверьте во всей актуальной инструкции упоминания прежних материалов и зависящие от них правила. Используйте текст из контекста или получите его отдельно. Исправляйте только затронутые места; новые источники и текст можно сохранить вместе методом изменения инструкции. После всех правок один раз перечитайте результат. Простое изменение прав или добавление источника без замены существующих не требует перечитывания всей инструкции.
+     * Изменить базу данных в черновике агента
      */
     updateDraftKnowledgeBase(requestParameters: UpdateDraftKnowledgeBaseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDraftSettingsResponseDto>;
     /**
-     * .
-     *
+     * Сохраняет только настройки и выбранные метрики в черновик.
+     * Изменить метрики в черновике агента
      */
     updateDraftMetricsRaw(requestParameters: UpdateDraftMetricsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentDraftSettingsResponseDto>>;
     /**
-     * .
-     *
+     * Сохраняет только настройки и выбранные метрики в черновик.
+     * Изменить метрики в черновике агента
      */
     updateDraftMetrics(requestParameters: UpdateDraftMetricsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDraftSettingsResponseDto>;
     /**
-     * .
-     *
+     * Сохраняет только выбор модели в черновик.
+     * Изменить модель в черновике агента
      */
     updateDraftModelRaw(requestParameters: UpdateDraftModelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentDraftSettingsResponseDto>>;
     /**
-     * .
-     *
+     * Сохраняет только выбор модели в черновик.
+     * Изменить модель в черновике агента
      */
     updateDraftModel(requestParameters: UpdateDraftModelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDraftSettingsResponseDto>;
     /**
-     * .
-     *
+     * Сохраняет выбранный этап подготовки в черновике агента.
+     * Изменить этап подготовки в черновике агента
      */
     updateDraftPreparationStageRaw(requestParameters: UpdateDraftPreparationStageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentDraftSettingsResponseDto>>;
     /**
-     * .
-     *
+     * Сохраняет выбранный этап подготовки в черновике агента.
+     * Изменить этап подготовки в черновике агента
      */
     updateDraftPreparationStage(requestParameters: UpdateDraftPreparationStageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDraftSettingsResponseDto>;
     /**
-     * , .
-     *
+     * Сохраняет только имя, аватар и тип в существующий или новый черновик.
+     * Изменить профиль в черновике агента
      */
     updateDraftProfileRaw(requestParameters: UpdateDraftProfileRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentDraftSettingsResponseDto>>;
     /**
-     * , .
-     *
+     * Сохраняет только имя, аватар и тип в существующий или новый черновик.
+     * Изменить профиль в черновике агента
      */
     updateDraftProfile(requestParameters: UpdateDraftProfileRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDraftSettingsResponseDto>;
     /**
-     * add/remove.
-     *
+     * Принимает только список разрешённых операций add/remove.
+     * Разрешить доступ ко всем сегментам в черновике агента
      */
     updateDraftSegmentsAllRaw(requestParameters: UpdateDraftSegmentsAllRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentDraftSettingsResponseDto>>;
     /**
-     * add/remove.
-     *
+     * Принимает только список разрешённых операций add/remove.
+     * Разрешить доступ ко всем сегментам в черновике агента
      */
     updateDraftSegmentsAll(requestParameters: UpdateDraftSegmentsAllRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDraftSettingsResponseDto>;
     /**
-     * none ; .
-     *
+     * Выбор none и пустой список прав определяются маршрутом; тело отсутствует.
+     * Запретить доступ к сегментам в черновике агента
      */
     updateDraftSegmentsNoneRaw(requestParameters: UpdateDraftSegmentsNoneRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentDraftSettingsResponseDto>>;
     /**
-     * none ; .
-     *
+     * Выбор none и пустой список прав определяются маршрутом; тело отсутствует.
+     * Запретить доступ к сегментам в черновике агента
      */
     updateDraftSegmentsNone(requestParameters: UpdateDraftSegmentsNoneRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDraftSettingsResponseDto>;
     /**
-     * add/remove.
-     *
+     * Принимает непустой список сегментов и список разрешённых операций add/remove.
+     * Разрешить выбранные сегменты в черновике агента
      */
     updateDraftSegmentsSelectedRaw(requestParameters: UpdateDraftSegmentsSelectedRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentDraftSettingsResponseDto>>;
     /**
-     * add/remove.
-     *
+     * Принимает непустой список сегментов и список разрешённых операций add/remove.
+     * Разрешить выбранные сегменты в черновике агента
      */
     updateDraftSegmentsSelected(requestParameters: UpdateDraftSegmentsSelectedRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDraftSettingsResponseDto>;
     /**
-     * MCP- .
-     * MCP-
+     * Сохраняет только привязку MCP-серверов в черновик.
+     * Изменить MCP-серверы в черновике агента
      */
     updateDraftServersRaw(requestParameters: UpdateDraftServersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentDraftSettingsResponseDto>>;
     /**
-     * MCP- .
-     * MCP-
+     * Сохраняет только привязку MCP-серверов в черновик.
+     * Изменить MCP-серверы в черновике агента
      */
     updateDraftServers(requestParameters: UpdateDraftServersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDraftSettingsResponseDto>;
     /**
-     * , .
-     *
+     * Сохраняет только состояние, конфигурацию и статистику обучения.
+     * Изменить обучение в черновике агента
      */
     updateDraftTrainingRaw(requestParameters: UpdateDraftTrainingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentDraftSettingsResponseDto>>;
     /**
-     * , .
-     *
+     * Сохраняет только состояние, конфигурацию и статистику обучения.
+     * Изменить обучение в черновике агента
      */
     updateDraftTraining(requestParameters: UpdateDraftTrainingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDraftSettingsResponseDto>;
     /**
-     * enum .
-     *
+     * Сохраняет только один enum режима доступа.
+     * Изменить общий режим доступа к переменным в черновике агента
      */
     updateDraftVariablesAccessModeRaw(requestParameters: UpdateDraftVariablesAccessModeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentDraftSettingsResponseDto>>;
     /**
-     * enum .
-     *
+     * Сохраняет только один enum режима доступа.
+     * Изменить общий режим доступа к переменным в черновике агента
      */
     updateDraftVariablesAccessMode(requestParameters: UpdateDraftVariablesAccessModeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDraftSettingsResponseDto>;
     /**
-     * , .
-     *
+     * Четыре массива однозначно задают область, выбор и источник права.
+     * Заменить привязки переменных в черновике агента
      */
     updateDraftVariablesBindingsRaw(requestParameters: UpdateDraftVariablesBindingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentDraftSettingsResponseDto>>;
     /**
-     * , .
-     *
+     * Четыре массива однозначно задают область, выбор и источник права.
+     * Заменить привязки переменных в черновике агента
      */
     updateDraftVariablesBindings(requestParameters: UpdateDraftVariablesBindingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDraftSettingsResponseDto>;
     /**
-     * .
-     *
+     * Сохраняет только поля прогресса мастера создания.
+     * Изменить состояние мастера в черновике агента
      */
     updateDraftWizardRaw(requestParameters: UpdateDraftWizardRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentDraftSettingsResponseDto>>;
     /**
-     * .
-     *
+     * Сохраняет только поля прогресса мастера создания.
+     * Изменить состояние мастера в черновике агента
      */
     updateDraftWizard(requestParameters: UpdateDraftWizardRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDraftSettingsResponseDto>;
 }

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,49 +14,49 @@
 
 import { mapValues } from '../runtime';
 /**
- * ActiveDialogTestDto.
+ * Поле ActiveDialogTestDto.
  * @export
  * @interface ActiveDialogTestDto
  */
 export interface ActiveDialogTestDto {
     /**
-     * ID .
+     * ID задачи для управления этим запуском.
      * @type {string}
      * @memberof ActiveDialogTestDto
      */
     jobId: string;
     /**
-     * ID check.
+     * ID отчёта для открытия через check.
      * @type {string}
      * @memberof ActiveDialogTestDto
      */
     reportId: string;
     /**
-     * .
+     * Отдельный тест или разбор с тестовыми диалогами.
      * @type {string}
      * @memberof ActiveDialogTestDto
      */
     checkMode: ActiveDialogTestDtoCheckModeEnum;
     /**
-     * .
+     * Текущее состояние запуска.
      * @type {string}
      * @memberof ActiveDialogTestDto
      */
     status: ActiveDialogTestDtoStatusEnum;
     /**
-     * , .
+     * Имя агента или автоматизации, если выбрана одна сущность.
      * @type {string}
      * @memberof ActiveDialogTestDto
      */
     targetName: string | null;
     /**
-     * .
+     * Задача из поля «Что проверить».
      * @type {string}
      * @memberof ActiveDialogTestDto
      */
     focus: string | null;
     /**
-     * .
+     * Время запуска.
      * @type {Date}
      * @memberof ActiveDialogTestDto
      */

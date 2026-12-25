@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,19 +14,19 @@
 
 import { mapValues } from '../runtime';
 /**
- * AutomationMigrationMappingDto.
+ * Поле AutomationMigrationMappingDto.
  * @export
  * @interface AutomationMigrationMappingDto
  */
 export interface AutomationMigrationMappingDto {
     /**
-     * UUID .
+     * UUID узла старой опубликованной версии.
      * @type {string}
      * @memberof AutomationMigrationMappingDto
      */
     fromNodeId: string;
     /**
-     * UUID . ID end_branch_node_ids .
+     * UUID шага новой версии для продолжения ветки. Для завершения передайте исходный ID в end_branch_node_ids вместо этой пары.
      * @type {string}
      * @memberof AutomationMigrationMappingDto
      */

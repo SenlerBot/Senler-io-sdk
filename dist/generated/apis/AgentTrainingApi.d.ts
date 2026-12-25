@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -43,63 +43,63 @@ export interface TrainingStartRequest {
  */
 export declare class AgentTrainingApi extends runtime.BaseAPI {
     /**
-     * . . ; .
-     *
+     * Сохраняет имя и инструкцию выбранного варианта в черновик. Остальные настройки черновика сохраняются. Для применения опубликуйте агента; включение выполняется отдельно.
+     * Сохранить вариант обучения в черновик агента
      */
     draftTrainingSelectRaw(requestParameters: DraftTrainingSelectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentDraftSettingsResponseDto>>;
     /**
-     * . . ; .
-     *
+     * Сохраняет имя и инструкцию выбранного варианта в черновик. Остальные настройки черновика сохраняются. Для применения опубликуйте агента; включение выполняется отдельно.
+     * Сохранить вариант обучения в черновик агента
      */
     draftTrainingSelect(requestParameters: DraftTrainingSelectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDraftSettingsResponseDto>;
     /**
-     * agent_access . subscription_token getData: async () => ({ authorization: subscription_token }).
-     * JWT-
+     * Возвращает подтверждение доступа и канал agent_access с прогрессом автосоздания агента. Передавайте subscription_token через getData: async () => ({ authorization: subscription_token }).
+     * Получить JWT-токен подписки на прогресс обучения агента
      */
     getTrainingRealtimeTokenRaw(requestParameters: GetTrainingRealtimeTokenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CentrifugoSubscriptionDto>>;
     /**
-     * agent_access . subscription_token getData: async () => ({ authorization: subscription_token }).
-     * JWT-
+     * Возвращает подтверждение доступа и канал agent_access с прогрессом автосоздания агента. Передавайте subscription_token через getData: async () => ({ authorization: subscription_token }).
+     * Получить JWT-токен подписки на прогресс обучения агента
      */
     getTrainingRealtimeToken(requestParameters: GetTrainingRealtimeTokenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CentrifugoSubscriptionDto>;
     /**
-     * , . ID , .
-     *
+     * Показывает, на каком этапе автообучение агента и какие задачи обучения ещё выполняются. По ID агента возвращает общий прогресс в процентах и состояние каждой задачи, например разбора сайта или истории переписки.
+     * Показать этап и прогресс обучения агента
      */
     getTrainingStatusRaw(requestParameters: GetTrainingStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TrainingStatusResponseDto>>;
     /**
-     * , . ID , .
-     *
+     * Показывает, на каком этапе автообучение агента и какие задачи обучения ещё выполняются. По ID агента возвращает общий прогресс в процентах и состояние каждой задачи, например разбора сайта или истории переписки.
+     * Показать этап и прогресс обучения агента
      */
     getTrainingStatus(requestParameters: GetTrainingStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TrainingStatusResponseDto>;
     /**
-     * , ID . . , API 400.
-     *
+     * Чтобы прервать автообучение, укажите ID агента. Отменяются только активные задачи текущего запуска. Если обучение не идёт, API вернёт 400.
+     * Остановить автообучение агента и отменить задачи запуска
      */
     trainingCancelRaw(requestParameters: TrainingCancelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
     /**
-     * , ID . . , API 400.
-     *
+     * Чтобы прервать автообучение, укажите ID агента. Отменяются только активные задачи текущего запуска. Если обучение не идёт, API вернёт 400.
+     * Остановить автообучение агента и отменить задачи запуска
      */
     trainingCancel(requestParameters: TrainingCancelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
     /**
-     * . , , .
-     *
+     * Предварительная оценка кредитов за обучение агента учитывает доступный бесплатный запуск. Показывает, во сколько обойдётся обучение по переписке и выбранным сайтам, сколько времени оно займёт и какой объём данных будет обработан.
+     * Оценить время и стоимость автообучения агента
      */
     trainingPreviewRaw(requestParameters: TrainingPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TrainingPreviewResponseDto>>;
     /**
-     * . , , .
-     *
+     * Предварительная оценка кредитов за обучение агента учитывает доступный бесплатный запуск. Показывает, во сколько обойдётся обучение по переписке и выбранным сайтам, сколько времени оно займёт и какой объём данных будет обработан.
+     * Оценить время и стоимость автообучения агента
      */
     trainingPreview(requestParameters: TrainingPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TrainingPreviewResponseDto>;
     /**
-     * . . , .
-     *
+     * Запускает автообучение агента по выбранным сайтам и переписке в каналах. Готовит варианты инструкции. При запуске агент становится неактивным, а варианты предыдущего обучения удаляются.
+     * Начать автообучение агента
      */
     trainingStartRaw(requestParameters: TrainingStartRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StartTrainingResponseDto>>;
     /**
-     * . . , .
-     *
+     * Запускает автообучение агента по выбранным сайтам и переписке в каналах. Готовит варианты инструкции. При запуске агент становится неактивным, а варианты предыдущего обучения удаляются.
+     * Начать автообучение агента
      */
     trainingStart(requestParameters: TrainingStartRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StartTrainingResponseDto>;
 }

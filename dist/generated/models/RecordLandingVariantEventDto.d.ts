@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,56 +10,56 @@
  * Do not edit the class manually.
  */
 /**
- * RecordLandingVariantEventDto.
+ * Поле RecordLandingVariantEventDto.
  * @export
  * @interface RecordLandingVariantEventDto
  */
 export interface RecordLandingVariantEventDto {
     /**
-     * ; observed_block_ids
+     * Совместимость с сохранёнными публичными клиентами; используются observed_block_ids
      * @type {Array<string>}
      * @memberof RecordLandingVariantEventDto
      * @deprecated
      */
     observedExperimentIds?: Array<string>;
     /**
-     *
+     * Страница действительно появилась в видимой вкладке
      * @type {boolean}
      * @memberof RecordLandingVariantEventDto
      */
     pageObserved?: boolean;
     /**
-     * , . .
+     * Блоки, появившиеся на экране. Проверяются по серверному снимку посещения.
      * @type {Array<string>}
      * @memberof RecordLandingVariantEventDto
      */
     observedBlockIds?: Array<string>;
     /**
-     * event token.
+     * Поле event token.
      * @type {string}
      * @memberof RecordLandingVariantEventDto
      */
     eventToken: string;
     /**
-     * event id.
+     * Поле event id.
      * @type {string}
      * @memberof RecordLandingVariantEventDto
      */
     eventId: string;
     /**
-     * : view, click, activity.
+     * Допустимые значения: view, click, activity.
      * @type {string}
      * @memberof RecordLandingVariantEventDto
      */
     kind: RecordLandingVariantEventDtoKindEnum;
     /**
-     * action id.
+     * Поле action id.
      * @type {string}
      * @memberof RecordLandingVariantEventDto
      */
     actionId?: string;
     /**
-     * ,
+     * Принимается от старых публичных клиентов, не участвует в подсчёте
      * @type {string}
      * @memberof RecordLandingVariantEventDto
      * @deprecated

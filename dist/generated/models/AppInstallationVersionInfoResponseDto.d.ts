@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,67 +11,67 @@
  */
 import type { AppVersionUpdateImpactResponseDto } from './AppVersionUpdateImpactResponseDto';
 /**
- * AppInstallationVersionInfoResponseDto.
+ * Поле AppInstallationVersionInfoResponseDto.
  * @export
  * @interface AppInstallationVersionInfoResponseDto
  */
 export interface AppInstallationVersionInfoResponseDto {
     /**
-     * ,
+     * Номер версии, установленной в проекте
      * @type {number}
      * @memberof AppInstallationVersionInfoResponseDto
      */
     currentVersion: number | null;
     /**
-     * ,
+     * Дата публикации версии, установленной в проекте
      * @type {Date}
      * @memberof AppInstallationVersionInfoResponseDto
      */
     currentVersionPublishedAt: Date | null;
     /**
-     *
+     * Номер последней опубликованной версии приложения
      * @type {number}
      * @memberof AppInstallationVersionInfoResponseDto
      */
     latestPublishedVersion: number | null;
     /**
-     *
+     * Доступна ли более новая опубликованная версия
      * @type {boolean}
      * @memberof AppInstallationVersionInfoResponseDto
      */
     updateAvailable: boolean;
     /**
-     *
+     * Описание изменений последней опубликованной версии
      * @type {string}
      * @memberof AppInstallationVersionInfoResponseDto
      */
     changelog: string | null;
     /**
-     * ,
+     * Настройки, которые будут затронуты обновлением
      * @type {Array<AppVersionUpdateImpactResponseDto>}
      * @memberof AppInstallationVersionInfoResponseDto
      */
     updateImpacts: Array<AppVersionUpdateImpactResponseDto>;
     /**
-     *
+     * Состояние выполняемого или ожидающего повтора обновления
      * @type {string}
      * @memberof AppInstallationVersionInfoResponseDto
      */
     operationState: AppInstallationVersionInfoResponseDtoOperationStateEnum | null;
     /**
-     * ,
+     * Версия, до которой должна завершиться незаконченная операция
      * @type {number}
      * @memberof AppInstallationVersionInfoResponseDto
      */
     pendingTargetVersion: number | null;
     /**
-     *
+     * Дата следующей автоматической попытки обновления
      * @type {Date}
      * @memberof AppInstallationVersionInfoResponseDto
      */
     nextRetryAt: Date | null;
     /**
-     *
+     * Можно ли вручную повторить незавершённое обновление
      * @type {boolean}
      * @memberof AppInstallationVersionInfoResponseDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,43 +14,43 @@
 
 import { mapValues } from '../runtime';
 /**
- * SummarizationSettingsResponseDto.
+ * Поле SummarizationSettingsResponseDto.
  * @export
  * @interface SummarizationSettingsResponseDto
  */
 export interface SummarizationSettingsResponseDto {
     /**
-     * ID
+     * ID проекта
      * @type {string}
      * @memberof SummarizationSettingsResponseDto
      */
     projectId: string;
     /**
-     *
+     * Автоматическая суммаризация включена
      * @type {boolean}
      * @memberof SummarizationSettingsResponseDto
      */
     autoSummarizationEnabled: boolean;
     /**
-     *
+     * Период автоматической суммаризации
      * @type {string}
      * @memberof SummarizationSettingsResponseDto
      */
     autoSummarizationPeriod: SummarizationSettingsResponseDtoAutoSummarizationPeriodEnum;
     /**
-     * Cron
+     * Cron расписание
      * @type {string}
      * @memberof SummarizationSettingsResponseDto
      */
     autoSummarizationCron: string;
     /**
-     * ID . null = .
+     * ID логической предпочитаемой модели для суммаризации. null = нет предпочтения и будет выбрана первая доступная модель.
      * @type {string}
      * @memberof SummarizationSettingsResponseDto
      */
     summarizationModelId?: string | null;
     /**
-     *
+     * Дата последней автоматической суммаризации
      * @type {string}
      * @memberof SummarizationSettingsResponseDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,19 +10,19 @@
  * Do not edit the class manually.
  */
 /**
- * LandingAppAuthorizationDto.
+ * Поле LandingAppAuthorizationDto.
  * @export
  * @interface LandingAppAuthorizationDto
  */
 export interface LandingAppAuthorizationDto {
     /**
-     * . .
+     * Подписанное подтверждение посетителя и настроек только для сервера этого плагина. Не является сессией кабинета.
      * @type {string}
      * @memberof LandingAppAuthorizationDto
      */
     authorization: string;
     /**
-     * , Unix timestamp
+     * Время истечения подтверждения, Unix timestamp в секундах
      * @type {number}
      * @memberof LandingAppAuthorizationDto
      */

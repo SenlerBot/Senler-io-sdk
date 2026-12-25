@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,37 +10,37 @@
  * Do not edit the class manually.
  */
 /**
- * ReplyTargetAvitoChatDataDto.
+ * Поле ReplyTargetAvitoChatDataDto.
  * @export
  * @interface ReplyTargetAvitoChatDataDto
  */
 export interface ReplyTargetAvitoChatDataDto {
     /**
-     * ID Avito,
+     * ID аккаунта Avito, от имени которого подключен канал
      * @type {string}
      * @memberof ReplyTargetAvitoChatDataDto
      */
     accountUserId: string;
     /**
-     * ID Avito
+     * ID чата Avito
      * @type {string}
      * @memberof ReplyTargetAvitoChatDataDto
      */
     chatId: string;
     /**
-     * Avito
+     * Тип чата Avito
      * @type {string}
      * @memberof ReplyTargetAvitoChatDataDto
      */
     chatType: ReplyTargetAvitoChatDataDtoChatTypeEnum;
     /**
-     * ID Avito
+     * ID объявления Avito
      * @type {string}
      * @memberof ReplyTargetAvitoChatDataDto
      */
     itemId?: string;
     /**
-     * Hash ID Avito
+     * Hash ID собеседника в рамках Avito
      * @type {string}
      * @memberof ReplyTargetAvitoChatDataDto
      */

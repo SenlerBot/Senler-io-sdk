@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,25 +11,25 @@
  */
 import type { AcceptedSegmentConsentDto } from './AcceptedSegmentConsentDto';
 /**
- * LandingFormSubmitDto.
+ * Поле LandingFormSubmitDto.
  * @export
  * @interface LandingFormSubmitDto
  */
 export interface LandingFormSubmitDto {
     /**
-     *
+     * Проверенный контекст открытия страницы
      * @type {string}
      * @memberof LandingFormSubmitDto
      */
     appToken: string;
     /**
-     * . .
+     * Идентификатор одной отправки. Повторить при потере ответа.
      * @type {string}
      * @memberof LandingFormSubmitDto
      */
     operationId: string;
     /**
-     *
+     * Значения по ключам опубликованных полей
      * @type {{ [key: string]: any; }}
      * @memberof LandingFormSubmitDto
      */
@@ -37,13 +37,13 @@ export interface LandingFormSubmitDto {
         [key: string]: any;
     };
     /**
-     * ,
+     * Соглашения, явно принятые при отправке заявки
      * @type {Array<AcceptedSegmentConsentDto>}
      * @memberof LandingFormSubmitDto
      */
     acceptedConsents?: Array<AcceptedSegmentConsentDto>;
     /**
-     *
+     * Подтверждённая версия соглашений
      * @type {string}
      * @memberof LandingFormSubmitDto
      */

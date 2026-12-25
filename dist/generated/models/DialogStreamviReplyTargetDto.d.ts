@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,25 +11,25 @@
  */
 import type { ReplyTargetStreamviDataDto } from './ReplyTargetStreamviDataDto';
 /**
- * DialogStreamviReplyTargetDto.
+ * Поле DialogStreamviReplyTargetDto.
  * @export
  * @interface DialogStreamviReplyTargetDto
  */
 export interface DialogStreamviReplyTargetDto {
     /**
-     *
+     * Тип канала доставки
      * @type {string}
      * @memberof DialogStreamviReplyTargetDto
      */
     channelType: DialogStreamviReplyTargetDtoChannelTypeEnum;
     /**
-     * StreamVi reply target
+     * Тип StreamVi reply target
      * @type {string}
      * @memberof DialogStreamviReplyTargetDto
      */
     kind: DialogStreamviReplyTargetDtoKindEnum;
     /**
-     * StreamVi-
+     * StreamVi-данные маршрута ответа
      * @type {ReplyTargetStreamviDataDto}
      * @memberof DialogStreamviReplyTargetDto
      */

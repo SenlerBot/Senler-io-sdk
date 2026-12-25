@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,19 +10,19 @@
  * Do not edit the class manually.
  */
 /**
- * BookingCurrencyStatisticDto.
+ * Поле BookingCurrencyStatisticDto.
  * @export
  * @interface BookingCurrencyStatisticDto
  */
 export interface BookingCurrencyStatisticDto {
     /**
-     *
+     * Код валюты
      * @type {string}
      * @memberof BookingCurrencyStatisticDto
      */
     currencyCode: string;
     /**
-     * ;
+     * Стоимость завершенных услуг в минимальных единицах; не отражает прием платежей
      * @type {number}
      * @memberof BookingCurrencyStatisticDto
      */

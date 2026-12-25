@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,49 +11,49 @@
  */
 import type { LocalizedTextDto } from './LocalizedTextDto';
 /**
- * InstallationSetupStepVariableResponseDto.
+ * Поле InstallationSetupStepVariableResponseDto.
  * @export
  * @interface InstallationSetupStepVariableResponseDto
  */
 export interface InstallationSetupStepVariableResponseDto {
     /**
-     *
+     * Куда подставляется значение переменной при настройке
      * @type {string}
      * @memberof InstallationSetupStepVariableResponseDto
      */
     target: InstallationSetupStepVariableResponseDtoTargetEnum;
     /**
-     *
+     * Название переменной приложения
      * @type {string}
      * @memberof InstallationSetupStepVariableResponseDto
      */
     variableName: string;
     /**
-     *
+     * Тип значения переменной
      * @type {string}
      * @memberof InstallationSetupStepVariableResponseDto
      */
     type: InstallationSetupStepVariableResponseDtoTypeEnum;
     /**
-     *
+     * Подпись поля для пользователя
      * @type {LocalizedTextDto}
      * @memberof InstallationSetupStepVariableResponseDto
      */
     label: LocalizedTextDto;
     /**
-     *
+     * Подсказка под полем ввода
      * @type {LocalizedTextDto}
      * @memberof InstallationSetupStepVariableResponseDto
      */
     description?: LocalizedTextDto;
     /**
-     *
+     * Обязательно ли заполнить значение
      * @type {boolean}
      * @memberof InstallationSetupStepVariableResponseDto
      */
     isRequired: boolean;
     /**
-     *  (mixed type)
+     * Пример значения для подсказки пользователю (mixed type)
      * @type {{ [key: string]: any; }}
      * @memberof InstallationSetupStepVariableResponseDto
      */
@@ -61,7 +61,7 @@ export interface InstallationSetupStepVariableResponseDto {
         [key: string]: any;
     } | null;
     /**
-     *  (mixed type)
+     * Текущее значение переменной (mixed type)
      * @type {{ [key: string]: any; }}
      * @memberof InstallationSetupStepVariableResponseDto
      */

@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -315,8 +316,8 @@ export interface UpdateSummarizeSettingsRequest {
 export class AnalyticsApi extends runtime.BaseAPI {
 
     /**
-     * . pausing. paused , .
-     *
+     * Запрашивает паузу с сохранением результата текущего платного запроса. У работающей задачи сначала возможен статус pausing. Статус paused означает, что задача приостановлена.
+     * Поставить фоновый анализ на паузу
      */
     async analysisJobsPauseRaw(requestParameters: AnalysisJobsPauseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AnalysisJobDto>> {
         if (requestParameters['analysisJobQueryDto'] == null) {
@@ -336,24 +337,7 @@ export class AnalyticsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_analytics"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_analytics"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_analytics"]],["oauth2-user",["can_manage_analytics"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/analytics/analysis-jobs/pause`,
             method: 'POST',
@@ -366,8 +350,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . pausing. paused , .
-     *
+     * Запрашивает паузу с сохранением результата текущего платного запроса. У работающей задачи сначала возможен статус pausing. Статус paused означает, что задача приостановлена.
+     * Поставить фоновый анализ на паузу
      */
     async analysisJobsPause(requestParameters: AnalysisJobsPauseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AnalysisJobDto> {
         const response = await this.analysisJobsPauseRaw(requestParameters, initOverrides);
@@ -375,8 +359,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . max_credits .
-     *
+     * Возвращает задачу в очередь для продолжения с сохранённого места. max_credits задаёт общий лимит с учётом уже потраченных кредитов.
+     * Продолжить анализ с сохранённого места в пределах разрешённого лимита расходов
      */
     async analysisJobsResumeRaw(requestParameters: AnalysisJobsResumeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AnalysisJobDto>> {
         if (requestParameters['resumeAnalysisJobDto'] == null) {
@@ -396,24 +380,7 @@ export class AnalyticsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_analytics"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_analytics"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_analytics"]],["oauth2-user",["can_manage_analytics"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/analytics/analysis-jobs/resume`,
             method: 'POST',
@@ -426,8 +393,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . max_credits .
-     *
+     * Возвращает задачу в очередь для продолжения с сохранённого места. max_credits задаёт общий лимит с учётом уже потраченных кредитов.
+     * Продолжить анализ с сохранённого места в пределах разрешённого лимита расходов
      */
     async analysisJobsResume(requestParameters: AnalysisJobsResumeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AnalysisJobDto> {
         const response = await this.analysisJobsResumeRaw(requestParameters, initOverrides);
@@ -435,8 +402,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * check_mode=dialog_tests. , . ; .
-     *
+     * Для задач с check_mode=dialog_tests. Сохраняет готовые результаты, останавливает тестовые диалоги и запрещает продолжение этой задачи. Возвращает ответ сразу; активная работа завершается в фоне.
+     * Окончательно остановить тест диалогов в редакторе
      */
     async analysisJobsStopRaw(requestParameters: AnalysisJobsStopRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AnalysisJobDto>> {
         if (requestParameters['analysisJobQueryDto'] == null) {
@@ -456,24 +423,7 @@ export class AnalyticsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_analytics"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_analytics"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_analytics"]],["oauth2-user",["can_manage_analytics"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/analytics/analysis-jobs/stop`,
             method: 'POST',
@@ -486,8 +436,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * check_mode=dialog_tests. , . ; .
-     *
+     * Для задач с check_mode=dialog_tests. Сохраняет готовые результаты, останавливает тестовые диалоги и запрещает продолжение этой задачи. Возвращает ответ сразу; активная работа завершается в фоне.
+     * Окончательно остановить тест диалогов в редакторе
      */
     async analysisJobsStop(requestParameters: AnalysisJobsStopRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AnalysisJobDto> {
         const response = await this.analysisJobsStopRaw(requestParameters, initOverrides);
@@ -495,8 +445,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . . check; .
-     * AI-
+     * Сохраняет выбранную группу и запускает фоновую проверку. Обновление страницы не прерывает работу. Прогресс доступен через check; повтор операции не запускает повторную оплату.
+     * Запустить фоновую AI-диагностику
      */
     async diagnosticsGenerateRaw(requestParameters: DiagnosticsGenerateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DiagnosticsResultDto>> {
         if (requestParameters['generateDiagnosticsDto'] == null) {
@@ -516,24 +466,7 @@ export class AnalyticsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_analytics"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_analytics"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_analytics"]],["oauth2-user",["can_manage_analytics"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/analytics/diagnostics/generate`,
             method: 'POST',
@@ -546,8 +479,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . . check; .
-     * AI-
+     * Сохраняет выбранную группу и запускает фоновую проверку. Обновление страницы не прерывает работу. Прогресс доступен через check; повтор операции не запускает повторную оплату.
+     * Запустить фоновую AI-диагностику
      */
     async diagnosticsGenerate(requestParameters: DiagnosticsGenerateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DiagnosticsResultDto> {
         const response = await this.diagnosticsGenerateRaw(requestParameters, initOverrides);
@@ -555,8 +488,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . AI .
-     *
+     * Сохраняет явно открываемую пользователем подборку только из уже проверенных сущностей. Не вызывает AI и не списывает кредиты.
+     * Сохранить готовые результаты диагностики
      */
     async diagnosticsSaveRaw(requestParameters: DiagnosticsSaveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DiagnosticsResponseDto>> {
         if (requestParameters['diagnosticsSnapshotQueryDto'] == null) {
@@ -576,24 +509,7 @@ export class AnalyticsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_analytics"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_analytics"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_analytics"]],["oauth2-user",["can_manage_analytics"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/analytics/diagnostics/save`,
             method: 'POST',
@@ -606,8 +522,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . AI .
-     *
+     * Сохраняет явно открываемую пользователем подборку только из уже проверенных сущностей. Не вызывает AI и не списывает кредиты.
+     * Сохранить готовые результаты диагностики
      */
     async diagnosticsSave(requestParameters: DiagnosticsSaveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DiagnosticsResponseDto> {
         const response = await this.diagnosticsSaveRaw(requestParameters, initOverrides);
@@ -615,8 +531,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * ,
+     * Возвращает показатели охвата агентов проекта сбором метрик.
+     * Узнать, у скольких агентов проекта включён сбор метрик
      */
     async getAgentMetricsCoverageRaw(requestParameters: GetAgentMetricsCoverageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentMetricsCoverageDto>> {
         if (requestParameters['projectId'] == null) {
@@ -638,24 +554,7 @@ export class AnalyticsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/analytics/agent-metrics-coverage`,
             method: 'GET',
@@ -667,8 +566,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * ,
+     * Возвращает показатели охвата агентов проекта сбором метрик.
+     * Узнать, у скольких агентов проекта включён сбор метрик
      */
     async getAgentMetricsCoverage(requestParameters: GetAgentMetricsCoverageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentMetricsCoverageDto> {
         const response = await this.getAgentMetricsCoverageRaw(requestParameters, initOverrides);
@@ -676,8 +575,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * agentId. . , .
-     *
+     * Помогает найти проблемные показатели конкретного агента по agentId. Первыми идут метрики с наибольшей оценкой отклонения. Для каждой показывает значение, базу сравнения и процент отклонения.
+     * Показать отклонения по метрикам одного агента
      */
     async getAgentsTopMetricsRaw(requestParameters: GetAgentsTopMetricsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DrillDownByAgentResponseDto>> {
         if (requestParameters['agentId'] == null) {
@@ -734,24 +633,7 @@ export class AnalyticsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/analytics/agents/{agentId}/top-metrics`.replace(`{${"agentId"}}`, encodeURIComponent(String(requestParameters['agentId']))),
             method: 'GET',
@@ -763,8 +645,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * agentId. . , .
-     *
+     * Помогает найти проблемные показатели конкретного агента по agentId. Первыми идут метрики с наибольшей оценкой отклонения. Для каждой показывает значение, базу сравнения и процент отклонения.
+     * Показать отклонения по метрикам одного агента
      */
     async getAgentsTopMetrics(requestParameters: GetAgentsTopMetricsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DrillDownByAgentResponseDto> {
         const response = await this.getAgentsTopMetricsRaw(requestParameters, initOverrides);
@@ -772,8 +654,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * job_id , .
-     *
+     * По job_id возвращает текущий статус задачи в проекте, её прогресс и расход кредитов.
+     * Получить прогресс фонового анализа
      */
     async getAnalysisJobsRaw(requestParameters: GetAnalysisJobsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AnalysisJobDto>> {
         if (requestParameters['projectId'] == null) {
@@ -806,24 +688,7 @@ export class AnalyticsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/analytics/analysis-jobs`,
             method: 'GET',
@@ -835,8 +700,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * job_id , .
-     *
+     * По job_id возвращает текущий статус задачи в проекте, её прогресс и расход кредитов.
+     * Получить прогресс фонового анализа
      */
     async getAnalysisJobs(requestParameters: GetAnalysisJobsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AnalysisJobDto> {
         const response = await this.getAnalysisJobsRaw(requestParameters, initOverrides);
@@ -844,8 +709,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , -, . .
-     * -
+     * Возвращает запуски, которые занимают место в лимите ИИ-тестов, включая разборы с тестовыми диалогами. Просмотр не запускает ИИ.
+     * Получить активные ИИ-тесты проекта
      */
     async getAnalysisJobsActiveDialogTestsRaw(requestParameters: GetAnalysisJobsActiveDialogTestsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ActiveDialogTestsDto>> {
         if (requestParameters['projectId'] == null) {
@@ -867,24 +732,7 @@ export class AnalyticsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/analytics/analysis-jobs/active-dialog-tests`,
             method: 'GET',
@@ -896,8 +744,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , -, . .
-     * -
+     * Возвращает запуски, которые занимают место в лимите ИИ-тестов, включая разборы с тестовыми диалогами. Просмотр не запускает ИИ.
+     * Получить активные ИИ-тесты проекта
      */
     async getAnalysisJobsActiveDialogTests(requestParameters: GetAnalysisJobsActiveDialogTestsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ActiveDialogTestsDto> {
         const response = await this.getAnalysisJobsActiveDialogTestsRaw(requestParameters, initOverrides);
@@ -905,8 +753,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * 20 , . next_cursor. AI .
-     * AI-
+     * Возвращает до 20 сводок проекта, включая приостановленные задачи и ранее сохранённые отчёты. Для следующей страницы передайте next_cursor. Запрос не запускает AI и не изменяет данные.
+     * Получить сохранённые и незавершённые AI-сводки
      */
     async getAnalysisJobsInsightHistoryRaw(requestParameters: GetAnalysisJobsInsightHistoryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<InsightHistoryDto>> {
         if (requestParameters['projectId'] == null) {
@@ -932,24 +780,7 @@ export class AnalyticsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/analytics/analysis-jobs/insight-history`,
             method: 'GET',
@@ -961,8 +792,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * 20 , . next_cursor. AI .
-     * AI-
+     * Возвращает до 20 сводок проекта, включая приостановленные задачи и ранее сохранённые отчёты. Для следующей страницы передайте next_cursor. Запрос не запускает AI и не изменяет данные.
+     * Получить сохранённые и незавершённые AI-сводки
      */
     async getAnalysisJobsInsightHistory(requestParameters: GetAnalysisJobsInsightHistoryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<InsightHistoryDto> {
         const response = await this.getAnalysisJobsInsightHistoryRaw(requestParameters, initOverrides);
@@ -970,8 +801,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , , null.
-     *
+     * Для выбранного вида анализа возвращает самую свежую активную задачу проекта. Если активных задач нет, возвращает последнюю созданную задачу, а если задач ещё не было — null.
+     * Получить последний фоновый анализ
      */
     async getAnalysisJobsLatestRaw(requestParameters: GetAnalysisJobsLatestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AnalysisJobDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1004,24 +835,7 @@ export class AnalyticsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/analytics/analysis-jobs/latest`,
             method: 'GET',
@@ -1033,8 +847,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , , null.
-     *
+     * Для выбранного вида анализа возвращает самую свежую активную задачу проекта. Если активных задач нет, возвращает последнюю созданную задачу, а если задач ещё не было — null.
+     * Получить последний фоновый анализ
      */
     async getAnalysisJobsLatest(requestParameters: GetAnalysisJobsLatestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AnalysisJobDto> {
         const response = await this.getAnalysisJobsLatestRaw(requestParameters, initOverrides);
@@ -1042,8 +856,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * AI- . , , . .
-     *
+     * Собирает ограниченную группу кандидатов и известные замечания без AI-вызовов и списания кредитов. Можно выбрать весь проект, только агентов, только автоматизации или конкретную сущность. Неудачные выполнения учитываются как активность.
+     * Подготовить диагностику сущностей
      */
     async getDiagnosticsRaw(requestParameters: GetDiagnosticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DiagnosticsResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1085,24 +899,7 @@ export class AnalyticsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/analytics/diagnostics`,
             method: 'GET',
@@ -1114,8 +911,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * AI- . , , . .
-     *
+     * Собирает ограниченную группу кандидатов и известные замечания без AI-вызовов и списания кредитов. Можно выбрать весь проект, только агентов, только автоматизации или конкретную сущность. Неудачные выполнения учитываются как активность.
+     * Подготовить диагностику сущностей
      */
     async getDiagnostics(requestParameters: GetDiagnosticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DiagnosticsResponseDto> {
         const response = await this.getDiagnosticsRaw(requestParameters, initOverrides);
@@ -1123,8 +920,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , AI-. . snapshot_id ID ID .
-     *
+     * Возвращает сохранённый прогресс, результаты и расходы без AI-вызова. Доступ определяется текущими правами проекта. snapshot_id принимает постоянный ID отчёта или ID рабочих данных.
+     * Открыть сохранённую проверку диагностики
      */
     async getDiagnosticsCheckRaw(requestParameters: GetDiagnosticsCheckRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DiagnosticsResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1157,24 +954,7 @@ export class AnalyticsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/analytics/diagnostics/check`,
             method: 'GET',
@@ -1186,8 +966,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , AI-. . snapshot_id ID ID .
-     *
+     * Возвращает сохранённый прогресс, результаты и расходы без AI-вызова. Доступ определяется текущими правами проекта. snapshot_id принимает постоянный ID отчёта или ID рабочих данных.
+     * Открыть сохранённую проверку диагностики
      */
     async getDiagnosticsCheck(requestParameters: GetDiagnosticsCheckRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DiagnosticsResponseDto> {
         const response = await this.getDiagnosticsCheckRaw(requestParameters, initOverrides);
@@ -1195,8 +975,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , 500 . previous_cursor. .
-     *
+     * Возвращает одну сохранённую группу тестов этого отчёта, до 500 вариантов. Для более ранней группы используйте previous_cursor. Не запускает ИИ и не списывает кредиты.
+     * Открыть предыдущие тестовые диалоги отчёта
      */
     async getDiagnosticsDialogTestsRaw(requestParameters: GetDiagnosticsDialogTestsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogTestingResultDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1240,24 +1020,7 @@ export class AnalyticsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/analytics/diagnostics/dialog-tests`,
             method: 'GET',
@@ -1269,8 +1032,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , 500 . previous_cursor. .
-     *
+     * Возвращает одну сохранённую группу тестов этого отчёта, до 500 вариантов. Для более ранней группы используйте previous_cursor. Не запускает ИИ и не списывает кредиты.
+     * Открыть предыдущие тестовые диалоги отчёта
      */
     async getDiagnosticsDialogTests(requestParameters: GetDiagnosticsDialogTestsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogTestingResultDto> {
         const response = await this.getDiagnosticsDialogTestsRaw(requestParameters, initOverrides);
@@ -1278,8 +1041,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . 30 ; entity_type .
-     *
+     * Поиск по имени включает сущности без активности. Возвращает до 30 результатов каждого выбранного типа; entity_type ограничивает поиск агентами или автоматизациями.
+     * Найти сущность для диагностики
      */
     async getDiagnosticsEntitiesRaw(requestParameters: GetDiagnosticsEntitiesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DiagnosticEntityOptionsDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1309,24 +1072,7 @@ export class AnalyticsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/analytics/diagnostics/entities`,
             method: 'GET',
@@ -1338,8 +1084,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . 30 ; entity_type .
-     *
+     * Поиск по имени включает сущности без активности. Возвращает до 30 результатов каждого выбранного типа; entity_type ограничивает поиск агентами или автоматизациями.
+     * Найти сущность для диагностики
      */
     async getDiagnosticsEntities(requestParameters: GetDiagnosticsEntitiesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DiagnosticEntityOptionsDto> {
         const response = await this.getDiagnosticsEntitiesRaw(requestParameters, initOverrides);
@@ -1347,8 +1093,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * AI- ; .
-     *
+     * Оценивает AI-разбор неизменяемого снимка; повторно используемые результаты не включаются в стоимость.
+     * Оценить стоимость диагностики
      */
     async getDiagnosticsEstimateRaw(requestParameters: GetDiagnosticsEstimateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DiagnosticsEstimateDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1401,24 +1147,7 @@ export class AnalyticsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/analytics/diagnostics/estimate`,
             method: 'GET',
@@ -1430,8 +1159,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * AI- ; .
-     *
+     * Оценивает AI-разбор неизменяемого снимка; повторно используемые результаты не включаются в стоимость.
+     * Оценить стоимость диагностики
      */
     async getDiagnosticsEstimate(requestParameters: GetDiagnosticsEstimateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DiagnosticsEstimateDto> {
         const response = await this.getDiagnosticsEstimateRaw(requestParameters, initOverrides);
@@ -1439,8 +1168,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , 20 . . next_cursor.
-     * -
+     * Запуски проекта, по 20 записей. Фильтры вида и активности применяются до пагинации. Следующая страница запрашивается с next_cursor.
+     * История комплексных проверок и самостоятельных ИИ-тестов
      */
     async getDiagnosticsHistoryRaw(requestParameters: GetDiagnosticsHistoryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DiagnosticsHistoryDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1474,24 +1203,7 @@ export class AnalyticsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/analytics/diagnostics/history`,
             method: 'GET',
@@ -1503,8 +1215,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , 20 . . next_cursor.
-     * -
+     * Запуски проекта, по 20 записей. Фильтры вида и активности применяются до пагинации. Следующая страница запрашивается с next_cursor.
+     * История комплексных проверок и самостоятельных ИИ-тестов
      */
     async getDiagnosticsHistory(requestParameters: GetDiagnosticsHistoryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DiagnosticsHistoryDto> {
         const response = await this.getDiagnosticsHistoryRaw(requestParameters, initOverrides);
@@ -1512,8 +1224,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает собранные метрики с фильтрами, пагинацией и агрегированной сводкой.
+     * Лог метрик
      */
     async getMetricsLogRaw(requestParameters: GetMetricsLogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MetricsLogResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1609,24 +1321,7 @@ export class AnalyticsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/analytics/metrics-log`,
             method: 'GET',
@@ -1638,8 +1333,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает собранные метрики с фильтрами, пагинацией и агрегированной сводкой.
+     * Лог метрик
      */
     async getMetricsLog(requestParameters: GetMetricsLogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MetricsLogResponseDto> {
         const response = await this.getMetricsLogRaw(requestParameters, initOverrides);
@@ -1647,8 +1342,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * metricId , . , .
-     *
+     * По metricId сравнивает агентов по одной метрике и показывает, у каких агентов отклонения по выбранному показателю больше. Возвращает среднее значение и процент отклонения у каждого агента, динамику показателя и рекомендации.
+     * Сравнить агентов по выбранной метрике
      */
     async getMetricsTopAgentsRaw(requestParameters: GetMetricsTopAgentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DrillDownByMetricResponseDto>> {
         if (requestParameters['metricId'] == null) {
@@ -1705,24 +1400,7 @@ export class AnalyticsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/analytics/metrics/{metricId}/top-agents`.replace(`{${"metricId"}}`, encodeURIComponent(String(requestParameters['metricId']))),
             method: 'GET',
@@ -1734,8 +1412,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * metricId , . , .
-     *
+     * По metricId сравнивает агентов по одной метрике и показывает, у каких агентов отклонения по выбранному показателю больше. Возвращает среднее значение и процент отклонения у каждого агента, динамику показателя и рекомендации.
+     * Сравнить агентов по выбранной метрике
      */
     async getMetricsTopAgents(requestParameters: GetMetricsTopAgentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DrillDownByMetricResponseDto> {
         const response = await this.getMetricsTopAgentsRaw(requestParameters, initOverrides);
@@ -1743,8 +1421,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . ID items[].id -.
-     * - ID
+     * По идентификатору сводки возвращает сохранённый отчёт суммаризации проекта с выводами и рекомендациями. ID отчёта можно взять из items[].id в истории ИИ-сводок.
+     * Получить ИИ-сводку проекта по ID
      */
     async getSummarizeRaw(requestParameters: GetSummarizeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SummarizationResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -1762,24 +1440,7 @@ export class AnalyticsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/analytics/summarize/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -1791,8 +1452,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . ID items[].id -.
-     * - ID
+     * По идентификатору сводки возвращает сохранённый отчёт суммаризации проекта с выводами и рекомендациями. ID отчёта можно взять из items[].id в истории ИИ-сводок.
+     * Получить ИИ-сводку проекта по ID
      */
     async getSummarize(requestParameters: GetSummarizeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SummarizationResponseDto> {
         const response = await this.getSummarizeRaw(requestParameters, initOverrides);
@@ -1800,8 +1461,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     * -
+     * Показывает примерную стоимость суммаризации проекта за выбранный период для каждой доступной модели и текущий баланс проекта. Генерация сводки запускается отдельно.
+     * Оценить стоимость ИИ-сводки проекта
      */
     async getSummarizeEstimateRaw(requestParameters: GetSummarizeEstimateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<EstimateSummarizationResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1827,24 +1488,7 @@ export class AnalyticsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/analytics/summarize/estimate`,
             method: 'GET',
@@ -1856,8 +1500,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     * -
+     * Показывает примерную стоимость суммаризации проекта за выбранный период для каждой доступной модели и текущий баланс проекта. Генерация сводки запускается отдельно.
+     * Оценить стоимость ИИ-сводки проекта
      */
     async getSummarizeEstimate(requestParameters: GetSummarizeEstimateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<EstimateSummarizationResponseDto> {
         const response = await this.getSummarizeEstimateRaw(requestParameters, initOverrides);
@@ -1865,8 +1509,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . 10 . offset.
-     * -
+     * Возвращает сохранённые отчёты суммаризации проекта с выводами и рекомендациями, начиная с самого нового. По умолчанию в ответе до 10 полных отчётов. Для следующей страницы передайте offset.
+     * Показать историю готовых ИИ-сводок проекта
      */
     async getSummarizeHistoryRaw(requestParameters: GetSummarizeHistoryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SummarizationHistoryResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1896,24 +1540,7 @@ export class AnalyticsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/analytics/summarize/history`,
             method: 'GET',
@@ -1925,8 +1552,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . 10 . offset.
-     * -
+     * Возвращает сохранённые отчёты суммаризации проекта с выводами и рекомендациями, начиная с самого нового. По умолчанию в ответе до 10 полных отчётов. Для следующей страницы передайте offset.
+     * Показать историю готовых ИИ-сводок проекта
      */
     async getSummarizeHistory(requestParameters: GetSummarizeHistoryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SummarizationHistoryResponseDto> {
         const response = await this.getSummarizeHistoryRaw(requestParameters, initOverrides);
@@ -1934,8 +1561,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , null.
-     * -
+     * Возвращает последнюю сохранённую суммаризацию проекта с выводами и рекомендациями. Если готовых сводок ещё нет, возвращает null.
+     * Получить последнюю ИИ-сводку проекта
      */
     async getSummarizeLatestRaw(requestParameters: GetSummarizeLatestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SummarizationResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1957,24 +1584,7 @@ export class AnalyticsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/analytics/summarize/latest`,
             method: 'GET',
@@ -1986,8 +1596,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , null.
-     * -
+     * Возвращает последнюю сохранённую суммаризацию проекта с выводами и рекомендациями. Если готовых сводок ещё нет, возвращает null.
+     * Получить последнюю ИИ-сводку проекта
      */
     async getSummarizeLatest(requestParameters: GetSummarizeLatestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SummarizationResponseDto> {
         const response = await this.getSummarizeLatestRaw(requestParameters, initOverrides);
@@ -1995,8 +1605,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Текущие настройки автоматической суммаризации для проекта.
+     * Настройки автоматической суммаризации
      */
     async getSummarizeSettingsRaw(requestParameters: GetSummarizeSettingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SummarizationSettingsResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -2018,24 +1628,7 @@ export class AnalyticsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/analytics/summarize/settings`,
             method: 'GET',
@@ -2047,8 +1640,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Текущие настройки автоматической суммаризации для проекта.
+     * Настройки автоматической суммаризации
      */
     async getSummarizeSettings(requestParameters: GetSummarizeSettingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SummarizationSettingsResponseDto> {
         const response = await this.getSummarizeSettingsRaw(requestParameters, initOverrides);
@@ -2056,8 +1649,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * (top=worst) (score). top=best . .
-     *
+     * По умолчанию (top=worst) первыми идут агенты с наибольшим общим отклонением по метрикам (score). При top=best первыми идут агенты с наименьшим отклонением. Для каждого агента возвращает оценку и до трёх проблемных метрик.
+     * Показать рейтинг агентов по метрикам
      */
     async getTopAgentsRaw(requestParameters: GetTopAgentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TopAgentsResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -2111,24 +1704,7 @@ export class AnalyticsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/analytics/top-agents`,
             method: 'GET',
@@ -2140,8 +1716,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * (top=worst) (score). top=best . .
-     *
+     * По умолчанию (top=worst) первыми идут агенты с наибольшим общим отклонением по метрикам (score). При top=best первыми идут агенты с наименьшим отклонением. Для каждого агента возвращает оценку и до трёх проблемных метрик.
+     * Показать рейтинг агентов по метрикам
      */
     async getTopAgents(requestParameters: GetTopAgentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TopAgentsResponseDto> {
         const response = await this.getTopAgentsRaw(requestParameters, initOverrides);
@@ -2149,8 +1725,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . (top=worst), top=best .
-     *
+     * Показывает, какие метрики проекта сильнее всего отклоняются за период. По умолчанию отбирает проблемные показатели (top=worst), а при top=best — показатели с благоприятной оценкой.
+     * Показать рейтинг метрик проекта по отклонениям
      */
     async getTopMetricsRaw(requestParameters: GetTopMetricsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TopMetricsResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -2204,24 +1780,7 @@ export class AnalyticsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/analytics/top-metrics`,
             method: 'GET',
@@ -2233,8 +1792,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . (top=worst), top=best .
-     *
+     * Показывает, какие метрики проекта сильнее всего отклоняются за период. По умолчанию отбирает проблемные показатели (top=worst), а при top=best — показатели с благоприятной оценкой.
+     * Показать рейтинг метрик проекта по отклонениям
      */
     async getTopMetrics(requestParameters: GetTopMetricsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TopMetricsResponseDto> {
         const response = await this.getTopMetricsRaw(requestParameters, initOverrides);
@@ -2242,8 +1801,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * - id . (model_id), (max_credits) (operation_id).
-     * -
+     * Запускает платный ИИ-анализ проекта и сразу возвращает id фоновой задачи. Для суммаризации укажите модель (model_id), лимит расходов (max_credits) и идентификатор операции (operation_id).
+     * Запустить генерацию ИИ-сводки проекта
      */
     async summarizeRaw(requestParameters: SummarizeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AnalysisJobDto>> {
         if (requestParameters['generateSummarizationRequestDto'] == null) {
@@ -2263,24 +1822,7 @@ export class AnalyticsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_analytics"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_analytics"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_analytics"]],["oauth2-user",["can_manage_analytics"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/analytics/summarize`,
             method: 'POST',
@@ -2293,8 +1835,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * - id . (model_id), (max_credits) (operation_id).
-     * -
+     * Запускает платный ИИ-анализ проекта и сразу возвращает id фоновой задачи. Для суммаризации укажите модель (model_id), лимит расходов (max_credits) и идентификатор операции (operation_id).
+     * Запустить генерацию ИИ-сводки проекта
      */
     async summarize(requestParameters: SummarizeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AnalysisJobDto> {
         const response = await this.summarizeRaw(requestParameters, initOverrides);
@@ -2302,8 +1844,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * / , .
-     *
+     * Включить/выключить автоматическую суммаризацию, настроить период и расписание.
+     * Обновить настройки суммаризации
      */
     async updateSummarizeSettingsRaw(requestParameters: UpdateSummarizeSettingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SummarizationSettingsResponseDto>> {
         if (requestParameters['updateSummarizationSettingsRequestDto'] == null) {
@@ -2323,24 +1865,7 @@ export class AnalyticsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_analytics"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_analytics"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_analytics"]],["oauth2-user",["can_manage_analytics"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/analytics/summarize/settings`,
             method: 'PATCH',
@@ -2353,8 +1878,8 @@ export class AnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * / , .
-     *
+     * Включить/выключить автоматическую суммаризацию, настроить период и расписание.
+     * Обновить настройки суммаризации
      */
     async updateSummarizeSettings(requestParameters: UpdateSummarizeSettingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SummarizationSettingsResponseDto> {
         const response = await this.updateSummarizeSettingsRaw(requestParameters, initOverrides);

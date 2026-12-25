@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -13,25 +13,25 @@ import type { MetricsLogItemDto } from './MetricsLogItemDto';
 import type { PaginationDto } from './PaginationDto';
 import type { MetricsLogSummaryDto } from './MetricsLogSummaryDto';
 /**
- * MetricsLogResponseDto.
+ * Поле MetricsLogResponseDto.
  * @export
  * @interface MetricsLogResponseDto
  */
 export interface MetricsLogResponseDto {
     /**
-     *
+     * Записи лога
      * @type {Array<MetricsLogItemDto>}
      * @memberof MetricsLogResponseDto
      */
     items: Array<MetricsLogItemDto>;
     /**
-     *
+     * Пагинация
      * @type {PaginationDto}
      * @memberof MetricsLogResponseDto
      */
     pagination: PaginationDto;
     /**
-     *
+     * Агрегированная сводка
      * @type {MetricsLogSummaryDto}
      * @memberof MetricsLogResponseDto
      */

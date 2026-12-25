@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,43 +29,43 @@ import {
 } from './ResourcePackageSelectedResourceDto';
 
 /**
- * CreateTemplateStepDto.
+ * Поле CreateTemplateStepDto.
  * @export
  * @interface CreateTemplateStepDto
  */
 export interface CreateTemplateStepDto {
     /**
-     * ,
+     * Сценарий, в котором показывается шаг
      * @type {string}
      * @memberof CreateTemplateStepDto
      */
     phase: CreateTemplateStepDtoPhaseEnum;
     /**
-     *
+     * Заголовок шага настройки
      * @type {LocalizedTextDto}
      * @memberof CreateTemplateStepDto
      */
     title: LocalizedTextDto;
     /**
-     *
+     * Описание шага настройки
      * @type {LocalizedTextDto}
      * @memberof CreateTemplateStepDto
      */
     description?: LocalizedTextDto;
     /**
-     * . custom_instruction .
+     * Обязательно ли выполнить шаг настройки. Для custom_instruction значение не используется.
      * @type {boolean}
      * @memberof CreateTemplateStepDto
      */
     isRequired?: boolean;
     /**
-     *
+     * Порядок отображения шага
      * @type {number}
      * @memberof CreateTemplateStepDto
      */
     order?: number;
     /**
-     *
+     * Ресурсы исходного проекта для создания редактируемых копий
      * @type {Array<ResourcePackageSelectedResourceDto>}
      * @memberof CreateTemplateStepDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,13 +11,13 @@
  */
 import type { LandingTelegramMenuButtonResponseDto } from './LandingTelegramMenuButtonResponseDto';
 /**
- * LandingTelegramMenuButtonListResponseDto.
+ * Поле LandingTelegramMenuButtonListResponseDto.
  * @export
  * @interface LandingTelegramMenuButtonListResponseDto
  */
 export interface LandingTelegramMenuButtonListResponseDto {
     /**
-     * Telegram .
+     * Состояние кнопки меню Telegram по каналам проекта.
      * @type {Array<LandingTelegramMenuButtonResponseDto>}
      * @memberof LandingTelegramMenuButtonListResponseDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,25 +12,25 @@
 import type { AutomationNodeConfigDto } from './AutomationNodeConfigDto';
 import type { AutomationValidationIssueDto } from './AutomationValidationIssueDto';
 /**
- * AutomationNodeConfigValidationResponseDto.
+ * Поле AutomationNodeConfigValidationResponseDto.
  * @export
  * @interface AutomationNodeConfigValidationResponseDto
  */
 export interface AutomationNodeConfigValidationResponseDto {
     /**
-     * .
+     * Можно ли сохранить конфигурацию шага.
      * @type {boolean}
      * @memberof AutomationNodeConfigValidationResponseDto
      */
     valid: boolean;
     /**
-     * .
+     * Ошибки конфигурации и связанных ресурсов.
      * @type {Array<AutomationValidationIssueDto>}
      * @memberof AutomationNodeConfigValidationResponseDto
      */
     errors: Array<AutomationValidationIssueDto>;
     /**
-     * , .
+     * Каноническая конфигурация, которую следует передать в операцию сохранения.
      * @type {AutomationNodeConfigDto}
      * @memberof AutomationNodeConfigValidationResponseDto
      */

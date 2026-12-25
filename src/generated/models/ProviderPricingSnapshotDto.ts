@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,43 +14,43 @@
 
 import { mapValues } from '../runtime';
 /**
- * ProviderPricingSnapshotDto.
+ * Поле ProviderPricingSnapshotDto.
  * @export
  * @interface ProviderPricingSnapshotDto
  */
 export interface ProviderPricingSnapshotDto {
     /**
-     * , Unix milliseconds
+     * Начало вызова провайдера, Unix milliseconds
      * @type {number}
      * @memberof ProviderPricingSnapshotDto
      */
     callStartedAt: number;
     /**
-     *
+     * Валюта закупочных ставок
      * @type {string}
      * @memberof ProviderPricingSnapshotDto
      */
     currency: ProviderPricingSnapshotDtoCurrencyEnum;
     /**
-     * /,
+     * Базовая цена миллиона входных токенов в миллионных долях цента/копейки, до множителя
      * @type {number}
      * @memberof ProviderPricingSnapshotDto
      */
     inputPricePer1mMicros: number;
     /**
-     * /,
+     * Базовая цена миллиона выходных токенов в миллионных долях цента/копейки, до множителя
      * @type {number}
      * @memberof ProviderPricingSnapshotDto
      */
     outputPricePer1mMicros: number;
     /**
-     * /,
+     * Базовая цена миллиона кешированных токенов в миллионных долях цента/копейки, до множителя
      * @type {number}
      * @memberof ProviderPricingSnapshotDto
      */
     cachedInputPricePer1mMicros: number;
     /**
-     * : 10000 = 100%, 5000 = 50%
+     * Применённый множитель закупочных ставок: 10000 = 100%, 5000 = 50%
      * @type {number}
      * @memberof ProviderPricingSnapshotDto
      */

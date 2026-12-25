@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * ReplaceNumberVariableDto.
+ * Поле ReplaceNumberVariableDto.
  * @export
  * @interface ReplaceNumberVariableDto
  */
 export interface ReplaceNumberVariableDto {
     /**
-     * value.
+     * Поле value.
      * @type {number}
      * @memberof ReplaceNumberVariableDto
      */
     value: number;
     /**
-     *
+     * Краткое описание
      * @type {string}
      * @memberof ReplaceNumberVariableDto
      */
     description?: string;
     /**
-     * AI
+     * Детальная инструкция для AI агента
      * @type {string}
      * @memberof ReplaceNumberVariableDto
      */

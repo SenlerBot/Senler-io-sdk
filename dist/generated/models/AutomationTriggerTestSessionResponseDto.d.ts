@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,85 +11,85 @@
  */
 import type { AutomationTriggerTestConditionResponseDto } from './AutomationTriggerTestConditionResponseDto';
 /**
- * AutomationTriggerTestSessionResponseDto.
+ * Поле AutomationTriggerTestSessionResponseDto.
  * @export
  * @interface AutomationTriggerTestSessionResponseDto
  */
 export interface AutomationTriggerTestSessionResponseDto {
     /**
-     * id.
+     * Поле id.
      * @type {string}
      * @memberof AutomationTriggerTestSessionResponseDto
      */
     id: string;
     /**
-     * automation id.
+     * Поле automation id.
      * @type {string}
      * @memberof AutomationTriggerTestSessionResponseDto
      */
     automationId: string;
     /**
-     * test version id.
+     * Поле test version id.
      * @type {string}
      * @memberof AutomationTriggerTestSessionResponseDto
      */
     testVersionId: string;
     /**
-     * trigger node id.
+     * Поле trigger node id.
      * @type {string}
      * @memberof AutomationTriggerTestSessionResponseDto
      */
     triggerNodeId: string;
     /**
-     * dialog id.
+     * Поле dialog id.
      * @type {string}
      * @memberof AutomationTriggerTestSessionResponseDto
      */
     dialogId: string;
     /**
-     * : bot_started, chat_member_added, chat_member_removed, message_created, reaction_added, reaction_removed, like_added, like_removed, contact_blacklisted, vk_message_allow, landing_form_submitted, dialog_closed, dialog_operator_assigned, dialog_operator_unassigned, dialog_snoozed, segment_subscribed, app_event_received, booking_changed, deal_created, deal_stage_changed, deal_payment_received, deal_closed, payment_received, telegram_post_stars.
+     * Допустимые значения: bot_started, chat_member_added, chat_member_removed, message_created, reaction_added, reaction_removed, like_added, like_removed, contact_blacklisted, vk_message_allow, landing_form_submitted, dialog_closed, dialog_operator_assigned, dialog_operator_unassigned, dialog_snoozed, segment_subscribed, app_event_received, booking_changed, deal_created, deal_stage_changed, deal_payment_received, deal_closed, payment_received, telegram_post_stars.
      * @type {string}
      * @memberof AutomationTriggerTestSessionResponseDto
      */
     eventType: AutomationTriggerTestSessionResponseDtoEventTypeEnum;
     /**
-     * , .
+     * Нормализованные условия стартового шага, с которыми сопоставляется тестовое событие.
      * @type {AutomationTriggerTestConditionResponseDto}
      * @memberof AutomationTriggerTestSessionResponseDto
      */
     condition: AutomationTriggerTestConditionResponseDto;
     /**
-     * : waiting, matched, cancelled, expired.
+     * Допустимые значения: waiting, matched, cancelled, expired.
      * @type {string}
      * @memberof AutomationTriggerTestSessionResponseDto
      */
     status: AutomationTriggerTestSessionResponseDtoStatusEnum;
     /**
-     * last event id.
+     * Поле last event id.
      * @type {string}
      * @memberof AutomationTriggerTestSessionResponseDto
      */
     lastEventId: string | null;
     /**
-     * last event matched.
+     * Поле last event matched.
      * @type {boolean}
      * @memberof AutomationTriggerTestSessionResponseDto
      */
     lastEventMatched: boolean | null;
     /**
-     * start intent id.
+     * Поле start intent id.
      * @type {string}
      * @memberof AutomationTriggerTestSessionResponseDto
      */
     startIntentId: string | null;
     /**
-     * created at.
+     * Поле created at.
      * @type {Date}
      * @memberof AutomationTriggerTestSessionResponseDto
      */
     createdAt: Date;
     /**
-     * expires at.
+     * Поле expires at.
      * @type {Date}
      * @memberof AutomationTriggerTestSessionResponseDto
      */

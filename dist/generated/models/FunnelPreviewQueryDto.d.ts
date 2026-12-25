@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,25 +11,25 @@
  */
 import type { ContactsFilterDto } from './ContactsFilterDto';
 /**
- * FunnelPreviewQueryDto.
+ * Поле FunnelPreviewQueryDto.
  * @export
  * @interface FunnelPreviewQueryDto
  */
 export interface FunnelPreviewQueryDto {
     /**
-     *
+     * Включить контактов на целевом этапе для изменения маркеров
      * @type {boolean}
      * @memberof FunnelPreviewQueryDto
      */
     includeCurrentStage?: boolean;
     /**
-     * ;
+     * Целевой этап; уже находящиеся на нём контакты исключаются
      * @type {string}
      * @memberof FunnelPreviewQueryDto
      */
     stageId: string | null;
     /**
-     *
+     * Фильтры для выбора существующих контактов
      * @type {ContactsFilterDto}
      * @memberof FunnelPreviewQueryDto
      */

@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -250,8 +251,8 @@ export interface UpdateListsRestoreRequest {
 export class MCPServersApi extends runtime.BaseAPI {
 
     /**
-     * MCP .
-     * MCP
+     * Импортирует список MCP серверов в проект.
+     * Импортировать MCP серверы
      */
     async _importRaw(requestParameters: ImportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ImportServersResponseDto>> {
         if (requestParameters['importServersUserDto'] == null) {
@@ -271,24 +272,7 @@ export class MCPServersApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_mcp_servers"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_mcp_servers"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_mcp_servers"]],["oauth2-user",["can_manage_mcp_servers"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/mcp-servers/import`,
             method: 'POST',
@@ -301,8 +285,8 @@ export class MCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * MCP .
-     * MCP
+     * Импортирует список MCP серверов в проект.
+     * Импортировать MCP серверы
      */
     async _import(requestParameters: ImportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ImportServersResponseDto> {
         const response = await this._importRaw(requestParameters, initOverrides);
@@ -310,8 +294,8 @@ export class MCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * . . .
-     * MCP-
+     * Запрашивает список инструментов с сохранёнными настройками проекта и сохраняет результат проверки. Не вызывает инструменты. Для доступа от имени контакта проверка выполняется в диалоге.
+     * Проверить подключение собственного MCP-сервера
      */
     async checkConnectionRaw(requestParameters: CheckConnectionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<McpConnectionCheckDto>> {
         if (requestParameters['projectId'] == null) {
@@ -336,24 +320,7 @@ export class MCPServersApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_mcp_servers"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_mcp_servers"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_mcp_servers"]],["oauth2-user",["can_manage_mcp_servers"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/projects/{projectId}/mcp-servers/{serverId}/check-connection`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))).replace(`{${"serverId"}}`, encodeURIComponent(String(requestParameters['serverId']))),
             method: 'POST',
@@ -365,8 +332,8 @@ export class MCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * . . .
-     * MCP-
+     * Запрашивает список инструментов с сохранёнными настройками проекта и сохраняет результат проверки. Не вызывает инструменты. Для доступа от имени контакта проверка выполняется в диалоге.
+     * Проверить подключение собственного MCP-сервера
      */
     async checkConnection(requestParameters: CheckConnectionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<McpConnectionCheckDto> {
         const response = await this.checkConnectionRaw(requestParameters, initOverrides);
@@ -374,8 +341,8 @@ export class MCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * OAuth- MCP URL .
-     * OAuth MCP
+     * Запускает OAuth-авторизацию внешнего MCP сервера и возвращает URL для перехода пользователя.
+     * Начать OAuth для кастомного MCP сервера
      */
     async customOauthStartRaw(requestParameters: CustomOauthStartRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StartCustomMcpOAuthResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -424,24 +391,7 @@ export class MCPServersApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_mcp_servers"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_mcp_servers"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_mcp_servers"]],["oauth2-user",["can_manage_mcp_servers"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/mcp-servers/{id}/custom-oauth/start`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -454,8 +404,8 @@ export class MCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * OAuth- MCP URL .
-     * OAuth MCP
+     * Запускает OAuth-авторизацию внешнего MCP сервера и возвращает URL для перехода пользователя.
+     * Начать OAuth для кастомного MCP сервера
      */
     async customOauthStart(requestParameters: CustomOauthStartRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StartCustomMcpOAuthResponseDto> {
         const response = await this.customOauthStartRaw(requestParameters, initOverrides);
@@ -463,8 +413,8 @@ export class MCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . MCP- .
-     * MCP-
+     * Удаляет набор, если он не подключён ни к одному агенту. Входящие в набор MCP-серверы остаются в проекте.
+     * Удалить набор MCP-серверов
      */
     async deleteListsRaw(requestParameters: DeleteListsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
         if (requestParameters['id'] == null) {
@@ -482,24 +432,7 @@ export class MCPServersApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_mcp_servers"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_mcp_servers"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_mcp_servers"]],["oauth2-user",["can_manage_mcp_servers"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/mcp-servers/lists/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'DELETE',
@@ -511,16 +444,16 @@ export class MCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . MCP- .
-     * MCP-
+     * Удаляет набор, если он не подключён ни к одному агенту. Входящие в набор MCP-серверы остаются в проекте.
+     * Удалить набор MCP-серверов
      */
     async deleteLists(requestParameters: DeleteListsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.deleteListsRaw(requestParameters, initOverrides);
     }
 
     /**
-     * , . MCP- .
-     * MCP-
+     * Исключает сервер из выбранного набора для всех агентов, которые его используют. Само подключение MCP-сервера остаётся в проекте.
+     * Убрать один MCP-сервер из набора
      */
     async deleteListsServersRaw(requestParameters: DeleteListsServersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<McpServerListResponseDto>> {
         if (requestParameters['listId'] == null) {
@@ -545,24 +478,7 @@ export class MCPServersApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_mcp_servers"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_mcp_servers"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_mcp_servers"]],["oauth2-user",["can_manage_mcp_servers"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/mcp-servers/lists/{listId}/servers/{serverId}`.replace(`{${"listId"}}`, encodeURIComponent(String(requestParameters['listId']))).replace(`{${"serverId"}}`, encodeURIComponent(String(requestParameters['serverId']))),
             method: 'DELETE',
@@ -574,8 +490,8 @@ export class MCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . MCP- .
-     * MCP-
+     * Исключает сервер из выбранного набора для всех агентов, которые его используют. Само подключение MCP-сервера остаётся в проекте.
+     * Убрать один MCP-сервер из набора
      */
     async deleteListsServers(requestParameters: DeleteListsServersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<McpServerListResponseDto> {
         const response = await this.deleteListsServersRaw(requestParameters, initOverrides);
@@ -583,8 +499,8 @@ export class MCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * MCP .
-     * MCP
+     * Удаляет учётные данные проекта для установленного MCP сервера.
+     * Отозвать учётные данные проекта для MCP
      */
     async deleteProjectCredentialRaw(requestParameters: DeleteProjectCredentialRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<McpServerProjectCredentialStatusResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -613,24 +529,7 @@ export class MCPServersApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_mcp_servers"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_mcp_servers"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_mcp_servers"]],["oauth2-user",["can_manage_mcp_servers"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/mcp-servers/{id}/project-credential`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'DELETE',
@@ -642,8 +541,8 @@ export class MCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * MCP .
-     * MCP
+     * Удаляет учётные данные проекта для установленного MCP сервера.
+     * Отозвать учётные данные проекта для MCP
      */
     async deleteProjectCredential(requestParameters: DeleteProjectCredentialRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<McpServerProjectCredentialStatusResponseDto> {
         const response = await this.deleteProjectCredentialRaw(requestParameters, initOverrides);
@@ -651,8 +550,8 @@ export class MCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * OAuth- MCP , HTML- .
-     * OAuth- MCP
+     * Обрабатывает код OAuth-авторизации MCP сервера, сохраняет токены и возвращает HTML-страницу с результатом.
+     * Обработать возврат после OAuth-авторизации MCP сервера
      */
     async getCustomOauthCallbackRaw(requestParameters: GetCustomOauthCallbackRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<string>> {
         const queryParameters: any = {};
@@ -694,8 +593,8 @@ export class MCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * OAuth- MCP , HTML- .
-     * OAuth- MCP
+     * Обрабатывает код OAuth-авторизации MCP сервера, сохраняет токены и возвращает HTML-страницу с результатом.
+     * Обработать возврат после OAuth-авторизации MCP сервера
      */
     async getCustomOauthCallback(requestParameters: GetCustomOauthCallbackRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<string> {
         const response = await this.getCustomOauthCallbackRaw(requestParameters, initOverrides);
@@ -703,8 +602,8 @@ export class MCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * OAuth- MCP .
-     * OAuth MCP
+     * Проверяет поддержку OAuth-авторизации у внешнего MCP сервера без регистрации клиента и без запуска входа.
+     * Проверить OAuth у кастомного MCP сервера
      */
     async getCustomOauthStatusRaw(requestParameters: GetCustomOauthStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CustomMcpOAuthStatusResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -733,24 +632,7 @@ export class MCPServersApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/mcp-servers/{id}/custom-oauth/status`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -762,8 +644,8 @@ export class MCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * OAuth- MCP .
-     * OAuth MCP
+     * Проверяет поддержку OAuth-авторизации у внешнего MCP сервера без регистрации клиента и без запуска входа.
+     * Проверить OAuth у кастомного MCP сервера
      */
     async getCustomOauthStatus(requestParameters: GetCustomOauthStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CustomMcpOAuthStatusResponseDto> {
         const response = await this.getCustomOauthStatusRaw(requestParameters, initOverrides);
@@ -771,8 +653,8 @@ export class MCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * MCP .
-     * MCP
+     * Экспортирует MCP серверы проекта.
+     * Экспортировать MCP серверы
      */
     async getExportRaw(requestParameters: GetExportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ExportServersResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -794,24 +676,7 @@ export class MCPServersApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/mcp-servers/export`,
             method: 'GET',
@@ -823,8 +688,8 @@ export class MCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * MCP .
-     * MCP
+     * Экспортирует MCP серверы проекта.
+     * Экспортировать MCP серверы
      */
     async getExport(requestParameters: GetExportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ExportServersResponseDto> {
         const response = await this.getExportRaw(requestParameters, initOverrides);
@@ -832,8 +697,8 @@ export class MCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * , MCP .
-     * MCP
+     * Поиск по источникам базы данных, привязанным к MCP серверам проекта.
+     * Поиск по базе данных MCP сервера
      */
     async getKnowledgeBaseSearchRaw(requestParameters: GetKnowledgeBaseSearchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PaginatedKnowledgeBaseSearchResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -885,24 +750,7 @@ export class MCPServersApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/mcp-servers/knowledge-base/search`,
             method: 'GET',
@@ -914,8 +762,8 @@ export class MCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * , MCP .
-     * MCP
+     * Поиск по источникам базы данных, привязанным к MCP серверам проекта.
+     * Поиск по базе данных MCP сервера
      */
     async getKnowledgeBaseSearch(requestParameters: GetKnowledgeBaseSearchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PaginatedKnowledgeBaseSearchResponseDto> {
         const response = await this.getKnowledgeBaseSearchRaw(requestParameters, initOverrides);
@@ -923,8 +771,8 @@ export class MCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * MCP .
-     * MCP
+     * Возвращает списки MCP серверов из указанного проекта.
+     * Получить все списки MCP серверов
      */
     async getListsRaw(requestParameters: GetListsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<McpServerListsResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -958,24 +806,7 @@ export class MCPServersApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/mcp-servers/lists`,
             method: 'GET',
@@ -987,8 +818,8 @@ export class MCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * MCP .
-     * MCP
+     * Возвращает списки MCP серверов из указанного проекта.
+     * Получить все списки MCP серверов
      */
     async getLists(requestParameters: GetListsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<McpServerListsResponseDto> {
         const response = await this.getListsRaw(requestParameters, initOverrides);
@@ -996,8 +827,8 @@ export class MCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * MCP ID
+     * Возвращает список если у вас есть доступ к его проекту.
+     * Получить список MCP серверов по ID
      */
     async getLists2Raw(requestParameters: GetLists2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<McpServerListResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -1015,24 +846,7 @@ export class MCPServersApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/mcp-servers/lists/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -1044,8 +858,8 @@ export class MCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * MCP ID
+     * Возвращает список если у вас есть доступ к его проекту.
+     * Получить список MCP серверов по ID
      */
     async getLists2(requestParameters: GetLists2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<McpServerListResponseDto> {
         const response = await this.getLists2Raw(requestParameters, initOverrides);
@@ -1053,8 +867,8 @@ export class MCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * MCP .
-     * MCP
+     * Возвращает статус учётных данных проекта для установленного MCP сервера.
+     * Получить статус учётных данных проекта для MCP
      */
     async getProjectCredentialStatusRaw(requestParameters: GetProjectCredentialStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<McpServerProjectCredentialStatusResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1083,24 +897,7 @@ export class MCPServersApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/mcp-servers/{id}/project-credential/status`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -1112,8 +909,8 @@ export class MCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * MCP .
-     * MCP
+     * Возвращает статус учётных данных проекта для установленного MCP сервера.
+     * Получить статус учётных данных проекта для MCP
      */
     async getProjectCredentialStatus(requestParameters: GetProjectCredentialStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<McpServerProjectCredentialStatusResponseDto> {
         const response = await this.getProjectCredentialStatusRaw(requestParameters, initOverrides);
@@ -1121,8 +918,8 @@ export class MCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * MCP . can_manage_mcp_servers.
-     * MCP
+     * Создает список MCP серверов в указанном проекте. Требуется право can_manage_mcp_servers.
+     * Создать список MCP серверов
      */
     async listsRaw(requestParameters: ListsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<McpServerListResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1153,24 +950,7 @@ export class MCPServersApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_mcp_servers"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_mcp_servers"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_mcp_servers"]],["oauth2-user",["can_manage_mcp_servers"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/mcp-servers/lists`,
             method: 'POST',
@@ -1183,8 +963,8 @@ export class MCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * MCP . can_manage_mcp_servers.
-     * MCP
+     * Создает список MCP серверов в указанном проекте. Требуется право can_manage_mcp_servers.
+     * Создать список MCP серверов
      */
     async lists(requestParameters: ListsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<McpServerListResponseDto> {
         const response = await this.listsRaw(requestParameters, initOverrides);
@@ -1192,8 +972,8 @@ export class MCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * MCP .
-     * MCP
+     * Добавляет MCP сервер в список.
+     * Добавить MCP сервер в список
      */
     async listsServersRaw(requestParameters: ListsServersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<McpServerListResponseDto>> {
         if (requestParameters['listId'] == null) {
@@ -1218,24 +998,7 @@ export class MCPServersApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_mcp_servers"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_mcp_servers"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_mcp_servers"]],["oauth2-user",["can_manage_mcp_servers"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/mcp-servers/lists/{listId}/servers/{serverId}`.replace(`{${"listId"}}`, encodeURIComponent(String(requestParameters['listId']))).replace(`{${"serverId"}}`, encodeURIComponent(String(requestParameters['serverId']))),
             method: 'POST',
@@ -1247,8 +1010,8 @@ export class MCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * MCP .
-     * MCP
+     * Добавляет MCP сервер в список.
+     * Добавить MCP сервер в список
      */
     async listsServers(requestParameters: ListsServersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<McpServerListResponseDto> {
         const response = await this.listsServersRaw(requestParameters, initOverrides);
@@ -1256,8 +1019,8 @@ export class MCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * MCP . can_manage_mcp_servers.
-     * MCP
+     * Создает MCP сервер в указанном проекте. Требуется право can_manage_mcp_servers.
+     * Создать MCP сервер
      */
     async mcpServersCreateRaw(requestParameters: McpServersCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateServerResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1288,24 +1051,7 @@ export class MCPServersApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_mcp_servers"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_mcp_servers"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_mcp_servers"]],["oauth2-user",["can_manage_mcp_servers"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/mcp-servers`,
             method: 'POST',
@@ -1318,8 +1064,8 @@ export class MCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * MCP . can_manage_mcp_servers.
-     * MCP
+     * Создает MCP сервер в указанном проекте. Требуется право can_manage_mcp_servers.
+     * Создать MCP сервер
      */
     async mcpServersCreate(requestParameters: McpServersCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateServerResponseDto> {
         const response = await this.mcpServersCreateRaw(requestParameters, initOverrides);
@@ -1327,8 +1073,8 @@ export class MCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * MCP . can_manage_mcp_servers.
-     * MCP
+     * Удаляет MCP сервер проекта. Требуется право can_manage_mcp_servers.
+     * Удалить MCP сервер
      */
     async mcpServersDeactivateRaw(requestParameters: McpServersDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
         if (requestParameters['projectId'] == null) {
@@ -1357,24 +1103,7 @@ export class MCPServersApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_mcp_servers"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_mcp_servers"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_mcp_servers"]],["oauth2-user",["can_manage_mcp_servers"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/mcp-servers/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'DELETE',
@@ -1386,16 +1115,16 @@ export class MCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * MCP . can_manage_mcp_servers.
-     * MCP
+     * Удаляет MCP сервер проекта. Требуется право can_manage_mcp_servers.
+     * Удалить MCP сервер
      */
     async mcpServersDeactivate(requestParameters: McpServersDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.mcpServersDeactivateRaw(requestParameters, initOverrides);
     }
 
     /**
-     * MCP .
-     * MCP ID
+     * Возвращает MCP сервер если у вас есть доступ к его проекту.
+     * Получить MCP сервер по ID
      */
     async mcpServersGetByIdRaw(requestParameters: McpServersGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetServerResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1424,24 +1153,7 @@ export class MCPServersApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/mcp-servers/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -1453,8 +1165,8 @@ export class MCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * MCP .
-     * MCP ID
+     * Возвращает MCP сервер если у вас есть доступ к его проекту.
+     * Получить MCP сервер по ID
      */
     async mcpServersGetById(requestParameters: McpServersGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetServerResponseDto> {
         const response = await this.mcpServersGetByIdRaw(requestParameters, initOverrides);
@@ -1462,8 +1174,8 @@ export class MCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * MCP .
-     * MCP
+     * Возвращает MCP серверы проекта.
+     * Получить список MCP серверов
      */
     async mcpServersListRaw(requestParameters: McpServersListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PaginatedServersResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1505,24 +1217,7 @@ export class MCPServersApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/mcp-servers`,
             method: 'GET',
@@ -1534,8 +1229,8 @@ export class MCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * MCP .
-     * MCP
+     * Возвращает MCP серверы проекта.
+     * Получить список MCP серверов
      */
     async mcpServersList(requestParameters: McpServersListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PaginatedServersResponseDto> {
         const response = await this.mcpServersListRaw(requestParameters, initOverrides);
@@ -1543,8 +1238,8 @@ export class MCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * MCP . can_manage_mcp_servers.
-     * MCP
+     * Обновляет MCP сервер проекта. Требуется право can_manage_mcp_servers.
+     * Обновить MCP сервер
      */
     async mcpServersUpdateRaw(requestParameters: McpServersUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<UpdateServerResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1582,24 +1277,7 @@ export class MCPServersApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_mcp_servers"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_mcp_servers"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_mcp_servers"]],["oauth2-user",["can_manage_mcp_servers"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/mcp-servers/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -1612,8 +1290,8 @@ export class MCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * MCP . can_manage_mcp_servers.
-     * MCP
+     * Обновляет MCP сервер проекта. Требуется право can_manage_mcp_servers.
+     * Обновить MCP сервер
      */
     async mcpServersUpdate(requestParameters: McpServersUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UpdateServerResponseDto> {
         const response = await this.mcpServersUpdateRaw(requestParameters, initOverrides);
@@ -1621,8 +1299,8 @@ export class MCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * MCP .
-     * MCP
+     * Сохраняет учётные данные проекта для установленного MCP сервера.
+     * Сохранить учётные данные проекта для MCP вручную
      */
     async projectCredentialManualRaw(requestParameters: ProjectCredentialManualRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<McpServerProjectCredentialStatusResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1660,24 +1338,7 @@ export class MCPServersApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_mcp_servers"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_mcp_servers"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_mcp_servers"]],["oauth2-user",["can_manage_mcp_servers"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/mcp-servers/{id}/project-credential/manual`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -1690,8 +1351,8 @@ export class MCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * MCP .
-     * MCP
+     * Сохраняет учётные данные проекта для установленного MCP сервера.
+     * Сохранить учётные данные проекта для MCP вручную
      */
     async projectCredentialManual(requestParameters: ProjectCredentialManualRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<McpServerProjectCredentialStatusResponseDto> {
         const response = await this.projectCredentialManualRaw(requestParameters, initOverrides);
@@ -1699,8 +1360,8 @@ export class MCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * OAuth- MCP .
-     * OAuth MCP
+     * Запускает OAuth-авторизацию установленного MCP сервера и сохраняет результат как учётные данные проекта.
+     * Начать OAuth для учётных данных проекта MCP
      */
     async projectCredentialOauthStartRaw(requestParameters: ProjectCredentialOauthStartRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StartCustomMcpOAuthResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1749,24 +1410,7 @@ export class MCPServersApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_mcp_servers"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_mcp_servers"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_mcp_servers"]],["oauth2-user",["can_manage_mcp_servers"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/mcp-servers/{id}/project-credential/oauth/start`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -1779,8 +1423,8 @@ export class MCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * OAuth- MCP .
-     * OAuth MCP
+     * Запускает OAuth-авторизацию установленного MCP сервера и сохраняет результат как учётные данные проекта.
+     * Начать OAuth для учётных данных проекта MCP
      */
     async projectCredentialOauthStart(requestParameters: ProjectCredentialOauthStartRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StartCustomMcpOAuthResponseDto> {
         const response = await this.projectCredentialOauthStartRaw(requestParameters, initOverrides);
@@ -1788,8 +1432,8 @@ export class MCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * MCP .
-     * MCP
+     * Повторно проверяет активные учётные данные проекта для установленного MCP сервера и сохраняет статус.
+     * Проверить учётные данные проекта для MCP
      */
     async projectCredentialValidateRaw(requestParameters: ProjectCredentialValidateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<McpServerProjectCredentialStatusResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1818,24 +1462,7 @@ export class MCPServersApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_mcp_servers"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_mcp_servers"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_mcp_servers"]],["oauth2-user",["can_manage_mcp_servers"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/mcp-servers/{id}/project-credential/validate`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -1847,8 +1474,8 @@ export class MCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * MCP .
-     * MCP
+     * Повторно проверяет активные учётные данные проекта для установленного MCP сервера и сохраняет статус.
+     * Проверить учётные данные проекта для MCP
      */
     async projectCredentialValidate(requestParameters: ProjectCredentialValidateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<McpServerProjectCredentialStatusResponseDto> {
         const response = await this.projectCredentialValidateRaw(requestParameters, initOverrides);
@@ -1856,8 +1483,8 @@ export class MCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * MCP
+     * Обновляет список если у вас есть доступ к его проекту.
+     * Обновить список MCP серверов
      */
     async updateListsRaw(requestParameters: UpdateListsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<McpServerListResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -1884,24 +1511,7 @@ export class MCPServersApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_mcp_servers"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_mcp_servers"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_mcp_servers"]],["oauth2-user",["can_manage_mcp_servers"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/mcp-servers/lists/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -1914,8 +1524,8 @@ export class MCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * MCP
+     * Обновляет список если у вас есть доступ к его проекту.
+     * Обновить список MCP серверов
      */
     async updateLists(requestParameters: UpdateListsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<McpServerListResponseDto> {
         const response = await this.updateListsRaw(requestParameters, initOverrides);
@@ -1923,8 +1533,8 @@ export class MCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * MCP
+     * Восстанавливает ранее удалённый список серверов.
+     * Восстановить удалённый список MCP серверов
      */
     async updateListsRestoreRaw(requestParameters: UpdateListsRestoreRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<McpServerListResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -1942,24 +1552,7 @@ export class MCPServersApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_mcp_servers"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_mcp_servers"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_mcp_servers"]],["oauth2-user",["can_manage_mcp_servers"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/mcp-servers/lists/{id}/restore`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -1971,8 +1564,8 @@ export class MCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * MCP
+     * Восстанавливает ранее удалённый список серверов.
+     * Восстановить удалённый список MCP серверов
      */
     async updateListsRestore(requestParameters: UpdateListsRestoreRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<McpServerListResponseDto> {
         const response = await this.updateListsRestoreRaw(requestParameters, initOverrides);

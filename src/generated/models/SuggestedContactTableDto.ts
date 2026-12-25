@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -36,37 +36,37 @@ import {
 } from './ContactTableDestinationDto';
 
 /**
- * SuggestedContactTableDto.
+ * Поле SuggestedContactTableDto.
  * @export
  * @interface SuggestedContactTableDto
  */
 export interface SuggestedContactTableDto {
     /**
-     * .
+     * Предложения создать отдельные переменные. Создание требует явного выбора пользователя
      * @type {Array<ContactTableVariableSuggestionDto>}
      * @memberof SuggestedContactTableDto
      */
     variableSuggestions?: Array<ContactTableVariableSuggestionDto>;
     /**
-     * . header_mode , false
+     * Нужно ли использовать первую из переданных строк как заголовки. Если header_mode не передан, строки считаются уже разобранными и возвращается false
      * @type {boolean}
      * @memberof SuggestedContactTableDto
      */
     hasHeader: boolean;
     /**
-     * mappings.
+     * Список значений поля mappings.
      * @type {Array<ContactTableMappingDto>}
      * @memberof SuggestedContactTableDto
      */
     mappings: Array<ContactTableMappingDto>;
     /**
-     * : , GPT Luna
+     * Источник предложений сопоставления: заголовки, GPT Luna или ручной выбор
      * @type {string}
      * @memberof SuggestedContactTableDto
      */
     source: SuggestedContactTableDtoSourceEnum;
     /**
-     * ,
+     * Доступные поля и переменные, которыми пользователь вправе управлять
      * @type {Array<ContactTableDestinationDto>}
      * @memberof SuggestedContactTableDto
      */

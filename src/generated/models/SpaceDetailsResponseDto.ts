@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -71,253 +71,253 @@ import {
 } from './SpaceDetailsChannelDto';
 
 /**
- * SpaceDetailsResponseDto.
+ * Поле SpaceDetailsResponseDto.
  * @export
  * @interface SpaceDetailsResponseDto
  */
 export interface SpaceDetailsResponseDto {
     /**
-     * ID
+     * ID пространства
      * @type {string}
      * @memberof SpaceDetailsResponseDto
      */
     id: string;
     /**
-     * ID
+     * ID проекта
      * @type {string}
      * @memberof SpaceDetailsResponseDto
      */
     projectId?: string;
     /**
-     * ID
+     * ID канала интеграции
      * @type {string}
      * @memberof SpaceDetailsResponseDto
      */
     channelId: string;
     /**
-     * .
+     * Платформа пространства.
      * @type {string}
      * @memberof SpaceDetailsResponseDto
      */
     platformType: SpaceDetailsResponseDtoPlatformTypeEnum;
     /**
-     * .
+     * Тип пространства.
      * @type {string}
      * @memberof SpaceDetailsResponseDto
      */
     kind: SpaceDetailsResponseDtoKindEnum;
     /**
-     * .
+     * Категория пространства для интерфейса.
      * @type {string}
      * @memberof SpaceDetailsResponseDto
      */
     spaceType: SpaceDetailsResponseDtoSpaceTypeEnum;
     /**
-     * ID .
+     * ID родительского пространства.
      * @type {string}
      * @memberof SpaceDetailsResponseDto
      */
     parentSpaceId?: string | null;
     /**
-     * ID .
+     * Цепочка ID родительских пространств от корня до ближайшего родителя.
      * @type {Array<string>}
      * @memberof SpaceDetailsResponseDto
      */
     ancestorSpaceIds: Array<string>;
     /**
-     * ID, .
+     * Внешний ID, по которому пространство сопоставляется с объектом платформы.
      * @type {string}
      * @memberof SpaceDetailsResponseDto
      */
     identityExternalId: string;
     /**
-     * ID, .
+     * Контейнер внешнего ID, если он уникален только внутри канала или группы.
      * @type {string}
      * @memberof SpaceDetailsResponseDto
      */
     identityScope?: string | null;
     /**
-     * .
+     * Ключ сопоставления пространства.
      * @type {string}
      * @memberof SpaceDetailsResponseDto
      */
     identityKey: string;
     /**
-     * ID .
+     * Внешний ID пространства на платформе.
      * @type {string}
      * @memberof SpaceDetailsResponseDto
      */
     externalId: string;
     /**
-     * ID .
+     * Внешний ID родительского пространства на платформе.
      * @type {string}
      * @memberof SpaceDetailsResponseDto
      */
     externalParentId?: string | null;
     /**
-     * .
+     * Название пространства.
      * @type {string}
      * @memberof SpaceDetailsResponseDto
      */
     title?: string | null;
     /**
-     * .
+     * Основной текст пространства.
      * @type {string}
      * @memberof SpaceDetailsResponseDto
      */
     text?: string | null;
     /**
-     *
+     * Ссылка на оригинальный объект на платформе
      * @type {string}
      * @memberof SpaceDetailsResponseDto
      */
     sourceUrl?: string | null;
     /**
-     * .
+     * Медиафайлы пространства в порядке отображения.
      * @type {Array<SpaceMediaEmbedded>}
      * @memberof SpaceDetailsResponseDto
      */
     media?: Array<SpaceMediaEmbedded> | null;
     /**
-     * , .
+     * Количество участников, если платформа возвращает это значение.
      * @type {number}
      * @memberof SpaceDetailsResponseDto
      */
     participantCount?: number | null;
     /**
-     * , .
+     * Количество сообщений, если платформа возвращает это значение.
      * @type {number}
      * @memberof SpaceDetailsResponseDto
      */
     messageCount?: number | null;
     /**
-     * , .
+     * Количество комментариев, если платформа возвращает это значение.
      * @type {number}
      * @memberof SpaceDetailsResponseDto
      */
     commentCount?: number | null;
     /**
-     * .
+     * Ссылка на аватар пространства.
      * @type {string}
      * @memberof SpaceDetailsResponseDto
      */
     avatarUrl?: string | null;
     /**
-     *
+     * Имя или короткий код пространства
      * @type {string}
      * @memberof SpaceDetailsResponseDto
      */
     username?: string | null;
     /**
-     * .
+     * Пространство активно.
      * @type {boolean}
      * @memberof SpaceDetailsResponseDto
      */
     isActive: boolean;
     /**
-     * : , .
+     * Оператор проекта: агент не отвечает на сообщения, отправленные от имени этого чата или канала.
      * @type {boolean}
      * @memberof SpaceDetailsResponseDto
      */
     isProjectOperator: boolean;
     /**
-     * , .
+     * Источник, из которого обнаружено пространство.
      * @type {string}
      * @memberof SpaceDetailsResponseDto
      */
     discoveredFrom: SpaceDetailsResponseDtoDiscoveredFromEnum;
     /**
-     * .
+     * Дата последнего сообщения в пространстве.
      * @type {Date}
      * @memberof SpaceDetailsResponseDto
      */
     lastMessageAt?: Date | null;
     /**
-     *
+     * Дата создания оригинальной сущности на платформе
      * @type {Date}
      * @memberof SpaceDetailsResponseDto
      */
     externalCreatedAt?: Date | null;
     /**
-     *
+     * Дата обновления оригинальной сущности на платформе
      * @type {Date}
      * @memberof SpaceDetailsResponseDto
      */
     externalUpdatedAt?: Date | null;
     /**
-     * .
+     * Дата последнего входящего события из пространства.
      * @type {Date}
      * @memberof SpaceDetailsResponseDto
      */
     lastObservedAt?: Date | null;
     /**
-     * .
+     * Дата последнего обновления данных пространства.
      * @type {Date}
      * @memberof SpaceDetailsResponseDto
      */
     lastSyncedAt?: Date | null;
     /**
-     * .
+     * Дата последнего запроса на обновление данных пространства.
      * @type {Date}
      * @memberof SpaceDetailsResponseDto
      */
     lastSyncRequestedAt?: Date | null;
     /**
-     * Discord.
+     * Данные пространства из Discord.
      * @type {SpaceDetailsDiscordDataDto}
      * @memberof SpaceDetailsResponseDto
      */
     dataDiscord?: SpaceDetailsDiscordDataDto;
     /**
-     * Telegram.
+     * Данные пространства из Telegram.
      * @type {SpaceDetailsTelegramDataDto}
      * @memberof SpaceDetailsResponseDto
      */
     dataTg?: SpaceDetailsTelegramDataDto;
     /**
-     * VK.
+     * Данные пространства из VK.
      * @type {SpaceDetailsVKDataDto}
      * @memberof SpaceDetailsResponseDto
      */
     dataVk?: SpaceDetailsVKDataDto;
     /**
-     * MAX.
+     * Данные пространства из MAX.
      * @type {SpaceDetailsMaxDataDto}
      * @memberof SpaceDetailsResponseDto
      */
     dataMax?: SpaceDetailsMaxDataDto;
     /**
-     * Avito.
+     * Данные пространства из Avito.
      * @type {SpaceDetailsAvitoDataDto}
      * @memberof SpaceDetailsResponseDto
      */
     dataAvito?: SpaceDetailsAvitoDataDto;
     /**
-     *
+     * Дата создания
      * @type {Date}
      * @memberof SpaceDetailsResponseDto
      */
     createdAt: Date;
     /**
-     *
+     * Дата обновления
      * @type {Date}
      * @memberof SpaceDetailsResponseDto
      */
     updatedAt: Date;
     /**
-     * .
+     * Есть ли у пространства дочерние пространства.
      * @type {boolean}
      * @memberof SpaceDetailsResponseDto
      */
     hasChildren: boolean;
     /**
-     * .
+     * Родительские пространства от корня до ближайшего родителя.
      * @type {Array<SpaceDetailsAncestorDto>}
      * @memberof SpaceDetailsResponseDto
      */
     ancestors: Array<SpaceDetailsAncestorDto>;
     /**
-     * , .
+     * Канал, которому принадлежит пространство.
      * @type {SpaceDetailsChannelDto}
      * @memberof SpaceDetailsResponseDto
      */

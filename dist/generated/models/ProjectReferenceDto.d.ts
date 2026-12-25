@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,67 +10,67 @@
  * Do not edit the class manually.
  */
 /**
- * ProjectReferenceDto.
+ * Поле ProjectReferenceDto.
  * @export
  * @interface ProjectReferenceDto
  */
 export interface ProjectReferenceDto {
     /**
-     * ID .
+     * Исходный ID объекта.
      * @type {string}
      * @memberof ProjectReferenceDto
      */
     id: string;
     /**
-     * .
+     * Отображаемое название.
      * @type {string}
      * @memberof ProjectReferenceDto
      */
     name: string;
     /**
-     * .
+     * Состояние записи или запуска.
      * @type {string}
      * @memberof ProjectReferenceDto
      */
     status?: string;
     /**
-     * .
+     * Время начала записи или запуска.
      * @type {Date}
      * @memberof ProjectReferenceDto
      */
     startsAt?: Date;
     /**
-     * .
+     * Часовой пояс записи.
      * @type {string}
      * @memberof ProjectReferenceDto
      */
     timezone?: string;
     /**
-     * ID .
+     * ID автоматизации запуска.
      * @type {string}
      * @memberof ProjectReferenceDto
      */
     automationId?: string;
     /**
-     * .
+     * Имя клиента в записи.
      * @type {string}
      * @memberof ProjectReferenceDto
      */
     clientName?: string;
     /**
-     * .
+     * Публичный адрес доступного файла.
      * @type {string}
      * @memberof ProjectReferenceDto
      */
     contentUrl?: string;
     /**
-     * MIME- .
+     * MIME-тип файла.
      * @type {string}
      * @memberof ProjectReferenceDto
      */
     mimeType?: string;
     /**
-     * .
+     * Размер файла в байтах.
      * @type {number}
      * @memberof ProjectReferenceDto
      */

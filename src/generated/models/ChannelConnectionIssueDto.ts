@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,37 +14,37 @@
 
 import { mapValues } from '../runtime';
 /**
- * ChannelConnectionIssueDto.
+ * Поле ChannelConnectionIssueDto.
  * @export
  * @interface ChannelConnectionIssueDto
  */
 export interface ChannelConnectionIssueDto {
     /**
-     * .
+     * Причина предупреждения подключения.
      * @type {string}
      * @memberof ChannelConnectionIssueDto
      */
     code: ChannelConnectionIssueDtoCodeEnum;
     /**
-     * . .
+     * Нет подходящего рабочего доступа для операции. Отказ резервного токена не устанавливает этот признак.
      * @type {boolean}
      * @memberof ChannelConnectionIssueDto
      */
     affectsOperation: boolean;
     /**
-     * VK, .
+     * Недоступная возможность VK, если отказ подтверждён для неё.
      * @type {string}
      * @memberof ChannelConnectionIssueDto
      */
     capability?: string;
     /**
-     * VK-, .
+     * Название VK-аккаунта, авторизацию которого требуется обновить.
      * @type {string}
      * @memberof ChannelConnectionIssueDto
      */
     accountName?: string;
     /**
-     * ID Senler, VK-.
+     * ID пользователя Senler, которому принадлежит VK-аккаунт.
      * @type {string}
      * @memberof ChannelConnectionIssueDto
      */

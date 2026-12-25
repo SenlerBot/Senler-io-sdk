@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -13,49 +13,49 @@ import type { AppAgentEventLocalizedDescriptionDto } from './AppAgentEventLocali
 import type { AppAgentEventFieldDefinitionDto } from './AppAgentEventFieldDefinitionDto';
 import type { AppAgentEventLocalizedNameDto } from './AppAgentEventLocalizedNameDto';
 /**
- * AppAgentEventDefinitionDto.
+ * Поле AppAgentEventDefinitionDto.
  * @export
  * @interface AppAgentEventDefinitionDto
  */
 export interface AppAgentEventDefinitionDto {
     /**
-     *
+     * Системное имя события
      * @type {string}
      * @memberof AppAgentEventDefinitionDto
      */
     name: string;
     /**
-     *
+     * Название события для пользователя
      * @type {AppAgentEventLocalizedNameDto}
      * @memberof AppAgentEventDefinitionDto
      */
     displayName: AppAgentEventLocalizedNameDto;
     /**
-     *
+     * Краткое описание события для пользователя
      * @type {AppAgentEventLocalizedDescriptionDto}
      * @memberof AppAgentEventDefinitionDto
      */
     displayDescription: AppAgentEventLocalizedDescriptionDto;
     /**
-     * . null .
+     * Отдельное описание факта для агента. null означает использование краткого описания.
      * @type {string}
      * @memberof AppAgentEventDefinitionDto
      */
     agentDescriptionOverride: string | null;
     /**
-     * .
+     * Показывать событие агентам как доступную внешнюю реакцию.
      * @type {boolean}
      * @memberof AppAgentEventDefinitionDto
      */
     agentReactionEnabled?: boolean;
     /**
-     * .
+     * Показывать событие как начальный шаг контекстной автоматизации.
      * @type {boolean}
      * @memberof AppAgentEventDefinitionDto
      */
     automationStartEnabled?: boolean;
     /**
-     * data
+     * Поля объекта data
      * @type {Array<AppAgentEventFieldDefinitionDto>}
      * @memberof AppAgentEventDefinitionDto
      */

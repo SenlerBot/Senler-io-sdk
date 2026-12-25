@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -36,31 +36,31 @@ import {
 } from './DeveloperAppInstallationProjectDto';
 
 /**
- * DeveloperAppInstallationsResponseDto.
+ * Поле DeveloperAppInstallationsResponseDto.
  * @export
  * @interface DeveloperAppInstallationsResponseDto
  */
 export interface DeveloperAppInstallationsResponseDto {
     /**
-     * chart.
+     * Список значений поля chart.
      * @type {Array<DeveloperAppInstallationChartPointDto>}
      * @memberof DeveloperAppInstallationsResponseDto
      */
     chart: Array<DeveloperAppInstallationChartPointDto>;
     /**
-     * .
+     * Список элементов ответа.
      * @type {Array<DeveloperAppInstallationProjectDto>}
      * @memberof DeveloperAppInstallationsResponseDto
      */
     items: Array<DeveloperAppInstallationProjectDto>;
     /**
-     * .
+     * Количество проектов после фильтрации.
      * @type {number}
      * @memberof DeveloperAppInstallationsResponseDto
      */
     total: number;
     /**
-     * .
+     * Сводные количества активных и удалённых установок приложения.
      * @type {DeveloperAppInstallationCountsDto}
      * @memberof DeveloperAppInstallationsResponseDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -13,37 +13,37 @@ import type { EventAttributionDto } from './EventAttributionDto';
 import type { EventSourceVkPeerDataDto } from './EventSourceVkPeerDataDto';
 import type { AnalyticsSnapshotDto } from './AnalyticsSnapshotDto';
 /**
- * EventSourceVkPeerContextDto.
+ * Поле EventSourceVkPeerContextDto.
  * @export
  * @interface EventSourceVkPeerContextDto
  */
 export interface EventSourceVkPeerContextDto {
     /**
-     * . AI.
+     * Снимок аналитики текущего визита. Не передаётся в инструкцию AI.
      * @type {Array<AnalyticsSnapshotDto>}
      * @memberof EventSourceVkPeerContextDto
      */
     analytics?: Array<AnalyticsSnapshotDto>;
     /**
-     *
+     * Направление события
      * @type {string}
      * @memberof EventSourceVkPeerContextDto
      */
     direction: EventSourceVkPeerContextDtoDirectionEnum;
     /**
-     * UTM-
+     * UTM-метки источника
      * @type {EventAttributionDto}
      * @memberof EventSourceVkPeerContextDto
      */
     attribution?: EventAttributionDto;
     /**
-     *
+     * Тип источника события
      * @type {string}
      * @memberof EventSourceVkPeerContextDto
      */
     kind: EventSourceVkPeerContextDtoKindEnum;
     /**
-     * VK
+     * Данные источника VK
      * @type {EventSourceVkPeerDataDto}
      * @memberof EventSourceVkPeerContextDto
      */

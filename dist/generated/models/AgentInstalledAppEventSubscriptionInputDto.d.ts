@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,19 +10,19 @@
  * Do not edit the class manually.
  */
 /**
- * AgentInstalledAppEventSubscriptionInputDto.
+ * Поле AgentInstalledAppEventSubscriptionInputDto.
  * @export
  * @interface AgentInstalledAppEventSubscriptionInputDto
  */
 export interface AgentInstalledAppEventSubscriptionInputDto {
     /**
-     * ID
+     * ID установки приложения
      * @type {string}
      * @memberof AgentInstalledAppEventSubscriptionInputDto
      */
     installationId: string;
     /**
-     * ID ,
+     * ID событий, на которые реагирует агент
      * @type {Array<string>}
      * @memberof AgentInstalledAppEventSubscriptionInputDto
      */

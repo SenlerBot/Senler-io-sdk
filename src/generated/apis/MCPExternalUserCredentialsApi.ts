@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -50,8 +51,8 @@ export interface RevokeRequest {
 export class MCPExternalUserCredentialsApi extends runtime.BaseAPI {
 
     /**
-     * , -, MCP . .
-     * MCP
+     * Сохраняет зашифрованные учётные данные для связки проекта, виджет-канала, внешнего пользователя и установленного MCP сервера в режиме привязки к контакту. Метод предназначен для серверной интеграции до или во время инициализации виджета.
+     * Сохранить учётные данные внешнего пользователя для MCP сервера
      */
     async mcpExternalUserCredentialsCreateRaw(requestParameters: McpExternalUserCredentialsCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ExternalUserMcpCredentialStatusDto>> {
         if (requestParameters['upsertExternalUserMcpCredentialDto'] == null) {
@@ -71,24 +72,7 @@ export class MCPExternalUserCredentialsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_mcp_servers"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_mcp_servers"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_mcp_servers"]],["oauth2-user",["can_manage_mcp_servers"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/mcp-servers/external-user-credentials`,
             method: 'POST',
@@ -101,8 +85,8 @@ export class MCPExternalUserCredentialsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , -, MCP . .
-     * MCP
+     * Сохраняет зашифрованные учётные данные для связки проекта, виджет-канала, внешнего пользователя и установленного MCP сервера в режиме привязки к контакту. Метод предназначен для серверной интеграции до или во время инициализации виджета.
+     * Сохранить учётные данные внешнего пользователя для MCP сервера
      */
     async mcpExternalUserCredentialsCreate(requestParameters: McpExternalUserCredentialsCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ExternalUserMcpCredentialStatusDto> {
         const response = await this.mcpExternalUserCredentialsCreateRaw(requestParameters, initOverrides);
@@ -110,8 +94,8 @@ export class MCPExternalUserCredentialsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * MCP
+     * Отзывает активную привязку учётных данных внешнего пользователя и связанные копии учётных данных контакта.
+     * Отозвать учётные данные внешнего пользователя для MCP сервера
      */
     async revokeRaw(requestParameters: RevokeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RevokeMcpCredentialResponseDto>> {
         if (requestParameters['revokeExternalUserMcpCredentialDto'] == null) {
@@ -131,24 +115,7 @@ export class MCPExternalUserCredentialsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_mcp_servers"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_mcp_servers"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_mcp_servers"]],["oauth2-user",["can_manage_mcp_servers"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/mcp-servers/external-user-credentials/revoke`,
             method: 'POST',
@@ -161,8 +128,8 @@ export class MCPExternalUserCredentialsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * MCP
+     * Отзывает активную привязку учётных данных внешнего пользователя и связанные копии учётных данных контакта.
+     * Отозвать учётные данные внешнего пользователя для MCP сервера
      */
     async revoke(requestParameters: RevokeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<RevokeMcpCredentialResponseDto> {
         const response = await this.revokeRaw(requestParameters, initOverrides);

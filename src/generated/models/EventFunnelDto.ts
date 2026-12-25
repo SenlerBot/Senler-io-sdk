@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -50,151 +50,151 @@ import {
 } from './ContactSubscriptionUtmDto';
 
 /**
- * EventFunnelDto.
+ * Поле EventFunnelDto.
  * @export
  * @interface EventFunnelDto
  */
 export interface EventFunnelDto {
     /**
-     * ,
+     * Контакт, которому принадлежит переход
      * @type {string}
      * @memberof EventFunnelDto
      */
     contactId?: string;
     /**
-     * : markers
+     * Снимок маркеров: markers
      * @type {Array<FunnelMarkerSnapshotDto>}
      * @memberof EventFunnelDto
      */
     markers?: Array<FunnelMarkerSnapshotDto>;
     /**
-     *
+     * Маркеры исходного этапа до изменения или перехода
      * @type {Array<FunnelMarkerSnapshotDto>}
      * @memberof EventFunnelDto
      */
     fromMarkers?: Array<FunnelMarkerSnapshotDto>;
     /**
-     * : added_markers
+     * Снимок маркеров: added_markers
      * @type {Array<FunnelMarkerSnapshotDto>}
      * @memberof EventFunnelDto
      */
     addedMarkers?: Array<FunnelMarkerSnapshotDto>;
     /**
-     * : removed_markers
+     * Снимок маркеров: removed_markers
      * @type {Array<FunnelMarkerSnapshotDto>}
      * @memberof EventFunnelDto
      */
     removedMarkers?: Array<FunnelMarkerSnapshotDto>;
     /**
-     * : requested_add_marker_ids
+     * Маркеры исходного запроса: requested_add_marker_ids
      * @type {Array<string>}
      * @memberof EventFunnelDto
      */
     requestedAddMarkerIds?: Array<string>;
     /**
-     * : requested_remove_marker_ids
+     * Маркеры исходного запроса: requested_remove_marker_ids
      * @type {Array<string>}
      * @memberof EventFunnelDto
      */
     requestedRemoveMarkerIds?: Array<string>;
     /**
-     *
+     * Воронка
      * @type {string}
      * @memberof EventFunnelDto
      */
     funnelId: string;
     /**
-     *
+     * Название воронки в момент перехода
      * @type {string}
      * @memberof EventFunnelDto
      */
     funnelName: string;
     /**
-     *
+     * Участие контакта
      * @type {string}
      * @memberof EventFunnelDto
      */
     participationId: string;
     /**
-     *
+     * Исходный этап
      * @type {string}
      * @memberof EventFunnelDto
      */
     fromStageId: string | null;
     /**
-     *
+     * Название исходного этапа
      * @type {string}
      * @memberof EventFunnelDto
      */
     fromStageName: string | null;
     /**
-     *
+     * Целевой этап
      * @type {string}
      * @memberof EventFunnelDto
      */
     toStageId: string | null;
     /**
-     *
+     * Название целевого этапа
      * @type {string}
      * @memberof EventFunnelDto
      */
     toStageName: string | null;
     /**
-     *
+     * Номер перехода участия
      * @type {number}
      * @memberof EventFunnelDto
      */
     revision: number;
     /**
-     *
+     * Версия настроек воронки
      * @type {number}
      * @memberof EventFunnelDto
      */
     funnelRevision: number;
     /**
-     *
+     * Причина перехода
      * @type {string}
      * @memberof EventFunnelDto
      */
     reason: EventFunnelDtoReasonEnum;
     /**
-     * ,
+     * Автоматизация, выполнившая перенос
      * @type {EventFunnelAutomationDto}
      * @memberof EventFunnelDto
      */
     automation?: EventFunnelAutomationDto;
     /**
-     *
+     * Инициатор ручного изменения
      * @type {string}
      * @memberof EventFunnelDto
      */
     actorId: string | null;
     /**
-     *
+     * Ключ исходного изменения
      * @type {string}
      * @memberof EventFunnelDto
      */
     sourceKey: string;
     /**
-     *
+     * Исходное событие
      * @type {string}
      * @memberof EventFunnelDto
      */
     sourceEventId: string | null;
     /**
-     *
+     * Снимок применённого правила
      * @type {FunnelRuleDto}
      * @memberof EventFunnelDto
      */
     rule: FunnelRuleDto | null;
     /**
-     * UTM
+     * UTM при входе в воронку
      * @type {ContactSubscriptionUtmDto}
      * @memberof EventFunnelDto
      */
     entryUtm: ContactSubscriptionUtmDto;
     /**
-     * ,
+     * Пропущенные этапы, засчитанные одновременно с этим переходом
      * @type {Array<EventFunnelPreviousStageDto>}
      * @memberof EventFunnelDto
      */

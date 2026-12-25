@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,31 +10,31 @@
  * Do not edit the class manually.
  */
 /**
- * CreateMcpServerListUserDto.
+ * Поле CreateMcpServerListUserDto.
  * @export
  * @interface CreateMcpServerListUserDto
  */
 export interface CreateMcpServerListUserDto {
     /**
-     *
+     * Название списка серверов
      * @type {string}
      * @memberof CreateMcpServerListUserDto
      */
     name: string;
     /**
-     *
+     * Описание списка
      * @type {string}
      * @memberof CreateMcpServerListUserDto
      */
     description?: string;
     /**
-     * UUID
+     * Массив UUID серверов
      * @type {Array<string>}
      * @memberof CreateMcpServerListUserDto
      */
     mcpServerIds?: Array<string>;
     /**
-     *
+     * Метаданные списка
      * @type {{ [key: string]: any; }}
      * @memberof CreateMcpServerListUserDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -81,93 +81,93 @@ export interface UpdateProjectOperatorRequest {
  */
 export declare class SpacesApi extends runtime.BaseAPI {
     /**
-     * , . . ID .
-     *
+     * Запрашивает у платформы актуальные сведения об уже известных пространствах выбранного канала, например о чатах и темах. Неподдерживаемые пространства пропускает. Сразу возвращает ID фонового процесса для просмотра прогресса.
+     * Обновить сведения о пространствах канала
      */
     channelRefreshRaw(requestParameters: ChannelRefreshRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>>;
     /**
-     * , . . ID .
-     *
+     * Запрашивает у платформы актуальные сведения об уже известных пространствах выбранного канала, например о чатах и темах. Неподдерживаемые пространства пропускает. Сразу возвращает ID фонового процесса для просмотра прогресса.
+     * Обновить сведения о пространствах канала
      */
     channelRefresh(requestParameters: ChannelRefreshRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto>;
     /**
-     * channel_id channel_type . , (count).
-     *
+     * По channel_id и channel_type возвращает разделы канала. Для каждого раздела указаны виды пространств, вид по умолчанию и количество пространств (count).
+     * Показать разделы пространств канала
      */
     getSectionsRaw(requestParameters: GetSectionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ChannelSpaceSectionsResponseDto>>;
     /**
-     * channel_id channel_type . , (count).
-     *
+     * По channel_id и channel_type возвращает разделы канала. Для каждого раздела указаны виды пространств, вид по умолчанию и количество пространств (count).
+     * Показать разделы пространств канала
      */
     getSections(requestParameters: GetSectionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ChannelSpaceSectionsResponseDto>;
     /**
-     * Telegram- .
-     * Telegram-
+     * Определяет соответствие ссылки на публикацию доступному Telegram-каналу проекта.
+     * Проверить канал публичной ссылки на Telegram-публикацию
      */
     getTelegramPostLinkChannelRaw(requestParameters: GetTelegramPostLinkChannelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CheckTelegramPostChannelResponseDto>>;
     /**
-     * Telegram- .
-     * Telegram-
+     * Определяет соответствие ссылки на публикацию доступному Telegram-каналу проекта.
+     * Проверить канал публичной ссылки на Telegram-публикацию
      */
     getTelegramPostLinkChannel(requestParameters: GetTelegramPostLinkChannelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CheckTelegramPostChannelResponseDto>;
     /**
-     * . channel_id . , parent_space_id. q, next_cursor cursor.
-     *
+     * Возвращает один уровень дерева пространств. По channel_id показывает чаты и другие пространства канала. Чтобы получить список тем чата или другие дочерние пространства, укажите parent_space_id. Для поиска по названию используйте q, для следующей страницы передайте next_cursor в cursor.
+     * Получить список пространств канала по уровням
      */
     getTreeNodesRaw(requestParameters: GetTreeNodesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SpacesTreeNodesResponseDto>>;
     /**
-     * . channel_id . , parent_space_id. q, next_cursor cursor.
-     *
+     * Возвращает один уровень дерева пространств. По channel_id показывает чаты и другие пространства канала. Чтобы получить список тем чата или другие дочерние пространства, укажите parent_space_id. Для поиска по названию используйте q, для следующей страницы передайте next_cursor в cursor.
+     * Получить список пространств канала по уровням
      */
     getTreeNodes(requestParameters: GetTreeNodesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SpacesTreeNodesResponseDto>;
     /**
-     * . items[].spaces_count , q . next_cursor cursor.
-     *
+     * Возвращает страницу каналов проекта. По items[].spaces_count видно, есть ли в каждом канале пространства и сколько их с учётом поиска q и фильтров. Для следующей страницы передайте next_cursor в cursor.
+     * Показать каналы и количество пространств в дереве
      */
     getTreeRootRaw(requestParameters: GetTreeRootRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SpacesTreeRootResponseDto>>;
     /**
-     * . items[].spaces_count , q . next_cursor cursor.
-     *
+     * Возвращает страницу каналов проекта. По items[].spaces_count видно, есть ли в каждом канале пространства и сколько их с учётом поиска q и фильтров. Для следующей страницы передайте next_cursor в cursor.
+     * Показать каналы и количество пространств в дереве
      */
     getTreeRoot(requestParameters: GetTreeRootRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SpacesTreeRootResponseDto>;
     /**
-     * ID. . channel , , ancestors .
-     * ID
+     * Показывает детали пространства по внутреннему ID. Возвращает сохранённую карточку с информацией о конкретном пространстве. В channel видно, какой канал связан с пространством, а в ancestors — цепочка родительских пространств.
+     * Получить сведения о пространстве по ID
      */
     spacesGetByIdRaw(requestParameters: SpacesGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SpaceDetailsResponseDto>>;
     /**
-     * ID. . channel , , ancestors .
-     * ID
+     * Показывает детали пространства по внутреннему ID. Возвращает сохранённую карточку с информацией о конкретном пространстве. В channel видно, какой канал связан с пространством, а в ancestors — цепочка родительских пространств.
+     * Получить сведения о пространстве по ID
      */
     spacesGetById(requestParameters: SpacesGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SpaceDetailsResponseDto>;
     /**
-     * , VK, space. refreshed , . skipped reason.
-     *
+     * Запрашивает у платформы актуальные сведения о пространстве, например название беседы VK, и сразу возвращает карточку space. Статус refreshed означает, что сведения обновлены. При skipped возвращает сохранённую карточку и причину пропуска в reason.
+     * Обновить сведения о пространстве
      */
     spacesRefreshRaw(requestParameters: SpacesRefreshRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RefreshSpaceResponseDto>>;
     /**
-     * , VK, space. refreshed , . skipped reason.
-     *
+     * Запрашивает у платформы актуальные сведения о пространстве, например название беседы VK, и сразу возвращает карточку space. Статус refreshed означает, что сведения обновлены. При skipped возвращает сохранённую карточку и причину пропуска в reason.
+     * Обновить сведения о пространстве
      */
     spacesRefresh(requestParameters: SpacesRefreshRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<RefreshSpaceResponseDto>;
     /**
-     * , . , . ID .
-     *
+     * Синхронизирует с платформой названия, аватары и другие доступные сведения каналов на одной странице списка. Эту страницу задают фильтры, курсор и размер страницы. Возвращает ID фонового процесса.
+     * Обновить данные каналов на текущей странице
      */
     treeRefreshRaw(requestParameters: TreeRefreshRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>>;
     /**
-     * , . , . ID .
-     *
+     * Синхронизирует с платформой названия, аватары и другие доступные сведения каналов на одной странице списка. Эту страницу задают фильтры, курсор и размер страницы. Возвращает ID фонового процесса.
+     * Обновить данные каналов на текущей странице
      */
     treeRefresh(requestParameters: TreeRefreshRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto>;
     /**
-     * , .
-     *
+     * Агент не отвечает на сообщения, отправленные от имени этого чата или канала.
+     * Изменить признак «Оператор проекта» у чата или канала
      */
     updateProjectOperatorRaw(requestParameters: UpdateProjectOperatorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SpaceDetailsResponseDto>>;
     /**
-     * , .
-     *
+     * Агент не отвечает на сообщения, отправленные от имени этого чата или канала.
+     * Изменить признак «Оператор проекта» у чата или канала
      */
     updateProjectOperator(requestParameters: UpdateProjectOperatorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SpaceDetailsResponseDto>;
 }

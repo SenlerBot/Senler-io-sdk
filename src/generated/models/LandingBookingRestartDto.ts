@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,13 +14,13 @@
 
 import { mapValues } from '../runtime';
 /**
- * LandingBookingRestartDto.
+ * Поле LandingBookingRestartDto.
  * @export
  * @interface LandingBookingRestartDto
  */
 export interface LandingBookingRestartDto {
     /**
-     * . .
+     * Токен для следующей записи с подтверждённым контактом. Исходный токен остаётся действительным для повторов первой команды.
      * @type {string}
      * @memberof LandingBookingRestartDto
      */

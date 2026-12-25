@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,55 +14,55 @@
 
 import { mapValues } from '../runtime';
 /**
- * ContactTableMappingDto.
+ * Поле ContactTableMappingDto.
  * @export
  * @interface ContactTableMappingDto
  */
 export interface ContactTableMappingDto {
     /**
-     * ,
+     * Номер столбца, начиная с нуля
      * @type {number}
      * @memberof ContactTableMappingDto
      */
     column: number;
     /**
-     * : skip, messenger ( ), ID MAX, , , , , , , analytics:google_analytics, analytics:yandex_metrica variable:< >
+     * Назначение столбца: skip, messenger (отбор строк по мессенджеру выбранного канала), ID пользователя или чата MAX, имя, фамилия, имя пользователя, почта, телефон, день рождения, analytics:google_analytics, analytics:yandex_metrica либо variable:<имя существующей переменной>
      * @type {string}
      * @memberof ContactTableMappingDto
      */
     target: string;
     /**
-     * .
+     * Ключ внутри столбца с переменными. Один исходный столбец может содержать несколько таких ключей
      * @type {string}
      * @memberof ContactTableMappingDto
      */
     sourceKey?: string;
     /**
-     * ID Google Analytics analytics:<>
+     * ID счётчика Метрики или потока Google Analytics для назначения analytics:<провайдер>
      * @type {string}
      * @memberof ContactTableMappingDto
      */
     analyticsSourceId?: string;
     /**
-     * , ID , https://example.com,
+     * Адрес сайта, которому принадлежат ID посетителей, например https://example.com, без пути страницы
      * @type {string}
      * @memberof ContactTableMappingDto
      */
     analyticsSiteOrigin?: string;
     /**
-     * 1900:
+     * Явный выбор для дня рождения с годом 1900: сохранить год либо оставить только день и месяц
      * @type {string}
      * @memberof ContactTableMappingDto
      */
     birthdayYear?: ContactTableMappingDtoBirthdayYearEnum;
     /**
-     * ,
+     * Правило обновления этого поля, заменяющее общее правило
      * @type {string}
      * @memberof ContactTableMappingDto
      */
     policy?: ContactTableMappingDtoPolicyEnum;
     /**
-     * : auto ; ISO-
+     * Порядок дня и месяца: auto определяет только однозначные примеры; ISO-даты читаются независимо от порядка
      * @type {string}
      * @memberof ContactTableMappingDto
      */

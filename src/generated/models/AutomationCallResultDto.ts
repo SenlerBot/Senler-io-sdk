@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,25 +14,25 @@
 
 import { mapValues } from '../runtime';
 /**
- * AutomationCallResultDto.
+ * Поле AutomationCallResultDto.
  * @export
  * @interface AutomationCallResultDto
  */
 export interface AutomationCallResultDto {
     /**
-     * ID .
+     * Логический ID шага «Вернуть результат» вызываемой автоматизации.
      * @type {string}
      * @memberof AutomationCallResultDto
      */
     nodeId: string;
     /**
-     * .
+     * Название результата для подписи выхода.
      * @type {string}
      * @memberof AutomationCallResultDto
      */
     name: string;
     /**
-     * . .
+     * Переменная процесса для всего объекта результата. Без значения результат не сохраняется.
      * @type {string}
      * @memberof AutomationCallResultDto
      */

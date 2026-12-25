@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,13 +22,13 @@ import {
 } from './AutomationVariableConversionDto';
 
 /**
- * AutomationVariableConversionPreviewDto.
+ * Поле AutomationVariableConversionPreviewDto.
  * @export
  * @interface AutomationVariableConversionPreviewDto
  */
 export interface AutomationVariableConversionPreviewDto {
     /**
-     * : string, number, boolean, json, date, array, object, reaction.
+     * Допустимые значения: string, number, boolean, json, date, array, object, reaction.
      * @type {string}
      * @memberof AutomationVariableConversionPreviewDto
      */
@@ -40,7 +40,7 @@ export interface AutomationVariableConversionPreviewDto {
      */
     conversion: AutomationVariableConversionDto;
     /**
-     * sample.
+     * Поле sample.
      * @type {string}
      * @memberof AutomationVariableConversionPreviewDto
      */
@@ -52,7 +52,7 @@ export interface AutomationVariableConversionPreviewDto {
      */
     sampleItemNumber?: string;
     /**
-     * variable item label path.
+     * Поле variable item label path.
      * @type {string}
      * @memberof AutomationVariableConversionPreviewDto
      */

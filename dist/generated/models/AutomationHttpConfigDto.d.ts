@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -13,61 +13,61 @@ import type { AutomationHttpFieldDto } from './AutomationHttpFieldDto';
 import type { AutomationHttpResponseMappingDto } from './AutomationHttpResponseMappingDto';
 import type { AutomationHttpAuthenticationDto } from './AutomationHttpAuthenticationDto';
 /**
- * AutomationHttpConfigDto.
+ * Поле AutomationHttpConfigDto.
  * @export
  * @interface AutomationHttpConfigDto
  */
 export interface AutomationHttpConfigDto {
     /**
-     * : GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS.
+     * Допустимые значения: GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS.
      * @type {string}
      * @memberof AutomationHttpConfigDto
      */
     method: AutomationHttpConfigDtoMethodEnum;
     /**
-     * HTTP-. {{project.name}}.
+     * Шаблон адреса HTTP-запроса. Переменные проекта задаются как {{project.name}}.
      * @type {string}
      * @memberof AutomationHttpConfigDto
      */
     url: string;
     /**
-     * query.
+     * Список значений поля query.
      * @type {Array<AutomationHttpFieldDto>}
      * @memberof AutomationHttpConfigDto
      */
     query: Array<AutomationHttpFieldDto>;
     /**
-     * headers.
+     * Список значений поля headers.
      * @type {Array<AutomationHttpFieldDto>}
      * @memberof AutomationHttpConfigDto
      */
     headers: Array<AutomationHttpFieldDto>;
     /**
-     * : none, json, text, form.
+     * Допустимые значения: none, json, text, form.
      * @type {string}
      * @memberof AutomationHttpConfigDto
      */
     bodyMode: AutomationHttpConfigDtoBodyModeEnum;
     /**
-     * JSON . , JSON, .
+     * Шаблон JSON или текста. Переменная, занимающая всю строку JSON, сохраняет исходный тип значения.
      * @type {string}
      * @memberof AutomationHttpConfigDto
      */
     body: string;
     /**
-     * form.
+     * Список значений поля form.
      * @type {Array<AutomationHttpFieldDto>}
      * @memberof AutomationHttpConfigDto
      */
     form: Array<AutomationHttpFieldDto>;
     /**
-     * , .
+     * Общий лимит времени, включая повторные попытки.
      * @type {number}
      * @memberof AutomationHttpConfigDto
      */
     timeoutSeconds: number;
     /**
-     * max attempts.
+     * Поле max attempts.
      * @type {number}
      * @memberof AutomationHttpConfigDto
      */
@@ -79,13 +79,13 @@ export interface AutomationHttpConfigDto {
      */
     authentication?: AutomationHttpAuthenticationDto;
     /**
-     * , .
+     * Правило обработки ошибки, определяемое связями выхода ошибок в автоматизации.
      * @type {string}
      * @memberof AutomationHttpConfigDto
      */
     onError: AutomationHttpConfigDtoOnErrorEnum;
     /**
-     * response mappings.
+     * Список значений поля response mappings.
      * @type {Array<AutomationHttpResponseMappingDto>}
      * @memberof AutomationHttpConfigDto
      */

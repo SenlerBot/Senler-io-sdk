@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * WidgetEventMessagePinningDto.
+ * Поле WidgetEventMessagePinningDto.
  * @export
  * @interface WidgetEventMessagePinningDto
  */
 export interface WidgetEventMessagePinningDto {
     /**
-     *
+     * Сообщение закреплено
      * @type {boolean}
      * @memberof WidgetEventMessagePinningDto
      */
     isPinned?: boolean;
     /**
-     *
+     * Когда сообщение закрепили
      * @type {string}
      * @memberof WidgetEventMessagePinningDto
      */
     pinnedAt?: string;
     /**
-     *
+     * Кто закрепил сообщение
      * @type {string}
      * @memberof WidgetEventMessagePinningDto
      */

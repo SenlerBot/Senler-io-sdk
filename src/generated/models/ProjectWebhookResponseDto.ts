@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,103 +22,103 @@ import {
 } from './HermesConnectionResponseDto';
 
 /**
- * ProjectWebhookResponseDto.
+ * Поле ProjectWebhookResponseDto.
  * @export
  * @interface ProjectWebhookResponseDto
  */
 export interface ProjectWebhookResponseDto {
     /**
-     * ID
+     * ID вебхука проекта
      * @type {string}
      * @memberof ProjectWebhookResponseDto
      */
     id: string;
     /**
-     * ID
+     * ID проекта
      * @type {string}
      * @memberof ProjectWebhookResponseDto
      */
     projectId: string;
     /**
-     *
+     * Название получателя
      * @type {string}
      * @memberof ProjectWebhookResponseDto
      */
     name: string;
     /**
-     *
+     * Тип вебхука
      * @type {string}
      * @memberof ProjectWebhookResponseDto
      */
     kind: ProjectWebhookResponseDtoKindEnum;
     /**
-     * MCP Events
+     * Срок действия подписки MCP Events
      * @type {Date}
      * @memberof ProjectWebhookResponseDto
      */
     mcpExpiresAt?: Date;
     /**
-     * MCP Events
+     * Фильтр по каналу MCP Events
      * @type {string}
      * @memberof ProjectWebhookResponseDto
      */
     mcpChannelId?: string;
     /**
-     * MCP Events
+     * Фильтр по сегменту MCP Events
      * @type {string}
      * @memberof ProjectWebhookResponseDto
      */
     mcpSegmentId?: string;
     /**
-     * URL HTTP;
+     * URL получателя для HTTP; для управляемых подписок скрыт
      * @type {string}
      * @memberof ProjectWebhookResponseDto
      */
     url: string | null;
     /**
-     * Hermes; null HTTP
+     * Подключение Hermes; null для HTTP
      * @type {HermesConnectionResponseDto}
      * @memberof ProjectWebhookResponseDto
      */
     hermes: HermesConnectionResponseDto | null;
     /**
-     *
+     * Выбранные события
      * @type {Array<string>}
      * @memberof ProjectWebhookResponseDto
      */
     events: Array<ProjectWebhookResponseDtoEventsEnum>;
     /**
-     *
+     * Состояние отправки
      * @type {string}
      * @memberof ProjectWebhookResponseDto
      */
     status: ProjectWebhookResponseDtoStatusEnum;
     /**
-     *
+     * Формат подписи уведомлений
      * @type {string}
      * @memberof ProjectWebhookResponseDto
      */
     signatureScheme: ProjectWebhookResponseDtoSignatureSchemeEnum;
     /**
-     * ;
+     * Имена сохранённых дополнительных заголовков; значения скрыты
      * @type {Array<string>}
      * @memberof ProjectWebhookResponseDto
      */
     customHeaderNames: Array<string>;
     /**
-     *
+     * Последняя попытка доставки
      * @type {Date}
      * @memberof ProjectWebhookResponseDto
      */
     lastTriggeredAt: Date | null;
     /**
-     * HTTP-
+     * Последний HTTP-статус
      * @type {number}
      * @memberof ProjectWebhookResponseDto
      */
     lastStatusCode: number | null;
     /**
-     *
+     * Дата создания
      * @type {Date}
      * @memberof ProjectWebhookResponseDto
      */

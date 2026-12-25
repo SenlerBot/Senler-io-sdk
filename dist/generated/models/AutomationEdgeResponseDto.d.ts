@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,37 +10,37 @@
  * Do not edit the class manually.
  */
 /**
- * AutomationEdgeResponseDto.
+ * Поле AutomationEdgeResponseDto.
  * @export
  * @interface AutomationEdgeResponseDto
  */
 export interface AutomationEdgeResponseDto {
     /**
-     * UUID .
+     * UUID связи.
      * @type {string}
      * @memberof AutomationEdgeResponseDto
      */
     edgeId: string;
     /**
-     * UUID .
+     * UUID исходного узла.
      * @type {string}
      * @memberof AutomationEdgeResponseDto
      */
     sourceNodeId: string;
     /**
-     * UUID .
+     * UUID целевого узла.
      * @type {string}
      * @memberof AutomationEdgeResponseDto
      */
     targetNodeId: string;
     /**
-     * . button:<button_id>.
+     * Именованный выход. Для текстовой кнопки сообщения используется button:<button_id>.
      * @type {string}
      * @memberof AutomationEdgeResponseDto
      */
     sourcePort: string;
     /**
-     * .
+     * Порядок ветки.
      * @type {number}
      * @memberof AutomationEdgeResponseDto
      */

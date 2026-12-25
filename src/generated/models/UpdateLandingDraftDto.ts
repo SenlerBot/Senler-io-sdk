@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,19 +22,19 @@ import {
 } from './LandingSettingsInputDto';
 
 /**
- * UpdateLandingDraftDto.
+ * Поле UpdateLandingDraftDto.
  * @export
  * @interface UpdateLandingDraftDto
  */
 export interface UpdateLandingDraftDto {
     /**
-     * settings_revision . 409 .
+     * Текущая settings_revision черновика из последнего чтения или ответа записи. При конфликте 409 перечитайте настройки перед повтором.
      * @type {number}
      * @memberof UpdateLandingDraftDto
      */
     expectedSettingsRevision: number;
     /**
-     * . settings , custom_css SDK.
+     * Полный снимок общих настроек страницы. Прочитайте текущие settings и сохраните поля вне запрошенной правки, включая custom_css и разрешения SDK.
      * @type {LandingSettingsInputDto}
      * @memberof UpdateLandingDraftDto
      */

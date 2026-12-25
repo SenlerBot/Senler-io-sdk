@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -108,8 +109,8 @@ export interface UpdateDialogSlaSettingsPrioritiesRequest {
 export class ProjectsApi extends runtime.BaseAPI {
 
     /**
-     * is_active = false ( ). .
-     *
+     * Устанавливает is_active = false (мягкое удаление). Доступно только владельцу проекта.
+     * Деактивировать проект
      */
     async deactivateRaw(requestParameters: DeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SuccessResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -127,11 +128,7 @@ export class ProjectsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_projects"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_projects"]]]);
         const response = await this.request({
             path: `/api/projects/{projectId}`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'DELETE',
@@ -143,8 +140,8 @@ export class ProjectsApi extends runtime.BaseAPI {
     }
 
     /**
-     * is_active = false ( ). .
-     *
+     * Устанавливает is_active = false (мягкое удаление). Доступно только владельцу проекта.
+     * Деактивировать проект
      */
     async deactivate(requestParameters: DeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuccessResponseDto> {
         const response = await this.deactivateRaw(requestParameters, initOverrides);
@@ -152,8 +149,8 @@ export class ProjectsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . . .
-     *
+     * Возвращает детали проекта с учетом прав доступа. Пользователи видят только проекты с доступом. Возвращает информацию о правах доступа пользователя.
+     * Получить детали проекта
      */
     async getByIdRaw(requestParameters: GetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectDetailsResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -171,11 +168,7 @@ export class ProjectsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/projects/{projectId}`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'GET',
@@ -187,8 +180,8 @@ export class ProjectsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . . .
-     *
+     * Возвращает детали проекта с учетом прав доступа. Пользователи видят только проекты с доступом. Возвращает информацию о правах доступа пользователя.
+     * Получить детали проекта
      */
     async getById(requestParameters: GetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectDetailsResponseDto> {
         const response = await this.getByIdRaw(requestParameters, initOverrides);
@@ -196,8 +189,8 @@ export class ProjectsApi extends runtime.BaseAPI {
     }
 
     /**
-     * SLA . SLA .
-     * SLA-
+     * Возвращает пороги SLA по приоритетам диалогов. Состояние SLA вычисляется динамически и не хранится в диалоге.
+     * Получить SLA-настройки диалогов проекта
      */
     async getDialogSlaSettingsRaw(requestParameters: GetDialogSlaSettingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogSlaSettingsDto>> {
         if (requestParameters['projectId'] == null) {
@@ -215,24 +208,7 @@ export class ProjectsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/projects/{projectId}/dialog-sla-settings`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'GET',
@@ -244,8 +220,8 @@ export class ProjectsApi extends runtime.BaseAPI {
     }
 
     /**
-     * SLA . SLA .
-     * SLA-
+     * Возвращает пороги SLA по приоритетам диалогов. Состояние SLA вычисляется динамически и не хранится в диалоге.
+     * Получить SLA-настройки диалогов проекта
      */
     async getDialogSlaSettings(requestParameters: GetDialogSlaSettingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogSlaSettingsDto> {
         const response = await this.getDialogSlaSettingsRaw(requestParameters, initOverrides);
@@ -253,8 +229,8 @@ export class ProjectsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , project-scoped : API key OAuth access token.
-     *
+     * Возвращает проект, связанный с project-scoped токеном: API key или OAuth access token.
+     * Получить текущий проект
      */
     async getMeRaw(requestParameters: GetMeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectDetailsResponseDto>> {
         const queryParameters: any = {};
@@ -265,19 +241,7 @@ export class ProjectsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/projects/me`,
             method: 'GET',
@@ -289,8 +253,8 @@ export class ProjectsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , project-scoped : API key OAuth access token.
-     *
+     * Возвращает проект, связанный с project-scoped токеном: API key или OAuth access token.
+     * Получить текущий проект
      */
     async getMe(requestParameters: GetMeRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectDetailsResponseDto> {
         const response = await this.getMeRaw(requestParameters, initOverrides);
@@ -298,8 +262,8 @@ export class ProjectsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . ( owner member)
-     *
+     * Возвращает список проектов с учетом прав доступа пользователя. Пользователи видят только доступные проекты (где они owner или member)
+     * Получить список проектов
      */
     async listRaw(requestParameters: ListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetProjectsListDataDto>> {
         const queryParameters: any = {};
@@ -330,11 +294,7 @@ export class ProjectsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/projects`,
             method: 'GET',
@@ -346,8 +306,8 @@ export class ProjectsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . ( owner member)
-     *
+     * Возвращает список проектов с учетом прав доступа пользователя. Пользователи видят только доступные проекты (где они owner или member)
+     * Получить список проектов
      */
     async list(requestParameters: ListRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetProjectsListDataDto> {
         const response = await this.listRaw(requestParameters, initOverrides);
@@ -355,8 +315,8 @@ export class ProjectsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Обновляет данные проекта.
+     * Изменить проект
      */
     async updateRaw(requestParameters: UpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<UpdateProjectResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -383,24 +343,7 @@ export class ProjectsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_projects"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_projects"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_projects"]],["oauth2-user",["can_manage_projects"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/projects/{projectId}`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'PATCH',
@@ -413,8 +356,8 @@ export class ProjectsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Обновляет данные проекта.
+     * Изменить проект
      */
     async update(requestParameters: UpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UpdateProjectResponseDto> {
         const response = await this.updateRaw(requestParameters, initOverrides);
@@ -422,8 +365,8 @@ export class ProjectsApi extends runtime.BaseAPI {
     }
 
     /**
-     * SLA . , .
-     * SLA-
+     * Обновляет включение SLA и пороги по приоритетам. Можно передавать только нужные приоритеты, остальные сохранятся.
+     * Обновить SLA-настройки диалогов проекта
      */
     async updateDialogSlaSettingsRaw(requestParameters: UpdateDialogSlaSettingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogSlaSettingsDto>> {
         if (requestParameters['projectId'] == null) {
@@ -450,24 +393,7 @@ export class ProjectsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_projects"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_projects"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_projects"]],["oauth2-user",["can_manage_projects"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/projects/{projectId}/dialog-sla-settings`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'PUT',
@@ -480,8 +406,8 @@ export class ProjectsApi extends runtime.BaseAPI {
     }
 
     /**
-     * SLA . , .
-     * SLA-
+     * Обновляет включение SLA и пороги по приоритетам. Можно передавать только нужные приоритеты, остальные сохранятся.
+     * Обновить SLA-настройки диалогов проекта
      */
     async updateDialogSlaSettings(requestParameters: UpdateDialogSlaSettingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogSlaSettingsDto> {
         const response = await this.updateDialogSlaSettingsRaw(requestParameters, initOverrides);
@@ -489,8 +415,8 @@ export class ProjectsApi extends runtime.BaseAPI {
     }
 
     /**
-     * SLA .
-     * SLA
+     * Обновляет только флаг включения SLA для диалогов проекта.
+     * Включить или выключить SLA диалогов
      */
     async updateDialogSlaSettingsEnabledRaw(requestParameters: UpdateDialogSlaSettingsEnabledRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogSlaSettingsDto>> {
         if (requestParameters['projectId'] == null) {
@@ -517,24 +443,7 @@ export class ProjectsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_projects"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_projects"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_projects"]],["oauth2-user",["can_manage_projects"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/projects/{projectId}/dialog-sla-settings/enabled`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'PATCH',
@@ -547,8 +456,8 @@ export class ProjectsApi extends runtime.BaseAPI {
     }
 
     /**
-     * SLA .
-     * SLA
+     * Обновляет только флаг включения SLA для диалогов проекта.
+     * Включить или выключить SLA диалогов
      */
     async updateDialogSlaSettingsEnabled(requestParameters: UpdateDialogSlaSettingsEnabledRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogSlaSettingsDto> {
         const response = await this.updateDialogSlaSettingsEnabledRaw(requestParameters, initOverrides);
@@ -556,8 +465,8 @@ export class ProjectsApi extends runtime.BaseAPI {
     }
 
     /**
-     * SLA, .
-     * SLA-
+     * Обновляет включение SLA, предупреждающий порог и критический порог для выбранного приоритета диалога.
+     * Обновить SLA-настройку для одного приоритета
      */
     async updateDialogSlaSettingsPrioritiesRaw(requestParameters: UpdateDialogSlaSettingsPrioritiesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogSlaSettingsDto>> {
         if (requestParameters['projectId'] == null) {
@@ -591,24 +500,7 @@ export class ProjectsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_projects"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_projects"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_projects"]],["oauth2-user",["can_manage_projects"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/projects/{projectId}/dialog-sla-settings/priorities/{priority}`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))).replace(`{${"priority"}}`, encodeURIComponent(String(requestParameters['priority']))),
             method: 'PATCH',
@@ -621,8 +513,8 @@ export class ProjectsApi extends runtime.BaseAPI {
     }
 
     /**
-     * SLA, .
-     * SLA-
+     * Обновляет включение SLA, предупреждающий порог и критический порог для выбранного приоритета диалога.
+     * Обновить SLA-настройку для одного приоритета
      */
     async updateDialogSlaSettingsPriorities(requestParameters: UpdateDialogSlaSettingsPrioritiesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogSlaSettingsDto> {
         const response = await this.updateDialogSlaSettingsPrioritiesRaw(requestParameters, initOverrides);

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,13 +10,13 @@
  * Do not edit the class manually.
  */
 /**
- * RetryAutomationTaskResponseDto.
+ * Поле RetryAutomationTaskResponseDto.
  * @export
  * @interface RetryAutomationTaskResponseDto
  */
 export interface RetryAutomationTaskResponseDto {
     /**
-     * Mongo ID , .
+     * Mongo ID новой задачи, созданной для повторной попытки.
      * @type {string}
      * @memberof RetryAutomationTaskResponseDto
      */

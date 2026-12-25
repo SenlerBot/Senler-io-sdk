@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,85 +10,85 @@
  * Do not edit the class manually.
  */
 /**
- * DialogNavigationSegmentDto.
+ * Поле DialogNavigationSegmentDto.
  * @export
  * @interface DialogNavigationSegmentDto
  */
 export interface DialogNavigationSegmentDto {
     /**
-     * ID ,
+     * Стабильный ID сегмента, построенный из его граничных событий
      * @type {string}
      * @memberof DialogNavigationSegmentDto
      */
     id: string;
     /**
-     * anchor summary/preview , 0 1
+     * Позиция anchor по порядку исходных summary/preview во всём диалоге, от 0 до 1
      * @type {number}
      * @memberof DialogNavigationSegmentDto
      */
     position: number;
     /**
-     * summary/preview, 0 1
+     * Начальная позиция диапазона по порядку исходных summary/preview, от 0 до 1
      * @type {number}
      * @memberof DialogNavigationSegmentDto
      */
     startPosition: number;
     /**
-     * summary/preview, 0 1
+     * Конечная позиция диапазона по порядку исходных summary/preview, от 0 до 1
      * @type {number}
      * @memberof DialogNavigationSegmentDto
      */
     endPosition: number;
     /**
-     * ,
+     * Событие, вокруг которого нужно загрузить окно истории
      * @type {string}
      * @memberof DialogNavigationSegmentDto
      */
     anchorEventId: string;
     /**
-     * - anchor
+     * Бизнес-время anchor события
      * @type {Date}
      * @memberof DialogNavigationSegmentDto
      */
     anchorTimestamp: Date;
     /**
-     * Cursor anchor timestamp:id
+     * Cursor anchor события в формате timestamp:id
      * @type {string}
      * @memberof DialogNavigationSegmentDto
      */
     anchorCursor: string;
     /**
-     *
+     * Короткий заголовок смыслового сегмента
      * @type {string}
      * @memberof DialogNavigationSegmentDto
      */
     title: string;
     /**
-     * summary message preview
+     * Детерминированная сводка из summary или message preview сегмента
      * @type {string}
      * @memberof DialogNavigationSegmentDto
      */
     summary: string;
     /**
-     * summary/preview,
+     * Количество исходных summary/preview, представленных сегментом
      * @type {number}
      * @memberof DialogNavigationSegmentDto
      */
     summaryCount: number;
     /**
-     * summary/preview
+     * Количество реально прочитанных summary/preview для построения текста сегмента
      * @type {number}
      * @memberof DialogNavigationSegmentDto
      */
     sampledSummaryCount: number;
     /**
-     * ; 0 summary/preview
+     * Уровень иерархической агрегации; 0 означает один исходный summary/preview
      * @type {number}
      * @memberof DialogNavigationSegmentDto
      */
     aggregationLevel: number;
     /**
-     *
+     * Продуктовый источник текста сегмента
      * @type {string}
      * @memberof DialogNavigationSegmentDto
      */

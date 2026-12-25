@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,31 +10,31 @@
  * Do not edit the class manually.
  */
 /**
- * DialogDisplayInfoDto.
+ * Поле DialogDisplayInfoDto.
  * @export
  * @interface DialogDisplayInfoDto
  */
 export interface DialogDisplayInfoDto {
     /**
-     * ( , , )
+     * Отображаемое имя диалога (имя контакта, название группы, имя агента)
      * @type {string}
      * @memberof DialogDisplayInfoDto
      */
     name: string;
     /**
-     * URL ( null )
+     * URL аватарки (может быть null для агентов)
      * @type {string}
      * @memberof DialogDisplayInfoDto
      */
     avatarUrl?: string | null;
     /**
-     *
+     * Тип источника диалога
      * @type {string}
      * @memberof DialogDisplayInfoDto
      */
     sourceType: DialogDisplayInfoDtoSourceTypeEnum;
     /**
-     *
+     * Тип платформы
      * @type {string}
      * @memberof DialogDisplayInfoDto
      */

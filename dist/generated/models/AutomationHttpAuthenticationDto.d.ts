@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * AutomationHttpAuthenticationDto.
+ * Поле AutomationHttpAuthenticationDto.
  * @export
  * @interface AutomationHttpAuthenticationDto
  */
 export interface AutomationHttpAuthenticationDto {
     /**
-     * variable id.
+     * Поле variable id.
      * @type {string}
      * @memberof AutomationHttpAuthenticationDto
      */
     variableId: string;
     /**
-     * : bearer, header.
+     * Допустимые значения: bearer, header.
      * @type {string}
      * @memberof AutomationHttpAuthenticationDto
      */
     mode: AutomationHttpAuthenticationDtoModeEnum;
     /**
-     * header name.
+     * Поле header name.
      * @type {string}
      * @memberof AutomationHttpAuthenticationDto
      */

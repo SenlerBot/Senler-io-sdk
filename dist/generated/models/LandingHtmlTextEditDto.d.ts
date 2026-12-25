@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * LandingHtmlTextEditDto.
+ * Поле LandingHtmlTextEditDto.
  * @export
  * @interface LandingHtmlTextEditDto
  */
 export interface LandingHtmlTextEditDto {
     /**
-     * HTML- .
+     * Поле HTML-блока для буквальной замены.
      * @type {string}
      * @memberof LandingHtmlTextEditDto
      */
     field: LandingHtmlTextEditDtoFieldEnum;
     /**
-     * . ; . .
+     * Точный непустой фрагмент текущего поля. Должен встречаться ровно один раз; при неоднозначности добавьте окружающий текст. Не регулярное выражение.
      * @type {string}
      * @memberof LandingHtmlTextEditDto
      */
     expectedText: string;
     /**
-     * ; . .
+     * Замена фрагмента; пустая строка удаляет его. Остальное содержимое поля сохраняется.
      * @type {string}
      * @memberof LandingHtmlTextEditDto
      */

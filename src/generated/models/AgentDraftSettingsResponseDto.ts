@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -78,601 +78,601 @@ import {
 } from './AgentDealAccessPolicyDto';
 
 /**
- * AgentDraftSettingsResponseDto.
+ * Поле AgentDraftSettingsResponseDto.
  * @export
  * @interface AgentDraftSettingsResponseDto
  */
 export interface AgentDraftSettingsResponseDto {
     /**
-     *
+     * Живое голосовое общение
      * @type {boolean}
      * @memberof AgentDraftSettingsResponseDto
      */
     enableLiveVoice: boolean;
     /**
-     * UUID
+     * UUID модели живого голосового общения
      * @type {string}
      * @memberof AgentDraftSettingsResponseDto
      */
     liveVoiceModelId?: string | null;
     /**
-     *
+     * Голос живого разговора
      * @type {string}
      * @memberof AgentDraftSettingsResponseDto
      */
     liveVoiceVoice: AgentDraftSettingsResponseDtoLiveVoiceVoiceEnum;
     /**
-     *
+     * Озвучивать короткие комментарии о ходе работы
      * @type {boolean}
      * @memberof AgentDraftSettingsResponseDto
      */
     liveVoiceCommentary: boolean;
     /**
-     *
+     * Разрешить перебивать голосовой ответ
      * @type {boolean}
      * @memberof AgentDraftSettingsResponseDto
      */
     liveVoiceInterruptions: boolean;
     /**
-     * : , . .
+     * История для ответа агента: весь диалог, текущий сеанс с последнего начала общения или только текущий логический запрос. Инструкция и разрешённые данные контакта сохраняются во всех режимах.
      * @type {string}
      * @memberof AgentDraftSettingsResponseDto
      */
     dialogContextMode: AgentDraftSettingsResponseDtoDialogContextModeEnum;
     /**
-     * , . .
+     * Поля черновика, требующие выбора между черновиком и рабочими изменениями перед публикацией. Явная запись значения поля разрешает его конфликт.
      * @type {Array<string>}
      * @memberof AgentDraftSettingsResponseDto
      */
     conflictFields: Array<AgentDraftSettingsResponseDtoConflictFieldsEnum>;
     /**
-     * UUID
+     * UUID черновика
      * @type {string}
      * @memberof AgentDraftSettingsResponseDto
      */
     id: string;
     /**
-     * ID ( )
+     * ID агента (опубликованная версия)
      * @type {string}
      * @memberof AgentDraftSettingsResponseDto
      */
     agentId: string;
     /**
-     *
+     * Имя агента
      * @type {string}
      * @memberof AgentDraftSettingsResponseDto
      */
     name: string;
     /**
-     * URL
+     * URL аватарки агента
      * @type {string}
      * @memberof AgentDraftSettingsResponseDto
      */
     avatarUrl?: string | null;
     /**
-     *
+     * Тип агента
      * @type {string}
      * @memberof AgentDraftSettingsResponseDto
      */
     agentType: AgentDraftSettingsResponseDtoAgentTypeEnum;
     /**
-     *
+     * Режим привязки серверов
      * @type {string}
      * @memberof AgentDraftSettingsResponseDto
      */
     serverBindingMode: AgentDraftSettingsResponseDtoServerBindingModeEnum;
     /**
-     * ID MCP
+     * ID списка MCP серверов
      * @type {string}
      * @memberof AgentDraftSettingsResponseDto
      */
     mcpServerListId?: string;
     /**
-     * ID ( direct)
+     * ID прямо привязанных серверов (для режима direct)
      * @type {Array<string>}
      * @memberof AgentDraftSettingsResponseDto
      */
     mcpServerIds?: Array<string> | null;
     /**
-     *
+     * Глобальные права агента на выбранные источники базы данных
      * @type {Array<string>}
      * @memberof AgentDraftSettingsResponseDto
      */
     knowledgeBasePermissions?: Array<AgentDraftSettingsResponseDtoKnowledgeBasePermissionsEnum>;
     /**
-     * ,
+     * Источники базы данных, доступные агенту
      * @type {Array<KnowledgeBaseSourceBindingDto>}
      * @memberof AgentDraftSettingsResponseDto
      */
     knowledgeBaseSources?: Array<KnowledgeBaseSourceBindingDto>;
     /**
-     * ID (UUID)
+     * ID проекта (UUID)
      * @type {string}
      * @memberof AgentDraftSettingsResponseDto
      */
     projectId: string;
     /**
-     *
+     * Метаданные агента
      * @type {{ [key: string]: any; }}
      * @memberof AgentDraftSettingsResponseDto
      */
     meta?: { [key: string]: any; };
     /**
-     * ID
+     * ID логической текстовой модели агента
      * @type {string}
      * @memberof AgentDraftSettingsResponseDto
      */
     selectedModelId?: string | null;
     /**
-     * . .
+     * Использовать совместимую альтернативную модель при недоступности выбранной. Цена ответа может измениться.
      * @type {boolean}
      * @memberof AgentDraftSettingsResponseDto
      */
     enableModelFallback?: boolean;
     /**
-     * .
+     * Ограничить основной и резервные маршруты модели диалога обработкой в России.
      * @type {boolean}
      * @memberof AgentDraftSettingsResponseDto
      */
     ruModelsOnly?: boolean;
     /**
-     * ID . null .
+     * ID модели для метрик и суммаризаций. null — использовать модель ответа агента.
      * @type {string}
      * @memberof AgentDraftSettingsResponseDto
      */
     metricsModelId?: string | null;
     /**
-     * . , .
+     * Безопасные данные выбранной модели. Возвращаются и для скрытой модели, если она уже выбрана в черновике.
      * @type {AgentSelectedModelSummaryDto}
      * @memberof AgentDraftSettingsResponseDto
      */
     selectedModel?: AgentSelectedModelSummaryDto | null;
     /**
-     *
+     * Сбор метрик включен
      * @type {boolean}
      * @memberof AgentDraftSettingsResponseDto
      */
     metricsCollectionEnabled: boolean;
     /**
-     *
+     * Ключевые слова для автопривязки агента
      * @type {Array<string>}
      * @memberof AgentDraftSettingsResponseDto
      */
     triggerKeywords: Array<string> | null;
     /**
-     *
+     * Режим автозапуска агента
      * @type {string}
      * @memberof AgentDraftSettingsResponseDto
      */
     autostartMode: AgentDraftSettingsResponseDtoAutostartModeEnum;
     /**
-     * : any, empty, equals, starts_with, contains.
+     * Допустимые значения: any, empty, equals, starts_with, contains.
      * @type {string}
      * @memberof AgentDraftSettingsResponseDto
      */
     startButtonMatchMode: AgentDraftSettingsResponseDtoStartButtonMatchModeEnum | null;
     /**
-     * start button enabled.
+     * Поле start button enabled.
      * @type {boolean}
      * @memberof AgentDraftSettingsResponseDto
      */
     startButtonEnabled: boolean;
     /**
-     * keyword include link parameters.
+     * Поле keyword include link parameters.
      * @type {boolean}
      * @memberof AgentDraftSettingsResponseDto
      */
     keywordIncludeLinkParameters: boolean;
     /**
-     * . .
+     * Учитывать регистр ключевых слов входящих сообщений. По умолчанию выключено.
      * @type {boolean}
      * @memberof AgentDraftSettingsResponseDto
      */
     keywordCaseSensitive: boolean;
     /**
-     * . .
+     * Учитывать регистр параметра кнопки «Начать». По умолчанию выключено.
      * @type {boolean}
      * @memberof AgentDraftSettingsResponseDto
      */
     startButtonCaseSensitive: boolean;
     /**
-     * start button values.
+     * Список значений поля start button values.
      * @type {Array<string>}
      * @memberof AgentDraftSettingsResponseDto
      */
     startButtonValues: Array<string> | null;
     /**
-     * . null, .
+     * Роль автопривязки по ключевым словам. null, если ключевые слова не настроены.
      * @type {string}
      * @memberof AgentDraftSettingsResponseDto
      */
     keywordAssignmentRole?: AgentDraftSettingsResponseDtoKeywordAssignmentRoleEnum | null;
     /**
-     * . all = ( ), private = (1-on-1), group = (2+ )
+     * Категория диалогов для ключевых слов. all = все (по умолчанию), private = только личные (1-on-1), group = только групповые (2+ участника)
      * @type {string}
      * @memberof AgentDraftSettingsResponseDto
      */
     keywordDialogScope?: AgentDraftSettingsResponseDtoKeywordDialogScopeEnum | null;
     /**
-     * ID , . null/ =
+     * ID каналов, в которых работают ключевые слова. null/пусто = все каналы
      * @type {Array<string>}
      * @memberof AgentDraftSettingsResponseDto
      */
     keywordChannelIds?: Array<string> | null;
     /**
-     *
+     * Режим автоназначения агента
      * @type {string}
      * @memberof AgentDraftSettingsResponseDto
      */
     autoAssignmentMode: AgentDraftSettingsResponseDtoAutoAssignmentModeEnum;
     /**
-     * ID selected_channels. , .
+     * ID каналов для режима selected_channels. Пустой массив означает незавершённый черновик, который нельзя опубликовать.
      * @type {Array<string>}
      * @memberof AgentDraftSettingsResponseDto
      */
     autoAssignmentChannelIds?: Array<string> | null;
     /**
-     * . all = ( ), private = (1-on-1), group = (2+ )
+     * Категория диалогов для автоназначения на все сообщения. all = все (по умолчанию), private = только личные (1-on-1), group = только групповые (2+ участника)
      * @type {string}
      * @memberof AgentDraftSettingsResponseDto
      */
     autoAssignmentDialogScope?: AgentDraftSettingsResponseDtoAutoAssignmentDialogScopeEnum | null;
     /**
-     *
+     * Роль агента в правилах автоназначения
      * @type {string}
      * @memberof AgentDraftSettingsResponseDto
      */
     autoAssignmentRole: AgentDraftSettingsResponseDtoAutoAssignmentRoleEnum;
     /**
-     *
+     * Тип редактируемой версии агента
      * @type {string}
      * @memberof AgentDraftSettingsResponseDto
      */
     kind: AgentDraftSettingsResponseDtoKindEnum;
     /**
-     *
+     * Использовать стандартные метрики событий
      * @type {boolean}
      * @memberof AgentDraftSettingsResponseDto
      */
     useDefaultEventMetrics: boolean;
     /**
-     *
+     * Использовать стандартные категории обсуждений
      * @type {boolean}
      * @memberof AgentDraftSettingsResponseDto
      */
     useDefaultDiscussionMetrics: boolean;
     /**
-     * ID ( )
+     * ID включенных метрик (для статического режима)
      * @type {Array<string>}
      * @memberof AgentDraftSettingsResponseDto
      */
     enabledMetricIds: Array<string> | null;
     /**
-     * AI
+     * Обоснование от AI
      * @type {string}
      * @memberof AgentDraftSettingsResponseDto
      */
     aiReasoning?: string | null;
     /**
-     * AI
+     * Оценка AI
      * @type {number}
      * @memberof AgentDraftSettingsResponseDto
      */
     aiConfidenceScore?: number | null;
     /**
-     * . is_active.
+     * Этап подготовки агента в мастере создания и обучения. Доступность агента для назначения и ответов определяет is_active.
      * @type {AgentPreparationStage}
      * @memberof AgentDraftSettingsResponseDto
      */
     preparationStage: AgentPreparationStage;
     /**
-     *
+     * Разрешить кнопки в ответах
      * @type {boolean}
      * @memberof AgentDraftSettingsResponseDto
      */
     enableButtons: boolean;
     /**
-     * . . .
+     * Лимит шагов работы с инструментами за один запрос. Один шаг может включать несколько вызовов инструментов. После достижения лимита агент предлагает продолжить работу.
      * @type {number}
      * @memberof AgentDraftSettingsResponseDto
      */
     maxToolIterations: number;
     /**
-     *
+     * Разрешить действия с элементами сайта через виджет
      * @type {boolean}
      * @memberof AgentDraftSettingsResponseDto
      */
     enableWidgetPageActions: boolean;
     /**
-     * (URL, S3, )
+     * Разрешить кастомные вложения (URL, S3, переиспользование)
      * @type {boolean}
      * @memberof AgentDraftSettingsResponseDto
      */
     enableCustomAttachments: boolean;
     /**
-     *
+     * Разрешить генерацию изображений
      * @type {boolean}
      * @memberof AgentDraftSettingsResponseDto
      */
     enableImageGeneration: boolean;
     /**
-     * ID
+     * ID логической модели для генерации изображений
      * @type {string}
      * @memberof AgentDraftSettingsResponseDto
      */
     imageGenerationModelId?: string | null;
     /**
-     * (TTS)
+     * Разрешить генерацию аудио (TTS)
      * @type {boolean}
      * @memberof AgentDraftSettingsResponseDto
      */
     enableAudioGeneration: boolean;
     /**
-     * ID
+     * ID логической модели для генерации аудио
      * @type {string}
      * @memberof AgentDraftSettingsResponseDto
      */
     audioGenerationModelId?: string | null;
     /**
-     *
+     * Разрешить генерацию речи по образцу голоса
      * @type {boolean}
      * @memberof AgentDraftSettingsResponseDto
      */
     enableVoiceCloning: boolean;
     /**
-     * ID stateless-
+     * ID модели для stateless-клонирования голоса
      * @type {string}
      * @memberof AgentDraftSettingsResponseDto
      */
     voiceCloningModelId?: string | null;
     /**
-     * (STT)
+     * Разрешить распознавание речи (STT)
      * @type {boolean}
      * @memberof AgentDraftSettingsResponseDto
      */
     enableSpeechRecognition: boolean;
     /**
-     * ID
+     * ID логической модели для распознавания речи
      * @type {string}
      * @memberof AgentDraftSettingsResponseDto
      */
     speechRecognitionModelId?: string | null;
     /**
-     * (Vision)
+     * Разрешить распознавание изображений (Vision)
      * @type {boolean}
      * @memberof AgentDraftSettingsResponseDto
      */
     enableImageRecognition: boolean;
     /**
-     * ID
+     * ID логической модели для распознавания изображений
      * @type {string}
      * @memberof AgentDraftSettingsResponseDto
      */
     imageRecognitionModelId?: string | null;
     /**
-     * QR
+     * Разрешить генерацию QR кодов
      * @type {boolean}
      * @memberof AgentDraftSettingsResponseDto
      */
     enableQrCode: boolean;
     /**
-     *
+     * Разрешить генерацию графиков
      * @type {boolean}
      * @memberof AgentDraftSettingsResponseDto
      */
     enableChart: boolean;
     /**
-     * -
+     * Разрешить веб-поиск
      * @type {boolean}
      * @memberof AgentDraftSettingsResponseDto
      */
     enableWebSearch: boolean;
     /**
-     * AI-
+     * Передавать актуальный график техподдержки в AI-контекст
      * @type {boolean}
      * @memberof AgentDraftSettingsResponseDto
      */
     enableSupportScheduleContext: boolean;
     /**
-     *
+     * Разрешить блокировать контактов
      * @type {boolean}
      * @memberof AgentDraftSettingsResponseDto
      */
     enableContactBlocking: boolean;
     /**
-     * . false , ; metrics_collection_enabled=true. , true enable_user_message=false. enable_preliminary_response. AI- .
+     * Готовить ответы и выполнять действия по инструкции агента. Если false — агент не готовит ответы и не выполняет инструменты, в том числе после подписки на сегмент; метрики собираются только при metrics_collection_enabled=true. Чтобы основной ответ оставался в кабинете, оставьте true и установите enable_user_message=false. Предварительные сообщения разрешаются отдельно через enable_preliminary_response. AI-обработка и сбор метрик могут расходовать кредиты даже без отправки ответа.
      * @type {boolean}
      * @memberof AgentDraftSettingsResponseDto
      */
     enableAiResponse: boolean;
     /**
-     * ,
+     * Отменять ожидающий ответ, если оператор проекта ответил раньше
      * @type {boolean}
      * @memberof AgentDraftSettingsResponseDto
      */
     cancelPendingResponseOnProjectOperatorMessage: boolean;
     /**
-     * ,
+     * Отменять ожидающий ответ, если автоматизация ответила раньше
      * @type {boolean}
      * @memberof AgentDraftSettingsResponseDto
      */
     cancelPendingResponseOnAutomationMessage: boolean;
     /**
-     *
+     * Правила реакции агента на события автоматизаций
      * @type {AgentAutomationEventPolicyDto}
      * @memberof AgentDraftSettingsResponseDto
      */
     automationEventPolicy: AgentAutomationEventPolicyDto;
     /**
-     *
+     * Доступные агенту вызовы автоматизаций
      * @type {Array<AgentAutomationCallDto>}
      * @memberof AgentDraftSettingsResponseDto
      */
     callableAutomations: Array<AgentAutomationCallDto>;
     /**
-     * . false ; enable_ai_response=true. enable_preliminary_response enable_user_message=false. AI- .
+     * Отправлять основной ответ клиенту. Если false — основной ответ сохраняется как внутреннее действие и не отправляется в чат; инструменты продолжают выполнять разрешённые действия при enable_ai_response=true. Предварительные сообщения управляются отдельно через enable_preliminary_response и могут отправляться при enable_user_message=false. Это не выключает AI-обработку и не переводит действия на ручное подтверждение.
      * @type {boolean}
      * @memberof AgentDraftSettingsResponseDto
      */
     enableUserMessage: boolean;
     /**
-     * streaming
+     * Включить streaming режим генерации ответа
      * @type {boolean}
      * @memberof AgentDraftSettingsResponseDto
      */
     enableStreaming: boolean;
     /**
-     *
+     * Не показывать превью ссылок в сообщениях агента
      * @type {boolean}
      * @memberof AgentDraftSettingsResponseDto
      */
     disableLinkPreview: boolean;
     /**
-     * . , .
+     * Отвечать на исходное сообщение контакта с цитатой. Отключение убирает цитату в мессенджерах, сохраняя адресата и ветку обсуждения.
      * @type {boolean}
      * @memberof AgentDraftSettingsResponseDto
      */
     replyToSource: boolean;
     /**
-     * ,
+     * Отправлять статус набора текста, пока агент готовит ответ
      * @type {boolean}
      * @memberof AgentDraftSettingsResponseDto
      */
     enableTyping: boolean;
     /**
-     * AI
+     * Индикатор работы AI в клиентском виджете
      * @type {string}
      * @memberof AgentDraftSettingsResponseDto
      */
     widgetAiProgressMode: AgentDraftSettingsResponseDtoWidgetAiProgressModeEnum;
     /**
-     *
+     * Ставить новые вопросы в очередь в виджете
      * @type {boolean}
      * @memberof AgentDraftSettingsResponseDto
      */
     widgetQueueMessages: boolean;
     /**
-     *
+     * Показывать посетителю запланированные действия в виджете
      * @type {boolean}
      * @memberof AgentDraftSettingsResponseDto
      */
     widgetShowScheduledActions: boolean;
     /**
-     * (send_preliminary_response tool)
+     * Разрешить предварительные ответы (send_preliminary_response tool)
      * @type {boolean}
      * @memberof AgentDraftSettingsResponseDto
      */
     enablePreliminaryResponse: boolean;
     /**
-     * , , enable_ai_response=true. enable_user_message, enable_preliminary_response.
+     * Запускает агента при подписке контакта на сегмент, к которому привязан агент, если enable_ai_response=true. Отправка основного ответа клиенту зависит от enable_user_message, предварительных сообщений — от enable_preliminary_response.
      * @type {boolean}
      * @memberof AgentDraftSettingsResponseDto
      */
     respondOnSegmentSubscription: boolean;
     /**
-     * AI-
+     * Передавать реакции на сообщения в AI-контекст
      * @type {boolean}
      * @memberof AgentDraftSettingsResponseDto
      */
     enableMessageReactionsContext: boolean;
     /**
-     * (skip_response tool)
+     * Режим выборочных ответов (skip_response tool)
      * @type {boolean}
      * @memberof AgentDraftSettingsResponseDto
      */
     enableSelectiveResponse: boolean;
     /**
-     * (suggest_operator_reply tool)
+     * Разрешить подсказки оператору (suggest_operator_reply tool)
      * @type {boolean}
      * @memberof AgentDraftSettingsResponseDto
      */
     enableOperatorReplySuggestions: boolean;
     /**
-     * (schedule_next_message tool)
+     * Включить планирование сообщений (schedule_next_message tool)
      * @type {boolean}
      * @memberof AgentDraftSettingsResponseDto
      */
     enableScheduling: boolean;
     /**
-     * (skip_metrics control_processing)
+     * Включить пропуск метрик (skip_metrics в control_processing)
      * @type {boolean}
      * @memberof AgentDraftSettingsResponseDto
      */
     enableSkipMetrics: boolean;
     /**
-     *
+     * Включить мьют диалога в таймерах
      * @type {boolean}
      * @memberof AgentDraftSettingsResponseDto
      */
     enableMuteDialog: boolean;
     /**
-     * (detach_from_dialog tool)
+     * Разрешить агенту отвязываться от диалога (detach_from_dialog tool)
      * @type {boolean}
      * @memberof AgentDraftSettingsResponseDto
      */
     enableDetachFromDialog: boolean;
     /**
-     *
+     * Выбранные переменные и индивидуальные переопределения прав
      * @type {Array<{ [key: string]: any; }>}
      * @memberof AgentDraftSettingsResponseDto
      */
     variableBindings: Array<{ [key: string]: any; }>;
     /**
-     *
+     * Общий режим доступа ко всем выбранным переменным
      * @type {string}
      * @memberof AgentDraftSettingsResponseDto
      */
     variablesAccessMode: AgentDraftSettingsResponseDtoVariablesAccessModeEnum;
     /**
-     *  (mixed type)
+     * Какие сегменты доступны агенту и какие изменения состава разрешены (mixed type)
      * @type {{ [key: string]: any; }}
      * @memberof AgentDraftSettingsResponseDto
      */
     segmentAccessPolicy: { [key: string]: any; };
     /**
-     *  (mixed type)
+     * Разрешённые этапы воронок для добавления и перевода контактов (mixed type)
      * @type {{ [key: string]: any; }}
      * @memberof AgentDraftSettingsResponseDto
      */
     funnelAccessPolicy: { [key: string]: any; };
     /**
-     *
+     * Доступ агента к сделкам клиента из текущего диалога
      * @type {AgentDealAccessPolicyDto}
      * @memberof AgentDraftSettingsResponseDto
      */
     dealAccessPolicy: AgentDealAccessPolicyDto;
     /**
-     * -
+     * Разрешённые услуги и действия онлайн-записи
      * @type {AgentBookingPolicyDto}
      * @memberof AgentDraftSettingsResponseDto
      */
     bookingPolicy: AgentBookingPolicyDto;
     /**
-     * recipient messaging tools (mixed type)
+     * Кому агент может отправлять сообщения через recipient messaging tools (mixed type)
      * @type {{ [key: string]: any; }}
      * @memberof AgentDraftSettingsResponseDto
      */
     recipientMessagingPolicy: { [key: string]: any; };
     /**
-     *
+     * Права на назначение других агентов в диалоге
      * @type {AgentAssignmentPolicyDto}
      * @memberof AgentDraftSettingsResponseDto
      */
     agentAssignmentPolicy: AgentAssignmentPolicyDto;
     /**
-     *
+     * Настройки передачи диалога оператору
      * @type {OperatorHandoffPolicyDto}
      * @memberof AgentDraftSettingsResponseDto
      */
     operatorHandoffPolicy: OperatorHandoffPolicyDto;
     /**
-     *
+     * Дата создания черновика
      * @type {Date}
      * @memberof AgentDraftSettingsResponseDto
      */
     createdAt: Date;
     /**
-     *
+     * Дата последнего обновления черновика
      * @type {Date}
      * @memberof AgentDraftSettingsResponseDto
      */

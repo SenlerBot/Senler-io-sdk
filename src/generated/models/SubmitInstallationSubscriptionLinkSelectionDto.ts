@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,19 +14,19 @@
 
 import { mapValues } from '../runtime';
 /**
- * SubmitInstallationSubscriptionLinkSelectionDto.
+ * Поле SubmitInstallationSubscriptionLinkSelectionDto.
  * @export
  * @interface SubmitInstallationSubscriptionLinkSelectionDto
  */
 export interface SubmitInstallationSubscriptionLinkSelectionDto {
     /**
-     *
+     * Позиция ссылки в настройке шага
      * @type {number}
      * @memberof SubmitInstallationSubscriptionLinkSelectionDto
      */
     linkIndex: number;
     /**
-     * ID
+     * ID выбранного канала
      * @type {string}
      * @memberof SubmitInstallationSubscriptionLinkSelectionDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,49 +29,49 @@ import {
 } from './MessageStatisticsGroupDto';
 
 /**
- * MessageStatisticsResponseDto.
+ * Поле MessageStatisticsResponseDto.
  * @export
  * @interface MessageStatisticsResponseDto
  */
 export interface MessageStatisticsResponseDto {
     /**
-     * UTC
+     * Начало периода в UTC
      * @type {Date}
      * @memberof MessageStatisticsResponseDto
      */
     periodStart: Date;
     /**
-     * UTC
+     * Конец последнего закрытого интервала в UTC
      * @type {Date}
      * @memberof MessageStatisticsResponseDto
      */
     periodEnd: Date;
     /**
-     *
+     * Итоги по всем выбранным каналам и источникам
      * @type {MessageStatisticsCountsDto}
      * @memberof MessageStatisticsResponseDto
      */
     summary: MessageStatisticsCountsDto;
     /**
-     * 24 ,
+     * Действия по часам за 24 часа, по дням за остальные периоды
      * @type {Array<MessageStatisticsGroupDto>}
      * @memberof MessageStatisticsResponseDto
      */
     series: Array<MessageStatisticsGroupDto>;
     /**
-     *
+     * Итоги по типам отправителей
      * @type {Array<MessageStatisticsGroupDto>}
      * @memberof MessageStatisticsResponseDto
      */
     sources: Array<MessageStatisticsGroupDto>;
     /**
-     *
+     * Итоги по каналам
      * @type {Array<MessageStatisticsGroupDto>}
      * @memberof MessageStatisticsResponseDto
      */
     channels: Array<MessageStatisticsGroupDto>;
     /**
-     * , 100
+     * Отправители выбранного типа с наибольшей активностью, до 100 строк
      * @type {Array<MessageStatisticsGroupDto>}
      * @memberof MessageStatisticsResponseDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,13 +11,13 @@
  */
 import type { ErrorData } from './ErrorData';
 /**
- * .
+ * Значение.
  * @export
  * @interface OperatorReplyDraft400Response
  */
 export interface OperatorReplyDraft400Response {
     /**
-     * , , .
+     * Код и сообщение ошибки, а также сведения, необходимые для её обработки.
      * @type {ErrorData}
      * @memberof OperatorReplyDraft400Response
      */

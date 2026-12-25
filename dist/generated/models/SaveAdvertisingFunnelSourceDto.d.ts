@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,37 +10,37 @@
  * Do not edit the class manually.
  */
 /**
- * SaveAdvertisingFunnelSourceDto.
+ * Поле SaveAdvertisingFunnelSourceDto.
  * @export
  * @interface SaveAdvertisingFunnelSourceDto
  */
 export interface SaveAdvertisingFunnelSourceDto {
     /**
-     *
+     * Название источника в воронке
      * @type {string}
      * @memberof SaveAdvertisingFunnelSourceDto
      */
     title: string;
     /**
-     * . null .
+     * Показывать перед этим этапом. null — после всех этапов.
      * @type {string}
      * @memberof SaveAdvertisingFunnelSourceDto
      */
     beforeStageId: string | null;
     /**
-     *
+     * Порядок среди источников перед тем же этапом
      * @type {number}
      * @memberof SaveAdvertisingFunnelSourceDto
      */
     position: number;
     /**
-     * Senler
+     * Идентификатор рекламной кампании в Senler
      * @type {string}
      * @memberof SaveAdvertisingFunnelSourceDto
      */
     campaignId: string;
     /**
-     *
+     * Показатель рекламной кампании
      * @type {string}
      * @memberof SaveAdvertisingFunnelSourceDto
      */

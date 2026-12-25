@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -15,61 +15,61 @@ import type { BookingSessionDto } from './BookingSessionDto';
 import type { BookingServiceDto } from './BookingServiceDto';
 import type { LandingBookingSpecialistDto } from './LandingBookingSpecialistDto';
 /**
- * LandingBookingCatalogDto.
+ * Поле LandingBookingCatalogDto.
  * @export
  * @interface LandingBookingCatalogDto
  */
 export interface LandingBookingCatalogDto {
     /**
-     * timezone.
+     * Поле timezone.
      * @type {string}
      * @memberof LandingBookingCatalogDto
      */
     timezone: string;
     /**
-     * booking horizon days.
+     * Поле booking horizon days.
      * @type {number}
      * @memberof LandingBookingCatalogDto
      */
     bookingHorizonDays: number;
     /**
-     * min advance minutes.
+     * Поле min advance minutes.
      * @type {number}
      * @memberof LandingBookingCatalogDto
      */
     minAdvanceMinutes: number;
     /**
-     *
+     * Максимум последовательных услуг за один визит
      * @type {number}
      * @memberof LandingBookingCatalogDto
      */
     maxServicesPerVisit: number;
     /**
-     *
+     * Настройки каталога услуг и выбора времени записи
      * @type {LandingBookingConfigDto}
      * @memberof LandingBookingCatalogDto
      */
     _configuration: LandingBookingConfigDto;
     /**
-     * currencies.
+     * Список значений поля currencies.
      * @type {Array<BookingCurrencyDto>}
      * @memberof LandingBookingCatalogDto
      */
     currencies: Array<BookingCurrencyDto>;
     /**
-     * services.
+     * Список значений поля services.
      * @type {Array<BookingServiceDto>}
      * @memberof LandingBookingCatalogDto
      */
     services: Array<BookingServiceDto>;
     /**
-     * specialists.
+     * Список значений поля specialists.
      * @type {Array<LandingBookingSpecialistDto>}
      * @memberof LandingBookingCatalogDto
      */
     specialists: Array<LandingBookingSpecialistDto>;
     /**
-     * ,
+     * Конкретное занятие, если оно выбрано в кнопке
      * @type {BookingSessionDto}
      * @memberof LandingBookingCatalogDto
      */

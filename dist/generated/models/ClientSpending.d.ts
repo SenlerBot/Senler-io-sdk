@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,43 +10,43 @@
  * Do not edit the class manually.
  */
 /**
- * ClientSpending.
+ * Поле ClientSpending.
  * @export
  * @interface ClientSpending
  */
 export interface ClientSpending {
     /**
-     * RUB-: , ; 1 = 10000 ; : 12.5 = 125000
+     * RUB-проекты: кредиты потрачено, целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof ClientSpending
      */
     rubProjectsCredits: number;
     /**
-     * RUB-: , (/); : 1.25 = 125
+     * RUB-проекты: денежный эквивалент, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof ClientSpending
      */
     rubProjectsMoney: number;
     /**
-     * USD-: , ; 1 = 10000 ; : 12.5 = 125000
+     * USD-проекты: кредиты потрачено, целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof ClientSpending
      */
     usdProjectsCredits: number;
     /**
-     * USD-: , (/); : 1.25 = 125
+     * USD-проекты: денежный эквивалент, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof ClientSpending
      */
     usdProjectsMoney: number;
     /**
-     * , ; 1 = 10000 ; : 12.5 = 125000
+     * Всего кредитов, целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof ClientSpending
      */
     totalCredits: number;
     /**
-     * RUB USD- , (/); : 1.25 = 125
+     * Всего в RUB — USD-часть конвертирована, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof ClientSpending
      */

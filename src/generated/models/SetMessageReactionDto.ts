@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,25 +14,25 @@
 
 import { mapValues } from '../runtime';
 /**
- * SetMessageReactionDto.
+ * Поле SetMessageReactionDto.
  * @export
  * @interface SetMessageReactionDto
  */
 export interface SetMessageReactionDto {
     /**
-     * .
+     * Эмодзи из доступных для сообщения реакций.
      * @type {string}
      * @memberof SetMessageReactionDto
      */
     emoji: SetMessageReactionDtoEmojiEnum;
     /**
-     * .
+     * Снять свою реакцию с указанным эмодзи.
      * @type {boolean}
      * @memberof SetMessageReactionDto
      */
     remove?: boolean;
     /**
-     * .
+     * Идентификатор действия для повторной отправки того же запроса.
      * @type {string}
      * @memberof SetMessageReactionDto
      */

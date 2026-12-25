@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,61 +22,61 @@ import {
 } from './CategoryStatsDto';
 
 /**
- * ByStorageSourceStatsDto.
+ * Поле ByStorageSourceStatsDto.
  * @export
  * @interface ByStorageSourceStatsDto
  */
 export interface ByStorageSourceStatsDto {
     /**
-     *
+     * Каналы
      * @type {CategoryStatsDto}
      * @memberof ByStorageSourceStatsDto
      */
     channel?: CategoryStatsDto;
     /**
-     *
+     * Диалоги
      * @type {CategoryStatsDto}
      * @memberof ByStorageSourceStatsDto
      */
     dialog?: CategoryStatsDto;
     /**
-     *
+     * Рассылки
      * @type {CategoryStatsDto}
      * @memberof ByStorageSourceStatsDto
      */
     delivery?: CategoryStatsDto;
     /**
-     *
+     * База данных
      * @type {CategoryStatsDto}
      * @memberof ByStorageSourceStatsDto
      */
     knowledgeBase?: CategoryStatsDto;
     /**
-     * AI
+     * AI агент
      * @type {CategoryStatsDto}
      * @memberof ByStorageSourceStatsDto
      */
     agent?: CategoryStatsDto;
     /**
-     * Web/
+     * Web/кабинет
      * @type {CategoryStatsDto}
      * @memberof ByStorageSourceStatsDto
      */
     web?: CategoryStatsDto;
     /**
-     *
+     * Временные файлы
      * @type {CategoryStatsDto}
      * @memberof ByStorageSourceStatsDto
      */
     temp?: CategoryStatsDto;
     /**
-     *
+     * Системные файлы
      * @type {CategoryStatsDto}
      * @memberof ByStorageSourceStatsDto
      */
     system?: CategoryStatsDto;
     /**
-     *
+     * Автоматизации
      * @type {CategoryStatsDto}
      * @memberof ByStorageSourceStatsDto
      */

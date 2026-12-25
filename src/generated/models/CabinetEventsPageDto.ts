@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,37 +22,37 @@ import {
 } from './CabinetEventListItemDto';
 
 /**
- * CabinetEventsPageDto.
+ * Поле CabinetEventsPageDto.
  * @export
  * @interface CabinetEventsPageDto
  */
 export interface CabinetEventsPageDto {
     /**
-     * .
+     * События текущей страницы.
      * @type {Array<CabinetEventListItemDto>}
      * @memberof CabinetEventsPageDto
      */
     items: Array<CabinetEventListItemDto>;
     /**
-     * .
+     * Есть ли следующая страница.
      * @type {boolean}
      * @memberof CabinetEventsPageDto
      */
     hasMore: boolean;
     /**
-     * . ; .
+     * Точное число событий с учётом периода и фильтров. Возвращается на первой странице; при продолжении по курсору не пересчитывается.
      * @type {number}
      * @memberof CabinetEventsPageDto
      */
     total?: number;
     /**
-     * timestamp:id before.
+     * Курсор timestamp:id для следующей страницы в параметре before.
      * @type {string}
      * @memberof CabinetEventsPageDto
      */
     nextCursor?: string;
     /**
-     * timestamp:id after.
+     * Курсор timestamp:id для обратной навигации в параметре after.
      * @type {string}
      * @memberof CabinetEventsPageDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,49 +10,49 @@
  * Do not edit the class manually.
  */
 /**
- * SearchVariableContactsByBooleanDto.
+ * Поле SearchVariableContactsByBooleanDto.
  * @export
  * @interface SearchVariableContactsByBooleanDto
  */
 export interface SearchVariableContactsByBooleanDto {
     /**
-     * UUID
+     * UUID проекта
      * @type {string}
      * @memberof SearchVariableContactsByBooleanDto
      */
     projectId: string;
     /**
-     * UUID . .
+     * UUID каналов. Без значения используются все доступные каналы.
      * @type {Array<string>}
      * @memberof SearchVariableContactsByBooleanDto
      */
     channelIds?: Array<string>;
     /**
-     * ID , 24 . channel_id, .
+     * ID контакта в проекте, 24 шестнадцатеричных символа. Канал указывается отдельно в channel_id, если метод поддерживает выбор канала.
      * @type {string}
      * @memberof SearchVariableContactsByBooleanDto
      */
     contactId?: string;
     /**
-     *
+     * Имя переменной контакта
      * @type {string}
      * @memberof SearchVariableContactsByBooleanDto
      */
     variableName: string;
     /**
-     *
+     * Максимум контактов в странице
      * @type {number}
      * @memberof SearchVariableContactsByBooleanDto
      */
     limit?: number;
     /**
-     *
+     * Курсор следующей страницы из предыдущего ответа
      * @type {string}
      * @memberof SearchVariableContactsByBooleanDto
      */
     cursor?: string | null;
     /**
-     * value.
+     * Поле value.
      * @type {boolean}
      * @memberof SearchVariableContactsByBooleanDto
      */

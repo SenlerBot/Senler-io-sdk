@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,43 +10,43 @@
  * Do not edit the class manually.
  */
 /**
- * AgentInstructionResponseDto.
+ * Поле AgentInstructionResponseDto.
  * @export
  * @interface AgentInstructionResponseDto
  */
 export interface AgentInstructionResponseDto {
     /**
-     * . .
+     * Неразрешённые конфликты инструкции черновика с рабочей версией. Явная запись инструкции выбирает новый текст.
      * @type {Array<string>}
      * @memberof AgentInstructionResponseDto
      */
     conflictFields: Array<string>;
     /**
-     * UUID
+     * UUID опубликованного агента
      * @type {string}
      * @memberof AgentInstructionResponseDto
      */
     agentId: string;
     /**
-     *
+     * Версия инструкции
      * @type {string}
      * @memberof AgentInstructionResponseDto
      */
     version: AgentInstructionResponseDtoVersionEnum;
     /**
-     * UUID , : published draft
+     * UUID ресурса, которому принадлежит инструкция: агента для published или черновика для draft
      * @type {string}
      * @memberof AgentInstructionResponseDto
      */
     versionId: string;
     /**
-     *
+     * Полный текст инструкции без усечения
      * @type {string}
      * @memberof AgentInstructionResponseDto
      */
     instruction: string | null;
     /**
-     *
+     * Дата последнего изменения соответствующей версии
      * @type {Date}
      * @memberof AgentInstructionResponseDto
      */

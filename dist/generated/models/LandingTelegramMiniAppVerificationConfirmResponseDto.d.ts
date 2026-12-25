@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,37 +10,37 @@
  * Do not edit the class manually.
  */
 /**
- * LandingTelegramMiniAppVerificationConfirmResponseDto.
+ * Поле LandingTelegramMiniAppVerificationConfirmResponseDto.
  * @export
  * @interface LandingTelegramMiniAppVerificationConfirmResponseDto
  */
 export interface LandingTelegramMiniAppVerificationConfirmResponseDto {
     /**
-     * ID
+     * Короткий публичный ID канала
      * @type {string}
      * @memberof LandingTelegramMiniAppVerificationConfirmResponseDto
      */
     channelPublicId: string;
     /**
-     * Mini App.
+     * Подтверждённый тип Mini App.
      * @type {string}
      * @memberof LandingTelegramMiniAppVerificationConfirmResponseDto
      */
     mode: LandingTelegramMiniAppVerificationConfirmResponseDtoModeEnum;
     /**
-     * .
+     * Подтверждённое короткое имя.
      * @type {string}
      * @memberof LandingTelegramMiniAppVerificationConfirmResponseDto
      */
     shortName: string | null;
     /**
-     * .
+     * Итоговый статус.
      * @type {string}
      * @memberof LandingTelegramMiniAppVerificationConfirmResponseDto
      */
     status: LandingTelegramMiniAppVerificationConfirmResponseDtoStatusEnum;
     /**
-     * .
+     * Время подтверждения.
      * @type {Date}
      * @memberof LandingTelegramMiniAppVerificationConfirmResponseDto
      */

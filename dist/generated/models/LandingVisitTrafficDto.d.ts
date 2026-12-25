@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,49 +10,49 @@
  * Do not edit the class manually.
  */
 /**
- * LandingVisitTrafficDto.
+ * Поле LandingVisitTrafficDto.
  * @export
  * @interface LandingVisitTrafficDto
  */
 export interface LandingVisitTrafficDto {
     /**
-     * source.
+     * Поле source.
      * @type {string}
      * @memberof LandingVisitTrafficDto
      */
     source?: string;
     /**
-     * referrer.
+     * Поле referrer.
      * @type {string}
      * @memberof LandingVisitTrafficDto
      */
     referrer?: string;
     /**
-     * utm source.
+     * Поле utm source.
      * @type {string}
      * @memberof LandingVisitTrafficDto
      */
     utmSource?: string;
     /**
-     * utm medium.
+     * Поле utm medium.
      * @type {string}
      * @memberof LandingVisitTrafficDto
      */
     utmMedium?: string;
     /**
-     * utm campaign.
+     * Поле utm campaign.
      * @type {string}
      * @memberof LandingVisitTrafficDto
      */
     utmCampaign?: string;
     /**
-     * utm content.
+     * Поле utm content.
      * @type {string}
      * @memberof LandingVisitTrafficDto
      */
     utmContent?: string;
     /**
-     * utm term.
+     * Поле utm term.
      * @type {string}
      * @memberof LandingVisitTrafficDto
      */

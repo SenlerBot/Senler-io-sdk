@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,97 +14,97 @@
 
 import { mapValues } from '../runtime';
 /**
- * TariffSubscriptionDto.
+ * Поле TariffSubscriptionDto.
  * @export
  * @interface TariffSubscriptionDto
  */
 export interface TariffSubscriptionDto {
     /**
-     * ID
+     * ID тарифа
      * @type {string}
      * @memberof TariffSubscriptionDto
      */
     tariffId: string;
     /**
-     * (ru)
+     * Название тарифа (ru)
      * @type {string}
      * @memberof TariffSubscriptionDto
      */
     nameRu: string;
     /**
-     * (en)
+     * Название тарифа (en)
      * @type {string}
      * @memberof TariffSubscriptionDto
      */
     nameEn: string;
     /**
-     *
+     * Пробный тариф
      * @type {boolean}
      * @memberof TariffSubscriptionDto
      */
     isFree: boolean;
     /**
-     *
+     * Лимит файлового хранилища проекта в байтах
      * @type {number}
      * @memberof TariffSubscriptionDto
      */
     storageLimitBytes: number;
     /**
-     *
+     * Лимит сообщений рассылок в сутки
      * @type {number}
      * @memberof TariffSubscriptionDto
      */
     mailingMessagesPerDay: number;
     /**
-     * API-
+     * Суточный лимит внешних API-запросов
      * @type {number}
      * @memberof TariffSubscriptionDto
      */
     apiRequestsPerDay: number;
     /**
-     *
+     * Максимальная скорость выполнения шагов автоматизаций в секунду
      * @type {number}
      * @memberof TariffSubscriptionDto
      */
     automationStepsPerSecond: number;
     /**
-     *
+     * Статус подписки
      * @type {string}
      * @memberof TariffSubscriptionDto
      */
     status: TariffSubscriptionDtoStatusEnum;
     /**
-     *
+     * Период оплаты
      * @type {string}
      * @memberof TariffSubscriptionDto
      */
     period: TariffSubscriptionDtoPeriodEnum;
     /**
-     *
+     * Дата начала текущего периода
      * @type {Date}
      * @memberof TariffSubscriptionDto
      */
     dateStart: Date;
     /**
-     * ( )
+     * Дата окончания текущего периода (следующее списание)
      * @type {Date}
      * @memberof TariffSubscriptionDto
      */
     dateEnd: Date;
     /**
-     *
+     * Автопродление включено
      * @type {boolean}
      * @memberof TariffSubscriptionDto
      */
     autoRenewEnabled: boolean;
     /**
-     *
+     * Автопокупка кредитов включена
      * @type {boolean}
      * @memberof TariffSubscriptionDto
      */
     autoPurchaseEnabled: boolean;
     /**
-     * ID
+     * ID пакета кредитов для автопокупки
      * @type {string}
      * @memberof TariffSubscriptionDto
      */

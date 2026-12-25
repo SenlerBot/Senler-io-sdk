@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,43 +14,43 @@
 
 import { mapValues } from '../runtime';
 /**
- * WidgetEventToolDto.
+ * Поле WidgetEventToolDto.
  * @export
  * @interface WidgetEventToolDto
  */
 export interface WidgetEventToolDto {
     /**
-     *
+     * Название инструмента
      * @type {string}
      * @memberof WidgetEventToolDto
      */
     name: string;
     /**
-     * tool event
+     * Статус tool event
      * @type {string}
      * @memberof WidgetEventToolDto
      */
     status?: WidgetEventToolDtoStatusEnum;
     /**
-     *
+     * Входные параметры инструмента
      * @type {{ [key: string]: any; }}
      * @memberof WidgetEventToolDto
      */
     input?: { [key: string]: any; };
     /**
-     *  (mixed type)
+     * Результат инструмента (mixed type)
      * @type {{ [key: string]: any; }}
      * @memberof WidgetEventToolDto
      */
     output?: { [key: string]: any; };
     /**
-     *
+     * Длительность выполнения инструмента в мс
      * @type {number}
      * @memberof WidgetEventToolDto
      */
     durationMs?: number;
     /**
-     * tool
+     * Ошибка выполнения tool
      * @type {string}
      * @memberof WidgetEventToolDto
      */

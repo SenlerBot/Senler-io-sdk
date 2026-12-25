@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -114,163 +114,163 @@ export interface WebhooksTestRequest {
  */
 export declare class AppsWebhooksApi extends runtime.BaseAPI {
     /**
-     * .
-     *
+     * Удаляет настройку отправки событий приложения.
+     * Удалить исходящее уведомление приложения
      */
     deleteWebhooksRaw(requestParameters: DeleteWebhooksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
     /**
-     * .
-     *
+     * Удаляет настройку отправки событий приложения.
+     * Удалить исходящее уведомление приложения
      */
     deleteWebhooks(requestParameters: DeleteWebhooksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
     /**
-     * , .
-     *
+     * Возвращает показатели операций доставки по проектам, в которых установлено выбранное приложение.
+     * Получить статистику операций вебхуков в разрезе проектов
      */
     getWebhookAnalyticsProjectsRaw(requestParameters: GetWebhookAnalyticsProjectsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppProjectsWebhookAnalyticsResponseDto>>;
     /**
-     * , .
-     *
+     * Возвращает показатели операций доставки по проектам, в которых установлено выбранное приложение.
+     * Получить статистику операций вебхуков в разрезе проектов
      */
     getWebhookAnalyticsProjects(requestParameters: GetWebhookAnalyticsProjectsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppProjectsWebhookAnalyticsResponseDto>;
     /**
-     * .
-     *
+     * Возвращает показатели успешности и ошибок доставки для каждого исходящего уведомления выбранного приложения.
+     * Получить статистику операций в разрезе вебхуков приложения
      */
     getWebhookAnalyticsWebhooksRaw(requestParameters: GetWebhookAnalyticsWebhooksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppWebhooksAnalyticsResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает показатели успешности и ошибок доставки для каждого исходящего уведомления выбранного приложения.
+     * Получить статистику операций в разрезе вебхуков приложения
      */
     getWebhookAnalyticsWebhooks(requestParameters: GetWebhookAnalyticsWebhooksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppWebhooksAnalyticsResponseDto>;
     /**
-     * URL.
-     *
+     * Возвращает настройки отправки событий приложения на внешние URL.
+     * Получить исходящие уведомления приложения
      */
     getWebhooksRaw(requestParameters: GetWebhooksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AppWebhookResponseDto>>>;
     /**
-     * URL.
-     *
+     * Возвращает настройки отправки событий приложения на внешние URL.
+     * Получить исходящие уведомления приложения
      */
     getWebhooks(requestParameters: GetWebhooksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AppWebhookResponseDto>>;
     /**
-     * . ID .
-     *
+     * Возвращает страницу кратких сведений об операциях. Полное тело запроса и ответ запрашиваются отдельно по ID операции.
+     * Получить историю запросов вебхука
      */
     getWebhooksDeliveriesRaw(requestParameters: GetWebhooksDeliveriesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppWebhookDeliveryTaskPageResponseDto>>;
     /**
-     * . ID .
-     *
+     * Возвращает страницу кратких сведений об операциях. Полное тело запроса и ответ запрашиваются отдельно по ID операции.
+     * Получить историю запросов вебхука
      */
     getWebhooksDeliveries(requestParameters: GetWebhooksDeliveriesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppWebhookDeliveryTaskPageResponseDto>;
     /**
-     * , .
-     *
+     * Возвращает тело запроса, ответ и сведения о решении выбранной операции.
+     * Получить детали запроса вебхука
      */
     getWebhooksDeliveries2Raw(requestParameters: GetWebhooksDeliveries2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppWebhookDeliveryTaskResponseDto>>;
     /**
-     * , .
-     *
+     * Возвращает тело запроса, ответ и сведения о решении выбранной операции.
+     * Получить детали запроса вебхука
      */
     getWebhooksDeliveries2(requestParameters: GetWebhooksDeliveries2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppWebhookDeliveryTaskResponseDto>;
     /**
-     * HTTP- .
-     *
+     * Возвращает HTTP-ответы и ошибки выбранной операции вебхука.
+     * Получить попытки одной операции доставки
      */
     getWebhooksDeliveriesAttemptsRaw(requestParameters: GetWebhooksDeliveriesAttemptsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AppWebhookDeliveryAttemptResponseDto>>>;
     /**
-     * HTTP- .
-     *
+     * Возвращает HTTP-ответы и ошибки выбранной операции вебхука.
+     * Получить попытки одной операции доставки
      */
     getWebhooksDeliveriesAttempts(requestParameters: GetWebhooksDeliveriesAttemptsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AppWebhookDeliveryAttemptResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает нерешённые ошибки и запланированные автоматические повторы.
+     * Получить состояние доставки вебхуков приложения
      */
     getWebhooksHealthRaw(requestParameters: GetWebhooksHealthRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppWebhookDeliveryHealthResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает нерешённые ошибки и запланированные автоматические повторы.
+     * Получить состояние доставки вебхуков приложения
      */
     getWebhooksHealth(requestParameters: GetWebhooksHealthRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppWebhookDeliveryHealthResponseDto>;
     /**
-     * URL, JSON- . . event_type=test, contact_id , channel_id dialog_id null.
-     *
+     * Возвращает URL, заголовки и JSON-тело теста. Динамические значения помечены и вычисляются при отправке. В тесте приложения event_type=test, поле contact_id отсутствует, channel_id и dialog_id равны null.
+     * Получить предпросмотр тестового запроса
      */
     getWebhooksTestPreviewRaw(requestParameters: GetWebhooksTestPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<WebhookTestPreviewDto>>;
     /**
-     * URL, JSON- . . event_type=test, contact_id , channel_id dialog_id null.
-     *
+     * Возвращает URL, заголовки и JSON-тело теста. Динамические значения помечены и вычисляются при отправке. В тесте приложения event_type=test, поле contact_id отсутствует, channel_id и dialog_id равны null.
+     * Получить предпросмотр тестового запроса
      */
     getWebhooksTestPreview(requestParameters: GetWebhooksTestPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<WebhookTestPreviewDto>;
     /**
-     * .
-     *
+     * Обновляет настройку отправки событий приложения.
+     * Обновить исходящее уведомление приложения
      */
     updateWebhooksRaw(requestParameters: UpdateWebhooksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppWebhookResponseDto>>;
     /**
-     * .
-     *
+     * Обновляет настройку отправки событий приложения.
+     * Обновить исходящее уведомление приложения
      */
     updateWebhooks(requestParameters: UpdateWebhooksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppWebhookResponseDto>;
     /**
-     * URL.
-     *
+     * Создаёт настройку отправки событий приложения на внешний URL.
+     * Создать исходящее уведомление приложения
      */
     webhooksRaw(requestParameters: WebhooksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppWebhookResponseDto>>;
     /**
-     * URL.
-     *
+     * Создаёт настройку отправки событий приложения на внешний URL.
+     * Создать исходящее уведомление приложения
      */
     webhooks(requestParameters: WebhooksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppWebhookResponseDto>;
     /**
-     * .
-     *
+     * Отмечает выбранные либо все подходящие под индексируемые фильтры нерешённые проблемы.
+     * Отметить запросы вебхука решёнными
      */
     webhooksDeliveriesBulkResolveRaw(requestParameters: WebhooksDeliveriesBulkResolveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BulkResolveAppWebhookDeliveriesResponseDto>>;
     /**
-     * .
-     *
+     * Отмечает выбранные либо все подходящие под индексируемые фильтры нерешённые проблемы.
+     * Отметить запросы вебхука решёнными
      */
     webhooksDeliveriesBulkResolve(requestParameters: WebhooksDeliveriesBulkResolveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BulkResolveAppWebhookDeliveriesResponseDto>;
     /**
-     * . .
-     *
+     * Создаёт новые операции для выбранных нерешённых ошибок. Результаты не передаются агенту.
+     * Повторно отправить выбранные запросы вебхука
      */
     webhooksDeliveriesBulkRetryRaw(requestParameters: WebhooksDeliveriesBulkRetryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BulkRetryAppWebhookDeliveriesResponseDto>>;
     /**
-     * . .
-     *
+     * Создаёт новые операции для выбранных нерешённых ошибок. Результаты не передаются агенту.
+     * Повторно отправить выбранные запросы вебхука
      */
     webhooksDeliveriesBulkRetry(requestParameters: WebhooksDeliveriesBulkRetryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BulkRetryAppWebhookDeliveriesResponseDto>;
     /**
-     * , .
-     *
+     * Скрывает проблему из индикаторов, не удаляя историю запросов и попыток.
+     * Отметить проблему доставки решённой
      */
     webhooksDeliveriesResolveRaw(requestParameters: WebhooksDeliveriesResolveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppWebhookDeliveryResolvedResponseDto>>;
     /**
-     * , .
-     *
+     * Скрывает проблему из индикаторов, не удаляя историю запросов и попыток.
+     * Отметить проблему доставки решённой
      */
     webhooksDeliveriesResolve(requestParameters: WebhooksDeliveriesResolveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppWebhookDeliveryResolvedResponseDto>;
     /**
-     * JSON. wait_result .
-     *
+     * Создаёт новую операцию с тем же JSON. Для wait_result результат можно передать ожидающему агенту.
+     * Повторить запрос вебхука
      */
     webhooksDeliveriesRetryRaw(requestParameters: WebhooksDeliveriesRetryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ReplayAppWebhookDeliveryResponseDto>>;
     /**
-     * JSON. wait_result .
-     *
+     * Создаёт новую операцию с тем же JSON. Для wait_result результат можно передать ожидающему агенту.
+     * Повторить запрос вебхука
      */
     webhooksDeliveriesRetry(requestParameters: WebhooksDeliveriesRetryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ReplayAppWebhookDeliveryResponseDto>;
     /**
-     * event_type=test contact_id URL .
-     *
+     * Отправляет событие event_type=test без contact_id на внешний URL приложения.
+     * Отправить тестовое исходящее уведомление
      */
     webhooksTestRaw(requestParameters: WebhooksTestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<WebhookTestResponseDto>>;
     /**
-     * event_type=test contact_id URL .
-     *
+     * Отправляет событие event_type=test без contact_id на внешний URL приложения.
+     * Отправить тестовое исходящее уведомление
      */
     webhooksTest(requestParameters: WebhooksTestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<WebhookTestResponseDto>;
 }

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -24,23 +24,23 @@ export interface GetWhatsappSignupRequest {
  */
 export declare class ChannelsMetaApi extends runtime.BaseAPI {
     /**
-     * OAuth flow, .
-     * facebook
+     * Одноразовый OAuth flow, привязанный к действующей сессии администратора сервиса.
+     * Окно подключения facebook
      */
     facebookCompleteRaw(requestParameters: FacebookCompleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<string>>;
     /**
-     * OAuth flow, .
-     * facebook
+     * Одноразовый OAuth flow, привязанный к действующей сессии администратора сервиса.
+     * Окно подключения facebook
      */
     facebookComplete(requestParameters: FacebookCompleteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<string>;
     /**
-     * OAuth flow, .
-     * whatsapp
+     * Одноразовый OAuth flow, привязанный к действующей сессии администратора сервиса.
+     * Окно подключения whatsapp
      */
     getWhatsappSignupRaw(requestParameters: GetWhatsappSignupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<string>>;
     /**
-     * OAuth flow, .
-     * whatsapp
+     * Одноразовый OAuth flow, привязанный к действующей сессии администратора сервиса.
+     * Окно подключения whatsapp
      */
     getWhatsappSignup(requestParameters: GetWhatsappSignupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<string>;
 }

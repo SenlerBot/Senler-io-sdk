@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,31 +22,31 @@ import {
 } from './AutomationTableFilterDtoValue';
 
 /**
- * AutomationTableFilterDto.
+ * Поле AutomationTableFilterDto.
  * @export
  * @interface AutomationTableFilterDto
  */
 export interface AutomationTableFilterDto {
     /**
-     * , 0 (A = 0, B = 1).
+     * Абсолютный индекс столбца листа, начиная с 0 (A = 0, B = 1).
      * @type {number}
      * @memberof AutomationTableFilterDto
      */
     columnIndex: number;
     /**
-     * . , column_index. , .
+     * Точный уникальный заголовок столбца. При выполнении система заново находит столбец по этому заголовку, а не доверяет сохранённому column_index. Если заголовок пропал или не уникален, шаг завершается ошибкой без записи.
      * @type {string}
      * @memberof AutomationTableFilterDto
      */
     columnHeader?: string;
     /**
-     * . .
+     * Способ сопоставления значения ячейки. Сравнения больше и меньше доступны при поиске строк и сравнивают числовые значения.
      * @type {string}
      * @memberof AutomationTableFilterDto
      */
     operator: AutomationTableFilterDtoOperatorEnum;
     /**
-     * . , literal.
+     * Источник искомого значения. Если не указан, используется literal.
      * @type {string}
      * @memberof AutomationTableFilterDto
      */
@@ -58,19 +58,19 @@ export interface AutomationTableFilterDto {
      */
     value?: AutomationTableFilterDtoValue | null;
     /**
-     * variable.
+     * Область переменной при источнике variable.
      * @type {string}
      * @memberof AutomationTableFilterDto
      */
     variableScope?: AutomationTableFilterDtoVariableScopeEnum;
     /**
-     * variable.
+     * Имя переменной при источнике variable.
      * @type {string}
      * @memberof AutomationTableFilterDto
      */
     variableName?: string;
     /**
-     * . , , .
+     * Ожидаемый тип выбранной переменной. Для переменной процесса задаётся шагом, для переменной проекта, контакта или диалога совпадает с её определением.
      * @type {string}
      * @memberof AutomationTableFilterDto
      */

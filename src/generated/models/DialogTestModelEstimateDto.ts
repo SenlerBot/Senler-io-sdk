@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,19 +14,19 @@
 
 import { mapValues } from '../runtime';
 /**
- * DialogTestModelEstimateDto.
+ * Поле DialogTestModelEstimateDto.
  * @export
  * @interface DialogTestModelEstimateDto
  */
 export interface DialogTestModelEstimateDto {
     /**
-     * , .
+     * Модель, которая играет клиента и оценивает переписку.
      * @type {string}
      * @memberof DialogTestModelEstimateDto
      */
     modelId: string;
     /**
-     * , (1 = 10000 ).
+     * Рекомендуемый запас расходов на тесты, в минимальных единицах кредита (1 кредит = 10000 единиц).
      * @type {number}
      * @memberof DialogTestModelEstimateDto
      */

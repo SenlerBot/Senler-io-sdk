@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,61 +11,61 @@
  */
 import type { AutomationVersionAuthorDto } from './AutomationVersionAuthorDto';
 /**
- * AutomationVersionHistoryItemDto.
+ * Поле AutomationVersionHistoryItemDto.
  * @export
  * @interface AutomationVersionHistoryItemDto
  */
 export interface AutomationVersionHistoryItemDto {
     /**
-     * Mongo ID .
+     * Mongo ID версии.
      * @type {string}
      * @memberof AutomationVersionHistoryItemDto
      */
     id: string;
     /**
-     * .
+     * Последовательный номер версии.
      * @type {number}
      * @memberof AutomationVersionHistoryItemDto
      */
     version: number;
     /**
-     * .
+     * Номер поколения ленивой миграции процессов.
      * @type {number}
      * @memberof AutomationVersionHistoryItemDto
      */
     migrationEpoch: number;
     /**
-     * SHA-256 hash .
+     * SHA-256 hash скомпилированного графа.
      * @type {string}
      * @memberof AutomationVersionHistoryItemDto
      */
     graphHash: string;
     /**
-     * .
+     * Дата публикации.
      * @type {Date}
      * @memberof AutomationVersionHistoryItemDto
      */
     publishedAt: Date;
     /**
-     * , .
+     * Автор публикации, если он доступен.
      * @type {AutomationVersionAuthorDto}
      * @memberof AutomationVersionHistoryItemDto
      */
     publishedBy: AutomationVersionAuthorDto | null;
     /**
-     * .
+     * Количество узлов в версии.
      * @type {number}
      * @memberof AutomationVersionHistoryItemDto
      */
     nodeCount: number;
     /**
-     * .
+     * Количество связей в версии.
      * @type {number}
      * @memberof AutomationVersionHistoryItemDto
      */
     edgeCount: number;
     /**
-     * .
+     * Является ли версия текущей опубликованной.
      * @type {boolean}
      * @memberof AutomationVersionHistoryItemDto
      */

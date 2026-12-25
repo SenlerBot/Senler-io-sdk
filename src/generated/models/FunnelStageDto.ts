@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,31 +22,31 @@ import {
 } from './FunnelMarkerDto';
 
 /**
- * FunnelStageDto.
+ * Поле FunnelStageDto.
  * @export
  * @interface FunnelStageDto
  */
 export interface FunnelStageDto {
     /**
-     * . ;
+     * Неудалённые маркеры этапа. Пропуск поля сохраняет каталог; исключённые маркеры мягко удаляются
      * @type {Array<FunnelMarkerDto>}
      * @memberof FunnelStageDto
      */
     markers?: Array<FunnelMarkerDto>;
     /**
-     * UUID
+     * Постоянный UUID этапа
      * @type {string}
      * @memberof FunnelStageDto
      */
     id: string;
     /**
-     *
+     * Название этапа
      * @type {string}
      * @memberof FunnelStageDto
      */
     name: string;
     /**
-     *
+     * Цвет этапа
      * @type {string}
      * @memberof FunnelStageDto
      */

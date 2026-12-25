@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -36,115 +36,115 @@ import {
 } from './BookingServiceDiscountDto';
 
 /**
- * BookingCreateAppointmentDto.
+ * Поле BookingCreateAppointmentDto.
  * @export
  * @interface BookingCreateAppointmentDto
  */
 export interface BookingCreateAppointmentDto {
     /**
-     *
+     * Промокод клиента
      * @type {string}
      * @memberof BookingCreateAppointmentDto
      */
     promoCode?: string;
     /**
-     *
+     * Скидка администратора
      * @type {BookingManualDiscountDto}
      * @memberof BookingCreateAppointmentDto
      */
     manualDiscount?: BookingManualDiscountDto;
     /**
-     * . .
+     * Индивидуальные ручные скидки. Для каждой указанной услуги заменяют общую скидку.
      * @type {Array<BookingServiceDiscountDto>}
      * @memberof BookingCreateAppointmentDto
      */
     serviceDiscounts?: Array<BookingServiceDiscountDto>;
     /**
-     * . .
+     * Подтверждённые цены за место по порядку услуг. При изменении суммы или валюты запись отклоняется.
      * @type {Array<BookingExpectedPriceDto>}
      * @memberof BookingCreateAppointmentDto
      */
     expectedPrices?: Array<BookingExpectedPriceDto>;
     /**
-     * ID
+     * ID выбранного группового занятия
      * @type {string}
      * @memberof BookingCreateAppointmentDto
      */
     sessionId?: string;
     /**
-     * . session_changed.
+     * Версия выбранного занятия. При изменении занятия после выбора запись отклоняется с session_changed.
      * @type {number}
      * @memberof BookingCreateAppointmentDto
      */
     expectedSessionRevision?: number;
     /**
-     * , . .
+     * Начало занятия, на автоматическую запись в которое клиент явно согласился. Передавать только после согласия клиента.
      * @type {Date}
      * @memberof BookingCreateAppointmentDto
      */
     waitlistConsentStartsAt?: Date;
     /**
-     * ID
+     * ID индивидуальной услуги
      * @type {string}
      * @memberof BookingCreateAppointmentDto
      */
     serviceId?: string;
     /**
-     * ID
+     * ID мастера индивидуальной услуги
      * @type {string}
      * @memberof BookingCreateAppointmentDto
      */
     specialistId?: string;
     /**
-     *
+     * Начало индивидуального приема с часовым поясом
      * @type {Date}
      * @memberof BookingCreateAppointmentDto
      */
     startsAt?: Date;
     /**
-     * ID , 24 . channel_id, . .
+     * ID контакта в проекте, 24 шестнадцатеричных символа. Канал указывается отдельно в channel_id, если метод поддерживает выбор канала. Гость не может назначить произвольного клиента.
      * @type {string}
      * @memberof BookingCreateAppointmentDto
      */
     contactId?: string;
     /**
-     * .
+     * Исходный канал для уведомлений выбранного контакта.
      * @type {string}
      * @memberof BookingCreateAppointmentDto
      */
     channelId?: string;
     /**
-     *
+     * Имя клиента
      * @type {string}
      * @memberof BookingCreateAppointmentDto
      */
     clientName: string;
     /**
-     * ; ,
+     * Телефон клиента; пустая строка, если не запрашивается формой
      * @type {string}
      * @memberof BookingCreateAppointmentDto
      */
     clientPhone: string;
     /**
-     * Email ; ,
+     * Email клиента; пустая строка, если не запрашивается формой
      * @type {string}
      * @memberof BookingCreateAppointmentDto
      */
     clientEmail: string;
     /**
-     *
+     * Количество мест
      * @type {number}
      * @memberof BookingCreateAppointmentDto
      */
     seats: number;
     /**
-     *
+     * Записать в лист ожидания без резервирования места
      * @type {boolean}
      * @memberof BookingCreateAppointmentDto
      */
     waiting: boolean;
     /**
-     *
+     * Комментарий клиента
      * @type {string}
      * @memberof BookingCreateAppointmentDto
      */

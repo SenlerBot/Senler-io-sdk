@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,79 +14,79 @@
 
 import { mapValues } from '../runtime';
 /**
- * EventToolDto.
+ * Поле EventToolDto.
  * @export
  * @interface EventToolDto
  */
 export interface EventToolDto {
     /**
-     *
+     * Название инструмента
      * @type {string}
      * @memberof EventToolDto
      */
     name?: string;
     /**
-     *
+     * Источник инструмента
      * @type {string}
      * @memberof EventToolDto
      */
     kind?: EventToolDtoKindEnum;
     /**
-     *
+     * Категория инструмента
      * @type {string}
      * @memberof EventToolDto
      */
     category?: EventToolDtoCategoryEnum;
     /**
-     *
+     * Статус выполнения инструмента
      * @type {string}
      * @memberof EventToolDto
      */
     status?: EventToolDtoStatusEnum;
     /**
-     *
+     * Входные параметры инструмента
      * @type {object}
      * @memberof EventToolDto
      */
     input?: object;
     /**
-     * ( ) (mixed type)
+     * Результат выполнения (строка или объект) (mixed type)
      * @type {{ [key: string]: any; }}
      * @memberof EventToolDto
      */
     output?: { [key: string]: any; };
     /**
-     * ()
+     * Длительность выполнения (мс)
      * @type {number}
      * @memberof EventToolDto
      */
     durationMs?: number;
     /**
-     *
+     * Время начала выполнения
      * @type {Date}
      * @memberof EventToolDto
      */
     executedAt?: Date;
     /**
-     *
+     * Время завершения
      * @type {Date}
      * @memberof EventToolDto
      */
     completedAt?: Date;
     /**
-     * ( )
+     * Время ошибки (если инструмент завершился с ошибкой)
      * @type {Date}
      * @memberof EventToolDto
      */
     failedAt?: Date;
     /**
-     *
+     * Стабильный технический код ошибки
      * @type {string}
      * @memberof EventToolDto
      */
     errorCode?: string;
     /**
-     *
+     * Текст ошибки
      * @type {string}
      * @memberof EventToolDto
      */

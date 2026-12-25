@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,33 +29,33 @@ export interface TokensDiscordValidateRequest {
  */
 export declare class ChannelsDiscordApi extends runtime.BaseAPI {
     /**
-     * Discord bot token. Discord token credential, metadata . channel , data-wrapper.
-     * Discord
+     * Создаёт новый Discord канал и сразу привязывает bot token. Для Discord token является только credential, а metadata бота сохраняется в самом канале. В ответе возвращается созданный channel напрямую, без дополнительного data-wrapper.
+     * Создать Discord канал
      */
     discordRaw(requestParameters: DiscordRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateDiscordChannelResponseDto>>;
     /**
-     * Discord bot token. Discord token credential, metadata . channel , data-wrapper.
-     * Discord
+     * Создаёт новый Discord канал и сразу привязывает bot token. Для Discord token является только credential, а metadata бота сохраняется в самом канале. В ответе возвращается созданный channel напрямую, без дополнительного data-wrapper.
+     * Создать Discord канал
      */
     discord(requestParameters: DiscordRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateDiscordChannelResponseDto>;
     /**
-     * Discord bot token Discord . Token application_id, channel.external_id. Discord identity .
-     * Discord bot token
+     * Привязывает или ротирует Discord bot token для уже подключенного Discord канала. Token должен принадлежать тому же application_id, который уже зафиксирован в channel.external_id. Для нового Discord канала identity сохраняется автоматически при первой привязке.
+     * Привязать Discord bot token к каналу
      */
     tokensDiscordBindRaw(requestParameters: TokensDiscordBindRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ChannelTokenResponseDto>>;
     /**
-     * Discord bot token Discord . Token application_id, channel.external_id. Discord identity .
-     * Discord bot token
+     * Привязывает или ротирует Discord bot token для уже подключенного Discord канала. Token должен принадлежать тому же application_id, который уже зафиксирован в channel.external_id. Для нового Discord канала identity сохраняется автоматически при первой привязке.
+     * Привязать Discord bot token к каналу
      */
     tokensDiscordBind(requestParameters: TokensDiscordBindRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ChannelTokenResponseDto>;
     /**
-     * Discord bot token Discord API metadata Discord- channels.
-     * Discord bot token
+     * Проверяет сохранённый Discord bot token через Discord API и обновляет metadata Discord-канала в channels.
+     * Проверить валидность Discord bot token
      */
     tokensDiscordValidateRaw(requestParameters: TokensDiscordValidateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ValidateDiscordTokenResultDto>>;
     /**
-     * Discord bot token Discord API metadata Discord- channels.
-     * Discord bot token
+     * Проверяет сохранённый Discord bot token через Discord API и обновляет metadata Discord-канала в channels.
+     * Проверить валидность Discord bot token
      */
     tokensDiscordValidate(requestParameters: TokensDiscordValidateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ValidateDiscordTokenResultDto>;
 }

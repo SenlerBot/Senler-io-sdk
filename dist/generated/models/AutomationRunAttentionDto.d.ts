@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * AutomationRunAttentionDto.
+ * Поле AutomationRunAttentionDto.
  * @export
  * @interface AutomationRunAttentionDto
  */
 export interface AutomationRunAttentionDto {
     /**
-     * count.
+     * Поле count.
      * @type {number}
      * @memberof AutomationRunAttentionDto
      */
     count: number;
     /**
-     * .
+     * Краткая причина последней незакрытой ошибки.
      * @type {string}
      * @memberof AutomationRunAttentionDto
      */
     latestError: string;
     /**
-     * latest error at.
+     * Поле latest error at.
      * @type {Date}
      * @memberof AutomationRunAttentionDto
      */

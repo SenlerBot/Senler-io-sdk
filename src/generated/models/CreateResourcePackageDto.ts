@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,79 +22,79 @@ import {
 } from './ResourcePackageSelectedResourceDto';
 
 /**
- * CreateResourcePackageDto.
+ * Поле CreateResourcePackageDto.
  * @export
  * @interface CreateResourcePackageDto
  */
 export interface CreateResourcePackageDto {
     /**
-     * UUID
+     * UUID исходного проекта
      * @type {string}
      * @memberof CreateResourcePackageDto
      */
     projectId: string;
     /**
-     *
+     * Тип основного ресурса
      * @type {string}
      * @memberof CreateResourcePackageDto
      */
     rootResourceType: CreateResourcePackageDtoRootResourceTypeEnum;
     /**
-     * : ID , UUID .
+     * Идентификатор основного ресурса в формате его типа: ID автоматизации, UUID агента или базы данных либо имя переменной.
      * @type {string}
      * @memberof CreateResourcePackageDto
      */
     rootResourceId: string;
     /**
-     *
+     * Название пакета ресурсов
      * @type {string}
      * @memberof CreateResourcePackageDto
      */
     name?: string;
     /**
-     * ,
+     * Включить источники базы данных, связанные с основным агентом
      * @type {boolean}
      * @memberof CreateResourcePackageDto
      */
     includeKnowledgeSources?: boolean;
     /**
-     *
+     * Включить вложенные ресурсы при экспорте папки базы данных
      * @type {boolean}
      * @memberof CreateResourcePackageDto
      */
     includeKnowledgeChildren?: boolean;
     /**
-     * , . : .
+     * Включить в пакет сегменты и определения переменных, на которые ссылается автоматизация. Отключать можно только для копии внутри исходного проекта: такая копия будет использовать существующие ресурсы.
      * @type {boolean}
      * @memberof CreateResourcePackageDto
      */
     includeAutomationDependencies?: boolean;
     /**
-     *
+     * Включить текущие значения выбранных переменных проекта
      * @type {boolean}
      * @memberof CreateResourcePackageDto
      */
     includeProjectVariableValues?: boolean;
     /**
-     *
+     * Имена переменных проекта для включения в пакет
      * @type {Array<string>}
      * @memberof CreateResourcePackageDto
      */
     projectVariableNames?: Array<string>;
     /**
-     *
+     * Имена переменных контакта для включения в пакет
      * @type {Array<string>}
      * @memberof CreateResourcePackageDto
      */
     contactVariableDefinitionNames?: Array<string>;
     /**
-     *
+     * Имена переменных диалога для включения в пакет
      * @type {Array<string>}
      * @memberof CreateResourcePackageDto
      */
     dialogVariableDefinitionNames?: Array<string>;
     /**
-     *
+     * Дополнительные ресурсы для включения в пакет
      * @type {Array<ResourcePackageSelectedResourceDto>}
      * @memberof CreateResourcePackageDto
      */

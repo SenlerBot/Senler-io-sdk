@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,43 +29,43 @@ import {
 } from './UpdateContactBirthdayDto';
 
 /**
- * EditContactDto.
+ * Поле EditContactDto.
  * @export
  * @interface EditContactDto
  */
 export interface EditContactDto {
     /**
-     *
+     * Проект контакта
      * @type {string}
      * @memberof EditContactDto
      */
     projectId: string;
     /**
-     * ID , 24 . channel_id, . .
+     * ID контакта в проекте, 24 шестнадцатеричных символа. Канал указывается отдельно в channel_id, если метод поддерживает выбор канала. Изменения относятся ко всей карточке контакта.
      * @type {string}
      * @memberof EditContactDto
      */
     contactId: string;
     /**
-     *
+     * Не отвечать автоматически на сообщения оператора во всех каналах
      * @type {boolean}
      * @memberof EditContactDto
      */
     isProjectOperator?: boolean;
     /**
-     *
+     * Чёрный список контакта во всех каналах проекта
      * @type {UpdateBlacklistDto}
      * @memberof EditContactDto
      */
     blacklist?: UpdateBlacklistDto;
     /**
-     *
+     * Ручной ввод либо использование даты из профиля
      * @type {UpdateContactBirthdayDto}
      * @memberof EditContactDto
      */
     birthday?: UpdateContactBirthdayDto;
     /**
-     *
+     * Общая заметка о контакте
      * @type {string}
      * @memberof EditContactDto
      */

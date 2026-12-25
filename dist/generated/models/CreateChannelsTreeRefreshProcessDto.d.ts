@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,85 +10,85 @@
  * Do not edit the class manually.
  */
 /**
- * CreateChannelsTreeRefreshProcessDto.
+ * Поле CreateChannelsTreeRefreshProcessDto.
  * @export
  * @interface CreateChannelsTreeRefreshProcessDto
  */
 export interface CreateChannelsTreeRefreshProcessDto {
     /**
-     * spaces . space; ancestors .
+     * Текстовый поиск по дереву spaces с подсветкой совпадений. Фильтр применяется к напрямую совпавшим space; ancestors совпавших веток также остаются в дереве для навигации.
      * @type {string}
      * @memberof CreateChannelsTreeRefreshProcessDto
      */
     q?: string;
     /**
-     * UUID , . space; ancestors .
+     * Фильтр по UUID каналов, которые должны остаться в дереве. Фильтр применяется к напрямую совпавшим space; ancestors совпавших веток также остаются в дереве для навигации.
      * @type {Array<string>}
      * @memberof CreateChannelsTreeRefreshProcessDto
      */
     channelIds?: Array<string>;
     /**
-     * space. space; ancestors .
+     * Фильтр по типам space. Фильтр применяется к напрямую совпавшим space; ancestors совпавших веток также остаются в дереве для навигации.
      * @type {Array<string>}
      * @memberof CreateChannelsTreeRefreshProcessDto
      */
     kind?: Array<CreateChannelsTreeRefreshProcessDtoKindEnum>;
     /**
-     * space. space; ancestors .
+     * Фильтр по активности space. Фильтр применяется к напрямую совпавшим space; ancestors совпавших веток также остаются в дереве для навигации.
      * @type {boolean}
      * @memberof CreateChannelsTreeRefreshProcessDto
      */
     isActive?: boolean;
     /**
-     * spaces. space; ancestors .
+     * Фильтр по наличию дочерних spaces. Фильтр применяется к напрямую совпавшим space; ancestors совпавших веток также остаются в дереве для навигации.
      * @type {boolean}
      * @memberof CreateChannelsTreeRefreshProcessDto
      */
     hasChildren?: boolean;
     /**
-     * space. space; ancestors .
+     * Фильтр по источнику обнаружения space. Фильтр применяется к напрямую совпавшим space; ancestors совпавших веток также остаются в дереве для навигации.
      * @type {Array<string>}
      * @memberof CreateChannelsTreeRefreshProcessDto
      */
     discoveredFrom?: Array<CreateChannelsTreeRefreshProcessDtoDiscoveredFromEnum>;
     /**
-     * : last_message_at >= . space; ancestors .
+     * Фильтр: last_message_at >= значение. Фильтр применяется к напрямую совпавшим space; ancestors совпавших веток также остаются в дереве для навигации.
      * @type {Date}
      * @memberof CreateChannelsTreeRefreshProcessDto
      */
     lastMessageAtFrom?: Date;
     /**
-     * : last_message_at <= . space; ancestors .
+     * Фильтр: last_message_at <= значение. Фильтр применяется к напрямую совпавшим space; ancestors совпавших веток также остаются в дереве для навигации.
      * @type {Date}
      * @memberof CreateChannelsTreeRefreshProcessDto
      */
     lastMessageAtTo?: Date;
     /**
-     * : last_observed_at >= . space; ancestors .
+     * Фильтр: last_observed_at >= значение. Фильтр применяется к напрямую совпавшим space; ancestors совпавших веток также остаются в дереве для навигации.
      * @type {Date}
      * @memberof CreateChannelsTreeRefreshProcessDto
      */
     lastObservedAtFrom?: Date;
     /**
-     * : last_observed_at <= . space; ancestors .
+     * Фильтр: last_observed_at <= значение. Фильтр применяется к напрямую совпавшим space; ancestors совпавших веток также остаются в дереве для навигации.
      * @type {Date}
      * @memberof CreateChannelsTreeRefreshProcessDto
      */
     lastObservedAtTo?: Date;
     /**
-     * UUID
+     * UUID проекта
      * @type {string}
      * @memberof CreateChannelsTreeRefreshProcessDto
      */
     projectId: string;
     /**
-     * Cursor base64 JSON `{ created_at, id }`
+     * Cursor для следующей страницы корневых узлов в формате base64 JSON `{ created_at, id }`
      * @type {string}
      * @memberof CreateChannelsTreeRefreshProcessDto
      */
     cursor?: string;
     /**
-     * (default 20, max 100)
+     * Размер страницы (default 20, max 100)
      * @type {number}
      * @memberof CreateChannelsTreeRefreshProcessDto
      */

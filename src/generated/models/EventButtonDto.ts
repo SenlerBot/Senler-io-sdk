@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,25 +22,25 @@ import {
 } from './EventButtonDtoAction';
 
 /**
- * EventButtonDto.
+ * Поле EventButtonDto.
  * @export
  * @interface EventButtonDto
  */
 export interface EventButtonDto {
     /**
-     *
+     * Текст кнопки
      * @type {string}
      * @memberof EventButtonDto
      */
     text: string;
     /**
-     * .
+     * Непрозрачный идентификатор экземпляра интерактивной кнопки.
      * @type {string}
      * @memberof EventButtonDto
      */
     buttonInstanceId?: string;
     /**
-     * .
+     * Можно ли повторно нажимать кнопку с действием.
      * @type {boolean}
      * @memberof EventButtonDto
      */
@@ -52,13 +52,13 @@ export interface EventButtonDto {
      */
     action: EventButtonDtoAction;
     /**
-     * .
+     * Смысловой вид кнопки.
      * @type {string}
      * @memberof EventButtonDto
      */
     appearance?: EventButtonDtoAppearanceEnum;
     /**
-     * ( )
+     * Номер ряда (для раскладки кнопок)
      * @type {number}
      * @memberof EventButtonDto
      */

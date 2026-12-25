@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -13,37 +13,37 @@ import type { EventAttributionDto } from './EventAttributionDto';
 import type { EventSourceWidgetContactDataDto } from './EventSourceWidgetContactDataDto';
 import type { AnalyticsSnapshotDto } from './AnalyticsSnapshotDto';
 /**
- * EventSourceWidgetContactContextDto.
+ * Поле EventSourceWidgetContactContextDto.
  * @export
  * @interface EventSourceWidgetContactContextDto
  */
 export interface EventSourceWidgetContactContextDto {
     /**
-     * . AI.
+     * Снимок аналитики текущего визита. Не передаётся в инструкцию AI.
      * @type {Array<AnalyticsSnapshotDto>}
      * @memberof EventSourceWidgetContactContextDto
      */
     analytics?: Array<AnalyticsSnapshotDto>;
     /**
-     *
+     * Направление события
      * @type {string}
      * @memberof EventSourceWidgetContactContextDto
      */
     direction: EventSourceWidgetContactContextDtoDirectionEnum;
     /**
-     * UTM-
+     * UTM-метки источника
      * @type {EventAttributionDto}
      * @memberof EventSourceWidgetContactContextDto
      */
     attribution?: EventAttributionDto;
     /**
-     *
+     * Тип источника события
      * @type {string}
      * @memberof EventSourceWidgetContactContextDto
      */
     kind: EventSourceWidgetContactContextDtoKindEnum;
     /**
-     *
+     * Данные источника виджета
      * @type {EventSourceWidgetContactDataDto}
      * @memberof EventSourceWidgetContactContextDto
      */

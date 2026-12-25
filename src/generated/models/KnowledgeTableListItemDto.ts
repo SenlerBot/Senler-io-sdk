@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,85 +14,85 @@
 
 import { mapValues } from '../runtime';
 /**
- * KnowledgeTableListItemDto.
+ * Поле KnowledgeTableListItemDto.
  * @export
  * @interface KnowledgeTableListItemDto
  */
 export interface KnowledgeTableListItemDto {
     /**
-     * UUID
+     * UUID таблицы
      * @type {string}
      * @memberof KnowledgeTableListItemDto
      */
     id: string;
     /**
-     * UUID
+     * UUID проекта для ресурсов проекта
      * @type {string}
      * @memberof KnowledgeTableListItemDto
      */
     projectId?: string | null;
     /**
-     *
+     * Тип владельца ресурса базы данных
      * @type {string}
      * @memberof KnowledgeTableListItemDto
      */
     ownerType: KnowledgeTableListItemDtoOwnerTypeEnum;
     /**
-     * UUID
+     * UUID владельца ресурса базы данных
      * @type {string}
      * @memberof KnowledgeTableListItemDto
      */
     ownerId: string;
     /**
-     * ID -
+     * ID приложения-владельца документации
      * @type {string}
      * @memberof KnowledgeTableListItemDto
      */
     appId: string | null;
     /**
-     *
+     * Язык документации приложения
      * @type {string}
      * @memberof KnowledgeTableListItemDto
      */
     documentationLocale: string | null;
     /**
-     * UUID
+     * UUID папки
      * @type {string}
      * @memberof KnowledgeTableListItemDto
      */
     folderId: string | null;
     /**
-     *
+     * Название таблицы
      * @type {string}
      * @memberof KnowledgeTableListItemDto
      */
     name: string;
     /**
-     * workbook_snapshot; , .
+     * Монотонная версия workbook_snapshot; используйте её, чтобы дождаться асинхронного обновления после записи.
      * @type {number}
      * @memberof KnowledgeTableListItemDto
      */
     version: number;
     /**
-     * , workbook_snapshot. .
+     * Последняя ревизия таблицы, уже применённая к workbook_snapshot. После записи значение может обновиться не мгновенно.
      * @type {number}
      * @memberof KnowledgeTableListItemDto
      */
     sheetRevision: number | null;
     /**
-     *
+     * Активна ли таблица
      * @type {boolean}
      * @memberof KnowledgeTableListItemDto
      */
     isActive: boolean;
     /**
-     *
+     * Дата и время создания
      * @type {Date}
      * @memberof KnowledgeTableListItemDto
      */
     createdAt: Date;
     /**
-     *
+     * Дата и время последнего обновления
      * @type {Date}
      * @memberof KnowledgeTableListItemDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,61 +10,61 @@
  * Do not edit the class manually.
  */
 /**
- * AppProjectWebhookAnalyticsItemDto.
+ * Поле AppProjectWebhookAnalyticsItemDto.
  * @export
  * @interface AppProjectWebhookAnalyticsItemDto
  */
 export interface AppProjectWebhookAnalyticsItemDto {
     /**
-     * ,
+     * Количество операций, принятых к доставке
      * @type {number}
      * @memberof AppProjectWebhookAnalyticsItemDto
      */
     accepted: number;
     /**
-     *
+     * Количество успешно завершённых операций
      * @type {number}
      * @memberof AppProjectWebhookAnalyticsItemDto
      */
     successful: number;
     /**
-     *
+     * Количество завершённых операций с ошибкой
      * @type {number}
      * @memberof AppProjectWebhookAnalyticsItemDto
      */
     failed: number;
     /**
-     *
+     * Количество ошибок по причине платформы доставки
      * @type {number}
      * @memberof AppProjectWebhookAnalyticsItemDto
      */
     platformFailed: number;
     /**
-     *
+     * Количество ошибок на стороне адреса назначения
      * @type {number}
      * @memberof AppProjectWebhookAnalyticsItemDto
      */
     destinationFailed: number;
     /**
-     *
+     * Количество принятых операций без финального результата
      * @type {number}
      * @memberof AppProjectWebhookAnalyticsItemDto
      */
     processing: number;
     /**
-     * ,
+     * Количество операций, отменённых до финального результата
      * @type {number}
      * @memberof AppProjectWebhookAnalyticsItemDto
      */
     cancelled: number;
     /**
-     * HTTP-
+     * Количество HTTP-попыток доставки
      * @type {number}
      * @memberof AppProjectWebhookAnalyticsItemDto
      */
     attempts: number;
     /**
-     * ID
+     * ID проекта
      * @type {string}
      * @memberof AppProjectWebhookAnalyticsItemDto
      */

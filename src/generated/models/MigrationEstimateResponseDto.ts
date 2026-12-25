@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,19 +22,19 @@ import {
 } from './MigrationHistoryOptionEstimate';
 
 /**
- * MigrationEstimateResponseDto.
+ * Поле MigrationEstimateResponseDto.
  * @export
  * @interface MigrationEstimateResponseDto
  */
 export interface MigrationEstimateResponseDto {
     /**
-     * . ID . . , , .
+     * Количество контактов выбранного канала независимо от глубины истории. При совпадении платформы и внешнего ID канал добавляется к существующей карточке целевого проекта. Чёрный список исходного контакта распространяется на все каналы этой карточки. Сегменты, заметка, согласия и этапы воронок не переносятся.
      * @type {number}
      * @memberof MigrationEstimateResponseDto
      */
     contactsCount: number;
     /**
-     * .
+     * Оценки по доступным вариантам переноса истории.
      * @type {Array<MigrationHistoryOptionEstimate>}
      * @memberof MigrationEstimateResponseDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -134,7 +134,7 @@ import {
 
 /**
  * @type DialogDtoReplyTarget
- *
+ * Нормализованный маршрут ответа для диалога
  * @export
  */
 export type DialogDtoReplyTarget = { kind: 'avito_chat' } & DialogAvitoChatReplyTargetDto | { kind: 'discord_channel' } & DialogDiscordChannelReplyTargetDto | { kind: 'discord_dm' } & DialogDiscordDmReplyTargetDto | { kind: 'discord_thread' } & DialogDiscordThreadReplyTargetDto | { kind: 'email_thread' } & DialogEmailReplyTargetDto | { kind: 'facebook_dm' } & DialogFacebookDmReplyTargetDto | { kind: 'inst_dm' } & DialogInstDmReplyTargetDto | { kind: 'max_channel' } & DialogMaxChannelReplyTargetDto | { kind: 'max_chat' } & DialogMaxChatReplyTargetDto | { kind: 'max_dialog' } & DialogMaxDialogReplyTargetDto | { kind: 'streamvi_broadcast' } & DialogStreamviReplyTargetDto | { kind: 'telegram_chat' } & DialogTelegramChatReplyTargetDto | { kind: 'telegram_topic' } & DialogTelegramTopicReplyTargetDto | { kind: 'vk_peer' } & DialogVkPeerReplyTargetDto | { kind: 'vk_wall_post_comments' } & DialogVkWallPostCommentsReplyTargetDto | { kind: 'whatsapp_chat' } & DialogWhatsAppChatReplyTargetDto | { kind: 'widget_contact' } & DialogWidgetReplyTargetDto;

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -13,28 +13,28 @@
  */
 
 import { mapValues } from '../runtime';
-import type { LandingBlockVariantDtoBlock } from './LandingBlockVariantDtoBlock';
+import type { LandingVariantAcknowledgementDtoBlock } from './LandingVariantAcknowledgementDtoBlock';
 import {
-    LandingBlockVariantDtoBlockFromJSON,
-    LandingBlockVariantDtoBlockFromJSONTyped,
-    LandingBlockVariantDtoBlockToJSON,
-    LandingBlockVariantDtoBlockToJSONTyped,
-} from './LandingBlockVariantDtoBlock';
+    LandingVariantAcknowledgementDtoBlockFromJSON,
+    LandingVariantAcknowledgementDtoBlockFromJSONTyped,
+    LandingVariantAcknowledgementDtoBlockToJSON,
+    LandingVariantAcknowledgementDtoBlockToJSONTyped,
+} from './LandingVariantAcknowledgementDtoBlock';
 
 /**
- * LandingBlockOrderMutationResponseDto.
+ * Поле LandingBlockOrderMutationResponseDto.
  * @export
  * @interface LandingBlockOrderMutationResponseDto
  */
 export interface LandingBlockOrderMutationResponseDto {
     /**
      *
-     * @type {LandingBlockVariantDtoBlock}
+     * @type {LandingVariantAcknowledgementDtoBlock}
      * @memberof LandingBlockOrderMutationResponseDto
      */
-    block: LandingBlockVariantDtoBlock;
+    block: LandingVariantAcknowledgementDtoBlock;
     /**
-     *
+     * Новая ревизия порядка блоков
      * @type {number}
      * @memberof LandingBlockOrderMutationResponseDto
      */
@@ -60,7 +60,7 @@ export function LandingBlockOrderMutationResponseDtoFromJSONTyped(json: any, ign
     }
     return {
 
-        'block': LandingBlockVariantDtoBlockFromJSON(json['block']),
+        'block': LandingVariantAcknowledgementDtoBlockFromJSON(json['block']),
         'orderRevision': json['order_revision'],
     };
 }
@@ -76,7 +76,7 @@ export function LandingBlockOrderMutationResponseDtoToJSONTyped(value?: LandingB
 
     return {
 
-        'block': LandingBlockVariantDtoBlockToJSON(value['block']),
+        'block': LandingVariantAcknowledgementDtoBlockToJSON(value['block']),
         'order_revision': value['orderRevision'],
     };
 }

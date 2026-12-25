@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,49 +10,49 @@
  * Do not edit the class manually.
  */
 /**
- * ResourcePackagePlanItemDto.
+ * Поле ResourcePackagePlanItemDto.
  * @export
  * @interface ResourcePackagePlanItemDto
  */
 export interface ResourcePackagePlanItemDto {
     /**
-     * ID
+     * Локальный ID ресурса внутри пакета
      * @type {string}
      * @memberof ResourcePackagePlanItemDto
      */
     localId: string;
     /**
-     *
+     * Тип ресурса
      * @type {string}
      * @memberof ResourcePackagePlanItemDto
      */
     resourceType: ResourcePackagePlanItemDtoResourceTypeEnum;
     /**
-     *
+     * Отображаемое название
      * @type {string}
      * @memberof ResourcePackagePlanItemDto
      */
     name: string;
     /**
-     *
+     * Запланированное действие
      * @type {string}
      * @memberof ResourcePackagePlanItemDto
      */
     action: ResourcePackagePlanItemDtoActionEnum;
     /**
-     * ID . .
+     * ID созданного или найденного ресурса в проекте назначения. Для переменных используется имя.
      * @type {string}
      * @memberof ResourcePackagePlanItemDto
      */
     targetId?: string | null;
     /**
-     * ,
+     * Планируемое название ресурса в проекте назначения, если известно
      * @type {string}
      * @memberof ResourcePackagePlanItemDto
      */
     targetName?: string | null;
     /**
-     *
+     * Детали действия
      * @type {string}
      * @memberof ResourcePackagePlanItemDto
      */

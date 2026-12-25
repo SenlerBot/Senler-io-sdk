@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,19 +22,19 @@ import {
 } from './DealContactDto';
 
 /**
- * DealContactsPageDto.
+ * Поле DealContactsPageDto.
  * @export
  * @interface DealContactsPageDto
  */
 export interface DealContactsPageDto {
     /**
-     *
+     * Записи текущей страницы
      * @type {Array<DealContactDto>}
      * @memberof DealContactsPageDto
      */
     items: Array<DealContactDto>;
     /**
-     *
+     * Курсор продолжения выборки
      * @type {string}
      * @memberof DealContactsPageDto
      */

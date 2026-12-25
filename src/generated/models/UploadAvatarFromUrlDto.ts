@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,37 +14,37 @@
 
 import { mapValues } from '../runtime';
 /**
- * UploadAvatarFromUrlDto.
+ * Поле UploadAvatarFromUrlDto.
  * @export
  * @interface UploadAvatarFromUrlDto
  */
 export interface UploadAvatarFromUrlDto {
     /**
-     * HTTP(S) URL , storage_url . url attachment_id. PUT .
+     * Публичный HTTP(S) URL файла поддерживаемого методом формата, включая storage_url из генерации. Укажите ровно одно из url или attachment_id. Сервер сам скачивает и подтверждает файл без PUT и браузера.
      * @type {string}
      * @memberof UploadAvatarFromUrlDto
      */
     url?: string;
     /**
-     * ID - URL. fileId : url. . : . .
+     * ID готового медиа-вложения из сообщения или генерации вместо URL. Это не fileId из подтверждения загрузки: для повторного импорта такой загрузки используйте её url. Требуется право чтения исходного диалога. Исключение: собственное вложение пользователя в текущем разговоре с помощником кабинета при подтверждённой сервером личности. Права на целевой ресурс обязательны в обоих случаях.
      * @type {string}
      * @memberof UploadAvatarFromUrlDto
      */
     attachmentId?: string;
     /**
-     * . .
+     * Имя импортированного файла. Формат и размер проверяются по содержимому файла.
      * @type {string}
      * @memberof UploadAvatarFromUrlDto
      */
     fileName?: string;
     /**
-     * . 24 . . : API 409 24 ; .
+     * Ключ повтора операции в пределах пользователя и целевого ресурса. Успешный результат хранится 24 часа. Повтор с другими параметрами отклоняется. При сбое после начала применения результат может быть неизвестен: API возвращает 409 и блокирует повторное применение на 24 часа; сначала проверьте целевой ресурс.
      * @type {string}
      * @memberof UploadAvatarFromUrlDto
      */
     idempotencyKey?: string;
     /**
-     * URL . : imageUrl, url attachment_id.
+     * Совместимый прежний параметр URL изображения. Укажите ровно один источник: imageUrl, url или attachment_id.
      * @type {string}
      * @memberof UploadAvatarFromUrlDto
      */

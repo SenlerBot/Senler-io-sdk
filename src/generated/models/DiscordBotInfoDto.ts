@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,43 +14,43 @@
 
 import { mapValues } from '../runtime';
 /**
- * DiscordBotInfoDto.
+ * Поле DiscordBotInfoDto.
  * @export
  * @interface DiscordBotInfoDto
  */
 export interface DiscordBotInfoDto {
     /**
-     * Discord application_id
+     * Discord application_id привязанного бота
      * @type {string}
      * @memberof DiscordBotInfoDto
      */
     applicationId: string;
     /**
-     * ID Discord-
+     * ID пользователя Discord-бота
      * @type {string}
      * @memberof DiscordBotInfoDto
      */
     botUserId: string;
     /**
-     * Username Discord
+     * Username Discord бота
      * @type {string}
      * @memberof DiscordBotInfoDto
      */
     username: string;
     /**
-     * Discord-.
+     * Отображаемое имя Discord-бота.
      * @type {string}
      * @memberof DiscordBotInfoDto
      */
     botName: string;
     /**
-     * Discord global_name,
+     * Оригинальный Discord global_name, если есть
      * @type {string}
      * @memberof DiscordBotInfoDto
      */
     globalName?: string;
     /**
-     * S3 URL Discord
+     * S3 URL аватара Discord бота
      * @type {string}
      * @memberof DiscordBotInfoDto
      */

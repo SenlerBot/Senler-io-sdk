@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * DialogOperatorAssignmentUserInfoDto.
+ * Поле DialogOperatorAssignmentUserInfoDto.
  * @export
  * @interface DialogOperatorAssignmentUserInfoDto
  */
 export interface DialogOperatorAssignmentUserInfoDto {
     /**
-     *
+     * Имя
      * @type {string}
      * @memberof DialogOperatorAssignmentUserInfoDto
      */
     firstName?: string;
     /**
-     *
+     * Фамилия
      * @type {string}
      * @memberof DialogOperatorAssignmentUserInfoDto
      */
     lastName?: string;
     /**
-     *
+     * Аватар
      * @type {string}
      * @memberof DialogOperatorAssignmentUserInfoDto
      */

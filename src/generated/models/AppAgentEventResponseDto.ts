@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -36,55 +36,55 @@ import {
 } from './AppAgentEventLocalizedNameDto';
 
 /**
- * AppAgentEventResponseDto.
+ * Поле AppAgentEventResponseDto.
  * @export
  * @interface AppAgentEventResponseDto
  */
 export interface AppAgentEventResponseDto {
     /**
-     *
+     * Системное имя события
      * @type {string}
      * @memberof AppAgentEventResponseDto
      */
     name: string;
     /**
-     *
+     * Название события для пользователя
      * @type {AppAgentEventLocalizedNameDto}
      * @memberof AppAgentEventResponseDto
      */
     displayName: AppAgentEventLocalizedNameDto;
     /**
-     *
+     * Краткое описание события для пользователя
      * @type {AppAgentEventLocalizedDescriptionDto}
      * @memberof AppAgentEventResponseDto
      */
     displayDescription: AppAgentEventLocalizedDescriptionDto;
     /**
-     * . null .
+     * Отдельное описание факта для агента. null означает использование краткого описания.
      * @type {string}
      * @memberof AppAgentEventResponseDto
      */
     agentDescriptionOverride: string | null;
     /**
-     * .
+     * Показывать событие агентам как доступную внешнюю реакцию.
      * @type {boolean}
      * @memberof AppAgentEventResponseDto
      */
     agentReactionEnabled?: boolean;
     /**
-     * .
+     * Показывать событие как начальный шаг контекстной автоматизации.
      * @type {boolean}
      * @memberof AppAgentEventResponseDto
      */
     automationStartEnabled?: boolean;
     /**
-     * data
+     * Поля объекта data
      * @type {Array<AppAgentEventFieldDefinitionDto>}
      * @memberof AppAgentEventResponseDto
      */
     fields: Array<AppAgentEventFieldDefinitionDto>;
     /**
-     * ID
+     * Стабильный ID определения события
      * @type {string}
      * @memberof AppAgentEventResponseDto
      */

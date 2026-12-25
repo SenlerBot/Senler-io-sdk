@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,31 +10,31 @@
  * Do not edit the class manually.
  */
 /**
- * AgentMetricsConfigurationDto.
+ * Поле AgentMetricsConfigurationDto.
  * @export
  * @interface AgentMetricsConfigurationDto
  */
 export interface AgentMetricsConfigurationDto {
     /**
-     *
+     * Использовать стандартные метрики событий
      * @type {boolean}
      * @memberof AgentMetricsConfigurationDto
      */
     useDefaultEventMetrics: boolean;
     /**
-     *
+     * Использовать стандартные метрики обсуждений
      * @type {boolean}
      * @memberof AgentMetricsConfigurationDto
      */
     useDefaultDiscussionMetrics: boolean;
     /**
-     * ID ,
+     * ID метрик, выбранных вручную в разделах с самостоятельной настройкой
      * @type {Array<string>}
      * @memberof AgentMetricsConfigurationDto
      */
     manuallySelectedMetricIds: Array<string>;
     /**
-     * read-only
+     * Итоговый read-only набор активных метрик с учётом стандартных профилей и ручного выбора
      * @type {Array<string>}
      * @memberof AgentMetricsConfigurationDto
      */

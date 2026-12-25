@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,37 +10,37 @@
  * Do not edit the class manually.
  */
 /**
- * ImportResourcePackageCommandDto.
+ * Поле ImportResourcePackageCommandDto.
  * @export
  * @interface ImportResourcePackageCommandDto
  */
 export interface ImportResourcePackageCommandDto {
     /**
-     * UUID
+     * UUID проекта для импорта
      * @type {string}
      * @memberof ImportResourcePackageCommandDto
      */
     targetProjectId: string;
     /**
-     *
+     * Новое название основного ресурса при импорте
      * @type {string}
      * @memberof ImportResourcePackageCommandDto
      */
     name?: string;
     /**
-     *
+     * После проверки включить скопированных агентов и автоматизации и опубликовать лендинги
      * @type {boolean}
      * @memberof ImportResourcePackageCommandDto
      */
     activate?: boolean;
     /**
-     * . .
+     * Каналы проекта назначения для подключений скопированных ресурсов. Пустой список не расширяет доступ на все каналы.
      * @type {Array<string>}
      * @memberof ImportResourcePackageCommandDto
      */
     channelIds?: Array<string>;
     /**
-     * UUID . ; .
+     * UUID попытки установки. Сохраните его при потере ответа; повтор возвращает тот же процесс.
      * @type {string}
      * @memberof ImportResourcePackageCommandDto
      */

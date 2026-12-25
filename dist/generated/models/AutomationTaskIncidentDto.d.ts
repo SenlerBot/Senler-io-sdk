@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,37 +10,37 @@
  * Do not edit the class manually.
  */
 /**
- * AutomationTaskIncidentDto.
+ * Поле AutomationTaskIncidentDto.
  * @export
  * @interface AutomationTaskIncidentDto
  */
 export interface AutomationTaskIncidentDto {
     /**
-     * id.
+     * Поле id.
      * @type {string}
      * @memberof AutomationTaskIncidentDto
      */
     id: string;
     /**
-     * , .
+     * Состояние разбора ошибки, независимо от результата выполнения шага.
      * @type {string}
      * @memberof AutomationTaskIncidentDto
      */
     status: AutomationTaskIncidentDtoStatusEnum;
     /**
-     * ; .
+     * Задача ручного повтора; повторный запрос не создаёт ещё одну попытку.
      * @type {string}
      * @memberof AutomationTaskIncidentDto
      */
     retryTaskId: string | null;
     /**
-     * resolved at.
+     * Поле resolved at.
      * @type {Date}
      * @memberof AutomationTaskIncidentDto
      */
     resolvedAt: Date | null;
     /**
-     * . null .
+     * Автор ручного закрытия. null — автоматическое закрытие.
      * @type {string}
      * @memberof AutomationTaskIncidentDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,49 +14,49 @@
 
 import { mapValues } from '../runtime';
 /**
- * EventPlatformActionDto.
+ * Поле EventPlatformActionDto.
  * @export
  * @interface EventPlatformActionDto
  */
 export interface EventPlatformActionDto {
     /**
-     * platform action
+     * Состояние platform action
      * @type {string}
      * @memberof EventPlatformActionDto
      */
     state: EventPlatformActionDtoStateEnum;
     /**
-     *
+     * Требуется ли действие на платформе
      * @type {boolean}
      * @memberof EventPlatformActionDto
      */
     required: boolean;
     /**
-     * platform action
+     * Техническая ошибка platform action
      * @type {string}
      * @memberof EventPlatformActionDto
      */
     error?: string;
     /**
-     *
+     * Причина статуса
      * @type {string}
      * @memberof EventPlatformActionDto
      */
     reason?: EventPlatformActionDtoReasonEnum;
     /**
-     * platform action
+     * Тип канала для platform action
      * @type {string}
      * @memberof EventPlatformActionDto
      */
     channelType?: EventPlatformActionDtoChannelTypeEnum;
     /**
-     * action
+     * Когда action был запрошен
      * @type {Date}
      * @memberof EventPlatformActionDto
      */
     requestedAt?: Date;
     /**
-     * action
+     * Когда action был обновлён
      * @type {Date}
      * @memberof EventPlatformActionDto
      */

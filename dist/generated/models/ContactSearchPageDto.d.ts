@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,37 +11,37 @@
  */
 import type { ContactResponseDto } from './ContactResponseDto';
 /**
- * ContactSearchPageDto.
+ * Поле ContactSearchPageDto.
  * @export
  * @interface ContactSearchPageDto
  */
 export interface ContactSearchPageDto {
     /**
-     * include_total: true; null
+     * Точное количество совпадений при include_total: true; иначе null
      * @type {number}
      * @memberof ContactSearchPageDto
      */
     total: number | null;
     /**
-     *
+     * Лимит на странице
      * @type {number}
      * @memberof ContactSearchPageDto
      */
     limit: number;
     /**
-     *
+     * Есть следующая страница при текущих фильтрах
      * @type {boolean}
      * @memberof ContactSearchPageDto
      */
     hasMore: boolean;
     /**
-     * cursor ; null,
+     * Передайте как cursor для следующей страницы; null, если продолжения нет
      * @type {string}
      * @memberof ContactSearchPageDto
      */
     nextCursor: string | null;
     /**
-     * contact_id channel_id .
+     * Для отправки контакту через выбранный канал передайте contact_id и channel_id отдельными полями.
      * @type {Array<ContactResponseDto>}
      * @memberof ContactSearchPageDto
      */

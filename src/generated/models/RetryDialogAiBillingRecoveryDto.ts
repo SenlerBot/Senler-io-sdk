@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,19 +22,19 @@ import {
 } from './DialogAiBillingRecoveryRetryMode';
 
 /**
- * RetryDialogAiBillingRecoveryDto.
+ * Поле RetryDialogAiBillingRecoveryDto.
  * @export
  * @interface RetryDialogAiBillingRecoveryDto
  */
 export interface RetryDialogAiBillingRecoveryDto {
     /**
-     * mode.
+     * Поле mode.
      * @type {DialogAiBillingRecoveryRetryMode}
      * @memberof RetryDialogAiBillingRecoveryDto
      */
     mode: DialogAiBillingRecoveryRetryMode;
     /**
-     * . false
+     * Включить ожидающие задачи аналитики в этот запуск. false оставляет их в очереди
      * @type {boolean}
      * @memberof RetryDialogAiBillingRecoveryDto
      */

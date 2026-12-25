@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,61 +14,61 @@
 
 import { mapValues } from '../runtime';
 /**
- * CreditTransactionAgentStatDto.
+ * Поле CreditTransactionAgentStatDto.
  * @export
  * @interface CreditTransactionAgentStatDto
  */
 export interface CreditTransactionAgentStatDto {
     /**
-     * ID
+     * ID агента
      * @type {string}
      * @memberof CreditTransactionAgentStatDto
      */
     agentId: string;
     /**
-     *
+     * Название агента
      * @type {string}
      * @memberof CreditTransactionAgentStatDto
      */
     agentName: string;
     /**
-     *
+     * Тип агента
      * @type {string}
      * @memberof CreditTransactionAgentStatDto
      */
     agentType: string;
     /**
-     *
+     * Количество событий использования
      * @type {number}
      * @memberof CreditTransactionAgentStatDto
      */
     usageEventsCount: number;
     /**
-     * , ; 1 = 10000 ; : 12.5 = 125000
+     * Кредиты, целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof CreditTransactionAgentStatDto
      */
     credits: number;
     /**
-     *
+     * Всего токенов
      * @type {number}
      * @memberof CreditTransactionAgentStatDto
      */
     totalTokens: number;
     /**
-     * ; null,
+     * Токены запроса; null, если детализация недоступна
      * @type {number}
      * @memberof CreditTransactionAgentStatDto
      */
     promptTokens: number | null;
     /**
-     * ; null,
+     * Токены ответа; null, если детализация недоступна
      * @type {number}
      * @memberof CreditTransactionAgentStatDto
      */
     completionTokens: number | null;
     /**
-     * ; null,
+     * Кэшированные токены; null, если детализация недоступна
      * @type {number}
      * @memberof CreditTransactionAgentStatDto
      */

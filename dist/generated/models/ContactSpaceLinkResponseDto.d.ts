@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,31 +10,31 @@
  * Do not edit the class manually.
  */
 /**
- * ContactSpaceLinkResponseDto.
+ * Поле ContactSpaceLinkResponseDto.
  * @export
  * @interface ContactSpaceLinkResponseDto
  */
 export interface ContactSpaceLinkResponseDto {
     /**
-     * ID
+     * ID пространства
      * @type {string}
      * @memberof ContactSpaceLinkResponseDto
      */
     spaceId: string;
     /**
-     * membership space: true = , false = , null =
+     * Текущее membership в space: true = состоит, false = вышел, null = просто замечен
      * @type {boolean}
      * @memberof ContactSpaceLinkResponseDto
      */
     isMember: boolean | null;
     /**
-     * space
+     * Когда контакт впервые вошёл в space
      * @type {Date}
      * @memberof ContactSpaceLinkResponseDto
      */
     firstJoinedAt?: Date | null;
     /**
-     * space
+     * Когда контакт покинул space
      * @type {Date}
      * @memberof ContactSpaceLinkResponseDto
      */

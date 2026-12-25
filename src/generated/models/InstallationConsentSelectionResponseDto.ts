@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,31 +14,31 @@
 
 import { mapValues } from '../runtime';
 /**
- * InstallationConsentSelectionResponseDto.
+ * Поле InstallationConsentSelectionResponseDto.
  * @export
  * @interface InstallationConsentSelectionResponseDto
  */
 export interface InstallationConsentSelectionResponseDto {
     /**
-     * ID .
+     * ID документа согласия.
      * @type {string}
      * @memberof InstallationConsentSelectionResponseDto
      */
     documentId: string;
     /**
-     * , .
+     * Версия документа, которую сегмент должен использовать как неизменяемый снимок.
      * @type {number}
      * @memberof InstallationConsentSelectionResponseDto
      */
     version: number;
     /**
-     * .
+     * Сортировка согласия.
      * @type {number}
      * @memberof InstallationConsentSelectionResponseDto
      */
     sort?: number;
     /**
-     * .
+     * Сохранённое в сегменте название документа.
      * @type {string}
      * @memberof InstallationConsentSelectionResponseDto
      */

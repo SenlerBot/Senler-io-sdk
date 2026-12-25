@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,25 +11,25 @@
  */
 import type { AutomationAppStepBranchSnapshotDto } from './AutomationAppStepBranchSnapshotDto';
 /**
- * AutomationCodePreviewConfigDto.
+ * Поле AutomationCodePreviewConfigDto.
  * @export
  * @interface AutomationCodePreviewConfigDto
  */
 export interface AutomationCodePreviewConfigDto {
     /**
-     * : javascript, python.
+     * Допустимые значения: javascript, python.
      * @type {string}
      * @memberof AutomationCodePreviewConfigDto
      */
     codeLanguage: AutomationCodePreviewConfigDtoCodeLanguageEnum;
     /**
-     * code source.
+     * Поле code source.
      * @type {string}
      * @memberof AutomationCodePreviewConfigDto
      */
     codeSource: string;
     /**
-     * code branches.
+     * Список значений поля code branches.
      * @type {Array<AutomationAppStepBranchSnapshotDto>}
      * @memberof AutomationCodePreviewConfigDto
      */

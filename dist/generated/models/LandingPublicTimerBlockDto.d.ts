@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,13 +12,13 @@
 import type { LandingPublicCoverBlockDtoAction } from './LandingPublicCoverBlockDtoAction';
 import type { LandingTimerBlockPayloadDto } from './LandingTimerBlockPayloadDto';
 /**
- * LandingPublicTimerBlockDto.
+ * Поле LandingPublicTimerBlockDto.
  * @export
  * @interface LandingPublicTimerBlockDto
  */
 export interface LandingPublicTimerBlockDto {
     /**
-     * ID
+     * Стабильный ID блока
      * @type {string}
      * @memberof LandingPublicTimerBlockDto
      */
@@ -30,13 +30,13 @@ export interface LandingPublicTimerBlockDto {
      */
     action: LandingPublicCoverBlockDtoAction | null;
     /**
-     * : timer.
+     * Допустимые значения: timer.
      * @type {string}
      * @memberof LandingPublicTimerBlockDto
      */
     type: LandingPublicTimerBlockDtoTypeEnum;
     /**
-     *
+     * Данные блока с таймером опубликованного лендинга
      * @type {LandingTimerBlockPayloadDto}
      * @memberof LandingPublicTimerBlockDto
      */

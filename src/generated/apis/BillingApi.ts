@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -319,8 +320,8 @@ export interface UpdateProjectsAutoPurchaseRequest {
 export class BillingApi extends runtime.BaseAPI {
 
     /**
-     * .
-     *
+     * Отменяет только ещё не начавшиеся оплаченные периоды и возвращает их стоимость.
+     * Отменить уже оплаченное будущее продление
      */
     async deleteProjectsSubscriptionPrepaidRenewalRaw(requestParameters: DeleteProjectsSubscriptionPrepaidRenewalRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PrepaidRenewalCancellationPreviewDto>> {
         if (requestParameters['projectId'] == null) {
@@ -338,24 +339,7 @@ export class BillingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_billing"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_billing"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_billing"]],["oauth2-user",["can_manage_billing"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/billing/projects/{projectId}/subscription/prepaid-renewal`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'DELETE',
@@ -367,8 +351,8 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Отменяет только ещё не начавшиеся оплаченные периоды и возвращает их стоимость.
+     * Отменить уже оплаченное будущее продление
      */
     async deleteProjectsSubscriptionPrepaidRenewal(requestParameters: DeleteProjectsSubscriptionPrepaidRenewalRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PrepaidRenewalCancellationPreviewDto> {
         const response = await this.deleteProjectsSubscriptionPrepaidRenewalRaw(requestParameters, initOverrides);
@@ -376,8 +360,8 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Текущий оплаченный период продолжит действовать, но новый период автоматически создан не будет.
+     * Отключить продление подписки
      */
     async deleteProjectsSubscriptionRenewalRaw(requestParameters: DeleteProjectsSubscriptionRenewalRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SuccessResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -395,24 +379,7 @@ export class BillingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_billing"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_billing"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_billing"]],["oauth2-user",["can_manage_billing"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/billing/projects/{projectId}/subscription/renewal`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'DELETE',
@@ -424,8 +391,8 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Текущий оплаченный период продолжит действовать, но новый период автоматически создан не будет.
+     * Отключить продление подписки
      */
     async deleteProjectsSubscriptionRenewal(requestParameters: DeleteProjectsSubscriptionRenewalRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuccessResponseDto> {
         const response = await this.deleteProjectsSubscriptionRenewalRaw(requestParameters, initOverrides);
@@ -433,8 +400,8 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Отменяет весь ещё не применённый состав тарифа и дополнений.
+     * Отменить запланированную конфигурацию подписки
      */
     async deleteProjectsSubscriptionScheduledConfigurationRaw(requestParameters: DeleteProjectsSubscriptionScheduledConfigurationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SuccessResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -452,24 +419,7 @@ export class BillingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_billing"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_billing"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_billing"]],["oauth2-user",["can_manage_billing"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/billing/projects/{projectId}/subscription/scheduled-configuration`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'DELETE',
@@ -481,8 +431,8 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Отменяет весь ещё не применённый состав тарифа и дополнений.
+     * Отменить запланированную конфигурацию подписки
      */
     async deleteProjectsSubscriptionScheduledConfiguration(requestParameters: DeleteProjectsSubscriptionScheduledConfigurationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuccessResponseDto> {
         const response = await this.deleteProjectsSubscriptionScheduledConfigurationRaw(requestParameters, initOverrides);
@@ -490,8 +440,8 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     * : .
-     *
+     * Возвращает детализацию транзакции: имена агентов и разбивку токенов.
+     * Детализация кредитной транзакции
      */
     async getCreditTransactionsDetailsRaw(requestParameters: GetCreditTransactionsDetailsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreditTransactionDetailsResponseDto>> {
         if (requestParameters['transactionId'] == null) {
@@ -513,24 +463,7 @@ export class BillingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/billing/credit-transactions/{transactionId}/details`.replace(`{${"transactionId"}}`, encodeURIComponent(String(requestParameters['transactionId']))),
             method: 'GET',
@@ -542,8 +475,8 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     * : .
-     *
+     * Возвращает детализацию транзакции: имена агентов и разбивку токенов.
+     * Детализация кредитной транзакции
      */
     async getCreditTransactionsDetails(requestParameters: GetCreditTransactionsDetailsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreditTransactionDetailsResponseDto> {
         const response = await this.getCreditTransactionsDetailsRaw(requestParameters, initOverrides);
@@ -551,8 +484,8 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     *
-     *
+     * Возвращает текущий баланс проекта с агрегированной статистикой
+     * Получить баланс проекта
      */
     async getProjectsBalanceRaw(requestParameters: GetProjectsBalanceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectBalanceInfoDto>> {
         if (requestParameters['projectId'] == null) {
@@ -570,24 +503,7 @@ export class BillingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/billing/projects/{projectId}/balance`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'GET',
@@ -599,8 +515,8 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     *
-     *
+     * Возвращает текущий баланс проекта с агрегированной статистикой
+     * Получить баланс проекта
      */
     async getProjectsBalance(requestParameters: GetProjectsBalanceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectBalanceInfoDto> {
         const response = await this.getProjectsBalanceRaw(requestParameters, initOverrides);
@@ -608,8 +524,8 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     * : (usage), (tariff_grant), (purchase/auto_purchase), (expiration), (adjustment).
-     *
+     * Возвращает историю операций с кредитами: списания (usage), начисления от тарифа (tariff_grant), покупки пакетов (purchase/auto_purchase), сгорания (expiration), корректировки (adjustment).
+     * Получить историю кредитных транзакций проекта
      */
     async getProjectsCreditTransactionsRaw(requestParameters: GetProjectsCreditTransactionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreditTransactionsResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -651,24 +567,7 @@ export class BillingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/billing/projects/{projectId}/credit-transactions`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'GET',
@@ -680,8 +579,8 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     * : (usage), (tariff_grant), (purchase/auto_purchase), (expiration), (adjustment).
-     *
+     * Возвращает историю операций с кредитами: списания (usage), начисления от тарифа (tariff_grant), покупки пакетов (purchase/auto_purchase), сгорания (expiration), корректировки (adjustment).
+     * Получить историю кредитных транзакций проекта
      */
     async getProjectsCreditTransactions(requestParameters: GetProjectsCreditTransactionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreditTransactionsResponseDto> {
         const response = await this.getProjectsCreditTransactionsRaw(requestParameters, initOverrides);
@@ -689,8 +588,8 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     * . ; .
-     *
+     * Возвращает точное число списанных кредитов и единую клиентскую оценку их стоимости по фактически оплаченному тарифу или пакетам. Используйте этот метод как источник истины для ответов пользователю о стоимости; оценка не является отдельным списанием денег.
+     * Получить расход кредитов и стоимость по тарифу за период
      */
     async getProjectsCreditUsageSummaryRaw(requestParameters: GetProjectsCreditUsageSummaryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreditUsageSummaryDto>> {
         if (requestParameters['projectId'] == null) {
@@ -730,24 +629,7 @@ export class BillingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/billing/projects/{projectId}/credit-usage-summary`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'GET',
@@ -759,8 +641,8 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     * . ; .
-     *
+     * Возвращает точное число списанных кредитов и единую клиентскую оценку их стоимости по фактически оплаченному тарифу или пакетам. Используйте этот метод как источник истины для ответов пользователю о стоимости; оценка не является отдельным списанием денег.
+     * Получить расход кредитов и стоимость по тарифу за период
      */
     async getProjectsCreditUsageSummary(requestParameters: GetProjectsCreditUsageSummaryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreditUsageSummaryDto> {
         const response = await this.getProjectsCreditUsageSummaryRaw(requestParameters, initOverrides);
@@ -768,8 +650,8 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     * , ( order_items). ID : ?order_id=...; : ?status=pending,processing
-     *
+     * Возвращает заказы, связанные с проектом (через order_items). Фильтр по ID заказа: ?order_id=...; фильтр по статусам через запятую: ?status=pending,processing
+     * Получить заказы проекта
      */
     async getProjectsOrdersRaw(requestParameters: GetProjectsOrdersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OrderListResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -803,24 +685,7 @@ export class BillingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/billing/projects/{projectId}/orders`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'GET',
@@ -832,8 +697,8 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     * , ( order_items). ID : ?order_id=...; : ?status=pending,processing
-     *
+     * Возвращает заказы, связанные с проектом (через order_items). Фильтр по ID заказа: ?order_id=...; фильтр по статусам через запятую: ?status=pending,processing
+     * Получить заказы проекта
      */
     async getProjectsOrders(requestParameters: GetProjectsOrdersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OrderListResponseDto> {
         const response = await this.getProjectsOrdersRaw(requestParameters, initOverrides);
@@ -841,8 +706,8 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     * intent/ Order; fallback realtime.
-     * durable-
+     * Возвращает состояние intent/транзакции вместе с терминальным статусом обычного Order; используется как fallback для realtime.
+     * Получить durable-статус криптоплатежа и обычного заказа
      */
     async getProjectsOrdersCryptoStatusRaw(requestParameters: GetProjectsOrdersCryptoStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CryptoPaymentStatusResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -867,24 +732,7 @@ export class BillingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/billing/projects/{projectId}/orders/{orderId}/crypto/status`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))).replace(`{${"orderId"}}`, encodeURIComponent(String(requestParameters['orderId']))),
             method: 'GET',
@@ -896,8 +744,8 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     * intent/ Order; fallback realtime.
-     * durable-
+     * Возвращает состояние intent/транзакции вместе с терминальным статусом обычного Order; используется как fallback для realtime.
+     * Получить durable-статус криптоплатежа и обычного заказа
      */
     async getProjectsOrdersCryptoStatus(requestParameters: GetProjectsOrdersCryptoStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CryptoPaymentStatusResponseDto> {
         const response = await this.getProjectsOrdersCryptoStatusRaw(requestParameters, initOverrides);
@@ -905,8 +753,8 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     * : , , , . pay_system ( ).
-     *
+     * Возвращает текущие платёжные настройки: страна, платёжная система, контакт, адрес. Включает вложенный объект pay_system (если выбрана).
+     * Получить платёжные настройки проекта
      */
     async getProjectsPaymentSettingsRaw(requestParameters: GetProjectsPaymentSettingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PaymentSettingsResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -924,24 +772,7 @@ export class BillingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/billing/projects/{projectId}/payment-settings`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'GET',
@@ -953,8 +784,8 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     * : , , , . pay_system ( ).
-     *
+     * Возвращает текущие платёжные настройки: страна, платёжная система, контакт, адрес. Включает вложенный объект pay_system (если выбрана).
+     * Получить платёжные настройки проекта
      */
     async getProjectsPaymentSettings(requestParameters: GetProjectsPaymentSettingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PaymentSettingsResponseDto> {
         const response = await this.getProjectsPaymentSettingsRaw(requestParameters, initOverrides);
@@ -962,8 +793,8 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     * , ,
+     * Возвращает базовый тариф, постоянные доппакеты и несгораемый запас сообщений.
+     * Получить подписку, позиции, лимиты и ближайший счёт
      */
     async getProjectsSubscriptionRaw(requestParameters: GetProjectsSubscriptionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectSubscriptionResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -981,24 +812,7 @@ export class BillingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/billing/projects/{projectId}/subscription`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'GET',
@@ -1010,8 +824,8 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     * , ,
+     * Возвращает базовый тариф, постоянные доппакеты и несгораемый запас сообщений.
+     * Получить подписку, позиции, лимиты и ближайший счёт
      */
     async getProjectsSubscription(requestParameters: GetProjectsSubscriptionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectSubscriptionResponseDto> {
         const response = await this.getProjectsSubscriptionRaw(requestParameters, initOverrides);
@@ -1019,8 +833,8 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     * . kind purchase_type. catalog/page.
-     *
+     * Все подходящие доппакеты проекта с ценами. Для конкретного ресурса укажите kind и тип покупки purchase_type. Для постраничного просмотра используйте catalog/page.
+     * Получить доступные доппакеты подписки
      */
     async getProjectsSubscriptionCatalogRaw(requestParameters: GetProjectsSubscriptionCatalogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SubscriptionCatalogResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1046,24 +860,7 @@ export class BillingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/billing/projects/{projectId}/subscription/catalog`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'GET',
@@ -1075,8 +872,8 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     * . kind purchase_type. catalog/page.
-     *
+     * Все подходящие доппакеты проекта с ценами. Для конкретного ресурса укажите kind и тип покупки purchase_type. Для постраничного просмотра используйте catalog/page.
+     * Получить доступные доппакеты подписки
      */
     async getProjectsSubscriptionCatalog(requestParameters: GetProjectsSubscriptionCatalogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SubscriptionCatalogResponseDto> {
         const response = await this.getProjectsSubscriptionCatalogRaw(requestParameters, initOverrides);
@@ -1084,8 +881,8 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     * 20 ID, . kind purchase_type . next_cursor cursor .
-     *
+     * По умолчанию 20 доппакетов по возрастанию ID, каждый со всеми ценами. Фильтры kind и purchase_type можно сочетать. Передайте next_cursor в cursor для продолжения.
+     * Получить страницу доппакетов проекта
      */
     async getProjectsSubscriptionCatalogPageRaw(requestParameters: GetProjectsSubscriptionCatalogPageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SubscriptionCatalogPageResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1119,24 +916,7 @@ export class BillingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/billing/projects/{projectId}/subscription/catalog/page`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'GET',
@@ -1148,8 +928,8 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     * 20 ID, . kind purchase_type . next_cursor cursor .
-     *
+     * По умолчанию 20 доппакетов по возрастанию ID, каждый со всеми ценами. Фильтры kind и purchase_type можно сочетать. Передайте next_cursor в cursor для продолжения.
+     * Получить страницу доппакетов проекта
      */
     async getProjectsSubscriptionCatalogPage(requestParameters: GetProjectsSubscriptionCatalogPageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SubscriptionCatalogPageResponseDto> {
         const response = await this.getProjectsSubscriptionCatalogPageRaw(requestParameters, initOverrides);
@@ -1157,8 +937,8 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает даты позиций и точную сумму возврата на баланс проекта.
+     * Рассчитать отмену уже оплаченного будущего продления
      */
     async getProjectsSubscriptionPrepaidRenewalCancellationPreviewRaw(requestParameters: GetProjectsSubscriptionPrepaidRenewalCancellationPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PrepaidRenewalCancellationPreviewDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1176,24 +956,7 @@ export class BillingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/billing/projects/{projectId}/subscription/prepaid-renewal/cancellation-preview`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'GET',
@@ -1205,8 +968,8 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает даты позиций и точную сумму возврата на баланс проекта.
+     * Рассчитать отмену уже оплаченного будущего продления
      */
     async getProjectsSubscriptionPrepaidRenewalCancellationPreview(requestParameters: GetProjectsSubscriptionPrepaidRenewalCancellationPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PrepaidRenewalCancellationPreviewDto> {
         const response = await this.getProjectsSubscriptionPrepaidRenewalCancellationPreviewRaw(requestParameters, initOverrides);
@@ -1214,8 +977,8 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     * status (current/upgrade/downgrade) . .
-     *
+     * Каждый тариф содержит status (current/upgrade/downgrade) относительно текущей подписки. Текущее и запланированное состояние возвращается методом получения подписки.
+     * Список тарифов для проекта
      */
     async getProjectsTariffsRaw(requestParameters: GetProjectsTariffsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectTariffsResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1233,24 +996,7 @@ export class BillingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/billing/projects/{projectId}/tariffs`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'GET',
@@ -1262,8 +1008,8 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     * status (current/upgrade/downgrade) . .
-     *
+     * Каждый тариф содержит status (current/upgrade/downgrade) относительно текущей подписки. Текущее и запланированное состояние возвращается методом получения подписки.
+     * Список тарифов для проекта
      */
     async getProjectsTariffs(requestParameters: GetProjectsTariffsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectTariffsResponseDto> {
         const response = await this.getProjectsTariffsRaw(requestParameters, initOverrides);
@@ -1271,8 +1017,8 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     * (, , , )
-     *
+     * Возвращает историю денежных операций (пополнения, покупки, возвраты, конвертации)
+     * Получить список транзакций проекта
      */
     async getProjectsTransactionsRaw(requestParameters: GetProjectsTransactionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BillingTransactionsResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1318,24 +1064,7 @@ export class BillingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/billing/projects/{projectId}/transactions`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'GET',
@@ -1347,8 +1076,8 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     * (, , , )
-     *
+     * Возвращает историю денежных операций (пополнения, покупки, возвраты, конвертации)
+     * Получить список транзакций проекта
      */
     async getProjectsTransactions(requestParameters: GetProjectsTransactionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BillingTransactionsResponseDto> {
         const response = await this.getProjectsTransactionsRaw(requestParameters, initOverrides);
@@ -1356,8 +1085,8 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     * : , usage-
-     *
+     * Возвращает детальную информацию по транзакции: статистику по агентам, моделям или список usage-событий
+     * Получить детализацию транзакции
      */
     async getTransactionsDetailsRaw(requestParameters: GetTransactionsDetailsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TransactionDetailsResponseDto>> {
         if (requestParameters['transactionId'] == null) {
@@ -1383,24 +1112,7 @@ export class BillingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/billing/transactions/{transactionId}/details`.replace(`{${"transactionId"}}`, encodeURIComponent(String(requestParameters['transactionId']))),
             method: 'GET',
@@ -1412,8 +1124,8 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     * : , usage-
-     *
+     * Возвращает детальную информацию по транзакции: статистику по агентам, моделям или список usage-событий
+     * Получить детализацию транзакции
      */
     async getTransactionsDetails(requestParameters: GetTransactionsDetailsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TransactionDetailsResponseDto> {
         const response = await this.getTransactionsDetailsRaw(requestParameters, initOverrides);
@@ -1421,8 +1133,8 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Создаёт единый счёт и при необходимости возвращает переход к оплате.
+     * Подтвердить отдельную разовую покупку дополнения
      */
     async projectsOneTimeAddonsConfirmRaw(requestParameters: ProjectsOneTimeAddonsConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SubscriptionChangeConfirmResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1460,24 +1172,7 @@ export class BillingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_billing"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_billing"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_billing"]],["oauth2-user",["can_manage_billing"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/billing/projects/{projectId}/one-time-addons/confirm`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'POST',
@@ -1490,8 +1185,8 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Создаёт единый счёт и при необходимости возвращает переход к оплате.
+     * Подтвердить отдельную разовую покупку дополнения
      */
     async projectsOneTimeAddonsConfirm(requestParameters: ProjectsOneTimeAddonsConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SubscriptionChangeConfirmResponseDto> {
         const response = await this.projectsOneTimeAddonsConfirmRaw(requestParameters, initOverrides);
@@ -1499,8 +1194,8 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает стоимость разового дополнения по текущему тарифу без создания счёта.
+     * Рассчитать отдельную разовую покупку дополнения
      */
     async projectsOneTimeAddonsPreviewRaw(requestParameters: ProjectsOneTimeAddonsPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SubscriptionChangePreviewResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1527,24 +1222,7 @@ export class BillingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/billing/projects/{projectId}/one-time-addons/preview`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'POST',
@@ -1557,8 +1235,8 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает стоимость разового дополнения по текущему тарифу без создания счёта.
+     * Рассчитать отдельную разовую покупку дополнения
      */
     async projectsOneTimeAddonsPreview(requestParameters: ProjectsOneTimeAddonsPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SubscriptionChangePreviewResponseDto> {
         const response = await this.projectsOneTimeAddonsPreviewRaw(requestParameters, initOverrides);
@@ -1566,8 +1244,8 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     * checkout-: redirect crypto . payment_settings (, email). pay_system_id ; payment_settings .
-     *
+     * Создаёт заказ и возвращает checkout-действие: redirect для обычного шлюза или crypto для встроенной оплаты. Требует настроенные payment_settings (страна, email). pay_system_id обязателен; значение из payment_settings используется фронтом только как выбранное по умолчанию.
+     * Создать заказ на оплату
      */
     async projectsOrdersRaw(requestParameters: ProjectsOrdersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateOrderResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1605,24 +1283,7 @@ export class BillingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_billing"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_billing"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_billing"]],["oauth2-user",["can_manage_billing"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/billing/projects/{projectId}/orders`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'POST',
@@ -1635,8 +1296,8 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     * checkout-: redirect crypto . payment_settings (, email). pay_system_id ; payment_settings .
-     *
+     * Создаёт заказ и возвращает checkout-действие: redirect для обычного шлюза или crypto для встроенной оплаты. Требует настроенные payment_settings (страна, email). pay_system_id обязателен; значение из payment_settings используется фронтом только как выбранное по умолчанию.
+     * Создать заказ на оплату
      */
     async projectsOrders(requestParameters: ProjectsOrdersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateOrderResponseDto> {
         const response = await this.projectsOrdersRaw(requestParameters, initOverrides);
@@ -1644,8 +1305,8 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     * immutable intent Order. EVM payer_address; TRON .
-     * crypto intent
+     * Создаёт один immutable intent для обычного Order. Для EVM передайте payer_address; TRON выделяет уникальный депозитный адрес.
+     * Создать или получить активный crypto intent заказа
      */
     async projectsOrdersCryptoIntentRaw(requestParameters: ProjectsOrdersCryptoIntentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CryptoPaymentIntentResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1679,24 +1340,7 @@ export class BillingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_billing"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_billing"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_billing"]],["oauth2-user",["can_manage_billing"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/billing/projects/{projectId}/orders/{orderId}/crypto/intent`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))).replace(`{${"orderId"}}`, encodeURIComponent(String(requestParameters['orderId']))),
             method: 'POST',
@@ -1709,8 +1353,8 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     * immutable intent Order. EVM payer_address; TRON .
-     * crypto intent
+     * Создаёт один immutable intent для обычного Order. Для EVM передайте payer_address; TRON выделяет уникальный депозитный адрес.
+     * Создать или получить активный crypto intent заказа
      */
     async projectsOrdersCryptoIntent(requestParameters: ProjectsOrdersCryptoIntentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CryptoPaymentIntentResponseDto> {
         const response = await this.projectsOrdersCryptoIntentRaw(requestParameters, initOverrides);
@@ -1718,8 +1362,8 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     * EVM- durable-. TRON- .
-     * - crypto intent
+     * Сохраняет EVM-транзакцию для durable-проверки. TRON-поступления обнаруживаются сканером автоматически.
+     * Передать блокчейн-транзакцию crypto intent на проверку
      */
     async projectsOrdersCryptoSubmitRaw(requestParameters: ProjectsOrdersCryptoSubmitRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CryptoPaymentStatusResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1753,24 +1397,7 @@ export class BillingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_billing"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_billing"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_billing"]],["oauth2-user",["can_manage_billing"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/billing/projects/{projectId}/orders/{orderId}/crypto/submit`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))).replace(`{${"orderId"}}`, encodeURIComponent(String(requestParameters['orderId']))),
             method: 'POST',
@@ -1783,8 +1410,8 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     * EVM- durable-. TRON- .
-     * - crypto intent
+     * Сохраняет EVM-транзакцию для durable-проверки. TRON-поступления обнаруживаются сканером автоматически.
+     * Передать блокчейн-транзакцию crypto intent на проверку
      */
     async projectsOrdersCryptoSubmit(requestParameters: ProjectsOrdersCryptoSubmitRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CryptoPaymentStatusResponseDto> {
         const response = await this.projectsOrdersCryptoSubmitRaw(requestParameters, initOverrides);
@@ -1792,8 +1419,8 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     * - . . 30 .
-     *
+     * Сверяет один заказ проекта с Т-Банком и применяет подтверждённый результат. Не создаёт оплату и не списывает деньги. Вызовы к банку ограничены одним на заказ за 30 секунд.
+     * Проверить незавершённую оплату в платёжной системе
      */
     async projectsOrdersRefreshRaw(requestParameters: ProjectsOrdersRefreshRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
         if (requestParameters['projectId'] == null) {
@@ -1818,24 +1445,7 @@ export class BillingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_billing"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_billing"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_billing"]],["oauth2-user",["can_manage_billing"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/billing/projects/{projectId}/orders/{orderId}/refresh`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))).replace(`{${"orderId"}}`, encodeURIComponent(String(requestParameters['orderId']))),
             method: 'POST',
@@ -1847,16 +1457,16 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     * - . . 30 .
-     *
+     * Сверяет один заказ проекта с Т-Банком и применяет подтверждённый результат. Не создаёт оплату и не списывает деньги. Вызовы к банку ограничены одним на заказ за 30 секунд.
+     * Проверить незавершённую оплату в платёжной системе
      */
     async projectsOrdersRefresh(requestParameters: ProjectsOrdersRefreshRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.projectsOrdersRefreshRaw(requestParameters, initOverrides);
     }
 
     /**
-     * , , . (RU), . RU: email . : email + .
-     *
+     * Сохраняет страну, способ оплаты, контактные данные и адрес. Если страна меняет валютную зону (RU↔другие), баланс конвертируется автоматически. Для RU: email обязателен. Для других стран: email + полный адрес обязательны.
+     * Сохранить платёжные настройки проекта
      */
     async projectsPaymentSettingsRaw(requestParameters: ProjectsPaymentSettingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SavePaymentSettingsResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1883,24 +1493,7 @@ export class BillingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_billing"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_billing"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_billing"]],["oauth2-user",["can_manage_billing"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/billing/projects/{projectId}/payment-settings`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'POST',
@@ -1913,8 +1506,8 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , . (RU), . RU: email . : email + .
-     *
+     * Сохраняет страну, способ оплаты, контактные данные и адрес. Если страна меняет валютную зону (RU↔другие), баланс конвертируется автоматически. Для RU: email обязателен. Для других стран: email + полный адрес обязательны.
+     * Сохранить платёжные настройки проекта
      */
     async projectsPaymentSettings(requestParameters: ProjectsPaymentSettingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SavePaymentSettingsResponseDto> {
         const response = await this.projectsPaymentSettingsRaw(requestParameters, initOverrides);
@@ -1922,8 +1515,8 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     * completed, scheduled checkout_required. , .
-     *
+     * Возвращает completed, scheduled либо checkout_required. Если нужна внешняя оплата, в этом же запросе создаёт единый заказ и возвращает переход в платёжную систему.
+     * Подтвердить покупку или изменение подписки
      */
     async projectsSubscriptionConfirmRaw(requestParameters: ProjectsSubscriptionConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SubscriptionChangeConfirmResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1961,24 +1554,7 @@ export class BillingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_billing"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_billing"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_billing"]],["oauth2-user",["can_manage_billing"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/billing/projects/{projectId}/subscription/confirm`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'POST',
@@ -1991,8 +1567,8 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     * completed, scheduled checkout_required. , .
-     *
+     * Возвращает completed, scheduled либо checkout_required. Если нужна внешняя оплата, в этом же запросе создаёт единый заказ и возвращает переход в платёжную систему.
+     * Подтвердить покупку или изменение подписки
      */
     async projectsSubscriptionConfirm(requestParameters: ProjectsSubscriptionConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SubscriptionChangeConfirmResponseDto> {
         const response = await this.projectsSubscriptionConfirmRaw(requestParameters, initOverrides);
@@ -2000,8 +1576,8 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , .
-     *
+     * Считает цену, возврат за остаток, баланс и внешнюю доплату без изменений.
+     * Предварительно рассчитать изменение подписки
      */
     async projectsSubscriptionPreviewRaw(requestParameters: ProjectsSubscriptionPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SubscriptionChangePreviewResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -2028,24 +1604,7 @@ export class BillingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/billing/projects/{projectId}/subscription/preview`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'POST',
@@ -2058,8 +1617,8 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , .
-     *
+     * Считает цену, возврат за остаток, баланс и внешнюю доплату без изменений.
+     * Предварительно рассчитать изменение подписки
      */
     async projectsSubscriptionPreview(requestParameters: ProjectsSubscriptionPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SubscriptionChangePreviewResponseDto> {
         const response = await this.projectsSubscriptionPreviewRaw(requestParameters, initOverrides);
@@ -2067,8 +1626,8 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Создаёт и оплачивает единый счёт ближайшего продления тарифа и подходящих доппакетов. Текущие оплаченные периоды продолжают действовать до своих дат завершения.
+     * Продлить всю подписку заранее
      */
     async projectsSubscriptionRenewRaw(requestParameters: ProjectsSubscriptionRenewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SubscriptionChangeConfirmResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -2106,24 +1665,7 @@ export class BillingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_billing"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_billing"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_billing"]],["oauth2-user",["can_manage_billing"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/billing/projects/{projectId}/subscription/renew`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'POST',
@@ -2136,8 +1678,8 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Создаёт и оплачивает единый счёт ближайшего продления тарифа и подходящих доппакетов. Текущие оплаченные периоды продолжают действовать до своих дат завершения.
+     * Продлить всю подписку заранее
      */
     async projectsSubscriptionRenew(requestParameters: ProjectsSubscriptionRenewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SubscriptionChangeConfirmResponseDto> {
         const response = await this.projectsSubscriptionRenewRaw(requestParameters, initOverrides);
@@ -2145,8 +1687,8 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает единый состав продления тарифа и подходящих доппакетов без создания счёта.
+     * Рассчитать ближайшее продление всей подписки
      */
     async projectsSubscriptionRenewalPreviewRaw(requestParameters: ProjectsSubscriptionRenewalPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SubscriptionRenewalPreviewResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -2173,24 +1715,7 @@ export class BillingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/billing/projects/{projectId}/subscription/renewal-preview`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'POST',
@@ -2203,8 +1728,8 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает единый состав продления тарифа и подходящих доппакетов без создания счёта.
+     * Рассчитать ближайшее продление всей подписки
      */
     async projectsSubscriptionRenewalPreview(requestParameters: ProjectsSubscriptionRenewalPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SubscriptionRenewalPreviewResponseDto> {
         const response = await this.projectsSubscriptionRenewalPreviewRaw(requestParameters, initOverrides);
@@ -2212,8 +1737,8 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     * : . addon_id .
-     *
+     * Автопокупка: когда кредиты заканчиваются — автоматически покупается выбранный пакет с баланса. При включении обязательно передать addon_id разового кредитного дополнения.
+     * Настроить автопокупку кредитов
      */
     async updateProjectsAutoPurchaseRaw(requestParameters: UpdateProjectsAutoPurchaseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutoPurchaseResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -2240,24 +1765,7 @@ export class BillingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_billing"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_billing"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_billing"]],["oauth2-user",["can_manage_billing"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/billing/projects/{projectId}/auto-purchase`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'PATCH',
@@ -2270,8 +1778,8 @@ export class BillingApi extends runtime.BaseAPI {
     }
 
     /**
-     * : . addon_id .
-     *
+     * Автопокупка: когда кредиты заканчиваются — автоматически покупается выбранный пакет с баланса. При включении обязательно передать addon_id разового кредитного дополнения.
+     * Настроить автопокупку кредитов
      */
     async updateProjectsAutoPurchase(requestParameters: UpdateProjectsAutoPurchaseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutoPurchaseResponseDto> {
         const response = await this.updateProjectsAutoPurchaseRaw(requestParameters, initOverrides);

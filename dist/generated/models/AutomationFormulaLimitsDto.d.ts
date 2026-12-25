@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,49 +10,49 @@
  * Do not edit the class manually.
  */
 /**
- * AutomationFormulaLimitsDto.
+ * Поле AutomationFormulaLimitsDto.
  * @export
  * @interface AutomationFormulaLimitsDto
  */
 export interface AutomationFormulaLimitsDto {
     /**
-     * expression length.
+     * Поле expression length.
      * @type {number}
      * @memberof AutomationFormulaLimitsDto
      */
     expressionLength: number;
     /**
-     * nodes.
+     * Поле nodes.
      * @type {number}
      * @memberof AutomationFormulaLimitsDto
      */
     nodes: number;
     /**
-     * depth.
+     * Поле depth.
      * @type {number}
      * @memberof AutomationFormulaLimitsDto
      */
     depth: number;
     /**
-     * variables.
+     * Поле variables.
      * @type {number}
      * @memberof AutomationFormulaLimitsDto
      */
     variables: number;
     /**
-     * text length.
+     * Поле text length.
      * @type {number}
      * @memberof AutomationFormulaLimitsDto
      */
     textLength: number;
     /**
-     * arguments.
+     * Поле arguments.
      * @type {number}
      * @memberof AutomationFormulaLimitsDto
      */
     arguments: number;
     /**
-     * evaluation ms.
+     * Поле evaluation ms.
      * @type {number}
      * @memberof AutomationFormulaLimitsDto
      */

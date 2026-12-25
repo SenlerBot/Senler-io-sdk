@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,103 +22,103 @@ import {
 } from './DialogTestFindingDto';
 
 /**
- * DialogTestScenarioDto.
+ * Поле DialogTestScenarioDto.
  * @export
  * @interface DialogTestScenarioDto
  */
 export interface DialogTestScenarioDto {
     /**
-     * .
+     * Началось ли выполнение тестового диалога.
      * @type {boolean}
      * @memberof DialogTestScenarioDto
      */
     started: boolean;
     /**
-     * , .
+     * Ошибка итогового разбора, не заменяющая причину завершения диалога.
      * @type {string}
      * @memberof DialogTestScenarioDto
      */
     evaluationError?: DialogTestScenarioDtoEvaluationErrorEnum;
     /**
-     * , .
+     * Понятная причина, по которой настройки не позволяют начать тест.
      * @type {string}
      * @memberof DialogTestScenarioDto
      */
     configurationError?: string;
     /**
-     * .
+     * Какие настройки использовались в этом варианте.
      * @type {string}
      * @memberof DialogTestScenarioDto
      */
     settingsView?: DialogTestScenarioDtoSettingsViewEnum;
     /**
-     * , .
+     * Название шага, на котором тестирование остановилось.
      * @type {string}
      * @memberof DialogTestScenarioDto
      */
     stoppedStep?: string;
     /**
-     * ID .
+     * ID варианта тестирования.
      * @type {string}
      * @memberof DialogTestScenarioDto
      */
     id: string;
     /**
-     * : agent:UUID automation:MongoID.
+     * Проверяемый элемент: agent:UUID или automation:MongoID.
      * @type {string}
      * @memberof DialogTestScenarioDto
      */
     entityRef: string;
     /**
-     * .
+     * Название проверяемого элемента.
      * @type {string}
      * @memberof DialogTestScenarioDto
      */
     entityName: string;
     /**
-     * .
+     * Номер варианта для этого элемента.
      * @type {number}
      * @memberof DialogTestScenarioDto
      */
     variant: number;
     /**
-     * .
+     * Ситуация клиента в этом варианте.
      * @type {string}
      * @memberof DialogTestScenarioDto
      */
     title: string | null;
     /**
-     * .
+     * Текущее состояние варианта.
      * @type {string}
      * @memberof DialogTestScenarioDto
      */
     status: DialogTestScenarioDtoStatusEnum;
     /**
-     * ID .
+     * ID сохранённого тестового диалога.
      * @type {string}
      * @memberof DialogTestScenarioDto
      */
     dialogId: string | null;
     /**
-     * .
+     * Выполненные действия клиента.
      * @type {number}
      * @memberof DialogTestScenarioDto
      */
     clientMessages: number;
     /**
-     * .
+     * Понятный итог варианта.
      * @type {string}
      * @memberof DialogTestScenarioDto
      */
     summary: string | null;
     /**
-     * .
+     * Почему вариант не удалось проверить полностью.
      * @type {string}
      * @memberof DialogTestScenarioDto
      */
     reason: DialogTestScenarioDtoReasonEnum | null;
     /**
-     * , .
+     * Проблемы, подтверждённые перепиской.
      * @type {Array<DialogTestFindingDto>}
      * @memberof DialogTestScenarioDto
      */

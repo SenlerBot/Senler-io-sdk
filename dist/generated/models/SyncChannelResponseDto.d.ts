@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -13,25 +13,25 @@ import type { ChannelTokenResponseDto } from './ChannelTokenResponseDto';
 import type { ChannelResponseDto } from './ChannelResponseDto';
 import type { SyncChannelFieldResultDto } from './SyncChannelFieldResultDto';
 /**
- * SyncChannelResponseDto.
+ * Поле SyncChannelResponseDto.
  * @export
  * @interface SyncChannelResponseDto
  */
 export interface SyncChannelResponseDto {
     /**
-     *
+     * Обновленный канал
      * @type {ChannelResponseDto}
      * @memberof SyncChannelResponseDto
      */
     channel: ChannelResponseDto;
     /**
-     *
+     * Обновленный токен канала
      * @type {ChannelTokenResponseDto}
      * @memberof SyncChannelResponseDto
      */
     token: ChannelTokenResponseDto;
     /**
-     *
+     * Фактический результат синхронизации каждого поддерживаемого поля
      * @type {Array<SyncChannelFieldResultDto>}
      * @memberof SyncChannelResponseDto
      */

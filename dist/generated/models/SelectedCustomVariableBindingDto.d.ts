@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * SelectedCustomVariableBindingDto.
+ * Поле SelectedCustomVariableBindingDto.
  * @export
  * @interface SelectedCustomVariableBindingDto
  */
 export interface SelectedCustomVariableBindingDto {
     /**
-     * : project, contact, dialog.
+     * Допустимые значения: project, contact, dialog.
      * @type {string}
      * @memberof SelectedCustomVariableBindingDto
      */
     scope: SelectedCustomVariableBindingDtoScopeEnum;
     /**
-     * Mongo ID
+     * Mongo ID переменной
      * @type {string}
      * @memberof SelectedCustomVariableBindingDto
      */
     variableId: string;
     /**
-     * : none, read, read_write.
+     * Допустимые значения: none, read, read_write.
      * @type {string}
      * @memberof SelectedCustomVariableBindingDto
      */

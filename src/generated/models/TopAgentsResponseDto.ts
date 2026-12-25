@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -50,49 +50,49 @@ import {
 } from './PeriodInfoDto';
 
 /**
- * TopAgentsResponseDto.
+ * Поле TopAgentsResponseDto.
  * @export
  * @interface TopAgentsResponseDto
  */
 export interface TopAgentsResponseDto {
     /**
-     *
+     * Анализируемый период
      * @type {PeriodInfoDto}
      * @memberof TopAgentsResponseDto
      */
     period: PeriodInfoDto;
     /**
-     * ( )
+     * Общее количество агентов (до фильтрации)
      * @type {number}
      * @memberof TopAgentsResponseDto
      */
     totalAgents: number;
     /**
-     *
+     * Агентов с отклонением в нежелательную сторону
      * @type {number}
      * @memberof TopAgentsResponseDto
      */
     badCount: number;
     /**
-     * ( score)
+     * Список агентов (отсортирован по score)
      * @type {Array<TopAgentItemDto>}
      * @memberof TopAgentsResponseDto
      */
     agents: Array<TopAgentItemDto>;
     /**
-     *
+     * Режим и описание оценки
      * @type {EvaluationInfoDto}
      * @memberof TopAgentsResponseDto
      */
     evaluationInfo: EvaluationInfoDto;
     /**
-     * ( / )
+     * Пустое состояние (нет данных / нет проблем)
      * @type {EmptyStateDto}
      * @memberof TopAgentsResponseDto
      */
     emptyState?: EmptyStateDto;
     /**
-     *
+     * Применённые фильтры
      * @type {AppliedFiltersDto}
      * @memberof TopAgentsResponseDto
      */

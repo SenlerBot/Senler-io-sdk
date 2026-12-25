@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -36,61 +36,61 @@ import {
 } from './BookingAppliedDiscountDto';
 
 /**
- * BookingQuoteDto.
+ * Поле BookingQuoteDto.
  * @export
  * @interface BookingQuoteDto
  */
 export interface BookingQuoteDto {
     /**
-     * .
+     * Условия сработавших скидок по услугам в порядке применения. Без изменений тарифа
      * @type {Array<BookingAppliedDiscountDto>}
      * @memberof BookingQuoteDto
      */
     discounts?: Array<BookingAppliedDiscountDto>;
     /**
-     *
+     * В проекте доступен ввод промокода
      * @type {boolean}
      * @memberof BookingQuoteDto
      */
     acceptsCode: boolean;
     /**
-     *
+     * Расчёт в порядке услуг
      * @type {Array<BookingPriceBreakdownDto>}
      * @memberof BookingQuoteDto
      */
     items: Array<BookingPriceBreakdownDto>;
     /**
-     *
+     * Промокод подходит к визиту
      * @type {boolean}
      * @memberof BookingQuoteDto
      */
     codeValid: boolean;
     /**
-     *
+     * Промокод дал скидку хотя бы на одну услугу
      * @type {boolean}
      * @memberof BookingQuoteDto
      */
     codeApplied: boolean;
     /**
-     * . .
+     * Почему подходящий промокод не применён. Другая скидка равна ему или выгоднее.
      * @type {string}
      * @memberof BookingQuoteDto
      */
     codeSkipReason?: BookingQuoteDtoCodeSkipReasonEnum;
     /**
-     * . .
+     * Почему ручная скидка не применена. Другая скидка равна ей или выгоднее.
      * @type {string}
      * @memberof BookingQuoteDto
      */
     manualSkipReason?: BookingQuoteDtoManualSkipReasonEnum;
     /**
-     *
+     * Причины пропуска выбранного правила или другой более выгодной скидки
      * @type {Array<string>}
      * @memberof BookingQuoteDto
      */
     skipped: Array<string>;
     /**
-     * , . inspect_id.
+     * Причины по услугам, на которые распространяется проверяемая акция. Только для inspect_id.
      * @type {Array<BookingPromotionMissDto>}
      * @memberof BookingQuoteDto
      */

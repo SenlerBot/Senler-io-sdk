@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,31 +14,31 @@
 
 import { mapValues } from '../runtime';
 /**
- * AppWebhookDeliveryIncidentDto.
+ * Поле AppWebhookDeliveryIncidentDto.
  * @export
  * @interface AppWebhookDeliveryIncidentDto
  */
 export interface AppWebhookDeliveryIncidentDto {
     /**
-     *
+     * Стабильный технический код
      * @type {string}
      * @memberof AppWebhookDeliveryIncidentDto
      */
     code: string | null;
     /**
-     * : application, configuration, platform, unknown.
+     * Допустимые значения: application, configuration, platform, unknown.
      * @type {string}
      * @memberof AppWebhookDeliveryIncidentDto
      */
     category: AppWebhookDeliveryIncidentDtoCategoryEnum;
     /**
-     *
+     * Требуется ли проверка разработчика приложения
      * @type {boolean}
      * @memberof AppWebhookDeliveryIncidentDto
      */
     developerActionRequired: boolean;
     /**
-     *
+     * Может ли повтор того же запроса устранить проблему
      * @type {boolean}
      * @memberof AppWebhookDeliveryIncidentDto
      */

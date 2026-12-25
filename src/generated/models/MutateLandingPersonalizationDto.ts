@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -43,97 +43,97 @@ import {
 } from './LandingRuleDto';
 
 /**
- * MutateLandingPersonalizationDto.
+ * Поле MutateLandingPersonalizationDto.
  * @export
  * @interface MutateLandingPersonalizationDto
  */
 export interface MutateLandingPersonalizationDto {
     /**
-     * settings_revision
+     * Ожидаемая settings_revision версии
      * @type {number}
      * @memberof MutateLandingPersonalizationDto
      */
     expectedRevision: number;
     /**
-     * : create_page, update_page, delete_page, create_variant, update_variant, delete_variant, copy_block, set_page_rule, set_block_rule, create_rule, update_rule, delete_rule, update_content.
+     * Допустимые значения: create_page, update_page, delete_page, create_variant, update_variant, delete_variant, copy_block, set_page_rule, set_block_rule, create_rule, update_rule, delete_rule, update_content.
      * @type {string}
      * @memberof MutateLandingPersonalizationDto
      */
     operation: MutateLandingPersonalizationDtoOperationEnum;
     /**
-     *
+     * Целевая страница
      * @type {string}
      * @memberof MutateLandingPersonalizationDto
      */
     pageVariantId?: string;
     /**
-     *
+     * Целевой блок или исходный блок при копировании
      * @type {string}
      * @memberof MutateLandingPersonalizationDto
      */
     blockId?: string;
     /**
-     *
+     * Целевой вариант содержимого
      * @type {string}
      * @memberof MutateLandingPersonalizationDto
      */
     blockVariantId?: string;
     /**
-     * ,
+     * Открытый вариант, из которого создаётся копия
      * @type {string}
      * @memberof MutateLandingPersonalizationDto
      */
     sourceVariantId?: string;
     /**
-     * . create_variant, source_variant_id; .
+     * Локальное содержимое нового варианта. Только create_variant, вместо source_variant_id; сохраняется атомарно с новым вариантом без привязки к результату.
      * @type {LandingVariantInitialContentDto}
      * @memberof MutateLandingPersonalizationDto
      */
     initialContent?: LandingVariantInitialContentDto;
     /**
-     * name.
+     * Поле name.
      * @type {string}
      * @memberof MutateLandingPersonalizationDto
      */
     name?: string;
     /**
-     * outcome id.
+     * Поле outcome id.
      * @type {string}
      * @memberof MutateLandingPersonalizationDto
      */
     outcomeId?: string | null;
     /**
-     * rule id.
+     * Поле rule id.
      * @type {string}
      * @memberof MutateLandingPersonalizationDto
      */
     ruleId?: string | null;
     /**
-     * ID / . null
+     * ID запасной страницы/варианта блока. Для блока null означает скрыть
      * @type {string}
      * @memberof MutateLandingPersonalizationDto
      */
     fallbackVariantId?: string | null;
     /**
-     * set_page_rule set_block_rule. ; , .
+     * Обязательный полный набор привязок для set_page_rule и set_block_rule. Каждый вариант набора должен встретиться ровно один раз; правило, привязки и запасной вариант сохраняются атомарно.
      * @type {Array<LandingVariantBindingDto>}
      * @memberof MutateLandingPersonalizationDto
      */
     variantBindings?: Array<LandingVariantBindingDto>;
     /**
-     *
+     * Полный порядок вкладок изменяемого набора
      * @type {Array<string>}
      * @memberof MutateLandingPersonalizationDto
      */
     orderedVariantIds?: Array<string>;
     /**
-     *
+     * Условие выбора варианта персонализации страницы
      * @type {LandingRuleDto}
      * @memberof MutateLandingPersonalizationDto
      */
     rule?: LandingRuleDto;
     /**
-     * ; expected_revision
+     * Содержимое выбранного варианта; expected_revision — ревизия этого варианта
      * @type {UpdateLandingBlockDto}
      * @memberof MutateLandingPersonalizationDto
      */

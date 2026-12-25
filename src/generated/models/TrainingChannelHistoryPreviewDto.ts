@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,109 +14,109 @@
 
 import { mapValues } from '../runtime';
 /**
- * TrainingChannelHistoryPreviewDto.
+ * Поле TrainingChannelHistoryPreviewDto.
  * @export
  * @interface TrainingChannelHistoryPreviewDto
  */
 export interface TrainingChannelHistoryPreviewDto {
     /**
-     * ID
+     * ID канала
      * @type {string}
      * @memberof TrainingChannelHistoryPreviewDto
      */
     channelId: string;
     /**
-     *
+     * Название канала
      * @type {string}
      * @memberof TrainingChannelHistoryPreviewDto
      */
     channelName?: string | null;
     /**
-     *
+     * Тип канала
      * @type {string}
      * @memberof TrainingChannelHistoryPreviewDto
      */
     channelType?: string | null;
     /**
-     * API
+     * Можно ли получить старую историю внешним API
      * @type {boolean}
      * @memberof TrainingChannelHistoryPreviewDto
      */
     historySupported: boolean;
     /**
-     * :
+     * Для канала нельзя загрузить старые сообщения: используем только уже сохраненные
      * @type {boolean}
      * @memberof TrainingChannelHistoryPreviewDto
      */
     realtimeOnly: boolean;
     /**
-     * , scan
+     * Есть активный токен, достаточный для запуска scan
      * @type {boolean}
      * @memberof TrainingChannelHistoryPreviewDto
      */
     tokenAvailable: boolean;
     /**
-     * Scan
+     * Scan можно запустить технически
      * @type {boolean}
      * @memberof TrainingChannelHistoryPreviewDto
      */
     canScan: boolean;
     /**
-     * scan ,
+     * Для выбранного периода scan нужен, если пользователь включит загрузку истории
      * @type {boolean}
      * @memberof TrainingChannelHistoryPreviewDto
      */
     scanNeeded: boolean;
     /**
-     * Scan preview
+     * Scan будет запущен с текущими настройками preview
      * @type {boolean}
      * @memberof TrainingChannelHistoryPreviewDto
      */
     willScan: boolean;
     /**
-     * scan
+     * Почему scan недоступен или не нужен
      * @type {string}
      * @memberof TrainingChannelHistoryPreviewDto
      */
     disabledReason?: string | null;
     /**
-     *
+     * Сколько сообщений уже есть в базе за оцениваемый период
      * @type {number}
      * @memberof TrainingChannelHistoryPreviewDto
      */
     storedMessages: number;
     /**
-     *
+     * С какого времени есть сохраненные события
      * @type {Date}
      * @memberof TrainingChannelHistoryPreviewDto
      */
     storedFrom?: Date | null;
     /**
-     *
+     * По какое время есть сохраненные события
      * @type {Date}
      * @memberof TrainingChannelHistoryPreviewDto
      */
     storedTo?: Date | null;
     /**
-     *
+     * Минимальная оценка сообщений для загрузки истории
      * @type {number}
      * @memberof TrainingChannelHistoryPreviewDto
      */
     loadableMessagesMin: number;
     /**
-     *
+     * Максимальная оценка сообщений для загрузки истории
      * @type {number}
      * @memberof TrainingChannelHistoryPreviewDto
      */
     loadableMessagesMax: number;
     /**
-     *
+     * Уверенность оценки
      * @type {string}
      * @memberof TrainingChannelHistoryPreviewDto
      */
     confidence: TrainingChannelHistoryPreviewDtoConfidenceEnum;
     /**
-     *
+     * Короткий человекочитаемый статус
      * @type {string}
      * @memberof TrainingChannelHistoryPreviewDto
      */

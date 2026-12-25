@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,25 +14,25 @@
 
 import { mapValues } from '../runtime';
 /**
- * TelegramPostStarsTestSampleDto.
+ * Поле TelegramPostStarsTestSampleDto.
  * @export
  * @interface TelegramPostStarsTestSampleDto
  */
 export interface TelegramPostStarsTestSampleDto {
     /**
-     * ID Telegram-, .
+     * Числовой ID Telegram-канала, в котором вышла публикация.
      * @type {string}
      * @memberof TelegramPostStarsTestSampleDto
      */
     chatId: string;
     /**
-     * Telegram-.
+     * Номер исходной публикации в Telegram-канале.
      * @type {number}
      * @memberof TelegramPostStarsTestSampleDto
      */
     messageId: number;
     /**
-     * .
+     * Общее количество звёзд у публикации на момент события.
      * @type {number}
      * @memberof TelegramPostStarsTestSampleDto
      */

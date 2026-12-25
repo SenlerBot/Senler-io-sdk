@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,37 +10,37 @@
  * Do not edit the class manually.
  */
 /**
- * MetricTimeSeriesPointDto.
+ * Поле MetricTimeSeriesPointDto.
  * @export
  * @interface MetricTimeSeriesPointDto
  */
 export interface MetricTimeSeriesPointDto {
     /**
-     * (ISO 8601)
+     * Временная метка (ISO 8601)
      * @type {string}
      * @memberof MetricTimeSeriesPointDto
      */
     timestamp: string;
     /**
-     *
+     * Среднее значение за интервал
      * @type {number}
      * @memberof MetricTimeSeriesPointDto
      */
     avgValue: number;
     /**
-     *
+     * Минимальное значение за интервал
      * @type {number}
      * @memberof MetricTimeSeriesPointDto
      */
     minValue: number;
     /**
-     *
+     * Максимальное значение за интервал
      * @type {number}
      * @memberof MetricTimeSeriesPointDto
      */
     maxValue: number;
     /**
-     *
+     * Количество наблюдений метрики за интервал
      * @type {number}
      * @memberof MetricTimeSeriesPointDto
      */

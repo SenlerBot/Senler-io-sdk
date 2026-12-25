@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -443,713 +443,713 @@ export interface VersionsRestoreRequest {
  */
 export declare class AutomationsApi extends runtime.BaseAPI {
     /**
-     * .
-     *
+     * Проверяет загруженный файл и добавляет его в доступный редактору список вложений автоматизации.
+     * Подтвердить загрузку вложения автоматизации
      */
     attachmentsConfirmRaw(requestParameters: AttachmentsConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ConfirmUploadResponseDto>>;
     /**
-     * .
-     *
+     * Проверяет загруженный файл и добавляет его в доступный редактору список вложений автоматизации.
+     * Подтвердить загрузку вложения автоматизации
      */
     attachmentsConfirm(requestParameters: AttachmentsConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ConfirmUploadResponseDto>;
     /**
-     * URL attachment_id , PDF, , , . URL Content-Type, HTML-. . action.message fileId config.message_attachments, [{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440021\"}]. attachment_id. 20 40 URL; . .
-     * URL attachment_id
+     * По прямому публичному URL или attachment_id загружает изображение, PDF, документ, аудио, видео или архив разрешённого для загрузки типа. URL должен возвращать файл с корректным Content-Type, а не HTML-страницу. Подтверждает файл с учётом квоты проекта. Для шага action.message перенесите значение fileId из ответа импорта в config.message_attachments, например [{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440021\"}]. В каждом элементе допустимо только поле attachment_id. Максимум 20 МБ и 40 мегапикселей для изображений по URL; меньший лимит проекта сохраняется. Автоматизация не публикуется и не запускается.
+     * Импортировать вложение автоматизации по URL или attachment_id
      */
     attachmentsFromUrlRaw(requestParameters: AttachmentsFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ConfirmUploadResponseDto>>;
     /**
-     * URL attachment_id , PDF, , , . URL Content-Type, HTML-. . action.message fileId config.message_attachments, [{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440021\"}]. attachment_id. 20 40 URL; . .
-     * URL attachment_id
+     * По прямому публичному URL или attachment_id загружает изображение, PDF, документ, аудио, видео или архив разрешённого для загрузки типа. URL должен возвращать файл с корректным Content-Type, а не HTML-страницу. Подтверждает файл с учётом квоты проекта. Для шага action.message перенесите значение fileId из ответа импорта в config.message_attachments, например [{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440021\"}]. В каждом элементе допустимо только поле attachment_id. Максимум 20 МБ и 40 мегапикселей для изображений по URL; меньший лимит проекта сохраняется. Автоматизация не публикуется и не запускается.
+     * Импортировать вложение автоматизации по URL или attachment_id
      */
     attachmentsFromUrl(requestParameters: AttachmentsFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ConfirmUploadResponseDto>;
     /**
-     * upload-, . PUT confirm.
-     *
+     * Создаёт проектную upload-сессию, не привязанную к каналу или диалогу. После PUT вызовите confirm.
+     * Получить временную ссылку для загрузки вложения автоматизации
      */
     attachmentsUploadUrlRaw(requestParameters: AttachmentsUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetUploadUrlResponseDto>>;
     /**
-     * upload-, . PUT confirm.
-     *
+     * Создаёт проектную upload-сессию, не привязанную к каналу или диалогу. После PUT вызовите confirm.
+     * Получить временную ссылку для загрузки вложения автоматизации
      */
     attachmentsUploadUrl(requestParameters: AttachmentsUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetUploadUrlResponseDto>;
     /**
-     * .
-     *
+     * Проверяет загруженный объект и назначает его текущим аватаром указанной автоматизации.
+     * Подтвердить загрузку аватара автоматизации
      */
     automationsAvatarConfirmRaw(requestParameters: AutomationsAvatarConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ConfirmAutomationAvatarUploadResponseDto>>;
     /**
-     * .
-     *
+     * Проверяет загруженный объект и назначает его текущим аватаром указанной автоматизации.
+     * Подтвердить загрузку аватара автоматизации
      */
     automationsAvatarConfirm(requestParameters: AutomationsAvatarConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ConfirmAutomationAvatarUploadResponseDto>;
     /**
-     * PNG, JPEG WebP . 20 40 . PUT .
-     * URL attachment_id
+     * Сохраняет PNG, JPEG или WebP в хранилище и обновляет аватар автоматизации. Максимум 20 МБ и 40 мегапикселей. PUT и подтверждение не нужны.
+     * Установить аватар автоматизации по URL или attachment_id
      */
     automationsAvatarFromUrlRaw(requestParameters: AutomationsAvatarFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ConfirmAutomationAvatarUploadResponseDto>>;
     /**
-     * PNG, JPEG WebP . 20 40 . PUT .
-     * URL attachment_id
+     * Сохраняет PNG, JPEG или WebP в хранилище и обновляет аватар автоматизации. Максимум 20 МБ и 40 мегапикселей. PUT и подтверждение не нужны.
+     * Установить аватар автоматизации по URL или attachment_id
      */
     automationsAvatarFromUrl(requestParameters: AutomationsAvatarFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ConfirmAutomationAvatarUploadResponseDto>;
     /**
-     * .
-     *
+     * Создаёт ограниченную по времени загрузочную сессию для изображения указанной автоматизации.
+     * Получить временную ссылку для загрузки аватара автоматизации
      */
     automationsAvatarUploadUrlRaw(requestParameters: AutomationsAvatarUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationAvatarUploadUrlResponseDto>>;
     /**
-     * .
-     *
+     * Создаёт ограниченную по времени загрузочную сессию для изображения указанной автоматизации.
+     * Получить временную ссылку для загрузки аватара автоматизации
      */
     automationsAvatarUploadUrl(requestParameters: AutomationsAvatarUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationAvatarUploadUrlResponseDto>;
     /**
-     * Mongo-. start_node_id draft_revision . , .
-     *
+     * Создаёт метаданные и нормализованный черновик с обязательным системным узлом «Начало» в одной Mongo-транзакции. Ответ содержит start_node_id узла «Начало» и draft_revision для первой правки. По умолчанию соедините «Начало» и каждый дополнительный источник запуска с первым исполняемым шагом, если пользователь не задал им отдельные ветки.
+     * Создать автоматизацию
      */
     automationsCreateRaw(requestParameters: AutomationsCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationCreatedResponseDto>>;
     /**
-     * Mongo-. start_node_id draft_revision . , .
-     *
+     * Создаёт метаданные и нормализованный черновик с обязательным системным узлом «Начало» в одной Mongo-транзакции. Ответ содержит start_node_id узла «Начало» и draft_revision для первой правки. По умолчанию соедините «Начало» и каждый дополнительный источник запуска с первым исполняемым шагом, если пользователь не задал им отдельные ветки.
+     * Создать автоматизацию
      */
     automationsCreate(requestParameters: AutomationsCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationCreatedResponseDto>;
     /**
-     * deleted_at.
-     *
+     * Останавливает приём новых событий и мягко удаляет автоматизацию через deleted_at.
+     * Удалить автоматизацию
      */
     automationsDeactivateRaw(requestParameters: AutomationsDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
     /**
-     * deleted_at.
-     *
+     * Останавливает приём новых событий и мягко удаляет автоматизацию через deleted_at.
+     * Удалить автоматизацию
      */
     automationsDeactivate(requestParameters: AutomationsDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
     /**
-     * , . .
-     *
+     * Возвращает настройки автоматизации, текущую ревизию черновика и точный признак неопубликованных изменений. Шаги и связи в ответ не входят.
+     * Получить автоматизацию
      */
     automationsGetByIdRaw(requestParameters: AutomationsGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationDetailResponseDto>>;
     /**
-     * , . .
-     *
+     * Возвращает настройки автоматизации, текущую ревизию черновика и точный признак неопубликованных изменений. Шаги и связи в ответ не входят.
+     * Получить автоматизацию
      */
     automationsGetById(requestParameters: AutomationsGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationDetailResponseDto>;
     /**
-     * , . query-.
-     *
+     * Возвращает последний изолированный тестовый диалог актуального стартового шага автоматизации, не создавая новый. Стартовый шаг можно ограничить query-параметром.
+     * Получить текущий тестовый диалог автоматизации
      */
     automationsGetTestDialogRaw(requestParameters: AutomationsGetTestDialogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CurrentAutomationTestDialogDataDto>>;
     /**
-     * , . query-.
-     *
+     * Возвращает последний изолированный тестовый диалог актуального стартового шага автоматизации, не создавая новый. Стартовый шаг можно ограничить query-параметром.
+     * Получить текущий тестовый диалог автоматизации
      */
     automationsGetTestDialog(requestParameters: AutomationsGetTestDialogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CurrentAutomationTestDialogDataDto>;
     /**
-     * .
-     *
+     * Возвращает неизменяемые снимки публикаций с автором и размером схемы.
+     * История опубликованных версий автоматизации
      */
     automationsGetVersionsRaw(requestParameters: AutomationsGetVersionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationVersionHistoryResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает неизменяемые снимки публикаций с автором и размером схемы.
+     * История опубликованных версий автоматизации
      */
     automationsGetVersions(requestParameters: AutomationsGetVersionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationVersionHistoryResponseDto>;
     /**
-     * . : .
-     *
+     * Возвращает метаданные и признак неопубликованных изменений. Графы в ответ не входят: признак считается сравнением черновика с активной опубликованной версией.
+     * Получить автоматизации проекта
      */
     automationsListRaw(requestParameters: AutomationsListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationListResponseDto>>;
     /**
-     * . : .
-     *
+     * Возвращает метаданные и признак неопубликованных изменений. Графы в ответ не входят: признак считается сравнением черновика с активной опубликованной версией.
+     * Получить автоматизации проекта
      */
     automationsList(requestParameters: AutomationsListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationListResponseDto>;
     /**
-     * . .
-     *
+     * Позволяет поставить автоматизацию на паузу. Блокирует новые запуски и сохраняет прогресс текущих.
+     * Выключить автоматизацию и приостановить все запуски
      */
     automationsPauseRaw(requestParameters: AutomationsPauseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationStatusResponseDto>>;
     /**
-     * . .
-     *
+     * Позволяет поставить автоматизацию на паузу. Блокирует новые запуски и сохраняет прогресс текущих.
+     * Выключить автоматизацию и приостановить все запуски
      */
     automationsPause(requestParameters: AutomationsPauseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationStatusResponseDto>;
     /**
-     * . .
-     *
+     * Сохраняет сообщение только в изолированном диалоге указанной сессии. Запуск зафиксированной тестовой версии происходит только при совпадении условия триггера.
+     * Отправить первое сообщение в тестовый диалог автоматизации
      */
     automationsTestDialogMessagesRaw(requestParameters: AutomationsTestDialogMessagesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SendFirstTestMessageResponseDto>>;
     /**
-     * . .
-     *
+     * Сохраняет сообщение только в изолированном диалоге указанной сессии. Запуск зафиксированной тестовой версии происходит только при совпадении условия триггера.
+     * Отправить первое сообщение в тестовый диалог автоматизации
      */
     automationsTestDialogMessages(requestParameters: AutomationsTestDialogMessagesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SendFirstTestMessageResponseDto>;
     /**
-     * ; .
-     *
+     * Меняет только метаданные и аудирует операцию; черновик и исполняемая опубликованная версия не изменяются.
+     * Переименовать или изменить описание автоматизации
      */
     automationsUpdateRaw(requestParameters: AutomationsUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationDetailResponseDto>>;
     /**
-     * ; .
-     *
+     * Меняет только метаданные и аудирует операцию; черновик и исполняемая опубликованная версия не изменяются.
+     * Переименовать или изменить описание автоматизации
      */
     automationsUpdate(requestParameters: AutomationsUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationDetailResponseDto>;
     /**
-     * 100 Mongo-. connect. source_node_id (), target_node_id () source_port ( ). . from_port to_port . reply . branch:<branch_id> ID config.ai_branches otherwise . getAutomationNodes allowed_source_ports. next, . ID , getAutomationNodes. , . update_node node_id. ID . ID . . , . segment_id, expected_draft_revision ID UUID, 0003. operation_id node_id UUID . {\"operation_id\":\"550e8400-e29b-41d4-a716-446655440000\",\"expected_draft_revision\":1,\"operations\":[{\"kind\":\"add_node\",\"node_id\":\"550e8400-e29b-41d4-a716-446655440001\",\"node_type\":\"trigger.segment_entered\",\"name\":\" \",\"config\":{\"segment_id\":\"507f1f77bcf86cd799439011\"}},{\"kind\":\"add_node\",\"node_id\":\"550e8400-e29b-41d4-a716-446655440002\",\"node_type\":\"action.message\",\"name\":\" \",\"config\":{\"message_text\":\" . !\",\"message_target_type\":\"current_context\"}},{\"kind\":\"connect\",\"source_node_id\":\"550e8400-e29b-41d4-a716-446655440001\",\"target_node_id\":\"550e8400-e29b-41d4-a716-446655440002\",\"source_port\":\"next\"},{\"kind\":\"connect\",\"source_node_id\":\"550e8400-e29b-41d4-a716-446655440003\",\"target_node_id\":\"550e8400-e29b-41d4-a716-446655440002\",\"source_port\":\"next\"}]} getAutomationNodes node_ids. config update_node . . operation_id. , operation_id. action.message fileId config.message_attachments, [{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440021\"}]. attachment_id. {\"operation_id\":\"550e8400-e29b-41d4-a716-446655440010\",\"expected_draft_revision\":7,\"operations\":[{\"kind\":\"update_node\",\"node_id\":\"550e8400-e29b-41d4-a716-446655440011\",\"config\":{\"message_text\":\"\",\"message_target_type\":\"current_context\",\"message_attachments\":[{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440021\"}]}},{\"kind\":\"update_node\",\"node_id\":\"550e8400-e29b-41d4-a716-446655440012\",\"config\":{\"message_text\":\"\",\"message_target_type\":\"current_context\",\"message_attachments\":[{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440022\"}]}}]} config_schema default_config getNodeTypes catalog_ids. MCP operation_id, draft_revision generated_ids UUID. generated_ids . HTTP response , response=changes . , . , operation_id. start_node_id , , . , . layoutAutomation . . position . . .
-     *
+     * Применяет до 100 операций над узлами и связями в одной Mongo-транзакции. Для операций connect. Передайте source_node_id (откуда), target_node_id (куда) и source_port (выход исходного шага). У целевого шага вход один. Полей from_port и to_port нет. Используйте reply для ответа пользователя на сообщение с включённым ожиданием. Для условия ИИ используйте branch:<branch_id> с ID из config.ai_branches либо otherwise для резервной ветки. Перед соединением вызовите getAutomationNodes для исходного шага и скопируйте нужное значение из allowed_source_ports. Для обычного продолжения используйте next, если он есть в списке. Если ID шага уже занят, прочитайте этот шаг через getAutomationNodes. Если нужные настройки уже сохранены, пропустите создание. Для изменения используйте update_node с тем же node_id. Новый ID нужен только для отдельного шага. При повторе ID внутри одного пакета устраните повтор и отправьте исправленный пакет. Пример тела запроса для автоматизации «Для диалогов». Он добавляет вход по сегменту и сообщение, соединяет их и подключает существующий системный узел «Начало» к тому же сообщению. Подставьте реальный segment_id, текущую expected_draft_revision и ID системного узла вместо UUID, оканчивающегося на 0003. Для operation_id и новых node_id создайте свои UUID и сохраняйте их при повторе того же запроса. {\"operation_id\":\"550e8400-e29b-41d4-a716-446655440000\",\"expected_draft_revision\":1,\"operations\":[{\"kind\":\"add_node\",\"node_id\":\"550e8400-e29b-41d4-a716-446655440001\",\"node_type\":\"trigger.segment_entered\",\"name\":\"Вступление в сегмент\",\"config\":{\"segment_id\":\"507f1f77bcf86cd799439011\"}},{\"kind\":\"add_node\",\"node_id\":\"550e8400-e29b-41d4-a716-446655440002\",\"node_type\":\"action.message\",\"name\":\"Подтверждение регистрации\",\"config\":{\"message_text\":\"Вы зарегистрированы. До встречи!\",\"message_target_type\":\"current_context\"}},{\"kind\":\"connect\",\"source_node_id\":\"550e8400-e29b-41d4-a716-446655440001\",\"target_node_id\":\"550e8400-e29b-41d4-a716-446655440002\",\"source_port\":\"next\"},{\"kind\":\"connect\",\"source_node_id\":\"550e8400-e29b-41d4-a716-446655440003\",\"target_node_id\":\"550e8400-e29b-41d4-a716-446655440002\",\"source_port\":\"next\"}]} Для вложений в нескольких шагах получите их настройки через getAutomationNodes по списку node_ids. При передаче config в update_node он заменяется целиком. Сохраните исходные поля и нужные вложения. Для нового пакета используйте новый operation_id. Если ответ потерялся, повторите тот же пакет с тем же operation_id. Для шага action.message перенесите значение fileId из ответа импорта в config.message_attachments, например [{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440021\"}]. В каждом элементе допустимо только поле attachment_id. Пример для двух шагов с разными файлами {\"operation_id\":\"550e8400-e29b-41d4-a716-446655440010\",\"expected_draft_revision\":7,\"operations\":[{\"kind\":\"update_node\",\"node_id\":\"550e8400-e29b-41d4-a716-446655440011\",\"config\":{\"message_text\":\"Программа\",\"message_target_type\":\"current_context\",\"message_attachments\":[{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440021\"}]}},{\"kind\":\"update_node\",\"node_id\":\"550e8400-e29b-41d4-a716-446655440012\",\"config\":{\"message_text\":\"Расписание\",\"message_target_type\":\"current_context\",\"message_attachments\":[{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440022\"}]}}]} Для настройки шагов получите их config_schema и default_config через getNodeTypes с catalog_ids. MCP получает operation_id, draft_revision этой записи и generated_ids только для назначенных сервером UUID. Индекс в generated_ids начинается с нуля. HTTP без response возвращает схему, response=changes даёт изменения редактору. Успех означает, что весь пакет сохранён. Ошибка проверки отклоняет весь пакет, а при потере ответа повторяйте тот же запрос с прежним operation_id. Для новой схемы возьмите start_node_id из ответа на создание, добавьте дополнительные триггеры перед исполняемыми шагами, затем связи. Подключите каждый вход к первому шагу, если для него не задана отдельная ветка. После создания всех связей вызовите layoutAutomation с ревизией из ответа. Он компактно разместит весь граф по связям. Без position при создании используется временная сетка. При точечных правках существующей схемы сохраняйте её расположение. Полную раскладку запускайте по запросу пользователя.
+     * Атомарно применить смысловые изменения черновика
      */
     batchRaw(requestParameters: BatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Batch200Response>>;
     /**
-     * 100 Mongo-. connect. source_node_id (), target_node_id () source_port ( ). . from_port to_port . reply . branch:<branch_id> ID config.ai_branches otherwise . getAutomationNodes allowed_source_ports. next, . ID , getAutomationNodes. , . update_node node_id. ID . ID . . , . segment_id, expected_draft_revision ID UUID, 0003. operation_id node_id UUID . {\"operation_id\":\"550e8400-e29b-41d4-a716-446655440000\",\"expected_draft_revision\":1,\"operations\":[{\"kind\":\"add_node\",\"node_id\":\"550e8400-e29b-41d4-a716-446655440001\",\"node_type\":\"trigger.segment_entered\",\"name\":\" \",\"config\":{\"segment_id\":\"507f1f77bcf86cd799439011\"}},{\"kind\":\"add_node\",\"node_id\":\"550e8400-e29b-41d4-a716-446655440002\",\"node_type\":\"action.message\",\"name\":\" \",\"config\":{\"message_text\":\" . !\",\"message_target_type\":\"current_context\"}},{\"kind\":\"connect\",\"source_node_id\":\"550e8400-e29b-41d4-a716-446655440001\",\"target_node_id\":\"550e8400-e29b-41d4-a716-446655440002\",\"source_port\":\"next\"},{\"kind\":\"connect\",\"source_node_id\":\"550e8400-e29b-41d4-a716-446655440003\",\"target_node_id\":\"550e8400-e29b-41d4-a716-446655440002\",\"source_port\":\"next\"}]} getAutomationNodes node_ids. config update_node . . operation_id. , operation_id. action.message fileId config.message_attachments, [{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440021\"}]. attachment_id. {\"operation_id\":\"550e8400-e29b-41d4-a716-446655440010\",\"expected_draft_revision\":7,\"operations\":[{\"kind\":\"update_node\",\"node_id\":\"550e8400-e29b-41d4-a716-446655440011\",\"config\":{\"message_text\":\"\",\"message_target_type\":\"current_context\",\"message_attachments\":[{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440021\"}]}},{\"kind\":\"update_node\",\"node_id\":\"550e8400-e29b-41d4-a716-446655440012\",\"config\":{\"message_text\":\"\",\"message_target_type\":\"current_context\",\"message_attachments\":[{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440022\"}]}}]} config_schema default_config getNodeTypes catalog_ids. MCP operation_id, draft_revision generated_ids UUID. generated_ids . HTTP response , response=changes . , . , operation_id. start_node_id , , . , . layoutAutomation . . position . . .
-     *
+     * Применяет до 100 операций над узлами и связями в одной Mongo-транзакции. Для операций connect. Передайте source_node_id (откуда), target_node_id (куда) и source_port (выход исходного шага). У целевого шага вход один. Полей from_port и to_port нет. Используйте reply для ответа пользователя на сообщение с включённым ожиданием. Для условия ИИ используйте branch:<branch_id> с ID из config.ai_branches либо otherwise для резервной ветки. Перед соединением вызовите getAutomationNodes для исходного шага и скопируйте нужное значение из allowed_source_ports. Для обычного продолжения используйте next, если он есть в списке. Если ID шага уже занят, прочитайте этот шаг через getAutomationNodes. Если нужные настройки уже сохранены, пропустите создание. Для изменения используйте update_node с тем же node_id. Новый ID нужен только для отдельного шага. При повторе ID внутри одного пакета устраните повтор и отправьте исправленный пакет. Пример тела запроса для автоматизации «Для диалогов». Он добавляет вход по сегменту и сообщение, соединяет их и подключает существующий системный узел «Начало» к тому же сообщению. Подставьте реальный segment_id, текущую expected_draft_revision и ID системного узла вместо UUID, оканчивающегося на 0003. Для operation_id и новых node_id создайте свои UUID и сохраняйте их при повторе того же запроса. {\"operation_id\":\"550e8400-e29b-41d4-a716-446655440000\",\"expected_draft_revision\":1,\"operations\":[{\"kind\":\"add_node\",\"node_id\":\"550e8400-e29b-41d4-a716-446655440001\",\"node_type\":\"trigger.segment_entered\",\"name\":\"Вступление в сегмент\",\"config\":{\"segment_id\":\"507f1f77bcf86cd799439011\"}},{\"kind\":\"add_node\",\"node_id\":\"550e8400-e29b-41d4-a716-446655440002\",\"node_type\":\"action.message\",\"name\":\"Подтверждение регистрации\",\"config\":{\"message_text\":\"Вы зарегистрированы. До встречи!\",\"message_target_type\":\"current_context\"}},{\"kind\":\"connect\",\"source_node_id\":\"550e8400-e29b-41d4-a716-446655440001\",\"target_node_id\":\"550e8400-e29b-41d4-a716-446655440002\",\"source_port\":\"next\"},{\"kind\":\"connect\",\"source_node_id\":\"550e8400-e29b-41d4-a716-446655440003\",\"target_node_id\":\"550e8400-e29b-41d4-a716-446655440002\",\"source_port\":\"next\"}]} Для вложений в нескольких шагах получите их настройки через getAutomationNodes по списку node_ids. При передаче config в update_node он заменяется целиком. Сохраните исходные поля и нужные вложения. Для нового пакета используйте новый operation_id. Если ответ потерялся, повторите тот же пакет с тем же operation_id. Для шага action.message перенесите значение fileId из ответа импорта в config.message_attachments, например [{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440021\"}]. В каждом элементе допустимо только поле attachment_id. Пример для двух шагов с разными файлами {\"operation_id\":\"550e8400-e29b-41d4-a716-446655440010\",\"expected_draft_revision\":7,\"operations\":[{\"kind\":\"update_node\",\"node_id\":\"550e8400-e29b-41d4-a716-446655440011\",\"config\":{\"message_text\":\"Программа\",\"message_target_type\":\"current_context\",\"message_attachments\":[{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440021\"}]}},{\"kind\":\"update_node\",\"node_id\":\"550e8400-e29b-41d4-a716-446655440012\",\"config\":{\"message_text\":\"Расписание\",\"message_target_type\":\"current_context\",\"message_attachments\":[{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440022\"}]}}]} Для настройки шагов получите их config_schema и default_config через getNodeTypes с catalog_ids. MCP получает operation_id, draft_revision этой записи и generated_ids только для назначенных сервером UUID. Индекс в generated_ids начинается с нуля. HTTP без response возвращает схему, response=changes даёт изменения редактору. Успех означает, что весь пакет сохранён. Ошибка проверки отклоняет весь пакет, а при потере ответа повторяйте тот же запрос с прежним operation_id. Для новой схемы возьмите start_node_id из ответа на создание, добавьте дополнительные триггеры перед исполняемыми шагами, затем связи. Подключите каждый вход к первому шагу, если для него не задана отдельная ветка. После создания всех связей вызовите layoutAutomation с ревизией из ответа. Он компактно разместит весь граф по связям. Без position при создании используется временная сетка. При точечных правках существующей схемы сохраняйте её расположение. Полную раскладку запускайте по запросу пользователя.
+     * Атомарно применить смысловые изменения черновика
      */
     batch(requestParameters: BatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Batch200Response>;
     /**
-     * . Runner. .
-     *
+     * Проверяет подключение и отсутствие подтверждённой доставки. Создаёт одну задачу в существующей очереди Runner. Не перезапускает процесс целиком и не снимает паузы.
+     * Повторить выбранный шаг отправки после восстановления канала
      */
     channelsDeliveryRecoveryRetryRaw(requestParameters: ChannelsDeliveryRecoveryRetryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RetryAutomationTaskResponseDto>>;
     /**
-     * . Runner. .
-     *
+     * Проверяет подключение и отсутствие подтверждённой доставки. Создаёт одну задачу в существующей очереди Runner. Не перезапускает процесс целиком и не снимает паузы.
+     * Повторить выбранный шаг отправки после восстановления канала
      */
     channelsDeliveryRecoveryRetry(requestParameters: ChannelsDeliveryRecoveryRetryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<RetryAutomationTaskResponseDto>;
     /**
-     * , .
-     *
+     * Снимает указанное назначение, останавливает его незавершённые запуски и отключает старые кнопки.
+     * Исключить из автоматизации в диалоге
      */
     deleteDialogsAssignmentsRaw(requestParameters: DeleteDialogsAssignmentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
     /**
-     * , .
-     *
+     * Снимает указанное назначение, останавливает его незавершённые запуски и отключает старые кнопки.
+     * Исключить из автоматизации в диалоге
      */
     deleteDialogsAssignments(requestParameters: DeleteDialogsAssignmentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
     /**
-     * . . , , .
-     *
+     * Позволяет разъединить шаги автоматизации в черновике. Удаляется один переход. Оба шага, остальные связи, опубликованная версия и текущие запуски сохраняются.
+     * Удалить связь между шагами
      */
     deleteEdgesRaw(requestParameters: DeleteEdgesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
     /**
-     * . . , , .
-     *
+     * Позволяет разъединить шаги автоматизации в черновике. Удаляется один переход. Оба шага, остальные связи, опубликованная версия и текущие запуски сохраняются.
+     * Удалить связь между шагами
      */
     deleteEdges(requestParameters: DeleteEdgesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
     /**
-     * . .
-     *
+     * Удаляет узел автоматизации и все его входящие и исходящие связи в черновике. Опубликованная версия не меняется.
+     * Удалить шаг автоматизации вместе со связями
      */
     deleteNodesRaw(requestParameters: DeleteNodesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
     /**
-     * . .
-     *
+     * Удаляет узел автоматизации и все его входящие и исходящие связи в черновике. Опубликованная версия не меняется.
+     * Удалить шаг автоматизации вместе со связями
      */
     deleteNodes(requestParameters: DeleteNodesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
     /**
-     * cancelled. .
-     *
+     * Атомарно переводит ожидающую сессию в состояние cancelled. Уже совпавшая или завершённая сессия остаётся без изменений.
+     * Отменить ожидание тестового события
      */
     deleteTestTriggerSessionsRaw(requestParameters: DeleteTestTriggerSessionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationTriggerTestSessionResponseDto>>;
     /**
-     * cancelled. .
-     *
+     * Атомарно переводит ожидающую сессию в состояние cancelled. Уже совпавшая или завершённая сессия остаётся без изменений.
+     * Отменить ожидание тестового события
      */
     deleteTestTriggerSessions(requestParameters: DeleteTestTriggerSessionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationTriggerTestSessionResponseDto>;
     /**
-     * . .
-     *
+     * Запрашивает рабочий запуск опубликованной автоматизации в указанном диалоге. Действующее назначение не запускается повторно.
+     * Добавить диалог в автоматизацию с выбранного шага
      */
     dialogsAssignmentsRaw(requestParameters: DialogsAssignmentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StartDialogAssignmentResultDto>>;
     /**
-     * . .
-     *
+     * Запрашивает рабочий запуск опубликованной автоматизации в указанном диалоге. Действующее назначение не запускается повторно.
+     * Добавить диалог в автоматизацию с выбранного шага
      */
     dialogsAssignments(requestParameters: DialogsAssignmentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StartDialogAssignmentResultDto>;
     /**
-     * source_node_id (), target_node_id () source_port ( ). . from_port to_port . reply . branch:<branch_id> ID config.ai_branches otherwise . getAutomationNodes allowed_source_ports. next, . operation_id. . . next , .
-     *
+     * Передайте source_node_id (откуда), target_node_id (куда) и source_port (выход исходного шага). У целевого шага вход один. Полей from_port и to_port нет. Используйте reply для ответа пользователя на сообщение с включённым ожиданием. Для условия ИИ используйте branch:<branch_id> с ID из config.ai_branches либо otherwise для резервной ветки. Перед соединением вызовите getAutomationNodes для исходного шага и скопируйте нужное значение из allowed_source_ports. Для обычного продолжения используйте next, если он есть в списке. При повторе запроса передайте тот же operation_id. Проверка и публикация черновика выявляют недопустимые ветви и циклы. Источники запуска нельзя соединять друг с другом. По умолчанию соедините выход next узла «Начало» и каждого дополнительного триггера с первым действием, если пользователь не задал отдельные ветки.
+     * Добавить связь между шагами автоматизации
      */
     edgesRaw(requestParameters: EdgesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationEdgeResponseDto>>;
     /**
-     * source_node_id (), target_node_id () source_port ( ). . from_port to_port . reply . branch:<branch_id> ID config.ai_branches otherwise . getAutomationNodes allowed_source_ports. next, . operation_id. . . next , .
-     *
+     * Передайте source_node_id (откуда), target_node_id (куда) и source_port (выход исходного шага). У целевого шага вход один. Полей from_port и to_port нет. Используйте reply для ответа пользователя на сообщение с включённым ожиданием. Для условия ИИ используйте branch:<branch_id> с ID из config.ai_branches либо otherwise для резервной ветки. Перед соединением вызовите getAutomationNodes для исходного шага и скопируйте нужное значение из allowed_source_ports. Для обычного продолжения используйте next, если он есть в списке. При повторе запроса передайте тот же operation_id. Проверка и публикация черновика выявляют недопустимые ветви и циклы. Источники запуска нельзя соединять друг с другом. По умолчанию соедините выход next узла «Начало» и каждого дополнительного триггера с первым действием, если пользователь не задал отдельные ветки.
+     * Добавить связь между шагами автоматизации
      */
     edges(requestParameters: EdgesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationEdgeResponseDto>;
     /**
-     * mathjs-, . evaluate=false variables[].reference. evaluate=true ; null. , , . result_type . valid=false error .
-     *
+     * Чистая проверка тем же mathjs-вычислителем, что используется в шаге изменения переменной. evaluate=false проверяет синтаксис и возвращает ссылки variables[].reference. evaluate=true вычисляет только на переданных пробных значениях; отсутствующие значения считаются null. Не запускает сценарий, не читает и не изменяет реальные переменные, не вызывает ИИ. result_type показывает тип результата. При ошибке valid=false и error содержит пояснение.
+     * Проверить и вычислить формулу на пробных значениях
      */
     formulaPreviewRaw(requestParameters: FormulaPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationFormulaPreviewResponseDto>>;
     /**
-     * mathjs-, . evaluate=false variables[].reference. evaluate=true ; null. , , . result_type . valid=false error .
-     *
+     * Чистая проверка тем же mathjs-вычислителем, что используется в шаге изменения переменной. evaluate=false проверяет синтаксис и возвращает ссылки variables[].reference. evaluate=true вычисляет только на переданных пробных значениях; отсутствующие значения считаются null. Не запускает сценарий, не читает и не изменяет реальные переменные, не вызывает ИИ. result_type показывает тип результата. При ошибке valid=false и error содержит пояснение.
+     * Проверить и вычислить формулу на пробных значениях
      */
     formulaPreview(requestParameters: FormulaPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationFormulaPreviewResponseDto>;
     /**
-     * , .
-     *
+     * Возвращает подтверждённые файлы, которые можно использовать в шагах указанной автоматизации.
+     * Получить вложения автоматизации для редактора
      */
     getAttachmentsRaw(requestParameters: GetAttachmentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationAttachmentsResponseDto>>;
     /**
-     * , .
-     *
+     * Возвращает подтверждённые файлы, которые можно использовать в шагах указанной автоматизации.
+     * Получить вложения автоматизации для редактора
      */
     getAttachments(requestParameters: GetAttachmentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationAttachmentsResponseDto>;
     /**
-     * , .
-     * ,
+     * Возвращает сводку ошибок и процессов выбранной автоматизации, для которых требуется действие пользователя.
+     * Ошибки и процессы автоматизации, требующие внимания
      */
     getAttentionRaw(requestParameters: GetAttentionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationAttentionSummaryDto>>;
     /**
-     * , .
-     * ,
+     * Возвращает сводку ошибок и процессов выбранной автоматизации, для которых требуется действие пользователя.
+     * Ошибки и процессы автоматизации, требующие внимания
      */
     getAttention(requestParameters: GetAttentionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationAttentionSummaryDto>;
     /**
-     * , . . , has_more true.
-     *
+     * Возвращает до десяти автоматизаций проекта, которые вызывают эту точку входа в текущей опубликованной версии. Черновики и предыдущие версии не учитываются. Если есть другие вызовы, has_more равно true.
+     * Проверить использование точки входа перед удалением
      */
     getCallEntriesCallersRaw(requestParameters: GetCallEntriesCallersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationEntryCallersDto>>;
     /**
-     * , . . , has_more true.
-     *
+     * Возвращает до десяти автоматизаций проекта, которые вызывают эту точку входа в текущей опубликованной версии. Черновики и предыдущие версии не учитываются. Если есть другие вызовы, has_more равно true.
+     * Проверить использование точки входа перед удалением
      */
     getCallEntriesCallers(requestParameters: GetCallEntriesCallersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationEntryCallersDto>;
     /**
-     * . , .
-     * -
+     * Показывает активные ошибки этого канала. История диалогов не сканируется, тестовые и отменённые процессы исключены.
+     * Неотправленные сообщения автоматизаций из-за подключения канала
      */
     getChannelsDeliveryRecoveryRaw(requestParameters: GetChannelsDeliveryRecoveryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ChannelDeliveryRecoveryPageDto>>;
     /**
-     * . , .
-     * -
+     * Показывает активные ошибки этого канала. История диалогов не сканируется, тестовые и отменённые процессы исключены.
+     * Неотправленные сообщения автоматизаций из-за подключения канала
      */
     getChannelsDeliveryRecovery(requestParameters: GetChannelsDeliveryRecoveryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ChannelDeliveryRecoveryPageDto>;
     /**
-     * , , .
-     *
+     * Показывает действующие назначения, включая завершённые сценарии, до исключения контакта.
+     * Назначенные автоматизации диалога
      */
     getDialogsAssignmentsRaw(requestParameters: GetDialogsAssignmentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogAutomationAssignmentsDto>>;
     /**
-     * , , .
-     *
+     * Показывает действующие назначения, включая завершённые сценарии, до исключения контакта.
+     * Назначенные автоматизации диалога
      */
     getDialogsAssignments(requestParameters: GetDialogsAssignmentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogAutomationAssignmentsDto>;
     /**
-     * .
-     *
+     * Возвращает новые процессы первыми и добавляет название связанной автоматизации.
+     * Получить процессы автоматизаций в диалоге
      */
     getDialogsRunsRaw(requestParameters: GetDialogsRunsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogAutomationRunsResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает новые процессы первыми и добавляет название связанной автоматизации.
+     * Получить процессы автоматизаций в диалоге
      */
     getDialogsRuns(requestParameters: GetDialogsRunsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogAutomationRunsResponseDto>;
     /**
-     * MCP. . action.set_variable variable_operation=formula, variable_formula variable_value_type, variable_value. {{ }}: number(run.year). previewFormula. variable_value .
-     *
+     * Общий справочник для интерфейса и MCP. Только перечисленные функции и операции поддерживаются. Для action.set_variable задайте variable_operation=formula, variable_formula и variable_value_type, удалите variable_value. Переменные записываются без {{ }}: number(run.year). Перед сохранением проверьте выражение через previewFormula. Обычный variable_value не вычисляет формулы.
+     * Получить функции и примеры формул изменения переменной
      */
     getFormulaCatalogRaw(requestParameters: GetFormulaCatalogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationFormulaCatalogDto>>;
     /**
-     * MCP. . action.set_variable variable_operation=formula, variable_formula variable_value_type, variable_value. {{ }}: number(run.year). previewFormula. variable_value .
-     *
+     * Общий справочник для интерфейса и MCP. Только перечисленные функции и операции поддерживаются. Для action.set_variable задайте variable_operation=formula, variable_formula и variable_value_type, удалите variable_value. Переменные записываются без {{ }}: number(run.year). Перед сохранением проверьте выражение через previewFormula. Обычный variable_value не вычисляет формулы.
+     * Получить функции и примеры формул изменения переменной
      */
     getFormulaCatalog(requestParameters: GetFormulaCatalogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationFormulaCatalogDto>;
     /**
-     * .
-     *
+     * Возвращает доступные воронки проекта и их этапы для настройки шагов автоматизации.
+     * Получить воронки и этапы для шагов автоматизации
      */
     getFunnelOptionsRaw(requestParameters: GetFunnelOptionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FunnelOptionsResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает доступные воронки проекта и их этапы для настройки шагов автоматизации.
+     * Получить воронки и этапы для шагов автоматизации
      */
     getFunnelOptions(requestParameters: GetFunnelOptionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FunnelOptionsResponseDto>;
     /**
-     * nodes/edges React Flow JSON. searchAutomationNodes, getAutomationNodes: . ID start_node_id .
-     *
+     * Возвращает смысловые nodes/edges черновика или опубликованной версии без React Flow JSON. Для выборочного чтения сначала используйте searchAutomationNodes, затем getAutomationNodes: они не загружают весь граф в контекст. После создания ID системного шага «Начало» уже есть в start_node_id ответа на создание.
+     * Получить нормализованный граф
      */
     getGraphRaw(requestParameters: GetGraphRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationGraphResponseDto>>;
     /**
-     * nodes/edges React Flow JSON. searchAutomationNodes, getAutomationNodes: . ID start_node_id .
-     *
+     * Возвращает смысловые nodes/edges черновика или опубликованной версии без React Flow JSON. Для выборочного чтения сначала используйте searchAutomationNodes, затем getAutomationNodes: они не загружают весь граф в контекст. После создания ID системного шага «Начало» уже есть в start_node_id ответа на создание.
+     * Получить нормализованный граф
      */
     getGraph(requestParameters: GetGraphRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationGraphResponseDto>;
     /**
-     * , .
-     *
+     * Возвращает статус операции текущего автора и количество найденных, решённых и пропущенных ошибок.
+     * Получить прогресс массового закрытия ошибок автоматизации
      */
     getIncidentResolutionsRaw(requestParameters: GetIncidentResolutionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationIncidentResolutionDto>>;
     /**
-     * , .
-     *
+     * Возвращает статус операции текущего автора и количество найденных, решённых и пропущенных ошибок.
+     * Получить прогресс массового закрытия ошибок автоматизации
      */
     getIncidentResolutions(requestParameters: GetIncidentResolutionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationIncidentResolutionDto>;
     /**
-     * . catalog_ids=[\"action.table_write\"]. config_schema , default_config . catalog_ids MCP . next_cursor cursor.
-     *
+     * Возвращает параметры и схему настройки выбранных типов шагов. Для шага «Изменить строку таблицы» передайте catalog_ids=[\"action.table_write\"]. В ответе config_schema с обязательными полями и форматами, default_config для начальной настройки и именованные выходы. Без catalog_ids в MCP возвращается краткая страница каталога. Для продолжения передайте next_cursor в cursor.
+     * Получить каталог типов шагов и схему параметров шага
      */
     getNodeTypesRaw(requestParameters: GetNodeTypesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetNodeTypes200Response>>;
     /**
-     * . catalog_ids=[\"action.table_write\"]. config_schema , default_config . catalog_ids MCP . next_cursor cursor.
-     *
+     * Возвращает параметры и схему настройки выбранных типов шагов. Для шага «Изменить строку таблицы» передайте catalog_ids=[\"action.table_write\"]. В ответе config_schema с обязательными полями и форматами, default_config для начальной настройки и именованные выходы. Без catalog_ids в MCP возвращается краткая страница каталога. Для продолжения передайте next_cursor в cursor.
+     * Получить каталог типов шагов и схему параметров шага
      */
     getNodeTypes(requestParameters: GetNodeTypesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetNodeTypes200Response>;
     /**
-     * 20 UUID . allowed_source_ports source_port . ID searchAutomationNodes. expected_revision , . include_edges ; ID . ID missing_node_ids.
-     *
+     * Читает полные настройки до 20 шагов по UUID без загрузки остальных шагов. Поле allowed_source_ports содержит точные значения source_port для новых связей. ID шагов можно получить через searchAutomationNodes. Передайте expected_revision из поиска, чтобы не смешивать версии. include_edges добавляет ограниченную страницу входящих и исходящих связей; соседние шаги читаются отдельным запросом по ID из связей. Отсутствующие ID перечисляются в missing_node_ids.
+     * Получить выбранные шаги автоматизации и их связи
      */
     getNodesRaw(requestParameters: GetNodesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationNodesResponseDto>>;
     /**
-     * 20 UUID . allowed_source_ports source_port . ID searchAutomationNodes. expected_revision , . include_edges ; ID . ID missing_node_ids.
-     *
+     * Читает полные настройки до 20 шагов по UUID без загрузки остальных шагов. Поле allowed_source_ports содержит точные значения source_port для новых связей. ID шагов можно получить через searchAutomationNodes. Передайте expected_revision из поиска, чтобы не смешивать версии. include_edges добавляет ограниченную страницу входящих и исходящих связей; соседние шаги читаются отдельным запросом по ID из связей. Отсутствующие ID перечисляются в missing_node_ids.
+     * Получить выбранные шаги автоматизации и их связи
      */
     getNodes(requestParameters: GetNodesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationNodesResponseDto>;
     /**
-     * . .
-     * JSON- HTTP-
+     * Возвращает сохранённый пример для выбора полей ответа в редакторе. Пример общий для проекта и не входит в настройки выполнения шага.
+     * Получить пример JSON-ответа HTTP-шага
      */
     getNodesHttpResponseSampleRaw(requestParameters: GetNodesHttpResponseSampleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationHttpResponseSampleDto>>;
     /**
-     * . .
-     * JSON- HTTP-
+     * Возвращает сохранённый пример для выбора полей ответа в редакторе. Пример общий для проекта и не входит в настройки выполнения шага.
+     * Получить пример JSON-ответа HTTP-шага
      */
     getNodesHttpResponseSample(requestParameters: GetNodesHttpResponseSampleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationHttpResponseSampleDto>;
     /**
-     * (search) (types). types=[\"action.table_write\"]. ID, , , . node_ids UUID. getAutomationNodes node_ids expected_revision . getGraph.
-     * ID, ,
+     * В одной автоматизации ищет существующие шаги по части названия или текста сообщения (search) и по типам (types). Для поиска шага «Изменить строку таблицы» по типу передайте types=[\"action.table_write\"]. Возвращает ID, название, тип, ревизию и курсор. node_ids ограничивает поиск точными UUID. Полные настройки доступны через getAutomationNodes с node_ids и expected_revision из ответа. Для обзора схемы используйте getGraph.
+     * Найти шаг автоматизации по ID, типу, названию или тексту
      */
     getNodesSearchRaw(requestParameters: GetNodesSearchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationNodeSearchResponseDto>>;
     /**
-     * (search) (types). types=[\"action.table_write\"]. ID, , , . node_ids UUID. getAutomationNodes node_ids expected_revision . getGraph.
-     * ID, ,
+     * В одной автоматизации ищет существующие шаги по части названия или текста сообщения (search) и по типам (types). Для поиска шага «Изменить строку таблицы» по типу передайте types=[\"action.table_write\"]. Возвращает ID, название, тип, ревизию и курсор. node_ids ограничивает поиск точными UUID. Полные настройки доступны через getAutomationNodes с node_ids и expected_revision из ответа. Для обзора схемы используйте getGraph.
+     * Найти шаг автоматизации по ID, типу, названию или тексту
      */
     getNodesSearch(requestParameters: GetNodesSearchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationNodeSearchResponseDto>;
     /**
-     * reconnect; compaction snapshot .
-     * sequence
+     * Используется при reconnect; после compaction клиент заново получает snapshot графа.
+     * Получить операции после sequence
      */
     getOperationsRaw(requestParameters: GetOperationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationOperationsResponseDto>>;
     /**
-     * reconnect; compaction snapshot .
-     * sequence
+     * Используется при reconnect; после compaction клиент заново получает snapshot графа.
+     * Получить операции после sequence
      */
     getOperations(requestParameters: GetOperationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationOperationsResponseDto>;
     /**
-     * . .
-     *
+     * Возвращает группы и активных операторов проекта для настройки передачи и проверки назначения. Доступ оператора к конкретному диалогу проверяется при выполнении шага.
+     * Получить операторов и группы для шагов автоматизации
      */
     getOperatorOptionsRaw(requestParameters: GetOperatorOptionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationOperatorOptionsDto>>;
     /**
-     * . .
-     *
+     * Возвращает группы и активных операторов проекта для настройки передачи и проверки назначения. Доступ оператора к конкретному диалогу проверяется при выполнении шага.
+     * Получить операторов и группы для шагов автоматизации
      */
     getOperatorOptions(requestParameters: GetOperatorOptionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationOperatorOptionsDto>;
     /**
-     * ID. ID . .
-     *
+     * Страница метаданных с поиском и выборкой по ID. При выборе по ID включает названия опубликованных точек входа. Не вычисляет неопубликованные изменения.
+     * Выбрать автоматизации проекта
      */
     getOptionsRaw(requestParameters: GetOptionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationOptionsResponseDto>>;
     /**
-     * ID. ID . .
-     *
+     * Страница метаданных с поиском и выборкой по ID. При выборе по ID включает названия опубликованных точек входа. Не вычисляет неопубликованные изменения.
+     * Выбрать автоматизации проекта
      */
     getOptions(requestParameters: GetOptionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationOptionsResponseDto>;
     /**
-     * .
-     *
+     * Возвращает данные выбранных запусков для отображения ссылок на процессы автоматизации.
+     * Получить названия и состояния запусков проекта
      */
     getRunReferencesRaw(requestParameters: GetRunReferencesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<ProjectReferenceDto>>>;
     /**
-     * .
-     *
+     * Возвращает данные выбранных запусков для отображения ссылок на процессы автоматизации.
+     * Получить названия и состояния запусков проекта
      */
     getRunReferences(requestParameters: GetRunReferencesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<ProjectReferenceDto>>;
     /**
-     * . , , . state=active.
-     *
+     * Показывает процессы автоматизации постранично. Историю запусков можно отфильтровать по состоянию, времени старта, контакту или диалогу. Для активных запусков укажите state=active.
+     * Получить список запусков автоматизации
      */
     getRunsRaw(requestParameters: GetRunsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationRunsResponseDto>>;
     /**
-     * . , , . state=active.
-     *
+     * Показывает процессы автоматизации постранично. Историю запусков можно отфильтровать по состоянию, времени старта, контакту или диалогу. Для активных запусков укажите state=active.
+     * Получить список запусков автоматизации
      */
     getRuns(requestParameters: GetRunsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationRunsResponseDto>;
     /**
-     * , , , .
-     *
+     * Возвращает процесс и его шаги, включая попытки, аренды, время готовности и статус каждого шага.
+     * Получить историю выполнения одного запуска автоматизации и статусы его шагов
      */
     getRuns2Raw(requestParameters: GetRuns2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationRunDetailResponseDto>>;
     /**
-     * , , , .
-     *
+     * Возвращает процесс и его шаги, включая попытки, аренды, время готовности и статус каждого шага.
+     * Получить историю выполнения одного запуска автоматизации и статусы его шагов
      */
     getRuns2(requestParameters: GetRuns2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationRunDetailResponseDto>;
     /**
-     * , .
-     *
+     * Возвращает состояние, последнее проверенное событие и результат запуска зафиксированной тестовой версии.
+     * Получить состояние сессии проверки триггера
      */
     getTestTriggerSessionsRaw(requestParameters: GetTestTriggerSessionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationTriggerTestSessionResponseDto>>;
     /**
-     * , .
-     *
+     * Возвращает состояние, последнее проверенное событие и результат запуска зафиксированной тестовой версии.
+     * Получить состояние сессии проверки триггера
      */
     getTestTriggerSessions(requestParameters: GetTestTriggerSessionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationTriggerTestSessionResponseDto>;
     /**
-     * null, .
-     *
+     * Возвращает последнюю сохранённую сессию проверки триггера для этой автоматизации и текущего пользователя либо null, если сессий ещё нет.
+     * Получить последнюю сессию проверки триггера текущего пользователя
      */
     getTestTriggerSessionsCurrentRaw(requestParameters: GetTestTriggerSessionsCurrentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationTriggerTestSessionResponseDto>>;
     /**
-     * null, .
-     *
+     * Возвращает последнюю сохранённую сессию проверки триггера для этой автоматизации и текущего пользователя либо null, если сессий ещё нет.
+     * Получить последнюю сессию проверки триггера текущего пользователя
      */
     getTestTriggerSessionsCurrent(requestParameters: GetTestTriggerSessionsCurrentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationTriggerTestSessionResponseDto>;
     /**
-     * . .
-     *
+     * Возвращает число разных клиентов с открытым вопросом на выбранных шагах. Учитываются рабочие процессы.
+     * От скольких клиентов ждут ответа на каждом шаге
      */
     getWaitingClientsRaw(requestParameters: GetWaitingClientsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationWaitingClientsResponseDto>>;
     /**
-     * . .
-     *
+     * Возвращает число разных клиентов с открытым вопросом на выбранных шагах. Учитываются рабочие процессы.
+     * От скольких клиентов ждут ответа на каждом шаге
      */
     getWaitingClients(requestParameters: GetWaitingClientsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationWaitingClientsResponseDto>;
     /**
-     * . .
-     *
+     * Сохраняет фильтры и время открытия окна. Подбор и закрытие ошибок начинаются после подтверждения.
+     * Подготовить массовое закрытие ошибок
      */
     incidentResolutionsRaw(requestParameters: IncidentResolutionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationIncidentResolutionDto>>;
     /**
-     * . .
-     *
+     * Сохраняет фильтры и время открытия окна. Подбор и закрытие ошибок начинаются после подтверждения.
+     * Подготовить массовое закрытие ошибок
      */
     incidentResolutions(requestParameters: IncidentResolutionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationIncidentResolutionDto>;
     /**
-     * . .
-     *
+     * Отменяет подготовку до начала обработки ошибок. Уже запущенную обработку остановить этим методом нельзя.
+     * Отменить подготовку массового закрытия ошибок автоматизации
      */
     incidentResolutionsCancelRaw(requestParameters: IncidentResolutionsCancelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationIncidentResolutionDto>>;
     /**
-     * . .
-     *
+     * Отменяет подготовку до начала обработки ошибок. Уже запущенную обработку остановить этим методом нельзя.
+     * Отменить подготовку массового закрытия ошибок автоматизации
      */
     incidentResolutionsCancel(requestParameters: IncidentResolutionsCancelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationIncidentResolutionDto>;
     /**
-     * . , . ID .
-     *
+     * Позволяет запустить массовое закрытие ошибок по сохранённым фильтрам. Учитывает только ошибки, которые возникли до открытия операции и всё ещё требуют внимания. Повтор с тем же ID возвращает текущий результат.
+     * Подтвердить массовое закрытие ошибок автоматизации
      */
     incidentResolutionsConfirmRaw(requestParameters: IncidentResolutionsConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationIncidentResolutionDto>>;
     /**
-     * . , . ID .
-     *
+     * Позволяет запустить массовое закрытие ошибок по сохранённым фильтрам. Учитывает только ошибки, которые возникли до открытия операции и всё ещё требуют внимания. Повтор с тем же ID возвращает текущий результат.
+     * Подтвердить массовое закрытие ошибок автоматизации
      */
     incidentResolutionsConfirm(requestParameters: IncidentResolutionsConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationIncidentResolutionDto>;
     /**
-     * : , , , . . applyAutomationBatch , . ; . . MCP draft_revision . operation_id expected_draft_revision .
-     *
+     * Атомарно уплотняет весь черновик: размещает шаги слева направо по связям, сохраняет направление веток, учитывает высоту блоков, обратные связи и границы групп. Меняет только координаты и размеры групп. Для новой схемы создайте узлы и связи через applyAutomationBatch без ручного подбора координат, затем вызовите этот метод с ревизией из ответа. Для существующей схемы вызывайте при запросе на уплотнение или полную перераскладку; точечные правки не требуют этого метода. Редактор использует тот же алгоритм. MCP получает draft_revision и число перемещённых шагов. Повтор с тем же operation_id и expected_draft_revision не выполняет раскладку повторно.
+     * Компактно расположить шаги автоматизации по связям
      */
     layoutRaw(requestParameters: LayoutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Layout200Response>>;
     /**
-     * : , , , . . applyAutomationBatch , . ; . . MCP draft_revision . operation_id expected_draft_revision .
-     *
+     * Атомарно уплотняет весь черновик: размещает шаги слева направо по связям, сохраняет направление веток, учитывает высоту блоков, обратные связи и границы групп. Меняет только координаты и размеры групп. Для новой схемы создайте узлы и связи через applyAutomationBatch без ручного подбора координат, затем вызовите этот метод с ревизией из ответа. Для существующей схемы вызывайте при запросе на уплотнение или полную перераскладку; точечные правки не требуют этого метода. Редактор использует тот же алгоритм. MCP получает draft_revision и число перемещённых шагов. Повтор с тем же operation_id и expected_draft_revision не выполняет раскладку повторно.
+     * Компактно расположить шаги автоматизации по связям
      */
     layout(requestParameters: LayoutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Layout200Response>;
     /**
-     * . ID , getAutomationNodes. , . update_node node_id. ID . ID . config getNodeTypes catalog_ids. default_config config_schema . , . layoutAutomation . applyAutomationBatch. position . , getAutomationNodes include_edges. ID , searchAutomationNodes. . getGraph. .
-     *
+     * Создаёт один узел автоматизации выбранного типа. Если ID шага уже занят, прочитайте этот шаг через getAutomationNodes. Если нужные настройки уже сохранены, пропустите создание. Для изменения используйте update_node с тем же node_id. Новый ID нужен только для отдельного шага. При повторе ID внутри одного пакета устраните повтор и отправьте исправленный пакет. Перед заполнением config получите нужный элемент через getNodeTypes с catalog_ids. Используйте его default_config и config_schema вместо общей схемы конфигураций всех типов. Для новой схемы сначала создайте все дополнительные источники запуска, затем действия и связи. После этого вызовите layoutAutomation для компактной раскладки без ручного подбора координат. Полную схему удобнее создавать через applyAutomationBatch. Без position используется временная сетка по порядку добавления. Чтобы вставить шаг после кнопки, прочитайте её шаг и переходы через getAutomationNodes с include_edges. Если ID неизвестен, используйте searchAutomationNodes. Сохраните остальные переходы и расположение шагов. Для обзора всей схемы доступен getGraph. Источники запуска не могут иметь входящих связей.
+     * Добавить шаг в черновик автоматизации
      */
     nodesRaw(requestParameters: NodesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationNodeResponseDto>>;
     /**
-     * . ID , getAutomationNodes. , . update_node node_id. ID . ID . config getNodeTypes catalog_ids. default_config config_schema . , . layoutAutomation . applyAutomationBatch. position . , getAutomationNodes include_edges. ID , searchAutomationNodes. . getGraph. .
-     *
+     * Создаёт один узел автоматизации выбранного типа. Если ID шага уже занят, прочитайте этот шаг через getAutomationNodes. Если нужные настройки уже сохранены, пропустите создание. Для изменения используйте update_node с тем же node_id. Новый ID нужен только для отдельного шага. При повторе ID внутри одного пакета устраните повтор и отправьте исправленный пакет. Перед заполнением config получите нужный элемент через getNodeTypes с catalog_ids. Используйте его default_config и config_schema вместо общей схемы конфигураций всех типов. Для новой схемы сначала создайте все дополнительные источники запуска, затем действия и связи. После этого вызовите layoutAutomation для компактной раскладки без ручного подбора координат. Полную схему удобнее создавать через applyAutomationBatch. Без position используется временная сетка по порядку добавления. Чтобы вставить шаг после кнопки, прочитайте её шаг и переходы через getAutomationNodes с include_edges. Если ID неизвестен, используйте searchAutomationNodes. Сохраните остальные переходы и расположение шагов. Для обзора всей схемы доступен getGraph. Источники запуска не могут иметь входящих связей.
+     * Добавить шаг в черновик автоматизации
      */
     nodes(requestParameters: NodesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationNodeResponseDto>;
     /**
-     * . , . ; . , request_id .
-     *
+     * Выполняет текущий код в изолированной среде на указанных тестовых данных. Возвращает логи, выход и предполагаемые действия без их применения. Реальные данные проекта не читаются и не изменяются; существование ресурсов не проверяется. Ожидание ограничено, повтор с тем же request_id отклоняется в течение двух минут.
+     * Выполнить пробный запуск кода шага
      */
     nodesCodePreviewRaw(requestParameters: NodesCodePreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationCodePreviewResponseDto>>;
     /**
-     * . , . ; . , request_id .
-     *
+     * Выполняет текущий код в изолированной среде на указанных тестовых данных. Возвращает логи, выход и предполагаемые действия без их применения. Реальные данные проекта не читаются и не изменяются; существование ресурсов не проверяется. Ожидание ограничено, повтор с тем же request_id отклоняется в течение двух минут.
+     * Выполнить пробный запуск кода шага
      */
     nodesCodePreview(requestParameters: NodesCodePreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationCodePreviewResponseDto>;
     /**
-     * . . . JSON- . . request_id 10 .
-     * HTTP-
+     * Отправляет один готовый пробный запрос через сервис вебхуков. Оставленные шаблоны переменных отправляются как текст. Не запускает автоматизацию и не записывает переменные. JSON-ответ сохраняется как пример редактора. Ошибка сохранения примера возвращается отдельно от результата запроса. Повторная отправка с тем же request_id отклоняется в течение 10 минут.
+     * Выполнить пробный HTTP-запрос шага
      */
     nodesHttpPreviewRaw(requestParameters: NodesHttpPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationHttpPreviewResponseDto>>;
     /**
-     * . . . JSON- . . request_id 10 .
-     * HTTP-
+     * Отправляет один готовый пробный запрос через сервис вебхуков. Оставленные шаблоны переменных отправляются как текст. Не запускает автоматизацию и не записывает переменные. JSON-ответ сохраняется как пример редактора. Ошибка сохранения примера возвращается отдельно от результата запроса. Повторная отправка с тем же request_id отклоняется в течение 10 минут.
+     * Выполнить пробный HTTP-запрос шага
      */
     nodesHttpPreview(requestParameters: NodesHttpPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationHttpPreviewResponseDto>;
     /**
-     * . .
-     *
+     * Применяет канонические правила типа узла и проверяет связанные ресурсы. Не изменяет черновик.
+     * Проверить настройки шага без сохранения
      */
     nodesValidateRaw(requestParameters: NodesValidateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationNodeConfigValidationResponseDto>>;
     /**
-     * . .
-     *
+     * Применяет канонические правила типа узла и проверяет связанные ресурсы. Не изменяет черновик.
+     * Проверить настройки шага без сохранения
      */
     nodesValidate(requestParameters: NodesValidateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationNodeConfigValidationResponseDto>;
     /**
-     * , . , , . , .
-     *
+     * Проверяет схему и соответствие шагов между версиями, затем публикует новую версию. Текущие запуски, включая ожидающие и приостановленные, переходят на неё между шагами. Возврат к предыдущему шагу допустим через ответ клиента, кнопку сообщения или управляемый цикл.
+     * Опубликовать черновик как новую версию автоматизации
      */
     publishRaw(requestParameters: PublishRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationVersionInfoDto>>;
     /**
-     * , . , , . , .
-     *
+     * Проверяет схему и соответствие шагов между версиями, затем публикует новую версию. Текущие запуски, включая ожидающие и приостановленные, переходят на неё между шагами. Возврат к предыдущему шагу допустим через ответ клиента, кнопку сообщения или управляемый цикл.
+     * Опубликовать черновик как новую версию автоматизации
      */
     publish(requestParameters: PublishRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationVersionInfoDto>;
     /**
-     * . .
-     *
+     * Снимает общую паузу и разрешает новые запуски. Ожидающие шаги сохраняют запланированное время выполнения.
+     * Включить автоматизацию после паузы
      */
     resumeRaw(requestParameters: ResumeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationStatusResponseDto>>;
     /**
-     * . .
-     *
+     * Снимает общую паузу и разрешает новые запуски. Ожидающие шаги сохраняют запланированное время выполнения.
+     * Включить автоматизацию после паузы
      */
     resume(requestParameters: ResumeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationStatusResponseDto>;
     /**
-     * production- .
-     *
+     * Создаёт production-процесс опубликованной фоновой автоматизации и передаёт заданные начальные значения переменных процесса.
+     * Запустить опубликованную фоновую автоматизацию
      */
     runsRaw(requestParameters: RunsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StartAutomationRunResponseDto>>;
     /**
-     * production- .
-     *
+     * Создаёт production-процесс опубликованной фоновой автоматизации и передаёт заданные начальные значения переменных процесса.
+     * Запустить опубликованную фоновую автоматизацию
      */
     runs(requestParameters: RunsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StartAutomationRunResponseDto>;
     /**
-     * : side effect , .
-     *
+     * Не является паузой: текущий side effect может безопасно закончиться, продолжения не создаются.
+     * Необратимо отменить конкретный процесс
      */
     runsCancelRaw(requestParameters: RunsCancelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CancelAutomationRunResponseDto>>;
     /**
-     * : side effect , .
-     *
+     * Не является паузой: текущий side effect может безопасно закончиться, продолжения не создаются.
+     * Необратимо отменить конкретный процесс
      */
     runsCancel(requestParameters: RunsCancelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CancelAutomationRunResponseDto>;
     /**
-     * . , .
-     *
+     * Закрывает один инцидент для всех участников проекта с записью автора и времени. Сохраняет историю ошибки, не возобновляет процесс и не повторяет шаг.
+     * Отметить ошибку решённой
      */
     runsIncidentsResolveRaw(requestParameters: RunsIncidentsResolveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
     /**
-     * . , .
-     *
+     * Закрывает один инцидент для всех участников проекта с записью автора и времени. Сохраняет историю ошибки, не возобновляет процесс и не повторяет шаг.
+     * Отметить ошибку решённой
      */
     runsIncidentsResolve(requestParameters: RunsIncidentsResolveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
     /**
-     * ID . paused=true , . paused=false .
-     *
+     * Укажите ID запуска. При paused=true текущий шаг может завершиться, а следующие ждут. При paused=false процесс продолжится после снятия всех общих пауз.
+     * Приостановить или возобновить один запуск автоматизации
      */
     runsPauseRaw(requestParameters: RunsPauseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PauseAutomationRunResponseDto>>;
     /**
-     * ID . paused=true , . paused=false .
-     *
+     * Укажите ID запуска. При paused=true текущий шаг может завершиться, а следующие ждут. При paused=false процесс продолжится после снятия всех общих пауз.
+     * Приостановить или возобновить один запуск автоматизации
      */
     runsPause(requestParameters: RunsPauseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PauseAutomationRunResponseDto>;
     /**
-     * , . . .
-     *
+     * Позволяет перезапустить шаг, исчерпавший автоматические попытки. Создаёт новую задачу для этого шага. Повторный запрос возвращает ту же задачу.
+     * Повторить шаг автоматизации после ошибки
      */
     runsTasksRetryRaw(requestParameters: RunsTasksRetryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RetryAutomationTaskResponseDto>>;
     /**
-     * , . . .
-     *
+     * Позволяет перезапустить шаг, исчерпавший автоматические попытки. Создаёт новую задачу для этого шага. Повторный запрос возвращает ту же задачу.
+     * Повторить шаг автоматизации после ошибки
      */
     runsTasksRetry(requestParameters: RunsTasksRetryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<RetryAutomationTaskResponseDto>;
     /**
-     * . , execution plan durable start intent. , start intent. production- .
-     *
+     * Требует активный тариф проекта. Проверяет текущий черновик, фиксирует неизменяемый тестовый execution plan и формирует durable start intent. Если тарифа нет, запуск отклоняется до создания start intent. Публикация и production-триггеры не изменяются.
+     * Создать тестовый процесс текущего черновика
      */
     testRunsRaw(requestParameters: TestRunsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TestAutomationRunResponseDto>>;
     /**
-     * . , execution plan durable start intent. , start intent. production- .
-     *
+     * Требует активный тариф проекта. Проверяет текущий черновик, фиксирует неизменяемый тестовый execution plan и формирует durable start intent. Если тарифа нет, запуск отклоняется до создания start intent. Публикация и production-триггеры не изменяются.
+     * Создать тестовый процесс текущего черновика
      */
     testRuns(requestParameters: TestRunsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TestAutomationRunResponseDto>;
     /**
-     * . .
-     *
+     * Фиксирует неизменяемую тестовую версию и создаёт отдельный тестовый диалог. Процесс не запускается до совпадения события.
+     * Начать ожидание тестового события для триггерного шага черновика
      */
     testTriggerSessionsRaw(requestParameters: TestTriggerSessionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationTriggerTestSessionResponseDto>>;
     /**
-     * . .
-     *
+     * Фиксирует неизменяемую тестовую версию и создаёт отдельный тестовый диалог. Процесс не запускается до совпадения события.
+     * Начать ожидание тестового события для триггерного шага черновика
      */
     testTriggerSessions(requestParameters: TestTriggerSessionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationTriggerTestSessionResponseDto>;
     /**
-     * . start intent .
-     *
+     * Проверяет типизированное тестовое событие в изолированной сессии. При совпадении ровно один раз создаёт start intent зафиксированной версии.
+     * Сымитировать немесседжевое событие для проверки триггера
      */
     testTriggerSessionsEventsRaw(requestParameters: TestTriggerSessionsEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationTriggerTestSessionResponseDto>>;
     /**
-     * . start intent .
-     *
+     * Проверяет типизированное тестовое событие в изолированной сессии. При совпадении ровно один раз создаёт start intent зафиксированной версии.
+     * Сымитировать немесседжевое событие для проверки триггера
      */
     testTriggerSessionsEvents(requestParameters: TestTriggerSessionsEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationTriggerTestSessionResponseDto>;
     /**
-     * , . , , . . expected_instance_id instance_id operation_id. expected_content_revision config . . action.message fileId config.message_attachments, [{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440021\"}]. attachment_id. applyAutomationBatch. position expected_position_revision. layoutAutomation.
-     *
+     * Позволяет переименовать, настроить или переместить существующий шаг в черновике. Действие шага, например отправка сообщения или запись строки в таблицу, не выполняется. У содержимого и координат разные ревизии. Передайте expected_instance_id из instance_id шага и новый operation_id. Для изменения настроек укажите expected_content_revision и полный config с сохранением остальных полей. Позицию не передавайте. Для шага action.message перенесите значение fileId из ответа импорта в config.message_attachments, например [{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440021\"}]. В каждом элементе допустимо только поле attachment_id. Для нескольких шагов используйте applyAutomationBatch. Для перемещения укажите position и актуальную expected_position_revision. Для раскладки всей схемы используйте layoutAutomation.
+     * Изменить шаг автоматизации
      */
     updateNodesRaw(requestParameters: UpdateNodesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationNodeResponseDto>>;
     /**
-     * , . , , . . expected_instance_id instance_id operation_id. expected_content_revision config . . action.message fileId config.message_attachments, [{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440021\"}]. attachment_id. applyAutomationBatch. position expected_position_revision. layoutAutomation.
-     *
+     * Позволяет переименовать, настроить или переместить существующий шаг в черновике. Действие шага, например отправка сообщения или запись строки в таблицу, не выполняется. У содержимого и координат разные ревизии. Передайте expected_instance_id из instance_id шага и новый operation_id. Для изменения настроек укажите expected_content_revision и полный config с сохранением остальных полей. Позицию не передавайте. Для шага action.message перенесите значение fileId из ответа импорта в config.message_attachments, например [{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440021\"}]. В каждом элементе допустимо только поле attachment_id. Для нескольких шагов используйте applyAutomationBatch. Для перемещения укажите position и актуальную expected_position_revision. Для раскладки всей схемы используйте layoutAutomation.
+     * Изменить шаг автоматизации
      */
     updateNodes(requestParameters: UpdateNodesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationNodeResponseDto>;
     /**
-     * JSON . body: null . expected_revision ; 409.
-     * JSON- HTTP-
+     * Сохраняет исходный JSON без преобразования чисел. body: null удаляет пример. expected_revision защищает от перезаписи изменений другого редактора; при конфликте возвращает 409.
+     * Сохранить или удалить пример JSON-ответа HTTP-шага
      */
     updateNodesHttpResponseSampleRaw(requestParameters: UpdateNodesHttpResponseSampleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationHttpResponseSampleDto>>;
     /**
-     * JSON . body: null . expected_revision ; 409.
-     * JSON- HTTP-
+     * Сохраняет исходный JSON без преобразования чисел. body: null удаляет пример. expected_revision защищает от перезаписи изменений другого редактора; при конфликте возвращает 409.
+     * Сохранить или удалить пример JSON-ответа HTTP-шага
      */
     updateNodesHttpResponseSample(requestParameters: UpdateNodesHttpResponseSampleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationHttpResponseSampleDto>;
     /**
-     * . , , . .
-     *
+     * Проверяет схему автоматизации без запуска и публикации. Показывает ошибки в настройках шагов, ресурсах и ветках, предупреждает о недостижимых шагах и триггерах без продолжения. Перед сообщением об успешном создании исправьте ошибки и предупреждения.
+     * Проверить черновик автоматизации перед публикацией
      */
     validateRaw(requestParameters: ValidateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationValidationResponseDto>>;
     /**
-     * . , , . .
-     *
+     * Проверяет схему автоматизации без запуска и публикации. Показывает ошибки в настройках шагов, ресурсах и ветках, предупреждает о недостижимых шагах и триггерах без продолжения. Перед сообщением об успешном создании исправьте ошибки и предупреждения.
+     * Проверить черновик автоматизации перед публикацией
      */
     validate(requestParameters: ValidateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationValidationResponseDto>;
     /**
-     * . .
-     *
+     * Вычисляет результат по настройкам шага на указанном примере. Переменные и черновик не меняются.
+     * Проверить преобразование переменной на пробном значении
      */
     variableConversionPreviewRaw(requestParameters: VariableConversionPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationVariableConversionPreviewResponseDto>>;
     /**
-     * . .
-     *
+     * Вычисляет результат по настройкам шага на указанном примере. Переменные и черновик не меняются.
+     * Проверить преобразование переменной на пробном значении
      */
     variableConversionPreview(requestParameters: VariableConversionPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationVariableConversionPreviewResponseDto>;
     /**
-     * .
-     *
+     * Возвращает результат проверки формата на указанном примере.
+     * Проверить формат пробного текста
      */
     variableFormatPreviewRaw(requestParameters: VariableFormatPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationVariableFormatPreviewResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает результат проверки формата на указанном примере.
+     * Проверить формат пробного текста
      */
     variableFormatPreview(requestParameters: VariableFormatPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationVariableFormatPreviewResponseDto>;
     /**
-     * . MCP ID . .
-     *
+     * Заменяет текущий черновик снимком выбранной версии. MCP получает ID восстановленной версии и ревизию черновика. Активная опубликованная версия не меняется до следующей публикации.
+     * Восстановить опубликованную версию в черновик
      */
     versionsRestoreRaw(requestParameters: VersionsRestoreRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<VersionsRestore200Response>>;
     /**
-     * . MCP ID . .
-     *
+     * Заменяет текущий черновик снимком выбранной версии. MCP получает ID восстановленной версии и ревизию черновика. Активная опубликованная версия не меняется до следующей публикации.
+     * Восстановить опубликованную версию в черновик
      */
     versionsRestore(requestParameters: VersionsRestoreRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<VersionsRestore200Response>;
 }

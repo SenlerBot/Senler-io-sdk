@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,37 +14,37 @@
 
 import { mapValues } from '../runtime';
 /**
- * ServerTemplateCategoryDto.
+ * Поле ServerTemplateCategoryDto.
  * @export
  * @interface ServerTemplateCategoryDto
  */
 export interface ServerTemplateCategoryDto {
     /**
-     * ID MCP
+     * ID категории готового MCP сервера
      * @type {string}
      * @memberof ServerTemplateCategoryDto
      */
     id: string;
     /**
-     *
+     * Короткий код категории
      * @type {string}
      * @memberof ServerTemplateCategoryDto
      */
     slug: string;
     /**
-     *
+     * Название категории
      * @type {string}
      * @memberof ServerTemplateCategoryDto
      */
     name: string;
     /**
-     *
+     * Иконка категории
      * @type {string}
      * @memberof ServerTemplateCategoryDto
      */
     icon?: string | null;
     /**
-     *
+     * Порядок отображения категории
      * @type {number}
      * @memberof ServerTemplateCategoryDto
      */

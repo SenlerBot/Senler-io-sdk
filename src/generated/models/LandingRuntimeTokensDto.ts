@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,37 +14,37 @@
 
 import { mapValues } from '../runtime';
 /**
- * LandingRuntimeTokensDto.
+ * Поле LandingRuntimeTokensDto.
  * @export
  * @interface LandingRuntimeTokensDto
  */
 export interface LandingRuntimeTokensDto {
     /**
-     *
+     * Краткосрочный доступ к действиям плагинов
      * @type {string}
      * @memberof LandingRuntimeTokensDto
      */
     appToken: string | null;
     /**
-     *
+     * Краткосрочный доступ к записи на услуги
      * @type {string}
      * @memberof LandingRuntimeTokensDto
      */
     bookingToken: string | null;
     /**
-     * ; resume_expires_at
+     * Возобновление исходного контекста без повторного выбора блоков; действует до resume_expires_at
      * @type {string}
      * @memberof LandingRuntimeTokensDto
      */
     resumeToken: string | null;
     /**
-     * , Unix milliseconds;
+     * Абсолютный срок возобновления, Unix milliseconds; продление его не изменяет
      * @type {number}
      * @memberof LandingRuntimeTokensDto
      */
     resumeExpiresAt: number | null;
     /**
-     *
+     * Непрозрачный идентификатор посетителя и подтверждённой личности для восстановления незавершённой операции
      * @type {string}
      * @memberof LandingRuntimeTokensDto
      */

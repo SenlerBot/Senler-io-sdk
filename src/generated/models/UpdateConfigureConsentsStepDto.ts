@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,37 +22,37 @@ import {
 } from './LocalizedTextDto';
 
 /**
- * UpdateConfigureConsentsStepDto.
+ * Поле UpdateConfigureConsentsStepDto.
  * @export
  * @interface UpdateConfigureConsentsStepDto
  */
 export interface UpdateConfigureConsentsStepDto {
     /**
-     *
+     * Заголовок шага настройки
      * @type {LocalizedTextDto}
      * @memberof UpdateConfigureConsentsStepDto
      */
     title: LocalizedTextDto;
     /**
-     * . custom_instruction .
+     * Обязательно ли выполнить шаг настройки. Для custom_instruction значение не используется.
      * @type {boolean}
      * @memberof UpdateConfigureConsentsStepDto
      */
     isRequired?: boolean;
     /**
-     *
+     * Порядок отображения шага
      * @type {number}
      * @memberof UpdateConfigureConsentsStepDto
      */
     order?: number;
     /**
-     * , , null, . .
+     * Передайте оба перевода, чтобы заменить описание, или null, чтобы удалить его. Без этого поля описание сохранится.
      * @type {LocalizedTextDto}
      * @memberof UpdateConfigureConsentsStepDto
      */
     description?: LocalizedTextDto | null;
     /**
-     * app_resource_id
+     * Стабильный app_resource_id сегмента из ресурсов этой версии
      * @type {string}
      * @memberof UpdateConfigureConsentsStepDto
      */

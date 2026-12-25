@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * EventAttributionDto.
+ * Поле EventAttributionDto.
  * @export
  * @interface EventAttributionDto
  */
 export interface EventAttributionDto {
     /**
-     * UTM-
+     * UTM-источник
      * @type {string}
      * @memberof EventAttributionDto
      */
     utmSource?: string;
     /**
-     * UTM-
+     * UTM-канал
      * @type {string}
      * @memberof EventAttributionDto
      */
     utmMedium?: string;
     /**
-     * UTM-
+     * UTM-кампания
      * @type {string}
      * @memberof EventAttributionDto
      */

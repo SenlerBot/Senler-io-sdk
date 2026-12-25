@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,37 +11,37 @@
  */
 import type { BookingSlotPriceDto } from './BookingSlotPriceDto';
 /**
- * BookingSlotDto.
+ * Поле BookingSlotDto.
  * @export
  * @interface BookingSlotDto
  */
 export interface BookingSlotDto {
     /**
-     * . , .
+     * Стоимость новой записи по валютам до промокода и ручной скидки. В кабинете без учёта контакта, на публичной странице с учётом подтверждённого посетителя.
      * @type {Array<BookingSlotPriceDto>}
      * @memberof BookingSlotDto
      */
     visitPrices?: Array<BookingSlotPriceDto>;
     /**
-     *
+     * Назначенные специалисты по порядку услуг визита
      * @type {Array<string>}
      * @memberof BookingSlotDto
      */
     specialistIds?: Array<string>;
     /**
-     * ID
+     * ID специалиста первой услуги
      * @type {string}
      * @memberof BookingSlotDto
      */
     specialistId: string;
     /**
-     *
+     * Абсолютное время начала с часовым поясом
      * @type {Date}
      * @memberof BookingSlotDto
      */
     startsAt: Date;
     /**
-     *
+     * Абсолютное время окончания
      * @type {Date}
      * @memberof BookingSlotDto
      */

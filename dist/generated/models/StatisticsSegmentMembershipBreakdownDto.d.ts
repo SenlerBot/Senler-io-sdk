@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,49 +10,49 @@
  * Do not edit the class manually.
  */
 /**
- * StatisticsSegmentMembershipBreakdownDto.
+ * Поле StatisticsSegmentMembershipBreakdownDto.
  * @export
  * @interface StatisticsSegmentMembershipBreakdownDto
  */
 export interface StatisticsSegmentMembershipBreakdownDto {
     /**
-     * ID
+     * ID сегмента
      * @type {string}
      * @memberof StatisticsSegmentMembershipBreakdownDto
      */
     segmentId: string;
     /**
-     * ; null,
+     * Название сегмента; null, если связанный сегмент уже недоступен
      * @type {string}
      * @memberof StatisticsSegmentMembershipBreakdownDto
      */
     segmentName?: string | null;
     /**
-     * -
+     * Агент-владелец сегмента
      * @type {string}
      * @memberof StatisticsSegmentMembershipBreakdownDto
      */
     agentId: string | null;
     /**
-     * ; null,
+     * Дата удаления сегмента; null, если сегмент существует
      * @type {Date}
      * @memberof StatisticsSegmentMembershipBreakdownDto
      */
     deletedAt: Date | null;
     /**
-     *
+     * Подписки на сегмент за выбранный период
      * @type {number}
      * @memberof StatisticsSegmentMembershipBreakdownDto
      */
     subscriptions: number;
     /**
-     *
+     * Отписки от сегмента за выбранный период
      * @type {number}
      * @memberof StatisticsSegmentMembershipBreakdownDto
      */
     unsubscriptions: number;
     /**
-     *
+     * Подписки минус отписки за выбранный период
      * @type {number}
      * @memberof StatisticsSegmentMembershipBreakdownDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,55 +14,55 @@
 
 import { mapValues } from '../runtime';
 /**
- * DialogAccessDto.
+ * Поле DialogAccessDto.
  * @export
  * @interface DialogAccessDto
  */
 export interface DialogAccessDto {
     /**
-     * ,
+     * Разрешено управление этим диалогом, включая отправку сообщений
      * @type {boolean}
      * @memberof DialogAccessDto
      */
     canManageDialogs: boolean;
     /**
-     *
+     * Разрешено редактирование контактов канала этого диалога
      * @type {boolean}
      * @memberof DialogAccessDto
      */
     canManageContacts: boolean;
     /**
-     *
+     * Разрешено изменение общей операторской отметки прочтения
      * @type {boolean}
      * @memberof DialogAccessDto
      */
     canMarkRead: boolean;
     /**
-     *
+     * Разрешён просмотр агентов проекта при выборе агента диалога
      * @type {boolean}
      * @memberof DialogAccessDto
      */
     canViewAgents: boolean;
     /**
-     *
+     * Разрешён просмотр переменных диалога
      * @type {boolean}
      * @memberof DialogAccessDto
      */
     canViewDialogVariables: boolean;
     /**
-     *
+     * Разрешено изменение переменных диалога
      * @type {boolean}
      * @memberof DialogAccessDto
      */
     canManageDialogVariables: boolean;
     /**
-     *
+     * Разрешён просмотр процессов автоматизаций проекта
      * @type {boolean}
      * @memberof DialogAccessDto
      */
     canViewAutomations: boolean;
     /**
-     *
+     * Разрешено управление процессами автоматизаций проекта
      * @type {boolean}
      * @memberof DialogAccessDto
      */

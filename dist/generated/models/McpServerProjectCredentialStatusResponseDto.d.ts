@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,55 +11,55 @@
  */
 import type { McpCredentialConnectedIdentityDto } from './McpCredentialConnectedIdentityDto';
 /**
- * McpServerProjectCredentialStatusResponseDto.
+ * Поле McpServerProjectCredentialStatusResponseDto.
  * @export
  * @interface McpServerProjectCredentialStatusResponseDto
  */
 export interface McpServerProjectCredentialStatusResponseDto {
     /**
-     * ID MCP
+     * ID установленного MCP сервера
      * @type {string}
      * @memberof McpServerProjectCredentialStatusResponseDto
      */
     mcpServerId: string;
     /**
-     * MCP
+     * Режим авторизации установленного MCP сервера
      * @type {string}
      * @memberof McpServerProjectCredentialStatusResponseDto
      */
     authMode: McpServerProjectCredentialStatusResponseDtoAuthModeEnum;
     /**
-     * MCP
+     * Способ авторизации текущих учётных данных проекта для MCP
      * @type {string}
      * @memberof McpServerProjectCredentialStatusResponseDto
      */
     connectedAuthMethod?: McpServerProjectCredentialStatusResponseDtoConnectedAuthMethodEnum | null;
     /**
-     * MCP
+     * Настроены ли активные учётные данные проекта для MCP
      * @type {boolean}
      * @memberof McpServerProjectCredentialStatusResponseDto
      */
     hasProjectCredential: boolean;
     /**
-     * MCP
+     * Последний статус проверки учётных данных проекта для MCP
      * @type {string}
      * @memberof McpServerProjectCredentialStatusResponseDto
      */
     credentialValidationStatus?: McpServerProjectCredentialStatusResponseDtoCredentialValidationStatusEnum | null;
     /**
-     * MCP
+     * Последняя ошибка проверки учётных данных проекта для MCP
      * @type {string}
      * @memberof McpServerProjectCredentialStatusResponseDto
      */
     credentialValidationError?: string | null;
     /**
-     * MCP
+     * Дата и время последней проверки учётных данных проекта для MCP
      * @type {Date}
      * @memberof McpServerProjectCredentialStatusResponseDto
      */
     credentialValidatedAt?: Date | null;
     /**
-     * ,
+     * Внешний аккаунт, подключённый через эти учётные данные
      * @type {McpCredentialConnectedIdentityDto}
      * @memberof McpServerProjectCredentialStatusResponseDto
      */

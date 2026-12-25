@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,19 +22,19 @@ import {
 } from './LandingAppBindingDto';
 
 /**
- * LandingAppBlockPayloadDto.
+ * Поле LandingAppBlockPayloadDto.
  * @export
  * @interface LandingAppBlockPayloadDto
  */
 export interface LandingAppBlockPayloadDto {
     /**
-     * . null .
+     * Плагин и настройки блока. При null блок останется в редакторе и будет скрыт от посетителей.
      * @type {LandingAppBindingDto}
      * @memberof LandingAppBlockPayloadDto
      */
     app: LandingAppBindingDto | null;
     /**
-     * iframe ; Bridge
+     * Начальная высота iframe в пикселях; далее плагин может менять её через Bridge
      * @type {number}
      * @memberof LandingAppBlockPayloadDto
      */

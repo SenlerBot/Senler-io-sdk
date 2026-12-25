@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -179,8 +180,8 @@ export interface ValuesArrayRemoveItemsRequest {
 export class DialogVariablesApi extends runtime.BaseAPI {
 
     /**
-     * . .
-     *
+     * Позволяет очистить переменную в одном диалоге. Определение и значения в других диалогах сохраняются.
+     * Удалить значение переменной диалога
      */
     async deleteValuesRaw(requestParameters: DeleteValuesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeleteValues200Response>> {
         if (requestParameters['dialogId'] == null) {
@@ -205,24 +206,7 @@ export class DialogVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialog_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialog_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialog_variables"]],["oauth2-user",["can_manage_dialog_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialog-variables/{dialogId}/values/{name}`.replace(`{${"dialogId"}}`, encodeURIComponent(String(requestParameters['dialogId']))).replace(`{${"name"}}`, encodeURIComponent(String(requestParameters['name']))),
             method: 'DELETE',
@@ -234,8 +218,8 @@ export class DialogVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Позволяет очистить переменную в одном диалоге. Определение и значения в других диалогах сохраняются.
+     * Удалить значение переменной диалога
      */
     async deleteValues(requestParameters: DeleteValuesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeleteValues200Response> {
         const response = await this.deleteValuesRaw(requestParameters, initOverrides);
@@ -243,8 +227,8 @@ export class DialogVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает все сохранённые значения переменных указанного диалога, включая значения приложений и значения с удалённым определением.
+     * Получить переменные диалога
      */
     async getValuesRaw(requestParameters: GetValuesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<DialogVariableResponseDto>>> {
         if (requestParameters['dialogId'] == null) {
@@ -262,24 +246,7 @@ export class DialogVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialog-variables/{dialogId}/values`.replace(`{${"dialogId"}}`, encodeURIComponent(String(requestParameters['dialogId']))),
             method: 'GET',
@@ -291,8 +258,8 @@ export class DialogVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает все сохранённые значения переменных указанного диалога, включая значения приложений и значения с удалённым определением.
+     * Получить переменные диалога
      */
     async getValues(requestParameters: GetValuesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<DialogVariableResponseDto>> {
         const response = await this.getValuesRaw(requestParameters, initOverrides);
@@ -300,8 +267,8 @@ export class DialogVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . is_set=false.
-     *
+     * Возвращает тип, описание и текущее значение активной проектной переменной указанного диалога. Для переменной без значения возвращает is_set=false.
+     * Получить значение переменной диалога
      */
     async getValues2Raw(requestParameters: GetValues2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogVariableValueResponseDto>> {
         if (requestParameters['dialogId'] == null) {
@@ -326,24 +293,7 @@ export class DialogVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialog-variables/{dialogId}/values/{name}`.replace(`{${"dialogId"}}`, encodeURIComponent(String(requestParameters['dialogId']))).replace(`{${"name"}}`, encodeURIComponent(String(requestParameters['name']))),
             method: 'GET',
@@ -355,8 +305,8 @@ export class DialogVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . is_set=false.
-     *
+     * Возвращает тип, описание и текущее значение активной проектной переменной указанного диалога. Для переменной без значения возвращает is_set=false.
+     * Получить значение переменной диалога
      */
     async getValues2(requestParameters: GetValues2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogVariableValueResponseDto> {
         const response = await this.getValues2Raw(requestParameters, initOverrides);
@@ -364,8 +314,8 @@ export class DialogVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * JSON- write_mode.
-     *
+     * Проверяет JSON-массив по активному проектному определению и записывает его только в указанный диалог с учётом write_mode.
+     * Установить массив в переменную диалога
      */
     async updateValuesArrayRaw(requestParameters: UpdateValuesArrayRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogVariableWriteResponseDto>> {
         if (requestParameters['dialogId'] == null) {
@@ -403,24 +353,7 @@ export class DialogVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialog_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialog_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialog_variables"]],["oauth2-user",["can_manage_dialog_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialog-variables/{dialogId}/values/{name}/array`.replace(`{${"dialogId"}}`, encodeURIComponent(String(requestParameters['dialogId']))).replace(`{${"name"}}`, encodeURIComponent(String(requestParameters['name']))),
             method: 'PUT',
@@ -433,8 +366,8 @@ export class DialogVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * JSON- write_mode.
-     *
+     * Проверяет JSON-массив по активному проектному определению и записывает его только в указанный диалог с учётом write_mode.
+     * Установить массив в переменную диалога
      */
     async updateValuesArray(requestParameters: UpdateValuesArrayRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogVariableWriteResponseDto> {
         const response = await this.updateValuesArrayRaw(requestParameters, initOverrides);
@@ -442,8 +375,8 @@ export class DialogVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * write_mode.
-     *
+     * Проверяет логическое значение по активному проектному определению и записывает его только в указанный диалог с учётом write_mode.
+     * Установить логическое значение переменной диалога
      */
     async updateValuesBooleanRaw(requestParameters: UpdateValuesBooleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogVariableWriteResponseDto>> {
         if (requestParameters['dialogId'] == null) {
@@ -481,24 +414,7 @@ export class DialogVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialog_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialog_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialog_variables"]],["oauth2-user",["can_manage_dialog_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialog-variables/{dialogId}/values/{name}/boolean`.replace(`{${"dialogId"}}`, encodeURIComponent(String(requestParameters['dialogId']))).replace(`{${"name"}}`, encodeURIComponent(String(requestParameters['name']))),
             method: 'PUT',
@@ -511,8 +427,8 @@ export class DialogVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * write_mode.
-     *
+     * Проверяет логическое значение по активному проектному определению и записывает его только в указанный диалог с учётом write_mode.
+     * Установить логическое значение переменной диалога
      */
     async updateValuesBoolean(requestParameters: UpdateValuesBooleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogVariableWriteResponseDto> {
         const response = await this.updateValuesBooleanRaw(requestParameters, initOverrides);
@@ -520,8 +436,8 @@ export class DialogVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * ISO 8601 write_mode.
-     *
+     * Проверяет дату ISO 8601 по активному проектному определению и записывает её только в указанный диалог с учётом write_mode.
+     * Установить дату в переменную диалога
      */
     async updateValuesDateRaw(requestParameters: UpdateValuesDateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogVariableWriteResponseDto>> {
         if (requestParameters['dialogId'] == null) {
@@ -559,24 +475,7 @@ export class DialogVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialog_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialog_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialog_variables"]],["oauth2-user",["can_manage_dialog_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialog-variables/{dialogId}/values/{name}/date`.replace(`{${"dialogId"}}`, encodeURIComponent(String(requestParameters['dialogId']))).replace(`{${"name"}}`, encodeURIComponent(String(requestParameters['name']))),
             method: 'PUT',
@@ -589,8 +488,8 @@ export class DialogVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * ISO 8601 write_mode.
-     *
+     * Проверяет дату ISO 8601 по активному проектному определению и записывает её только в указанный диалог с учётом write_mode.
+     * Установить дату в переменную диалога
      */
     async updateValuesDate(requestParameters: UpdateValuesDateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogVariableWriteResponseDto> {
         const response = await this.updateValuesDateRaw(requestParameters, initOverrides);
@@ -598,8 +497,8 @@ export class DialogVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * null write_mode.
-     * null
+     * Записывает null в активную проектную переменную указанного диалога с учётом write_mode.
+     * Установить null в переменную диалога
      */
     async updateValuesNullRaw(requestParameters: UpdateValuesNullRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogVariableWriteResponseDto>> {
         if (requestParameters['dialogId'] == null) {
@@ -628,24 +527,7 @@ export class DialogVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialog_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialog_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialog_variables"]],["oauth2-user",["can_manage_dialog_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialog-variables/{dialogId}/values/{name}/null`.replace(`{${"dialogId"}}`, encodeURIComponent(String(requestParameters['dialogId']))).replace(`{${"name"}}`, encodeURIComponent(String(requestParameters['name']))),
             method: 'PUT',
@@ -657,8 +539,8 @@ export class DialogVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * null write_mode.
-     * null
+     * Записывает null в активную проектную переменную указанного диалога с учётом write_mode.
+     * Установить null в переменную диалога
      */
     async updateValuesNull(requestParameters: UpdateValuesNullRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogVariableWriteResponseDto> {
         const response = await this.updateValuesNullRaw(requestParameters, initOverrides);
@@ -666,8 +548,8 @@ export class DialogVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * write_mode.
-     *
+     * Проверяет число по активному проектному определению и записывает его только в указанный диалог с учётом write_mode.
+     * Установить числовое значение переменной диалога
      */
     async updateValuesNumberRaw(requestParameters: UpdateValuesNumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogVariableWriteResponseDto>> {
         if (requestParameters['dialogId'] == null) {
@@ -705,24 +587,7 @@ export class DialogVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialog_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialog_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialog_variables"]],["oauth2-user",["can_manage_dialog_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialog-variables/{dialogId}/values/{name}/number`.replace(`{${"dialogId"}}`, encodeURIComponent(String(requestParameters['dialogId']))).replace(`{${"name"}}`, encodeURIComponent(String(requestParameters['name']))),
             method: 'PUT',
@@ -735,8 +600,8 @@ export class DialogVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * write_mode.
-     *
+     * Проверяет число по активному проектному определению и записывает его только в указанный диалог с учётом write_mode.
+     * Установить числовое значение переменной диалога
      */
     async updateValuesNumber(requestParameters: UpdateValuesNumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogVariableWriteResponseDto> {
         const response = await this.updateValuesNumberRaw(requestParameters, initOverrides);
@@ -744,8 +609,8 @@ export class DialogVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * JSON- write_mode.
-     *
+     * Проверяет JSON-объект по активному проектному определению и записывает его только в указанный диалог с учётом write_mode.
+     * Установить объект в переменную диалога
      */
     async updateValuesObjectRaw(requestParameters: UpdateValuesObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogVariableWriteResponseDto>> {
         if (requestParameters['dialogId'] == null) {
@@ -783,24 +648,7 @@ export class DialogVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialog_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialog_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialog_variables"]],["oauth2-user",["can_manage_dialog_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialog-variables/{dialogId}/values/{name}/object`.replace(`{${"dialogId"}}`, encodeURIComponent(String(requestParameters['dialogId']))).replace(`{${"name"}}`, encodeURIComponent(String(requestParameters['name']))),
             method: 'PUT',
@@ -813,8 +661,8 @@ export class DialogVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * JSON- write_mode.
-     *
+     * Проверяет JSON-объект по активному проектному определению и записывает его только в указанный диалог с учётом write_mode.
+     * Установить объект в переменную диалога
      */
     async updateValuesObject(requestParameters: UpdateValuesObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogVariableWriteResponseDto> {
         const response = await this.updateValuesObjectRaw(requestParameters, initOverrides);
@@ -822,8 +670,8 @@ export class DialogVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * write_mode.
-     *
+     * Проверяет строку по активному проектному определению и записывает её только в указанный диалог с учётом write_mode.
+     * Установить реакцию переменной диалога
      */
     async updateValuesReactionRaw(requestParameters: UpdateValuesReactionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogVariableWriteResponseDto>> {
         if (requestParameters['dialogId'] == null) {
@@ -861,24 +709,7 @@ export class DialogVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialog_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialog_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialog_variables"]],["oauth2-user",["can_manage_dialog_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialog-variables/{dialogId}/values/{name}/reaction`.replace(`{${"dialogId"}}`, encodeURIComponent(String(requestParameters['dialogId']))).replace(`{${"name"}}`, encodeURIComponent(String(requestParameters['name']))),
             method: 'PUT',
@@ -891,8 +722,8 @@ export class DialogVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * write_mode.
-     *
+     * Проверяет строку по активному проектному определению и записывает её только в указанный диалог с учётом write_mode.
+     * Установить реакцию переменной диалога
      */
     async updateValuesReaction(requestParameters: UpdateValuesReactionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogVariableWriteResponseDto> {
         const response = await this.updateValuesReactionRaw(requestParameters, initOverrides);
@@ -900,8 +731,8 @@ export class DialogVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * write_mode.
-     *
+     * Проверяет строку по активному проектному определению и записывает её только в указанный диалог с учётом write_mode.
+     * Установить строковое значение переменной диалога
      */
     async updateValuesStringRaw(requestParameters: UpdateValuesStringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogVariableWriteResponseDto>> {
         if (requestParameters['dialogId'] == null) {
@@ -939,24 +770,7 @@ export class DialogVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialog_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialog_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialog_variables"]],["oauth2-user",["can_manage_dialog_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialog-variables/{dialogId}/values/{name}/string`.replace(`{${"dialogId"}}`, encodeURIComponent(String(requestParameters['dialogId']))).replace(`{${"name"}}`, encodeURIComponent(String(requestParameters['name']))),
             method: 'PUT',
@@ -969,8 +783,8 @@ export class DialogVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * write_mode.
-     *
+     * Проверяет строку по активному проектному определению и записывает её только в указанный диалог с учётом write_mode.
+     * Установить строковое значение переменной диалога
      */
     async updateValuesString(requestParameters: UpdateValuesStringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogVariableWriteResponseDto> {
         const response = await this.updateValuesStringRaw(requestParameters, initOverrides);
@@ -978,8 +792,8 @@ export class DialogVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * JSON.
-     *
+     * Атомарно добавляет в массив указанного диалога только отсутствующие значения с глубоким сравнением JSON.
+     * Добавить отсутствующие элементы в массив переменной диалога
      */
     async valuesArrayAddUniqueItemsRaw(requestParameters: ValuesArrayAddUniqueItemsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogVariableArrayMutationResponseDto>> {
         if (requestParameters['dialogId'] == null) {
@@ -1017,24 +831,7 @@ export class DialogVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialog_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialog_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialog_variables"]],["oauth2-user",["can_manage_dialog_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialog-variables/{dialogId}/values/{name}/array/add-unique-items`.replace(`{${"dialogId"}}`, encodeURIComponent(String(requestParameters['dialogId']))).replace(`{${"name"}}`, encodeURIComponent(String(requestParameters['name']))),
             method: 'POST',
@@ -1047,8 +844,8 @@ export class DialogVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * JSON.
-     *
+     * Атомарно добавляет в массив указанного диалога только отсутствующие значения с глубоким сравнением JSON.
+     * Добавить отсутствующие элементы в массив переменной диалога
      */
     async valuesArrayAddUniqueItems(requestParameters: ValuesArrayAddUniqueItemsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogVariableArrayMutationResponseDto> {
         const response = await this.valuesArrayAddUniqueItemsRaw(requestParameters, initOverrides);
@@ -1056,8 +853,8 @@ export class DialogVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Атомарно добавляет элементы в конец массива указанного диалога и при необходимости возвращает итоговый массив.
+     * Добавить элементы в конец массива переменной диалога
      */
     async valuesArrayAppendItemsRaw(requestParameters: ValuesArrayAppendItemsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogVariableArrayMutationResponseDto>> {
         if (requestParameters['dialogId'] == null) {
@@ -1095,24 +892,7 @@ export class DialogVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialog_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialog_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialog_variables"]],["oauth2-user",["can_manage_dialog_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialog-variables/{dialogId}/values/{name}/array/append-items`.replace(`{${"dialogId"}}`, encodeURIComponent(String(requestParameters['dialogId']))).replace(`{${"name"}}`, encodeURIComponent(String(requestParameters['name']))),
             method: 'POST',
@@ -1125,8 +905,8 @@ export class DialogVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Атомарно добавляет элементы в конец массива указанного диалога и при необходимости возвращает итоговый массив.
+     * Добавить элементы в конец массива переменной диалога
      */
     async valuesArrayAppendItems(requestParameters: ValuesArrayAppendItemsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogVariableArrayMutationResponseDto> {
         const response = await this.valuesArrayAppendItemsRaw(requestParameters, initOverrides);
@@ -1134,8 +914,8 @@ export class DialogVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Атомарно добавляет элементы в начало массива указанного диалога и при необходимости возвращает итоговый массив.
+     * Добавить элементы в начало массива переменной диалога
      */
     async valuesArrayPrependItemsRaw(requestParameters: ValuesArrayPrependItemsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogVariableArrayMutationResponseDto>> {
         if (requestParameters['dialogId'] == null) {
@@ -1173,24 +953,7 @@ export class DialogVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialog_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialog_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialog_variables"]],["oauth2-user",["can_manage_dialog_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialog-variables/{dialogId}/values/{name}/array/prepend-items`.replace(`{${"dialogId"}}`, encodeURIComponent(String(requestParameters['dialogId']))).replace(`{${"name"}}`, encodeURIComponent(String(requestParameters['name']))),
             method: 'POST',
@@ -1203,8 +966,8 @@ export class DialogVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Атомарно добавляет элементы в начало массива указанного диалога и при необходимости возвращает итоговый массив.
+     * Добавить элементы в начало массива переменной диалога
      */
     async valuesArrayPrependItems(requestParameters: ValuesArrayPrependItemsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogVariableArrayMutationResponseDto> {
         const response = await this.valuesArrayPrependItemsRaw(requestParameters, initOverrides);
@@ -1212,8 +975,8 @@ export class DialogVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * JSON.
-     *
+     * Атомарно удаляет из массива указанного диалога совпадающие значения с глубоким сравнением JSON.
+     * Удалить элементы из массива переменной диалога
      */
     async valuesArrayRemoveItemsRaw(requestParameters: ValuesArrayRemoveItemsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogVariableArrayMutationResponseDto>> {
         if (requestParameters['dialogId'] == null) {
@@ -1251,24 +1014,7 @@ export class DialogVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialog_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialog_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialog_variables"]],["oauth2-user",["can_manage_dialog_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialog-variables/{dialogId}/values/{name}/array/remove-items`.replace(`{${"dialogId"}}`, encodeURIComponent(String(requestParameters['dialogId']))).replace(`{${"name"}}`, encodeURIComponent(String(requestParameters['name']))),
             method: 'POST',
@@ -1281,8 +1027,8 @@ export class DialogVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * JSON.
-     *
+     * Атомарно удаляет из массива указанного диалога совпадающие значения с глубоким сравнением JSON.
+     * Удалить элементы из массива переменной диалога
      */
     async valuesArrayRemoveItems(requestParameters: ValuesArrayRemoveItemsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogVariableArrayMutationResponseDto> {
         const response = await this.valuesArrayRemoveItemsRaw(requestParameters, initOverrides);

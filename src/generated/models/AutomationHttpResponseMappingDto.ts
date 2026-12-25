@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,31 +14,31 @@
 
 import { mapValues } from '../runtime';
 /**
- * AutomationHttpResponseMappingDto.
+ * Поле AutomationHttpResponseMappingDto.
  * @export
  * @interface AutomationHttpResponseMappingDto
  */
 export interface AutomationHttpResponseMappingDto {
     /**
-     * : json, text, status, header.
+     * Допустимые значения: json, text, status, header.
      * @type {string}
      * @memberof AutomationHttpResponseMappingDto
      */
     source: AutomationHttpResponseMappingDtoSourceEnum;
     /**
-     * JSON Pointer, /data/items/0/id, .
+     * Путь JSON Pointer, например /data/items/0/id, имя заголовка или пустая строка для всего значения.
      * @type {string}
      * @memberof AutomationHttpResponseMappingDto
      */
     path: string;
     /**
-     * : run, contact, dialog, project.
+     * Допустимые значения: run, contact, dialog, project.
      * @type {string}
      * @memberof AutomationHttpResponseMappingDto
      */
     variableScope: AutomationHttpResponseMappingDtoVariableScopeEnum;
     /**
-     * variable name.
+     * Поле variable name.
      * @type {string}
      * @memberof AutomationHttpResponseMappingDto
      */

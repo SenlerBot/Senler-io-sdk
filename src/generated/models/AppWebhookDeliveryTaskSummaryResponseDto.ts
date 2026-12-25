@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,85 +22,85 @@ import {
 } from './AppWebhookDeliveryIncidentDto';
 
 /**
- * AppWebhookDeliveryTaskSummaryResponseDto.
+ * Поле AppWebhookDeliveryTaskSummaryResponseDto.
  * @export
  * @interface AppWebhookDeliveryTaskSummaryResponseDto
  */
 export interface AppWebhookDeliveryTaskSummaryResponseDto {
     /**
-     * task id.
+     * Поле task id.
      * @type {string}
      * @memberof AppWebhookDeliveryTaskSummaryResponseDto
      */
     taskId: string;
     /**
-     * event id.
+     * Поле event id.
      * @type {string}
      * @memberof AppWebhookDeliveryTaskSummaryResponseDto
      */
     eventId: string;
     /**
-     * : queued, retry, dead, done.
+     * Допустимые значения: queued, retry, dead, done.
      * @type {string}
      * @memberof AppWebhookDeliveryTaskSummaryResponseDto
      */
     status: AppWebhookDeliveryTaskSummaryResponseDtoStatusEnum;
     /**
-     * : instant, wait_result, background.
+     * Допустимые значения: instant, wait_result, background.
      * @type {string}
      * @memberof AppWebhookDeliveryTaskSummaryResponseDto
      */
     executionMode: AppWebhookDeliveryTaskSummaryResponseDtoExecutionModeEnum;
     /**
-     * attempts.
+     * Поле attempts.
      * @type {number}
      * @memberof AppWebhookDeliveryTaskSummaryResponseDto
      */
     attempts: number;
     /**
-     * max attempts.
+     * Поле max attempts.
      * @type {number}
      * @memberof AppWebhookDeliveryTaskSummaryResponseDto
      */
     maxAttempts: number;
     /**
-     * next retry at.
+     * Поле next retry at.
      * @type {Date}
      * @memberof AppWebhookDeliveryTaskSummaryResponseDto
      */
     nextRetryAt: Date | null;
     /**
-     * last error.
+     * Поле last error.
      * @type {string}
      * @memberof AppWebhookDeliveryTaskSummaryResponseDto
      */
     lastError: string | null;
     /**
-     * last status code.
+     * Поле last status code.
      * @type {number}
      * @memberof AppWebhookDeliveryTaskSummaryResponseDto
      */
     lastStatusCode: number | null;
     /**
-     * incident.
+     * Поле incident.
      * @type {AppWebhookDeliveryIncidentDto}
      * @memberof AppWebhookDeliveryTaskSummaryResponseDto
      */
     incident: AppWebhookDeliveryIncidentDto | null;
     /**
-     * event type.
+     * Поле event type.
      * @type {string}
      * @memberof AppWebhookDeliveryTaskSummaryResponseDto
      */
     eventType: string | null;
     /**
-     * resolved at.
+     * Поле resolved at.
      * @type {Date}
      * @memberof AppWebhookDeliveryTaskSummaryResponseDto
      */
     resolvedAt: Date | null;
     /**
-     * created at.
+     * Поле created at.
      * @type {Date}
      * @memberof AppWebhookDeliveryTaskSummaryResponseDto
      */

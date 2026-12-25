@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -51,73 +51,73 @@ export interface WidgetWelcomeIconUploadUrlRequest {
  */
 export declare class ChannelsWidgetApi extends runtime.BaseAPI {
     /**
-     * . . .
-     *
+     * Возвращает только выбранное опубликованное сообщение с проверками настоящего виджета. Не создаёт сессию или диалог. Другой несохранённый выбор требует права просмотра автоматизаций.
+     * Получить приветствие для редактора оформления
      */
     getWidgetWelcomePreviewRaw(requestParameters: GetWidgetWelcomePreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<WidgetWelcomeAppearanceDto>>;
     /**
-     * . . .
-     *
+     * Возвращает только выбранное опубликованное сообщение с проверками настоящего виджета. Не создаёт сессию или диалог. Другой несохранённый выбор требует права просмотра автоматизаций.
+     * Получить приветствие для редактора оформления
      */
     getWidgetWelcomePreview(requestParameters: GetWidgetWelcomePreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<WidgetWelcomeAppearanceDto>;
     /**
-     * , , .
-     *
+     * Возвращает шаги выбранной автоматизации, доступные для приветствия виджета, и причины ограничений.
+     * Получить опубликованные шаги сообщений для приветствия
      */
     getWidgetWelcomeStepsRaw(requestParameters: GetWidgetWelcomeStepsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<WidgetWelcomeStepsDto>>;
     /**
-     * , , .
-     *
+     * Возвращает шаги выбранной автоматизации, доступные для приветствия виджета, и причины ограничений.
+     * Получить опубликованные шаги сообщений для приветствия
      */
     getWidgetWelcomeSteps(requestParameters: GetWidgetWelcomeStepsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<WidgetWelcomeStepsDto>;
     /**
-     * , -. , .
-     * Widget
+     * Обновляет визуальные, функциональные и защитные настройки веб-виджета. Передавайте только поля, которые нужно изменить.
+     * Обновить настройки Widget канала
      */
     updateWidgetSettingsRaw(requestParameters: UpdateWidgetSettingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<UpdateWidgetSettingsResponseDto>>;
     /**
-     * , -. , .
-     * Widget
+     * Обновляет визуальные, функциональные и защитные настройки веб-виджета. Передавайте только поля, которые нужно изменить.
+     * Обновить настройки Widget канала
      */
     updateWidgetSettings(requestParameters: UpdateWidgetSettingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UpdateWidgetSettingsResponseDto>;
     /**
-     * - , .
-     * Widget
+     * Создаёт веб-виджет для сайта с настройками доменов, темы и защиты пользователя.
+     * Создать Widget канал
      */
     widgetRaw(requestParameters: WidgetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateWidgetChannelResponseDto>>;
     /**
-     * - , .
-     * Widget
+     * Создаёт веб-виджет для сайта с настройками доменов, темы и защиты пользователя.
+     * Создать Widget канал
      */
     widget(requestParameters: WidgetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateWidgetChannelResponseDto>;
     /**
-     * .
-     *
+     * Генерирует код виджета по переданным настройкам без сохранения изменений.
+     * Предпросмотр кода виджета
      */
     widgetCodePreviewRaw(requestParameters: WidgetCodePreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PreviewWidgetCodeResponseDto>>;
     /**
-     * .
-     *
+     * Генерирует код виджета по переданным настройкам без сохранения изменений.
+     * Предпросмотр кода виджета
      */
     widgetCodePreview(requestParameters: WidgetCodePreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PreviewWidgetCodeResponseDto>;
     /**
-     * URL theme.welcome_icon_url. .
-     *
+     * Возвращает URL для theme.welcome_icon_url. Настройки канала сохраняются отдельно.
+     * Подтвердить загрузку иконки приветствия виджета
      */
     widgetWelcomeIconConfirmRaw(requestParameters: WidgetWelcomeIconConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<WidgetWelcomeIconResponseDto>>;
     /**
-     * URL theme.welcome_icon_url. .
-     *
+     * Возвращает URL для theme.welcome_icon_url. Настройки канала сохраняются отдельно.
+     * Подтвердить загрузку иконки приветствия виджета
      */
     widgetWelcomeIconConfirm(requestParameters: WidgetWelcomeIconConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<WidgetWelcomeIconResponseDto>;
     /**
-     * URL . .
-     *
+     * Выдаёт подписанный URL для загрузки файла иконки. Подтверждение загрузки и сохранение настроек выполняются отдельными запросами.
+     * Получить ссылку для загрузки иконки приветствия виджета
      */
     widgetWelcomeIconUploadUrlRaw(requestParameters: WidgetWelcomeIconUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<S3UploadUrlResponseDto>>;
     /**
-     * URL . .
-     *
+     * Выдаёт подписанный URL для загрузки файла иконки. Подтверждение загрузки и сохранение настроек выполняются отдельными запросами.
+     * Получить ссылку для загрузки иконки приветствия виджета
      */
     widgetWelcomeIconUploadUrl(requestParameters: WidgetWelcomeIconUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<S3UploadUrlResponseDto>;
 }

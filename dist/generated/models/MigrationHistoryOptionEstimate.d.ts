@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,31 +10,31 @@
  * Do not edit the class manually.
  */
 /**
- * MigrationHistoryOptionEstimate.
+ * Поле MigrationHistoryOptionEstimate.
  * @export
  * @interface MigrationHistoryOptionEstimate
  */
 export interface MigrationHistoryOptionEstimate {
     /**
-     * .
+     * Вариант глубины переноса истории.
      * @type {string}
      * @memberof MigrationHistoryOptionEstimate
      */
     option: MigrationHistoryOptionEstimateOptionEnum;
     /**
-     *
+     * Количество диалогов
      * @type {number}
      * @memberof MigrationHistoryOptionEstimate
      */
     dialogs: number;
     /**
-     *
+     * Количество событий
      * @type {number}
      * @memberof MigrationHistoryOptionEstimate
      */
     events: number;
     /**
-     *
+     * Примерное время в секундах
      * @type {number}
      * @memberof MigrationHistoryOptionEstimate
      */

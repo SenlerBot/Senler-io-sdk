@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -50,37 +50,37 @@ import {
 } from './KnowledgeFolderResponseDto';
 
 /**
- * UploadKnowledgeArchiveResponseDto.
+ * Поле UploadKnowledgeArchiveResponseDto.
  * @export
  * @interface UploadKnowledgeArchiveResponseDto
  */
 export interface UploadKnowledgeArchiveResponseDto {
     /**
-     * ,
+     * Папки, созданные из путей архива
      * @type {Array<KnowledgeFolderResponseDto>}
      * @memberof UploadKnowledgeArchiveResponseDto
      */
     folders: Array<KnowledgeFolderResponseDto>;
     /**
-     * ,
+     * Файлы, импортированные из архива
      * @type {Array<KnowledgeFileResponseDto>}
      * @memberof UploadKnowledgeArchiveResponseDto
      */
     files: Array<KnowledgeFileResponseDto>;
     /**
-     *
+     * Сводка по импорту архива
      * @type {KnowledgeArchiveImportSummaryDto}
      * @memberof UploadKnowledgeArchiveResponseDto
      */
     summary: KnowledgeArchiveImportSummaryDto;
     /**
-     * ; null, AI
+     * Запуск фонового распознавания; null, если AI не требовался
      * @type {KnowledgeImageRecognitionRunResponseDto}
      * @memberof UploadKnowledgeArchiveResponseDto
      */
     recognitionRun: KnowledgeImageRecognitionRunResponseDto | null;
     /**
-     *
+     * Результат импорта переносимых описаний изображений
      * @type {KnowledgeImageContextsImportSummaryDto}
      * @memberof UploadKnowledgeArchiveResponseDto
      */

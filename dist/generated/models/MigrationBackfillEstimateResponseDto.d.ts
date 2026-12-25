@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,43 +10,43 @@
  * Do not edit the class manually.
  */
 /**
- * MigrationBackfillEstimateResponseDto.
+ * Поле MigrationBackfillEstimateResponseDto.
  * @export
  * @interface MigrationBackfillEstimateResponseDto
  */
 export interface MigrationBackfillEstimateResponseDto {
     /**
-     *
+     * Доступна ли догрузка истории
      * @type {boolean}
      * @memberof MigrationBackfillEstimateResponseDto
      */
     available: boolean;
     /**
-     *
+     * Количество контактов для проверки и догрузки
      * @type {number}
      * @memberof MigrationBackfillEstimateResponseDto
      */
     contacts: number;
     /**
-     *
+     * Количество диалогов для догрузки
      * @type {number}
      * @memberof MigrationBackfillEstimateResponseDto
      */
     dialogs: number;
     /**
-     *
+     * Количество событий для догрузки
      * @type {number}
      * @memberof MigrationBackfillEstimateResponseDto
      */
     events: number;
     /**
-     *
+     * Примерное время в секундах
      * @type {number}
      * @memberof MigrationBackfillEstimateResponseDto
      */
     estimatedSeconds: number;
     /**
-     *
+     * Причина недоступности догрузки
      * @type {string}
      * @memberof MigrationBackfillEstimateResponseDto
      */

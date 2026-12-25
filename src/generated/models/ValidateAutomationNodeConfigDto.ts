@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,19 +22,19 @@ import {
 } from './AutomationNodeConfigDto';
 
 /**
- * ValidateAutomationNodeConfigDto.
+ * Поле ValidateAutomationNodeConfigDto.
  * @export
  * @interface ValidateAutomationNodeConfigDto
  */
 export interface ValidateAutomationNodeConfigDto {
     /**
-     * .
+     * Смысловой тип проверяемого шага.
      * @type {string}
      * @memberof ValidateAutomationNodeConfigDto
      */
     type: ValidateAutomationNodeConfigDtoTypeEnum;
     /**
-     * .
+     * Полная конфигурация шага до её сохранения.
      * @type {AutomationNodeConfigDto}
      * @memberof ValidateAutomationNodeConfigDto
      */

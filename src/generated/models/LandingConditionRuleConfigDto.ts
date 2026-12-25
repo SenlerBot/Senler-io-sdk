@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,25 +22,25 @@ import {
 } from './LandingConditionBranchDto';
 
 /**
- * LandingConditionRuleConfigDto.
+ * Поле LandingConditionRuleConfigDto.
  * @export
  * @interface LandingConditionRuleConfigDto
  */
 export interface LandingConditionRuleConfigDto {
     /**
-     * : condition.
+     * Допустимые значения: condition.
      * @type {string}
      * @memberof LandingConditionRuleConfigDto
      */
     kind: LandingConditionRuleConfigDtoKindEnum;
     /**
-     * branches.
+     * Список значений поля branches.
      * @type {Array<LandingConditionBranchDto>}
      * @memberof LandingConditionRuleConfigDto
      */
     branches: Array<LandingConditionBranchDto>;
     /**
-     * , - . .
+     * Ни одна ветка не подошла, в том числе из-за отсутствующих данных. Ветки без достаточных данных пропускаются.
      * @type {string}
      * @memberof LandingConditionRuleConfigDto
      */

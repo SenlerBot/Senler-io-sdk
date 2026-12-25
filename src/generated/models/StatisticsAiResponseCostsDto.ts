@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -64,91 +64,91 @@ import {
 } from './StatisticsAiResponseCancelledGenerationsDto';
 
 /**
- * StatisticsAiResponseCostsDto.
+ * Поле StatisticsAiResponseCostsDto.
  * @export
  * @interface StatisticsAiResponseCostsDto
  */
 export interface StatisticsAiResponseCostsDto {
     /**
-     * . include_previous_ai_costs=false, , previous_value change_percent null. : ready ; freshness ; backfilling ; unavailable . ready, , null
+     * Готовность запрошенных периодов. Если include_previous_ai_costs=false, готовность зависит только от текущего периода, а previous_value и change_percent равны null. Статусы: ready — историческая проекция доступна для чтения; актуальность агрегатов показана отдельно в freshness раздела; backfilling — хотя бы один период ещё собирается; unavailable — проекция недоступна. Если статус не ready, значения, предыдущие значения и изменения во всём блоке равны null
      * @type {string}
      * @memberof StatisticsAiResponseCostsDto
      */
     dataStatus: StatisticsAiResponseCostsDtoDataStatusEnum;
     /**
-     * project_balances. project_currency_cost
+     * Текущая валюта проекта из project_balances. Денежная метрика project_currency_cost выражена только в этой валюте
      * @type {string}
      * @memberof StatisticsAiResponseCostsDto
      */
     projectCurrency: StatisticsAiResponseCostsDtoProjectCurrencyEnum;
     /**
-     * AI- , /. cost- breakdown; terminal_at
+     * Расходы полных циклов учтённых AI-ответов в кредитах платформы, не в рублях/копейках. Значение равно сумме взаимоисключающих cost-компонентов breakdown; в период ответ попадает по terminal_at
      * @type {StatisticsNullableCreditsMetricDeltaDto}
      * @memberof StatisticsAiResponseCostsDto
      */
     directCreditsUsed: StatisticsNullableCreditsMetricDeltaDto;
     /**
-     * : floor(sum(total_credits / event-time credit_rate)). ; billing credit-usage-summary
+     * Технический денежный эквивалент расходов: floor(sum(total_credits / event-time credit_rate)). Не является стоимостью по оплаченному тарифу и не должен использоваться в ответе пользователю о стоимости; для этого предназначен billing credit-usage-summary
      * @type {StatisticsNullableProjectMoneyMetricDeltaDto}
      * @memberof StatisticsAiResponseCostsDto
      */
     projectCurrencyCost: StatisticsNullableProjectMoneyMetricDeltaDto;
     /**
-     * direct_credits_used, project_currency_cost: , / event-time credit_rate.
+     * Часть direct_credits_used, исключённая из project_currency_cost: расходы в другой исторической валюте, со смешанным/неизвестным контекстом или нулевым event-time credit_rate. Эти кредиты не пересчитываются по текущему курсу
      * @type {StatisticsNullableCreditsMetricDeltaDto}
      * @memberof StatisticsAiResponseCostsDto
      */
     excludedFromProjectCurrencyCredits: StatisticsNullableCreditsMetricDeltaDto;
     /**
-     * . direct_credits_used breakdown, AI- ; terminal_at
+     * Отдельная категория расходов финализированных отменённых генераций. Она не входит в direct_credits_used и компоненты breakdown, потому что сохранённый AI-ответ не был создан; в период цикл попадает по terminal_at
      * @type {StatisticsAiResponseCancelledGenerationsDto}
      * @memberof StatisticsAiResponseCostsDto
      */
     cancelledGenerations: StatisticsAiResponseCancelledGenerationsDto;
     /**
-     * . ; project_currency_cost . reasoning_tokens cached_input_tokens
+     * Структурированная разбивка расходов и объёма. Кредиты компонентов взаимоисключающие; их project_currency_cost после распределения округления точно складывается в общий денежный итог. reasoning_tokens и cached_input_tokens помечены как включённые объёмы и повторно не складываются
      * @type {StatisticsAiResponseBreakdownDto}
      * @memberof StatisticsAiResponseCostsDto
      */
     breakdown: StatisticsAiResponseBreakdownDto;
     /**
-     * AI-
+     * Вызовы инструментов внутри учтённых AI-ответов
      * @type {StatisticsAiResponseToolUsageDto}
      * @memberof StatisticsAiResponseCostsDto
      */
     toolUsage: StatisticsAiResponseToolUsageDto;
     /**
-     * AI-, , . terminal_at;
+     * Количество AI-циклов, у которых финальное событие — созданное и сохранённое сообщение ассистента, а стоимость финализирована. Период определяется по terminal_at; доставка сообщения во внешний канал не гарантируется этой метрикой
      * @type {StatisticsNullableMetricDeltaDto}
      * @memberof StatisticsAiResponseCostsDto
      */
     aiResponses: StatisticsNullableMetricDeltaDto;
     /**
-     * dialog_id ai_responses. AI- ,
+     * Количество уникальных dialog_id среди ai_responses. Это диалоги с хотя бы одним учтённым AI-ответом в выбранном периоде, а не все активные диалоги проекта
      * @type {StatisticsNullableMetricDeltaDto}
      * @memberof StatisticsAiResponseCostsDto
      */
     dialogsWithAiResponses: StatisticsNullableMetricDeltaDto;
     /**
-     * direct_credits_used / ai_responses. null
+     * direct_credits_used / ai_responses. Для периода без учтённых ответов значение равно null
      * @type {StatisticsNullableDecimalCreditsMetricDeltaDto}
      * @memberof StatisticsAiResponseCostsDto
      */
     averageDirectCreditsPerResponse: StatisticsNullableDecimalCreditsMetricDeltaDto;
     /**
-     * project_currency_cost / ai_responses.
+     * Технический project_currency_cost / ai_responses. Не является средней стоимостью ответа по оплаченному тарифу
      * @type {StatisticsNullableProjectMoneyMetricDeltaDto}
      * @memberof StatisticsAiResponseCostsDto
      */
     averageProjectCurrencyCostPerResponse: StatisticsNullableProjectMoneyMetricDeltaDto;
     /**
-     * direct_credits_used / dialogs_with_ai_responses. AI- null
+     * direct_credits_used / dialogs_with_ai_responses. Для периода без диалогов с учтённым AI-ответом значение равно null
      * @type {StatisticsNullableDecimalCreditsMetricDeltaDto}
      * @memberof StatisticsAiResponseCostsDto
      */
     averageDirectCreditsPerDialog: StatisticsNullableDecimalCreditsMetricDeltaDto;
     /**
-     * project_currency_cost / dialogs_with_ai_responses.
+     * Технический project_currency_cost / dialogs_with_ai_responses. Не является средней стоимостью диалога по оплаченному тарифу
      * @type {StatisticsNullableProjectMoneyMetricDeltaDto}
      * @memberof StatisticsAiResponseCostsDto
      */

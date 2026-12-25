@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,43 +10,43 @@
  * Do not edit the class manually.
  */
 /**
- * ConfirmUploadResponseDto.
+ * Поле ConfirmUploadResponseDto.
  * @export
  * @interface ConfirmUploadResponseDto
  */
 export interface ConfirmUploadResponseDto {
     /**
-     * ID ( uploadId)
+     * ID файла (совпадает с uploadId)
      * @type {string}
      * @memberof ConfirmUploadResponseDto
      */
     fileId: string;
     /**
-     * URL (S3 CDN)
+     * Текущий публичный URL файла для превью (S3 или CDN)
      * @type {string}
      * @memberof ConfirmUploadResponseDto
      */
     url: string;
     /**
-     *
+     * Имя файла
      * @type {string}
      * @memberof ConfirmUploadResponseDto
      */
     fileName: string;
     /**
-     * MIME
+     * MIME тип файла
      * @type {string}
      * @memberof ConfirmUploadResponseDto
      */
     fileType: string;
     /**
-     *
+     * Размер файла в байтах
      * @type {number}
      * @memberof ConfirmUploadResponseDto
      */
     fileSize: number;
     /**
-     * / ,
+     * Длительность аудио/видео в секундах, если удалось определить
      * @type {number}
      * @memberof ConfirmUploadResponseDto
      */

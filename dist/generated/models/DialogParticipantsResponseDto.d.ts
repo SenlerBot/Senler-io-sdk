@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,19 +10,19 @@
  * Do not edit the class manually.
  */
 /**
- * DialogParticipantsResponseDto.
+ * Поле DialogParticipantsResponseDto.
  * @export
  * @interface DialogParticipantsResponseDto
  */
 export interface DialogParticipantsResponseDto {
     /**
-     *
+     * Список участников
      * @type {Array<string>}
      * @memberof DialogParticipantsResponseDto
      */
     participants: Array<string>;
     /**
-     *
+     * Количество участников
      * @type {number}
      * @memberof DialogParticipantsResponseDto
      */

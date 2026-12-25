@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,37 +11,37 @@
  */
 import type { LandingBookingAppointmentInputDto } from './LandingBookingAppointmentInputDto';
 /**
- * LandingBookingCreateDto.
+ * Поле LandingBookingCreateDto.
  * @export
  * @interface LandingBookingCreateDto
  */
 export interface LandingBookingCreateDto {
     /**
-     * resolve;
+     * Токен показанной публикации из resolve; предпросмотр его не выдаёт
      * @type {string}
      * @memberof LandingBookingCreateDto
      */
     bookingToken: string;
     /**
-     *
+     * Встроенный блок или отдельная кнопка
      * @type {string}
      * @memberof LandingBookingCreateDto
      */
     targetType: LandingBookingCreateDtoTargetTypeEnum;
     /**
-     * ID
+     * ID показанного блока или действия кнопки
      * @type {string}
      * @memberof LandingBookingCreateDto
      */
     targetId: string;
     /**
-     *
+     * Один ключ для первой попытки и всех повторов
      * @type {string}
      * @memberof LandingBookingCreateDto
      */
     requestKey: string;
     /**
-     * ,
+     * Выбранное время, услуги и данные клиента для записи
      * @type {LandingBookingAppointmentInputDto}
      * @memberof LandingBookingCreateDto
      */

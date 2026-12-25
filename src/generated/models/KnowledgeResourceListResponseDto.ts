@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -36,37 +36,37 @@ import {
 } from './KnowledgeFolderResponseDto';
 
 /**
- * KnowledgeResourceListResponseDto.
+ * Поле KnowledgeResourceListResponseDto.
  * @export
  * @interface KnowledgeResourceListResponseDto
  */
 export interface KnowledgeResourceListResponseDto {
     /**
-     *
+     * Папки текущей страницы
      * @type {Array<KnowledgeFolderResponseDto>}
      * @memberof KnowledgeResourceListResponseDto
      */
     folders: Array<KnowledgeFolderResponseDto>;
     /**
-     *
+     * Файлы без содержимого
      * @type {Array<KnowledgeFileListItemDto>}
      * @memberof KnowledgeResourceListResponseDto
      */
     files: Array<KnowledgeFileListItemDto>;
     /**
-     *
+     * Таблицы без снимка содержимого
      * @type {Array<KnowledgeTableListItemDto>}
      * @memberof KnowledgeResourceListResponseDto
      */
     tables: Array<KnowledgeTableListItemDto>;
     /**
-     *
+     * Общее число ресурсов в выбранной папке
      * @type {number}
      * @memberof KnowledgeResourceListResponseDto
      */
     total: number;
     /**
-     * ; cursor .
+     * Курсор следующей страницы; передайте его как cursor с теми же фильтрами.
      * @type {string}
      * @memberof KnowledgeResourceListResponseDto
      */

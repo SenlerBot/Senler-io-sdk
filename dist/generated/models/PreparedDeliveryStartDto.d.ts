@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,79 +11,79 @@
  */
 import type { DeliveryAudienceFilterDto } from './DeliveryAudienceFilterDto';
 /**
- * PreparedDeliveryStartDto.
+ * Поле PreparedDeliveryStartDto.
  * @export
  * @interface PreparedDeliveryStartDto
  */
 export interface PreparedDeliveryStartDto {
     /**
-     * ,
+     * Получателей, которым ещё не отправлено сообщение
      * @type {number}
      * @memberof PreparedDeliveryStartDto
      */
     pendingRecipientCount: number;
     /**
-     *
+     * Суточный лимит сообщений текущего тарифа
      * @type {number}
      * @memberof PreparedDeliveryStartDto
      */
     dailyLimit: number;
     /**
-     *
+     * Сообщений успешно отправлено или зарезервировано сегодня
      * @type {number}
      * @memberof PreparedDeliveryStartDto
      */
     usedToday: number;
     /**
-     *
+     * Сколько сообщений можно отправить при подтверждении сейчас
      * @type {number}
      * @memberof PreparedDeliveryStartDto
      */
     sendableNow: number;
     /**
-     *
+     * Продолжается ранее приостановленный запуск
      * @type {boolean}
      * @memberof PreparedDeliveryStartDto
      */
     isContinuation: boolean;
     /**
-     * prepare id.
+     * Поле prepare id.
      * @type {string}
      * @memberof PreparedDeliveryStartDto
      */
     prepareId: string;
     /**
-     * ready.
+     * Поле ready.
      * @type {boolean}
      * @memberof PreparedDeliveryStartDto
      */
     ready: boolean;
     /**
-     * . . .
+     * Количество получателей при проверке. Итоговый список собирается при запуске. При продолжении учитываются оставшиеся получатели этого запуска.
      * @type {number}
      * @memberof PreparedDeliveryStartDto
      */
     total: number;
     /**
-     * expires at.
+     * Поле expires at.
      * @type {Date}
      * @memberof PreparedDeliveryStartDto
      */
     expiresAt: Date;
     /**
-     * .
+     * Путь к экрану подтверждения в кабинете.
      * @type {string}
      * @memberof PreparedDeliveryStartDto
      */
     confirmationPath: string;
     /**
-     * ID , .
+     * ID рассылки, для которой подготовлен запуск.
      * @type {string}
      * @memberof PreparedDeliveryStartDto
      */
     deliveryId: string;
     /**
-     * . . , .
+     * Сохранённые условия этой версии рассылки. Пустой объект означает всю доступную базу. Отсутствует у продолжений и уже подтверждённых запусков, если текущие настройки не описывают их получателей.
      * @type {DeliveryAudienceFilterDto}
      * @memberof PreparedDeliveryStartDto
      */

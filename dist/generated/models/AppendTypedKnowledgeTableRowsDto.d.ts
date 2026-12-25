@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -13,49 +13,49 @@ import type { BooleanTableGridCellDto } from './BooleanTableGridCellDto';
 import type { NumberTableGridCellDto } from './NumberTableGridCellDto';
 import type { TextTableGridCellDto } from './TextTableGridCellDto';
 /**
- * AppendTypedKnowledgeTableRowsDto.
+ * Поле AppendTypedKnowledgeTableRowsDto.
  * @export
  * @interface AppendTypedKnowledgeTableRowsDto
  */
 export interface AppendTypedKnowledgeTableRowsDto {
     /**
-     *
+     * Количество строк в прямоугольном блоке
      * @type {number}
      * @memberof AppendTypedKnowledgeTableRowsDto
      */
     rowCount: number;
     /**
-     *
+     * Количество колонок в прямоугольном блоке
      * @type {number}
      * @memberof AppendTypedKnowledgeTableRowsDto
      */
     columnCount: number;
     /**
-     * . 0 ; .
+     * Текстовые ячейки блока. Координаты считаются от 0 внутри блока; неуказанные ячейки записываются пустыми.
      * @type {Array<TextTableGridCellDto>}
      * @memberof AppendTypedKnowledgeTableRowsDto
      */
     textCells?: Array<TextTableGridCellDto>;
     /**
-     * . 0 ; .
+     * Числовые ячейки блока. Координаты считаются от 0 внутри блока; неуказанные ячейки записываются пустыми.
      * @type {Array<NumberTableGridCellDto>}
      * @memberof AppendTypedKnowledgeTableRowsDto
      */
     numberCells?: Array<NumberTableGridCellDto>;
     /**
-     * . 0 ; .
+     * Логические ячейки блока. Координаты считаются от 0 внутри блока; неуказанные ячейки записываются пустыми.
      * @type {Array<BooleanTableGridCellDto>}
      * @memberof AppendTypedKnowledgeTableRowsDto
      */
     booleanCells?: Array<BooleanTableGridCellDto>;
     /**
-     * ID ;
+     * ID листа; без значения используется первый лист
      * @type {string}
      * @memberof AppendTypedKnowledgeTableRowsDto
      */
     sheetId?: string;
     /**
-     *
+     * Только проверить операцию
      * @type {boolean}
      * @memberof AppendTypedKnowledgeTableRowsDto
      */

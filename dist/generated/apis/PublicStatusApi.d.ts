@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -20,13 +20,13 @@ export interface PublicStatusListRequest {
  */
 export declare class PublicStatusApi extends runtime.BaseAPI {
     /**
-     * Prometheus-, Grafana.
-     *
+     * Возвращает текущие состояния и историю клиентских функций из тех же Prometheus-сигналов, которые использует Grafana.
+     * Получить публичный статус сервисов
      */
     publicStatusListRaw(requestParameters: PublicStatusListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PublicStatusSnapshotDto>>;
     /**
-     * Prometheus-, Grafana.
-     *
+     * Возвращает текущие состояния и историю клиентских функций из тех же Prometheus-сигналов, которые использует Grafana.
+     * Получить публичный статус сервисов
      */
     publicStatusList(requestParameters?: PublicStatusListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PublicStatusSnapshotDto>;
 }

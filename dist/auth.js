@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.createAuthMiddleware = createAuthMiddleware;
+const authorization_1 = require("./authorization");
 /**
  * Fetch middleware that adds Bearer token and handles automatic refresh on 401.
  *
@@ -15,7 +16,7 @@ function createAuthMiddleware(options) {
     return {
         pre: async (context) => {
             const headers = new Headers(context.init.headers);
-            headers.set('Authorization', `Bearer ${tokenState.accessToken}`);
+            headers.set('Authorization', (0, authorization_1.bearerToken)(tokenState.accessToken));
             context.init.headers = headers;
             return context;
         },
@@ -26,14 +27,16 @@ function createAuthMiddleware(options) {
                 !tokenState.clientSecret) {
                 return context.response;
             }
-            if (!refreshPromise) {
+            // A late 401 may refer to a token that another request already renewed.
+            const sent = new Headers(context.init.headers).get('Authorization');
+            if (!refreshPromise && sent === (0, authorization_1.bearerToken)(tokenState.accessToken)) {
                 refreshPromise = performRefresh(tokenState, basePath, fetchFn, onTokenRefreshed).finally(() => {
                     refreshPromise = null;
                 });
             }
             await refreshPromise;
             const retryHeaders = new Headers(context.init.headers);
-            retryHeaders.set('Authorization', `Bearer ${tokenState.accessToken}`);
+            retryHeaders.set('Authorization', (0, authorization_1.bearerToken)(tokenState.accessToken));
             return fetchFn(context.url, { ...context.init, headers: retryHeaders });
         },
     };

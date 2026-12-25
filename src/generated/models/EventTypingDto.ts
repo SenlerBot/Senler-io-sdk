@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,31 +14,31 @@
 
 import { mapValues } from '../runtime';
 /**
- * EventTypingDto.
+ * Поле EventTypingDto.
  * @export
  * @interface EventTypingDto
  */
 export interface EventTypingDto {
     /**
-     * typing
+     * Когда typing был остановлен
      * @type {Date}
      * @memberof EventTypingDto
      */
     stoppedAt?: Date;
     /**
-     * typing
+     * Длительность typing в миллисекундах
      * @type {number}
      * @memberof EventTypingDto
      */
     durationMs?: number;
     /**
-     * ID typing-
+     * ID связанного typing-сообщения
      * @type {string}
      * @memberof EventTypingDto
      */
     messageId?: string;
     /**
-     * timeout typing
+     * Истёк ли timeout typing
      * @type {boolean}
      * @memberof EventTypingDto
      */

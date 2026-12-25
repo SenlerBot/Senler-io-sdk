@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,49 +22,49 @@ import {
 } from './LandingProductBookingButtonDto';
 
 /**
- * LandingProductItemDto.
+ * Поле LandingProductItemDto.
  * @export
  * @interface LandingProductItemDto
  */
 export interface LandingProductItemDto {
     /**
-     * button.
+     * Поле button.
      * @type {LandingProductBookingButtonDto}
      * @memberof LandingProductItemDto
      */
     button?: LandingProductBookingButtonDto | null;
     /**
-     * id.
+     * Поле id.
      * @type {string}
      * @memberof LandingProductItemDto
      */
     id: string;
     /**
-     * name.
+     * Поле name.
      * @type {string}
      * @memberof LandingProductItemDto
      */
     name?: string;
     /**
-     * category.
+     * Поле category.
      * @type {string}
      * @memberof LandingProductItemDto
      */
     category?: string;
     /**
-     * text.
+     * Поле text.
      * @type {string}
      * @memberof LandingProductItemDto
      */
     text?: string;
     /**
-     * price.
+     * Поле price.
      * @type {string}
      * @memberof LandingProductItemDto
      */
     price?: string;
     /**
-     * URL . URL attachment_id LandingsController_importAssetFromUrl; AgentLandingController_importAssetFromUrl. . PNG, JPEG WebP getAssetUploadUrl, PUT uploadUrl confirmAssetUpload . url ; URL .
+     * Публичный URL подтверждённого изображения лендинга. Для исходного URL или attachment_id вызовите LandingsController_importAssetFromUrl; для лендинга агента — AgentLandingController_importAssetFromUrl. Эти методы сами скачивают и подтверждают файл. Для прямой загрузки локального PNG, JPEG или WebP используйте getAssetUploadUrl, PUT по uploadUrl и confirmAssetUpload соответствующего контроллера. В поле изображения передавайте url из ответа импорта или подтверждения; исходный сторонний URL нужно сначала импортировать.
      * @type {string}
      * @memberof LandingProductItemDto
      */

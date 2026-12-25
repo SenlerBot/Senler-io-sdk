@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -36,97 +36,97 @@ import {
 } from './AppFunnelElementResponseDto';
 
 /**
- * FunnelAppElementResponseDto.
+ * Поле FunnelAppElementResponseDto.
  * @export
  * @interface FunnelAppElementResponseDto
  */
 export interface FunnelAppElementResponseDto {
     /**
-     *
+     * Название источника в воронке
      * @type {string}
      * @memberof FunnelAppElementResponseDto
      */
     title: string;
     /**
-     * . null .
+     * Показывать перед этим этапом. null — после всех этапов.
      * @type {string}
      * @memberof FunnelAppElementResponseDto
      */
     beforeStageId: string | null;
     /**
-     *
+     * Порядок среди источников перед тем же этапом
      * @type {number}
      * @memberof FunnelAppElementResponseDto
      */
     position: number;
     /**
-     * . identity_binding.
+     * Сопоставление по сохранённым идентификаторам аналитики. Используется вместо identity_binding.
      * @type {FunnelAnalyticsBindingDto}
      * @memberof FunnelAppElementResponseDto
      */
     analyticsBinding?: FunnelAnalyticsBindingDto | null;
     /**
-     * , . .
+     * Конфигурация, возвращённая встроенной формой. Без токенов и секретов.
      * @type {object}
      * @memberof FunnelAppElementResponseDto
      */
     _configuration: object;
     /**
-     * ,
+     * Правило сопоставления, без копий значений переменных
      * @type {FunnelIdentityBindingDto}
      * @memberof FunnelAppElementResponseDto
      */
     identityBinding: FunnelIdentityBindingDto | null;
     /**
-     *
+     * Определение элемента плагина
      * @type {string}
      * @memberof FunnelAppElementResponseDto
      */
     definitionId: string;
     /**
-     *
+     * Ключ выбранного показателя
      * @type {string}
      * @memberof FunnelAppElementResponseDto
      */
     metricKey: string;
     /**
-     * . null .
+     * Ключ набора данных. null — плагин ещё не указал его.
      * @type {string}
      * @memberof FunnelAppElementResponseDto
      */
     dataSourceKey: string | null;
     /**
-     * ID
+     * ID источника
      * @type {string}
      * @memberof FunnelAppElementResponseDto
      */
     id: string;
     /**
-     *
+     * Владелец источника
      * @type {string}
      * @memberof FunnelAppElementResponseDto
      */
     sourceKind?: FunnelAppElementResponseDtoSourceKindEnum;
     /**
-     *
+     * Установка плагина для внешнего источника
      * @type {string}
      * @memberof FunnelAppElementResponseDto
      */
     installationId: string | null;
     /**
-     *
+     * Приложение для внешнего источника
      * @type {string}
      * @memberof FunnelAppElementResponseDto
      */
     appId: string | null;
     /**
-     *
+     * Ревизия источника
      * @type {number}
      * @memberof FunnelAppElementResponseDto
      */
     revision: number;
     /**
-     *
+     * Зафиксированное определение элемента
      * @type {AppFunnelElementResponseDto}
      * @memberof FunnelAppElementResponseDto
      */

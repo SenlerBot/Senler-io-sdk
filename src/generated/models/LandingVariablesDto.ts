@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,19 +14,19 @@
 
 import { mapValues } from '../runtime';
 /**
- * LandingVariablesDto.
+ * Поле LandingVariablesDto.
  * @export
  * @interface LandingVariablesDto
  */
 export interface LandingVariablesDto {
     /**
-     * , .
+     * Переменные проекта, использованные в опубликованном шаблоне.
      * @type {{ [key: string]: any; }}
      * @memberof LandingVariablesDto
      */
     project: { [key: string]: any; };
     /**
-     * .
+     * Переменные контакта в проверенном контексте приложения.
      * @type {{ [key: string]: any; }}
      * @memberof LandingVariablesDto
      */

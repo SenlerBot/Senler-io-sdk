@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,403 +14,403 @@
 
 import { mapValues } from '../runtime';
 /**
- * PermissionsDto.
+ * Поле PermissionsDto.
  * @export
  * @interface PermissionsDto
  */
 export interface PermissionsDto {
     /**
-     *
+     * Просмотр проекта
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canViewProjects: boolean;
     /**
-     *
+     * Управление проектом
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canManageProjects: boolean;
     /**
-     *
+     * Просмотр участников
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canViewAccess: boolean;
     /**
-     *
+     * Управление участниками
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canManageAccess: boolean;
     /**
-     *
+     * Просмотр всех каналов проекта
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canViewChannels: boolean;
     /**
-     *
+     * Управление всеми каналами проекта
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canManageChannels: boolean;
     /**
-     *
+     * Удаление и миграция каналов
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canDeleteChannels: boolean;
     /**
-     *
+     * Просмотр агентов
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canViewAgents: boolean;
     /**
-     *
+     * Управление агентами
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canManageAgents: boolean;
     /**
-     *
+     * Запуск агентов и автоматизаций по событиям приложений
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canManageAgentEvents: boolean;
     /**
-     *
+     * Просмотр диалогов
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canViewDialogs: boolean;
     /**
-     * ,
+     * Управление диалогами, включая тестовые диалоги агентов
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canManageDialogs: boolean;
     /**
-     *
+     * Просмотр рассылок
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canViewDeliveries: boolean;
     /**
-     *
+     * Управление и запуск рассылок
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canManageDeliveries: boolean;
     /**
-     * spaces
+     * Просмотр spaces
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canViewSpaces: boolean;
     /**
-     * spaces
+     * Управление spaces
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canManageSpaces: boolean;
     /**
-     *
+     * Просмотр контактов
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canViewContacts: boolean;
     /**
-     * , ,
+     * Управление контактами, включая массовое применение сегментов, агентов и автоматизаций
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canManageContacts: boolean;
     /**
-     *
+     * Просмотр переменных контактов
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canViewContactVariables: boolean;
     /**
-     *
+     * Управление переменными контактов
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canManageContactVariables: boolean;
     /**
-     *
+     * Просмотр переменных диалогов
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canViewDialogVariables: boolean;
     /**
-     *
+     * Управление переменными диалогов
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canManageDialogVariables: boolean;
     /**
-     *
+     * Просмотр сегментов
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canViewSegments: boolean;
     /**
-     *
+     * Управление сегментами
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canManageSegments: boolean;
     /**
-     *
+     * Просмотр лендингов
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canViewLandings: boolean;
     /**
-     *
+     * Управление лендингами
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canManageLandings: boolean;
     /**
-     * -
+     * Просмотр онлайн-записи
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canViewBookings: boolean;
     /**
-     *
+     * Просмотр сделок
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canViewDeals: boolean;
     /**
-     *
+     * Изменение сделок и задач
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canManageDeals: boolean;
     /**
-     *
+     * Настройка воронок сделок
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canManageDealFunnels: boolean;
     /**
-     *
+     * Просмотр сумм сделок
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canViewDealAmounts: boolean;
     /**
-     *
+     * Учёт оплат и возвратов
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canManageDealPayments: boolean;
     /**
-     * -
+     * Управление онлайн-записью
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canManageBookings: boolean;
     /**
-     *
+     * Просмотр меток трафика
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canViewTrafficMarks: boolean;
     /**
-     *
+     * Управление метками трафика
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canManageTrafficMarks: boolean;
     /**
-     *
+     * Просмотр автоматизаций
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canViewAutomations: boolean;
     /**
-     *
+     * Управление и запуск автоматизаций
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canManageAutomations: boolean;
     /**
-     * MCP
+     * Просмотр MCP серверов
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canViewMcpServers: boolean;
     /**
-     * MCP
+     * Управление MCP серверами
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canManageMcpServers: boolean;
     /**
-     *
+     * Просмотр рекламы
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canViewAdvertising: boolean;
     /**
-     *
+     * Управление рекламой
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canManageAdvertising: boolean;
     /**
-     *
+     * Просмотр аналитики
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canViewAnalytics: boolean;
     /**
-     *
+     * Управление аналитикой
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canManageAnalytics: boolean;
     /**
-     *
+     * Просмотр биллинга
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canViewBilling: boolean;
     /**
-     *
+     * Управление биллингом
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canManageBilling: boolean;
     /**
-     *
+     * Просмотр источников данных
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canViewDataSources: boolean;
     /**
-     *
+     * Управление источниками данных
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canManageDataSources: boolean;
     /**
-     *
+     * Просмотр метрик
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canViewMetrics: boolean;
     /**
-     *
+     * Управление метриками
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canManageMetrics: boolean;
     /**
-     *
+     * Просмотр событий
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canViewEvents: boolean;
     /**
-     *
+     * Просмотр аудита проекта
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canViewAudit: boolean;
     /**
-     *
+     * Просмотр фоновых процессов
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canViewProcesses: boolean;
     /**
-     *
+     * Управление фоновыми процессами
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canManageProcesses: boolean;
     /**
-     *
+     * Просмотр базы данных
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canViewKnowledgeBase: boolean;
     /**
-     *
+     * Управление базой данных
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canManageKnowledgeBase: boolean;
     /**
-     *
+     * Просмотр вебхуков и истории запросов
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canViewWebhooks: boolean;
     /**
-     *
+     * Управление вебхуками и секретами подписи
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canManageWebhooks: boolean;
     /**
-     * API
+     * Просмотр API токенов
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canViewApiTokens: boolean;
     /**
-     * API
+     * Управление API токенами
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canManageApiTokens: boolean;
     /**
-     *
+     * Просмотр готовых решений
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canViewProjectApps: boolean;
     /**
-     *
+     * Использование установленных приложений
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canUseProjectApps: boolean;
     /**
-     *
+     * Управление готовыми решениями
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canManageProjectApps: boolean;
     /**
-     *
+     * Просмотр файлов
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canViewStorage: boolean;
     /**
-     *
+     * Управление файлами
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canManageStorage: boolean;
     /**
-     *
+     * Просмотр переменных проекта
      * @type {boolean}
      * @memberof PermissionsDto
      */
     canViewProjectVariables: boolean;
     /**
-     *
+     * Управление переменными проекта
      * @type {boolean}
      * @memberof PermissionsDto
      */

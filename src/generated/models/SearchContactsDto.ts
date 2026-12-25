@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,49 +22,49 @@ import {
 } from './ContactSearchFiltersDto';
 
 /**
- * SearchContactsDto.
+ * Поле SearchContactsDto.
  * @export
  * @interface SearchContactsDto
  */
 export interface SearchContactsDto {
     /**
-     * . ; next_cursor.
+     * Только доступные получатели сообщений. Страница может быть неполной; продолжайте по next_cursor.
      * @type {boolean}
      * @memberof SearchContactsDto
      */
     messageRecipientsOnly?: boolean;
     /**
-     * UUID
+     * UUID проекта
      * @type {string}
      * @memberof SearchContactsDto
      */
     projectId: string;
     /**
-     *
+     * Количество элементов на странице
      * @type {number}
      * @memberof SearchContactsDto
      */
     limit?: number;
     /**
-     * next_cursor . _id.
+     * Курсор из next_cursor предыдущей страницы. Контакты упорядочены по убыванию _id. При изменении фильтров начинайте без курсора
      * @type {string}
      * @memberof SearchContactsDto
      */
     cursor?: string;
     /**
-     * . ; has_more
+     * Явно запросить точное количество всех совпадений без ограничения курсором. Подсчёт ограничен по времени и может быть дорогим; для прокрутки используйте has_more
      * @type {boolean}
      * @memberof SearchContactsDto
      */
     includeTotal?: boolean;
     /**
-     * , . , total - .
+     * Вернуть каждую доступную связь, подходящую под фильтры. Лимит, total и курсор по-прежнему относятся к людям.
      * @type {boolean}
      * @memberof SearchContactsDto
      */
     includeMatchingChannels?: boolean;
     /**
-     * contact_ids ID (ObjectId). UUID channel_ids.
+     * В contact_ids передавайте только ID контактов (ObjectId). Для отбора по каналам укажите их UUID отдельно в channel_ids.
      * @type {ContactSearchFiltersDto}
      * @memberof SearchContactsDto
      */

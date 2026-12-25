@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,25 +14,25 @@
 
 import { mapValues } from '../runtime';
 /**
- * PublicDocumentationNavigationTargetDto.
+ * Поле PublicDocumentationNavigationTargetDto.
  * @export
  * @interface PublicDocumentationNavigationTargetDto
  */
 export interface PublicDocumentationNavigationTargetDto {
     /**
-     * , custom actions host-
+     * Стабильная цель перехода, которую нужно найти среди custom actions host-страницы
      * @type {string}
      * @memberof PublicDocumentationNavigationTargetDto
      */
     id: string;
     /**
-     * ,
+     * Тип сущности, открываемой этим переходом
      * @type {string}
      * @memberof PublicDocumentationNavigationTargetDto
      */
     entityType: string;
     /**
-     * , ID
+     * Поле результата создания или поиска, содержащее ID сущности
      * @type {string}
      * @memberof PublicDocumentationNavigationTargetDto
      */

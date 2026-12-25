@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,25 +11,25 @@
  */
 import type { NumberRangeDto } from './NumberRangeDto';
 /**
- * EventMetricDto.
+ * Поле EventMetricDto.
  * @export
  * @interface EventMetricDto
  */
 export interface EventMetricDto {
     /**
-     * ID
+     * ID метрики в исходных данных события
      * @type {string}
      * @memberof EventMetricDto
      */
     id: string;
     /**
-     * (metric_key)
+     * Ключ метрики (metric_key)
      * @type {string}
      * @memberof EventMetricDto
      */
     name: string;
     /**
-     * : , , boolean, . (mixed type)
+     * Исходное значение метрики: строка, число, boolean, массив или объект. (mixed type)
      * @type {{ [key: string]: any; }}
      * @memberof EventMetricDto
      */
@@ -37,43 +37,43 @@ export interface EventMetricDto {
         [key: string]: any;
     };
     /**
-     * AI (0.0-1.0)
+     * Уверенность AI в значении (0.0-1.0)
      * @type {number}
      * @memberof EventMetricDto
      */
     confidenceScore?: number;
     /**
-     * UI
+     * Тип отображения для UI компонента
      * @type {string}
      * @memberof EventMetricDto
      */
     displayType?: EventMetricDtoDisplayTypeEnum;
     /**
-     *
+     * Человекочитаемое название метрики
      * @type {string}
      * @memberof EventMetricDto
      */
     displayName?: string;
     /**
-     * ( enum tags)
+     * Список допустимых значений (для enum и tags)
      * @type {Array<string>}
      * @memberof EventMetricDto
      */
     enumValues?: Array<string>;
     /**
-     * ( percent progress bar)
+     * Диапазон числовых значений (для percent — определяет шкалу progress bar)
      * @type {NumberRangeDto}
      * @memberof EventMetricDto
      */
     numberRange?: NumberRangeDto;
     /**
-     * . null non-analyzable.
+     * Нормализованное направление метрики для аналитики. null если non-analyzable.
      * @type {string}
      * @memberof EventMetricDto
      */
     direction?: EventMetricDtoDirectionEnum | null;
     /**
-     * (text object )
+     * Можно ли анализировать эту метрику (text и object — нельзя)
      * @type {boolean}
      * @memberof EventMetricDto
      */

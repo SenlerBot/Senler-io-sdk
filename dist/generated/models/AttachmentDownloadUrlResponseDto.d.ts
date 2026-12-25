@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,31 +10,31 @@
  * Do not edit the class manually.
  */
 /**
- * AttachmentDownloadUrlResponseDto.
+ * Поле AttachmentDownloadUrlResponseDto.
  * @export
  * @interface AttachmentDownloadUrlResponseDto
  */
 export interface AttachmentDownloadUrlResponseDto {
     /**
-     * API .
+     * Короткоживущая ссылка API для скачивания вложения.
      * @type {string}
      * @memberof AttachmentDownloadUrlResponseDto
      */
     downloadUrl: string;
     /**
-     * .
+     * Источник файла для скачивания.
      * @type {string}
      * @memberof AttachmentDownloadUrlResponseDto
      */
     source: AttachmentDownloadUrlResponseDtoSourceEnum;
     /**
-     * .
+     * Время действия ссылки в секундах.
      * @type {number}
      * @memberof AttachmentDownloadUrlResponseDto
      */
     expiresIn: number;
     /**
-     * download disposition.
+     * Имя файла для download disposition.
      * @type {string}
      * @memberof AttachmentDownloadUrlResponseDto
      */

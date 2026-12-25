@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,37 +10,37 @@
  * Do not edit the class manually.
  */
 /**
- * SetKnowledgeTableRowsVisibilityDto.
+ * Поле SetKnowledgeTableRowsVisibilityDto.
  * @export
  * @interface SetKnowledgeTableRowsVisibilityDto
  */
 export interface SetKnowledgeTableRowsVisibilityDto {
     /**
-     * . , .
+     * Идентификатор листа. Если не передан, используется первый лист.
      * @type {string}
      * @memberof SetKnowledgeTableRowsVisibilityDto
      */
     sheetId?: string;
     /**
-     * .
+     * Проверить запрос и вернуть предварительный результат без изменения таблицы.
      * @type {boolean}
      * @memberof SetKnowledgeTableRowsVisibilityDto
      */
     dryRun?: boolean;
     /**
-     * , 1.
+     * Первая строка, начиная с 1.
      * @type {number}
      * @memberof SetKnowledgeTableRowsVisibilityDto
      */
     startRow: number;
     /**
-     * .
+     * Количество строк.
      * @type {number}
      * @memberof SetKnowledgeTableRowsVisibilityDto
      */
     count: number;
     /**
-     * true , false .
+     * true — скрыть строки, false — показать.
      * @type {boolean}
      * @memberof SetKnowledgeTableRowsVisibilityDto
      */

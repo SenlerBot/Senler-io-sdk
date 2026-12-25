@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -36,49 +36,49 @@ import {
 } from './EventSenderDto';
 
 /**
- * DialogFirstMessageDto.
+ * Поле DialogFirstMessageDto.
  * @export
  * @interface DialogFirstMessageDto
  */
 export interface DialogFirstMessageDto {
     /**
-     *
+     * Текст первого сообщения
      * @type {string}
      * @memberof DialogFirstMessageDto
      */
     content: string;
     /**
-     *
+     * Время отправки первого сообщения
      * @type {Date}
      * @memberof DialogFirstMessageDto
      */
     timestamp: Date;
     /**
-     * . id/type , profile .
+     * Отправитель превью сообщения. id/type совпадают с исходной ссылкой отправителя, profile добавляется при чтении.
      * @type {EventSenderDto}
      * @memberof DialogFirstMessageDto
      */
     sender?: EventSenderDto;
     /**
-     * ID ,
+     * ID контакта, если сообщение связано с конкретным контактом
      * @type {string}
      * @memberof DialogFirstMessageDto
      */
     contactId?: string;
     /**
-     *
+     * Канонический тип события
      * @type {string}
      * @memberof DialogFirstMessageDto
      */
     actionType?: DialogFirstMessageDtoActionTypeEnum;
     /**
-     * ( )
+     * Информация о вложениях (массив с типом и количеством)
      * @type {Array<DialogMessageAttachmentDto>}
      * @memberof DialogFirstMessageDto
      */
     attachments?: Array<DialogMessageAttachmentDto>;
     /**
-     *
+     * Информация о пересланных сообщениях в превью
      * @type {EventMessageForwardingDto}
      * @memberof DialogFirstMessageDto
      */

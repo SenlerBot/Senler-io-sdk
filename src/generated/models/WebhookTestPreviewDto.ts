@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,31 +22,31 @@ import {
 } from './WebhookTestPreviewHeaderDto';
 
 /**
- * WebhookTestPreviewDto.
+ * Поле WebhookTestPreviewDto.
  * @export
  * @interface WebhookTestPreviewDto
  */
 export interface WebhookTestPreviewDto {
     /**
-     * HTTP-
+     * HTTP-метод тестового запроса
      * @type {string}
      * @memberof WebhookTestPreviewDto
      */
     method: string;
     /**
-     * URL,
+     * URL, на который будет отправлен тестовый запрос
      * @type {string}
      * @memberof WebhookTestPreviewDto
      */
     url: string;
     /**
-     * headers.
+     * Список значений поля headers.
      * @type {Array<WebhookTestPreviewHeaderDto>}
      * @memberof WebhookTestPreviewDto
      */
     headers: Array<WebhookTestPreviewHeaderDto>;
     /**
-     * JSON-
+     * JSON-тело тестового запроса
      * @type {object}
      * @memberof WebhookTestPreviewDto
      */

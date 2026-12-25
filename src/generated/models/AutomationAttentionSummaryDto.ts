@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,19 +14,19 @@
 
 import { mapValues } from '../runtime';
 /**
- * AutomationAttentionSummaryDto.
+ * Поле AutomationAttentionSummaryDto.
  * @export
  * @interface AutomationAttentionSummaryDto
  */
 export interface AutomationAttentionSummaryDto {
     /**
-     * .
+     * Незакрытые ошибки выполнения в боевых процессах.
      * @type {number}
      * @memberof AutomationAttentionSummaryDto
      */
     errorCount: number;
     /**
-     * .
+     * Количество разных боевых процессов с незакрытыми ошибками.
      * @type {number}
      * @memberof AutomationAttentionSummaryDto
      */

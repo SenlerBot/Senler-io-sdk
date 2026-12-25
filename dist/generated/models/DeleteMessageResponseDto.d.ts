@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,49 +11,49 @@
  */
 import type { ActionPerformerDto } from './ActionPerformerDto';
 /**
- * DeleteMessageResponseDto.
+ * Поле DeleteMessageResponseDto.
  * @export
  * @interface DeleteMessageResponseDto
  */
 export interface DeleteMessageResponseDto {
     /**
-     * ID
+     * ID события
      * @type {string}
      * @memberof DeleteMessageResponseDto
      */
     eventId: string;
     /**
-     *
+     * Время удаления
      * @type {Date}
      * @memberof DeleteMessageResponseDto
      */
     deletedAt: Date;
     /**
-     * ( sender)
+     * Кто удалил (полный объект как sender)
      * @type {ActionPerformerDto}
      * @memberof DeleteMessageResponseDto
      */
     deletedBy?: ActionPerformerDto;
     /**
-     *
+     * Текущий статус удаления на внешней платформе
      * @type {string}
      * @memberof DeleteMessageResponseDto
      */
     platformDeleteStatus: DeleteMessageResponseDtoPlatformDeleteStatusEnum;
     /**
-     *
+     * Требуется ли синхронизация удаления на внешней платформе
      * @type {boolean}
      * @memberof DeleteMessageResponseDto
      */
     platformDeleteRequired: boolean;
     /**
-     *
+     * Причина текущего состояния синхронизации с платформой
      * @type {string}
      * @memberof DeleteMessageResponseDto
      */
     platformDeleteReason?: DeleteMessageResponseDtoPlatformDeleteReasonEnum;
     /**
-     *
+     * Ошибка синхронизации удаления на платформе
      * @type {string}
      * @memberof DeleteMessageResponseDto
      */

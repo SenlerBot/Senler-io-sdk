@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * UpdateKnowledgeTableDto.
+ * Поле UpdateKnowledgeTableDto.
  * @export
  * @interface UpdateKnowledgeTableDto
  */
 export interface UpdateKnowledgeTableDto {
     /**
-     * UUID
+     * UUID папки
      * @type {string}
      * @memberof UpdateKnowledgeTableDto
      */
     folderId?: string | null;
     /**
-     *
+     * Название таблицы
      * @type {string}
      * @memberof UpdateKnowledgeTableDto
      */
     name?: string;
     /**
-     *
+     * Активна ли таблица
      * @type {boolean}
      * @memberof UpdateKnowledgeTableDto
      */

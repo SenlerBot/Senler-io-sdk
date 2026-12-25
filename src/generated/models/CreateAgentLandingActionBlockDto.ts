@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,55 +22,55 @@ import {
 } from './AgentLandingVariantInitialContentDtoAction';
 
 /**
- * CreateAgentLandingActionBlockDto.
+ * Поле CreateAgentLandingActionBlockDto.
  * @export
  * @interface CreateAgentLandingActionBlockDto
  */
 export interface CreateAgentLandingActionBlockDto {
     /**
-     * ID . ID .
+     * Постоянный ID нового блока. Повтор с тем же ID возвращает существующий блок без повторного создания.
      * @type {string}
      * @memberof CreateAgentLandingActionBlockDto
      */
     blockId?: string;
     /**
-     * ;
+     * Вариант страницы; по умолчанию запасная страница
      * @type {string}
      * @memberof CreateAgentLandingActionBlockDto
      */
     pageVariantId?: string;
     /**
-     * order_revision . 409 .
+     * Текущая order_revision из последнего чтения или ответа записи. При конфликте 409 перечитайте порядок перед повтором.
      * @type {number}
      * @memberof CreateAgentLandingActionBlockDto
      */
     expectedOrderRevision: number;
     /**
-     *
+     * Тип блока с поддержкой визуальной кнопки и действия
      * @type {string}
      * @memberof CreateAgentLandingActionBlockDto
      */
     type: CreateAgentLandingActionBlockDtoTypeEnum;
     /**
-     *
+     * Показывать блок на странице
      * @type {boolean}
      * @memberof CreateAgentLandingActionBlockDto
      */
     isVisible: boolean;
     /**
-     * ; type (mixed type)
+     * Типизированное содержимое блока; вариант определяется полем type блока (mixed type)
      * @type {{ [key: string]: any; }}
      * @memberof CreateAgentLandingActionBlockDto
      */
     payload: { [key: string]: any; };
     /**
-     *
+     * Поставить новый блок после указанного логического блока
      * @type {string}
      * @memberof CreateAgentLandingActionBlockDto
      */
     afterBlockId?: string;
     /**
-     *
+     * Поставить новый блок перед указанным логическим блоком
      * @type {string}
      * @memberof CreateAgentLandingActionBlockDto
      */

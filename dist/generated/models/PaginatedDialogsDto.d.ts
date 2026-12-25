@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,61 +11,61 @@
  */
 import type { DialogListItemDto } from './DialogListItemDto';
 /**
- * PaginatedDialogsDto.
+ * Поле PaginatedDialogsDto.
  * @export
  * @interface PaginatedDialogsDto
  */
 export interface PaginatedDialogsDto {
     /**
-     *
+     * Список диалогов с полными данными
      * @type {Array<DialogListItemDto>}
      * @memberof PaginatedDialogsDto
      */
     items: Array<DialogListItemDto>;
     /**
-     * . include_total=false.
+     * Общее количество диалогов с учетом фильтров. Отсутствует при текстовом поиске с include_total=false.
      * @type {number}
      * @memberof PaginatedDialogsDto
      */
     total?: number;
     /**
-     *
+     * Тип пагинации
      * @type {string}
      * @memberof PaginatedDialogsDto
      */
     paginationType: PaginatedDialogsDtoPaginationTypeEnum;
     /**
-     * ()
+     * Время выполнения запроса (мс)
      * @type {number}
      * @memberof PaginatedDialogsDto
      */
     queryTimeMs: number;
     /**
-     * ( )
+     * Поисковый запрос (если был)
      * @type {string}
      * @memberof PaginatedDialogsDto
      */
     query?: string;
     /**
-     * Offset ( pagination_type=offset)
+     * Offset (только для pagination_type=offset)
      * @type {number}
      * @memberof PaginatedDialogsDto
      */
     from?: number;
     /**
-     * ( pagination_type=offset)
+     * Размер (только для pagination_type=offset)
      * @type {number}
      * @memberof PaginatedDialogsDto
      */
     size?: number;
     /**
-     * ( pagination_type=cursor)
+     * Есть ли ещё старые диалоги (только для pagination_type=cursor)
      * @type {boolean}
      * @memberof PaginatedDialogsDto
      */
     hasMore?: boolean;
     /**
-     * ( pagination_type=cursor)
+     * Курсор для скролла вниз (только для pagination_type=cursor)
      * @type {string}
      * @memberof PaginatedDialogsDto
      */

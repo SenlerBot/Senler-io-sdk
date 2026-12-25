@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,49 +22,49 @@ import {
 } from './LocalizedTextDto';
 
 /**
- * CreateDialogAssignmentStepDto.
+ * Поле CreateDialogAssignmentStepDto.
  * @export
  * @interface CreateDialogAssignmentStepDto
  */
 export interface CreateDialogAssignmentStepDto {
     /**
-     * ,
+     * Сценарий, в котором показывается шаг
      * @type {string}
      * @memberof CreateDialogAssignmentStepDto
      */
     phase: CreateDialogAssignmentStepDtoPhaseEnum;
     /**
-     *
+     * Заголовок шага настройки
      * @type {LocalizedTextDto}
      * @memberof CreateDialogAssignmentStepDto
      */
     title: LocalizedTextDto;
     /**
-     *
+     * Описание шага настройки
      * @type {LocalizedTextDto}
      * @memberof CreateDialogAssignmentStepDto
      */
     description?: LocalizedTextDto;
     /**
-     * . custom_instruction .
+     * Обязательно ли выполнить шаг настройки. Для custom_instruction значение не используется.
      * @type {boolean}
      * @memberof CreateDialogAssignmentStepDto
      */
     isRequired?: boolean;
     /**
-     *
+     * Порядок отображения шага
      * @type {number}
      * @memberof CreateDialogAssignmentStepDto
      */
     order?: number;
     /**
-     * app_resource_id
+     * Стабильный app_resource_id агента
      * @type {string}
      * @memberof CreateDialogAssignmentStepDto
      */
     agentResourceId: string;
     /**
-     * : primary, background.
+     * Допустимые значения: primary, background.
      * @type {string}
      * @memberof CreateDialogAssignmentStepDto
      */

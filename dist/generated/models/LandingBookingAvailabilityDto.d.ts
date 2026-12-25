@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,55 +10,55 @@
  * Do not edit the class manually.
  */
 /**
- * LandingBookingAvailabilityDto.
+ * Поле LandingBookingAvailabilityDto.
  * @export
  * @interface LandingBookingAvailabilityDto
  */
 export interface LandingBookingAvailabilityDto {
     /**
-     * resolve;
+     * Токен показанной публикации из resolve; предпросмотр его не выдаёт
      * @type {string}
      * @memberof LandingBookingAvailabilityDto
      */
     bookingToken: string;
     /**
-     *
+     * Встроенный блок или отдельная кнопка
      * @type {string}
      * @memberof LandingBookingAvailabilityDto
      */
     targetType: LandingBookingAvailabilityDtoTargetTypeEnum;
     /**
-     * ID
+     * ID показанного блока или действия кнопки
      * @type {string}
      * @memberof LandingBookingAvailabilityDto
      */
     targetId: string;
     /**
-     *
+     * Начальная локальная дата включительно
      * @type {string}
      * @memberof LandingBookingAvailabilityDto
      */
     dateFrom: string;
     /**
-     * , 31
+     * Конечная локальная дата включительно, максимум 31 день
      * @type {string}
      * @memberof LandingBookingAvailabilityDto
      */
     dateTo: string;
     /**
-     *
+     * Фильтр по специалисту
      * @type {string}
      * @memberof LandingBookingAvailabilityDto
      */
     specialistId?: string;
     /**
-     *
+     * Фильтр по услуге
      * @type {string}
      * @memberof LandingBookingAvailabilityDto
      */
     serviceId?: string;
     /**
-     * . service_id.
+     * Услуги визита по порядку. Передается вместо service_id.
      * @type {Array<string>}
      * @memberof LandingBookingAvailabilityDto
      */

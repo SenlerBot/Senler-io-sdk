@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -45,8 +46,8 @@ export interface HistoryScanRequest {
 export class ChannelsHistoryApi extends runtime.BaseAPI {
 
     /**
-     * ID , (history_covered_from history_covered_to), , .
-     *
+     * По ID канала показывает статус загрузки, фактически охваченный период (history_covered_from и history_covered_to), счётчики сообщений и последнюю ошибку, если она была.
+     * Получить статус загрузки истории канала
      */
     async getHistoryScanRaw(requestParameters: GetHistoryScanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ChannelHistoryScanResponseDto>> {
         if (requestParameters['channelId'] == null) {
@@ -64,24 +65,7 @@ export class ChannelsHistoryApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/channels/{channelId}/history-scan`.replace(`{${"channelId"}}`, encodeURIComponent(String(requestParameters['channelId']))),
             method: 'GET',
@@ -93,8 +77,8 @@ export class ChannelsHistoryApi extends runtime.BaseAPI {
     }
 
     /**
-     * ID , (history_covered_from history_covered_to), , .
-     *
+     * По ID канала показывает статус загрузки, фактически охваченный период (history_covered_from и history_covered_to), счётчики сообщений и последнюю ошибку, если она была.
+     * Получить статус загрузки истории канала
      */
     async getHistoryScan(requestParameters: GetHistoryScanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ChannelHistoryScanResponseDto> {
         const response = await this.getHistoryScanRaw(requestParameters, initOverrides);
@@ -102,8 +86,8 @@ export class ChannelsHistoryApi extends runtime.BaseAPI {
     }
 
     /**
-     * depth_days ( 30) . Telegram-, , history_supported=false.
-     *
+     * Запрашивает в фоне историю сообщений канала за depth_days дней (по умолчанию 30) и сразу возвращает статус загрузки. Для Telegram-бота, подключённого по токену, и виджета возвращает history_supported=false.
+     * Запустить загрузку старых сообщений канала
      */
     async historyScanRaw(requestParameters: HistoryScanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ChannelHistoryScanResponseDto>> {
         if (requestParameters['channelId'] == null) {
@@ -130,24 +114,7 @@ export class ChannelsHistoryApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_channels"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_channels"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_channels"]],["oauth2-user",["can_manage_channels"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/channels/{channelId}/history-scan`.replace(`{${"channelId"}}`, encodeURIComponent(String(requestParameters['channelId']))),
             method: 'POST',
@@ -160,8 +127,8 @@ export class ChannelsHistoryApi extends runtime.BaseAPI {
     }
 
     /**
-     * depth_days ( 30) . Telegram-, , history_supported=false.
-     *
+     * Запрашивает в фоне историю сообщений канала за depth_days дней (по умолчанию 30) и сразу возвращает статус загрузки. Для Telegram-бота, подключённого по токену, и виджета возвращает history_supported=false.
+     * Запустить загрузку старых сообщений канала
      */
     async historyScan(requestParameters: HistoryScanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ChannelHistoryScanResponseDto> {
         const response = await this.historyScanRaw(requestParameters, initOverrides);

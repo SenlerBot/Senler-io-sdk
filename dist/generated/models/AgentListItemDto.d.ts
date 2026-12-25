@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -13,43 +13,43 @@ import type { AgentAppOriginDto } from './AgentAppOriginDto';
 import type { WizardStep } from './WizardStep';
 import type { AgentPreparationStage } from './AgentPreparationStage';
 /**
- * AgentListItemDto.
+ * Поле AgentListItemDto.
  * @export
  * @interface AgentListItemDto
  */
 export interface AgentListItemDto {
     /**
-     * ID
+     * ID агента
      * @type {string}
      * @memberof AgentListItemDto
      */
     id: string;
     /**
-     *
+     * Название агента
      * @type {string}
      * @memberof AgentListItemDto
      */
     name: string;
     /**
-     * URL
+     * URL аватарки агента
      * @type {string}
      * @memberof AgentListItemDto
      */
     avatarUrl?: string | null;
     /**
-     *
+     * Тип агента
      * @type {string}
      * @memberof AgentListItemDto
      */
     agentType: AgentListItemDtoAgentTypeEnum;
     /**
-     * ID
+     * ID проекта
      * @type {string}
      * @memberof AgentListItemDto
      */
     projectId: string;
     /**
-     *
+     * Дополнительные метаданные
      * @type {{ [key: string]: any; }}
      * @memberof AgentListItemDto
      */
@@ -57,79 +57,79 @@ export interface AgentListItemDto {
         [key: string]: any;
     };
     /**
-     * ,
+     * Стабильная привязка агента, установленного из готового решения
      * @type {AgentAppOriginDto}
      * @memberof AgentListItemDto
      */
     appOrigin?: AgentAppOriginDto | null;
     /**
-     * . .
+     * Включено ли выполнение опубликованной версии агента. Поле независимо от статуса черновика и факта наличия неопубликованных изменений.
      * @type {boolean}
      * @memberof AgentListItemDto
      */
     isActive: boolean;
     /**
-     * ( )
+     * Ключевые слова для автопривязки агента (может быть пустым массивом)
      * @type {Array<string>}
      * @memberof AgentListItemDto
      */
     triggerKeywords: Array<string>;
     /**
-     * : any, empty, equals, starts_with, contains.
+     * Допустимые значения: any, empty, equals, starts_with, contains.
      * @type {string}
      * @memberof AgentListItemDto
      */
     startButtonMatchMode: AgentListItemDtoStartButtonMatchModeEnum | null;
     /**
-     * start button enabled.
+     * Поле start button enabled.
      * @type {boolean}
      * @memberof AgentListItemDto
      */
     startButtonEnabled: boolean;
     /**
-     * . .
+     * Учитывать регистр ключевых слов входящих сообщений. По умолчанию выключено.
      * @type {boolean}
      * @memberof AgentListItemDto
      */
     keywordCaseSensitive: boolean;
     /**
-     * . .
+     * Учитывать регистр параметра кнопки «Начать». По умолчанию выключено.
      * @type {boolean}
      * @memberof AgentListItemDto
      */
     startButtonCaseSensitive: boolean;
     /**
-     * start button values.
+     * Список значений поля start button values.
      * @type {Array<string>}
      * @memberof AgentListItemDto
      */
     startButtonValues: Array<string> | null;
     /**
-     *
+     * Режим автоназначения агента
      * @type {string}
      * @memberof AgentListItemDto
      */
     autoAssignmentMode: AgentListItemDtoAutoAssignmentModeEnum;
     /**
-     * . is_active.
+     * Этап подготовки агента в мастере создания и обучения. Доступность агента для назначения и ответов определяет is_active.
      * @type {AgentPreparationStage}
      * @memberof AgentListItemDto
      */
     preparationStage: AgentPreparationStage | null;
     /**
-     *
+     * Текущий шаг мастера создания агента
      * @type {WizardStep}
      * @memberof AgentListItemDto
      */
     wizardCurrentStep?: WizardStep | null;
     /**
-     *
+     * Дата создания агента
      * @type {Date}
      * @memberof AgentListItemDto
      */
     createdAt: Date;
     /**
-     *
+     * Дата последнего обновления агента
      * @type {Date}
      * @memberof AgentListItemDto
      */

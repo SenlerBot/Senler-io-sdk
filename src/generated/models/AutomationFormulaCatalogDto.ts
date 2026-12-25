@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -36,55 +36,55 @@ import {
 } from './AutomationFormulaExampleDto';
 
 /**
- * AutomationFormulaCatalogDto.
+ * Поле AutomationFormulaCatalogDto.
  * @export
  * @interface AutomationFormulaCatalogDto
  */
 export interface AutomationFormulaCatalogDto {
     /**
-     * engine.
+     * Поле engine.
      * @type {string}
      * @memberof AutomationFormulaCatalogDto
      */
     engine: string;
     /**
-     * version.
+     * Поле version.
      * @type {number}
      * @memberof AutomationFormulaCatalogDto
      */
     version: number;
     /**
-     *
+     * Ограничения длины и сложности вычисляемых формул
      * @type {AutomationFormulaLimitsDto}
      * @memberof AutomationFormulaCatalogDto
      */
     limits: AutomationFormulaLimitsDto;
     /**
-     * functions.
+     * Список значений поля functions.
      * @type {Array<AutomationFormulaFunctionDto>}
      * @memberof AutomationFormulaCatalogDto
      */
     functions: Array<AutomationFormulaFunctionDto>;
     /**
-     * operators.
+     * Список значений поля operators.
      * @type {Array<string>}
      * @memberof AutomationFormulaCatalogDto
      */
     operators: Array<string>;
     /**
-     * scopes.
+     * Список значений поля scopes.
      * @type {Array<string>}
      * @memberof AutomationFormulaCatalogDto
      */
     scopes: Array<string>;
     /**
-     * syntax.
+     * Поле syntax.
      * @type {string}
      * @memberof AutomationFormulaCatalogDto
      */
     syntax: string;
     /**
-     * examples.
+     * Список значений поля examples.
      * @type {Array<AutomationFormulaExampleDto>}
      * @memberof AutomationFormulaCatalogDto
      */

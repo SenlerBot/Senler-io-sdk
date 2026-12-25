@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -150,8 +151,8 @@ export interface UpdateStringRequest {
 export class MetricsDefinitionsApi extends runtime.BaseAPI {
 
     /**
-     * .
-     *
+     * Встроенные метрики недоступны для активации через кабинет.
+     * Активировать кастомную метрику
      */
     async activateRaw(requestParameters: ActivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MetricDefinitionDto>> {
         if (requestParameters['id'] == null) {
@@ -169,24 +170,7 @@ export class MetricsDefinitionsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_metrics"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_metrics"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_metrics"]],["oauth2-user",["can_manage_metrics"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/metrics/definitions/{id}/activate`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -198,8 +182,8 @@ export class MetricsDefinitionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Встроенные метрики недоступны для активации через кабинет.
+     * Активировать кастомную метрику
      */
     async activate(requestParameters: ActivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MetricDefinitionDto> {
         const response = await this.activateRaw(requestParameters, initOverrides);
@@ -207,8 +191,8 @@ export class MetricsDefinitionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Встроенные метрики недоступны для деактивации через кабинет.
+     * Деактивировать кастомную метрику
      */
     async deactivate2Raw(requestParameters: Deactivate2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MetricDefinitionDto>> {
         if (requestParameters['id'] == null) {
@@ -226,24 +210,7 @@ export class MetricsDefinitionsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_metrics"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_metrics"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_metrics"]],["oauth2-user",["can_manage_metrics"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/metrics/definitions/{id}/deactivate`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -255,8 +222,8 @@ export class MetricsDefinitionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Встроенные метрики недоступны для деактивации через кабинет.
+     * Деактивировать кастомную метрику
      */
     async deactivate2(requestParameters: Deactivate2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MetricDefinitionDto> {
         const response = await this.deactivate2Raw(requestParameters, initOverrides);
@@ -264,8 +231,8 @@ export class MetricsDefinitionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * -
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать метрику-массив
      */
     async metricsDefinitionsArrayRaw(requestParameters: MetricsDefinitionsArrayRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MetricDefinitionDto>> {
         if (requestParameters['createArrayMetricDto'] == null) {
@@ -285,24 +252,7 @@ export class MetricsDefinitionsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_metrics"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_metrics"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_metrics"]],["oauth2-user",["can_manage_metrics"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/metrics/definitions/array`,
             method: 'POST',
@@ -315,8 +265,8 @@ export class MetricsDefinitionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * -
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать метрику-массив
      */
     async metricsDefinitionsArray(requestParameters: MetricsDefinitionsArrayRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MetricDefinitionDto> {
         const response = await this.metricsDefinitionsArrayRaw(requestParameters, initOverrides);
@@ -324,8 +274,8 @@ export class MetricsDefinitionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать логическую метрику
      */
     async metricsDefinitionsBooleanRaw(requestParameters: MetricsDefinitionsBooleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MetricDefinitionDto>> {
         if (requestParameters['createBooleanMetricDto'] == null) {
@@ -345,24 +295,7 @@ export class MetricsDefinitionsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_metrics"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_metrics"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_metrics"]],["oauth2-user",["can_manage_metrics"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/metrics/definitions/boolean`,
             method: 'POST',
@@ -375,8 +308,8 @@ export class MetricsDefinitionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать логическую метрику
      */
     async metricsDefinitionsBoolean(requestParameters: MetricsDefinitionsBooleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MetricDefinitionDto> {
         const response = await this.metricsDefinitionsBooleanRaw(requestParameters, initOverrides);
@@ -384,8 +317,8 @@ export class MetricsDefinitionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Удаляет кастомную метрику проекта. Встроенные метрики недоступны для удаления.
+     * Удалить кастомную метрику
      */
     async metricsDefinitionsDeactivateRaw(requestParameters: MetricsDefinitionsDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
         if (requestParameters['id'] == null) {
@@ -403,24 +336,7 @@ export class MetricsDefinitionsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_metrics"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_metrics"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_metrics"]],["oauth2-user",["can_manage_metrics"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/metrics/definitions/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'DELETE',
@@ -432,16 +348,16 @@ export class MetricsDefinitionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Удаляет кастомную метрику проекта. Встроенные метрики недоступны для удаления.
+     * Удалить кастомную метрику
      */
     async metricsDefinitionsDeactivate(requestParameters: MetricsDefinitionsDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.metricsDefinitionsDeactivateRaw(requestParameters, initOverrides);
     }
 
     /**
-     * project_id. ; .
-     * ID
+     * Возвращает встроенную или пользовательскую метрику в контексте project_id. Требуется право чтения метрик проекта; пользовательская метрика должна принадлежать этому проекту.
+     * Получить определение метрики по ID
      */
     async metricsDefinitionsGetByIdRaw(requestParameters: MetricsDefinitionsGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MetricDefinitionDto>> {
         if (requestParameters['id'] == null) {
@@ -470,24 +386,7 @@ export class MetricsDefinitionsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/metrics/definitions/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -499,8 +398,8 @@ export class MetricsDefinitionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * project_id. ; .
-     * ID
+     * Возвращает встроенную или пользовательскую метрику в контексте project_id. Требуется право чтения метрик проекта; пользовательская метрика должна принадлежать этому проекту.
+     * Получить определение метрики по ID
      */
     async metricsDefinitionsGetById(requestParameters: MetricsDefinitionsGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MetricDefinitionDto> {
         const response = await this.metricsDefinitionsGetByIdRaw(requestParameters, initOverrides);
@@ -508,8 +407,8 @@ export class MetricsDefinitionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * built-in () + . project_id .
-     *
+     * Возвращает built-in (глобальные) + кастомные метрики проекта. project_id обязателен.
+     * Получить определения метрик
      */
     async metricsDefinitionsListRaw(requestParameters: MetricsDefinitionsListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<MetricDefinitionDto>>> {
         if (requestParameters['projectId'] == null) {
@@ -543,24 +442,7 @@ export class MetricsDefinitionsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/metrics/definitions`,
             method: 'GET',
@@ -572,8 +454,8 @@ export class MetricsDefinitionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * built-in () + . project_id .
-     *
+     * Возвращает built-in (глобальные) + кастомные метрики проекта. project_id обязателен.
+     * Получить определения метрик
      */
     async metricsDefinitionsList(requestParameters: MetricsDefinitionsListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<MetricDefinitionDto>> {
         const response = await this.metricsDefinitionsListRaw(requestParameters, initOverrides);
@@ -581,8 +463,8 @@ export class MetricsDefinitionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать числовую метрику
      */
     async metricsDefinitionsNumberRaw(requestParameters: MetricsDefinitionsNumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MetricDefinitionDto>> {
         if (requestParameters['createNumberMetricDto'] == null) {
@@ -602,24 +484,7 @@ export class MetricsDefinitionsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_metrics"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_metrics"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_metrics"]],["oauth2-user",["can_manage_metrics"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/metrics/definitions/number`,
             method: 'POST',
@@ -632,8 +497,8 @@ export class MetricsDefinitionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать числовую метрику
      */
     async metricsDefinitionsNumber(requestParameters: MetricsDefinitionsNumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MetricDefinitionDto> {
         const response = await this.metricsDefinitionsNumberRaw(requestParameters, initOverrides);
@@ -641,8 +506,8 @@ export class MetricsDefinitionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * -
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать метрику-объект
      */
     async metricsDefinitionsObjectRaw(requestParameters: MetricsDefinitionsObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MetricDefinitionDto>> {
         if (requestParameters['createObjectMetricDto'] == null) {
@@ -662,24 +527,7 @@ export class MetricsDefinitionsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_metrics"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_metrics"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_metrics"]],["oauth2-user",["can_manage_metrics"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/metrics/definitions/object`,
             method: 'POST',
@@ -692,8 +540,8 @@ export class MetricsDefinitionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * -
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать метрику-объект
      */
     async metricsDefinitionsObject(requestParameters: MetricsDefinitionsObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MetricDefinitionDto> {
         const response = await this.metricsDefinitionsObjectRaw(requestParameters, initOverrides);
@@ -701,8 +549,8 @@ export class MetricsDefinitionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать строковую метрику
      */
     async metricsDefinitionsStringRaw(requestParameters: MetricsDefinitionsStringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MetricDefinitionDto>> {
         if (requestParameters['createStringMetricDto'] == null) {
@@ -722,24 +570,7 @@ export class MetricsDefinitionsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_metrics"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_metrics"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_metrics"]],["oauth2-user",["can_manage_metrics"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/metrics/definitions/string`,
             method: 'POST',
@@ -752,8 +583,8 @@ export class MetricsDefinitionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать строковую метрику
      */
     async metricsDefinitionsString(requestParameters: MetricsDefinitionsStringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MetricDefinitionDto> {
         const response = await this.metricsDefinitionsStringRaw(requestParameters, initOverrides);
@@ -761,8 +592,8 @@ export class MetricsDefinitionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Восстанавливает ранее удалённую кастомную метрику проекта.
+     * Восстановить кастомную метрику
      */
     async metricsDefinitionsUpdateRestoreRaw(requestParameters: MetricsDefinitionsUpdateRestoreRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MetricDefinitionDto>> {
         if (requestParameters['id'] == null) {
@@ -780,24 +611,7 @@ export class MetricsDefinitionsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_metrics"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_metrics"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_metrics"]],["oauth2-user",["can_manage_metrics"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/metrics/definitions/{id}/restore`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -809,8 +623,8 @@ export class MetricsDefinitionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Восстанавливает ранее удалённую кастомную метрику проекта.
+     * Восстановить кастомную метрику
      */
     async metricsDefinitionsUpdateRestore(requestParameters: MetricsDefinitionsUpdateRestoreRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MetricDefinitionDto> {
         const response = await this.metricsDefinitionsUpdateRestoreRaw(requestParameters, initOverrides);
@@ -818,8 +632,8 @@ export class MetricsDefinitionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Изменить метрику и установить тип массива
      */
     async updateArrayRaw(requestParameters: UpdateArrayRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MetricDefinitionDto>> {
         if (requestParameters['id'] == null) {
@@ -846,24 +660,7 @@ export class MetricsDefinitionsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_metrics"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_metrics"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_metrics"]],["oauth2-user",["can_manage_metrics"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/metrics/definitions/array/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -876,8 +673,8 @@ export class MetricsDefinitionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Изменить метрику и установить тип массива
      */
     async updateArray(requestParameters: UpdateArrayRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MetricDefinitionDto> {
         const response = await this.updateArrayRaw(requestParameters, initOverrides);
@@ -885,8 +682,8 @@ export class MetricsDefinitionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Изменить метрику и установить логический тип
      */
     async updateBooleanRaw(requestParameters: UpdateBooleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MetricDefinitionDto>> {
         if (requestParameters['id'] == null) {
@@ -913,24 +710,7 @@ export class MetricsDefinitionsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_metrics"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_metrics"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_metrics"]],["oauth2-user",["can_manage_metrics"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/metrics/definitions/boolean/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -943,8 +723,8 @@ export class MetricsDefinitionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Изменить метрику и установить логический тип
      */
     async updateBoolean(requestParameters: UpdateBooleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MetricDefinitionDto> {
         const response = await this.updateBooleanRaw(requestParameters, initOverrides);
@@ -952,8 +732,8 @@ export class MetricsDefinitionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Изменить метрику и установить числовой тип
      */
     async updateNumberRaw(requestParameters: UpdateNumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MetricDefinitionDto>> {
         if (requestParameters['id'] == null) {
@@ -980,24 +760,7 @@ export class MetricsDefinitionsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_metrics"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_metrics"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_metrics"]],["oauth2-user",["can_manage_metrics"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/metrics/definitions/number/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -1010,8 +773,8 @@ export class MetricsDefinitionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Изменить метрику и установить числовой тип
      */
     async updateNumber(requestParameters: UpdateNumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MetricDefinitionDto> {
         const response = await this.updateNumberRaw(requestParameters, initOverrides);
@@ -1019,8 +782,8 @@ export class MetricsDefinitionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Изменить метрику и установить тип объекта
      */
     async updateObjectRaw(requestParameters: UpdateObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MetricDefinitionDto>> {
         if (requestParameters['id'] == null) {
@@ -1047,24 +810,7 @@ export class MetricsDefinitionsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_metrics"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_metrics"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_metrics"]],["oauth2-user",["can_manage_metrics"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/metrics/definitions/object/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -1077,8 +823,8 @@ export class MetricsDefinitionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Изменить метрику и установить тип объекта
      */
     async updateObject(requestParameters: UpdateObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MetricDefinitionDto> {
         const response = await this.updateObjectRaw(requestParameters, initOverrides);
@@ -1086,8 +832,8 @@ export class MetricsDefinitionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Изменить метрику и установить строковый тип
      */
     async updateStringRaw(requestParameters: UpdateStringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MetricDefinitionDto>> {
         if (requestParameters['id'] == null) {
@@ -1114,24 +860,7 @@ export class MetricsDefinitionsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_metrics"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_metrics"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_metrics"]],["oauth2-user",["can_manage_metrics"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/metrics/definitions/string/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -1144,8 +873,8 @@ export class MetricsDefinitionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Изменить метрику и установить строковый тип
      */
     async updateString(requestParameters: UpdateStringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MetricDefinitionDto> {
         const response = await this.updateStringRaw(requestParameters, initOverrides);

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,19 +10,19 @@
  * Do not edit the class manually.
  */
 /**
- * BulkRetryAppWebhookDeliveryFailureDto.
+ * Поле BulkRetryAppWebhookDeliveryFailureDto.
  * @export
  * @interface BulkRetryAppWebhookDeliveryFailureDto
  */
 export interface BulkRetryAppWebhookDeliveryFailureDto {
     /**
-     * task id.
+     * Поле task id.
      * @type {string}
      * @memberof BulkRetryAppWebhookDeliveryFailureDto
      */
     taskId: string;
     /**
-     * : not_actionable, retry_not_allowed, invalid_request, retry_failed.
+     * Допустимые значения: not_actionable, retry_not_allowed, invalid_request, retry_failed.
      * @type {string}
      * @memberof BulkRetryAppWebhookDeliveryFailureDto
      */

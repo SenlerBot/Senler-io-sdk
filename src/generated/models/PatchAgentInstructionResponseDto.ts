@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,49 +14,49 @@
 
 import { mapValues } from '../runtime';
 /**
- * PatchAgentInstructionResponseDto.
+ * Поле PatchAgentInstructionResponseDto.
  * @export
  * @interface PatchAgentInstructionResponseDto
  */
 export interface PatchAgentInstructionResponseDto {
     /**
-     * UUID
+     * UUID опубликованного агента
      * @type {string}
      * @memberof PatchAgentInstructionResponseDto
      */
     agentId: string;
     /**
-     *
+     * Изменённая версия инструкции
      * @type {string}
      * @memberof PatchAgentInstructionResponseDto
      */
     version: PatchAgentInstructionResponseDtoVersionEnum;
     /**
-     * UUID , : published draft
+     * UUID ресурса, которому принадлежит инструкция: агента для published или черновика для draft
      * @type {string}
      * @memberof PatchAgentInstructionResponseDto
      */
     versionId: string;
     /**
-     *
+     * Выполненная операция
      * @type {string}
      * @memberof PatchAgentInstructionResponseDto
      */
     operation: PatchAgentInstructionResponseDtoOperationEnum;
     /**
-     * true, ; false,
+     * true, если инструкция изменилась; false, если новое значение уже совпадало с текущим
      * @type {boolean}
      * @memberof PatchAgentInstructionResponseDto
      */
     changed: boolean;
     /**
-     *
+     * Длина инструкции после операции в символах
      * @type {number}
      * @memberof PatchAgentInstructionResponseDto
      */
     instructionLength: number;
     /**
-     * updated_at
+     * Текущий updated_at изменённой версии
      * @type {Date}
      * @memberof PatchAgentInstructionResponseDto
      */

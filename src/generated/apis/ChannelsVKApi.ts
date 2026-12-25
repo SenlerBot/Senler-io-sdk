@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -73,8 +74,8 @@ export interface TokensVkWebhookRequest {
 export class ChannelsVKApi extends runtime.BaseAPI {
 
     /**
-     * VK token VK . Token , channel.external_id.
-     * VK
+     * Привязывает или ротирует VK token для уже подключенного VK канала. Token должен относиться к той же группе, которая уже зафиксирована в channel.external_id.
+     * Привязать VK токен к каналу
      */
     async tokensVkBindRaw(requestParameters: TokensVkBindRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ChannelTokenResponseDto>> {
         if (requestParameters['channelId'] == null) {
@@ -101,24 +102,7 @@ export class ChannelsVKApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_channels"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_channels"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_channels"]],["oauth2-user",["can_manage_channels"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/channels/{channelId}/tokens/vk/bind`.replace(`{${"channelId"}}`, encodeURIComponent(String(requestParameters['channelId']))),
             method: 'POST',
@@ -131,8 +115,8 @@ export class ChannelsVKApi extends runtime.BaseAPI {
     }
 
     /**
-     * VK token VK . Token , channel.external_id.
-     * VK
+     * Привязывает или ротирует VK token для уже подключенного VK канала. Token должен относиться к той же группе, которая уже зафиксирована в channel.external_id.
+     * Привязать VK токен к каналу
      */
     async tokensVkBind(requestParameters: TokensVkBindRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ChannelTokenResponseDto> {
         const response = await this.tokensVkBindRaw(requestParameters, initOverrides);
@@ -140,8 +124,8 @@ export class ChannelsVKApi extends runtime.BaseAPI {
     }
 
     /**
-     * VK API .
-     * VK
+     * Проверяет текущий статус входящих уведомлений через VK API и обновляет канал.
+     * Проверить статус входящих уведомлений VK
      */
     async tokensVkCheckWebhookStatusRaw(requestParameters: TokensVkCheckWebhookStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CheckWebhookStatusResultDto>> {
         if (requestParameters['channelId'] == null) {
@@ -159,24 +143,7 @@ export class ChannelsVKApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_channels"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_channels"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_channels"]],["oauth2-user",["can_manage_channels"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/channels/{channelId}/tokens/vk/check-webhook-status`.replace(`{${"channelId"}}`, encodeURIComponent(String(requestParameters['channelId']))),
             method: 'POST',
@@ -188,8 +155,8 @@ export class ChannelsVKApi extends runtime.BaseAPI {
     }
 
     /**
-     * VK API .
-     * VK
+     * Проверяет текущий статус входящих уведомлений через VK API и обновляет канал.
+     * Проверить статус входящих уведомлений VK
      */
     async tokensVkCheckWebhookStatus(requestParameters: TokensVkCheckWebhookStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CheckWebhookStatusResultDto> {
         const response = await this.tokensVkCheckWebhookStatusRaw(requestParameters, initOverrides);
@@ -197,8 +164,8 @@ export class ChannelsVKApi extends runtime.BaseAPI {
     }
 
     /**
-     * VK S3
-     * VK
+     * Скачивает аватарку группы из VK и загружает её в S3
+     * Обновить аватарку VK группы
      */
     async tokensVkRefreshAvatarRaw(requestParameters: TokensVkRefreshAvatarRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ChannelTokenResponseDto>> {
         if (requestParameters['channelId'] == null) {
@@ -216,24 +183,7 @@ export class ChannelsVKApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_channels"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_channels"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_channels"]],["oauth2-user",["can_manage_channels"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/channels/{channelId}/tokens/vk/refresh-avatar`.replace(`{${"channelId"}}`, encodeURIComponent(String(requestParameters['channelId']))),
             method: 'POST',
@@ -245,8 +195,8 @@ export class ChannelsVKApi extends runtime.BaseAPI {
     }
 
     /**
-     * VK S3
-     * VK
+     * Скачивает аватарку группы из VK и загружает её в S3
+     * Обновить аватарку VK группы
      */
     async tokensVkRefreshAvatar(requestParameters: TokensVkRefreshAvatarRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ChannelTokenResponseDto> {
         const response = await this.tokensVkRefreshAvatarRaw(requestParameters, initOverrides);
@@ -254,8 +204,8 @@ export class ChannelsVKApi extends runtime.BaseAPI {
     }
 
     /**
-     * VK API
-     * VK
+     * Проверяет токен ВКонтакте через VK API
+     * Проверить валидность VK токена
      */
     async tokensVkValidateRaw(requestParameters: TokensVkValidateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ValidateVKTokenResultDto>> {
         if (requestParameters['channelId'] == null) {
@@ -273,24 +223,7 @@ export class ChannelsVKApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_channels"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_channels"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_channels"]],["oauth2-user",["can_manage_channels"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/channels/{channelId}/tokens/vk/validate`.replace(`{${"channelId"}}`, encodeURIComponent(String(requestParameters['channelId']))),
             method: 'POST',
@@ -302,8 +235,8 @@ export class ChannelsVKApi extends runtime.BaseAPI {
     }
 
     /**
-     * VK API
-     * VK
+     * Проверяет токен ВКонтакте через VK API
+     * Проверить валидность VK токена
      */
     async tokensVkValidate(requestParameters: TokensVkValidateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ValidateVKTokenResultDto> {
         const response = await this.tokensVkValidateRaw(requestParameters, initOverrides);
@@ -311,8 +244,8 @@ export class ChannelsVKApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * VK
+     * Включает или отключает входящие уведомления ВКонтакте для канала.
+     * Настроить входящие уведомления VK
      */
     async tokensVkWebhookRaw(requestParameters: TokensVkWebhookRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SetupWebhookResultDto>> {
         if (requestParameters['channelId'] == null) {
@@ -339,24 +272,7 @@ export class ChannelsVKApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_channels"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_channels"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_channels"]],["oauth2-user",["can_manage_channels"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/channels/{channelId}/tokens/vk/webhook`.replace(`{${"channelId"}}`, encodeURIComponent(String(requestParameters['channelId']))),
             method: 'POST',
@@ -369,8 +285,8 @@ export class ChannelsVKApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * VK
+     * Включает или отключает входящие уведомления ВКонтакте для канала.
+     * Настроить входящие уведомления VK
      */
     async tokensVkWebhook(requestParameters: TokensVkWebhookRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SetupWebhookResultDto> {
         const response = await this.tokensVkWebhookRaw(requestParameters, initOverrides);

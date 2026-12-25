@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,43 +14,43 @@ import type { LandingAppBindingDto } from './LandingAppBindingDto';
 import type { LandingContactCaptureDto } from './LandingContactCaptureDto';
 import type { LandingButtonContentDto } from './LandingButtonContentDto';
 /**
- * SetLandingSubscribeActionDto.
+ * Поле SetLandingSubscribeActionDto.
  * @export
  * @interface SetLandingSubscribeActionDto
  */
 export interface SetLandingSubscribeActionDto {
     /**
-     * revision . 409 .
+     * Текущая revision блока из последнего чтения или ответа записи. При конфликте 409 перечитайте блок перед повтором.
      * @type {number}
      * @memberof SetLandingSubscribeActionDto
      */
     expectedRevision: number;
     /**
-     * , .
+     * Визуальная кнопка, сохраняемая атомарно вместе с действием.
      * @type {LandingButtonContentDto}
      * @memberof SetLandingSubscribeActionDto
      */
     button: LandingButtonContentDto;
     /**
-     *
+     * Плагин кнопки подписки и его публичные настройки
      * @type {LandingAppBindingDto}
      * @memberof SetLandingSubscribeActionDto
      */
     app?: LandingAppBindingDto;
     /**
-     * ,
+     * Сегмент, в который подписывает действие
      * @type {string}
      * @memberof SetLandingSubscribeActionDto
      */
     segmentId: string;
     /**
-     *
+     * Явные правила выбора каналов для этой кнопки
      * @type {LandingChannelSelectionInputDto}
      * @memberof SetLandingSubscribeActionDto
      */
     channelSelection: LandingChannelSelectionInputDto;
     /**
-     * ,
+     * Контакты, которые нужно запросить для этой кнопки подписки
      * @type {LandingContactCaptureDto}
      * @memberof SetLandingSubscribeActionDto
      */

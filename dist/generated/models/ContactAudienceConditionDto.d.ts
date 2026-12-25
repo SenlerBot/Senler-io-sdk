@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * ContactAudienceConditionDto.
+ * Поле ContactAudienceConditionDto.
  * @export
  * @interface ContactAudienceConditionDto
  */
 export interface ContactAudienceConditionDto {
     /**
-     *
+     * Тег сегмента или сегмент
      * @type {string}
      * @memberof ContactAudienceConditionDto
      */
     kind: ContactAudienceConditionDtoKindEnum;
     /**
-     * . , .
+     * Наличие или отсутствие выбранного значения. Для сегмента также доступны бывшее, ожидающее или любое участие.
      * @type {string}
      * @memberof ContactAudienceConditionDto
      */
     operator: ContactAudienceConditionDtoOperatorEnum;
     /**
-     * ID . . .
+     * Одно название тега либо ID выбранных сегментов. В одной строке подходят любые из выбранных сегментов. Для текущего или бывшего участия пустой список означает любой сегмент.
      * @type {Array<string>}
      * @memberof ContactAudienceConditionDto
      */

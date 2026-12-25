@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,19 +22,19 @@ import {
 } from './DiagnosticReportListItemDto';
 
 /**
- * DiagnosticsHistoryDto.
+ * Поле DiagnosticsHistoryDto.
  * @export
  * @interface DiagnosticsHistoryDto
  */
 export interface DiagnosticsHistoryDto {
     /**
-     * ; .
+     * Запущенные проверки проекта; просмотр фильтров не создаёт записи.
      * @type {Array<DiagnosticReportListItemDto>}
      * @memberof DiagnosticsHistoryDto
      */
     items: Array<DiagnosticReportListItemDto>;
     /**
-     * null.
+     * Курсор для следующей страницы или null.
      * @type {string}
      * @memberof DiagnosticsHistoryDto
      */

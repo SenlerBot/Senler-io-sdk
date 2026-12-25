@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,67 +10,67 @@
  * Do not edit the class manually.
  */
 /**
- * ChannelMigrationBackfillDto.
+ * Поле ChannelMigrationBackfillDto.
  * @export
  * @interface ChannelMigrationBackfillDto
  */
 export interface ChannelMigrationBackfillDto {
     /**
-     *
+     * Доступна ли догрузка истории из старого канала
      * @type {boolean}
      * @memberof ChannelMigrationBackfillDto
      */
     available: boolean;
     /**
-     *
+     * Статус догрузки истории
      * @type {string}
      * @memberof ChannelMigrationBackfillDto
      */
     status: ChannelMigrationBackfillDtoStatusEnum;
     /**
-     * ID
+     * ID связи миграции
      * @type {string}
      * @memberof ChannelMigrationBackfillDto
      */
     migrationLinkId?: string;
     /**
-     * ID
+     * ID старого канала
      * @type {string}
      * @memberof ChannelMigrationBackfillDto
      */
     oldChannelId?: string;
     /**
-     * ID
+     * ID старого проекта
      * @type {string}
      * @memberof ChannelMigrationBackfillDto
      */
     oldProjectId?: string;
     /**
-     *
+     * Изначально выбранная глубина переноса истории
      * @type {string}
      * @memberof ChannelMigrationBackfillDto
      */
     initialHistoryOption?: ChannelMigrationBackfillDtoInitialHistoryOptionEnum;
     /**
-     * . .
+     * Дата отсечения исходного переноса. Более старую историю можно догрузить.
      * @type {Date}
      * @memberof ChannelMigrationBackfillDto
      */
     initialHistoryCutoffDate?: Date | null;
     /**
-     *
+     * До какого момента источник гарантированно доступен
      * @type {Date}
      * @memberof ChannelMigrationBackfillDto
      */
     availableUntil?: Date | null;
     /**
-     *
+     * Активный процесс догрузки истории
      * @type {string}
      * @memberof ChannelMigrationBackfillDto
      */
     processId?: string | null;
     /**
-     *
+     * Причина недоступности догрузки
      * @type {string}
      * @memberof ChannelMigrationBackfillDto
      */

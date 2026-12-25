@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,31 +22,31 @@ import {
 } from './LandingFormAnswerDto';
 
 /**
- * LandingFormEntryDto.
+ * Поле LandingFormEntryDto.
  * @export
  * @interface LandingFormEntryDto
  */
 export interface LandingFormEntryDto {
     /**
-     *
+     * Номер заявки
      * @type {string}
      * @memberof LandingFormEntryDto
      */
     id: string;
     /**
-     *
+     * Название формы
      * @type {string}
      * @memberof LandingFormEntryDto
      */
     title: string;
     /**
-     *
+     * Дата отправки
      * @type {Date}
      * @memberof LandingFormEntryDto
      */
     createdAt: Date;
     /**
-     *
+     * Ответы посетителя
      * @type {Array<LandingFormAnswerDto>}
      * @memberof LandingFormEntryDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -36,61 +36,61 @@ import {
 } from './BookingCreatedAppointmentDto';
 
 /**
- * BookingOperationDto.
+ * Поле BookingOperationDto.
  * @export
  * @interface BookingOperationDto
  */
 export interface BookingOperationDto {
     /**
-     * ,
+     * Сохраненные услуги и их состояние на момент создания, без контактных данных
      * @type {Array<BookingCreatedAppointmentDto>}
      * @memberof BookingOperationDto
      */
     createdAppointments?: Array<BookingCreatedAppointmentDto>;
     /**
-     * ;
+     * Время записи после выполнения команды; сохраняется неизменным при повторе
      * @type {BookingReminderDto}
      * @memberof BookingOperationDto
      */
     reminder?: BookingReminderDto;
     /**
-     * ID
+     * ID операции
      * @type {string}
      * @memberof BookingOperationDto
      */
     operationId: string;
     /**
-     *
+     * Ключ исходного запроса
      * @type {string}
      * @memberof BookingOperationDto
      */
     requestKey: string;
     /**
-     *
+     * Итог или ожидание результата
      * @type {BookingOperationStatus}
      * @memberof BookingOperationDto
      */
     status: BookingOperationStatus;
     /**
-     *
+     * Тип измененной сущности
      * @type {string}
      * @memberof BookingOperationDto
      */
     entityType: string;
     /**
-     * ID
+     * ID измененной сущности
      * @type {string}
      * @memberof BookingOperationDto
      */
     entityId: string | null;
     /**
-     *
+     * Версия измененной сущности
      * @type {number}
      * @memberof BookingOperationDto
      */
     revision: number;
     /**
-     * , unavailable revision_conflict
+     * Машиночитаемая причина отказа, например unavailable или revision_conflict
      * @type {string}
      * @memberof BookingOperationDto
      */

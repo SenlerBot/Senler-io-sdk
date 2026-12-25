@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,61 +10,61 @@
  * Do not edit the class manually.
  */
 /**
- * SingleContactOperationResultDto.
+ * Поле SingleContactOperationResultDto.
  * @export
  * @interface SingleContactOperationResultDto
  */
 export interface SingleContactOperationResultDto {
     /**
-     * process id.
+     * Поле process id.
      * @type {string}
      * @memberof SingleContactOperationResultDto
      */
     processId: string;
     /**
-     * ID . .
+     * ID человека. У старой операции без подтверждённого владельца поле отсутствует.
      * @type {string}
      * @memberof SingleContactOperationResultDto
      */
     contactId?: string;
     /**
-     * channel id.
+     * Поле channel id.
      * @type {string}
      * @memberof SingleContactOperationResultDto
      */
     channelId?: string;
     /**
-     * : agent, segment, automation, refresh.
+     * Допустимые значения: agent, segment, automation, refresh.
      * @type {string}
      * @memberof SingleContactOperationResultDto
      */
     targetType: SingleContactOperationResultDtoTargetTypeEnum;
     /**
-     * target id.
+     * Поле target id.
      * @type {string}
      * @memberof SingleContactOperationResultDto
      */
     targetId: string;
     /**
-     * . pending , .
+     * Фактический результат действия для этого контакта. pending означает, что подтверждение исполнения ещё ожидается.
      * @type {string}
      * @memberof SingleContactOperationResultDto
      */
     outcome: SingleContactOperationResultDtoOutcomeEnum;
     /**
-     * run.
+     * Поле run.
      * @type {number}
      * @memberof SingleContactOperationResultDto
      */
     run: number;
     /**
-     * retryable.
+     * Поле retryable.
      * @type {boolean}
      * @memberof SingleContactOperationResultDto
      */
     retryable: boolean;
     /**
-     * error message.
+     * Поле error message.
      * @type {string}
      * @memberof SingleContactOperationResultDto
      */

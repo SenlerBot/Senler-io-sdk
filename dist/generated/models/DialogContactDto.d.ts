@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,55 +10,55 @@
  * Do not edit the class manually.
  */
 /**
- * DialogContactDto.
+ * Поле DialogContactDto.
  * @export
  * @interface DialogContactDto
  */
 export interface DialogContactDto {
     /**
-     * ID
+     * ID контакта
      * @type {string}
      * @memberof DialogContactDto
      */
     id: string;
     /**
-     *
+     * Имя
      * @type {string}
      * @memberof DialogContactDto
      */
     firstName?: string;
     /**
-     *
+     * Фамилия
      * @type {string}
      * @memberof DialogContactDto
      */
     lastName?: string;
     /**
-     *
+     * Имя пользователя
      * @type {string}
      * @memberof DialogContactDto
      */
     username?: string;
     /**
-     *
+     * Аватар
      * @type {string}
      * @memberof DialogContactDto
      */
     avatarUrl?: string;
     /**
-     *
+     * Заметка оператора по контакту
      * @type {string}
      * @memberof DialogContactDto
      */
     operatorNotes?: string | null;
     /**
-     * ID
+     * Внешний ID пользователя
      * @type {string}
      * @memberof DialogContactDto
      */
     externalUserId: string;
     /**
-     * ; null
+     * Подписан ли; null — статус ещё не подтверждён платформой
      * @type {boolean}
      * @memberof DialogContactDto
      */

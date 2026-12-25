@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,37 +10,37 @@
  * Do not edit the class manually.
  */
 /**
- * EventFunnelAutomationDto.
+ * Поле EventFunnelAutomationDto.
  * @export
  * @interface EventFunnelAutomationDto
  */
 export interface EventFunnelAutomationDto {
     /**
-     * ID
+     * ID автоматизации
      * @type {string}
      * @memberof EventFunnelAutomationDto
      */
     id: string;
     /**
-     *
+     * Название автоматизации на момент перехода
      * @type {string}
      * @memberof EventFunnelAutomationDto
      */
     name: string;
     /**
-     * ID
+     * ID процесса автоматизации
      * @type {string}
      * @memberof EventFunnelAutomationDto
      */
     runId: string;
     /**
-     * ID
+     * ID шага автоматизации
      * @type {string}
      * @memberof EventFunnelAutomationDto
      */
     nodeId: string;
     /**
-     * ID
+     * ID выполненного задания
      * @type {string}
      * @memberof EventFunnelAutomationDto
      */

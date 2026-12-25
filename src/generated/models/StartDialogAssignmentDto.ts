@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,25 +14,25 @@
 
 import { mapValues } from '../runtime';
 /**
- * StartDialogAssignmentDto.
+ * Поле StartDialogAssignmentDto.
  * @export
  * @interface StartDialogAssignmentDto
  */
 export interface StartDialogAssignmentDto {
     /**
-     * UUID . UUID.
+     * UUID действия оператора. При повторе запроса используйте прежний UUID.
      * @type {string}
      * @memberof StartDialogAssignmentDto
      */
     requestId: string;
     /**
-     * ID , .
+     * ID опубликованной версии, из которой оператор выбрал шаг.
      * @type {string}
      * @memberof StartDialogAssignmentDto
      */
     versionId: string;
     /**
-     * . .
+     * Исполняемый шаг опубликованной версии. По умолчанию используется системный шаг «Начало».
      * @type {string}
      * @memberof StartDialogAssignmentDto
      */

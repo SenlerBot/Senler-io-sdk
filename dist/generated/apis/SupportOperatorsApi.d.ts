@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -61,93 +61,93 @@ export interface UpdateSupportOperatorsGroupsRequest {
  */
 export declare class SupportOperatorsApi extends runtime.BaseAPI {
     /**
-     * , .
-     *
+     * Отключает группу для новых назначений, сохраняя ссылки в истории диалогов и графике.
+     * Удалить группу операторов
      */
     deleteSupportOperatorsGroupsRaw(requestParameters: DeleteSupportOperatorsGroupsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SuccessResponseDto>>;
     /**
-     * , .
-     *
+     * Отключает группу для новых назначений, сохраняя ссылки в истории диалогов и графике.
+     * Удалить группу операторов
      */
     deleteSupportOperatorsGroups(requestParameters: DeleteSupportOperatorsGroupsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuccessResponseDto>;
     /**
-     * .
-     *
+     * Возвращает группы активных операторов проекта и ограничения текущих смен.
+     * Получить группы и операторов
      */
     getSupportOperatorsRaw(requestParameters: GetSupportOperatorsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SupportOperatorDirectoryDto>>;
     /**
-     * .
-     *
+     * Возвращает группы активных операторов проекта и ограничения текущих смен.
+     * Получить группы и операторов
      */
     getSupportOperators(requestParameters: GetSupportOperatorsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SupportOperatorDirectoryDto>;
     /**
-     * , . , , .
-     *
+     * Показывает, как распределяются обращения между операторами. Возвращает режим, область действия, группу по умолчанию и ограничение нагрузки.
+     * Получить настройки автоназначения операторов
      */
     getSupportOperatorsAutoAssignmentRaw(requestParameters: GetSupportOperatorsAutoAssignmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SupportAutoAssignmentSettingsDto>>;
     /**
-     * , . , , .
-     *
+     * Показывает, как распределяются обращения между операторами. Возвращает режим, область действия, группу по умолчанию и ограничение нагрузки.
+     * Получить настройки автоназначения операторов
      */
     getSupportOperatorsAutoAssignment(requestParameters: GetSupportOperatorsAutoAssignmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SupportAutoAssignmentSettingsDto>;
     /**
-     * .
-     *
+     * Возвращает настройки и участников одной группы проекта.
+     * Получить группу операторов
      */
     getSupportOperatorsGroupsRaw(requestParameters: GetSupportOperatorsGroupsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SupportOperatorGroupDto>>;
     /**
-     * .
-     *
+     * Возвращает настройки и участников одной группы проекта.
+     * Получить группу операторов
      */
     getSupportOperatorsGroups(requestParameters: GetSupportOperatorsGroupsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SupportOperatorGroupDto>;
     /**
-     * , . ; .
-     *
+     * Возвращает последствия отдельно для каждого участника, если исключить его из этой группы. Только чтение; используется до сохранения состава группы.
+     * Проверить последствия исключения участников группы
      */
     getSupportOperatorsGroupsRemovalImpactRaw(requestParameters: GetSupportOperatorsGroupsRemovalImpactRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SupportGroupRemovalImpactDto>>;
     /**
-     * , . ; .
-     *
+     * Возвращает последствия отдельно для каждого участника, если исключить его из этой группы. Только чтение; используется до сохранения состава группы.
+     * Проверить последствия исключения участников группы
      */
     getSupportOperatorsGroupsRemovalImpact(requestParameters: GetSupportOperatorsGroupsRemovalImpactRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SupportGroupRemovalImpactDto>;
     /**
-     * , . ; .
-     *
+     * Показывает текущие и будущие смены, которые потеряют все доступные группы. Только чтение; исключение не блокируется.
+     * Проверить последствия исключения оператора из групп
      */
     getSupportOperatorsMembersGroupRemovalImpactRaw(requestParameters: GetSupportOperatorsMembersGroupRemovalImpactRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SupportGroupRemovalImpactDto>>;
     /**
-     * , . ; .
-     *
+     * Показывает текущие и будущие смены, которые потеряют все доступные группы. Только чтение; исключение не блокируется.
+     * Проверить последствия исключения оператора из групп
      */
     getSupportOperatorsMembersGroupRemovalImpact(requestParameters: GetSupportOperatorsMembersGroupRemovalImpactRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SupportGroupRemovalImpactDto>;
     /**
-     * , .
-     *
+     * Создает группу и добавляет выбранных операторов, сохраняя остальные группы каждого сотрудника.
+     * Создать группу операторов
      */
     supportOperatorsGroupsRaw(requestParameters: SupportOperatorsGroupsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SupportOperatorGroupDto>>;
     /**
-     * , .
-     *
+     * Создает группу и добавляет выбранных операторов, сохраняя остальные группы каждого сотрудника.
+     * Создать группу операторов
      */
     supportOperatorsGroups(requestParameters: SupportOperatorsGroupsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SupportOperatorGroupDto>;
     /**
-     * . .
-     *
+     * Настраивает распределение обращений среди операторов на рабочей смене. Учет графика в статистике задается отдельно.
+     * Настроить автоназначение операторов
      */
     updateSupportOperatorsAutoAssignmentRaw(requestParameters: UpdateSupportOperatorsAutoAssignmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SupportAutoAssignmentSettingsDto>>;
     /**
-     * . .
-     *
+     * Настраивает распределение обращений среди операторов на рабочей смене. Учет графика в статистике задается отдельно.
+     * Настроить автоназначение операторов
      */
     updateSupportOperatorsAutoAssignment(requestParameters: UpdateSupportOperatorsAutoAssignmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SupportAutoAssignmentSettingsDto>;
     /**
-     * , .
-     *
+     * Меняет название и состав группы, сохраняя участие операторов в остальных группах.
+     * Изменить группу операторов
      */
     updateSupportOperatorsGroupsRaw(requestParameters: UpdateSupportOperatorsGroupsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SupportOperatorGroupDto>>;
     /**
-     * , .
-     *
+     * Меняет название и состав группы, сохраняя участие операторов в остальных группах.
+     * Изменить группу операторов
      */
     updateSupportOperatorsGroups(requestParameters: UpdateSupportOperatorsGroupsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SupportOperatorGroupDto>;
 }

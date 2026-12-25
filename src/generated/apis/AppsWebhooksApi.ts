@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -199,8 +200,8 @@ export interface WebhooksTestRequest {
 export class AppsWebhooksApi extends runtime.BaseAPI {
 
     /**
-     * .
-     *
+     * Удаляет настройку отправки событий приложения.
+     * Удалить исходящее уведомление приложения
      */
     async deleteWebhooksRaw(requestParameters: DeleteWebhooksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
         if (requestParameters['appId'] == null) {
@@ -225,11 +226,7 @@ export class AppsWebhooksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_webhooks"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_webhooks"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/webhooks/{webhookId}`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"webhookId"}}`, encodeURIComponent(String(requestParameters['webhookId']))),
             method: 'DELETE',
@@ -241,16 +238,16 @@ export class AppsWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Удаляет настройку отправки событий приложения.
+     * Удалить исходящее уведомление приложения
      */
     async deleteWebhooks(requestParameters: DeleteWebhooksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.deleteWebhooksRaw(requestParameters, initOverrides);
     }
 
     /**
-     * , .
-     *
+     * Возвращает показатели операций доставки по проектам, в которых установлено выбранное приложение.
+     * Получить статистику операций вебхуков в разрезе проектов
      */
     async getWebhookAnalyticsProjectsRaw(requestParameters: GetWebhookAnalyticsProjectsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppProjectsWebhookAnalyticsResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -301,11 +298,7 @@ export class AppsWebhooksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_view_app_analytics"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_view_app_analytics"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/webhook-analytics/projects`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))),
             method: 'GET',
@@ -317,8 +310,8 @@ export class AppsWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает показатели операций доставки по проектам, в которых установлено выбранное приложение.
+     * Получить статистику операций вебхуков в разрезе проектов
      */
     async getWebhookAnalyticsProjects(requestParameters: GetWebhookAnalyticsProjectsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppProjectsWebhookAnalyticsResponseDto> {
         const response = await this.getWebhookAnalyticsProjectsRaw(requestParameters, initOverrides);
@@ -326,8 +319,8 @@ export class AppsWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает показатели успешности и ошибок доставки для каждого исходящего уведомления выбранного приложения.
+     * Получить статистику операций в разрезе вебхуков приложения
      */
     async getWebhookAnalyticsWebhooksRaw(requestParameters: GetWebhookAnalyticsWebhooksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppWebhooksAnalyticsResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -367,11 +360,7 @@ export class AppsWebhooksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_view_app_analytics"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_view_app_analytics"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/webhook-analytics/webhooks`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))),
             method: 'GET',
@@ -383,8 +372,8 @@ export class AppsWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает показатели успешности и ошибок доставки для каждого исходящего уведомления выбранного приложения.
+     * Получить статистику операций в разрезе вебхуков приложения
      */
     async getWebhookAnalyticsWebhooks(requestParameters: GetWebhookAnalyticsWebhooksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppWebhooksAnalyticsResponseDto> {
         const response = await this.getWebhookAnalyticsWebhooksRaw(requestParameters, initOverrides);
@@ -392,8 +381,8 @@ export class AppsWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * URL.
-     *
+     * Возвращает настройки отправки событий приложения на внешние URL.
+     * Получить исходящие уведомления приложения
      */
     async getWebhooksRaw(requestParameters: GetWebhooksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AppWebhookResponseDto>>> {
         if (requestParameters['appId'] == null) {
@@ -411,11 +400,7 @@ export class AppsWebhooksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/webhooks`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))),
             method: 'GET',
@@ -427,8 +412,8 @@ export class AppsWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * URL.
-     *
+     * Возвращает настройки отправки событий приложения на внешние URL.
+     * Получить исходящие уведомления приложения
      */
     async getWebhooks(requestParameters: GetWebhooksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AppWebhookResponseDto>> {
         const response = await this.getWebhooksRaw(requestParameters, initOverrides);
@@ -436,8 +421,8 @@ export class AppsWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . ID .
-     *
+     * Возвращает страницу кратких сведений об операциях. Полное тело запроса и ответ запрашиваются отдельно по ID операции.
+     * Получить историю запросов вебхука
      */
     async getWebhooksDeliveriesRaw(requestParameters: GetWebhooksDeliveriesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppWebhookDeliveryTaskPageResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -494,11 +479,7 @@ export class AppsWebhooksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/webhooks/{webhookId}/deliveries`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"webhookId"}}`, encodeURIComponent(String(requestParameters['webhookId']))),
             method: 'GET',
@@ -510,8 +491,8 @@ export class AppsWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . ID .
-     *
+     * Возвращает страницу кратких сведений об операциях. Полное тело запроса и ответ запрашиваются отдельно по ID операции.
+     * Получить историю запросов вебхука
      */
     async getWebhooksDeliveries(requestParameters: GetWebhooksDeliveriesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppWebhookDeliveryTaskPageResponseDto> {
         const response = await this.getWebhooksDeliveriesRaw(requestParameters, initOverrides);
@@ -519,8 +500,8 @@ export class AppsWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает тело запроса, ответ и сведения о решении выбранной операции.
+     * Получить детали запроса вебхука
      */
     async getWebhooksDeliveries2Raw(requestParameters: GetWebhooksDeliveries2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppWebhookDeliveryTaskResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -552,11 +533,7 @@ export class AppsWebhooksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/webhooks/{webhookId}/deliveries/{taskId}`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"webhookId"}}`, encodeURIComponent(String(requestParameters['webhookId']))).replace(`{${"taskId"}}`, encodeURIComponent(String(requestParameters['taskId']))),
             method: 'GET',
@@ -568,8 +545,8 @@ export class AppsWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает тело запроса, ответ и сведения о решении выбранной операции.
+     * Получить детали запроса вебхука
      */
     async getWebhooksDeliveries2(requestParameters: GetWebhooksDeliveries2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppWebhookDeliveryTaskResponseDto> {
         const response = await this.getWebhooksDeliveries2Raw(requestParameters, initOverrides);
@@ -577,8 +554,8 @@ export class AppsWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * HTTP- .
-     *
+     * Возвращает HTTP-ответы и ошибки выбранной операции вебхука.
+     * Получить попытки одной операции доставки
      */
     async getWebhooksDeliveriesAttemptsRaw(requestParameters: GetWebhooksDeliveriesAttemptsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AppWebhookDeliveryAttemptResponseDto>>> {
         if (requestParameters['appId'] == null) {
@@ -610,11 +587,7 @@ export class AppsWebhooksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/webhooks/{webhookId}/deliveries/{taskId}/attempts`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"webhookId"}}`, encodeURIComponent(String(requestParameters['webhookId']))).replace(`{${"taskId"}}`, encodeURIComponent(String(requestParameters['taskId']))),
             method: 'GET',
@@ -626,8 +599,8 @@ export class AppsWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * HTTP- .
-     *
+     * Возвращает HTTP-ответы и ошибки выбранной операции вебхука.
+     * Получить попытки одной операции доставки
      */
     async getWebhooksDeliveriesAttempts(requestParameters: GetWebhooksDeliveriesAttemptsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AppWebhookDeliveryAttemptResponseDto>> {
         const response = await this.getWebhooksDeliveriesAttemptsRaw(requestParameters, initOverrides);
@@ -635,8 +608,8 @@ export class AppsWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает нерешённые ошибки и запланированные автоматические повторы.
+     * Получить состояние доставки вебхуков приложения
      */
     async getWebhooksHealthRaw(requestParameters: GetWebhooksHealthRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppWebhookDeliveryHealthResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -654,11 +627,7 @@ export class AppsWebhooksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/webhooks/health`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))),
             method: 'GET',
@@ -670,8 +639,8 @@ export class AppsWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает нерешённые ошибки и запланированные автоматические повторы.
+     * Получить состояние доставки вебхуков приложения
      */
     async getWebhooksHealth(requestParameters: GetWebhooksHealthRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppWebhookDeliveryHealthResponseDto> {
         const response = await this.getWebhooksHealthRaw(requestParameters, initOverrides);
@@ -679,8 +648,8 @@ export class AppsWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * URL, JSON- . . event_type=test, contact_id , channel_id dialog_id null.
-     *
+     * Возвращает URL, заголовки и JSON-тело теста. Динамические значения помечены и вычисляются при отправке. В тесте приложения event_type=test, поле contact_id отсутствует, channel_id и dialog_id равны null.
+     * Получить предпросмотр тестового запроса
      */
     async getWebhooksTestPreviewRaw(requestParameters: GetWebhooksTestPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<WebhookTestPreviewDto>> {
         if (requestParameters['appId'] == null) {
@@ -705,11 +674,7 @@ export class AppsWebhooksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_webhooks"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_webhooks"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/webhooks/{webhookId}/test-preview`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"webhookId"}}`, encodeURIComponent(String(requestParameters['webhookId']))),
             method: 'GET',
@@ -721,8 +686,8 @@ export class AppsWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * URL, JSON- . . event_type=test, contact_id , channel_id dialog_id null.
-     *
+     * Возвращает URL, заголовки и JSON-тело теста. Динамические значения помечены и вычисляются при отправке. В тесте приложения event_type=test, поле contact_id отсутствует, channel_id и dialog_id равны null.
+     * Получить предпросмотр тестового запроса
      */
     async getWebhooksTestPreview(requestParameters: GetWebhooksTestPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<WebhookTestPreviewDto> {
         const response = await this.getWebhooksTestPreviewRaw(requestParameters, initOverrides);
@@ -730,8 +695,8 @@ export class AppsWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Обновляет настройку отправки событий приложения.
+     * Обновить исходящее уведомление приложения
      */
     async updateWebhooksRaw(requestParameters: UpdateWebhooksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppWebhookResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -765,11 +730,7 @@ export class AppsWebhooksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_webhooks"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_webhooks"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/webhooks/{webhookId}`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"webhookId"}}`, encodeURIComponent(String(requestParameters['webhookId']))),
             method: 'PATCH',
@@ -782,8 +743,8 @@ export class AppsWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Обновляет настройку отправки событий приложения.
+     * Обновить исходящее уведомление приложения
      */
     async updateWebhooks(requestParameters: UpdateWebhooksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppWebhookResponseDto> {
         const response = await this.updateWebhooksRaw(requestParameters, initOverrides);
@@ -791,8 +752,8 @@ export class AppsWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * URL.
-     *
+     * Создаёт настройку отправки событий приложения на внешний URL.
+     * Создать исходящее уведомление приложения
      */
     async webhooksRaw(requestParameters: WebhooksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppWebhookResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -819,11 +780,7 @@ export class AppsWebhooksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_webhooks"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_webhooks"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/webhooks`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))),
             method: 'POST',
@@ -836,8 +793,8 @@ export class AppsWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * URL.
-     *
+     * Создаёт настройку отправки событий приложения на внешний URL.
+     * Создать исходящее уведомление приложения
      */
     async webhooks(requestParameters: WebhooksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppWebhookResponseDto> {
         const response = await this.webhooksRaw(requestParameters, initOverrides);
@@ -845,8 +802,8 @@ export class AppsWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Отмечает выбранные либо все подходящие под индексируемые фильтры нерешённые проблемы.
+     * Отметить запросы вебхука решёнными
      */
     async webhooksDeliveriesBulkResolveRaw(requestParameters: WebhooksDeliveriesBulkResolveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BulkResolveAppWebhookDeliveriesResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -880,11 +837,7 @@ export class AppsWebhooksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_webhooks"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_webhooks"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/webhooks/{webhookId}/deliveries/bulk-resolve`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"webhookId"}}`, encodeURIComponent(String(requestParameters['webhookId']))),
             method: 'POST',
@@ -897,8 +850,8 @@ export class AppsWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Отмечает выбранные либо все подходящие под индексируемые фильтры нерешённые проблемы.
+     * Отметить запросы вебхука решёнными
      */
     async webhooksDeliveriesBulkResolve(requestParameters: WebhooksDeliveriesBulkResolveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BulkResolveAppWebhookDeliveriesResponseDto> {
         const response = await this.webhooksDeliveriesBulkResolveRaw(requestParameters, initOverrides);
@@ -906,8 +859,8 @@ export class AppsWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Создаёт новые операции для выбранных нерешённых ошибок. Результаты не передаются агенту.
+     * Повторно отправить выбранные запросы вебхука
      */
     async webhooksDeliveriesBulkRetryRaw(requestParameters: WebhooksDeliveriesBulkRetryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BulkRetryAppWebhookDeliveriesResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -941,11 +894,7 @@ export class AppsWebhooksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_webhooks"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_webhooks"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/webhooks/{webhookId}/deliveries/bulk-retry`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"webhookId"}}`, encodeURIComponent(String(requestParameters['webhookId']))),
             method: 'POST',
@@ -958,8 +907,8 @@ export class AppsWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Создаёт новые операции для выбранных нерешённых ошибок. Результаты не передаются агенту.
+     * Повторно отправить выбранные запросы вебхука
      */
     async webhooksDeliveriesBulkRetry(requestParameters: WebhooksDeliveriesBulkRetryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BulkRetryAppWebhookDeliveriesResponseDto> {
         const response = await this.webhooksDeliveriesBulkRetryRaw(requestParameters, initOverrides);
@@ -967,8 +916,8 @@ export class AppsWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Скрывает проблему из индикаторов, не удаляя историю запросов и попыток.
+     * Отметить проблему доставки решённой
      */
     async webhooksDeliveriesResolveRaw(requestParameters: WebhooksDeliveriesResolveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppWebhookDeliveryResolvedResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -1009,11 +958,7 @@ export class AppsWebhooksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_webhooks"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_webhooks"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/webhooks/{webhookId}/deliveries/{taskId}/resolve`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"webhookId"}}`, encodeURIComponent(String(requestParameters['webhookId']))).replace(`{${"taskId"}}`, encodeURIComponent(String(requestParameters['taskId']))),
             method: 'POST',
@@ -1026,8 +971,8 @@ export class AppsWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Скрывает проблему из индикаторов, не удаляя историю запросов и попыток.
+     * Отметить проблему доставки решённой
      */
     async webhooksDeliveriesResolve(requestParameters: WebhooksDeliveriesResolveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppWebhookDeliveryResolvedResponseDto> {
         const response = await this.webhooksDeliveriesResolveRaw(requestParameters, initOverrides);
@@ -1035,8 +980,8 @@ export class AppsWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * JSON. wait_result .
-     *
+     * Создаёт новую операцию с тем же JSON. Для wait_result результат можно передать ожидающему агенту.
+     * Повторить запрос вебхука
      */
     async webhooksDeliveriesRetryRaw(requestParameters: WebhooksDeliveriesRetryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ReplayAppWebhookDeliveryResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -1077,11 +1022,7 @@ export class AppsWebhooksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_webhooks"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_webhooks"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/webhooks/{webhookId}/deliveries/{taskId}/retry`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"webhookId"}}`, encodeURIComponent(String(requestParameters['webhookId']))).replace(`{${"taskId"}}`, encodeURIComponent(String(requestParameters['taskId']))),
             method: 'POST',
@@ -1094,8 +1035,8 @@ export class AppsWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * JSON. wait_result .
-     *
+     * Создаёт новую операцию с тем же JSON. Для wait_result результат можно передать ожидающему агенту.
+     * Повторить запрос вебхука
      */
     async webhooksDeliveriesRetry(requestParameters: WebhooksDeliveriesRetryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ReplayAppWebhookDeliveryResponseDto> {
         const response = await this.webhooksDeliveriesRetryRaw(requestParameters, initOverrides);
@@ -1103,8 +1044,8 @@ export class AppsWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * event_type=test contact_id URL .
-     *
+     * Отправляет событие event_type=test без contact_id на внешний URL приложения.
+     * Отправить тестовое исходящее уведомление
      */
     async webhooksTestRaw(requestParameters: WebhooksTestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<WebhookTestResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -1129,11 +1070,7 @@ export class AppsWebhooksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_webhooks"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_webhooks"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/webhooks/{webhookId}/test`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"webhookId"}}`, encodeURIComponent(String(requestParameters['webhookId']))),
             method: 'POST',
@@ -1145,8 +1082,8 @@ export class AppsWebhooksApi extends runtime.BaseAPI {
     }
 
     /**
-     * event_type=test contact_id URL .
-     *
+     * Отправляет событие event_type=test без contact_id на внешний URL приложения.
+     * Отправить тестовое исходящее уведомление
      */
     async webhooksTest(requestParameters: WebhooksTestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<WebhookTestResponseDto> {
         const response = await this.webhooksTestRaw(requestParameters, initOverrides);

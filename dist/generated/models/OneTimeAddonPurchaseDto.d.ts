@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,19 +10,19 @@
  * Do not edit the class manually.
  */
 /**
- * OneTimeAddonPurchaseDto.
+ * Поле OneTimeAddonPurchaseDto.
  * @export
  * @interface OneTimeAddonPurchaseDto
  */
 export interface OneTimeAddonPurchaseDto {
     /**
-     * addon id.
+     * Поле addon id.
      * @type {string}
      * @memberof OneTimeAddonPurchaseDto
      */
     addonId: string;
     /**
-     * use balance.
+     * Поле use balance.
      * @type {boolean}
      * @memberof OneTimeAddonPurchaseDto
      */

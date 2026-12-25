@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -43,277 +43,277 @@ import {
 } from './PublicImageGenerationPriceResponseDto';
 
 /**
- * PublicModelResponseDto.
+ * Поле PublicModelResponseDto.
  * @export
  * @interface PublicModelResponseDto
  */
 export interface PublicModelResponseDto {
     /**
-     * ; null
+     * Относительные оценки среди активных публичных моделей; null для несопоставимых типов
      * @type {ModelRelativeRatingsDto}
      * @memberof PublicModelResponseDto
      */
     relativeRatings: ModelRelativeRatingsDto | null;
     /**
-     * UUID
+     * UUID модели
      * @type {string}
      * @memberof PublicModelResponseDto
      */
     id: string;
     /**
-     * slug UI ; id
+     * Неуникальный slug модели для UI и поиска; связи и выбор модели идут по id
      * @type {string}
      * @memberof PublicModelResponseDto
      */
     slug: string;
     /**
-     *
+     * Отображаемое имя
      * @type {string}
      * @memberof PublicModelResponseDto
      */
     displayName: string;
     /**
-     *
+     * Категория для выбора модели диалога с агентом
      * @type {string}
      * @memberof PublicModelResponseDto
      */
     dialogCategory?: PublicModelResponseDtoDialogCategoryEnum;
     /**
-     *
+     * Краткое клиентское описание на русском
      * @type {string}
      * @memberof PublicModelResponseDto
      */
     descriptionRu: string | null;
     /**
-     *
+     * Краткое клиентское описание на английском
      * @type {string}
      * @memberof PublicModelResponseDto
      */
     descriptionEn: string | null;
     /**
-     * , 15
+     * Уровень мышления, 1–5
      * @type {number}
      * @memberof PublicModelResponseDto
      */
     reasoningLevel: number | null;
     /**
-     * Artificial Analysis Intelligence Index 100
+     * Artificial Analysis Intelligence Index × 100 для точного заполнения шкалы
      * @type {number}
      * @memberof PublicModelResponseDto
      */
     reasoningScoreBasisPoints: number | null;
     /**
-     * , 15
+     * Уровень качества изображения, 1–5
      * @type {number}
      * @memberof PublicModelResponseDto
      */
     qualityLevel: PublicModelResponseDtoQualityLevelEnum | null;
     /**
-     * , 15
+     * Уровень скорости, 1–5
      * @type {number}
      * @memberof PublicModelResponseDto
      */
     speedLevel: number | null;
     /**
-     * tool-capable OpenRouter, 010000
+     * Позиция модели по скорости среди tool-capable моделей OpenRouter, 0–10000
      * @type {number}
      * @memberof PublicModelResponseDto
      */
     speedScoreBasisPoints: number | null;
     /**
-     * , 15; null,
+     * Уровень клиентской цены, 1–5; null, если ставки не настроены или нет сопоставимой базы расчёта
      * @type {number}
      * @memberof PublicModelResponseDto
      */
     priceLevel: number | null;
     /**
-     *
+     * Дата последнего обновления шкал мышления и скорости
      * @type {Date}
      * @memberof PublicModelResponseDto
      */
     presentationMetricsUpdatedAt: Date | null;
     /**
-     *
+     * Размер контекста
      * @type {number}
      * @memberof PublicModelResponseDto
      */
     contextWindow: number | null;
     /**
-     * output
+     * Максимум output токенов
      * @type {number}
      * @memberof PublicModelResponseDto
      */
     maxOutputTokens: number | null;
     /**
-     *
+     * Провайдер
      * @type {string}
      * @memberof PublicModelResponseDto
      */
     provider: string;
     /**
-     * ,
+     * Список активных провайдеров, через которых доступна модель
      * @type {Array<string>}
      * @memberof PublicModelResponseDto
      */
     providers: Array<string>;
     /**
-     * .
+     * Есть активный маршрут обработки диалога в России.
      * @type {boolean}
      * @memberof PublicModelResponseDto
      */
     ruProcessingAvailable?: boolean;
     /**
-     *
+     * Тип модели
      * @type {string}
      * @memberof PublicModelResponseDto
      */
     type: PublicModelResponseDtoTypeEnum;
     /**
-     * - audio_generation/speech_recognition
+     * Тип аудио-тарификации для audio_generation/speech_recognition
      * @type {string}
      * @memberof PublicModelResponseDto
      */
     audioPricingType?: PublicModelResponseDtoAudioPricingTypeEnum;
     /**
-     * image_generation
+     * Тип тарификации для image_generation
      * @type {string}
      * @memberof PublicModelResponseDto
      */
     imagePricingType?: PublicModelResponseDtoImagePricingTypeEnum;
     /**
-     * : usage/client pricing -
+     * Подсказка для фронта: какие usage/client pricing поля актуальны для аудио-модели
      * @type {AudioPricingGuideDto}
      * @memberof PublicModelResponseDto
      */
     audioPricing?: AudioPricingGuideDto;
     /**
-     * Usage-, -
+     * Usage-поля, которые будут использованы системой при расчёте аудио-стоимости
      * @type {Array<string>}
      * @memberof PublicModelResponseDto
      */
     audioPricingUsageFields: Array<string>;
     /**
-     * usage- audio_pricing_type
+     * Опциональные usage-поля для выбранного audio_pricing_type
      * @type {Array<string>}
      * @memberof PublicModelResponseDto
      */
     audioPricingOptionalUsageFields: Array<string>;
     /**
-     * Provider pricing audio_pricing_type
+     * Provider pricing поля для выбранного audio_pricing_type
      * @type {Array<string>}
      * @memberof PublicModelResponseDto
      */
     audioPricingProviderFields: Array<string>;
     /**
-     * provider pricing audio_pricing_type
+     * Опциональные provider pricing поля для выбранного audio_pricing_type
      * @type {Array<string>}
      * @memberof PublicModelResponseDto
      */
     audioPricingOptionalProviderFields: Array<string>;
     /**
-     * Client pricing audio_pricing_type
+     * Client pricing поля для выбранного audio_pricing_type
      * @type {Array<string>}
      * @memberof PublicModelResponseDto
      */
     audioPricingClientFields: Array<string>;
     /**
-     * client pricing audio_pricing_type
+     * Опциональные client pricing поля для выбранного audio_pricing_type
      * @type {Array<string>}
      * @memberof PublicModelResponseDto
      */
     audioPricingOptionalClientFields: Array<string>;
     /**
-     * 1000 web search, ; 1 = 10000 ; : 12.5 = 125000
+     * Клиентская цена за 1000 вызовов встроенного web search, целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof PublicModelResponseDto
      */
     clientWebSearchPricePer1kCallsCredits?: number;
     /**
-     * [image_generation] image input 1M , ; 1 = 10000 ; : 12.5 = 125000
+     * [image_generation] Цена image input токенов за 1M в кредитах, целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof PublicModelResponseDto
      */
     clientImageInputPricePer1mCredits?: number;
     /**
-     * [image_generation] cached image input 1M , ; 1 = 10000 ; : 12.5 = 125000
+     * [image_generation] Цена cached image input токенов за 1M в кредитах, целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof PublicModelResponseDto
      */
     clientImageCachedInputPricePer1mCredits?: number;
     /**
-     * [image_generation] image output 1M , ; 1 = 10000 ; : 12.5 = 125000
+     * [image_generation] Цена image output токенов за 1M в кредитах, целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof PublicModelResponseDto
      */
     clientImageOutputPricePer1mCredits?: number;
     /**
-     * [image_generation]
+     * [image_generation] Матрица клиентских цен за изображение по качеству и размеру
      * @type {Array<PublicImageGenerationPriceResponseDto>}
      * @memberof PublicModelResponseDto
      */
     imageGenerationPrices?: Array<PublicImageGenerationPriceResponseDto>;
     /**
-     * [audio_generation] 1000 , ; 1 = 10000 ; : 12.5 = 125000
+     * [audio_generation] Цена за 1000 символов текста в кредитах, целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof PublicModelResponseDto
      */
     pricePer1kCharsCredits?: number;
     /**
-     * [audio_generation] 1M UTF-8 , ; 1 = 10000 ; : 12.5 = 125000
+     * [audio_generation] Цена за 1M UTF-8 байт текста в кредитах, целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof PublicModelResponseDto
      */
     pricePer1mUtf8BytesCredits?: number;
     /**
-     * [speech_recognition] audio input 1M , ; 1 = 10000 ; : 12.5 = 125000
+     * [speech_recognition] Цена audio input токенов за 1M в кредитах, целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof PublicModelResponseDto
      */
     clientAudioInputPricePer1mCredits?: number;
     /**
-     * [audio_generation] audio output 1M , ; 1 = 10000 ; : 12.5 = 125000
+     * [audio_generation] Цена audio output токенов за 1M в кредитах, целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof PublicModelResponseDto
      */
     clientAudioOutputPricePer1mCredits?: number;
     /**
-     * [speech_recognition] , ; 1 = 10000 ; : 12.5 = 125000
+     * [speech_recognition] Цена за минуту распознавания речи в кредитах, целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof PublicModelResponseDto
      */
     pricePerMinuteCredits?: number;
     /**
-     * function calling
+     * Поддержка function calling
      * @type {boolean}
      * @memberof PublicModelResponseDto
      */
     supportsFunctionCalling: boolean;
     /**
-     * vision/
+     * Поддержка vision/изображений
      * @type {boolean}
      * @memberof PublicModelResponseDto
      */
     supportsVision: boolean;
     /**
-     * streaming
+     * Поддержка streaming
      * @type {boolean}
      * @memberof PublicModelResponseDto
      */
     supportsStreaming: boolean;
     /**
-     * MCP,
+     * Режимы MCP, поддерживаемые моделью через её активные привязки провайдеров
      * @type {Array<string>}
      * @memberof PublicModelResponseDto
      */
     supportedServerBindingModes: Array<PublicModelResponseDtoSupportedServerBindingModesEnum>;
     /**
-     * : tokens ( ) messages ( )
+     * Режим тарификации: tokens (по токенам) или messages (за сообщение)
      * @type {string}
      * @memberof PublicModelResponseDto
      */
     billingMode: PublicModelResponseDtoBillingModeEnum;
     /**
-     *
+     * Цены в кредитах
      * @type {ModelPricingDto}
      * @memberof PublicModelResponseDto
      */

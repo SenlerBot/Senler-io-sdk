@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -16,7 +16,7 @@ import type { TelegramEventDeliveryRefDto } from './TelegramEventDeliveryRefDto'
 import type { VkEventDeliveryRefDto } from './VkEventDeliveryRefDto';
 /**
  * @type DialogChatEventDtoDeliveryRef
- * refs / channel_type data_*
+ * Нормализованные refs доставки/ответа с обязательным channel_type и ровно одной соответствующей data_* веткой
  * @export
  */
 export type DialogChatEventDtoDeliveryRef = {

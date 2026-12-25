@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -142,183 +142,183 @@ export interface SpecialistPhotoUploadUrlRequest {
  */
 export declare class BookingsApi extends runtime.BaseAPI {
     /**
-     * request_key. HTTP 404 , ; .
-     * -
+     * Возвращает сохраненный результат по request_key. HTTP 404 означает, что результат еще не сохранен; это не доказательство отказа операции.
+     * Получить сохранённый результат операции онлайн-записи по ключу запроса
      */
     bookingsGetOperationsRaw(requestParameters: BookingsGetOperationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookingOperationDto>>;
     /**
-     * request_key. HTTP 404 , ; .
-     * -
+     * Возвращает сохраненный результат по request_key. HTTP 404 означает, что результат еще не сохранен; это не доказательство отказа операции.
+     * Получить сохранённый результат операции онлайн-записи по ключу запроса
      */
     bookingsGetOperations(requestParameters: BookingsGetOperationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingOperationDto>;
     /**
-     * , , , . action . request_key. pending operations .
-     * -
+     * Позволяет записать клиента на приём, перенести или отменить запись, создать услугу, добавить специалиста и изменить расписание. Укажите action и соответствующий объект. При повторе сохраняйте request_key. При pending проверьте результат через operations по тому же ключу.
+     * Изменить настройки онлайн-записи или запись на услугу
      */
     commandsRaw(requestParameters: CommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookingOperationDto>>;
     /**
-     * , , , . action . request_key. pending operations .
-     * -
+     * Позволяет записать клиента на приём, перенести или отменить запись, создать услугу, добавить специалиста и изменить расписание. Укажите action и соответствующий объект. При повторе сохраняйте request_key. При pending проверьте результат через operations по тому же ключу.
+     * Изменить настройки онлайн-записи или запись на услугу
      */
     commands(requestParameters: CommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingOperationDto>;
     /**
-     * .
-     * , ID
+     * Возвращает подходящие записи для выбора в проекте по текстовому запросу или идентификатору.
+     * Найти записи проекта по имени клиента, названию занятия или ID
      */
     getAppointmentReferencesRaw(requestParameters: GetAppointmentReferencesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<ProjectReferenceDto>>>;
     /**
-     * .
-     * , ID
+     * Возвращает подходящие записи для выбора в проекте по текстовому запросу или идентификатору.
+     * Найти записи проекта по имени клиента, названию занятия или ID
      */
     getAppointmentReferences(requestParameters: GetAppointmentReferencesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<ProjectReferenceDto>>;
     /**
-     * . ID. next_before_id before_id.
-     * -
+     * Показывает записи клиентов за выбранный период или участников одного занятия. Строки идут по убыванию ID. Для следующей страницы передайте next_before_id в before_id.
+     * Получить журнал онлайн-записи или список участников занятия
      */
     getAppointmentsRaw(requestParameters: GetAppointmentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookingAppointmentsDto>>;
     /**
-     * . ID. next_before_id before_id.
-     * -
+     * Показывает записи клиентов за выбранный период или участников одного занятия. Строки идут по убыванию ID. Для следующей страницы передайте next_before_id в before_id.
+     * Получить журнал онлайн-записи или список участников занятия
      */
     getAppointments(requestParameters: GetAppointmentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingAppointmentsDto>;
     /**
-     * service_id service_ids . specialist_id specialist_ids . any . ID. , . service_id appointment_id, visit_id . .
-     *
+     * Передайте service_id для одной услуги или service_ids в порядке визита. Для всего визита укажите одного specialist_id или передайте specialist_ids по порядку услуг. Значение any в этом списке подбирает свободного специалиста для конкретной услуги. При расчёте цены и сохранении передайте полученные ID. Поиск учитывает смены, перерывы и ресурсы. Для переноса одной записи укажите service_id и appointment_id, для всего визита укажите visit_id вместо услуг. При сохранении доступность проверяется повторно.
+     * Найти свободное время для одной или нескольких индивидуальных услуг
      */
     getAvailabilityRaw(requestParameters: GetAvailabilityRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookingAvailabilityDto>>;
     /**
-     * service_id service_ids . specialist_id specialist_ids . any . ID. , . service_id appointment_id, visit_id . .
-     *
+     * Передайте service_id для одной услуги или service_ids в порядке визита. Для всего визита укажите одного specialist_id или передайте specialist_ids по порядку услуг. Значение any в этом списке подбирает свободного специалиста для конкретной услуги. При расчёте цены и сохранении передайте полученные ID. Поиск учитывает смены, перерывы и ресурсы. Для переноса одной записи укажите service_id и appointment_id, для всего визита укажите visit_id вместо услуг. При сохранении доступность проверяется повторно.
+     * Найти свободное время для одной или нескольких индивидуальных услуг
      */
     getAvailability(requestParameters: GetAvailabilityRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingAvailabilityDto>;
     /**
-     * 31 , 2000 . truncated .
-     *
+     * Возвращает занятия и исключения расписания за период до 31 дня, максимум 2000 занятий. При truncated следует сузить период или фильтры.
+     * Получить календарь занятий
      */
     getCalendarRaw(requestParameters: GetCalendarRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookingCalendarDto>>;
     /**
-     * 31 , 2000 . truncated .
-     *
+     * Возвращает занятия и исключения расписания за период до 31 дня, максимум 2000 занятий. При truncated следует сузить период или фильтры.
+     * Получить календарь занятий
      */
     getCalendar(requestParameters: GetCalendarRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingCalendarDto>;
     /**
-     * -, , , , .
-     * , -
+     * Возвращает справочники онлайн-записи, в том числе услуги, специалистов, ресурсы, недельное расписание и валюты проекта.
+     * Получить список услуг, специалистов и настройки онлайн-записи
      */
     getCatalogRaw(requestParameters: GetCatalogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookingCatalogDto>>;
     /**
-     * -, , , , .
-     * , -
+     * Возвращает справочники онлайн-записи, в том числе услуги, специалистов, ресурсы, недельное расписание и валюты проекта.
+     * Получить список услуг, специалистов и настройки онлайн-записи
      */
     getCatalog(requestParameters: GetCatalogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingCatalogDto>;
     /**
-     * . . .
-     *
+     * Для записи включает ее события и события связанного занятия. История доставляется асинхронно. Оба поля курсора передаются вместе.
+     * Получить историю записи или занятия
      */
     getHistoryRaw(requestParameters: GetHistoryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookingHistoryDto>>;
     /**
-     * . . .
-     *
+     * Для записи включает ее события и события связанного занятия. История доставляется асинхронно. Оба поля курсора передаются вместе.
+     * Получить историю записи или занятия
      */
     getHistory(requestParameters: GetHistoryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingHistoryDto>;
     /**
-     * , .
-     *
+     * Возвращает условия, промокоды и приоритет правил для администратора проекта.
+     * Получить акции и правила гибких цен
      */
     getPricingRaw(requestParameters: GetPricingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookingPricingDto>>;
     /**
-     * , .
-     *
+     * Возвращает условия, промокоды и приоритет правил для администратора проекта.
+     * Получить акции и правила гибких цен
      */
     getPricing(requestParameters: GetPricingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingPricingDto>;
     /**
-     * 31 , . . .
-     *
+     * До четырёх завершённых индивидуальных визитов за 31 календарный день в часовом поясе проекта, включая сегодня. Все услуги должны быть доступны. Время и стоимость новой записи проверяются отдельно.
+     * Получить недавние визиты контакта для повторной записи
      */
     getRecentVisitsRaw(requestParameters: GetRecentVisitsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookingRecentVisitsDto>>;
     /**
-     * 31 , . . .
-     *
+     * До четырёх завершённых индивидуальных визитов за 31 календарный день в часовом поясе проекта, включая сегодня. Все услуги должны быть доступны. Время и стоимость новой записи проверяются отдельно.
+     * Получить недавние визиты контакта для повторной записи
      */
     getRecentVisits(requestParameters: GetRecentVisitsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingRecentVisitsDto>;
     /**
-     * sessionId. for_landing=true , . , 404.
-     *
+     * Возвращает занятие проекта по sessionId. При for_landing=true возвращает только занятие, доступное для настройки лендинга. Если занятие не найдено или недоступно в выбранном режиме, возвращает 404.
+     * Получить занятие независимо от даты и фильтров журнала
      */
     getSessionsRaw(requestParameters: GetSessionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookingSessionDto>>;
     /**
-     * sessionId. for_landing=true , . , 404.
-     *
+     * Возвращает занятие проекта по sessionId. При for_landing=true возвращает только занятие, доступное для настройки лендинга. Если занятие не найдено или недоступно в выбранном режиме, возвращает 404.
+     * Получить занятие независимо от даты и фильтров журнала
      */
     getSessions(requestParameters: GetSessionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingSessionDto>;
     /**
-     * 31 . .
-     *
+     * Считает текущее состояние записей и занятость за период до 31 дня. Стоимость завершенных услуг группируется по валюте и не означает фактически полученную оплату.
+     * Получить статистику записи за период
      */
     getStatisticsRaw(requestParameters: GetStatisticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookingStatisticsDto>>;
     /**
-     * 31 . .
-     *
+     * Считает текущее состояние записей и занятость за период до 31 дня. Стоимость завершенных услуг группируется по валюте и не означает фактически полученную оплату.
+     * Получить статистику записи за период
      */
     getStatistics(requestParameters: GetStatisticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingStatisticsDto>;
     /**
-     * , .
-     *
+     * Возвращает услуги по порядку, включая перенесённые и отменённые записи.
+     * Получить все записи визита
      */
     getVisitsRaw(requestParameters: GetVisitsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookingAppointmentsDto>>;
     /**
-     * , .
-     *
+     * Возвращает услуги по порядку, включая перенесённые и отменённые записи.
+     * Получить все записи визита
      */
     getVisits(requestParameters: GetVisitsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingAppointmentsDto>;
     /**
-     * , .
-     *
+     * Расчёт для выбранных услуг, времени и клиента без создания записи и расходования лимитов.
+     * Рассчитать цену визита
      */
     quoteRaw(requestParameters: QuoteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookingQuoteDto>>;
     /**
-     * , .
-     *
+     * Расчёт для выбранных услуг, времени и клиента без создания записи и расходования лимитов.
+     * Рассчитать цену визита
      */
     quote(requestParameters: QuoteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingQuoteDto>;
     /**
-     * photo_url service.save.
-     *
+     * Возвращает photo_url для команды service.save.
+     * Подтвердить загрузку фото услуги
      */
     servicePhotoConfirmRaw(requestParameters: ServicePhotoConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookingPhotoDto>>;
     /**
-     * photo_url service.save.
-     *
+     * Возвращает photo_url для команды service.save.
+     * Подтвердить загрузку фото услуги
      */
     servicePhotoConfirm(requestParameters: ServicePhotoConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingPhotoDto>;
     /**
-     * . service-photo/confirm photo_url service.save.
-     *
+     * Выдаёт временную ссылку и ключ для прямой загрузки изображения в хранилище проекта. После загрузки подтвердите файл через service-photo/confirm и передайте полученный photo_url в команду service.save.
+     * Получить ссылку для загрузки фото услуги
      */
     servicePhotoUploadUrlRaw(requestParameters: ServicePhotoUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<S3UploadUrlResponseDto>>;
     /**
-     * . service-photo/confirm photo_url service.save.
-     *
+     * Выдаёт временную ссылку и ключ для прямой загрузки изображения в хранилище проекта. После загрузки подтвердите файл через service-photo/confirm и передайте полученный photo_url в команду service.save.
+     * Получить ссылку для загрузки фото услуги
      */
     servicePhotoUploadUrl(requestParameters: ServicePhotoUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<S3UploadUrlResponseDto>;
     /**
-     * photo_url specialist.save.
-     *
+     * Возвращает photo_url для команды specialist.save.
+     * Подтвердить загрузку фото специалиста
      */
     specialistPhotoConfirmRaw(requestParameters: SpecialistPhotoConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookingPhotoDto>>;
     /**
-     * photo_url specialist.save.
-     *
+     * Возвращает photo_url для команды specialist.save.
+     * Подтвердить загрузку фото специалиста
      */
     specialistPhotoConfirm(requestParameters: SpecialistPhotoConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingPhotoDto>;
     /**
-     * . specialist-photo/confirm photo_url specialist.save.
-     *
+     * Выдаёт временную ссылку и ключ для прямой загрузки изображения в хранилище проекта. После загрузки подтвердите файл через specialist-photo/confirm и передайте полученный photo_url в команду specialist.save.
+     * Получить ссылку для загрузки фото специалиста
      */
     specialistPhotoUploadUrlRaw(requestParameters: SpecialistPhotoUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<S3UploadUrlResponseDto>>;
     /**
-     * . specialist-photo/confirm photo_url specialist.save.
-     *
+     * Выдаёт временную ссылку и ключ для прямой загрузки изображения в хранилище проекта. После загрузки подтвердите файл через specialist-photo/confirm и передайте полученный photo_url в команду specialist.save.
+     * Получить ссылку для загрузки фото специалиста
      */
     specialistPhotoUploadUrl(requestParameters: SpecialistPhotoUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<S3UploadUrlResponseDto>;
 }

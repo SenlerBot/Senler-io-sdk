@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,55 +29,55 @@ import {
 } from './AutomationNodePositionDto';
 
 /**
- * AutomationNodeResponseDto.
+ * Поле AutomationNodeResponseDto.
  * @export
  * @interface AutomationNodeResponseDto
  */
 export interface AutomationNodeResponseDto {
     /**
-     * ID . ; .
+     * ID экземпляра шага в черновике. Меняется после восстановления версии или пересоздания шага; отсутствует у опубликованного графа.
      * @type {string}
      * @memberof AutomationNodeResponseDto
      */
     instanceId?: string;
     /**
-     * UUID .
+     * UUID логического узла.
      * @type {string}
      * @memberof AutomationNodeResponseDto
      */
     nodeId: string;
     /**
-     * .
+     * Смысловой тип узла.
      * @type {string}
      * @memberof AutomationNodeResponseDto
      */
     type: AutomationNodeResponseDtoTypeEnum;
     /**
-     * .
+     * Отображаемое название.
      * @type {string}
      * @memberof AutomationNodeResponseDto
      */
     name: string;
     /**
-     * .
+     * Позиция в редакторе.
      * @type {AutomationNodePositionDto}
      * @memberof AutomationNodeResponseDto
      */
     position: AutomationNodePositionDto;
     /**
-     * .
+     * Типизированные настройки узла.
      * @type {AutomationNodeConfigDto}
      * @memberof AutomationNodeResponseDto
      */
     config: AutomationNodeConfigDto;
     /**
-     * .
+     * Ревизия настроек и названия.
      * @type {number}
      * @memberof AutomationNodeResponseDto
      */
     contentRevision: number;
     /**
-     * .
+     * Ревизия позиции.
      * @type {number}
      * @memberof AutomationNodeResponseDto
      */

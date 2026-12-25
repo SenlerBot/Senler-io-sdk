@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,97 +11,97 @@
  */
 import type { BookingExpectedPriceDto } from './BookingExpectedPriceDto';
 /**
- * LandingBookingAppointmentInputDto.
+ * Поле LandingBookingAppointmentInputDto.
  * @export
  * @interface LandingBookingAppointmentInputDto
  */
 export interface LandingBookingAppointmentInputDto {
     /**
-     *
+     * Промокод клиента
      * @type {string}
      * @memberof LandingBookingAppointmentInputDto
      */
     promoCode?: string;
     /**
-     * . .
+     * Подтверждённые цены за место по порядку услуг. При изменении суммы или валюты запись отклоняется.
      * @type {Array<BookingExpectedPriceDto>}
      * @memberof LandingBookingAppointmentInputDto
      */
     expectedPrices?: Array<BookingExpectedPriceDto>;
     /**
-     * ID
+     * ID выбранного группового занятия
      * @type {string}
      * @memberof LandingBookingAppointmentInputDto
      */
     sessionId?: string;
     /**
-     * . session_changed.
+     * Версия выбранного занятия. При изменении занятия после выбора запись отклоняется с session_changed.
      * @type {number}
      * @memberof LandingBookingAppointmentInputDto
      */
     expectedSessionRevision?: number;
     /**
-     * , . .
+     * Начало занятия, на автоматическую запись в которое клиент явно согласился. Передавать только после согласия клиента.
      * @type {Date}
      * @memberof LandingBookingAppointmentInputDto
      */
     waitlistConsentStartsAt?: Date;
     /**
-     * ID
+     * ID индивидуальной услуги
      * @type {string}
      * @memberof LandingBookingAppointmentInputDto
      */
     serviceId?: string;
     /**
-     * ID
+     * ID мастера индивидуальной услуги
      * @type {string}
      * @memberof LandingBookingAppointmentInputDto
      */
     specialistId?: string;
     /**
-     *
+     * Начало индивидуального приема с часовым поясом
      * @type {Date}
      * @memberof LandingBookingAppointmentInputDto
      */
     startsAt?: Date;
     /**
-     *
+     * Имя клиента
      * @type {string}
      * @memberof LandingBookingAppointmentInputDto
      */
     clientName: string;
     /**
-     * ; ,
+     * Телефон клиента; пустая строка, если не запрашивается формой
      * @type {string}
      * @memberof LandingBookingAppointmentInputDto
      */
     clientPhone: string;
     /**
-     * Email ; ,
+     * Email клиента; пустая строка, если не запрашивается формой
      * @type {string}
      * @memberof LandingBookingAppointmentInputDto
      */
     clientEmail: string;
     /**
-     *
+     * Количество мест
      * @type {number}
      * @memberof LandingBookingAppointmentInputDto
      */
     seats: number;
     /**
-     *
+     * Записать в лист ожидания без резервирования места
      * @type {boolean}
      * @memberof LandingBookingAppointmentInputDto
      */
     waiting: boolean;
     /**
-     *
+     * Комментарий клиента
      * @type {string}
      * @memberof LandingBookingAppointmentInputDto
      */
     comment: string;
     /**
-     * . service_id session_id.
+     * Услуги визита по порядку. Передается вместо service_id и session_id.
      * @type {Array<string>}
      * @memberof LandingBookingAppointmentInputDto
      */

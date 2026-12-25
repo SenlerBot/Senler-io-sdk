@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -84,8 +85,8 @@ export interface DialogVariableDefinitionsUpdateRequest {
 export class DialogVariableDefinitionsApi extends runtime.BaseAPI {
 
     /**
-     * , . , , .
-     *
+     * Создаёт проектное определение переменной, доступной отдельно в каждом диалоге. Если определение с тем же именем было удалено, восстанавливает его только с исходным типом и схемой, не затрагивая сохранённые значения.
+     * Создать определение переменной диалога
      */
     async dialogVariableDefinitionsCreateRaw(requestParameters: DialogVariableDefinitionsCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogVariableDefinitionResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -116,24 +117,7 @@ export class DialogVariableDefinitionsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialog_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialog_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialog_variables"]],["oauth2-user",["can_manage_dialog_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialog-variables/definitions`,
             method: 'POST',
@@ -146,8 +130,8 @@ export class DialogVariableDefinitionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . , , .
-     *
+     * Создаёт проектное определение переменной, доступной отдельно в каждом диалоге. Если определение с тем же именем было удалено, восстанавливает его только с исходным типом и схемой, не затрагивая сохранённые значения.
+     * Создать определение переменной диалога
      */
     async dialogVariableDefinitionsCreate(requestParameters: DialogVariableDefinitionsCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogVariableDefinitionResponseDto> {
         const response = await this.dialogVariableDefinitionsCreateRaw(requestParameters, initOverrides);
@@ -155,8 +139,8 @@ export class DialogVariableDefinitionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , .
-     * ,
+     * Мягко удаляет проектное определение. Уже записанные значения остаются в диалогах и снова становятся доступны после восстановления определения с тем же именем, типом и схемой.
+     * Удалить определение переменной диалога, сохранив значения
      */
     async dialogVariableDefinitionsDeactivateRaw(requestParameters: DialogVariableDefinitionsDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeleteValues200Response>> {
         if (requestParameters['projectId'] == null) {
@@ -185,24 +169,7 @@ export class DialogVariableDefinitionsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialog_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialog_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialog_variables"]],["oauth2-user",["can_manage_dialog_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialog-variables/definitions/{name}`.replace(`{${"name"}}`, encodeURIComponent(String(requestParameters['name']))),
             method: 'DELETE',
@@ -214,8 +181,8 @@ export class DialogVariableDefinitionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , .
-     * ,
+     * Мягко удаляет проектное определение. Уже записанные значения остаются в диалогах и снова становятся доступны после восстановления определения с тем же именем, типом и схемой.
+     * Удалить определение переменной диалога, сохранив значения
      */
     async dialogVariableDefinitionsDeactivate(requestParameters: DialogVariableDefinitionsDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeleteValues200Response> {
         const response = await this.dialogVariableDefinitionsDeactivateRaw(requestParameters, initOverrides);
@@ -223,8 +190,8 @@ export class DialogVariableDefinitionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , , .
-     *
+     * Позволяет посмотреть определение переменной диалога для всего проекта. Возвращает тип, схему проверки, описание и инструкцию для агента.
+     * Получить определение и схему переменной диалога по имени
      */
     async dialogVariableDefinitionsGetByIdRaw(requestParameters: DialogVariableDefinitionsGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogVariableDefinitionResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -257,24 +224,7 @@ export class DialogVariableDefinitionsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialog-variables/definitions/{name}`.replace(`{${"name"}}`, encodeURIComponent(String(requestParameters['name']))),
             method: 'GET',
@@ -286,8 +236,8 @@ export class DialogVariableDefinitionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , , .
-     *
+     * Позволяет посмотреть определение переменной диалога для всего проекта. Возвращает тип, схему проверки, описание и инструкцию для агента.
+     * Получить определение и схему переменной диалога по имени
      */
     async dialogVariableDefinitionsGetById(requestParameters: DialogVariableDefinitionsGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogVariableDefinitionResponseDto> {
         const response = await this.dialogVariableDefinitionsGetByIdRaw(requestParameters, initOverrides);
@@ -295,8 +245,8 @@ export class DialogVariableDefinitionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     * ID
+     * Возвращает активные проектные определения по их постоянным идентификаторам. Используется для разрешения сохранённых привязок агента.
+     * Получить определения переменных диалога по стабильным ID
      */
     async dialogVariableDefinitionsGetByIdsRaw(requestParameters: DialogVariableDefinitionsGetByIdsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<DialogVariableDefinitionResponseDto>>> {
         if (requestParameters['projectId'] == null) {
@@ -333,24 +283,7 @@ export class DialogVariableDefinitionsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialog-variables/definitions/by-ids`,
             method: 'GET',
@@ -362,8 +295,8 @@ export class DialogVariableDefinitionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     * ID
+     * Возвращает активные проектные определения по их постоянным идентификаторам. Используется для разрешения сохранённых привязок агента.
+     * Получить определения переменных диалога по стабильным ID
      */
     async dialogVariableDefinitionsGetByIds(requestParameters: DialogVariableDefinitionsGetByIdsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<DialogVariableDefinitionResponseDto>> {
         const response = await this.dialogVariableDefinitionsGetByIdsRaw(requestParameters, initOverrides);
@@ -371,8 +304,8 @@ export class DialogVariableDefinitionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает активные проектные определения переменных диалогов с пагинацией и необязательным поиском по имени, описанию или инструкции агента.
+     * Получить определения переменных диалогов
      */
     async dialogVariableDefinitionsListRaw(requestParameters: DialogVariableDefinitionsListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogVariableDefinitionListResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -406,24 +339,7 @@ export class DialogVariableDefinitionsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialog-variables/definitions`,
             method: 'GET',
@@ -435,8 +351,8 @@ export class DialogVariableDefinitionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает активные проектные определения переменных диалогов с пагинацией и необязательным поиском по имени, описанию или инструкции агента.
+     * Получить определения переменных диалогов
      */
     async dialogVariableDefinitionsList(requestParameters: DialogVariableDefinitionsListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogVariableDefinitionListResponseDto> {
         const response = await this.dialogVariableDefinitionsListRaw(requestParameters, initOverrides);
@@ -444,8 +360,8 @@ export class DialogVariableDefinitionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . .
-     *
+     * Обновляет описание, инструкцию агента и допустимую схему определения. Тип и схема не могут изменяться после сохранения значений.
+     * Обновить определение переменной диалога
      */
     async dialogVariableDefinitionsUpdateRaw(requestParameters: DialogVariableDefinitionsUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogVariableDefinitionResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -483,24 +399,7 @@ export class DialogVariableDefinitionsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialog_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialog_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialog_variables"]],["oauth2-user",["can_manage_dialog_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialog-variables/definitions/{name}`.replace(`{${"name"}}`, encodeURIComponent(String(requestParameters['name']))),
             method: 'PATCH',
@@ -513,8 +412,8 @@ export class DialogVariableDefinitionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . .
-     *
+     * Обновляет описание, инструкцию агента и допустимую схему определения. Тип и схема не могут изменяться после сохранения значений.
+     * Обновить определение переменной диалога
      */
     async dialogVariableDefinitionsUpdate(requestParameters: DialogVariableDefinitionsUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogVariableDefinitionResponseDto> {
         const response = await this.dialogVariableDefinitionsUpdateRaw(requestParameters, initOverrides);

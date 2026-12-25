@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * FunnelIdentityBindingDto.
+ * Поле FunnelIdentityBindingDto.
  * @export
  * @interface FunnelIdentityBindingDto
  */
 export interface FunnelIdentityBindingDto {
     /**
-     *
+     * Имя переменной контакта со строкой или массивом строк
      * @type {string}
      * @memberof FunnelIdentityBindingDto
      */
     variableName: string;
     /**
-     * , null
+     * Область приложения переменной, null — переменная проекта
      * @type {string}
      * @memberof FunnelIdentityBindingDto
      */
     variableAppId: string | null;
     /**
-     * ID /. : scope:external_id.
+     * Стабильный ID источника/кабинета. Значение переменной: scope:external_id.
      * @type {string}
      * @memberof FunnelIdentityBindingDto
      */

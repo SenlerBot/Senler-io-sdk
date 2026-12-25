@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,43 +10,43 @@
  * Do not edit the class manually.
  */
 /**
- * ContactAgentReceiptDto.
+ * Поле ContactAgentReceiptDto.
  * @export
  * @interface ContactAgentReceiptDto
  */
 export interface ContactAgentReceiptDto {
     /**
-     * .
+     * Идентификатор контакта.
      * @type {string}
      * @memberof ContactAgentReceiptDto
      */
     contactId: string;
     /**
-     * channel id.
+     * Поле channel id.
      * @type {string}
      * @memberof ContactAgentReceiptDto
      */
     channelId: string;
     /**
-     * request id.
+     * Поле request id.
      * @type {string}
      * @memberof ContactAgentReceiptDto
      */
     requestId?: string;
     /**
-     * dialog id.
+     * Поле dialog id.
      * @type {string}
      * @memberof ContactAgentReceiptDto
      */
     dialogId: string;
     /**
-     * agent id.
+     * Поле agent id.
      * @type {string}
      * @memberof ContactAgentReceiptDto
      */
     agentId: string;
     /**
-     * : applied, already_applied.
+     * Допустимые значения: applied, already_applied.
      * @type {string}
      * @memberof ContactAgentReceiptDto
      */

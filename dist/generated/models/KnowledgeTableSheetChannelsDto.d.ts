@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,31 +10,31 @@
  * Do not edit the class manually.
  */
 /**
- * KnowledgeTableSheetChannelsDto.
+ * Поле KnowledgeTableSheetChannelsDto.
  * @export
  * @interface KnowledgeTableSheetChannelsDto
  */
 export interface KnowledgeTableSheetChannelsDto {
     /**
-     * Centrifugo
+     * Канал операций с таблицей в Centrifugo
      * @type {string}
      * @memberof KnowledgeTableSheetChannelsDto
      */
     ops: string;
     /**
-     * Centrifugo
+     * Канал присутствия пользователей в Centrifugo
      * @type {string}
      * @memberof KnowledgeTableSheetChannelsDto
      */
     presence: string;
     /**
-     * Centrifugo
+     * Канал курсоров пользователей в Centrifugo
      * @type {string}
      * @memberof KnowledgeTableSheetChannelsDto
      */
     cursors: string;
     /**
-     * Centrifugo
+     * Канал пользовательских событий в Centrifugo
      * @type {string}
      * @memberof KnowledgeTableSheetChannelsDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,43 +11,43 @@
  */
 import type { DeliveryAudienceRouteDto } from './DeliveryAudienceRouteDto';
 /**
- * DeliveryAudienceRecipientDto.
+ * Поле DeliveryAudienceRecipientDto.
  * @export
  * @interface DeliveryAudienceRecipientDto
  */
 export interface DeliveryAudienceRecipientDto {
     /**
-     * . , .
+     * Ключ аккаунта на платформе. Если для аккаунта подходят несколько каналов, в списке будет одна запись.
      * @type {string}
      * @memberof DeliveryAudienceRecipientDto
      */
     recipientKey: string;
     /**
-     *
+     * Имя получателя для отображения
      * @type {string}
      * @memberof DeliveryAudienceRecipientDto
      */
     displayName: string;
     /**
-     * @,
+     * Имя пользователя без @, если его передаёт платформа
      * @type {string}
      * @memberof DeliveryAudienceRecipientDto
      */
     username?: string;
     /**
-     * URL
+     * URL аватара получателя
      * @type {string}
      * @memberof DeliveryAudienceRecipientDto
      */
     avatarUrl?: string | null;
     /**
-     * . contact_id , channel_id .
+     * Выбранный на момент предпросмотра канал отправки. Поле contact_id определяет контакт, channel_id — канал.
      * @type {DeliveryAudienceRouteDto}
      * @memberof DeliveryAudienceRecipientDto
      */
     selectedRoute: DeliveryAudienceRouteDto;
     /**
-     * . contact_id channel_id. .
+     * Все подходящие каналы этого получателя. В каждой записи указаны contact_id и channel_id. Сообщение отправляется один раз через выбранный канал.
      * @type {Array<DeliveryAudienceRouteDto>}
      * @memberof DeliveryAudienceRecipientDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,19 +10,19 @@
  * Do not edit the class manually.
  */
 /**
- * ChannelWebhooksRefreshErrorDto.
+ * Поле ChannelWebhooksRefreshErrorDto.
  * @export
  * @interface ChannelWebhooksRefreshErrorDto
  */
 export interface ChannelWebhooksRefreshErrorDto {
     /**
-     * UUID
+     * UUID канала
      * @type {string}
      * @memberof ChannelWebhooksRefreshErrorDto
      */
     channelId: string;
     /**
-     *
+     * Текст ошибки
      * @type {string}
      * @memberof ChannelWebhooksRefreshErrorDto
      */

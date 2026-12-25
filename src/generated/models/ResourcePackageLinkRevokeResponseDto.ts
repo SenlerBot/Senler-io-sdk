@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,25 +14,25 @@
 
 import { mapValues } from '../runtime';
 /**
- * ResourcePackageLinkRevokeResponseDto.
+ * Поле ResourcePackageLinkRevokeResponseDto.
  * @export
  * @interface ResourcePackageLinkRevokeResponseDto
  */
 export interface ResourcePackageLinkRevokeResponseDto {
     /**
-     * UUID
+     * UUID ссылки
      * @type {string}
      * @memberof ResourcePackageLinkRevokeResponseDto
      */
     id: string;
     /**
-     *
+     * Статус ссылки
      * @type {string}
      * @memberof ResourcePackageLinkRevokeResponseDto
      */
     status: ResourcePackageLinkRevokeResponseDtoStatusEnum;
     /**
-     *
+     * Дата и время отзыва
      * @type {Date}
      * @memberof ResourcePackageLinkRevokeResponseDto
      */

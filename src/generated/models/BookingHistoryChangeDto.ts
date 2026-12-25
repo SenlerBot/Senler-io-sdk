@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,25 +14,25 @@
 
 import { mapValues } from '../runtime';
 /**
- * BookingHistoryChangeDto.
+ * Поле BookingHistoryChangeDto.
  * @export
  * @interface BookingHistoryChangeDto
  */
 export interface BookingHistoryChangeDto {
     /**
-     *
+     * Измененное поле
      * @type {string}
      * @memberof BookingHistoryChangeDto
      */
     field: string;
     /**
-     *
+     * Значение для отображения
      * @type {string}
      * @memberof BookingHistoryChangeDto
      */
     value: string;
     /**
-     * ; null
+     * Предыдущее значение; null если поле не менялось
      * @type {string}
      * @memberof BookingHistoryChangeDto
      */

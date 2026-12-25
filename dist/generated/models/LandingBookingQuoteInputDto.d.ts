@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,55 +10,55 @@
  * Do not edit the class manually.
  */
 /**
- * LandingBookingQuoteInputDto.
+ * Поле LandingBookingQuoteInputDto.
  * @export
  * @interface LandingBookingQuoteInputDto
  */
 export interface LandingBookingQuoteInputDto {
     /**
-     * resolve;
+     * Токен показанной публикации из resolve; предпросмотр его не выдаёт
      * @type {string}
      * @memberof LandingBookingQuoteInputDto
      */
     bookingToken: string;
     /**
-     *
+     * Встроенный блок или отдельная кнопка
      * @type {string}
      * @memberof LandingBookingQuoteInputDto
      */
     targetType: LandingBookingQuoteInputDtoTargetTypeEnum;
     /**
-     * ID
+     * ID показанного блока или действия кнопки
      * @type {string}
      * @memberof LandingBookingQuoteInputDto
      */
     targetId: string;
     /**
-     *
+     * Промокод клиента
      * @type {string}
      * @memberof LandingBookingQuoteInputDto
      */
     promoCode?: string;
     /**
-     * ID
+     * ID существующего занятия
      * @type {string}
      * @memberof LandingBookingQuoteInputDto
      */
     sessionId?: string;
     /**
-     *
+     * Индивидуальные услуги в порядке выполнения
      * @type {Array<string>}
      * @memberof LandingBookingQuoteInputDto
      */
     serviceIds?: Array<string>;
     /**
-     *
+     * Общий специалист визита
      * @type {string}
      * @memberof LandingBookingQuoteInputDto
      */
     specialistId?: string;
     /**
-     *
+     * Момент начала визита
      * @type {Date}
      * @memberof LandingBookingQuoteInputDto
      */

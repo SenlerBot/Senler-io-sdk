@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,19 +10,19 @@
  * Do not edit the class manually.
  */
 /**
- * ChannelHistoryScanDto.
+ * Поле ChannelHistoryScanDto.
  * @export
  * @interface ChannelHistoryScanDto
  */
 export interface ChannelHistoryScanDto {
     /**
-     * scan . 30, 365.
+     * Глубина scan в днях. По умолчанию 30, максимум 365.
      * @type {number}
      * @memberof ChannelHistoryScanDto
      */
     depthDays?: number;
     /**
-     * : chat/thread/etc.
+     * Опциональные области внутри канала: chat/thread/etc.
      * @type {Array<string>}
      * @memberof ChannelHistoryScanDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,103 +29,103 @@ import {
 } from './ProjectRole';
 
 /**
- * ProjectMemberListItemDto.
+ * Поле ProjectMemberListItemDto.
  * @export
  * @interface ProjectMemberListItemDto
  */
 export interface ProjectMemberListItemDto {
     /**
-     * UUID
+     * UUID участника проекта
      * @type {string}
      * @memberof ProjectMemberListItemDto
      */
     id: string;
     /**
-     * UUID
+     * UUID пользователя
      * @type {string}
      * @memberof ProjectMemberListItemDto
      */
     userId: string;
     /**
-     * UUID
+     * UUID проекта
      * @type {string}
      * @memberof ProjectMemberListItemDto
      */
     projectId: string;
     /**
-     *
+     * Роль в проекте
      * @type {ProjectRole}
      * @memberof ProjectMemberListItemDto
      */
     role: ProjectRole;
     /**
-     * Email
+     * Email пользователя
      * @type {string}
      * @memberof ProjectMemberListItemDto
      */
     email?: string;
     /**
-     *
+     * Имя
      * @type {string}
      * @memberof ProjectMemberListItemDto
      */
     firstName?: string;
     /**
-     *
+     * Фамилия
      * @type {string}
      * @memberof ProjectMemberListItemDto
      */
     lastName?: string;
     /**
-     * URL
+     * URL аватара
      * @type {string}
      * @memberof ProjectMemberListItemDto
      */
     avatarUrl?: string;
     /**
-     *
+     * Права доступа
      * @type {PermissionsDto}
      * @memberof ProjectMemberListItemDto
      */
     permissions: PermissionsDto;
     /**
-     *
+     * Доступ ко всем каналам проекта
      * @type {boolean}
      * @memberof ProjectMemberListItemDto
      */
     hasAccessToAllChannels: boolean;
     /**
-     *
+     * Участник является оператором техподдержки
      * @type {boolean}
      * @memberof ProjectMemberListItemDto
      */
     isSupportOperator: boolean;
     /**
-     *
+     * Группы оператора
      * @type {Array<string>}
      * @memberof ProjectMemberListItemDto
      */
     supportGroupIds: Array<string>;
     /**
-     * , . hasAccessToAllChannels=true,
+     * Количество каналов, к которым есть доступ. Если hasAccessToAllChannels=true, показывает общее количество каналов в проекте
      * @type {number}
      * @memberof ProjectMemberListItemDto
      */
     channelsCount: number;
     /**
-     *
+     * Активен ли участник
      * @type {boolean}
      * @memberof ProjectMemberListItemDto
      */
     isActive: boolean;
     /**
-     *
+     * Дата добавления в проект
      * @type {Date}
      * @memberof ProjectMemberListItemDto
      */
     createdAt: Date;
     /**
-     * UUID
+     * UUID пригласившего пользователя
      * @type {string}
      * @memberof ProjectMemberListItemDto
      */

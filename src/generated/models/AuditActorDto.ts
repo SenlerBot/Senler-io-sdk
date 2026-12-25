@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,25 +14,25 @@
 
 import { mapValues } from '../runtime';
 /**
- * AuditActorDto.
+ * Поле AuditActorDto.
  * @export
  * @interface AuditActorDto
  */
 export interface AuditActorDto {
     /**
-     * ID , , .
+     * ID пользователя, ключа, приложения или агента.
      * @type {string}
      * @memberof AuditActorDto
      */
     id: string;
     /**
-     * / /
+     * Имя пользователя / ключа / приложения
      * @type {string}
      * @memberof AuditActorDto
      */
     name?: string | null;
     /**
-     * , .
+     * Ссылка на аватар, если он есть.
      * @type {string}
      * @memberof AuditActorDto
      */

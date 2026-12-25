@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,67 +11,67 @@
  */
 import type { ResourcePackageResourcePreviewDto } from './ResourcePackageResourcePreviewDto';
 /**
- * ResourcePackageLinkPreviewResponseDto.
+ * Поле ResourcePackageLinkPreviewResponseDto.
  * @export
  * @interface ResourcePackageLinkPreviewResponseDto
  */
 export interface ResourcePackageLinkPreviewResponseDto {
     /**
-     * UUID
+     * UUID пакета ресурсов
      * @type {string}
      * @memberof ResourcePackageLinkPreviewResponseDto
      */
     id: string;
     /**
-     *
+     * Название пакета ресурсов
      * @type {string}
      * @memberof ResourcePackageLinkPreviewResponseDto
      */
     name: string;
     /**
-     *
+     * Тип основного ресурса
      * @type {string}
      * @memberof ResourcePackageLinkPreviewResponseDto
      */
     rootResourceType: ResourcePackageLinkPreviewResponseDtoRootResourceTypeEnum;
     /**
-     *
+     * Идентификатор основного ресурса в исходном проекте
      * @type {string}
      * @memberof ResourcePackageLinkPreviewResponseDto
      */
     rootResourceId: string;
     /**
-     * UUID
+     * UUID исходного проекта
      * @type {string}
      * @memberof ResourcePackageLinkPreviewResponseDto
      */
     sourceProjectId: string;
     /**
-     *
+     * Версия схемы пакета
      * @type {number}
      * @memberof ResourcePackageLinkPreviewResponseDto
      */
     schemaVersion: number;
     /**
-     * ,
+     * Ресурсы, включённые в пакет
      * @type {Array<ResourcePackageResourcePreviewDto>}
      * @memberof ResourcePackageLinkPreviewResponseDto
      */
     resources: Array<ResourcePackageResourcePreviewDto>;
     /**
-     *
+     * Дата и время создания
      * @type {Date}
      * @memberof ResourcePackageLinkPreviewResponseDto
      */
     createdAt: Date;
     /**
-     * UUID
+     * UUID ссылки
      * @type {string}
      * @memberof ResourcePackageLinkPreviewResponseDto
      */
     linkId: string;
     /**
-     * . Null , .
+     * Дата окончания действия ссылки. Null означает, что ссылка не истекает.
      * @type {Date}
      * @memberof ResourcePackageLinkPreviewResponseDto
      */

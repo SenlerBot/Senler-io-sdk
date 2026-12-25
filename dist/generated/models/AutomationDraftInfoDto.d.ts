@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,31 +10,31 @@
  * Do not edit the class manually.
  */
 /**
- * AutomationDraftInfoDto.
+ * Поле AutomationDraftInfoDto.
  * @export
  * @interface AutomationDraftInfoDto
  */
 export interface AutomationDraftInfoDto {
     /**
-     * Mongo ID .
+     * Mongo ID черновика.
      * @type {string}
      * @memberof AutomationDraftInfoDto
      */
     id: string;
     /**
-     * .
+     * Ревизия графа.
      * @type {number}
      * @memberof AutomationDraftInfoDto
      */
     revision: number;
     /**
-     * sequence .
+     * Последняя sequence операции.
      * @type {number}
      * @memberof AutomationDraftInfoDto
      */
     operationSequence: number;
     /**
-     * .
+     * Ошибки последней валидации.
      * @type {Array<string>}
      * @memberof AutomationDraftInfoDto
      */

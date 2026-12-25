@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -24,23 +24,23 @@ export interface RevokeRequest {
  */
 export declare class MCPExternalUserCredentialsApi extends runtime.BaseAPI {
     /**
-     * , -, MCP . .
-     * MCP
+     * Сохраняет зашифрованные учётные данные для связки проекта, виджет-канала, внешнего пользователя и установленного MCP сервера в режиме привязки к контакту. Метод предназначен для серверной интеграции до или во время инициализации виджета.
+     * Сохранить учётные данные внешнего пользователя для MCP сервера
      */
     mcpExternalUserCredentialsCreateRaw(requestParameters: McpExternalUserCredentialsCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ExternalUserMcpCredentialStatusDto>>;
     /**
-     * , -, MCP . .
-     * MCP
+     * Сохраняет зашифрованные учётные данные для связки проекта, виджет-канала, внешнего пользователя и установленного MCP сервера в режиме привязки к контакту. Метод предназначен для серверной интеграции до или во время инициализации виджета.
+     * Сохранить учётные данные внешнего пользователя для MCP сервера
      */
     mcpExternalUserCredentialsCreate(requestParameters: McpExternalUserCredentialsCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ExternalUserMcpCredentialStatusDto>;
     /**
-     * .
-     * MCP
+     * Отзывает активную привязку учётных данных внешнего пользователя и связанные копии учётных данных контакта.
+     * Отозвать учётные данные внешнего пользователя для MCP сервера
      */
     revokeRaw(requestParameters: RevokeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RevokeMcpCredentialResponseDto>>;
     /**
-     * .
-     * MCP
+     * Отзывает активную привязку учётных данных внешнего пользователя и связанные копии учётных данных контакта.
+     * Отозвать учётные данные внешнего пользователя для MCP сервера
      */
     revoke(requestParameters: RevokeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<RevokeMcpCredentialResponseDto>;
 }

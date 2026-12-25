@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,115 +12,115 @@
 import type { AutomationRunAttentionDto } from './AutomationRunAttentionDto';
 import type { AutomationRunDialogDto } from './AutomationRunDialogDto';
 /**
- * AutomationRunResponseDto.
+ * Поле AutomationRunResponseDto.
  * @export
  * @interface AutomationRunResponseDto
  */
 export interface AutomationRunResponseDto {
     /**
-     * requires_attention.
+     * Сводка незакрытых ошибок в выборке requires_attention.
      * @type {AutomationRunAttentionDto}
      * @memberof AutomationRunResponseDto
      */
     attention?: AutomationRunAttentionDto;
     /**
-     * Mongo ID .
+     * Mongo ID процесса выполнения автоматизации.
      * @type {string}
      * @memberof AutomationRunResponseDto
      */
     id: string;
     /**
-     * ID .
+     * ID исходного события запуска.
      * @type {string}
      * @memberof AutomationRunResponseDto
      */
     sourceEventId: string;
     /**
-     * Immutable version .
+     * Immutable version при запуске.
      * @type {string}
      * @memberof AutomationRunResponseDto
      */
     initialVersionId: string;
     /**
-     * , .
+     * Версия, на которую процесс уже лениво мигрировал.
      * @type {string}
      * @memberof AutomationRunResponseDto
      */
     currentVersionId: string;
     /**
-     * migration epoch.
+     * Текущая migration epoch.
      * @type {number}
      * @memberof AutomationRunResponseDto
      */
     migrationEpoch: number;
     /**
-     * .
+     * Состояние процесса.
      * @type {string}
      * @memberof AutomationRunResponseDto
      */
     status: AutomationRunResponseDtoStatusEnum;
     /**
-     * .
+     * Поставлен ли процесс на отдельную ручную паузу.
      * @type {boolean}
      * @memberof AutomationRunResponseDto
      */
     manualPaused: boolean;
     /**
-     * , .
+     * Действует ли пауза процесса, автоматизации или проекта.
      * @type {boolean}
      * @memberof AutomationRunResponseDto
      */
     paused: boolean;
     /**
-     * .
+     * Идентификатор контакта.
      * @type {string}
      * @memberof AutomationRunResponseDto
      */
     contactId: string | null;
     /**
-     * dialog id.
+     * Поле dialog id.
      * @type {string}
      * @memberof AutomationRunResponseDto
      */
     dialogId: string | null;
     /**
-     * channel id.
+     * Поле channel id.
      * @type {string}
      * @memberof AutomationRunResponseDto
      */
     channelId: string | null;
     /**
-     * . .
+     * Данные диалога для отображения процесса. Отсутствуют у фонового процесса.
      * @type {AutomationRunDialogDto}
      * @memberof AutomationRunResponseDto
      */
     dialog: AutomationRunDialogDto | null;
     /**
-     * .
+     * Тестовый ли это процесс.
      * @type {boolean}
      * @memberof AutomationRunResponseDto
      */
     isTest: boolean;
     /**
-     * created at.
+     * Поле created at.
      * @type {Date}
      * @memberof AutomationRunResponseDto
      */
     createdAt: Date;
     /**
-     * updated at.
+     * Поле updated at.
      * @type {Date}
      * @memberof AutomationRunResponseDto
      */
     updatedAt: Date;
     /**
-     * completed at.
+     * Поле completed at.
      * @type {Date}
      * @memberof AutomationRunResponseDto
      */
     completedAt: Date | null;
     /**
-     * cancelled at.
+     * Поле cancelled at.
      * @type {Date}
      * @memberof AutomationRunResponseDto
      */

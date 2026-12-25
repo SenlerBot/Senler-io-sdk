@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,73 +22,73 @@ import {
 } from './BooleanValidationDto';
 
 /**
- * UpdateBooleanMetricDto.
+ * Поле UpdateBooleanMetricDto.
  * @export
  * @interface UpdateBooleanMetricDto
  */
 export interface UpdateBooleanMetricDto {
     /**
-     *
+     * Название метрики
      * @type {string}
      * @memberof UpdateBooleanMetricDto
      */
     name?: string;
     /**
-     *
+     * Описание метрики
      * @type {string}
      * @memberof UpdateBooleanMetricDto
      */
     description?: string;
     /**
-     * (null = )
+     * Типы агентов (null = для всех типов)
      * @type {Array<string>}
      * @memberof UpdateBooleanMetricDto
      */
     agentTypes?: Array<string> | null;
     /**
-     * AI ( , )
+     * Инструкция для AI (ЧТО извлечь, без списка значений)
      * @type {string}
      * @memberof UpdateBooleanMetricDto
      */
     aiExtractionPrompt?: string;
     /**
-     *
+     * Активна ли метрика
      * @type {boolean}
      * @memberof UpdateBooleanMetricDto
      */
     isActive?: boolean;
     /**
-     * severity-. true direction .
+     * Участвует ли в severity-аналитике. Если true — direction обязателен.
      * @type {boolean}
      * @memberof UpdateBooleanMetricDto
      */
     isAnalyzable?: boolean;
     /**
-     * : event discussion.
+     * Уровень измерения метрики: event или discussion.
      * @type {string}
      * @memberof UpdateBooleanMetricDto
      */
     measurementScope?: UpdateBooleanMetricDtoMeasurementScopeEnum;
     /**
-     * . discussion; event null.
+     * Роль метрики темы. Обязательна для discussion; при переключении на event передайте null.
      * @type {string}
      * @memberof UpdateBooleanMetricDto
      */
     discussionRole?: UpdateBooleanMetricDtoDiscussionRoleEnum | null;
     /**
-     * ( ) . null = .
+     * Норма (целевое значение) для нормативного режима аналитики. null = авторасчёт.
      * @type {number}
      * @memberof UpdateBooleanMetricDto
      */
     norm?: number;
     /**
-     * example value.
+     * Поле example value.
      * @type {boolean}
      * @memberof UpdateBooleanMetricDto
      */
     exampleValue?: boolean | null;
     /**
-     * .
+     * Правила проверки логического значения.
      * @type {BooleanValidationDto}
      * @memberof UpdateBooleanMetricDto
      */

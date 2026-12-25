@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,19 +12,19 @@
 import type { StatisticsChannelBreakdownDto } from './StatisticsChannelBreakdownDto';
 import type { StatisticsAgentBreakdownDto } from './StatisticsAgentBreakdownDto';
 /**
- * StatisticsBreakdownsDto.
+ * Поле StatisticsBreakdownsDto.
  * @export
  * @interface StatisticsBreakdownsDto
  */
 export interface StatisticsBreakdownsDto {
     /**
-     *
+     * Статистика по каналам
      * @type {Array<StatisticsChannelBreakdownDto>}
      * @memberof StatisticsBreakdownsDto
      */
     channels: Array<StatisticsChannelBreakdownDto>;
     /**
-     *
+     * Статистика по агентам
      * @type {Array<StatisticsAgentBreakdownDto>}
      * @memberof StatisticsBreakdownsDto
      */

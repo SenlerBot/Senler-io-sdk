@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,79 +11,79 @@
  */
 import type { BookingAppointmentStatus } from './BookingAppointmentStatus';
 /**
- * BookingCreatedAppointmentDto.
+ * Поле BookingCreatedAppointmentDto.
  * @export
  * @interface BookingCreatedAppointmentDto
  */
 export interface BookingCreatedAppointmentDto {
     /**
-     *
+     * Клиент согласился на автоматическую запись из листа ожидания
      * @type {boolean}
      * @memberof BookingCreatedAppointmentDto
      */
     waitlistAutoPromote?: boolean;
     /**
-     * id.
+     * Поле id.
      * @type {string}
      * @memberof BookingCreatedAppointmentDto
      */
     id: string;
     /**
-     * service id.
+     * Поле service id.
      * @type {string}
      * @memberof BookingCreatedAppointmentDto
      */
     serviceId: string;
     /**
-     *
+     * Название на момент записи
      * @type {string}
      * @memberof BookingCreatedAppointmentDto
      */
     title: string;
     /**
-     * specialist id.
+     * Поле specialist id.
      * @type {string}
      * @memberof BookingCreatedAppointmentDto
      */
     specialistId: string | null;
     /**
-     * starts at.
+     * Поле starts at.
      * @type {Date}
      * @memberof BookingCreatedAppointmentDto
      */
     startsAt: Date;
     /**
-     * ends at.
+     * Поле ends at.
      * @type {Date}
      * @memberof BookingCreatedAppointmentDto
      */
     endsAt: Date;
     /**
-     * timezone.
+     * Поле timezone.
      * @type {string}
      * @memberof BookingCreatedAppointmentDto
      */
     timezone: string;
     /**
-     * status.
+     * Поле status.
      * @type {BookingAppointmentStatus}
      * @memberof BookingCreatedAppointmentDto
      */
     status: BookingAppointmentStatus;
     /**
-     * seats.
+     * Поле seats.
      * @type {number}
      * @memberof BookingCreatedAppointmentDto
      */
     seats: number;
     /**
-     *
+     * Стоимость одного места в минимальных единицах валюты
      * @type {number}
      * @memberof BookingCreatedAppointmentDto
      */
     unitPriceMinor: number;
     /**
-     * currency code.
+     * Поле currency code.
      * @type {string}
      * @memberof BookingCreatedAppointmentDto
      */

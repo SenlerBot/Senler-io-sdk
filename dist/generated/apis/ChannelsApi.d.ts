@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -113,223 +113,223 @@ export interface TokensSyncRequest {
  */
 export declare class ChannelsApi extends runtime.BaseAPI {
     /**
-     * . ; .
-     *
+     * Запускает повторное восстановление подключения после сбоя. Ручная пауза и отключение вебхука сохраняются; повтор не меняет дату возобновления приёма сообщений.
+     * Повторить подключение канала после оплаты
      */
     billingRetryRaw(requestParameters: BillingRetryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SuccessResponseDto>>;
     /**
-     * . ; .
-     *
+     * Запускает повторное восстановление подключения после сбоя. Ручная пауза и отключение вебхука сохраняются; повтор не меняет дату возобновления приёма сообщений.
+     * Повторить подключение канала после оплаты
      */
     billingRetry(requestParameters: BillingRetryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuccessResponseDto>;
     /**
-     * avatar_url S3. .
-     *
+     * Обновляет avatar_url канала после успешной загрузки в S3. Доступно только для каналов с ручным обновлением аватара.
+     * Подтвердить загрузку аватарки
      */
     channelsAvatarConfirmRaw(requestParameters: ChannelsAvatarConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetChannelResponseDto>>;
     /**
-     * avatar_url S3. .
-     *
+     * Обновляет avatar_url канала после успешной загрузки в S3. Доступно только для каналов с ручным обновлением аватара.
+     * Подтвердить загрузку аватарки
      */
     channelsAvatarConfirm(requestParameters: ChannelsAvatarConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetChannelResponseDto>;
     /**
-     * PNG, JPEG WebP, . url, attachment_id imageUrl. 20 40 . .
-     * URL attachment_id
+     * Скачивает PNG, JPEG или WebP, сохраняет собственную копию и применяет аватар канала. Поддерживает url, attachment_id и прежнее поле imageUrl. Максимум 20 МБ и 40 мегапикселей. Доступно только для каналов с ручным обновлением аватара.
+     * Установить аватар канала по URL или attachment_id
      */
     channelsAvatarFromUrlRaw(requestParameters: ChannelsAvatarFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetChannelResponseDto>>;
     /**
-     * PNG, JPEG WebP, . url, attachment_id imageUrl. 20 40 . .
-     * URL attachment_id
+     * Скачивает PNG, JPEG или WebP, сохраняет собственную копию и применяет аватар канала. Поддерживает url, attachment_id и прежнее поле imageUrl. Максимум 20 МБ и 40 мегапикселей. Доступно только для каналов с ручным обновлением аватара.
+     * Установить аватар канала по URL или attachment_id
      */
     channelsAvatarFromUrl(requestParameters: ChannelsAvatarFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetChannelResponseDto>;
     /**
-     * S3- . .
-     * S3-
+     * Возвращает временную S3-ссылку для прямой загрузки аватара канала. Доступно только для каналов с ручным обновлением аватара.
+     * Получить временную S3-ссылку для аватара канала
      */
     channelsAvatarUploadUrlRaw(requestParameters: ChannelsAvatarUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<S3UploadUrlResponseDto>>;
     /**
-     * S3- . .
-     * S3-
+     * Возвращает временную S3-ссылку для прямой загрузки аватара канала. Доступно только для каналов с ручным обновлением аватара.
+     * Получить временную S3-ссылку для аватара канала
      */
     channelsAvatarUploadUrl(requestParameters: ChannelsAvatarUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<S3UploadUrlResponseDto>;
     /**
-     * . .
-     *
+     * Удаляет канал. Канал перестаёт быть виден в проекте и прекращает обработку сообщений.
+     * Удалить канал
      */
     channelsDeactivateRaw(requestParameters: ChannelsDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SuccessResponseDto>>;
     /**
-     * . .
-     *
+     * Удаляет канал. Канал перестаёт быть виден в проекте и прекращает обработку сообщений.
+     * Удалить канал
      */
     channelsDeactivate(requestParameters: ChannelsDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuccessResponseDto>;
     /**
-     * . HMAC GET /api/channels/:id/widget-code can_manage_channel.
-     * ID
+     * Возвращает настройки канала без секретных ключей. Для получения кода виджета и ключа HMAC используйте GET /api/channels/:id/widget-code с правом can_manage_channel.
+     * Получить канал по ID
      */
     channelsGetByIdRaw(requestParameters: ChannelsGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetChannelUserResponseDto>>;
     /**
-     * . HMAC GET /api/channels/:id/widget-code can_manage_channel.
-     * ID
+     * Возвращает настройки канала без секретных ключей. Для получения кода виджета и ключа HMAC используйте GET /api/channels/:id/widget-code с правом can_manage_channel.
+     * Получить канал по ID
      */
     channelsGetById(requestParameters: ChannelsGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetChannelUserResponseDto>;
     /**
-     * , . GET /api/channels/:id
-     *
+     * Возвращает краткую информацию о каналах проекта, к которым есть доступ. Для получения полных данных используйте GET /api/channels/:id
+     * Список каналов
      */
     channelsListRaw(requestParameters: ChannelsListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetChannelsUserResponseDto>>;
     /**
-     * , . GET /api/channels/:id
-     *
+     * Возвращает краткую информацию о каналах проекта, к которым есть доступ. Для получения полных данных используйте GET /api/channels/:id
+     * Список каналов
      */
     channelsList(requestParameters: ChannelsListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetChannelsUserResponseDto>;
     /**
-     * . widget : widget_code .
-     *
+     * Обновляет данные канала. Для widget каналов: возвращает обновлённый widget_code при изменении темы или настроек.
+     * Обновить канал
      */
     channelsUpdateRaw(requestParameters: ChannelsUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<UpdateChannelResponseDto>>;
     /**
-     * . widget : widget_code .
-     *
+     * Обновляет данные канала. Для widget каналов: возвращает обновлённый widget_code при изменении темы или настроек.
+     * Обновить канал
      */
     channelsUpdate(requestParameters: ChannelsUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UpdateChannelResponseDto>;
     /**
-     * Senler: Senler- senler_channel_id.
-     * Senler
+     * Удаляет привязку Senler: деактивирует Senler-токен и сбрасывает senler_channel_id.
+     * Отвязать Senler от канала
      */
     deleteSenlerRaw(requestParameters: DeleteSenlerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SuccessResponseDto>>;
     /**
-     * Senler: Senler- senler_channel_id.
-     * Senler
+     * Удаляет привязку Senler: деактивирует Senler-токен и сбрасывает senler_channel_id.
+     * Отвязать Senler от канала
      */
     deleteSenler(requestParameters: DeleteSenlerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuccessResponseDto>;
     /**
-     * Senler ID . , . email- .
-     *
+     * Позволяет деактивировать токен канала в Senler по ID канала и платформе. Если платформа использует вебхук, сначала отключает его. Для email-каналов доступ меняется через повторное подключение.
+     * Отключить токен канала
      */
     deleteTokensRaw(requestParameters: DeleteTokensRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SuccessResponseDto>>;
     /**
-     * Senler ID . , . email- .
-     *
+     * Позволяет деактивировать токен канала в Senler по ID канала и платформе. Если платформа использует вебхук, сначала отключает его. Для email-каналов доступ меняется через повторное подключение.
+     * Отключить токен канала
      */
     deleteTokens(requestParameters: DeleteTokensRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuccessResponseDto>;
     /**
-     * .
-     *
+     * Возвращает права текущего пользователя для конкретного канала без загрузки полного канала.
+     * Получить эффективный доступ текущего пользователя к каналу
      */
     getAccessRaw(requestParameters: GetAccessRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetChannelAccessUserResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает права текущего пользователя для конкретного канала без загрузки полного канала.
+     * Получить эффективный доступ текущего пользователя к каналу
      */
     getAccess(requestParameters: GetAccessRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetChannelAccessUserResponseDto>;
     /**
-     * , .
-     *
+     * Возвращает примерный объём и время догрузки истории из старого канала, если исходные данные ещё доступны.
+     * Оценить догрузку истории после переноса
      */
     getMigrationBackfillEstimateRaw(requestParameters: GetMigrationBackfillEstimateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MigrationBackfillEstimateResponseDto>>;
     /**
-     * , .
-     *
+     * Возвращает примерный объём и время догрузки истории из старого канала, если исходные данные ещё доступны.
+     * Оценить догрузку истории после переноса
      */
     getMigrationBackfillEstimate(requestParameters: GetMigrationBackfillEstimateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MigrationBackfillEstimateResponseDto>;
     /**
-     * Senler : , ID Senler, .
-     * Senler
+     * Возвращает информацию о привязке Senler к каналу: привязан ли, ID канала Senler, валидность токена.
+     * Статус привязки Senler
      */
     getSenlerStatusRaw(requestParameters: GetSenlerStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SenlerStatusDto>>;
     /**
-     * Senler : , ID Senler, .
-     * Senler
+     * Возвращает информацию о привязке Senler к каналу: привязан ли, ID канала Senler, валидность токена.
+     * Статус привязки Senler
      */
     getSenlerStatus(requestParameters: GetSenlerStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SenlerStatusDto>;
     /**
-     * ( )
-     *
+     * Возвращает список всех активных токенов канала (без самих токенов)
+     * Получить все токены канала
      */
     getTokensRaw(requestParameters: GetTokensRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<ChannelTokenResponseDto>>>;
     /**
-     * ( )
-     *
+     * Возвращает список всех активных токенов канала (без самих токенов)
+     * Получить все токены канала
      */
     getTokens(requestParameters: GetTokensRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<ChannelTokenResponseDto>>;
     /**
-     * HTML iframe URL widget . type: widget. can_manage_channel: .  **identity_verification=true:** - user_hash (HMAC-SHA256 external_id) - - 6 (Node.js, Python, PHP, Ruby, Go, C#) - external_id  **identity_verification=false:** - - external_id  query- `identity_verification` , .
-     *
+     * Возвращает HTML код и iframe URL для widget канала. Только для type: widget. Требуется can_manage_channel: сервис проверяет право управления перед выдачей кода и секретного ключа.  **identity_verification=true:** - В код добавляется user_hash (HMAC-SHA256 подпись external_id) - Генерируются примеры бэкенд-кода для 6 языков (Node.js, Python, PHP, Ruby, Go, C#) - Защита от подмены чужого external_id в браузере  **identity_verification=false:** - Простой код без верификации - external_id передается без подписи  Если query-параметр `identity_verification` не передан, используется сохраненное значение канала.
+     * Получить код виджета для встраивания
      */
     getWidgetCodeRaw(requestParameters: GetWidgetCodeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<WidgetCodeResponseDto>>;
     /**
-     * HTML iframe URL widget . type: widget. can_manage_channel: .  **identity_verification=true:** - user_hash (HMAC-SHA256 external_id) - - 6 (Node.js, Python, PHP, Ruby, Go, C#) - external_id  **identity_verification=false:** - - external_id  query- `identity_verification` , .
-     *
+     * Возвращает HTML код и iframe URL для widget канала. Только для type: widget. Требуется can_manage_channel: сервис проверяет право управления перед выдачей кода и секретного ключа.  **identity_verification=true:** - В код добавляется user_hash (HMAC-SHA256 подпись external_id) - Генерируются примеры бэкенд-кода для 6 языков (Node.js, Python, PHP, Ruby, Go, C#) - Защита от подмены чужого external_id в браузере  **identity_verification=false:** - Простой код без верификации - external_id передается без подписи  Если query-параметр `identity_verification` не передан, используется сохраненное значение канала.
+     * Получить код виджета для встраивания
      */
     getWidgetCode(requestParameters: GetWidgetCodeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<WidgetCodeResponseDto>;
     /**
-     * , .
-     *
+     * Создаёт отдельный фоновый процесс, который догружает историю из старого канала без остановки нового канала.
+     * Запустить догрузку истории после переноса
      */
     migrationBackfillStartRaw(requestParameters: MigrationBackfillStartRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StartMigrationBackfillResponseDto>>;
     /**
-     * , .
-     *
+     * Создаёт отдельный фоновый процесс, который догружает историю из старого канала без остановки нового канала.
+     * Запустить догрузку истории после переноса
      */
     migrationBackfillStart(requestParameters: MigrationBackfillStartRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StartMigrationBackfillResponseDto>;
     /**
-     *
-     *
+     * Возвращает количество данных и примерное время для каждого варианта переноса истории
+     * Оценить миграцию канала
      */
     migrationEstimateRaw(requestParameters: MigrationEstimateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MigrationEstimateResponseDto>>;
     /**
-     *
-     *
+     * Возвращает количество данных и примерное время для каждого варианта переноса истории
+     * Оценить миграцию канала
      */
     migrationEstimate(requestParameters: MigrationEstimateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MigrationEstimateResponseDto>;
     /**
-     * , .
-     *
+     * Просит фоновый процесс завершить перенос после текущего батча, пропустить оставшуюся историю и оставить её для последующей догрузки.
+     * Завершить перенос канала сейчас
      */
     migrationFinishNowRaw(requestParameters: MigrationFinishNowRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FinishMigrationNowResponseDto>>;
     /**
-     * , .
-     *
+     * Просит фоновый процесс завершить перенос после текущего батча, пропустить оставшуюся историю и оставить её для последующей догрузки.
+     * Завершить перенос канала сейчас
      */
     migrationFinishNow(requestParameters: MigrationFinishNowRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FinishMigrationNowResponseDto>;
     /**
-     * , .  : none ( ), 1_month, 6_months, 1_year, 2_years, all. . GET /api/channels/:id.
-     *
+     * Деактивирует канал в текущем проекте, создаёт новый канал в целевом проекте и запускает фоновый перенос данных.  Опции истории: none (только контакты), 1_month, 6_months, 1_year, 2_years, all. Канал недоступен на время миграции. Прогресс доступен через GET /api/channels/:id.
+     * Запустить миграцию канала в другой проект
      */
     migrationStartRaw(requestParameters: MigrationStartRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StartMigrationResponseDto>>;
     /**
-     * , .  : none ( ), 1_month, 6_months, 1_year, 2_years, all. . GET /api/channels/:id.
-     *
+     * Деактивирует канал в текущем проекте, создаёт новый канал в целевом проекте и запускает фоновый перенос данных.  Опции истории: none (только контакты), 1_month, 6_months, 1_year, 2_years, all. Канал недоступен на время миграции. Прогресс доступен через GET /api/channels/:id.
+     * Запустить миграцию канала в другой проект
      */
     migrationStart(requestParameters: MigrationStartRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StartMigrationResponseDto>;
     /**
-     * , . . channel.is_paused. , .
-     *
+     * Ставит работающий канал на паузу, а приостановленный возобновляет. Пауза останавливает приём и отправку сообщений. Возвращает новое состояние в channel.is_paused. Если результат вызова неизвестен, сначала прочитайте состояние канала.
+     * Поставить канал на паузу или возобновить его работу
      */
     pauseRaw(requestParameters: PauseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<UpdateChannelResponseDto>>;
     /**
-     * , . . channel.is_paused. , .
-     *
+     * Ставит работающий канал на паузу, а приостановленный возобновляет. Пауза останавливает приём и отправку сообщений. Возвращает новое состояние в channel.is_paused. Если результат вызова неизвестен, сначала прочитайте состояние канала.
+     * Поставить канал на паузу или возобновить его работу
      */
     pause(requestParameters: PauseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UpdateChannelResponseDto>;
     /**
-     * HMAC- (identity verification) .  **:** , user_hash .  .
-     *
+     * Создаёт новый секретный ключ для HMAC-верификации (identity verification) виджета.  **Важно:** после регенерации необходимо обновить ключ на бэкенде клиента, иначе user_hash перестанет проходить проверку.  Возвращает обновлённый код виджета с новым ключом и сниппетами.
+     * Регенерировать секретный ключ виджета
      */
     regenerateSecretRaw(requestParameters: RegenerateSecretRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<WidgetCodeResponseDto>>;
     /**
-     * HMAC- (identity verification) .  **:** , user_hash .  .
-     *
+     * Создаёт новый секретный ключ для HMAC-верификации (identity verification) виджета.  **Важно:** после регенерации необходимо обновить ключ на бэкенде клиента, иначе user_hash перестанет проходить проверку.  Возвращает обновлённый код виджета с новым ключом и сниппетами.
+     * Регенерировать секретный ключ виджета
      */
     regenerateSecret(requestParameters: RegenerateSecretRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<WidgetCodeResponseDto>;
     /**
-     * API.  : - VK: , screen_name; avatar best-effort - Telegram: , username; avatar best-effort - MAX: , username; avatar best-effort - Discord: application_id, username, display name, avatar - Avito: , URL ; avatar best-effort Messenger chat profile, Avito  widget streamvi .
-     *
+     * Синхронизирует поддерживаемые данные канала из внешнего API.  Поддерживаемые платформы: - VK: имя группы, screen_name; avatar обновляется best-effort - Telegram: имя бота, username; avatar обновляется best-effort - MAX: имя бота, username; avatar обновляется best-effort - Discord: application_id, username, display name, avatar бота - Avito: имя аккаунта, URL профиля; avatar обновляется best-effort из Messenger chat profile, если Avito его отдает  Для widget и streamvi каналов синхронизация не доступна.
+     * Синхронизировать данные канала из внешней платформы
      */
     tokensSyncRaw(requestParameters: TokensSyncRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SyncChannelResponseDto>>;
     /**
-     * API.  : - VK: , screen_name; avatar best-effort - Telegram: , username; avatar best-effort - MAX: , username; avatar best-effort - Discord: application_id, username, display name, avatar - Avito: , URL ; avatar best-effort Messenger chat profile, Avito  widget streamvi .
-     *
+     * Синхронизирует поддерживаемые данные канала из внешнего API.  Поддерживаемые платформы: - VK: имя группы, screen_name; avatar обновляется best-effort - Telegram: имя бота, username; avatar обновляется best-effort - MAX: имя бота, username; avatar обновляется best-effort - Discord: application_id, username, display name, avatar бота - Avito: имя аккаунта, URL профиля; avatar обновляется best-effort из Messenger chat profile, если Avito его отдает  Для widget и streamvi каналов синхронизация не доступна.
+     * Синхронизировать данные канала из внешней платформы
      */
     tokensSync(requestParameters: TokensSyncRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SyncChannelResponseDto>;
 }

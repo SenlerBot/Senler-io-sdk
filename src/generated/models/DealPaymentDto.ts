@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,67 +14,67 @@
 
 import { mapValues } from '../runtime';
 /**
- * DealPaymentDto.
+ * Поле DealPaymentDto.
  * @export
  * @interface DealPaymentDto
  */
 export interface DealPaymentDto {
     /**
-     *
+     * Идентификатор записи
      * @type {string}
      * @memberof DealPaymentDto
      */
     id: string;
     /**
-     *
+     * Проект
      * @type {string}
      * @memberof DealPaymentDto
      */
     projectId: string;
     /**
-     *
+     * Сделка
      * @type {string}
      * @memberof DealPaymentDto
      */
     dealId: string;
     /**
-     *
+     * Автор операции
      * @type {string}
      * @memberof DealPaymentDto
      */
     actorId: string;
     /**
-     *
+     * Вид операции или задачи
      * @type {string}
      * @memberof DealPaymentDto
      */
     kind: DealPaymentDtoKindEnum;
     /**
-     *
+     * Изменение оплаченной суммы в минимальных единицах
      * @type {number}
      * @memberof DealPaymentDto
      */
     delta: number;
     /**
-     *
+     * Итог поступлений с учётом возвратов в минимальных единицах
      * @type {number}
      * @memberof DealPaymentDto
      */
     paid: number;
     /**
-     * ISO 4217
+     * Код валюты ISO 4217
      * @type {string}
      * @memberof DealPaymentDto
      */
     currency: string;
     /**
-     *
+     * Комментарий менеджера
      * @type {string}
      * @memberof DealPaymentDto
      */
     comment?: string;
     /**
-     *
+     * Время создания
      * @type {Date}
      * @memberof DealPaymentDto
      */

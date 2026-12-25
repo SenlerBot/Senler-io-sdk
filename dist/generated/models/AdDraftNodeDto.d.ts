@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,61 +10,61 @@
  * Do not edit the class manually.
  */
 /**
- * AdDraftNodeDto.
+ * Поле AdDraftNodeDto.
  * @export
  * @interface AdDraftNodeDto
  */
 export interface AdDraftNodeDto {
     /**
-     *
+     * Идентификатор в черновике
      * @type {string}
      * @memberof AdDraftNodeDto
      */
     ref: string;
     /**
-     *
+     * Родитель в черновике
      * @type {string}
      * @memberof AdDraftNodeDto
      */
     parentRef?: string;
     /**
-     *
+     * Существующий объект
      * @type {string}
      * @memberof AdDraftNodeDto
      */
     objectId?: string;
     /**
-     *
+     * Версия на площадке
      * @type {string}
      * @memberof AdDraftNodeDto
      */
     baseHash?: string;
     /**
-     *
+     * Название
      * @type {string}
      * @memberof AdDraftNodeDto
      */
     name: string;
     /**
-     *
+     * Уровень объекта
      * @type {string}
      * @memberof AdDraftNodeDto
      */
     kind: AdDraftNodeDtoKindEnum;
     /**
-     *
+     * Ключ формата
      * @type {string}
      * @memberof AdDraftNodeDto
      */
     typeKey: string;
     /**
-     *
+     * Версия формата
      * @type {number}
      * @memberof AdDraftNodeDto
      */
     schemaVersion: number;
     /**
-     *
+     * Настройки по схеме выбранного формата
      * @type {{ [key: string]: any; }}
      * @memberof AdDraftNodeDto
      */

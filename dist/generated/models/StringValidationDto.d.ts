@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,19 +10,19 @@
  * Do not edit the class manually.
  */
 /**
- * StringValidationDto.
+ * Поле StringValidationDto.
  * @export
  * @interface StringValidationDto
  */
 export interface StringValidationDto {
     /**
-     * (enum). - AI . : = 0, = 1 .
+     * Список разрешенных значений (enum). Если указан - AI может вернуть только эти значения. Порядок важен: первый = 0, последний = 1 для аналитики.
      * @type {Array<string>}
      * @memberof StringValidationDto
      */
     _enum?: Array<string>;
     /**
-     * enum-. enum.
+     * Понятные подписи enum-значений. Ключи должны совпадать со значениями enum.
      * @type {{ [key: string]: string; }}
      * @memberof StringValidationDto
      */
@@ -30,22 +30,22 @@ export interface StringValidationDto {
         [key: string]: string;
     };
     /**
-     * scores enum (0.0-1.0). .
+     * Явные scores для enum значений (0.0-1.0). Если не указан — определяется автоматически по позиции.
      * @type {object}
      * @memberof StringValidationDto
      */
     enumScores?: object;
     /**
-     * ( is_analyzable = true).
+     * Направление для аналитики (обязателен если is_analyzable = true).
      *
-     * - higher_is_better: enum (negativeneutralpositive: positive )
-     * - lower_is_better: enum ( )
+     * - higher_is_better: последний элемент enum лучше (negative→neutral→positive: positive лучше)
+     * - lower_is_better: первый элемент enum лучше (редко используется)
      * @type {string}
      * @memberof StringValidationDto
      */
     direction?: StringValidationDtoDirectionEnum;
     /**
-     * ( enum)
+     * Максимальная длина строки (для свободного текста без enum)
      * @type {number}
      * @memberof StringValidationDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,73 +10,73 @@
  * Do not edit the class manually.
  */
 /**
- * FormatKnowledgeTableRangeDto.
+ * Поле FormatKnowledgeTableRangeDto.
  * @export
  * @interface FormatKnowledgeTableRangeDto
  */
 export interface FormatKnowledgeTableRangeDto {
     /**
-     * . , .
+     * Идентификатор листа. Если не передан, используется первый лист.
      * @type {string}
      * @memberof FormatKnowledgeTableRangeDto
      */
     sheetId?: string;
     /**
-     * .
+     * Проверить запрос и вернуть предварительный результат без изменения таблицы.
      * @type {boolean}
      * @memberof FormatKnowledgeTableRangeDto
      */
     dryRun?: boolean;
     /**
-     * A1, A1:D20.
+     * Диапазон ячеек в формате A1, например A1:D20.
      * @type {string}
      * @memberof FormatKnowledgeTableRangeDto
      */
     range: string;
     /**
-     * .
+     * Включить или снять жирное начертание.
      * @type {boolean}
      * @memberof FormatKnowledgeTableRangeDto
      */
     bold?: boolean;
     /**
-     * .
+     * Включить или снять курсив.
      * @type {boolean}
      * @memberof FormatKnowledgeTableRangeDto
      */
     italic?: boolean;
     /**
-     * .
+     * Размер шрифта.
      * @type {number}
      * @memberof FormatKnowledgeTableRangeDto
      */
     fontSize?: number;
     /**
-     * .
+     * Название шрифта.
      * @type {string}
      * @memberof FormatKnowledgeTableRangeDto
      */
     fontFamily?: string;
     /**
-     * HEX-.
+     * Цвет текста в HEX-формате.
      * @type {string}
      * @memberof FormatKnowledgeTableRangeDto
      */
     textColor?: string;
     /**
-     * HEX-.
+     * Цвет заливки в HEX-формате.
      * @type {string}
      * @memberof FormatKnowledgeTableRangeDto
      */
     backgroundColor?: string;
     /**
-     * , 0.00, # ##0 dd.mm.yyyy.
+     * Формат числа, например 0.00, # ##0 или dd.mm.yyyy.
      * @type {string}
      * @memberof FormatKnowledgeTableRangeDto
      */
     numberFormat?: string;
     /**
-     * true ; false .
+     * true — переносить текст по ширине ячейки; false — отключить перенос и показывать переполнение.
      * @type {boolean}
      * @memberof FormatKnowledgeTableRangeDto
      */

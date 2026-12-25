@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,49 +22,49 @@ import {
 } from './FunnelPlacementDto';
 
 /**
- * PlaceFunnelContactsDto.
+ * Поле PlaceFunnelContactsDto.
  * @export
  * @interface PlaceFunnelContactsDto
  */
 export interface PlaceFunnelContactsDto {
     /**
-     * . ;
+     * Добавить маркеры целевого этапа. На том же этапе пропуск сохраняет маркеры; новый этап начинает с пустого набора
      * @type {Array<string>}
      * @memberof PlaceFunnelContactsDto
      */
     addMarkerIds?: Array<string>;
     /**
-     *
+     * Снять указанные маркеры целевого этапа
      * @type {Array<string>}
      * @memberof PlaceFunnelContactsDto
      */
     removeMarkerIds?: Array<string>;
     /**
-     * ;
+     * Засчитать пропущенные этапы только при этом ручном переносе; контакт остаётся на целевом этапе
      * @type {boolean}
      * @memberof PlaceFunnelContactsDto
      */
     includePreviousStages?: boolean;
     /**
-     * ; 24
+     * Время создания запроса; повторы принимаются в течение 24 часов
      * @type {Date}
      * @memberof PlaceFunnelContactsDto
      */
     requestedAt: Date;
     /**
-     * UUID
+     * UUID запроса для защиты от повтора
      * @type {string}
      * @memberof PlaceFunnelContactsDto
      */
     requestId: string;
     /**
-     * null
+     * Целевой этап или null для выхода
      * @type {string}
      * @memberof PlaceFunnelContactsDto
      */
     stageId: string | null;
     /**
-     *
+     * Явно выбранные контакты
      * @type {Array<FunnelPlacementDto>}
      * @memberof PlaceFunnelContactsDto
      */

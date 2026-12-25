@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,37 +12,37 @@
 import type { StatisticsNullableMetricDeltaDto } from './StatisticsNullableMetricDeltaDto';
 import type { StatisticsAiResponseCostComponentDto } from './StatisticsAiResponseCostComponentDto';
 /**
- * StatisticsAiResponseVisionBreakdownDto.
+ * Поле StatisticsAiResponseVisionBreakdownDto.
  * @export
  * @interface StatisticsAiResponseVisionBreakdownDto
  */
 export interface StatisticsAiResponseVisionBreakdownDto {
     /**
-     *
+     * Стоимость распознавания изображений
      * @type {StatisticsAiResponseCostComponentDto}
      * @memberof StatisticsAiResponseVisionBreakdownDto
      */
     cost: StatisticsAiResponseCostComponentDto;
     /**
-     *
+     * Количество операций распознавания изображений
      * @type {StatisticsNullableMetricDeltaDto}
      * @memberof StatisticsAiResponseVisionBreakdownDto
      */
     operations: StatisticsNullableMetricDeltaDto;
     /**
-     * vision-
+     * Входные токены vision-модели
      * @type {StatisticsNullableMetricDeltaDto}
      * @memberof StatisticsAiResponseVisionBreakdownDto
      */
     inputTokens: StatisticsNullableMetricDeltaDto;
     /**
-     * vision-, input_tokens
+     * Кэшированные входные токены vision-модели, уже включённые в input_tokens
      * @type {StatisticsNullableMetricDeltaDto}
      * @memberof StatisticsAiResponseVisionBreakdownDto
      */
     cachedInputTokens: StatisticsNullableMetricDeltaDto;
     /**
-     * vision-
+     * Выходные токены vision-модели
      * @type {StatisticsNullableMetricDeltaDto}
      * @memberof StatisticsAiResponseVisionBreakdownDto
      */

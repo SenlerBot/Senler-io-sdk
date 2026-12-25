@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -13,37 +13,37 @@ import type { EventAttributionDto } from './EventAttributionDto';
 import type { EventSourceFacebookDataDto } from './EventSourceFacebookDataDto';
 import type { AnalyticsSnapshotDto } from './AnalyticsSnapshotDto';
 /**
- * EventSourceFacebookDmContextDto.
+ * Поле EventSourceFacebookDmContextDto.
  * @export
  * @interface EventSourceFacebookDmContextDto
  */
 export interface EventSourceFacebookDmContextDto {
     /**
-     * . AI.
+     * Снимок аналитики текущего визита. Не передаётся в инструкцию AI.
      * @type {Array<AnalyticsSnapshotDto>}
      * @memberof EventSourceFacebookDmContextDto
      */
     analytics?: Array<AnalyticsSnapshotDto>;
     /**
-     *
+     * Направление события
      * @type {string}
      * @memberof EventSourceFacebookDmContextDto
      */
     direction: EventSourceFacebookDmContextDtoDirectionEnum;
     /**
-     * UTM-
+     * UTM-метки источника
      * @type {EventAttributionDto}
      * @memberof EventSourceFacebookDmContextDto
      */
     attribution?: EventAttributionDto;
     /**
-     *
+     * Тип источника события
      * @type {string}
      * @memberof EventSourceFacebookDmContextDto
      */
     kind: EventSourceFacebookDmContextDtoKindEnum;
     /**
-     * Facebook
+     * Контекст исходного личного сообщения Facebook
      * @type {EventSourceFacebookDataDto}
      * @memberof EventSourceFacebookDmContextDto
      */

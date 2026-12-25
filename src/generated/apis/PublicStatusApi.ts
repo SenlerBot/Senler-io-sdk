@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -36,8 +36,8 @@ export interface PublicStatusListRequest {
 export class PublicStatusApi extends runtime.BaseAPI {
 
     /**
-     * Prometheus-, Grafana.
-     *
+     * Возвращает текущие состояния и историю клиентских функций из тех же Prometheus-сигналов, которые использует Grafana.
+     * Получить публичный статус сервисов
      */
     async publicStatusListRaw(requestParameters: PublicStatusListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PublicStatusSnapshotDto>> {
         const queryParameters: any = {};
@@ -63,8 +63,8 @@ export class PublicStatusApi extends runtime.BaseAPI {
     }
 
     /**
-     * Prometheus-, Grafana.
-     *
+     * Возвращает текущие состояния и историю клиентских функций из тех же Prometheus-сигналов, которые использует Grafana.
+     * Получить публичный статус сервисов
      */
     async publicStatusList(requestParameters: PublicStatusListRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PublicStatusSnapshotDto> {
         const response = await this.publicStatusListRaw(requestParameters, initOverrides);

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,55 +14,55 @@
 
 import { mapValues } from '../runtime';
 /**
- * MessageStatisticsCountsDto.
+ * Поле MessageStatisticsCountsDto.
  * @export
  * @interface MessageStatisticsCountsDto
  */
 export interface MessageStatisticsCountsDto {
     /**
-     *
+     * Отправлено сообщений
      * @type {number}
      * @memberof MessageStatisticsCountsDto
      */
     sent: number;
     /**
-     *
+     * Доставлено сообщений
      * @type {number}
      * @memberof MessageStatisticsCountsDto
      */
     delivered: number;
     /**
-     *
+     * Прочитано сообщений
      * @type {number}
      * @memberof MessageStatisticsCountsDto
      */
     read: number;
     /**
-     *
+     * Сообщения с переходом хотя бы по одной ссылке за период
      * @type {number}
      * @memberof MessageStatisticsCountsDto
      */
     clicked: number;
     /**
-     *
+     * Переходы с учётом повторных
      * @type {number}
      * @memberof MessageStatisticsCountsDto
      */
     clicks: number;
     /**
-     *
+     * Ошибки отправки и доставки
      * @type {number}
      * @memberof MessageStatisticsCountsDto
      */
     failed: number;
     /**
-     *
+     * Доступны подтверждения прочтения
      * @type {boolean}
      * @memberof MessageStatisticsCountsDto
      */
     hasReads: boolean;
     /**
-     *
+     * Есть отслеживаемые ссылки или переходы
      * @type {boolean}
      * @memberof MessageStatisticsCountsDto
      */

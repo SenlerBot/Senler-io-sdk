@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * UpdateAgentAssignmentRuleDto.
+ * Поле UpdateAgentAssignmentRuleDto.
  * @export
  * @interface UpdateAgentAssignmentRuleDto
  */
 export interface UpdateAgentAssignmentRuleDto {
     /**
-     * ID . UUID = , NULL = .
+     * ID агента. UUID = назначить агента, NULL = БЕЗ агента. Можно выбирать неактивных
      * @type {string}
      * @memberof UpdateAgentAssignmentRuleDto
      */
     agentId?: string | null;
     /**
-     * . true = , false =
+     * Активность правила. true = работает, false = отключено
      * @type {boolean}
      * @memberof UpdateAgentAssignmentRuleDto
      */
     isActive?: boolean;
     /**
-     * . all = ( ), private = (1-on-1), group = (2+ )
+     * Категория диалогов. all = все (по умолчанию), private = только личные (1-on-1), group = только групповые (2+ участника)
      * @type {string}
      * @memberof UpdateAgentAssignmentRuleDto
      */

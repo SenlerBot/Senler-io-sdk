@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -106,203 +106,203 @@ export interface UpdateConsentDocumentsRequest {
  */
 export declare class SegmentsApi extends runtime.BaseAPI {
     /**
-     * .
-     *
+     * Создает активный документ согласия проекта с первой версией.
+     * Создать документ согласия для сегментов
      */
     consentDocumentsRaw(requestParameters: ConsentDocumentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SegmentConsentDocumentResponseDto>>;
     /**
-     * .
-     *
+     * Создает активный документ согласия проекта с первой версией.
+     * Создать документ согласия для сегментов
      */
     consentDocuments(requestParameters: ConsentDocumentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SegmentConsentDocumentResponseDto>;
     /**
-     * S3 .
-     * PDF-
+     * Проверяет объект в S3 и возвращает публичную ссылку для документа согласия.
+     * Подтвердить загрузку PDF-документа согласия
      */
     consentDocumentsAssetsConfirmRaw(requestParameters: ConsentDocumentsAssetsConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SegmentConsentDocumentUploadResponseDto>>;
     /**
-     * S3 .
-     * PDF-
+     * Проверяет объект в S3 и возвращает публичную ссылку для документа согласия.
+     * Подтвердить загрузку PDF-документа согласия
      */
     consentDocumentsAssetsConfirm(requestParameters: ConsentDocumentsAssetsConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SegmentConsentDocumentUploadResponseDto>;
     /**
-     * PDF S3- .
-     * S3- PDF-
+     * Возвращает временную ссылку для прямой загрузки PDF в S3-хранилище ассетов.
+     * Получить S3-ссылку для PDF-документа согласия
      */
     consentDocumentsAssetsUploadUrlRaw(requestParameters: ConsentDocumentsAssetsUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<S3UploadUrlResponseDto>>;
     /**
-     * PDF S3- .
-     * S3- PDF-
+     * Возвращает временную ссылку для прямой загрузки PDF в S3-хранилище ассетов.
+     * Получить S3-ссылку для PDF-документа согласия
      */
     consentDocumentsAssetsUploadUrl(requestParameters: ConsentDocumentsAssetsUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<S3UploadUrlResponseDto>;
     /**
-     * manual. . .
-     *
+     * Добавляет контакт в сегмент для всех его каналов и регистрирует событие с источником manual. Вступление может запустить автоматизацию. Этот метод не выбирает диалог для назначения агента или ответа на подписку.
+     * Добавить контакта в сегмент вручную
      */
     contactsRaw(requestParameters: ContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactResponseDto>>;
     /**
-     * manual. . .
-     *
+     * Добавляет контакт в сегмент для всех его каналов и регистрирует событие с источником manual. Вступление может запустить автоматизацию. Этот метод не выбирает диалог для назначения агента или ответа на подписку.
+     * Добавить контакта в сегмент вручную
      */
     contacts(requestParameters: ContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactResponseDto>;
     /**
-     * deleted_at. .
-     *
+     * Мягко удаляет документ согласия через deleted_at. Версии документа и история принятий сохраняются.
+     * Удалить документ согласия
      */
     deleteConsentDocumentsRaw(requestParameters: DeleteConsentDocumentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SegmentConsentDocumentResponseDto>>;
     /**
-     * deleted_at. .
-     *
+     * Мягко удаляет документ согласия через deleted_at. Версии документа и история принятий сохраняются.
+     * Удалить документ согласия
      */
     deleteConsentDocuments(requestParameters: DeleteConsentDocumentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SegmentConsentDocumentResponseDto>;
     /**
-     * id contact_id. . . (manual).
-     *
+     * Позволяет удалить один контакт из состава сегмента по id сегмента и contact_id. Контакт и сам сегмент сохраняются. Требуется управление сегментами. Изменение участия фиксируется как ручное (manual).
+     * Убрать участника из сегмента
      */
     deleteContactsRaw(requestParameters: DeleteContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactResponseDto>>;
     /**
-     * id contact_id. . . (manual).
-     *
+     * Позволяет удалить один контакт из состава сегмента по id сегмента и contact_id. Контакт и сам сегмент сохраняются. Требуется управление сегментами. Изменение участия фиксируется как ручное (manual).
+     * Убрать участника из сегмента
      */
     deleteContacts(requestParameters: DeleteContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactResponseDto>;
     /**
-     * .
-     *
+     * Возвращает активные документы согласий проекта.
+     * Список документов согласий для сегментов
      */
     getConsentDocumentsRaw(requestParameters: GetConsentDocumentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SegmentConsentDocumentsListResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает активные документы согласий проекта.
+     * Список документов согласий для сегментов
      */
     getConsentDocuments(requestParameters: GetConsentDocumentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SegmentConsentDocumentsListResponseDto>;
     /**
-     * .
-     *
+     * Возвращает настройки и актуальную версию одного документа согласия проекта.
+     * Получить документ согласия
      */
     getConsentDocuments2Raw(requestParameters: GetConsentDocuments2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SegmentConsentDocumentResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает настройки и актуальную версию одного документа согласия проекта.
+     * Получить документ согласия
      */
     getConsentDocuments2(requestParameters: GetConsentDocuments2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SegmentConsentDocumentResponseDto>;
     /**
-     * .
-     *
+     * Возвращает неизменяемые версии документа согласия проекта.
+     * Версии документа согласия
      */
     getConsentDocumentsVersionsRaw(requestParameters: GetConsentDocumentsVersionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SegmentConsentDocumentVersionsListResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает неизменяемые версии документа согласия проекта.
+     * Версии документа согласия
      */
     getConsentDocumentsVersions(requestParameters: GetConsentDocumentsVersionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SegmentConsentDocumentVersionsListResponseDto>;
     /**
-     * . , .
-     *
+     * Возвращает глобальные шаблоны согласий для выбранного языка. Если язык не указан, используется язык проекта.
+     * Шаблоны документов согласий
      */
     getConsentTemplatesRaw(requestParameters: GetConsentTemplatesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SegmentConsentTemplatesListResponseDto>>;
     /**
-     * . , .
-     *
+     * Возвращает глобальные шаблоны согласий для выбранного языка. Если язык не указан, используется язык проекта.
+     * Шаблоны документов согласий
      */
     getConsentTemplates(requestParameters: GetConsentTemplatesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SegmentConsentTemplatesListResponseDto>;
     /**
-     * .
-     *
+     * Возвращает историю подписок и отписок от выбранного сегмента.
+     * История членства в сегменте
      */
     getMembershipEventsRaw(requestParameters: GetMembershipEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SegmentMembershipEventsListResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает историю подписок и отписок от выбранного сегмента.
+     * История членства в сегменте
      */
     getMembershipEvents(requestParameters: GetMembershipEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SegmentMembershipEventsListResponseDto>;
     /**
-     * . .
-     * ID
+     * Для указанных сегментов проекта возвращает название и дату удаления. В результат попадают и ранее удалённые сегменты.
+     * Получить названия сегментов по списку ID
      */
     getReferencesRaw(requestParameters: GetReferencesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SegmentReferencesListResponseDto>>;
     /**
-     * . .
-     * ID
+     * Для указанных сегментов проекта возвращает название и дату удаления. В результат попадают и ранее удалённые сегменты.
+     * Получить названия сегментов по списку ID
      */
     getReferences(requestParameters: GetReferencesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SegmentReferencesListResponseDto>;
     /**
-     * . , . Mini App- .
-     *
+     * Возвращает прямые ссылки подписки через сообщения и ботов для каждого канала проекта. Ссылка позволяет вступить в сегмент после необходимых согласий, но не проверяет оплату и не подтверждает платный доступ. Mini App-ссылки принадлежат лендингам.
+     * Получить прямые ссылки подписки на сегмент
      */
     getSubscriptionLinksRaw(requestParameters: GetSubscriptionLinksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SegmentSubscriptionLinksResponseDto>>;
     /**
-     * . , . Mini App- .
-     *
+     * Возвращает прямые ссылки подписки через сообщения и ботов для каждого канала проекта. Ссылка позволяет вступить в сегмент после необходимых согласий, но не проверяет оплату и не подтверждает платный доступ. Mini App-ссылки принадлежат лендингам.
+     * Получить прямые ссылки подписки на сегмент
      */
     getSubscriptionLinks(requestParameters: GetSubscriptionLinksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SegmentSubscriptionLinksResponseDto>;
     /**
-     * . ; .
-     *
+     * Создаёт сегмент проекта с настройками членства и согласий. Членство в сегменте само по себе не подтверждает оплату; настроек приёма или проверки оплаты у этого метода нет.
+     * Создать сегмент
      */
     segmentsCreateRaw(requestParameters: SegmentsCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SegmentResponseDto>>;
     /**
-     * . ; .
-     *
+     * Создаёт сегмент проекта с настройками членства и согласий. Членство в сегменте само по себе не подтверждает оплату; настроек приёма или проверки оплаты у этого метода нет.
+     * Создать сегмент
      */
     segmentsCreate(requestParameters: SegmentsCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SegmentResponseDto>;
     /**
-     * .
-     *
+     * Помечает сегмент как удалённый и скрывает публичную подписку.
+     * Удалить сегмент целиком
      */
     segmentsDeactivateRaw(requestParameters: SegmentsDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SegmentResponseDto>>;
     /**
-     * .
-     *
+     * Помечает сегмент как удалённый и скрывает публичную подписку.
+     * Удалить сегмент целиком
      */
     segmentsDeactivate(requestParameters: SegmentsDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SegmentResponseDto>;
     /**
-     * .
-     *
+     * Возвращает настройки и состояние конкретного сегмента проекта.
+     * Получить сегмент
      */
     segmentsGetByIdRaw(requestParameters: SegmentsGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SegmentResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает настройки и состояние конкретного сегмента проекта.
+     * Получить сегмент
      */
     segmentsGetById(requestParameters: SegmentsGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SegmentResponseDto>;
     /**
-     * , .
-     *
+     * Возвращает контактов, которые сейчас состоят в выбранном сегменте.
+     * Текущие участники сегмента
      */
     segmentsGetMembersRaw(requestParameters: SegmentsGetMembersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<ContactResponseDto>>>;
     /**
-     * , .
-     *
+     * Возвращает контактов, которые сейчас состоят в выбранном сегменте.
+     * Текущие участники сегмента
      */
     segmentsGetMembers(requestParameters: SegmentsGetMembersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<ContactResponseDto>>;
     /**
-     * . .
-     *
+     * Возвращает все неудалённые сегменты проекта. Сегменты агентов помечены как доступные только для чтения.
+     * Список сегментов проекта
      */
     segmentsListRaw(requestParameters: SegmentsListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SegmentsListResponseDto>>;
     /**
-     * . .
-     *
+     * Возвращает все неудалённые сегменты проекта. Сегменты агентов помечены как доступные только для чтения.
+     * Список сегментов проекта
      */
     segmentsList(requestParameters: SegmentsListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SegmentsListResponseDto>;
     /**
-     * .
-     *
+     * Сохраняет и сразу применяет текущие настройки сегмента.
+     * Сохранить сегмент
      */
     segmentsUpdateRaw(requestParameters: SegmentsUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SegmentResponseDto>>;
     /**
-     * .
-     *
+     * Сохраняет и сразу применяет текущие настройки сегмента.
+     * Сохранить сегмент
      */
     segmentsUpdate(requestParameters: SegmentsUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SegmentResponseDto>;
     /**
-     * .
-     *
+     * Обновляет документ согласия и увеличивает его версию.
+     * Обновить документ согласия
      */
     updateConsentDocumentsRaw(requestParameters: UpdateConsentDocumentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SegmentConsentDocumentResponseDto>>;
     /**
-     * .
-     *
+     * Обновляет документ согласия и увеличивает его версию.
+     * Обновить документ согласия
      */
     updateConsentDocuments(requestParameters: UpdateConsentDocumentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SegmentConsentDocumentResponseDto>;
 }

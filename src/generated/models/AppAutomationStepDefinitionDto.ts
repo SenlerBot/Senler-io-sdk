@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -43,91 +43,91 @@ import {
 } from './AppAutomationStepBranchDto';
 
 /**
- * AppAutomationStepDefinitionDto.
+ * Поле AppAutomationStepDefinitionDto.
  * @export
  * @interface AppAutomationStepDefinitionDto
  */
 export interface AppAutomationStepDefinitionDto {
     /**
-     * .
+     * Техническое имя шага.
      * @type {string}
      * @memberof AppAutomationStepDefinitionDto
      */
     name: string;
     /**
-     * .
+     * Название шага для пользователя.
      * @type {AppToolDisplayNameDto}
      * @memberof AppAutomationStepDefinitionDto
      */
     displayName: AppToolDisplayNameDto;
     /**
-     * .
+     * Краткое описание результата шага.
      * @type {AppToolDisplayDescriptionDto}
      * @memberof AppAutomationStepDefinitionDto
      */
     displayDescription: AppToolDisplayDescriptionDto;
     /**
-     * , .
+     * Адрес приложения, на который платформа отправляет запрос для выполнения шага.
      * @type {string}
      * @memberof AppAutomationStepDefinitionDto
      */
     endpointUrl: string;
     /**
-     * .
+     * Входные параметры шага.
      * @type {Array<AppAutomationStepFieldDto>}
      * @memberof AppAutomationStepDefinitionDto
      */
     parameters: Array<AppAutomationStepFieldDto>;
     /**
-     * , .
+     * Данные, которые приложение может вернуть после выполнения шага.
      * @type {Array<AppAutomationStepFieldDto>}
      * @memberof AppAutomationStepDefinitionDto
      */
     resultFields: Array<AppAutomationStepFieldDto>;
     /**
-     * , .
+     * Типы автоматизаций, в которых разрешено использовать шаг.
      * @type {Set<string>}
      * @memberof AppAutomationStepDefinitionDto
      */
     automationTypes: Set<AppAutomationStepDefinitionDtoAutomationTypesEnum>;
     /**
-     * .
+     * Как автоматизация продолжится после выполнения шага.
      * @type {string}
      * @memberof AppAutomationStepDefinitionDto
      */
     continuationMode: AppAutomationStepDefinitionDtoContinuationModeEnum;
     /**
-     * Runner .
+     * Когда Runner считает выполнение шага завершённым.
      * @type {string}
      * @memberof AppAutomationStepDefinitionDto
      */
     completionMode: AppAutomationStepDefinitionDtoCompletionModeEnum;
     /**
-     * . continuation_mode=fixed.
+     * Фиксированные ветки. Заполняются только для continuation_mode=fixed.
      * @type {Array<AppAutomationStepBranchDto>}
      * @memberof AppAutomationStepDefinitionDto
      */
     branches: Array<AppAutomationStepBranchDto>;
     /**
-     * .
+     * Нужно ли открыть встроенную страницу приложения для настройки шага.
      * @type {boolean}
      * @memberof AppAutomationStepDefinitionDto
      */
     configurable: boolean;
     /**
-     * .
+     * Где показывать встроенный конфигуратор шага.
      * @type {string}
      * @memberof AppAutomationStepDefinitionDto
      */
     configurationPresentation: AppAutomationStepDefinitionDtoConfigurationPresentationEnum;
     /**
-     * .
+     * Встроенная иконка шага.
      * @type {string}
      * @memberof AppAutomationStepDefinitionDto
      */
     iconPreset: AppAutomationStepDefinitionDtoIconPresetEnum;
     /**
-     * S3- . .
+     * S3-ключ загруженной иконки шага. Пользовательская иконка имеет приоритет.
      * @type {string}
      * @memberof AppAutomationStepDefinitionDto
      */

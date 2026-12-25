@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,19 +14,19 @@
 
 import { mapValues } from '../runtime';
 /**
- * UpdateProjectAiCredentialPolicyDto.
+ * Поле UpdateProjectAiCredentialPolicyDto.
  * @export
  * @interface UpdateProjectAiCredentialPolicyDto
  */
 export interface UpdateProjectAiCredentialPolicyDto {
     /**
-     * OpenAI OpenRouter
+     * Использовать собственные ключи OpenAI и OpenRouter
      * @type {boolean}
      * @memberof UpdateProjectAiCredentialPolicyDto
      */
     useProjectAiCredentials: boolean;
     /**
-     * Senler,
+     * Использовать аккаунты Senler, если собственный ключ недоступен
      * @type {boolean}
      * @memberof UpdateProjectAiCredentialPolicyDto
      */

@@ -3,7 +3,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -54,8 +54,8 @@ const index_1 = require("../models/index");
  */
 class SegmentsPublicApi extends runtime.BaseAPI {
     /**
-     * .
-     *
+     * Возвращает неизменяемый снимок соглашения для публичной страницы проекта.
+     * Получить закреплённое соглашение сегмента
      */
     async getSegmentsConsentsRaw(requestParameters, initOverrides) {
         if (requestParameters['projectPublicId'] == null) {
@@ -81,8 +81,8 @@ class SegmentsPublicApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.PublicSegmentConsentDocumentResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * .
-     *
+     * Возвращает неизменяемый снимок соглашения для публичной страницы проекта.
+     * Получить закреплённое соглашение сегмента
      */
     async getSegmentsConsents(requestParameters, initOverrides) {
         const response = await this.getSegmentsConsentsRaw(requestParameters, initOverrides);

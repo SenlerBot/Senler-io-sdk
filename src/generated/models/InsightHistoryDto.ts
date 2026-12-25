@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,19 +22,19 @@ import {
 } from './InsightHistoryItemDto';
 
 /**
- * InsightHistoryDto.
+ * Поле InsightHistoryDto.
  * @export
  * @interface InsightHistoryDto
  */
 export interface InsightHistoryDto {
     /**
-     * 20 , .
+     * До 20 сохранённых или незавершённых сводок, начиная с новых.
      * @type {Array<InsightHistoryItemDto>}
      * @memberof InsightHistoryDto
      */
     items: Array<InsightHistoryItemDto>;
     /**
-     * cursor ; null, .
+     * Передайте это значение в cursor для следующей страницы; null, если более ранних запусков нет.
      * @type {string}
      * @memberof InsightHistoryDto
      */

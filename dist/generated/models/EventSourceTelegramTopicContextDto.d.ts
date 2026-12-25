@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -13,37 +13,37 @@ import type { EventAttributionDto } from './EventAttributionDto';
 import type { EventSourceTelegramTopicDataDto } from './EventSourceTelegramTopicDataDto';
 import type { AnalyticsSnapshotDto } from './AnalyticsSnapshotDto';
 /**
- * EventSourceTelegramTopicContextDto.
+ * Поле EventSourceTelegramTopicContextDto.
  * @export
  * @interface EventSourceTelegramTopicContextDto
  */
 export interface EventSourceTelegramTopicContextDto {
     /**
-     * . AI.
+     * Снимок аналитики текущего визита. Не передаётся в инструкцию AI.
      * @type {Array<AnalyticsSnapshotDto>}
      * @memberof EventSourceTelegramTopicContextDto
      */
     analytics?: Array<AnalyticsSnapshotDto>;
     /**
-     *
+     * Направление события
      * @type {string}
      * @memberof EventSourceTelegramTopicContextDto
      */
     direction: EventSourceTelegramTopicContextDtoDirectionEnum;
     /**
-     * UTM-
+     * UTM-метки источника
      * @type {EventAttributionDto}
      * @memberof EventSourceTelegramTopicContextDto
      */
     attribution?: EventAttributionDto;
     /**
-     *
+     * Тип источника события
      * @type {string}
      * @memberof EventSourceTelegramTopicContextDto
      */
     kind: EventSourceTelegramTopicContextDtoKindEnum;
     /**
-     * Telegram
+     * Данные источника Telegram
      * @type {EventSourceTelegramTopicDataDto}
      * @memberof EventSourceTelegramTopicContextDto
      */

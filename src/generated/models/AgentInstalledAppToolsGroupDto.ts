@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,55 +22,55 @@ import {
 } from './AgentInstalledAppToolDto';
 
 /**
- * AgentInstalledAppToolsGroupDto.
+ * Поле AgentInstalledAppToolsGroupDto.
  * @export
  * @interface AgentInstalledAppToolsGroupDto
  */
 export interface AgentInstalledAppToolsGroupDto {
     /**
-     * ID
+     * ID приложения
      * @type {string}
      * @memberof AgentInstalledAppToolsGroupDto
      */
     appId: string;
     /**
-     * ID
+     * ID установки приложения
      * @type {string}
      * @memberof AgentInstalledAppToolsGroupDto
      */
     installationId: string;
     /**
-     * app name.
+     * Поле app name.
      * @type {string}
      * @memberof AgentInstalledAppToolsGroupDto
      */
     appName: string;
     /**
-     * URL
+     * URL иконки приложения
      * @type {string}
      * @memberof AgentInstalledAppToolsGroupDto
      */
     appIconUrl: string | null;
     /**
-     * URL iframe
+     * Подписанный URL iframe для настройки инструментов приложения
      * @type {string}
      * @memberof AgentInstalledAppToolsGroupDto
      */
     configurationUrl: string | null;
     /**
-     * iframe CSS px; null 1024 px
+     * Максимальная ширина iframe настройки в CSS px; null — 1024 px
      * @type {number}
      * @memberof AgentInstalledAppToolsGroupDto
      */
     configurationMaxWidth?: number | null;
     /**
-     * : available, temporarily_unavailable.
+     * Допустимые значения: available, temporarily_unavailable.
      * @type {string}
      * @memberof AgentInstalledAppToolsGroupDto
      */
     availabilityStatus: AgentInstalledAppToolsGroupDtoAvailabilityStatusEnum;
     /**
-     * tools.
+     * Список значений поля tools.
      * @type {Array<AgentInstalledAppToolDto>}
      * @memberof AgentInstalledAppToolsGroupDto
      */

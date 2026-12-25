@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,37 +14,37 @@
 
 import { mapValues } from '../runtime';
 /**
- * LiveVoiceTranscriptFragmentDto.
+ * Поле LiveVoiceTranscriptFragmentDto.
  * @export
  * @interface LiveVoiceTranscriptFragmentDto
  */
 export interface LiveVoiceTranscriptFragmentDto {
     /**
-     *
+     * Позиция для продолжения чтения
      * @type {number}
      * @memberof LiveVoiceTranscriptFragmentDto
      */
     position: number;
     /**
-     *
+     * Сторона разговора
      * @type {string}
      * @memberof LiveVoiceTranscriptFragmentDto
      */
     speaker: LiveVoiceTranscriptFragmentDtoSpeakerEnum;
     /**
-     *
+     * Начало фрагмента в миллисекундах от начала звонка
      * @type {number}
      * @memberof LiveVoiceTranscriptFragmentDto
      */
     startMs: number;
     /**
-     *
+     * Конец фрагмента в миллисекундах от начала звонка
      * @type {number}
      * @memberof LiveVoiceTranscriptFragmentDto
      */
     endMs: number;
     /**
-     *
+     * Произнесённый текст
      * @type {string}
      * @memberof LiveVoiceTranscriptFragmentDto
      */

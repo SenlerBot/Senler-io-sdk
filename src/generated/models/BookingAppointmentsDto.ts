@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,25 +22,25 @@ import {
 } from './BookingAppointmentDto';
 
 /**
- * BookingAppointmentsDto.
+ * Поле BookingAppointmentsDto.
  * @export
  * @interface BookingAppointmentsDto
  */
 export interface BookingAppointmentsDto {
     /**
-     *
+     * Страница записей
      * @type {Array<BookingAppointmentDto>}
      * @memberof BookingAppointmentsDto
      */
     items: Array<BookingAppointmentDto>;
     /**
-     * include_first_date null,
+     * При include_first_date первая дата визита в часовом поясе проекта или null, если записей нет
      * @type {Date}
      * @memberof BookingAppointmentsDto
      */
     firstDate?: Date | null;
     /**
-     * before_id ; null
+     * Передать в before_id для следующей страницы; null означает конец
      * @type {string}
      * @memberof BookingAppointmentsDto
      */

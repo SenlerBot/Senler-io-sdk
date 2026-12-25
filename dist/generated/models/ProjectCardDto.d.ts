@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,115 +12,115 @@
 import type { ProjectMetaDto } from './ProjectMetaDto';
 import type { ProjectAttachmentUploadLimitsByChannelDto } from './ProjectAttachmentUploadLimitsByChannelDto';
 /**
- * ProjectCardDto.
+ * Поле ProjectCardDto.
  * @export
  * @interface ProjectCardDto
  */
 export interface ProjectCardDto {
     /**
-     * ID
+     * ID проекта
      * @type {string}
      * @memberof ProjectCardDto
      */
     id: string;
     /**
-     * ID
+     * Короткий публичный ID проекта
      * @type {string}
      * @memberof ProjectCardDto
      */
     publicId: string;
     /**
-     *
+     * Название проекта
      * @type {string}
      * @memberof ProjectCardDto
      */
     name: string;
     /**
-     *
+     * Описание проекта
      * @type {string}
      * @memberof ProjectCardDto
      */
     description?: string | null;
     /**
-     * URL
+     * URL аватарки проекта
      * @type {string}
      * @memberof ProjectCardDto
      */
     avatarUrl?: string | null;
     /**
-     *
+     * Источник создания
      * @type {string}
      * @memberof ProjectCardDto
      */
     source?: ProjectCardDtoSourceEnum | null;
     /**
-     * ID Senler
+     * ID канала Senler
      * @type {number}
      * @memberof ProjectCardDto
      */
     senlerChannelId?: number | null;
     /**
-     * (UUID)
+     * Основной канал проекта (UUID)
      * @type {string}
      * @memberof ProjectCardDto
      */
     primaryChannelId?: string | null;
     /**
-     * UUID
+     * UUID владельца проекта
      * @type {string}
      * @memberof ProjectCardDto
      */
     ownerUserId?: string | null;
     /**
-     *
+     * Язык проекта по умолчанию
      * @type {string}
      * @memberof ProjectCardDto
      */
     defaultLanguage: ProjectCardDtoDefaultLanguageEnum;
     /**
-     * IANA
+     * Часовой пояс проекта IANA
      * @type {string}
      * @memberof ProjectCardDto
      */
     timezone: string;
     /**
-     *
+     * Глобальный лимит загрузки вложений проекта в мегабайтах
      * @type {number}
      * @memberof ProjectCardDto
      */
     attachmentUploadLimitMb: number;
     /**
-     *
+     * Переопределения лимита загрузки вложений по типам каналов в мегабайтах
      * @type {ProjectAttachmentUploadLimitsByChannelDto}
      * @memberof ProjectCardDto
      */
     attachmentUploadLimitsByChannelMb?: ProjectAttachmentUploadLimitsByChannelDto;
     /**
-     *
+     * Активен ли проект
      * @type {boolean}
      * @memberof ProjectCardDto
      */
     isActive: boolean;
     /**
-     *
+     * Метаданные проекта
      * @type {ProjectMetaDto}
      * @memberof ProjectCardDto
      */
     meta?: ProjectMetaDto;
     /**
-     *
+     * Дата создания
      * @type {Date}
      * @memberof ProjectCardDto
      */
     createdAt: Date;
     /**
-     *
+     * Дата обновления
      * @type {Date}
      * @memberof ProjectCardDto
      */
     updatedAt: Date;
     /**
-     * Hermes
+     * Разрешено подключение серверов Hermes к агентам
      * @type {boolean}
      * @memberof ProjectCardDto
      */

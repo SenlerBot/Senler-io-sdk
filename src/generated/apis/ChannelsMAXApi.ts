@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -84,8 +85,8 @@ export interface TokensMaxWebhookSetupRequest {
 export class ChannelsMAXApi extends runtime.BaseAPI {
 
     /**
-     * MAX access token . MAX API, , . access token , MAX .
-     * MAX
+     * Создает MAX канал по реальному access token бота. Метод проверяет токен через MAX API, создаёт канал, сохраняет токен и настраивает входящие уведомления. Если access token еще нет, сначала получите его в настройках MAX бота.
+     * Создать MAX канал
      */
     async maxRaw(requestParameters: MaxRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateMaxChannelResponseDto>> {
         if (requestParameters['createMaxChannelDto'] == null) {
@@ -105,24 +106,7 @@ export class ChannelsMAXApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_channels"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_channels"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_channels"]],["oauth2-user",["can_manage_channels"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/channels/max`,
             method: 'POST',
@@ -135,8 +119,8 @@ export class ChannelsMAXApi extends runtime.BaseAPI {
     }
 
     /**
-     * MAX access token . MAX API, , . access token , MAX .
-     * MAX
+     * Создает MAX канал по реальному access token бота. Метод проверяет токен через MAX API, создаёт канал, сохраняет токен и настраивает входящие уведомления. Если access token еще нет, сначала получите его в настройках MAX бота.
+     * Создать MAX канал
      */
     async max(requestParameters: MaxRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateMaxChannelResponseDto> {
         const response = await this.maxRaw(requestParameters, initOverrides);
@@ -144,8 +128,8 @@ export class ChannelsMAXApi extends runtime.BaseAPI {
     }
 
     /**
-     * MAX MAX . Token bot_id, channel.external_id. MAX identity .
-     * MAX
+     * Привязывает или ротирует токен MAX бота для уже подключенного MAX канала. Token должен принадлежать тому же bot_id, который уже зафиксирован в channel.external_id. Для нового MAX канала identity сохраняется автоматически при первой привязке.
+     * Привязать MAX токен к каналу
      */
     async tokensMaxBindRaw(requestParameters: TokensMaxBindRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ChannelTokenResponseDto>> {
         if (requestParameters['channelId'] == null) {
@@ -172,24 +156,7 @@ export class ChannelsMAXApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_channels"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_channels"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_channels"]],["oauth2-user",["can_manage_channels"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/channels/{channelId}/tokens/max/bind`.replace(`{${"channelId"}}`, encodeURIComponent(String(requestParameters['channelId']))),
             method: 'POST',
@@ -202,8 +169,8 @@ export class ChannelsMAXApi extends runtime.BaseAPI {
     }
 
     /**
-     * MAX MAX . Token bot_id, channel.external_id. MAX identity .
-     * MAX
+     * Привязывает или ротирует токен MAX бота для уже подключенного MAX канала. Token должен принадлежать тому же bot_id, который уже зафиксирован в channel.external_id. Для нового MAX канала identity сохраняется автоматически при первой привязке.
+     * Привязать MAX токен к каналу
      */
     async tokensMaxBind(requestParameters: TokensMaxBindRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ChannelTokenResponseDto> {
         const response = await this.tokensMaxBindRaw(requestParameters, initOverrides);
@@ -211,8 +178,8 @@ export class ChannelsMAXApi extends runtime.BaseAPI {
     }
 
     /**
-     * MAX API .
-     * MAX
+     * Проверяет текущий статус входящих уведомлений через MAX API и обновляет канал.
+     * Проверить статус входящих уведомлений MAX
      */
     async tokensMaxCheckWebhookStatusRaw(requestParameters: TokensMaxCheckWebhookStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CheckWebhookStatusResultDto>> {
         if (requestParameters['channelId'] == null) {
@@ -230,24 +197,7 @@ export class ChannelsMAXApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_channels"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_channels"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_channels"]],["oauth2-user",["can_manage_channels"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/channels/{channelId}/tokens/max/check-webhook-status`.replace(`{${"channelId"}}`, encodeURIComponent(String(requestParameters['channelId']))),
             method: 'POST',
@@ -259,8 +209,8 @@ export class ChannelsMAXApi extends runtime.BaseAPI {
     }
 
     /**
-     * MAX API .
-     * MAX
+     * Проверяет текущий статус входящих уведомлений через MAX API и обновляет канал.
+     * Проверить статус входящих уведомлений MAX
      */
     async tokensMaxCheckWebhookStatus(requestParameters: TokensMaxCheckWebhookStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CheckWebhookStatusResultDto> {
         const response = await this.tokensMaxCheckWebhookStatusRaw(requestParameters, initOverrides);
@@ -268,8 +218,8 @@ export class ChannelsMAXApi extends runtime.BaseAPI {
     }
 
     /**
-     * MAX S3
-     * MAX
+     * Скачивает аватарку бота из MAX и загружает её в S3
+     * Обновить аватарку MAX бота
      */
     async tokensMaxRefreshAvatarRaw(requestParameters: TokensMaxRefreshAvatarRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ChannelTokenResponseDto>> {
         if (requestParameters['channelId'] == null) {
@@ -287,24 +237,7 @@ export class ChannelsMAXApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_channels"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_channels"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_channels"]],["oauth2-user",["can_manage_channels"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/channels/{channelId}/tokens/max/refresh-avatar`.replace(`{${"channelId"}}`, encodeURIComponent(String(requestParameters['channelId']))),
             method: 'POST',
@@ -316,8 +249,8 @@ export class ChannelsMAXApi extends runtime.BaseAPI {
     }
 
     /**
-     * MAX S3
-     * MAX
+     * Скачивает аватарку бота из MAX и загружает её в S3
+     * Обновить аватарку MAX бота
      */
     async tokensMaxRefreshAvatar(requestParameters: TokensMaxRefreshAvatarRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ChannelTokenResponseDto> {
         const response = await this.tokensMaxRefreshAvatarRaw(requestParameters, initOverrides);
@@ -325,8 +258,8 @@ export class ChannelsMAXApi extends runtime.BaseAPI {
     }
 
     /**
-     * MAX access token MAX API (/me)
-     * MAX
+     * Проверяет сохранённый MAX access token через MAX API (/me)
+     * Проверить валидность MAX токена
      */
     async tokensMaxValidateRaw(requestParameters: TokensMaxValidateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ValidateMaxTokenResultDto>> {
         if (requestParameters['channelId'] == null) {
@@ -344,24 +277,7 @@ export class ChannelsMAXApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_channels"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_channels"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_channels"]],["oauth2-user",["can_manage_channels"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/channels/{channelId}/tokens/max/validate`.replace(`{${"channelId"}}`, encodeURIComponent(String(requestParameters['channelId']))),
             method: 'POST',
@@ -373,8 +289,8 @@ export class ChannelsMAXApi extends runtime.BaseAPI {
     }
 
     /**
-     * MAX access token MAX API (/me)
-     * MAX
+     * Проверяет сохранённый MAX access token через MAX API (/me)
+     * Проверить валидность MAX токена
      */
     async tokensMaxValidate(requestParameters: TokensMaxValidateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ValidateMaxTokenResultDto> {
         const response = await this.tokensMaxValidateRaw(requestParameters, initOverrides);
@@ -382,8 +298,8 @@ export class ChannelsMAXApi extends runtime.BaseAPI {
     }
 
     /**
-     * MAX API (/subscriptions)
-     * MAX
+     * Устанавливает вебхук через MAX API (/subscriptions)
+     * Установить вебхук для MAX бота
      */
     async tokensMaxWebhookSetupRaw(requestParameters: TokensMaxWebhookSetupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SetupWebhookResultDto>> {
         if (requestParameters['channelId'] == null) {
@@ -410,24 +326,7 @@ export class ChannelsMAXApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_channels"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_channels"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_channels"]],["oauth2-user",["can_manage_channels"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/channels/{channelId}/tokens/max/webhook/setup`.replace(`{${"channelId"}}`, encodeURIComponent(String(requestParameters['channelId']))),
             method: 'POST',
@@ -440,8 +339,8 @@ export class ChannelsMAXApi extends runtime.BaseAPI {
     }
 
     /**
-     * MAX API (/subscriptions)
-     * MAX
+     * Устанавливает вебхук через MAX API (/subscriptions)
+     * Установить вебхук для MAX бота
      */
     async tokensMaxWebhookSetup(requestParameters: TokensMaxWebhookSetupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SetupWebhookResultDto> {
         const response = await this.tokensMaxWebhookSetupRaw(requestParameters, initOverrides);

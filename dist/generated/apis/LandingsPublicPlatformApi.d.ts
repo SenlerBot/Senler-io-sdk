@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -34,43 +34,43 @@ export interface ProjectsLandingsPlatformTelegramMiniAppVerificationConfirmReque
  */
 export declare class LandingsPublicPlatformApi extends runtime.BaseAPI {
     /**
-     * VK App .
-     * VK App
+     * Проверяет подписанный контекст VK App и возвращает публичные идентификаторы проекта и канала запуска.
+     * Определить проект и канал запуска VK App лендингов
      */
     landingsPlatformVkAppContextResolveRaw(requestParameters: LandingsPlatformVkAppContextResolveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingVkAppContextResponseDto>>;
     /**
-     * VK App .
-     * VK App
+     * Проверяет подписанный контекст VK App и возвращает публичные идентификаторы проекта и канала запуска.
+     * Определить проект и канал запуска VK App лендингов
      */
     landingsPlatformVkAppContextResolve(requestParameters: LandingsPlatformVkAppContextResolveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingVkAppContextResponseDto>;
     /**
-     * VK App .
-     * VK App
+     * Проверяет контекст запуска VK App и сохраняет подтвержденную установку приложения для сообщества.
+     * Подтвердить установку VK App лендингов
      */
     landingsPlatformVkAppInstallationConfirmRaw(requestParameters: LandingsPlatformVkAppInstallationConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingVkAppInstallationResponseDto>>;
     /**
-     * VK App .
-     * VK App
+     * Проверяет контекст запуска VK App и сохраняет подтвержденную установку приложения для сообщества.
+     * Подтвердить установку VK App лендингов
      */
     landingsPlatformVkAppInstallationConfirm(requestParameters: LandingsPlatformVkAppInstallationConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingVkAppInstallationResponseDto>;
     /**
-     * MAX Mini App .
-     * MAX Mini App
+     * Проверяет одноразовый код из MAX Mini App и завершает привязку приложения к каналу проекта.
+     * Подтвердить MAX Mini App лендингов
      */
     projectsLandingsPlatformMaxMiniAppVerificationConfirmRaw(requestParameters: ProjectsLandingsPlatformMaxMiniAppVerificationConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingMaxMiniAppVerificationConfirmResponseDto>>;
     /**
-     * MAX Mini App .
-     * MAX Mini App
+     * Проверяет одноразовый код из MAX Mini App и завершает привязку приложения к каналу проекта.
+     * Подтвердить MAX Mini App лендингов
      */
     projectsLandingsPlatformMaxMiniAppVerificationConfirm(requestParameters: ProjectsLandingsPlatformMaxMiniAppVerificationConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingMaxMiniAppVerificationConfirmResponseDto>;
     /**
-     * Telegram Mini App .
-     * Telegram Mini App
+     * Проверяет одноразовый код из Telegram Mini App и завершает привязку приложения к каналу проекта.
+     * Подтвердить Telegram Mini App лендингов
      */
     projectsLandingsPlatformTelegramMiniAppVerificationConfirmRaw(requestParameters: ProjectsLandingsPlatformTelegramMiniAppVerificationConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingTelegramMiniAppVerificationConfirmResponseDto>>;
     /**
-     * Telegram Mini App .
-     * Telegram Mini App
+     * Проверяет одноразовый код из Telegram Mini App и завершает привязку приложения к каналу проекта.
+     * Подтвердить Telegram Mini App лендингов
      */
     projectsLandingsPlatformTelegramMiniAppVerificationConfirm(requestParameters: ProjectsLandingsPlatformTelegramMiniAppVerificationConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingTelegramMiniAppVerificationConfirmResponseDto>;
 }

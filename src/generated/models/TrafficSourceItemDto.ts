@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,37 +14,37 @@
 
 import { mapValues } from '../runtime';
 /**
- * TrafficSourceItemDto.
+ * Поле TrafficSourceItemDto.
  * @export
  * @interface TrafficSourceItemDto
  */
 export interface TrafficSourceItemDto {
     /**
-     * UTM
+     * UTM источник
      * @type {string}
      * @memberof TrafficSourceItemDto
      */
     utmSource: string;
     /**
-     * UTM-
+     * UTM-канал
      * @type {string}
      * @memberof TrafficSourceItemDto
      */
     utmMedium?: string;
     /**
-     * UTM
+     * UTM кампания
      * @type {string}
      * @memberof TrafficSourceItemDto
      */
     utmCampaign?: string;
     /**
-     *
+     * Количество уникальных диалогов
      * @type {number}
      * @memberof TrafficSourceItemDto
      */
     dialogsCount: number;
     /**
-     *
+     * Количество событий
      * @type {number}
      * @memberof TrafficSourceItemDto
      */

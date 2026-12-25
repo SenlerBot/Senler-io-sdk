@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,49 +14,49 @@
 
 import { mapValues } from '../runtime';
 /**
- * LandingPublicAnalyticsDto.
+ * Поле LandingPublicAnalyticsDto.
  * @export
  * @interface LandingPublicAnalyticsDto
  */
 export interface LandingPublicAnalyticsDto {
     /**
-     * ; null,
+     * Активный идентификатор Яндекс Метрики; null, если отключён
      * @type {string}
      * @memberof LandingPublicAnalyticsDto
      */
     yandexMetrikaId: string | null;
     /**
-     *
+     * Активен Вебвизор Яндекс Метрики
      * @type {boolean}
      * @memberof LandingPublicAnalyticsDto
      */
     yandexMetrikaWebvisorEnabled: boolean;
     /**
-     *
+     * Активна карта кликов Яндекс Метрики
      * @type {boolean}
      * @memberof LandingPublicAnalyticsDto
      */
     yandexMetrikaClickmapEnabled: boolean;
     /**
-     * Google Analytics 4; null,
+     * Активный идентификатор Google Analytics 4; null, если отключён
      * @type {string}
      * @memberof LandingPublicAnalyticsDto
      */
     googleAnalyticsId: string | null;
     /**
-     * Facebook (Meta); null,
+     * Активный идентификатор пикселя Facebook (Meta); null, если отключён
      * @type {string}
      * @memberof LandingPublicAnalyticsDto
      */
     facebookPixelId: string | null;
     /**
-     * Google Tag Manager; null,
+     * Активный идентификатор Google Tag Manager; null, если отключён
      * @type {string}
      * @memberof LandingPublicAnalyticsDto
      */
     googleTagManagerId: string | null;
     /**
-     * VK ; null,
+     * Активный идентификатор пикселя VK Рекламы; null, если отключён
      * @type {string}
      * @memberof LandingPublicAnalyticsDto
      */

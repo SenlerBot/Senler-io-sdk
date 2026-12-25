@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,25 +14,25 @@
 
 import { mapValues } from '../runtime';
 /**
- * PlatformIconsDto.
+ * Поле PlatformIconsDto.
  * @export
  * @interface PlatformIconsDto
  */
 export interface PlatformIconsDto {
     /**
-     * 16x16
+     * Маленькая иконка 16x16
      * @type {string}
      * @memberof PlatformIconsDto
      */
     small: string;
     /**
-     * 32x32
+     * Средняя иконка 32x32
      * @type {string}
      * @memberof PlatformIconsDto
      */
     medium: string;
     /**
-     * 64x64
+     * Большая иконка 64x64
      * @type {string}
      * @memberof PlatformIconsDto
      */

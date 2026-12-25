@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,67 +14,67 @@
 
 import { mapValues } from '../runtime';
 /**
- * ContactVariableMatchDto.
+ * Поле ContactVariableMatchDto.
  * @export
  * @interface ContactVariableMatchDto
  */
 export interface ContactVariableMatchDto {
     /**
-     * .
+     * Идентификатор контакта.
      * @type {string}
      * @memberof ContactVariableMatchDto
      */
     contactId: string;
     /**
-     * . . .
+     * Канал показанного профиля. Без фильтра берётся первый доступный профиль. По нему нельзя определить источник значения или разрешение на отправку.
      * @type {string}
      * @memberof ContactVariableMatchDto
      */
     channelId: string;
     /**
-     * channel type.
+     * Поле channel type.
      * @type {string}
      * @memberof ContactVariableMatchDto
      */
     channelType: string;
     /**
-     * external user id.
+     * Поле external user id.
      * @type {string}
      * @memberof ContactVariableMatchDto
      */
     externalUserId: string;
     /**
-     * first name.
+     * Поле first name.
      * @type {string}
      * @memberof ContactVariableMatchDto
      */
     firstName: string | null;
     /**
-     * last name.
+     * Поле last name.
      * @type {string}
      * @memberof ContactVariableMatchDto
      */
     lastName: string | null;
     /**
-     * username.
+     * Поле username.
      * @type {string}
      * @memberof ContactVariableMatchDto
      */
     username: string | null;
     /**
-     * avatar url.
+     * Поле avatar url.
      * @type {string}
      * @memberof ContactVariableMatchDto
      */
     avatarUrl: string | null;
     /**
-     * value.
+     * Поле value.
      * @type {string}
      * @memberof ContactVariableMatchDto
      */
     value: string | null;
     /**
-     * length.
+     * Поле length.
      * @type {number}
      * @memberof ContactVariableMatchDto
      */

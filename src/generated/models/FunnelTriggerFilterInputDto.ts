@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,37 +14,37 @@
 
 import { mapValues } from '../runtime';
 /**
- * FunnelTriggerFilterInputDto.
+ * Поле FunnelTriggerFilterInputDto.
  * @export
  * @interface FunnelTriggerFilterInputDto
  */
 export interface FunnelTriggerFilterInputDto {
     /**
-     * ;
+     * Конкретный ресурс; без поля — все ресурсы
      * @type {string}
      * @memberof FunnelTriggerFilterInputDto
      */
     resourceId?: string;
     /**
-     * ID ;
+     * Имя переменной или ID метрики; без поля — любые
      * @type {string}
      * @memberof FunnelTriggerFilterInputDto
      */
     key?: string;
     /**
-     * ;
+     * Роль назначенного агента; без поля — любая
      * @type {string}
      * @memberof FunnelTriggerFilterInputDto
      */
     role?: FunnelTriggerFilterInputDtoRoleEnum;
     /**
-     * ,
+     * Событие, к которому относится выбор
      * @type {string}
      * @memberof FunnelTriggerFilterInputDto
      */
     trigger: FunnelTriggerFilterInputDtoTriggerEnum;
     /**
-     * ; pending ;
+     * Новый статус; pending — ожидание согласия для сегмента; без поля — любой
      * @type {string}
      * @memberof FunnelTriggerFilterInputDto
      */

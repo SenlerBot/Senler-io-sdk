@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,49 +22,49 @@ import {
 } from './LandingProductsBlockPayloadDto';
 
 /**
- * CreateProductsLandingBlockDto.
+ * Поле CreateProductsLandingBlockDto.
  * @export
  * @interface CreateProductsLandingBlockDto
  */
 export interface CreateProductsLandingBlockDto {
     /**
-     * ID . ID .
+     * Постоянный ID нового блока. Повтор с тем же ID возвращает существующий блок без повторного создания.
      * @type {string}
      * @memberof CreateProductsLandingBlockDto
      */
     blockId?: string;
     /**
-     * ;
+     * Вариант страницы; по умолчанию запасная страница
      * @type {string}
      * @memberof CreateProductsLandingBlockDto
      */
     pageVariantId?: string;
     /**
-     * order_revision . 409 .
+     * Текущая order_revision из последнего чтения или ответа записи. При конфликте 409 перечитайте порядок перед повтором.
      * @type {number}
      * @memberof CreateProductsLandingBlockDto
      */
     expectedOrderRevision: number;
     /**
-     *
+     * Показывать блок на странице
      * @type {boolean}
      * @memberof CreateProductsLandingBlockDto
      */
     isVisible: boolean;
     /**
-     *
+     * Поставить новый блок после указанного логического блока
      * @type {string}
      * @memberof CreateProductsLandingBlockDto
      */
     afterBlockId?: string;
     /**
-     *
+     * Поставить новый блок перед указанным логическим блоком
      * @type {string}
      * @memberof CreateProductsLandingBlockDto
      */
     beforeBlockId?: string;
     /**
-     * .
+     * Содержимое блока товаров.
      * @type {LandingProductsBlockPayloadDto}
      * @memberof CreateProductsLandingBlockDto
      */

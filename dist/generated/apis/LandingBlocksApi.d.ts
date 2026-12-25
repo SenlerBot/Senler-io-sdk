@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -273,393 +273,393 @@ export interface UpdateBlocksWidgetRequest {
  */
 export declare class LandingBlocksApi extends runtime.BaseAPI {
     /**
-     * . expected_order_revision. block_id.
-     *
+     * Добавляет блок в черновик без публикации. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id.
+     * Добавить блок плагина на лендинг проекта
      */
     blocksAppRaw(requestParameters: BlocksAppRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>>;
     /**
-     * . expected_order_revision. block_id.
-     *
+     * Добавляет блок в черновик без публикации. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id.
+     * Добавить блок плагина на лендинг проекта
      */
     blocksApp(requestParameters: BlocksAppRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto>;
     /**
-     * . expected_order_revision. block_id.
-     * -
+     * Добавляет блок в черновик без публикации. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id.
+     * Добавить блок онлайн-записи на лендинг проекта
      */
     blocksBookingRaw(requestParameters: BlocksBookingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>>;
     /**
-     * . expected_order_revision. block_id.
-     * -
+     * Добавляет блок в черновик без публикации. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id.
+     * Добавить блок онлайн-записи на лендинг проекта
      */
     blocksBooking(requestParameters: BlocksBookingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto>;
     /**
-     * . expected_order_revision. block_id.
-     *
+     * Добавляет блок в черновик без публикации. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id.
+     * Добавить блок с кнопкой на лендинг проекта
      */
     blocksButtonRaw(requestParameters: BlocksButtonRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>>;
     /**
-     * . expected_order_revision. block_id.
-     *
+     * Добавляет блок в черновик без публикации. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id.
+     * Добавить блок с кнопкой на лендинг проекта
      */
     blocksButton(requestParameters: BlocksButtonRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto>;
     /**
-     * , . expected_order_revision. block_id.
-     *
+     * Добавляет в черновик обложку с заголовком, текстом и фоном. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id.
+     * Добавить обложку на лендинг проекта
      */
     blocksCoverRaw(requestParameters: BlocksCoverRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>>;
     /**
-     * , . expected_order_revision. block_id.
-     *
+     * Добавляет в черновик обложку с заголовком, текстом и фоном. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id.
+     * Добавить обложку на лендинг проекта
      */
     blocksCover(requestParameters: BlocksCoverRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto>;
     /**
-     * . expected_order_revision. block_id.
-     *
+     * Добавляет блок в черновик без публикации. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id.
+     * Добавить блок преимуществ на лендинг проекта
      */
     blocksFeaturesRaw(requestParameters: BlocksFeaturesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>>;
     /**
-     * . expected_order_revision. block_id.
-     *
+     * Добавляет блок в черновик без публикации. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id.
+     * Добавить блок преимуществ на лендинг проекта
      */
     blocksFeatures(requestParameters: BlocksFeaturesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto>;
     /**
-     * . expected_order_revision. block_id.
-     *
+     * Добавляет блок в черновик без публикации. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id.
+     * Добавить форму сбора контактов на лендинг проекта
      */
     blocksFormRaw(requestParameters: BlocksFormRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>>;
     /**
-     * . expected_order_revision. block_id.
-     *
+     * Добавляет блок в черновик без публикации. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id.
+     * Добавить форму сбора контактов на лендинг проекта
      */
     blocksForm(requestParameters: BlocksFormRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto>;
     /**
-     * . expected_order_revision. block_id. , CSS JS . style on*- HTML. HTML.
-     * HTML-
+     * Добавляет блок в черновик без публикации. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id. Передайте разметку, CSS и JS отдельно. При отображении удаляются style и on*-атрибуты HTML. Перед работой прочитайте руководство «Создание и изменение лендингов» и статью о блоке HTML.
+     * Добавить HTML-блок на лендинг проекта
      */
     blocksHtmlRaw(requestParameters: BlocksHtmlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>>;
     /**
-     * . expected_order_revision. block_id. , CSS JS . style on*- HTML. HTML.
-     * HTML-
+     * Добавляет блок в черновик без публикации. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id. Передайте разметку, CSS и JS отдельно. При отображении удаляются style и on*-атрибуты HTML. Перед работой прочитайте руководство «Создание и изменение лендингов» и статью о блоке HTML.
+     * Добавить HTML-блок на лендинг проекта
      */
     blocksHtml(requestParameters: BlocksHtmlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto>;
     /**
-     * . . expected_order_revision. block_id.
-     *
+     * Добавляет изображение отдельным блоком в черновик. Передайте картинку для компьютеров и мобильных устройств. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id.
+     * Добавить картинку на лендинг проекта
      */
     blocksImageRaw(requestParameters: BlocksImageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>>;
     /**
-     * . . expected_order_revision. block_id.
-     *
+     * Добавляет изображение отдельным блоком в черновик. Передайте картинку для компьютеров и мобильных устройств. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id.
+     * Добавить картинку на лендинг проекта
      */
     blocksImage(requestParameters: BlocksImageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto>;
     /**
-     * cover, button timer.
-     *
+     * Одной операцией сохраняет содержимое и действие блока cover, button или timer.
+     * Добавить блок с кнопкой и действием на лендинг проекта
      */
     blocksInteractiveRaw(requestParameters: BlocksInteractiveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>>;
     /**
-     * cover, button timer.
-     *
+     * Одной операцией сохраняет содержимое и действие блока cover, button или timer.
+     * Добавить блок с кнопкой и действием на лендинг проекта
      */
     blocksInteractive(requestParameters: BlocksInteractiveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto>;
     /**
-     * ( other). {} payload. . expected_order_revision. block_id.
-     *
+     * Добавляет горизонтальный разделитель (тип other). Передайте пустой объект {} в payload. У разделителя нет собственных настроек. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id.
+     * Добавить разделитель на лендинг проекта
      */
     blocksOtherRaw(requestParameters: BlocksOtherRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>>;
     /**
-     * ( other). {} payload. . expected_order_revision. block_id.
-     *
+     * Добавляет горизонтальный разделитель (тип other). Передайте пустой объект {} в payload. У разделителя нет собственных настроек. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id.
+     * Добавить разделитель на лендинг проекта
      */
     blocksOther(requestParameters: BlocksOtherRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto>;
     /**
-     * . payload.items. expected_order_revision. block_id.
-     *
+     * Добавляет в черновик каталог товаров отдельным блоком. Передайте товары в payload.items. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id.
+     * Добавить блок товаров на лендинг проекта
      */
     blocksProductsRaw(requestParameters: BlocksProductsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>>;
     /**
-     * . payload.items. expected_order_revision. block_id.
-     *
+     * Добавляет в черновик каталог товаров отдельным блоком. Передайте товары в payload.items. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id.
+     * Добавить блок товаров на лендинг проекта
      */
     blocksProducts(requestParameters: BlocksProductsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto>;
     /**
-     * . expected_order_revision. block_id.
-     *
+     * Добавляет блок в черновик без публикации. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id.
+     * Добавить блок отзывов на лендинг проекта
      */
     blocksReviewsRaw(requestParameters: BlocksReviewsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>>;
     /**
-     * . expected_order_revision. block_id.
-     *
+     * Добавляет блок в черновик без публикации. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id.
+     * Добавить блок отзывов на лендинг проекта
      */
     blocksReviews(requestParameters: BlocksReviewsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto>;
     /**
-     * . expected_order_revision. block_id.
-     *
+     * Добавляет блок в черновик без публикации. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id.
+     * Добавить текстовый блок на лендинг проекта
      */
     blocksTextRaw(requestParameters: BlocksTextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>>;
     /**
-     * . expected_order_revision. block_id.
-     *
+     * Добавляет блок в черновик без публикации. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id.
+     * Добавить текстовый блок на лендинг проекта
      */
     blocksText(requestParameters: BlocksTextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto>;
     /**
-     * . payload.content.datetime_end. expected_order_revision. block_id.
-     *
+     * Добавляет таймер обратного отсчёта в черновик. Время окончания задаётся в payload.content.datetime_end. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id.
+     * Добавить таймер на лендинг проекта
      */
     blocksTimerRaw(requestParameters: BlocksTimerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>>;
     /**
-     * . payload.content.datetime_end. expected_order_revision. block_id.
-     *
+     * Добавляет таймер обратного отсчёта в черновик. Время окончания задаётся в payload.content.datetime_end. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id.
+     * Добавить таймер на лендинг проекта
      */
     blocksTimer(requestParameters: BlocksTimerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto>;
     /**
-     * . , payload.video.url. expected_order_revision. block_id.
-     *
+     * Добавляет в черновик видео отдельным блоком. Чтобы вставить видеоролик, передайте ссылку на видео в payload.video.url. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id.
+     * Добавить видео на лендинг проекта
      */
     blocksVideoRaw(requestParameters: BlocksVideoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>>;
     /**
-     * . , payload.video.url. expected_order_revision. block_id.
-     *
+     * Добавляет в черновик видео отдельным блоком. Чтобы вставить видеоролик, передайте ссылку на видео в payload.video.url. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id.
+     * Добавить видео на лендинг проекта
      */
     blocksVideo(requestParameters: BlocksVideoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto>;
     /**
-     * . payload.channel_id payload.placement. expected_order_revision. block_id.
-     *
+     * Создаёт в черновике блок виджета чата. Укажите канал чата в payload.channel_id и способ размещения в payload.placement. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id.
+     * Добавить виджет в блок лендинга проекта
      */
     blocksWidgetRaw(requestParameters: BlocksWidgetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>>;
     /**
-     * . payload.channel_id payload.placement. expected_order_revision. block_id.
-     *
+     * Создаёт в черновике блок виджета чата. Укажите канал чата в payload.channel_id и способ размещения в payload.placement. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id.
+     * Добавить виджет в блок лендинга проекта
      */
     blocksWidget(requestParameters: BlocksWidgetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto>;
     /**
-     * . . expected_revision.
-     *
+     * Удаляет кнопку вместе с её действием. Остальные поля блока сохраняются. Передайте текущую версию блока в expected_revision.
+     * Убрать кнопку и действие из блока лендинга проекта
      */
     deleteBlocksActionRaw(requestParameters: DeleteBlocksActionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>>;
     /**
-     * . . expected_revision.
-     *
+     * Удаляет кнопку вместе с её действием. Остальные поля блока сохраняются. Передайте текущую версию блока в expected_revision.
+     * Убрать кнопку и действие из блока лендинга проекта
      */
     deleteBlocksAction(requestParameters: DeleteBlocksActionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto>;
     /**
-     * . app.method_name. app.installation_id .
-     *
+     * В черновике лендинга проекта сохраняет кнопку блока и действие подключённого плагина. При нажатии посетителем вызывается метод из app.method_name. Передайте app.installation_id и текущую ревизию блока.
+     * Привязать действие плагина к кнопке лендинга проекта
      */
     updateBlocksActionAppActionRaw(requestParameters: UpdateBlocksActionAppActionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>>;
     /**
-     * . app.method_name. app.installation_id .
-     *
+     * В черновике лендинга проекта сохраняет кнопку блока и действие подключённого плагина. При нажатии посетителем вызывается метод из app.method_name. Передайте app.installation_id и текущую ревизию блока.
+     * Привязать действие плагина к кнопке лендинга проекта
      */
     updateBlocksActionAppAction(requestParameters: UpdateBlocksActionAppActionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto>;
     /**
-     * - .
-     * -
+     * Сохраняет кнопку и разрешённые цели онлайн-записи атомарно.
+     * Настроить открытие онлайн-записи по кнопке лендинга проекта
      */
     updateBlocksActionOpenBookingRaw(requestParameters: UpdateBlocksActionOpenBookingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>>;
     /**
-     * - .
-     * -
+     * Сохраняет кнопку и разрешённые цели онлайн-записи атомарно.
+     * Настроить открытие онлайн-записи по кнопке лендинга проекта
      */
     updateBlocksActionOpenBooking(requestParameters: UpdateBlocksActionOpenBookingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto>;
     /**
-     * .
-     *
+     * Сохраняет кнопку и целевой лендинг атомарно.
+     * Настроить переход с кнопки лендинга проекта на лендинг проекта
      */
     updateBlocksActionOpenLandingRaw(requestParameters: UpdateBlocksActionOpenLandingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>>;
     /**
-     * .
-     *
+     * Сохраняет кнопку и целевой лендинг атомарно.
+     * Настроить переход с кнопки лендинга проекта на лендинг проекта
      */
     updateBlocksActionOpenLanding(requestParameters: UpdateBlocksActionOpenLandingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto>;
     /**
-     * . url. .
-     *
+     * Задаёт переход на внешний сайт по нажатию кнопки. В черновике лендинга проекта сохраняет кнопку блока и адрес из url. Передайте текущую ревизию блока.
+     * Привязать ссылку к кнопке лендинга проекта
      */
     updateBlocksActionOpenUrlRaw(requestParameters: UpdateBlocksActionOpenUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>>;
     /**
-     * . url. .
-     *
+     * Задаёт переход на внешний сайт по нажатию кнопки. В черновике лендинга проекта сохраняет кнопку блока и адрес из url. Передайте текущую ревизию блока.
+     * Привязать ссылку к кнопке лендинга проекта
      */
     updateBlocksActionOpenUrl(requestParameters: UpdateBlocksActionOpenUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto>;
     /**
-     * standalone-.
-     *
+     * Атомарно сохраняет визуальную кнопку и действие подписки standalone-блока.
+     * Задать действие подписки в сегмент
      */
     updateBlocksActionSubscribeSegmentRaw(requestParameters: UpdateBlocksActionSubscribeSegmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>>;
     /**
-     * standalone-.
-     *
+     * Атомарно сохраняет визуальную кнопку и действие подписки standalone-блока.
+     * Задать действие подписки в сегмент
      */
     updateBlocksActionSubscribeSegment(requestParameters: UpdateBlocksActionSubscribeSegmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto>;
     /**
-     * payload . , . expected_revision. 409 . .
-     *
+     * Заменяет весь payload блока в черновике без публикации. Сначала прочитайте блок и сохраните поля, которые хотите оставить. Передайте текущую expected_revision. При 409 перечитайте блок. Действие блока сохраняется.
+     * Изменить блок плагина на лендинге проекта
      */
     updateBlocksAppRaw(requestParameters: UpdateBlocksAppRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>>;
     /**
-     * payload . , . expected_revision. 409 . .
-     *
+     * Заменяет весь payload блока в черновике без публикации. Сначала прочитайте блок и сохраните поля, которые хотите оставить. Передайте текущую expected_revision. При 409 перечитайте блок. Действие блока сохраняется.
+     * Изменить блок плагина на лендинге проекта
      */
     updateBlocksApp(requestParameters: UpdateBlocksAppRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto>;
     /**
-     * payload . , . expected_revision. 409 . .
-     * -
+     * Заменяет весь payload блока в черновике без публикации. Сначала прочитайте блок и сохраните поля, которые хотите оставить. Передайте текущую expected_revision. При 409 перечитайте блок. Действие блока сохраняется.
+     * Изменить блок онлайн-записи на лендинге проекта
      */
     updateBlocksBookingRaw(requestParameters: UpdateBlocksBookingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>>;
     /**
-     * payload . , . expected_revision. 409 . .
-     * -
+     * Заменяет весь payload блока в черновике без публикации. Сначала прочитайте блок и сохраните поля, которые хотите оставить. Передайте текущую expected_revision. При 409 перечитайте блок. Действие блока сохраняется.
+     * Изменить блок онлайн-записи на лендинге проекта
      */
     updateBlocksBooking(requestParameters: UpdateBlocksBookingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto>;
     /**
-     * . payload expected_revision. . 409 .
-     *
+     * Заменяет содержимое отдельного блока с кнопкой в черновике. Передайте весь payload с текстом и цветами кнопки и текущую expected_revision. Действие кнопки сохраняется. При 409 перечитайте блок.
+     * Изменить текст и вид кнопки на лендинге проекта
      */
     updateBlocksButtonRaw(requestParameters: UpdateBlocksButtonRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>>;
     /**
-     * . payload expected_revision. . 409 .
-     *
+     * Заменяет содержимое отдельного блока с кнопкой в черновике. Передайте весь payload с текстом и цветами кнопки и текущую expected_revision. Действие кнопки сохраняется. При 409 перечитайте блок.
+     * Изменить текст и вид кнопки на лендинге проекта
      */
     updateBlocksButton(requestParameters: UpdateBlocksButtonRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto>;
     /**
-     * payload . , . expected_revision. 409 . .
-     *
+     * Заменяет весь payload блока в черновике без публикации. Сначала прочитайте блок и сохраните поля, которые хотите оставить. Передайте текущую expected_revision. При 409 перечитайте блок. Действие блока сохраняется.
+     * Изменить обложку на лендинге проекта
      */
     updateBlocksCoverRaw(requestParameters: UpdateBlocksCoverRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>>;
     /**
-     * payload . , . expected_revision. 409 . .
-     *
+     * Заменяет весь payload блока в черновике без публикации. Сначала прочитайте блок и сохраните поля, которые хотите оставить. Передайте текущую expected_revision. При 409 перечитайте блок. Действие блока сохраняется.
+     * Изменить обложку на лендинге проекта
      */
     updateBlocksCover(requestParameters: UpdateBlocksCoverRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto>;
     /**
-     * payload . , . expected_revision. 409 . .
-     *
+     * Заменяет весь payload блока в черновике без публикации. Сначала прочитайте блок и сохраните поля, которые хотите оставить. Передайте текущую expected_revision. При 409 перечитайте блок. Действие блока сохраняется.
+     * Изменить блок преимуществ на лендинге проекта
      */
     updateBlocksFeaturesRaw(requestParameters: UpdateBlocksFeaturesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>>;
     /**
-     * payload . , . expected_revision. 409 . .
-     *
+     * Заменяет весь payload блока в черновике без публикации. Сначала прочитайте блок и сохраните поля, которые хотите оставить. Передайте текущую expected_revision. При 409 перечитайте блок. Действие блока сохраняется.
+     * Изменить блок преимуществ на лендинге проекта
      */
     updateBlocksFeatures(requestParameters: UpdateBlocksFeaturesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto>;
     /**
-     * payload . , . expected_revision. 409 . .
-     *
+     * Заменяет весь payload блока в черновике без публикации. Сначала прочитайте блок и сохраните поля, которые хотите оставить. Передайте текущую expected_revision. При 409 перечитайте блок. Действие блока сохраняется.
+     * Изменить форму сбора контактов на лендинге проекта
      */
     updateBlocksFormRaw(requestParameters: UpdateBlocksFormRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>>;
     /**
-     * payload . , . expected_revision. 409 . .
-     *
+     * Заменяет весь payload блока в черновике без публикации. Сначала прочитайте блок и сохраните поля, которые хотите оставить. Передайте текущую expected_revision. При 409 перечитайте блок. Действие блока сохраняется.
+     * Изменить форму сбора контактов на лендинге проекта
      */
     updateBlocksForm(requestParameters: UpdateBlocksFormRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto>;
     /**
-     * HTML- . PATCH blocks/:blockId/html. payload , CSS JavaScript . , payload.js. expected_revision. 409 . . style on*- HTML. HTML.
-     * HTML-
+     * Полностью заменяет содержимое HTML-блока в черновике без публикации. Для небольшой правки используйте PATCH blocks/:blockId/html. Прочитайте блок и передайте весь payload с разметкой, CSS и JavaScript в отдельных полях. Чтобы сохранить скрипт, включите его в payload.js. Укажите текущую expected_revision. При 409 перечитайте блок. Действие блока сохраняется. При отображении удаляются style и on*-атрибуты HTML. Перед работой прочитайте руководство «Создание и изменение лендингов» и статью о блоке HTML.
+     * Обновить HTML-блок лендинга проекта целиком
      */
     updateBlocksHtmlRaw(requestParameters: UpdateBlocksHtmlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>>;
     /**
-     * HTML- . PATCH blocks/:blockId/html. payload , CSS JavaScript . , payload.js. expected_revision. 409 . . style on*- HTML. HTML.
-     * HTML-
+     * Полностью заменяет содержимое HTML-блока в черновике без публикации. Для небольшой правки используйте PATCH blocks/:blockId/html. Прочитайте блок и передайте весь payload с разметкой, CSS и JavaScript в отдельных полях. Чтобы сохранить скрипт, включите его в payload.js. Укажите текущую expected_revision. При 409 перечитайте блок. Действие блока сохраняется. При отображении удаляются style и on*-атрибуты HTML. Перед работой прочитайте руководство «Создание и изменение лендингов» и статью о блоке HTML.
+     * Обновить HTML-блок лендинга проекта целиком
      */
     updateBlocksHtml(requestParameters: UpdateBlocksHtmlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto>;
     /**
-     * . expected_revision . . , , API 409 . . , . block_id revision. MCP read_tool_result path.
-     * HTML, CSS JavaScript
+     * Заменяет указанные фрагменты кода в черновике без публикации. Передайте текущую expected_revision и точные фрагменты из блока. Все замены выполняются по порядку и сохраняются вместе. Если версия устарела, фрагмент отсутствует или встречается несколько раз, API вернёт 409 без сохранения. Перечитайте блок и уточните фрагмент. Остальной код, видимость и действие сохраняются. В ответе только block_id и новая revision. Для чтения поля большого сохранённого результата MCP используйте read_tool_result с path.
+     * Заменить фрагмент HTML, CSS или JavaScript на лендинге проекта
      */
     updateBlocksHtml2Raw(requestParameters: UpdateBlocksHtml2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingHtmlPatchResponseDto>>;
     /**
-     * . expected_revision . . , , API 409 . . , . block_id revision. MCP read_tool_result path.
-     * HTML, CSS JavaScript
+     * Заменяет указанные фрагменты кода в черновике без публикации. Передайте текущую expected_revision и точные фрагменты из блока. Все замены выполняются по порядку и сохраняются вместе. Если версия устарела, фрагмент отсутствует или встречается несколько раз, API вернёт 409 без сохранения. Перечитайте блок и уточните фрагмент. Остальной код, видимость и действие сохраняются. В ответе только block_id и новая revision. Для чтения поля большого сохранённого результата MCP используйте read_tool_result с path.
+     * Заменить фрагмент HTML, CSS или JavaScript на лендинге проекта
      */
     updateBlocksHtml2(requestParameters: UpdateBlocksHtml2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingHtmlPatchResponseDto>;
     /**
-     * , payload expected_revision. , . . 409 . .
-     *
+     * Чтобы изменить картинку в существующем блоке, передайте весь payload и текущую expected_revision. Сохраните заголовок и адреса изображений, которые хотите оставить. Действие блока сохраняется. При 409 перечитайте блок. Изменения остаются в черновике.
+     * Заменить изображение в блоке лендинга проекта
      */
     updateBlocksImageRaw(requestParameters: UpdateBlocksImageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>>;
     /**
-     * , payload expected_revision. , . . 409 . .
-     *
+     * Чтобы изменить картинку в существующем блоке, передайте весь payload и текущую expected_revision. Сохраните заголовок и адреса изображений, которые хотите оставить. Действие блока сохраняется. При 409 перечитайте блок. Изменения остаются в черновике.
+     * Заменить изображение в блоке лендинга проекта
      */
     updateBlocksImage(requestParameters: UpdateBlocksImageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto>;
     /**
-     * cover, button timer.
-     *
+     * Одной операцией сохраняет содержимое и действие блока cover, button или timer.
+     * Изменить блок и его действие на лендинге проекта
      */
     updateBlocksInteractiveRaw(requestParameters: UpdateBlocksInteractiveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>>;
     /**
-     * cover, button timer.
-     *
+     * Одной операцией сохраняет содержимое и действие блока cover, button или timer.
+     * Изменить блок и его действие на лендинге проекта
      */
     updateBlocksInteractive(requestParameters: UpdateBlocksInteractiveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto>;
     /**
-     * is_visible ( other). expected_revision {} payload.
-     *
+     * Меняет is_visible у разделителя (тип other). Передайте текущую expected_revision и пустой объект {} в payload.
+     * Изменить видимость разделителя лендинга проекта
      */
     updateBlocksOtherRaw(requestParameters: UpdateBlocksOtherRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>>;
     /**
-     * is_visible ( other). expected_revision {} payload.
-     *
+     * Меняет is_visible у разделителя (тип other). Передайте текущую expected_revision и пустой объект {} в payload.
+     * Изменить видимость разделителя лендинга проекта
      */
     updateBlocksOther(requestParameters: UpdateBlocksOtherRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto>;
     /**
-     * payload . , . expected_revision. 409 . .
-     *
+     * Заменяет весь payload блока в черновике без публикации. Сначала прочитайте блок и сохраните поля, которые хотите оставить. Передайте текущую expected_revision. При 409 перечитайте блок. Действие блока сохраняется.
+     * Изменить блок товаров на лендинге проекта
      */
     updateBlocksProductsRaw(requestParameters: UpdateBlocksProductsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>>;
     /**
-     * payload . , . expected_revision. 409 . .
-     *
+     * Заменяет весь payload блока в черновике без публикации. Сначала прочитайте блок и сохраните поля, которые хотите оставить. Передайте текущую expected_revision. При 409 перечитайте блок. Действие блока сохраняется.
+     * Изменить блок товаров на лендинге проекта
      */
     updateBlocksProducts(requestParameters: UpdateBlocksProductsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto>;
     /**
-     * payload . , . expected_revision. 409 . .
-     *
+     * Заменяет весь payload блока в черновике без публикации. Сначала прочитайте блок и сохраните поля, которые хотите оставить. Передайте текущую expected_revision. При 409 перечитайте блок. Действие блока сохраняется.
+     * Изменить блок отзывов на лендинге проекта
      */
     updateBlocksReviewsRaw(requestParameters: UpdateBlocksReviewsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>>;
     /**
-     * payload . , . expected_revision. 409 . .
-     *
+     * Заменяет весь payload блока в черновике без публикации. Сначала прочитайте блок и сохраните поля, которые хотите оставить. Передайте текущую expected_revision. При 409 перечитайте блок. Действие блока сохраняется.
+     * Изменить блок отзывов на лендинге проекта
      */
     updateBlocksReviews(requestParameters: UpdateBlocksReviewsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto>;
     /**
-     * payload . , . expected_revision. 409 . .
-     *
+     * Заменяет весь payload блока в черновике без публикации. Сначала прочитайте блок и сохраните поля, которые хотите оставить. Передайте текущую expected_revision. При 409 перечитайте блок. Действие блока сохраняется.
+     * Изменить содержимое текстового блока лендинга проекта
      */
     updateBlocksTextRaw(requestParameters: UpdateBlocksTextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>>;
     /**
-     * payload . , . expected_revision. 409 . .
-     *
+     * Заменяет весь payload блока в черновике без публикации. Сначала прочитайте блок и сохраните поля, которые хотите оставить. Передайте текущую expected_revision. При 409 перечитайте блок. Действие блока сохраняется.
+     * Изменить содержимое текстового блока лендинга проекта
      */
     updateBlocksText(requestParameters: UpdateBlocksTextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto>;
     /**
-     * payload . , . expected_revision. 409 . .
-     *
+     * Заменяет весь payload блока в черновике без публикации. Сначала прочитайте блок и сохраните поля, которые хотите оставить. Передайте текущую expected_revision. При 409 перечитайте блок. Действие блока сохраняется.
+     * Изменить таймер на лендинге проекта
      */
     updateBlocksTimerRaw(requestParameters: UpdateBlocksTimerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>>;
     /**
-     * payload . , . expected_revision. 409 . .
-     *
+     * Заменяет весь payload блока в черновике без публикации. Сначала прочитайте блок и сохраните поля, которые хотите оставить. Передайте текущую expected_revision. При 409 перечитайте блок. Действие блока сохраняется.
+     * Изменить таймер на лендинге проекта
      */
     updateBlocksTimer(requestParameters: UpdateBlocksTimerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto>;
     /**
-     * payload . , . expected_revision. 409 . .
-     *
+     * Заменяет весь payload блока в черновике без публикации. Сначала прочитайте блок и сохраните поля, которые хотите оставить. Передайте текущую expected_revision. При 409 перечитайте блок. Действие блока сохраняется.
+     * Изменить видео на лендинге проекта
      */
     updateBlocksVideoRaw(requestParameters: UpdateBlocksVideoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>>;
     /**
-     * payload . , . expected_revision. 409 . .
-     *
+     * Заменяет весь payload блока в черновике без публикации. Сначала прочитайте блок и сохраните поля, которые хотите оставить. Передайте текущую expected_revision. При 409 перечитайте блок. Действие блока сохраняется.
+     * Изменить видео на лендинге проекта
      */
     updateBlocksVideo(requestParameters: UpdateBlocksVideoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto>;
     /**
-     * payload . , . expected_revision. 409 . .
-     *
+     * Заменяет весь payload блока в черновике без публикации. Сначала прочитайте блок и сохраните поля, которые хотите оставить. Передайте текущую expected_revision. При 409 перечитайте блок. Действие блока сохраняется.
+     * Изменить виджет на лендинге проекта
      */
     updateBlocksWidgetRaw(requestParameters: UpdateBlocksWidgetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>>;
     /**
-     * payload . , . expected_revision. 409 . .
-     *
+     * Заменяет весь payload блока в черновике без публикации. Сначала прочитайте блок и сохраните поля, которые хотите оставить. Передайте текущую expected_revision. При 409 перечитайте блок. Действие блока сохраняется.
+     * Изменить виджет на лендинге проекта
      */
     updateBlocksWidget(requestParameters: UpdateBlocksWidgetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto>;
 }

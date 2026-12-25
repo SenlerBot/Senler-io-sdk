@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,85 +14,85 @@
 
 import { mapValues } from '../runtime';
 /**
- * AppWebhookDeliveryAttemptResponseDto.
+ * Поле AppWebhookDeliveryAttemptResponseDto.
  * @export
  * @interface AppWebhookDeliveryAttemptResponseDto
  */
 export interface AppWebhookDeliveryAttemptResponseDto {
     /**
-     * id.
+     * Поле id.
      * @type {string}
      * @memberof AppWebhookDeliveryAttemptResponseDto
      */
     id: string;
     /**
-     * task id.
+     * Поле task id.
      * @type {string}
      * @memberof AppWebhookDeliveryAttemptResponseDto
      */
     taskId: string;
     /**
-     * event id.
+     * Поле event id.
      * @type {string}
      * @memberof AppWebhookDeliveryAttemptResponseDto
      */
     eventId: string;
     /**
-     * app id.
+     * Поле app id.
      * @type {string}
      * @memberof AppWebhookDeliveryAttemptResponseDto
      */
     appId: string;
     /**
-     * ID
+     * ID исходящего уведомления
      * @type {string}
      * @memberof AppWebhookDeliveryAttemptResponseDto
      */
     webhookId: string;
     /**
-     * : instant, wait_result, background.
+     * Допустимые значения: instant, wait_result, background.
      * @type {string}
      * @memberof AppWebhookDeliveryAttemptResponseDto
      */
     executionMode: AppWebhookDeliveryAttemptResponseDtoExecutionModeEnum;
     /**
-     * : sent, failed, manual_retry.
+     * Допустимые значения: sent, failed, manual_retry.
      * @type {string}
      * @memberof AppWebhookDeliveryAttemptResponseDto
      */
     status: AppWebhookDeliveryAttemptResponseDtoStatusEnum;
     /**
-     * status code.
+     * Поле status code.
      * @type {number}
      * @memberof AppWebhookDeliveryAttemptResponseDto
      */
     statusCode: number | null;
     /**
-     * retryable.
+     * Поле retryable.
      * @type {boolean}
      * @memberof AppWebhookDeliveryAttemptResponseDto
      */
     retryable: boolean;
     /**
-     * error message.
+     * Поле error message.
      * @type {string}
      * @memberof AppWebhookDeliveryAttemptResponseDto
      */
     errorMessage: string | null;
     /**
-     * response body.
+     * Поле response body.
      * @type {string}
      * @memberof AppWebhookDeliveryAttemptResponseDto
      */
     responseBody: string | null;
     /**
-     * duration ms.
+     * Поле duration ms.
      * @type {number}
      * @memberof AppWebhookDeliveryAttemptResponseDto
      */
     durationMs: number;
     /**
-     * created at.
+     * Поле created at.
      * @type {Date}
      * @memberof AppWebhookDeliveryAttemptResponseDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,19 +11,19 @@
  */
 import type { AgentAutomationEventMode } from './AgentAutomationEventMode';
 /**
- * AgentAutomationEventPolicyDto.
+ * Поле AgentAutomationEventPolicyDto.
  * @export
  * @interface AgentAutomationEventPolicyDto
  */
 export interface AgentAutomationEventPolicyDto {
     /**
-     * , : , . , ; .
+     * Не запускать агента, пока диалог обрабатывается автоматизацией: выключено, все или выбранные. Учитываются принятые события, активные процессы и очередь; пассивное ожидание кнопки или ответа не блокирует другие сообщения.
      * @type {AgentAutomationEventMode}
      * @memberof AgentAutomationEventPolicyDto
      */
     mode: AgentAutomationEventMode;
     /**
-     * ID ; selected
+     * ID выбранных автоматизаций; непустой список в режиме selected
      * @type {Set<string>}
      * @memberof AgentAutomationEventPolicyDto
      */

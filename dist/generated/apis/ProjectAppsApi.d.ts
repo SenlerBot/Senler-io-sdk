@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -90,163 +90,163 @@ export interface UpdateInstalledVersionRequest {
  */
 export declare class ProjectAppsApi extends runtime.BaseAPI {
     /**
-     * OpenAPI .
-     * MCP-
+     * Вызывает только явно опубликованный в OpenAPI метод установленного приложения.
+     * Выполнить MCP-действие установленного приложения
      */
     actionsExecuteRaw(requestParameters: ActionsExecuteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppActionExecutionResponseDto>>;
     /**
-     * OpenAPI .
-     * MCP-
+     * Вызывает только явно опубликованный в OpenAPI метод установленного приложения.
+     * Выполнить MCP-действие установленного приложения
      */
     actionsExecute(requestParameters: ActionsExecuteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppActionExecutionResponseDto>;
     /**
-     * .
-     *
+     * Устанавливает приложение из каталога в проект.
+     * Установить приложение в проект
      */
     catalogInstallRaw(requestParameters: CatalogInstallRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CatalogInstallationResponseDto>>;
     /**
-     * .
-     *
+     * Устанавливает приложение из каталога в проект.
+     * Установить приложение в проект
      */
     catalogInstall(requestParameters: CatalogInstallRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CatalogInstallationResponseDto>;
     /**
-     * .
-     *
+     * Отзывает установку приложения и все связанные токены.
+     * Удалить приложение из проекта
      */
     deleteInstalledRaw(requestParameters: DeleteInstalledRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
     /**
-     * .
-     *
+     * Отзывает установку приложения и все связанные токены.
+     * Удалить приложение из проекта
      */
     deleteInstalled(requestParameters: DeleteInstalledRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
     /**
-     * OpenAPI .
-     * MCP-
+     * Читает разрешённые действия из OpenAPI серверной части установленных приложений проекта.
+     * Получить MCP-действия установленных приложений
      */
     getActionsMethodsRaw(requestParameters: GetActionsMethodsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AppActionMethodResponseDto>>>;
     /**
-     * OpenAPI .
-     * MCP-
+     * Читает разрешённые действия из OpenAPI серверной части установленных приложений проекта.
+     * Получить MCP-действия установленных приложений
      */
     getActionsMethods(requestParameters: GetActionsMethodsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AppActionMethodResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает данные приложения каталога с учётом выбранного проекта.
+     * Получить приложение каталога для проекта
      */
     getCatalog2Raw(requestParameters: GetCatalog2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectAppCatalogItemResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает данные приложения каталога с учётом выбранного проекта.
+     * Получить приложение каталога для проекта
      */
     getCatalog2(requestParameters: GetCatalog2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectAppCatalogItemResponseDto>;
     /**
-     * , .
-     *
+     * Возвращает приложения, установленные в проекте.
+     * Получить установленные приложения проекта
      */
     getInstalledRaw(requestParameters: GetInstalledRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<CatalogInstallationResponseDto>>>;
     /**
-     * , .
-     *
+     * Возвращает приложения, установленные в проекте.
+     * Получить установленные приложения проекта
      */
     getInstalled(requestParameters: GetInstalledRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<CatalogInstallationResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает данные установленного приложения в проекте.
+     * Получить установленное приложение
      */
     getInstalled2Raw(requestParameters: GetInstalled2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CatalogInstallationResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает данные установленного приложения в проекте.
+     * Получить установленное приложение
      */
     getInstalled2(requestParameters: GetInstalled2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CatalogInstallationResponseDto>;
     /**
-     * URL URL , .
-     *
+     * Возвращает основной URL или URL разработки, если текущий пользователь входит в команду приложения.
+     * Получить встроенную страницу установленного приложения
      */
     getInstalledEmbeddedPageRaw(requestParameters: GetInstalledEmbeddedPageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppEmbeddedPageSettingsResponseDto>>;
     /**
-     * URL URL , .
-     *
+     * Возвращает основной URL или URL разработки, если текущий пользователь входит в команду приложения.
+     * Получить встроенную страницу установленного приложения
      */
     getInstalledEmbeddedPage(requestParameters: GetInstalledEmbeddedPageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppEmbeddedPageSettingsResponseDto>;
     /**
-     * .
-     *
+     * Возвращает шаги настройки установленного приложения и текущий прогресс.
+     * Получить шаги настройки установки
      */
     getInstalledSetupRaw(requestParameters: GetInstalledSetupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<InstallationSetupResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает шаги настройки установленного приложения и текущий прогресс.
+     * Получить шаги настройки установки
      */
     getInstalledSetup(requestParameters: GetInstalledSetupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<InstallationSetupResponseDto>;
     /**
-     * .
-     *
+     * Возвращает текущую и последнюю опубликованную версии готового решения и описание изменений.
+     * Получить информацию об обновлении установленного приложения
      */
     getInstalledVersionRaw(requestParameters: GetInstalledVersionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppInstallationVersionInfoResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает текущую и последнюю опубликованную версии готового решения и описание изменений.
+     * Получить информацию об обновлении установленного приложения
      */
     getInstalledVersion(requestParameters: GetInstalledVersionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppInstallationVersionInfoResponseDto>;
     /**
-     * . landing.frame_url, button_supported=true. installation_id method_name configuration configuration_schema.
-     *
+     * Возвращает компоненты подключённых плагинов. Для блока выберите запись с landing.frame_url, для кнопки выберите запись с button_supported=true. Передайте installation_id и method_name из одной записи и заполните configuration по её configuration_schema.
+     * Получить блоки и действия плагинов для лендинга
      */
     getLandingActionsRaw(requestParameters: GetLandingActionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingAppCatalogDto>>;
     /**
-     * . landing.frame_url, button_supported=true. installation_id method_name configuration configuration_schema.
-     *
+     * Возвращает компоненты подключённых плагинов. Для блока выберите запись с landing.frame_url, для кнопки выберите запись с button_supported=true. Передайте installation_id и method_name из одной записи и заполните configuration по её configuration_schema.
+     * Получить блоки и действия плагинов для лендинга
      */
     getLandingActions(requestParameters: GetLandingActionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingAppCatalogDto>;
     /**
-     * .
-     *
+     * Помечает необязательный шаг настройки как пропущенный.
+     * Пропустить необязательный шаг настройки
      */
     installedSetupStepsSkipRaw(requestParameters: InstalledSetupStepsSkipRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<InstallationSetupResponseDto>>;
     /**
-     * .
-     *
+     * Помечает необязательный шаг настройки как пропущенный.
+     * Пропустить необязательный шаг настройки
      */
     installedSetupStepsSkip(requestParameters: InstalledSetupStepsSkipRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<InstallationSetupResponseDto>;
     /**
-     * needs_attention.
-     *
+     * Повторяет обновление до уже сохранённой целевой версии после перехода операции в needs_attention.
+     * Повторить незавершённое обновление приложения
      */
     installedVersionRetryRaw(requestParameters: InstalledVersionRetryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CatalogInstallationResponseDto>>;
     /**
-     * needs_attention.
-     *
+     * Повторяет обновление до уже сохранённой целевой версии после перехода операции в needs_attention.
+     * Повторить незавершённое обновление приложения
      */
     installedVersionRetry(requestParameters: InstalledVersionRetryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CatalogInstallationResponseDto>;
     /**
-     * , .
-     *
+     * Возвращает приложения из каталога, доступные для установки в проект.
+     * Получить приложения каталога для проекта
      */
     projectAppsGetCatalogRaw(requestParameters: ProjectAppsGetCatalogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<ProjectAppCatalogItemResponseDto>>>;
     /**
-     * , .
-     *
+     * Возвращает приложения из каталога, доступные для установки в проект.
+     * Получить приложения каталога для проекта
      */
     projectAppsGetCatalog(requestParameters: ProjectAppsGetCatalogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<ProjectAppCatalogItemResponseDto>>;
     /**
-     * .
-     *
+     * Разрешает или запрещает разработчику готового решения видеть только связанные с ним диалоги.
+     * Изменить доступ разработчика готового решения к связанным диалогам
      */
     updateInstalledDeveloperDialogAccessRaw(requestParameters: UpdateInstalledDeveloperDialogAccessRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CatalogInstallationResponseDto>>;
     /**
-     * .
-     *
+     * Разрешает или запрещает разработчику готового решения видеть только связанные с ним диалоги.
+     * Изменить доступ разработчика готового решения к связанным диалогам
      */
     updateInstalledDeveloperDialogAccess(requestParameters: UpdateInstalledDeveloperDialogAccessRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CatalogInstallationResponseDto>;
     /**
-     * .
-     *
+     * Обновляет готовое решение до указанной последней опубликованной версии.
+     * Обновить установленное приложение
      */
     updateInstalledVersionRaw(requestParameters: UpdateInstalledVersionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CatalogInstallationResponseDto>>;
     /**
-     * .
-     *
+     * Обновляет готовое решение до указанной последней опубликованной версии.
+     * Обновить установленное приложение
      */
     updateInstalledVersion(requestParameters: UpdateInstalledVersionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CatalogInstallationResponseDto>;
 }

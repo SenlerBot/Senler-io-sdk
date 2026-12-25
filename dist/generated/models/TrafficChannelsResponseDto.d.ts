@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,37 +11,37 @@
  */
 import type { TrafficChannelItemDto } from './TrafficChannelItemDto';
 /**
- * TrafficChannelsResponseDto.
+ * Поле TrafficChannelsResponseDto.
  * @export
  * @interface TrafficChannelsResponseDto
  */
 export interface TrafficChannelsResponseDto {
     /**
-     *
+     * Период
      * @type {string}
      * @memberof TrafficChannelsResponseDto
      */
     period: string;
     /**
-     *
+     * Дата начала
      * @type {string}
      * @memberof TrafficChannelsResponseDto
      */
     dateFrom: string;
     /**
-     *
+     * Дата окончания
      * @type {string}
      * @memberof TrafficChannelsResponseDto
      */
     dateTo: string;
     /**
-     *
+     * Количество записей
      * @type {number}
      * @memberof TrafficChannelsResponseDto
      */
     total: number;
     /**
-     *
+     * Каналы трафика
      * @type {Array<TrafficChannelItemDto>}
      * @memberof TrafficChannelsResponseDto
      */

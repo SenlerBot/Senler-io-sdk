@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -99,8 +100,8 @@ export interface UpdateContactsCreditLimitsRequest {
 export class ProjectsContactCreditLimitsApi extends runtime.BaseAPI {
 
     /**
-     * , .
-     *
+     * Обнуляет расход выбранных периодов, не изменяя приобретённый баланс.
+     * Сбросить текущие периодические лимиты контакта
      */
     async contactsCreditLimitsResetRaw(requestParameters: ContactsCreditLimitsResetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactCreditStateDto>> {
         if (requestParameters['projectId'] == null) {
@@ -134,24 +135,7 @@ export class ProjectsContactCreditLimitsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/projects/{projectId}/contacts/{contact_id}/credit-limits/reset`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))).replace(`{${"contact_id"}}`, encodeURIComponent(String(requestParameters['contactId']))),
             method: 'POST',
@@ -164,8 +148,8 @@ export class ProjectsContactCreditLimitsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Обнуляет расход выбранных периодов, не изменяя приобретённый баланс.
+     * Сбросить текущие периодические лимиты контакта
      */
     async contactsCreditLimitsReset(requestParameters: ContactsCreditLimitsResetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactCreditStateDto> {
         const response = await this.contactsCreditLimitsResetRaw(requestParameters, initOverrides);
@@ -173,8 +157,8 @@ export class ProjectsContactCreditLimitsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . type=purchase channel_id UUID . . can_manage_contacts. idempotency_key.
-     *
+     * Пополняет общий баланс контакта и возвращает обновлённое состояние. Для type=purchase передайте в channel_id UUID канала покупки. При нескольких каналах он обязателен. Для указанного канала требуется can_manage_contacts. При повторе платежа сохраните тот же канал и idempotency_key.
+     * Начислить купленные или ручные кредиты контакту
      */
     async contactsCreditsRaw(requestParameters: ContactsCreditsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactCreditStateDto>> {
         if (requestParameters['projectId'] == null) {
@@ -208,24 +192,7 @@ export class ProjectsContactCreditLimitsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/projects/{projectId}/contacts/{contact_id}/credits`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))).replace(`{${"contact_id"}}`, encodeURIComponent(String(requestParameters['contactId']))),
             method: 'POST',
@@ -238,8 +205,8 @@ export class ProjectsContactCreditLimitsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . type=purchase channel_id UUID . . can_manage_contacts. idempotency_key.
-     *
+     * Пополняет общий баланс контакта и возвращает обновлённое состояние. Для type=purchase передайте в channel_id UUID канала покупки. При нескольких каналах он обязателен. Для указанного канала требуется can_manage_contacts. При повторе платежа сохраните тот же канал и idempotency_key.
+     * Начислить купленные или ручные кредиты контакту
      */
     async contactsCredits(requestParameters: ContactsCreditsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactCreditStateDto> {
         const response = await this.contactsCreditsRaw(requestParameters, initOverrides);
@@ -247,8 +214,8 @@ export class ProjectsContactCreditLimitsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает проектные периоды, автоматизацию исчерпания и исключения каналов.
+     * Получить лимиты кредитов для контактов проекта
      */
     async getContactCreditLimitsRaw(requestParameters: GetContactCreditLimitsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectContactCreditLimitsDto>> {
         if (requestParameters['projectId'] == null) {
@@ -266,24 +233,7 @@ export class ProjectsContactCreditLimitsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/projects/{projectId}/contact-credit-limits`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'GET',
@@ -295,8 +245,8 @@ export class ProjectsContactCreditLimitsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает проектные периоды, автоматизацию исчерпания и исключения каналов.
+     * Получить лимиты кредитов для контактов проекта
      */
     async getContactCreditLimits(requestParameters: GetContactCreditLimitsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectContactCreditLimitsDto> {
         const response = await this.getContactCreditLimitsRaw(requestParameters, initOverrides);
@@ -304,8 +254,8 @@ export class ProjectsContactCreditLimitsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает страницу списаний, начислений и сбросов в обратном порядке.
+     * Получить историю операций по кредитам контакта
      */
     async getContactsCreditOperationsRaw(requestParameters: GetContactsCreditOperationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactCreditOperationsDto>> {
         if (requestParameters['projectId'] == null) {
@@ -342,24 +292,7 @@ export class ProjectsContactCreditLimitsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/projects/{projectId}/contacts/{contact_id}/credit-operations`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))).replace(`{${"contact_id"}}`, encodeURIComponent(String(requestParameters['contactId']))),
             method: 'GET',
@@ -371,8 +304,8 @@ export class ProjectsContactCreditLimitsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает страницу списаний, начислений и сбросов в обратном порядке.
+     * Получить историю операций по кредитам контакта
      */
     async getContactsCreditOperations(requestParameters: GetContactsCreditOperationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactCreditOperationsDto> {
         const response = await this.getContactsCreditOperationsRaw(requestParameters, initOverrides);
@@ -380,8 +313,8 @@ export class ProjectsContactCreditLimitsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . . , . .
-     * ,
+     * Возвращает общий для всех каналов контакта остаток кредитов и источник лимита. Личные настройки имеют приоритет. Если при создании счёта исключения каналов различаются, применяются правила проекта. Добавление ещё одного канала к действующему счёту само по себе источник лимита не меняет.
+     * Получить баланс, периоды и остаток кредитов контакта
      */
     async getContactsCreditStateRaw(requestParameters: GetContactsCreditStateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactCreditDetailDto>> {
         if (requestParameters['projectId'] == null) {
@@ -406,24 +339,7 @@ export class ProjectsContactCreditLimitsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/projects/{projectId}/contacts/{contact_id}/credit-state`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))).replace(`{${"contact_id"}}`, encodeURIComponent(String(requestParameters['contactId']))),
             method: 'GET',
@@ -435,8 +351,8 @@ export class ProjectsContactCreditLimitsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . . , . .
-     * ,
+     * Возвращает общий для всех каналов контакта остаток кредитов и источник лимита. Личные настройки имеют приоритет. Если при создании счёта исключения каналов различаются, применяются правила проекта. Добавление ещё одного канала к действующему счёту само по себе источник лимита не меняет.
+     * Получить баланс, периоды и остаток кредитов контакта
      */
     async getContactsCreditState(requestParameters: GetContactsCreditStateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactCreditDetailDto> {
         const response = await this.getContactsCreditStateRaw(requestParameters, initOverrides);
@@ -444,8 +360,8 @@ export class ProjectsContactCreditLimitsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Заменяет общие периоды, канальные исключения и автоматизацию исчерпания.
+     * Настроить лимиты и канальные исключения проекта
      */
     async updateContactCreditLimitsRaw(requestParameters: UpdateContactCreditLimitsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectContactCreditLimitsDto>> {
         if (requestParameters['projectId'] == null) {
@@ -472,24 +388,7 @@ export class ProjectsContactCreditLimitsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_projects"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_projects"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_projects"]],["oauth2-user",["can_manage_projects"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/projects/{projectId}/contact-credit-limits`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'PUT',
@@ -502,8 +401,8 @@ export class ProjectsContactCreditLimitsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Заменяет общие периоды, канальные исключения и автоматизацию исчерпания.
+     * Настроить лимиты и канальные исключения проекта
      */
     async updateContactCreditLimits(requestParameters: UpdateContactCreditLimitsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectContactCreditLimitsDto> {
         const response = await this.updateContactCreditLimitsRaw(requestParameters, initOverrides);
@@ -511,8 +410,8 @@ export class ProjectsContactCreditLimitsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Применяет выбранный режим к одному контакту и возвращает действующие периоды и остаток.
+     * Настроить индивидуальные лимиты кредитов контакта
      */
     async updateContactsCreditLimitsRaw(requestParameters: UpdateContactsCreditLimitsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactCreditDetailDto>> {
         if (requestParameters['projectId'] == null) {
@@ -546,24 +445,7 @@ export class ProjectsContactCreditLimitsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/projects/{projectId}/contacts/{contact_id}/credit-limits`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))).replace(`{${"contact_id"}}`, encodeURIComponent(String(requestParameters['contactId']))),
             method: 'PUT',
@@ -576,8 +458,8 @@ export class ProjectsContactCreditLimitsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Применяет выбранный режим к одному контакту и возвращает действующие периоды и остаток.
+     * Настроить индивидуальные лимиты кредитов контакта
      */
     async updateContactsCreditLimits(requestParameters: UpdateContactsCreditLimitsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactCreditDetailDto> {
         const response = await this.updateContactsCreditLimitsRaw(requestParameters, initOverrides);

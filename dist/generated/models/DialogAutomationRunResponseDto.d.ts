@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,127 +11,127 @@
  */
 import type { AutomationRunAttentionDto } from './AutomationRunAttentionDto';
 /**
- * DialogAutomationRunResponseDto.
+ * Поле DialogAutomationRunResponseDto.
  * @export
  * @interface DialogAutomationRunResponseDto
  */
 export interface DialogAutomationRunResponseDto {
     /**
-     * requires_attention.
+     * Сводка незакрытых ошибок в выборке requires_attention.
      * @type {AutomationRunAttentionDto}
      * @memberof DialogAutomationRunResponseDto
      */
     attention?: AutomationRunAttentionDto;
     /**
-     * Mongo ID .
+     * Mongo ID процесса выполнения автоматизации.
      * @type {string}
      * @memberof DialogAutomationRunResponseDto
      */
     id: string;
     /**
-     * ID .
+     * ID исходного события запуска.
      * @type {string}
      * @memberof DialogAutomationRunResponseDto
      */
     sourceEventId: string;
     /**
-     * Immutable version .
+     * Immutable version при запуске.
      * @type {string}
      * @memberof DialogAutomationRunResponseDto
      */
     initialVersionId: string;
     /**
-     * , .
+     * Версия, на которую процесс уже лениво мигрировал.
      * @type {string}
      * @memberof DialogAutomationRunResponseDto
      */
     currentVersionId: string;
     /**
-     * migration epoch.
+     * Текущая migration epoch.
      * @type {number}
      * @memberof DialogAutomationRunResponseDto
      */
     migrationEpoch: number;
     /**
-     * .
+     * Состояние процесса.
      * @type {string}
      * @memberof DialogAutomationRunResponseDto
      */
     status: DialogAutomationRunResponseDtoStatusEnum;
     /**
-     * .
+     * Поставлен ли процесс на отдельную ручную паузу.
      * @type {boolean}
      * @memberof DialogAutomationRunResponseDto
      */
     manualPaused: boolean;
     /**
-     * , .
+     * Действует ли пауза процесса, автоматизации или проекта.
      * @type {boolean}
      * @memberof DialogAutomationRunResponseDto
      */
     paused: boolean;
     /**
-     * .
+     * Идентификатор контакта.
      * @type {string}
      * @memberof DialogAutomationRunResponseDto
      */
     contactId: string | null;
     /**
-     * dialog id.
+     * Поле dialog id.
      * @type {string}
      * @memberof DialogAutomationRunResponseDto
      */
     dialogId: string | null;
     /**
-     * channel id.
+     * Поле channel id.
      * @type {string}
      * @memberof DialogAutomationRunResponseDto
      */
     channelId: string | null;
     /**
-     * .
+     * Тестовый ли это процесс.
      * @type {boolean}
      * @memberof DialogAutomationRunResponseDto
      */
     isTest: boolean;
     /**
-     * created at.
+     * Поле created at.
      * @type {Date}
      * @memberof DialogAutomationRunResponseDto
      */
     createdAt: Date;
     /**
-     * updated at.
+     * Поле updated at.
      * @type {Date}
      * @memberof DialogAutomationRunResponseDto
      */
     updatedAt: Date;
     /**
-     * completed at.
+     * Поле completed at.
      * @type {Date}
      * @memberof DialogAutomationRunResponseDto
      */
     completedAt: Date | null;
     /**
-     * cancelled at.
+     * Поле cancelled at.
      * @type {Date}
      * @memberof DialogAutomationRunResponseDto
      */
     cancelledAt: Date | null;
     /**
-     * ID , .
+     * ID автоматизации, запустившей процесс.
      * @type {string}
      * @memberof DialogAutomationRunResponseDto
      */
     automationId: string;
     /**
-     * . .
+     * Название автоматизации. Может отсутствовать после удаления автоматизации.
      * @type {string}
      * @memberof DialogAutomationRunResponseDto
      */
     automationName: string | null;
     /**
-     * URL . .
+     * URL аватара автоматизации. Может отсутствовать после удаления автоматизации.
      * @type {string}
      * @memberof DialogAutomationRunResponseDto
      */

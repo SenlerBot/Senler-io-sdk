@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,37 +29,37 @@ import {
 } from './SearchContactsByVariableDtoUpperValue';
 
 /**
- * SearchContactsByVariableDto.
+ * Поле SearchContactsByVariableDto.
  * @export
  * @interface SearchContactsByVariableDto
  */
 export interface SearchContactsByVariableDto {
     /**
-     * UUID
+     * UUID проекта
      * @type {string}
      * @memberof SearchContactsByVariableDto
      */
     projectId: string;
     /**
-     * UUID . .
+     * UUID каналов. Без значения используются все доступные каналы.
      * @type {Array<string>}
      * @memberof SearchContactsByVariableDto
      */
     channelIds?: Array<string>;
     /**
-     * ID , 24 . channel_id, .
+     * ID контакта в проекте, 24 шестнадцатеричных символа. Канал указывается отдельно в channel_id, если метод поддерживает выбор канала.
      * @type {string}
      * @memberof SearchContactsByVariableDto
      */
     contactId?: string;
     /**
-     *
+     * Имя переменной контакта
      * @type {string}
      * @memberof SearchContactsByVariableDto
      */
     variableName: string;
     /**
-     * . not_set null. exists , 0, false .
+     * Условие отбора. При not_set у контакта нет записи этой переменной или сохранено null. При exists значение задано, в том числе 0, false или пустая строка.
      * @type {string}
      * @memberof SearchContactsByVariableDto
      */
@@ -77,19 +77,19 @@ export interface SearchContactsByVariableDto {
      */
     upperValue?: SearchContactsByVariableDtoUpperValue | null;
     /**
-     * . false, .
+     * Возвращать значение переменной. Передайте false, если нужны только контакты.
      * @type {boolean}
      * @memberof SearchContactsByVariableDto
      */
     includeValue?: boolean;
     /**
-     *
+     * Максимум контактов в странице
      * @type {number}
      * @memberof SearchContactsByVariableDto
      */
     limit?: number;
     /**
-     *
+     * Курсор следующей страницы из предыдущего ответа
      * @type {string}
      * @memberof SearchContactsByVariableDto
      */

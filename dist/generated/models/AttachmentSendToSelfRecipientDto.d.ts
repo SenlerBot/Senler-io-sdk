@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,43 +10,43 @@
  * Do not edit the class manually.
  */
 /**
- * AttachmentSendToSelfRecipientDto.
+ * Поле AttachmentSendToSelfRecipientDto.
  * @export
  * @interface AttachmentSendToSelfRecipientDto
  */
 export interface AttachmentSendToSelfRecipientDto {
     /**
-     * ID
+     * ID контакта проекта
      * @type {string}
      * @memberof AttachmentSendToSelfRecipientDto
      */
     contactId: string;
     /**
-     *
+     * Канал исходного сообщения
      * @type {string}
      * @memberof AttachmentSendToSelfRecipientDto
      */
     channelId: string;
     /**
-     *
+     * Имя получателя для отображения
      * @type {string}
      * @memberof AttachmentSendToSelfRecipientDto
      */
     displayName: string;
     /**
-     * Username @,
+     * Username получателя без @, если платформа его отдаёт
      * @type {string}
      * @memberof AttachmentSendToSelfRecipientDto
      */
     username?: string;
     /**
-     * URL
+     * URL аватара получателя
      * @type {string}
      * @memberof AttachmentSendToSelfRecipientDto
      */
     avatarUrl?: string | null;
     /**
-     *
+     * Этот получатель соответствует текущему пользователю
      * @type {boolean}
      * @memberof AttachmentSendToSelfRecipientDto
      */

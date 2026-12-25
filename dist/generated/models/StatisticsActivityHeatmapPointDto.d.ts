@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,31 +10,31 @@
  * Do not edit the class manually.
  */
 /**
- * StatisticsActivityHeatmapPointDto.
+ * Поле StatisticsActivityHeatmapPointDto.
  * @export
  * @interface StatisticsActivityHeatmapPointDto
  */
 export interface StatisticsActivityHeatmapPointDto {
     /**
-     * ISO: 1 = , 7 =
+     * День недели ISO: 1 = понедельник, 7 = воскресенье
      * @type {number}
      * @memberof StatisticsActivityHeatmapPointDto
      */
     dayOfWeek: number;
     /**
-     * timezone
+     * Час суток в timezone запроса
      * @type {number}
      * @memberof StatisticsActivityHeatmapPointDto
      */
     hour: number;
     /**
-     *
+     * Сообщений в этом слоте
      * @type {number}
      * @memberof StatisticsActivityHeatmapPointDto
      */
     messagesTotal: number;
     /**
-     *
+     * Активных диалогов в этом слоте
      * @type {number}
      * @memberof StatisticsActivityHeatmapPointDto
      */

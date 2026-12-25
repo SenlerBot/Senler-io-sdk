@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,79 +22,79 @@ import {
 } from './DialogBulkFiltersDto';
 
 /**
- * CreateDialogBulkOperationDto.
+ * Поле CreateDialogBulkOperationDto.
  * @export
  * @interface CreateDialogBulkOperationDto
  */
 export interface CreateDialogBulkOperationDto {
     /**
-     * . .
+     * Уникальный ключ отправки формы. Повтор запроса возвращает тот же процесс.
      * @type {string}
      * @memberof CreateDialogBulkOperationDto
      */
     requestId: string;
     /**
-     *
+     * Проект диалогов
      * @type {string}
      * @memberof CreateDialogBulkOperationDto
      */
     projectId: string;
     /**
-     *
+     * Массовое действие
      * @type {string}
      * @memberof CreateDialogBulkOperationDto
      */
     action: CreateDialogBulkOperationDtoActionEnum;
     /**
-     * ,
+     * Текущая выборка или весь проект, включая архив и тестовые диалоги
      * @type {string}
      * @memberof CreateDialogBulkOperationDto
      */
     scope: CreateDialogBulkOperationDtoScopeEnum;
     /**
-     * . . unarchive filtered status: archived.
+     * Фильтры текущего списка. Пагинация не ограничивает массовую операцию. Для unarchive с областью filtered требуется status: archived.
      * @type {DialogBulkFiltersDto}
      * @memberof CreateDialogBulkOperationDto
      */
     filters: DialogBulkFiltersDto;
     /**
-     * . .
+     * Агент для назначения или снятия. Без агента снимается выбранная роль либо все роли.
      * @type {string}
      * @memberof CreateDialogBulkOperationDto
      */
     agentId?: string;
     /**
-     * . .
+     * Роль агента. При снятии отсутствие роли означает обе роли.
      * @type {string}
      * @memberof CreateDialogBulkOperationDto
      */
     agentRole?: CreateDialogBulkOperationDtoAgentRoleEnum;
     /**
-     *
+     * Заменять занятую роль при назначении
      * @type {boolean}
      * @memberof CreateDialogBulkOperationDto
      */
     replaceExisting?: boolean;
     /**
-     * ; AI-
+     * Дополнительно вызвать назначенного агента; может отправлять сообщения и расходовать AI-баланс
      * @type {boolean}
      * @memberof CreateDialogBulkOperationDto
      */
     invokeAgent?: boolean;
     /**
-     *
+     * Запретить автоматическое назначение после снятия агентов
      * @type {boolean}
      * @memberof CreateDialogBulkOperationDto
      */
     disableAutoAssign?: boolean;
     /**
-     * . .
+     * Автоматизация. Для остановки отсутствие значения означает все автоматизации.
      * @type {string}
      * @memberof CreateDialogBulkOperationDto
      */
     automationId?: string;
     /**
-     * , . . .
+     * Разрешить ещё один запуск для уже добавленного контакта, в том числе после завершения процесса. Участие и очередь проверяются во всех диалогах контакта. Текущий процесс продолжится параллельно.
      * @type {boolean}
      * @memberof CreateDialogBulkOperationDto
      */

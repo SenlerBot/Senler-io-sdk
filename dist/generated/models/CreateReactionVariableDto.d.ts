@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,31 +11,31 @@
  */
 import type { ReactionValueDto } from './ReactionValueDto';
 /**
- * CreateReactionVariableDto.
+ * Поле CreateReactionVariableDto.
  * @export
  * @interface CreateReactionVariableDto
  */
 export interface CreateReactionVariableDto {
     /**
-     *
+     * Имя переменной
      * @type {string}
      * @memberof CreateReactionVariableDto
      */
     name: string;
     /**
-     *
+     * Краткое описание
      * @type {string}
      * @memberof CreateReactionVariableDto
      */
     description?: string;
     /**
-     * AI
+     * Детальная инструкция для AI агента
      * @type {string}
      * @memberof CreateReactionVariableDto
      */
     agentInstruction?: string;
     /**
-     * value.
+     * Поле value.
      * @type {ReactionValueDto}
      * @memberof CreateReactionVariableDto
      */

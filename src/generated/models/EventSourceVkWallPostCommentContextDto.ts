@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -36,37 +36,37 @@ import {
 } from './EventSourceVkWallPostCommentDataDto';
 
 /**
- * EventSourceVkWallPostCommentContextDto.
+ * Поле EventSourceVkWallPostCommentContextDto.
  * @export
  * @interface EventSourceVkWallPostCommentContextDto
  */
 export interface EventSourceVkWallPostCommentContextDto {
     /**
-     * . AI.
+     * Снимок аналитики текущего визита. Не передаётся в инструкцию AI.
      * @type {Array<AnalyticsSnapshotDto>}
      * @memberof EventSourceVkWallPostCommentContextDto
      */
     analytics?: Array<AnalyticsSnapshotDto>;
     /**
-     *
+     * Направление события
      * @type {string}
      * @memberof EventSourceVkWallPostCommentContextDto
      */
     direction: EventSourceVkWallPostCommentContextDtoDirectionEnum;
     /**
-     * UTM-
+     * UTM-метки источника
      * @type {EventAttributionDto}
      * @memberof EventSourceVkWallPostCommentContextDto
      */
     attribution?: EventAttributionDto;
     /**
-     *
+     * Тип источника события
      * @type {string}
      * @memberof EventSourceVkWallPostCommentContextDto
      */
     kind: EventSourceVkWallPostCommentContextDtoKindEnum;
     /**
-     * VK
+     * Данные источника VK
      * @type {EventSourceVkWallPostCommentDataDto}
      * @memberof EventSourceVkWallPostCommentContextDto
      */

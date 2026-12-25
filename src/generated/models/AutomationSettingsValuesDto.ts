@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,37 +14,37 @@
 
 import { mapValues } from '../runtime';
 /**
- * AutomationSettingsValuesDto.
+ * Поле AutomationSettingsValuesDto.
  * @export
  * @interface AutomationSettingsValuesDto
  */
 export interface AutomationSettingsValuesDto {
     /**
-     * .
+     * Название автоматизации.
      * @type {string}
      * @memberof AutomationSettingsValuesDto
      */
     name?: string;
     /**
-     * .
+     * Описание назначения автоматизации.
      * @type {string}
      * @memberof AutomationSettingsValuesDto
      */
     description?: string | null;
     /**
-     * , . .
+     * Типы каналов, для которых настраивается автоматизация. Поле управляет доступными опциями редактора и не участвует в исполнении автоматизации.
      * @type {Set<string>}
      * @memberof AutomationSettingsValuesDto
      */
     channelTypes?: Set<AutomationSettingsValuesDtoChannelTypesEnum>;
     /**
-     * .
+     * Использовать отдельное публичное название для отправителя в виджете.
      * @type {boolean}
      * @memberof AutomationSettingsValuesDto
      */
     widgetPublicNameEnabled?: boolean;
     /**
-     * , .
+     * Публичное название автоматизации, показываемое пользователю виджета.
      * @type {string}
      * @memberof AutomationSettingsValuesDto
      */

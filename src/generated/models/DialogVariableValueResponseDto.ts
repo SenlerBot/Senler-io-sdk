@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,43 +14,43 @@
 
 import { mapValues } from '../runtime';
 /**
- * DialogVariableValueResponseDto.
+ * Поле DialogVariableValueResponseDto.
  * @export
  * @interface DialogVariableValueResponseDto
  */
 export interface DialogVariableValueResponseDto {
     /**
-     *
+     * Имя переменной
      * @type {string}
      * @memberof DialogVariableValueResponseDto
      */
     name: string;
     /**
-     *
+     * Тип переменной
      * @type {string}
      * @memberof DialogVariableValueResponseDto
      */
     type: DialogVariableValueResponseDtoTypeEnum;
     /**
-     *
+     * Сохранено ли значение
      * @type {boolean}
      * @memberof DialogVariableValueResponseDto
      */
     isSet: boolean;
     /**
-     *  (mixed type)
+     * Текущее значение (mixed type)
      * @type {{ [key: string]: any; }}
      * @memberof DialogVariableValueResponseDto
      */
     value: { [key: string]: any; } | null;
     /**
-     *
+     * Краткое описание
      * @type {string}
      * @memberof DialogVariableValueResponseDto
      */
     description?: string;
     /**
-     * AI-
+     * Инструкция для AI-агента
      * @type {string}
      * @memberof DialogVariableValueResponseDto
      */

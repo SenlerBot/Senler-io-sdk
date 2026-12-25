@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,43 +10,43 @@
  * Do not edit the class manually.
  */
 /**
- * StatisticsCommunicationsTimeSeriesPointDto.
+ * Поле StatisticsCommunicationsTimeSeriesPointDto.
  * @export
  * @interface StatisticsCommunicationsTimeSeriesPointDto
  */
 export interface StatisticsCommunicationsTimeSeriesPointDto {
     /**
-     * UTC-
+     * UTC-инстант начала временного бакета
      * @type {Date}
      * @memberof StatisticsCommunicationsTimeSeriesPointDto
      */
     timestamp: Date;
     /**
-     *
+     * Всего сообщений за бакет
      * @type {number}
      * @memberof StatisticsCommunicationsTimeSeriesPointDto
      */
     messagesTotal: number;
     /**
-     *
+     * Сообщения контактов за бакет
      * @type {number}
      * @memberof StatisticsCommunicationsTimeSeriesPointDto
      */
     contactMessages: number;
     /**
-     * , AI-, ; AI-
+     * Сообщения, созданные AI-ассистентом, за бакет; это не количество полных циклов AI-ответа
      * @type {number}
      * @memberof StatisticsCommunicationsTimeSeriesPointDto
      */
     aiMessages: number;
     /**
-     *
+     * Сообщения операторов за бакет
      * @type {number}
      * @memberof StatisticsCommunicationsTimeSeriesPointDto
      */
     operatorMessages: number;
     /**
-     *
+     * Новые диалоги за бакет
      * @type {number}
      * @memberof StatisticsCommunicationsTimeSeriesPointDto
      */

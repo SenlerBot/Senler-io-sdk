@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,25 +22,25 @@ import {
 } from './ReplyTargetEmailDataDto';
 
 /**
- * DialogEmailReplyTargetDto.
+ * Поле DialogEmailReplyTargetDto.
  * @export
  * @interface DialogEmailReplyTargetDto
  */
 export interface DialogEmailReplyTargetDto {
     /**
-     *
+     * Тип канала доставки
      * @type {string}
      * @memberof DialogEmailReplyTargetDto
      */
     channelType: DialogEmailReplyTargetDtoChannelTypeEnum;
     /**
-     * email reply target
+     * Тип email reply target
      * @type {string}
      * @memberof DialogEmailReplyTargetDto
      */
     kind: DialogEmailReplyTargetDtoKindEnum;
     /**
-     * Email-
+     * Email-данные маршрута ответа
      * @type {ReplyTargetEmailDataDto}
      * @memberof DialogEmailReplyTargetDto
      */

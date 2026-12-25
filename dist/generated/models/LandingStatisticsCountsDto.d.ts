@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * LandingStatisticsCountsDto.
+ * Поле LandingStatisticsCountsDto.
  * @export
  * @interface LandingStatisticsCountsDto
  */
 export interface LandingStatisticsCountsDto {
     /**
-     * ,
+     * Уникальные браузеры, увидевшие содержимое
      * @type {number}
      * @memberof LandingStatisticsCountsDto
      */
     visitors: number;
     /**
-     * ,
+     * Уникальные посетители, нажавшие любую кнопку после показа
      * @type {number}
      * @memberof LandingStatisticsCountsDto
      */
     clicks: number;
     /**
-     *
+     * Уникальные посетители с новой подтверждённой подпиской после показа
      * @type {number}
      * @memberof LandingStatisticsCountsDto
      */

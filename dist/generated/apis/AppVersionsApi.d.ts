@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -68,103 +68,103 @@ export interface VersionsResourcesRequest {
  */
 export declare class AppVersionsApi extends runtime.BaseAPI {
     /**
-     * .
-     *
+     * Удаляет черновик версии вместе с его шагами настройки.
+     * Удалить черновик версии
      */
     deleteVersionsRaw(requestParameters: DeleteVersionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SuccessResponseDto>>;
     /**
-     * .
-     *
+     * Удаляет черновик версии вместе с его шагами настройки.
+     * Удалить черновик версии
      */
     deleteVersions(requestParameters: DeleteVersionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuccessResponseDto>;
     /**
-     * ID .
-     *
+     * Удаляет ресурс по его стабильному ID внутри приложения.
+     * Удалить ресурс из черновика версии
      */
     deleteVersionsResourcesRaw(requestParameters: DeleteVersionsResourcesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppVersionResponseDto>>;
     /**
-     * ID .
-     *
+     * Удаляет ресурс по его стабильному ID внутри приложения.
+     * Удалить ресурс из черновика версии
      */
     deleteVersionsResources(requestParameters: DeleteVersionsResourcesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVersionResponseDto>;
     /**
-     * .
-     *
+     * Возвращает версии приложения с ресурсами и шагами настройки.
+     * Получить версии приложения
      */
     getVersionsRaw(requestParameters: GetVersionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AppVersionResponseDto>>>;
     /**
-     * .
-     *
+     * Возвращает версии приложения с ресурсами и шагами настройки.
+     * Получить версии приложения
      */
     getVersions(requestParameters: GetVersionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AppVersionResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает основные ресурсы для выбора и зависимости для отображения состава версии.
+     * Получить доступные ресурсы исходного проекта
      */
     getVersionsSourceResourcesRaw(requestParameters: GetVersionsSourceResourcesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppSourceResourcesResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает основные ресурсы для выбора и зависимости для отображения состава версии.
+     * Получить доступные ресурсы исходного проекта
      */
     getVersionsSourceResources(requestParameters: GetVersionsSourceResourcesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppSourceResourcesResponseDto>;
     /**
-     * .
-     *
+     * Обновляет режим обновления и список изменений черновой версии.
+     * Обновить черновик версии приложения
      */
     updateVersionsRaw(requestParameters: UpdateVersionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppVersionResponseDto>>;
     /**
-     * .
-     *
+     * Обновляет режим обновления и список изменений черновой версии.
+     * Обновить черновик версии приложения
      */
     updateVersions(requestParameters: UpdateVersionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVersionResponseDto>;
     /**
-     * , ID .
-     *
+     * Атомарно заменяет источники нескольких ресурсов, сохраняя их стабильные ID в установленных проектах.
+     * Применить пакет замен ресурсов
      */
     updateVersionsResourceReplacementsRaw(requestParameters: UpdateVersionsResourceReplacementsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppVersionResponseDto>>;
     /**
-     * , ID .
-     *
+     * Атомарно заменяет источники нескольких ресурсов, сохраняя их стабильные ID в установленных проектах.
+     * Применить пакет замен ресурсов
      */
     updateVersionsResourceReplacements(requestParameters: UpdateVersionsResourceReplacementsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVersionResponseDto>;
     /**
-     * .
-     *
+     * Создаёт новую черновую версию приложения.
+     * Создать черновик версии приложения
      */
     versionsRaw(requestParameters: VersionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppVersionResponseDto>>;
     /**
-     * .
-     *
+     * Создаёт новую черновую версию приложения.
+     * Создать черновик версии приложения
      */
     versions(requestParameters: VersionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVersionResponseDto>;
     /**
-     * . , . .
-     *
+     * Делает подготовленную версию готового решения доступной для новых установок и обновлений. Установка может обновиться автоматически, если все версии на пути до новой допускают автообновление. Карточку решения отправляют на модерацию в каталог отдельно.
+     * Опубликовать версию готового решения
      */
     versionsPublishRaw(requestParameters: VersionsPublishRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppVersionResponseDto>>;
     /**
-     * . , . .
-     *
+     * Делает подготовленную версию готового решения доступной для новых установок и обновлений. Установка может обновиться автоматически, если все версии на пути до новой допускают автообновление. Карточку решения отправляют на модерацию в каталог отдельно.
+     * Опубликовать версию готового решения
      */
     versionsPublish(requestParameters: VersionsPublishRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVersionResponseDto>;
     /**
-     * .
-     *
+     * Разрешает все зависимости одним графом и возвращает итоговый черновик без сохранения.
+     * Проверить пакет замен ресурсов
      */
     versionsResourceReplacementsPreviewRaw(requestParameters: VersionsResourceReplacementsPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppVersionResourceReplacementsPreviewDto>>;
     /**
-     * .
-     *
+     * Разрешает все зависимости одним графом и возвращает итоговый черновик без сохранения.
+     * Проверить пакет замен ресурсов
      */
     versionsResourceReplacementsPreview(requestParameters: VersionsResourceReplacementsPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVersionResourceReplacementsPreviewDto>;
     /**
-     * .
-     *
+     * Добавляет новый основной ресурс и автоматически подключает его зависимости.
+     * Добавить ресурс в черновик версии
      */
     versionsResourcesRaw(requestParameters: VersionsResourcesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppVersionResponseDto>>;
     /**
-     * .
-     *
+     * Добавляет новый основной ресурс и автоматически подключает его зависимости.
+     * Добавить ресурс в черновик версии
      */
     versionsResources(requestParameters: VersionsResourcesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVersionResponseDto>;
 }

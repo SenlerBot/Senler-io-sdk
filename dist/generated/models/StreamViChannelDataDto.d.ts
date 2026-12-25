@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,43 +10,43 @@
  * Do not edit the class manually.
  */
 /**
- * StreamViChannelDataDto.
+ * Поле StreamViChannelDataDto.
  * @export
  * @interface StreamViChannelDataDto
  */
 export interface StreamViChannelDataDto {
     /**
-     * ID StreamVi
+     * ID StreamVi канала
      * @type {string}
      * @memberof StreamViChannelDataDto
      */
     streamviChannelId?: string;
     /**
-     *
+     * Включен ли вебхук
      * @type {boolean}
      * @memberof StreamViChannelDataDto
      */
     webhookEnabled?: boolean;
     /**
-     *
+     * Статус вебхука
      * @type {string}
      * @memberof StreamViChannelDataDto
      */
     webhookStatus?: StreamViChannelDataDtoWebhookStatusEnum;
     /**
-     * ( )
+     * Ошибка вебхука (если есть)
      * @type {string}
      * @memberof StreamViChannelDataDto
      */
     webhookError?: string;
     /**
-     * ( )
+     * Предупреждение вебхука (если есть)
      * @type {string}
      * @memberof StreamViChannelDataDto
      */
     webhookWarning?: string;
     /**
-     *
+     * Время последней фактической проверки вебхука на стороне платформы
      * @type {string}
      * @memberof StreamViChannelDataDto
      */

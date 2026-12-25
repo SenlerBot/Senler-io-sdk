@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -9,21 +9,21 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { LandingBlockVariantDtoBlock } from './LandingBlockVariantDtoBlock';
+import type { LandingVariantAcknowledgementDtoBlock } from './LandingVariantAcknowledgementDtoBlock';
 /**
- * LandingVariantAcknowledgementDto.
+ * Поле LandingVariantAcknowledgementDto.
  * @export
  * @interface LandingVariantAcknowledgementDto
  */
 export interface LandingVariantAcknowledgementDto {
     /**
      *
-     * @type {LandingBlockVariantDtoBlock}
+     * @type {LandingVariantAcknowledgementDtoBlock}
      * @memberof LandingVariantAcknowledgementDto
      */
-    block: LandingBlockVariantDtoBlock;
+    block: LandingVariantAcknowledgementDtoBlock;
     /**
-     * ,
+     * Вариант, записанный именно этим запросом
      * @type {string}
      * @memberof LandingVariantAcknowledgementDto
      */

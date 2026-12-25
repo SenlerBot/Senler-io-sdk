@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,13 +10,13 @@
  * Do not edit the class manually.
  */
 /**
- * BookingPhotoDto.
+ * Поле BookingPhotoDto.
  * @export
  * @interface BookingPhotoDto
  */
 export interface BookingPhotoDto {
     /**
-     *
+     * Публичный адрес загруженного фото услуги или специалиста
      * @type {string}
      * @memberof BookingPhotoDto
      */

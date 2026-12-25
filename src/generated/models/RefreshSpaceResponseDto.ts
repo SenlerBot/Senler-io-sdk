@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,25 +22,25 @@ import {
 } from './SpaceDetailsResponseDto';
 
 /**
- * RefreshSpaceResponseDto.
+ * Поле RefreshSpaceResponseDto.
  * @export
  * @interface RefreshSpaceResponseDto
  */
 export interface RefreshSpaceResponseDto {
     /**
-     * metadata space
+     * Статус обновления metadata одного space
      * @type {string}
      * @memberof RefreshSpaceResponseDto
      */
     status: RefreshSpaceResponseDtoStatusEnum;
     /**
-     * space
+     * Актуальная карточка space
      * @type {SpaceDetailsResponseDto}
      * @memberof RefreshSpaceResponseDto
      */
     space: SpaceDetailsResponseDto;
     /**
-     * , refresh
+     * Пояснение, если refresh был пропущен
      * @type {string}
      * @memberof RefreshSpaceResponseDto
      */

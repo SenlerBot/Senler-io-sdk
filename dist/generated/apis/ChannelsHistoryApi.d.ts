@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -25,23 +25,23 @@ export interface HistoryScanRequest {
  */
 export declare class ChannelsHistoryApi extends runtime.BaseAPI {
     /**
-     * ID , (history_covered_from history_covered_to), , .
-     *
+     * По ID канала показывает статус загрузки, фактически охваченный период (history_covered_from и history_covered_to), счётчики сообщений и последнюю ошибку, если она была.
+     * Получить статус загрузки истории канала
      */
     getHistoryScanRaw(requestParameters: GetHistoryScanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ChannelHistoryScanResponseDto>>;
     /**
-     * ID , (history_covered_from history_covered_to), , .
-     *
+     * По ID канала показывает статус загрузки, фактически охваченный период (history_covered_from и history_covered_to), счётчики сообщений и последнюю ошибку, если она была.
+     * Получить статус загрузки истории канала
      */
     getHistoryScan(requestParameters: GetHistoryScanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ChannelHistoryScanResponseDto>;
     /**
-     * depth_days ( 30) . Telegram-, , history_supported=false.
-     *
+     * Запрашивает в фоне историю сообщений канала за depth_days дней (по умолчанию 30) и сразу возвращает статус загрузки. Для Telegram-бота, подключённого по токену, и виджета возвращает history_supported=false.
+     * Запустить загрузку старых сообщений канала
      */
     historyScanRaw(requestParameters: HistoryScanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ChannelHistoryScanResponseDto>>;
     /**
-     * depth_days ( 30) . Telegram-, , history_supported=false.
-     *
+     * Запрашивает в фоне историю сообщений канала за depth_days дней (по умолчанию 30) и сразу возвращает статус загрузки. Для Telegram-бота, подключённого по токену, и виджета возвращает history_supported=false.
+     * Запустить загрузку старых сообщений канала
      */
     historyScan(requestParameters: HistoryScanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ChannelHistoryScanResponseDto>;
 }

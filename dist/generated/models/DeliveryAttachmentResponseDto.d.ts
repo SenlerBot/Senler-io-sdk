@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,49 +10,49 @@
  * Do not edit the class manually.
  */
 /**
- * DeliveryAttachmentResponseDto.
+ * Поле DeliveryAttachmentResponseDto.
  * @export
  * @interface DeliveryAttachmentResponseDto
  */
 export interface DeliveryAttachmentResponseDto {
     /**
-     * ID
+     * Стабильный ID вложения
      * @type {string}
      * @memberof DeliveryAttachmentResponseDto
      */
     id: string;
     /**
-     * URL , storage_path
+     * URL файла, вычисленный из storage_path и текущего публичного домена
      * @type {string}
      * @memberof DeliveryAttachmentResponseDto
      */
     contentUrl: string;
     /**
-     * URL . content_url.
+     * URL превью изображения. Пока может совпадать с content_url.
      * @type {string}
      * @memberof DeliveryAttachmentResponseDto
      */
     previewUrl?: string;
     /**
-     *
+     * Имя файла
      * @type {string}
      * @memberof DeliveryAttachmentResponseDto
      */
     fileName: string;
     /**
-     * MIME
+     * MIME тип файла
      * @type {string}
      * @memberof DeliveryAttachmentResponseDto
      */
     mimeType: string;
     /**
-     *
+     * Размер файла в байтах
      * @type {number}
      * @memberof DeliveryAttachmentResponseDto
      */
     fileSize?: number;
     /**
-     *
+     * Длительность аудио или видео в секундах
      * @type {number}
      * @memberof DeliveryAttachmentResponseDto
      */

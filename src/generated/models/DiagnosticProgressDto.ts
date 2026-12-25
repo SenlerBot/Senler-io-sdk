@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,121 +14,121 @@
 
 import { mapValues } from '../runtime';
 /**
- * DiagnosticProgressDto.
+ * Поле DiagnosticProgressDto.
  * @export
  * @interface DiagnosticProgressDto
  */
 export interface DiagnosticProgressDto {
     /**
-     * , . , .
+     * Сущность, разбор которой начат и ещё не завершён. Отсутствует, если ни один элемент сейчас не находится в разборе.
      * @type {string}
      * @memberof DiagnosticProgressDto
      */
     currentRef?: string;
     /**
-     * .
+     * Сервер прямо сейчас выполняет запрос этой проверки.
      * @type {boolean}
      * @memberof DiagnosticProgressDto
      */
     running: boolean;
     /**
-     * ; .
+     * Последнее фактическое действие сервера; не процент готовности.
      * @type {string}
      * @memberof DiagnosticProgressDto
      */
     action: DiagnosticProgressDtoActionEnum;
     /**
-     * ; .
+     * Название запрашиваемого источника; без внутренних идентификаторов.
      * @type {string}
      * @memberof DiagnosticProgressDto
      */
     sourceLabel: string | null;
     /**
-     * .
+     * Начало текущего запуска или явного продолжения.
      * @type {Date}
      * @memberof DiagnosticProgressDto
      */
     startedAt: Date | null;
     /**
-     * .
+     * Время последнего изменения действия или результата.
      * @type {Date}
      * @memberof DiagnosticProgressDto
      */
     updatedAt: Date | null;
     /**
-     * , . .
+     * Уникальные агенты, настройки которых получены. Это не число законченных проверок.
      * @type {number}
      * @memberof DiagnosticProgressDto
      */
     receivedAgents: number;
     /**
-     * , . .
+     * Уникальные автоматизации, настройки которых получены. Это не число законченных проверок.
      * @type {number}
      * @memberof DiagnosticProgressDto
      */
     receivedAutomations: number;
     /**
-     * .
+     * Чтение источников или сопоставление всего сценария.
      * @type {string}
      * @memberof DiagnosticProgressDto
      */
     phase: DiagnosticProgressDtoPhaseEnum;
     /**
-     * MCP-, AI; .
+     * Известные обязательные MCP-запросы, ещё не выполненные AI; число уточняется при чтении связей.
      * @type {number}
      * @memberof DiagnosticProgressDto
      */
     pendingSources: number;
     /**
-     * , (1 = 10000 ).
+     * Суммарно списанные кредиты за эту проверку, в минимальных единицах кредита (1 кредит = 10000 единиц).
      * @type {number}
      * @memberof DiagnosticProgressDto
      */
     creditsUsed: number;
     /**
-     * , (1 = 10000 ).
+     * Выбранный предел расходов на всю проверку, в минимальных единицах кредита (1 кредит = 10000 единиц).
      * @type {number}
      * @memberof DiagnosticProgressDto
      */
     budgetCredits: number;
     /**
-     * . .
+     * Состояние разбора всего выбранного сценария. Чтение всех частей не заменяет итоговую проверку связей.
      * @type {string}
      * @memberof DiagnosticProgressDto
      */
     status: DiagnosticProgressDtoStatusEnum;
     /**
-     * MCP AI.
+     * Сколько частей исходных ответов MCP уже передано AI.
      * @type {number}
      * @memberof DiagnosticProgressDto
      */
     readPages: number;
     /**
-     * MCP.
+     * Полное число частей исходных ответов MCP.
      * @type {number}
      * @memberof DiagnosticProgressDto
      */
     totalPages: number;
     /**
-     * ; .
+     * Модель начатого разбора; продолжение использует ту же модель.
      * @type {string}
      * @memberof DiagnosticProgressDto
      */
     modelId: string | null;
     /**
-     * .
+     * Причина остановки или недоступности полного разбора.
      * @type {string}
      * @memberof DiagnosticProgressDto
      */
     reason: string | null;
     /**
-     * , - .
+     * Название источника, из-за которого остановлено чтение.
      * @type {string}
      * @memberof DiagnosticProgressDto
      */
     blockedSource: string | null;
     /**
-     * .
+     * Можно ли явно продолжить остановленную проверку с сохранёнными данными и расходами.
      * @type {boolean}
      * @memberof DiagnosticProgressDto
      */

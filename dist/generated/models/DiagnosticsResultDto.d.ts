@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,133 +14,133 @@ import type { DialogTestingResultDto } from './DialogTestingResultDto';
 import type { DiagnosticEntityDto } from './DiagnosticEntityDto';
 import type { AnalysisJobDto } from './AnalysisJobDto';
 /**
- * DiagnosticsResultDto.
+ * Поле DiagnosticsResultDto.
  * @export
  * @interface DiagnosticsResultDto
  */
 export interface DiagnosticsResultDto {
     /**
-     * .
+     * Полная диагностика или только тестовые разговоры из редактора.
      * @type {string}
      * @memberof DiagnosticsResultDto
      */
     checkMode?: DiagnosticsResultDtoCheckModeEnum;
     /**
-     * , .
+     * Состояние фоновой задачи, выполнение которой продолжается после закрытия страницы.
      * @type {AnalysisJobDto}
      * @memberof DiagnosticsResultDto
      */
     execution?: AnalysisJobDto;
     /**
-     * , .
+     * Тестовые диалоги, если они были включены при запуске.
      * @type {DialogTestingResultDto}
      * @memberof DiagnosticsResultDto
      */
     dialogTests?: DialogTestingResultDto;
     /**
-     * ID , . ID.
+     * Постоянный ID отчёта, назначается при запуске. Продолжение сохраняет этот ID.
      * @type {string}
      * @memberof DiagnosticsResultDto
      */
     reportId: string | null;
     /**
-     * ; null .
+     * Имя конкретной выбранной сущности; null для подборки.
      * @type {string}
      * @memberof DiagnosticsResultDto
      */
     scopeName: string | null;
     /**
-     * .
+     * Запрошенное количество новых сущностей для последнего этапа проверки.
      * @type {number}
      * @memberof DiagnosticsResultDto
      */
     selectionLimit: number;
     /**
-     * . .
+     * Выбранный тип сущностей. Отсутствует для обзора всего проекта.
      * @type {string}
      * @memberof DiagnosticsResultDto
      */
     entityType?: DiagnosticsResultDtoEntityTypeEnum;
     /**
-     * .
+     * Прогресс чтения и проверки выбранной группы.
      * @type {DiagnosticProgressDto}
      * @memberof DiagnosticsResultDto
      */
     progress: DiagnosticProgressDto;
     /**
-     * ID : 15 , AI- 30 . .
+     * ID рабочих данных: обзор хранится 15 минут, начатый AI-разбор — 30 дней после последнего этапа. Сохранённый отчёт не зависит от этого срока.
      * @type {string}
      * @memberof DiagnosticsResultDto
      */
     snapshotId: string;
     /**
-     * .
+     * Время сбора данных.
      * @type {Date}
      * @memberof DiagnosticsResultDto
      */
     createdAt: Date;
     /**
-     * .
+     * Начало периода наблюдений.
      * @type {Date}
      * @memberof DiagnosticsResultDto
      */
     periodFrom: Date;
     /**
-     * .
+     * Конец периода наблюдений.
      * @type {Date}
      * @memberof DiagnosticsResultDto
      */
     periodTo: Date;
     /**
-     * , . candidates_limited=true .
+     * Число найденных подходящих сущностей, включая уже добавленные в этот отчёт. При candidates_limited=true это нижняя граница.
      * @type {number}
      * @memberof DiagnosticsResultDto
      */
     candidatesCount: number;
     /**
-     * ; .
+     * Выборка кандидатов ограничена; точный охват всего проекта не заявляется.
      * @type {boolean}
      * @memberof DiagnosticsResultDto
      */
     candidatesLimited: boolean;
     /**
-     * .
+     * После завершения текущей проверки можно подобрать ещё сущности.
      * @type {boolean}
      * @memberof DiagnosticsResultDto
      */
     hasMore: boolean;
     /**
-     * ID cursor null .
+     * ID для продолжения подбора через cursor или null после завершения отбора.
      * @type {string}
      * @memberof DiagnosticsResultDto
      */
     nextCursor: string | null;
     /**
-     * ; AI.
+     * Сколько сущностей подготовлено в текущем обзоре; не означает проверку AI.
      * @type {number}
      * @memberof DiagnosticsResultDto
      */
     preparedCount: number;
     /**
-     * , .
+     * Источники, данные которых не удалось получить.
      * @type {Array<string>}
      * @memberof DiagnosticsResultDto
      */
     unavailableSources: Array<string>;
     /**
-     * AI-.
+     * Известные проблемы среди найденных кандидатов независимо от AI-выборки.
      * @type {Array<DiagnosticEntityDto>}
      * @memberof DiagnosticsResultDto
      */
     knownProblems: Array<DiagnosticEntityDto>;
     /**
-     * : .
+     * Все сущности отчёта: сохранённые результаты и текущие выбранные сущности.
      * @type {Array<DiagnosticEntityDto>}
      * @memberof DiagnosticsResultDto
      */
     entities: Array<DiagnosticEntityDto>;
     /**
-     * AI- (1 = 10000 ).
+     * Фактическая стоимость новых AI-разборов в минимальных единицах кредита (1 кредит = 10000 единиц).
      * @type {number}
      * @memberof DiagnosticsResultDto
      */

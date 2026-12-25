@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,43 +22,43 @@ import {
 } from './LocalizedTextDto';
 
 /**
- * AppVersionStepVariableResponseDto.
+ * Поле AppVersionStepVariableResponseDto.
  * @export
  * @interface AppVersionStepVariableResponseDto
  */
 export interface AppVersionStepVariableResponseDto {
     /**
-     *
+     * Куда записывается переменная шага
      * @type {string}
      * @memberof AppVersionStepVariableResponseDto
      */
     target: AppVersionStepVariableResponseDtoTargetEnum;
     /**
-     *
+     * Имя переменной
      * @type {string}
      * @memberof AppVersionStepVariableResponseDto
      */
     variableName: string;
     /**
-     *
+     * Название переменной для пользователя
      * @type {LocalizedTextDto}
      * @memberof AppVersionStepVariableResponseDto
      */
     label: LocalizedTextDto;
     /**
-     *
+     * Описание переменной для пользователя
      * @type {LocalizedTextDto}
      * @memberof AppVersionStepVariableResponseDto
      */
     description?: LocalizedTextDto;
     /**
-     *
+     * Обязательна ли переменная
      * @type {boolean}
      * @memberof AppVersionStepVariableResponseDto
      */
     isRequired: boolean;
     /**
-     *  (mixed type)
+     * Пример значения переменной (mixed type)
      * @type {{ [key: string]: any; }}
      * @memberof AppVersionStepVariableResponseDto
      */

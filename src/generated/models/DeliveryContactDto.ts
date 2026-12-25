@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,121 +22,121 @@ import {
 } from './ContactResponseDto';
 
 /**
- * DeliveryContactDto.
+ * Поле DeliveryContactDto.
  * @export
  * @interface DeliveryContactDto
  */
 export interface DeliveryContactDto {
     /**
-     * UUID
+     * UUID записи получателя запуска
      * @type {string}
      * @memberof DeliveryContactDto
      */
     id: string;
     /**
-     * ID
+     * ID контакта
      * @type {string}
      * @memberof DeliveryContactDto
      */
     contactId: string;
     /**
-     * . null, .
+     * Текущие данные контакта. null, если контакт удалён после запуска.
      * @type {ContactResponseDto}
      * @memberof DeliveryContactDto
      */
     contact: ContactResponseDto | null;
     /**
-     * UUID
+     * UUID канала отправки
      * @type {string}
      * @memberof DeliveryContactDto
      */
     channelId: string;
     /**
-     *
+     * Тип канала отправки
      * @type {string}
      * @memberof DeliveryContactDto
      */
     channelType: DeliveryContactDtoChannelTypeEnum;
     /**
-     * ID
+     * Внешний ID адресата на момент запуска
      * @type {string}
      * @memberof DeliveryContactDto
      */
     externalUserId: string;
     /**
-     *
+     * Результат отправки
      * @type {string}
      * @memberof DeliveryContactDto
      */
     result: DeliveryContactDtoResultEnum;
     /**
-     *
+     * Статус доставки уже отправленного сообщения
      * @type {string}
      * @memberof DeliveryContactDto
      */
     deliveryStatus: DeliveryContactDtoDeliveryStatusEnum | null;
     /**
-     * ID ,
+     * ID диалога, в который отправлено сообщение
      * @type {string}
      * @memberof DeliveryContactDto
      */
     dialogId: string | null;
     /**
-     * ID
+     * ID события отправленного сообщения
      * @type {string}
      * @memberof DeliveryContactDto
      */
     eventId: string | null;
     /**
-     *
+     * Ошибка отправки до создания сообщения
      * @type {string}
      * @memberof DeliveryContactDto
      */
     errorMessage: string | null;
     /**
-     *
+     * Причина ошибки доставки сообщения
      * @type {string}
      * @memberof DeliveryContactDto
      */
     deliveryFailureReason: string | null;
     /**
-     *
+     * Дата успешной отправки
      * @type {Date}
      * @memberof DeliveryContactDto
      */
     sentAt: Date | null;
     /**
-     *
+     * Дата подтверждённой доставки
      * @type {Date}
      * @memberof DeliveryContactDto
      */
     deliveredAt: Date | null;
     /**
-     *
+     * Дата ошибки доставки
      * @type {Date}
      * @memberof DeliveryContactDto
      */
     deliveryFailedAt: Date | null;
     /**
-     *
+     * Время подтверждённого прочтения
      * @type {Date}
      * @memberof DeliveryContactDto
      */
     readAt: Date | null;
     /**
-     *
+     * Дата первого перехода по ссылке
      * @type {Date}
      * @memberof DeliveryContactDto
      */
     clickedAt: Date | null;
     /**
-     *
+     * Дата явной отписки от рассылки
      * @type {Date}
      * @memberof DeliveryContactDto
      */
     unsubscribedAt: Date | null;
     /**
-     *
+     * Количество переходов получателя по ссылкам
      * @type {number}
      * @memberof DeliveryContactDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -28,7 +28,7 @@ import type { EventSourceWhatsAppChatContextDto } from './EventSourceWhatsAppCha
 import type { EventSourceWidgetContactContextDto } from './EventSourceWidgetContactContextDto';
 /**
  * @type DialogChatEventDtoSourceContext
- * kind data_*
+ * Нормализованный источник события с обязательным kind и ровно одной соответствующей data_* веткой
  * @export
  */
 export type DialogChatEventDtoSourceContext = {

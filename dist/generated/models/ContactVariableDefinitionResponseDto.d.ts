@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,67 +11,67 @@
  */
 import type { VariableSchemaDto } from './VariableSchemaDto';
 /**
- * ContactVariableDefinitionResponseDto.
+ * Поле ContactVariableDefinitionResponseDto.
  * @export
  * @interface ContactVariableDefinitionResponseDto
  */
 export interface ContactVariableDefinitionResponseDto {
     /**
-     * ID
+     * Стабильный ID определения переменной
      * @type {string}
      * @memberof ContactVariableDefinitionResponseDto
      */
     id: string;
     /**
-     * ID
+     * ID проекта
      * @type {string}
      * @memberof ContactVariableDefinitionResponseDto
      */
     projectId: string;
     /**
-     * ID (null = )
+     * ID приложения (null = обычное определение проекта)
      * @type {string}
      * @memberof ContactVariableDefinitionResponseDto
      */
     appId: string | null;
     /**
-     *
+     * Имя переменной
      * @type {string}
      * @memberof ContactVariableDefinitionResponseDto
      */
     name: string;
     /**
-     *
+     * Тип переменной
      * @type {string}
      * @memberof ContactVariableDefinitionResponseDto
      */
     type: ContactVariableDefinitionResponseDtoTypeEnum;
     /**
-     *
+     * Краткое описание
      * @type {string}
      * @memberof ContactVariableDefinitionResponseDto
      */
     description?: string;
     /**
-     * AI
+     * Детальная инструкция для AI агента
      * @type {string}
      * @memberof ContactVariableDefinitionResponseDto
      */
     agentInstruction?: string;
     /**
-     *
+     * Схема валидации
      * @type {VariableSchemaDto}
      * @memberof ContactVariableDefinitionResponseDto
      */
     schema?: VariableSchemaDto;
     /**
-     *
+     * Дата создания
      * @type {Date}
      * @memberof ContactVariableDefinitionResponseDto
      */
     createdAt: Date;
     /**
-     *
+     * Дата обновления
      * @type {Date}
      * @memberof ContactVariableDefinitionResponseDto
      */

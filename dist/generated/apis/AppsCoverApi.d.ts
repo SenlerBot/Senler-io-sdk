@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -35,43 +35,43 @@ export interface DeleteCoverRequest {
  */
 export declare class AppsCoverApi extends runtime.BaseAPI {
     /**
-     * S3 cover_url. 706x398px.
-     *
+     * Проверяет загруженную обложку в S3 и сохраняет ссылку в поле cover_url. Размер изображения должен быть 706x398px.
+     * Подтвердить загрузку обложки приложения
      */
     coverConfirmRaw(requestParameters: CoverConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppResponseDto>>;
     /**
-     * S3 cover_url. 706x398px.
-     *
+     * Проверяет загруженную обложку в S3 и сохраняет ссылку в поле cover_url. Размер изображения должен быть 706x398px.
+     * Подтвердить загрузку обложки приложения
      */
     coverConfirm(requestParameters: CoverConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppResponseDto>;
     /**
-     * , 706398 cover_url. ; fit=cover . JSON- API MCP. 20 40 .
-     * URL attachment_id
+     * Скачивает изображение, приводит к 706×398 пикселям и сразу обновляет cover_url. По умолчанию сохраняет изображение целиком с полями; fit=cover разрешает обрезку. Полный JSON-вызов для API и MCP. Максимум 20 МБ и 40 мегапикселей.
+     * Установить обложку приложения по URL или attachment_id
      */
     coverFromUrlRaw(requestParameters: CoverFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppResponseDto>>;
     /**
-     * , 706398 cover_url. ; fit=cover . JSON- API MCP. 20 40 .
-     * URL attachment_id
+     * Скачивает изображение, приводит к 706×398 пикселям и сразу обновляет cover_url. По умолчанию сохраняет изображение целиком с полями; fit=cover разрешает обрезку. Полный JSON-вызов для API и MCP. Максимум 20 МБ и 40 мегапикселей.
+     * Установить обложку приложения по URL или attachment_id
      */
     coverFromUrl(requestParameters: CoverFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppResponseDto>;
     /**
-     * S3- . 706x398px.
-     * S3-
+     * Возвращает временную S3-ссылку для прямой загрузки обложки. Перед подтверждением изображение должно быть 706x398px.
+     * Получить временную S3-ссылку для обложки приложения
      */
     coverUploadUrlRaw(requestParameters: CoverUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<S3UploadUrlResponseDto>>;
     /**
-     * S3- . 706x398px.
-     * S3-
+     * Возвращает временную S3-ссылку для прямой загрузки обложки. Перед подтверждением изображение должно быть 706x398px.
+     * Получить временную S3-ссылку для обложки приложения
      */
     coverUploadUrl(requestParameters: CoverUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<S3UploadUrlResponseDto>;
     /**
-     * .
-     *
+     * Удаляет обложку приложения.
+     * Удалить обложку приложения
      */
     deleteCoverRaw(requestParameters: DeleteCoverRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppResponseDto>>;
     /**
-     * .
-     *
+     * Удаляет обложку приложения.
+     * Удалить обложку приложения
      */
     deleteCover(requestParameters: DeleteCoverRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppResponseDto>;
 }

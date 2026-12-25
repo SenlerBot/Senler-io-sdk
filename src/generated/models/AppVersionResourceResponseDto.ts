@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,55 +14,55 @@
 
 import { mapValues } from '../runtime';
 /**
- * AppVersionResourceResponseDto.
+ * Поле AppVersionResourceResponseDto.
  * @export
  * @interface AppVersionResourceResponseDto
  */
 export interface AppVersionResourceResponseDto {
     /**
-     * ID
+     * Стабильный ID ресурса внутри приложения
      * @type {string}
      * @memberof AppVersionResourceResponseDto
      */
     appResourceId: string;
     /**
-     *
+     * Тип ресурса
      * @type {string}
      * @memberof AppVersionResourceResponseDto
      */
     type: AppVersionResourceResponseDtoTypeEnum;
     /**
-     * ID
+     * ID текущей исходной сущности в проекте разработчика
      * @type {string}
      * @memberof AppVersionResourceResponseDto
      */
     sourceResourceId: string;
     /**
-     *
+     * Последнее известное название исходной сущности
      * @type {string}
      * @memberof AppVersionResourceResponseDto
      */
     displayName: string;
     /**
-     *
+     * Последняя известная иконка или аватар исходной сущности
      * @type {string}
      * @memberof AppVersionResourceResponseDto
      */
     displayIconUrl: string | null;
     /**
-     *
+     * Ресурс выбран явно или автоматически добавлен как зависимость
      * @type {string}
      * @memberof AppVersionResourceResponseDto
      */
     inclusion: AppVersionResourceResponseDtoInclusionEnum;
     /**
-     * ID ,
+     * Стабильные ID ресурсов приложения, которым нужна эта зависимость
      * @type {Array<string>}
      * @memberof AppVersionResourceResponseDto
      */
     requiredByResourceIds: Array<string>;
     /**
-     * ID
+     * ID неизменяемой версии ресурса после публикации
      * @type {string}
      * @memberof AppVersionResourceResponseDto
      */

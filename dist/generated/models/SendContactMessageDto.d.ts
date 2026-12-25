@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,31 +10,31 @@
  * Do not edit the class manually.
  */
 /**
- * SendContactMessageDto.
+ * Поле SendContactMessageDto.
  * @export
  * @interface SendContactMessageDto
  */
 export interface SendContactMessageDto {
     /**
-     * ID , 24 . channel_id, . . . UUID channel_id.
+     * ID контакта в проекте, 24 шестнадцатеричных символа. Канал указывается отдельно в channel_id, если метод поддерживает выбор канала. Без канала система выберет доступный личный диалог. При указании канала отправка возможна только через него. Полный UUID канала передавайте отдельно в channel_id.
      * @type {string}
      * @memberof SendContactMessageDto
      */
     contactId: string;
     /**
-     * UUID . .
+     * UUID канала. Без указания канала выбирается доступная личная переписка с последним входящим сообщением.
      * @type {string}
      * @memberof SendContactMessageDto
      */
     channelId?: string;
     /**
-     *
+     * Текст личного сообщения
      * @type {string}
      * @memberof SendContactMessageDto
      */
     content: string;
     /**
-     * . .
+     * Ключ повторной отправки. При автоматическом выборе канала повтор использует первоначальный диалог.
      * @type {string}
      * @memberof SendContactMessageDto
      */

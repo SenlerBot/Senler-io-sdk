@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,31 +14,31 @@
 
 import { mapValues } from '../runtime';
 /**
- * AssignmentRuleChannelDto.
+ * Поле AssignmentRuleChannelDto.
  * @export
  * @interface AssignmentRuleChannelDto
  */
 export interface AssignmentRuleChannelDto {
     /**
-     * ID
+     * ID канала
      * @type {string}
      * @memberof AssignmentRuleChannelDto
      */
     id: string;
     /**
-     *
+     * Название канала
      * @type {string}
      * @memberof AssignmentRuleChannelDto
      */
     name?: string | null;
     /**
-     * ()
+     * Тип канала (платформа)
      * @type {string}
      * @memberof AssignmentRuleChannelDto
      */
     type?: string | null;
     /**
-     *
+     * Аватар канала
      * @type {string}
      * @memberof AssignmentRuleChannelDto
      */

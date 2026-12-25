@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,25 +29,25 @@ import {
 } from './StatisticsNullableProjectMoneyMetricDeltaDto';
 
 /**
- * StatisticsAiResponseCostComponentDto.
+ * Поле StatisticsAiResponseCostComponentDto.
  * @export
  * @interface StatisticsAiResponseCostComponentDto
  */
 export interface StatisticsAiResponseCostComponentDto {
     /**
-     *
+     * Списанные кредиты платформы
      * @type {StatisticsNullableCreditsMetricDeltaDto}
      * @memberof StatisticsAiResponseCostComponentDto
      */
     credits: StatisticsNullableCreditsMetricDeltaDto;
     /**
-     * event-time credit_rate; . billing credit-usage-summary. ;
+     * Технический денежный эквивалент кредитов по внутреннему event-time credit_rate; это не стоимость по оплаченному тарифу и не отдельное списание денег. Для клиентской стоимости используйте billing credit-usage-summary. Для всех компонентов завершённого ответа общий округлённый остаток распределяется по наибольшим дробным остаткам; для самостоятельной категории значение округляется после суммирования категории
      * @type {StatisticsNullableProjectMoneyMetricDeltaDto}
      * @memberof StatisticsAiResponseCostComponentDto
      */
     projectCurrencyCost: StatisticsNullableProjectMoneyMetricDeltaDto;
     /**
-     * , - , event-time
+     * Кредиты компонента, для которых денежный эквивалент не рассчитан из-за другой валюты, смешанного контекста или отсутствующего event-time курса
      * @type {StatisticsNullableCreditsMetricDeltaDto}
      * @memberof StatisticsAiResponseCostComponentDto
      */

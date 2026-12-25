@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,25 +12,25 @@
 import type { StatisticsNullableMetricDeltaDto } from './StatisticsNullableMetricDeltaDto';
 import type { StatisticsAiResponseCostComponentDto } from './StatisticsAiResponseCostComponentDto';
 /**
- * StatisticsAiResponseHostedToolsDto.
+ * Поле StatisticsAiResponseHostedToolsDto.
  * @export
  * @interface StatisticsAiResponseHostedToolsDto
  */
 export interface StatisticsAiResponseHostedToolsDto {
     /**
-     * ,
+     * Расходы на встроенные инструменты модели, уже включённые в итог ответа
      * @type {StatisticsAiResponseCostComponentDto}
      * @memberof StatisticsAiResponseHostedToolsDto
      */
     cost: StatisticsAiResponseCostComponentDto;
     /**
-     *
+     * Число вызовов встроенных инструментов модели
      * @type {StatisticsNullableMetricDeltaDto}
      * @memberof StatisticsAiResponseHostedToolsDto
      */
     calls: StatisticsNullableMetricDeltaDto;
     /**
-     * . , null
+     * Название единственного инструмента в выбранном периоде. Если инструментов несколько или вызовов не было, возвращается null
      * @type {string}
      * @memberof StatisticsAiResponseHostedToolsDto
      */

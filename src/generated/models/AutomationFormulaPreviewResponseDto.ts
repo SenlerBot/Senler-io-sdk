@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,25 +29,25 @@ import {
 } from './AutomationFormulaPreviewResponseDtoResult';
 
 /**
- * AutomationFormulaPreviewResponseDto.
+ * Поле AutomationFormulaPreviewResponseDto.
  * @export
  * @interface AutomationFormulaPreviewResponseDto
  */
 export interface AutomationFormulaPreviewResponseDto {
     /**
-     * valid.
+     * Поле valid.
      * @type {boolean}
      * @memberof AutomationFormulaPreviewResponseDto
      */
     valid: boolean;
     /**
-     * evaluated.
+     * Поле evaluated.
      * @type {boolean}
      * @memberof AutomationFormulaPreviewResponseDto
      */
     evaluated: boolean;
     /**
-     * variables[].reference.
+     * Ссылки на переменные для передачи в variables[].reference.
      * @type {Array<string>}
      * @memberof AutomationFormulaPreviewResponseDto
      */
@@ -59,13 +59,13 @@ export interface AutomationFormulaPreviewResponseDto {
      */
     result: AutomationFormulaPreviewResponseDtoResult | null;
     /**
-     * result type.
+     * Поле result type.
      * @type {string}
      * @memberof AutomationFormulaPreviewResponseDto
      */
     resultType: string | null;
     /**
-     * error.
+     * Поле error.
      * @type {AutomationFormulaIssueDto}
      * @memberof AutomationFormulaPreviewResponseDto
      */

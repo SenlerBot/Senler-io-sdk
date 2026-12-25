@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,31 +14,31 @@
 
 import { mapValues } from '../runtime';
 /**
- * KnowledgeTableSheetCurrentUserDto.
+ * Поле KnowledgeTableSheetCurrentUserDto.
  * @export
  * @interface KnowledgeTableSheetCurrentUserDto
  */
 export interface KnowledgeTableSheetCurrentUserDto {
     /**
-     * ID : UUID API- OAuth-
+     * ID инициатора сессии: UUID пользователя или идентификатор API-ключа либо установки OAuth-приложения
      * @type {string}
      * @memberof KnowledgeTableSheetCurrentUserDto
      */
     id: string;
     /**
-     *
+     * Отображаемое имя инициатора сессии
      * @type {string}
      * @memberof KnowledgeTableSheetCurrentUserDto
      */
     displayName: string;
     /**
-     * Email
+     * Email текущего пользователя
      * @type {string}
      * @memberof KnowledgeTableSheetCurrentUserDto
      */
     email?: string;
     /**
-     * URL
+     * URL аватара текущего пользователя
      * @type {string}
      * @memberof KnowledgeTableSheetCurrentUserDto
      */

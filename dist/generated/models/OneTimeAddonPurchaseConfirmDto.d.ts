@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,31 +10,31 @@
  * Do not edit the class manually.
  */
 /**
- * OneTimeAddonPurchaseConfirmDto.
+ * Поле OneTimeAddonPurchaseConfirmDto.
  * @export
  * @interface OneTimeAddonPurchaseConfirmDto
  */
 export interface OneTimeAddonPurchaseConfirmDto {
     /**
-     * addon id.
+     * Поле addon id.
      * @type {string}
      * @memberof OneTimeAddonPurchaseConfirmDto
      */
     addonId: string;
     /**
-     * use balance.
+     * Поле use balance.
      * @type {boolean}
      * @memberof OneTimeAddonPurchaseConfirmDto
      */
     useBalance?: boolean;
     /**
-     *
+     * Платёжная система для разовой оплаты
      * @type {string}
      * @memberof OneTimeAddonPurchaseConfirmDto
      */
     paySystemId?: string;
     /**
-     *
+     * Собственная сохранённая карта для этой покупки
      * @type {string}
      * @memberof OneTimeAddonPurchaseConfirmDto
      */

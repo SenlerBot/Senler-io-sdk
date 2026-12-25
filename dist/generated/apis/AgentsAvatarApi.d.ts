@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -31,33 +31,33 @@ export interface DraftAvatarFromUrlRequest {
  */
 export declare class AgentsAvatarApi extends runtime.BaseAPI {
     /**
-     * S3- .
-     * S3-
+     * Возвращает временную S3-ссылку для прямой загрузки аватара агента.
+     * Получить временную S3-ссылку для аватара агента
      */
     agentsAvatarAvatarUploadUrlRaw(requestParameters: AgentsAvatarAvatarUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<S3UploadUrlResponseDto>>;
     /**
-     * S3- .
-     * S3-
+     * Возвращает временную S3-ссылку для прямой загрузки аватара агента.
+     * Получить временную S3-ссылку для аватара агента
      */
     agentsAvatarAvatarUploadUrl(requestParameters: AgentsAvatarAvatarUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<S3UploadUrlResponseDto>;
     /**
-     * avatar_url . .
-     *
+     * Сохраняет avatar_url в черновик после проверки загруженного файла. Для применения опубликуйте агента.
+     * Сохранить загруженный аватар в черновик агента
      */
     draftAvatarConfirmRaw(requestParameters: DraftAvatarConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentDraftSettingsResponseDto>>;
     /**
-     * avatar_url . .
-     *
+     * Сохраняет avatar_url в черновик после проверки загруженного файла. Для применения опубликуйте агента.
+     * Сохранить загруженный аватар в черновик агента
      */
     draftAvatarConfirm(requestParameters: DraftAvatarConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDraftSettingsResponseDto>;
     /**
-     * PNG, JPEG WebP avatar_url . . 20 40 .
-     * URL attachment_id
+     * Сохраняет PNG, JPEG или WebP в хранилище и меняет только avatar_url черновика. Требуется отдельная публикация агента. Максимум 20 МБ и 40 мегапикселей.
+     * Установить аватар черновика агента по URL или attachment_id
      */
     draftAvatarFromUrlRaw(requestParameters: DraftAvatarFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentDraftSettingsResponseDto>>;
     /**
-     * PNG, JPEG WebP avatar_url . . 20 40 .
-     * URL attachment_id
+     * Сохраняет PNG, JPEG или WebP в хранилище и меняет только avatar_url черновика. Требуется отдельная публикация агента. Максимум 20 МБ и 40 мегапикселей.
+     * Установить аватар черновика агента по URL или attachment_id
      */
     draftAvatarFromUrl(requestParameters: DraftAvatarFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDraftSettingsResponseDto>;
 }

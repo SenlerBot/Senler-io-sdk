@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,67 +14,67 @@
 
 import { mapValues } from '../runtime';
 /**
- * AudioGenerationCostCabinetDto.
+ * Поле AudioGenerationCostCabinetDto.
  * @export
  * @interface AudioGenerationCostCabinetDto
  */
 export interface AudioGenerationCostCabinetDto {
     /**
-     *
+     * Модель
      * @type {string}
      * @memberof AudioGenerationCostCabinetDto
      */
     model?: string;
     /**
-     * -,
+     * Тип аудио-тарификации, по которому посчитана генерация
      * @type {string}
      * @memberof AudioGenerationCostCabinetDto
      */
     pricingType?: AudioGenerationCostCabinetDtoPricingTypeEnum;
     /**
-     *
+     * Количество символов
      * @type {number}
      * @memberof AudioGenerationCostCabinetDto
      */
     charCount?: number;
     /**
-     * UTF-8
+     * Количество UTF-8 байт во входном тексте
      * @type {number}
      * @memberof AudioGenerationCostCabinetDto
      */
     inputUtf8Bytes?: number;
     /**
-     * Text input
+     * Text input токены
      * @type {number}
      * @memberof AudioGenerationCostCabinetDto
      */
     textInputTokens?: number;
     /**
-     * Audio output
+     * Audio output токены
      * @type {number}
      * @memberof AudioGenerationCostCabinetDto
      */
     audioOutputTokens?: number;
     /**
-     * ()
+     * Длительность (секунды)
      * @type {number}
      * @memberof AudioGenerationCostCabinetDto
      */
     durationSeconds?: number;
     /**
-     *
+     * Режим генерации речи
      * @type {string}
      * @memberof AudioGenerationCostCabinetDto
      */
     mode?: AudioGenerationCostCabinetDtoModeEnum;
     /**
-     *
+     * Голос
      * @type {string}
      * @memberof AudioGenerationCostCabinetDto
      */
     voice?: string;
     /**
-     *
+     * Скорость
      * @type {number}
      * @memberof AudioGenerationCostCabinetDto
      */

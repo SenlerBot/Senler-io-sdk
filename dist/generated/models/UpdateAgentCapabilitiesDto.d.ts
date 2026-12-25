@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,295 +14,295 @@ import type { AgentAutomationCallDto } from './AgentAutomationCallDto';
 import type { AgentAssignmentPolicyDto } from './AgentAssignmentPolicyDto';
 import type { AgentAutomationEventPolicyDto } from './AgentAutomationEventPolicyDto';
 /**
- * UpdateAgentCapabilitiesDto.
+ * Поле UpdateAgentCapabilitiesDto.
  * @export
  * @interface UpdateAgentCapabilitiesDto
  */
 export interface UpdateAgentCapabilitiesDto {
     /**
-     *
+     * Живое голосовое общение
      * @type {boolean}
      * @memberof UpdateAgentCapabilitiesDto
      */
     enableLiveVoice?: boolean;
     /**
-     * UUID . .
+     * UUID модели живого голосового общения. Пустое значение выбирает доступную публичную модель.
      * @type {string}
      * @memberof UpdateAgentCapabilitiesDto
      */
     liveVoiceModelId?: string | null;
     /**
-     *
+     * Голос живого разговора
      * @type {string}
      * @memberof UpdateAgentCapabilitiesDto
      */
     liveVoiceVoice?: UpdateAgentCapabilitiesDtoLiveVoiceVoiceEnum;
     /**
-     *
+     * Озвучивать короткие комментарии о ходе работы
      * @type {boolean}
      * @memberof UpdateAgentCapabilitiesDto
      */
     liveVoiceCommentary?: boolean;
     /**
-     *
+     * Разрешить перебивать голосовой ответ
      * @type {boolean}
      * @memberof UpdateAgentCapabilitiesDto
      */
     liveVoiceInterruptions?: boolean;
     /**
-     * : , . .
+     * История для ответа агента: весь диалог, текущий сеанс с последнего начала общения или только текущий логический запрос. Инструкция и разрешённые данные контакта сохраняются во всех режимах.
      * @type {string}
      * @memberof UpdateAgentCapabilitiesDto
      */
     dialogContextMode?: UpdateAgentCapabilitiesDtoDialogContextModeEnum;
     /**
-     *
+     * Разрешить кнопки в ответах
      * @type {boolean}
      * @memberof UpdateAgentCapabilitiesDto
      */
     enableButtons?: boolean;
     /**
-     * . . .
+     * Лимит шагов работы с инструментами за один запрос. Один шаг может включать несколько вызовов инструментов. После достижения лимита агент предлагает продолжить работу.
      * @type {number}
      * @memberof UpdateAgentCapabilitiesDto
      */
     maxToolIterations?: number;
     /**
-     *
+     * Разрешить действия с элементами сайта через виджет
      * @type {boolean}
      * @memberof UpdateAgentCapabilitiesDto
      */
     enableWidgetPageActions?: boolean;
     /**
-     * (URL, S3, )
+     * Разрешить кастомные вложения (URL, S3, переиспользование)
      * @type {boolean}
      * @memberof UpdateAgentCapabilitiesDto
      */
     enableCustomAttachments?: boolean;
     /**
-     *
+     * Разрешить генерацию изображений
      * @type {boolean}
      * @memberof UpdateAgentCapabilitiesDto
      */
     enableImageGeneration?: boolean;
     /**
-     * ID . provider route .
+     * ID логической модели для генерации изображений. Конкретный provider route выбирается автоматически.
      * @type {string}
      * @memberof UpdateAgentCapabilitiesDto
      */
     imageGenerationModelId?: string | null;
     /**
-     * (TTS)
+     * Разрешить генерацию аудио (TTS)
      * @type {boolean}
      * @memberof UpdateAgentCapabilitiesDto
      */
     enableAudioGeneration?: boolean;
     /**
-     * UUID GET /api/ai/models. provider route .
+     * UUID логической модели для генерации аудио из GET /api/ai/models. Конкретный provider route выбирается автоматически.
      * @type {string}
      * @memberof UpdateAgentCapabilitiesDto
      */
     audioGenerationModelId?: string | null;
     /**
-     *
+     * Разрешить генерацию речи по образцу голоса из текущего диалога
      * @type {boolean}
      * @memberof UpdateAgentCapabilitiesDto
      */
     enableVoiceCloning?: boolean;
     /**
-     * UUID audio_generation stateless voice cloning GET /api/ai/models.
+     * UUID audio_generation модели с поддержкой stateless voice cloning из GET /api/ai/models.
      * @type {string}
      * @memberof UpdateAgentCapabilitiesDto
      */
     voiceCloningModelId?: string | null;
     /**
-     * (STT)
+     * Разрешить распознавание речи (STT)
      * @type {boolean}
      * @memberof UpdateAgentCapabilitiesDto
      */
     enableSpeechRecognition?: boolean;
     /**
-     * UUID GET /api/ai/models. provider route .
+     * UUID логической модели для распознавания речи из GET /api/ai/models. Конкретный provider route выбирается автоматически.
      * @type {string}
      * @memberof UpdateAgentCapabilitiesDto
      */
     speechRecognitionModelId?: string | null;
     /**
-     * (Vision)
+     * Разрешить распознавание изображений (Vision)
      * @type {boolean}
      * @memberof UpdateAgentCapabilitiesDto
      */
     enableImageRecognition?: boolean;
     /**
-     * ID . provider route .
+     * ID логической модели для распознавания изображений. Конкретный provider route выбирается автоматически.
      * @type {string}
      * @memberof UpdateAgentCapabilitiesDto
      */
     imageRecognitionModelId?: string | null;
     /**
-     * QR
+     * Разрешить генерацию QR кодов
      * @type {boolean}
      * @memberof UpdateAgentCapabilitiesDto
      */
     enableQrCode?: boolean;
     /**
-     * /
+     * Разрешить генерацию графиков/диаграмм
      * @type {boolean}
      * @memberof UpdateAgentCapabilitiesDto
      */
     enableChart?: boolean;
     /**
-     * - (OpenAI web_search tool)
+     * Разрешить веб-поиск (OpenAI web_search tool)
      * @type {boolean}
      * @memberof UpdateAgentCapabilitiesDto
      */
     enableWebSearch?: boolean;
     /**
-     * AI-
+     * Передавать актуальный график техподдержки в AI-контекст
      * @type {boolean}
      * @memberof UpdateAgentCapabilitiesDto
      */
     enableSupportScheduleContext?: boolean;
     /**
-     * (block_contact tool)
+     * Разрешить блокировать контактов (block_contact tool)
      * @type {boolean}
      * @memberof UpdateAgentCapabilitiesDto
      */
     enableContactBlocking?: boolean;
     /**
-     * . false , ; metrics_collection_enabled=true. , true enable_user_message=false. enable_preliminary_response. AI- .
+     * Готовить ответы и выполнять действия по инструкции агента. Если false — агент не готовит ответы и не выполняет инструменты, в том числе после подписки на сегмент; метрики собираются только при metrics_collection_enabled=true. Чтобы основной ответ оставался в кабинете, оставьте true и установите enable_user_message=false. Предварительные сообщения разрешаются отдельно через enable_preliminary_response. AI-обработка и сбор метрик могут расходовать кредиты даже без отправки ответа.
      * @type {boolean}
      * @memberof UpdateAgentCapabilitiesDto
      */
     enableAiResponse?: boolean;
     /**
-     * ,
+     * Отменять ожидающий ответ, если оператор проекта ответил раньше
      * @type {boolean}
      * @memberof UpdateAgentCapabilitiesDto
      */
     cancelPendingResponseOnProjectOperatorMessage?: boolean;
     /**
-     * ,
+     * Отменять ожидающий ответ, если автоматизация ответила раньше
      * @type {boolean}
      * @memberof UpdateAgentCapabilitiesDto
      */
     cancelPendingResponseOnAutomationMessage?: boolean;
     /**
-     *
+     * Правила реакции агента на события автоматизаций
      * @type {AgentAutomationEventPolicyDto}
      * @memberof UpdateAgentCapabilitiesDto
      */
     automationEventPolicy?: AgentAutomationEventPolicyDto;
     /**
-     * , , .
+     * Автоматизации, которые агент может вызывать, и настройки ожидания каждого вызова.
      * @type {Array<AgentAutomationCallDto>}
      * @memberof UpdateAgentCapabilitiesDto
      */
     callableAutomations?: Array<AgentAutomationCallDto>;
     /**
-     * . false ; enable_ai_response=true. enable_preliminary_response enable_user_message=false. AI- .
+     * Отправлять основной ответ клиенту. Если false — основной ответ сохраняется как внутреннее действие и не отправляется в чат; инструменты продолжают выполнять разрешённые действия при enable_ai_response=true. Предварительные сообщения управляются отдельно через enable_preliminary_response и могут отправляться при enable_user_message=false. Это не выключает AI-обработку и не переводит действия на ручное подтверждение.
      * @type {boolean}
      * @memberof UpdateAgentCapabilitiesDto
      */
     enableUserMessage?: boolean;
     /**
-     * streaming
+     * Включить streaming режим генерации ответа
      * @type {boolean}
      * @memberof UpdateAgentCapabilitiesDto
      */
     enableStreaming?: boolean;
     /**
-     *
+     * Не показывать превью ссылок в сообщениях агента
      * @type {boolean}
      * @memberof UpdateAgentCapabilitiesDto
      */
     disableLinkPreview?: boolean;
     /**
-     * . , .
+     * Отвечать на исходное сообщение контакта с цитатой. Отключение убирает цитату в мессенджерах, сохраняя адресата и ветку обсуждения.
      * @type {boolean}
      * @memberof UpdateAgentCapabilitiesDto
      */
     replyToSource?: boolean;
     /**
-     * , . : , Telegram, MAX, Discord .
+     * Отправлять статус набора текста, пока агент готовит ответ. Каналы: ВКонтакте, Telegram, MAX, Discord и виджет.
      * @type {boolean}
      * @memberof UpdateAgentCapabilitiesDto
      */
     enableTyping?: boolean;
     /**
-     * AI
+     * Индикатор работы AI в клиентском виджете
      * @type {string}
      * @memberof UpdateAgentCapabilitiesDto
      */
     widgetAiProgressMode?: UpdateAgentCapabilitiesDtoWidgetAiProgressModeEnum;
     /**
-     * . .
+     * Ставить новые вопросы в очередь в виджете. При конфликте используются настройки основного агента диалога.
      * @type {boolean}
      * @memberof UpdateAgentCapabilitiesDto
      */
     widgetQueueMessages?: boolean;
     /**
-     * . .
+     * Показывать посетителю запланированные действия в виджете. При конфликте используются настройки основного агента диалога.
      * @type {boolean}
      * @memberof UpdateAgentCapabilitiesDto
      */
     widgetShowScheduledActions?: boolean;
     /**
-     * . true send_preliminary_response tool
+     * Разрешить предварительные ответы. Если true — агент может отправить короткое сообщение перед долгой обработкой через send_preliminary_response tool
      * @type {boolean}
      * @memberof UpdateAgentCapabilitiesDto
      */
     enablePreliminaryResponse?: boolean;
     /**
-     * , , enable_ai_response=true. enable_user_message, enable_preliminary_response.
+     * Запускает агента при подписке контакта на сегмент, к которому привязан агент, если enable_ai_response=true. Отправка основного ответа клиенту зависит от enable_user_message, предварительных сообщений — от enable_preliminary_response.
      * @type {boolean}
      * @memberof UpdateAgentCapabilitiesDto
      */
     respondOnSegmentSubscription?: boolean;
     /**
-     * AI-. true ,
+     * Передавать реакции на сообщения в AI-контекст. Если true — агент видит реакцию и сообщение, к которому она относится
      * @type {boolean}
      * @memberof UpdateAgentCapabilitiesDto
      */
     enableMessageReactionsContext?: boolean;
     /**
-     * (skip_response tool). true
+     * Режим выборочных ответов (skip_response tool). Если true — агент может пропускать ответы
      * @type {boolean}
      * @memberof UpdateAgentCapabilitiesDto
      */
     enableSelectiveResponse?: boolean;
     /**
-     * . suggest_operator_reply tool.
+     * Разрешить подсказки оператору. Добавляет отдельный suggest_operator_reply tool.
      * @type {boolean}
      * @memberof UpdateAgentCapabilitiesDto
      */
     enableOperatorReplySuggestions?: boolean;
     /**
-     * (schedule_next_message tool)
+     * Включить планирование сообщений (schedule_next_message tool)
      * @type {boolean}
      * @memberof UpdateAgentCapabilitiesDto
      */
     enableScheduling?: boolean;
     /**
-     * (skip_metrics control_processing)
+     * Включить возможность пропуска метрик (skip_metrics в control_processing)
      * @type {boolean}
      * @memberof UpdateAgentCapabilitiesDto
      */
     enableSkipMetrics?: boolean;
     /**
-     * . API: mute_dialog.
+     * Включить отключение звуковых уведомлений диалога в таймерах. Имя параметра в API: mute_dialog.
      * @type {boolean}
      * @memberof UpdateAgentCapabilitiesDto
      */
     enableMuteDialog?: boolean;
     /**
-     * detach_from_dialog tool
+     * Разрешить агенту отвязываться от диалога через detach_from_dialog tool
      * @type {boolean}
      * @memberof UpdateAgentCapabilitiesDto
      */
     enableDetachFromDialog?: boolean;
     /**
-     * recipient messaging tools (mixed type)
+     * Кому агент может отправлять сообщения через recipient messaging tools (mixed type)
      * @type {{ [key: string]: any; }}
      * @memberof UpdateAgentCapabilitiesDto
      */
@@ -310,13 +310,13 @@ export interface UpdateAgentCapabilitiesDto {
         [key: string]: any;
     };
     /**
-     *
+     * Права на назначение других агентов в диалоге
      * @type {AgentAssignmentPolicyDto}
      * @memberof UpdateAgentCapabilitiesDto
      */
     agentAssignmentPolicy?: AgentAssignmentPolicyDto;
     /**
-     *
+     * Настройки передачи диалога оператору агентом
      * @type {OperatorHandoffPolicyDto}
      * @memberof UpdateAgentCapabilitiesDto
      */

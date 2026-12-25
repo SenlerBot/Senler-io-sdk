@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * ExportContactsParamsDto.
+ * Поле ExportContactsParamsDto.
  * @export
  * @interface ExportContactsParamsDto
  */
 export interface ExportContactsParamsDto {
     /**
-     *
+     * Формат экспорта
      * @type {string}
      * @memberof ExportContactsParamsDto
      */
     format: ExportContactsParamsDtoFormatEnum;
     /**
-     *
+     * Кодировка экспорта
      * @type {string}
      * @memberof ExportContactsParamsDto
      */
     encoding: ExportContactsParamsDtoEncodingEnum;
     /**
-     *
+     * Список полей для экспорта
      * @type {Array<string>}
      * @memberof ExportContactsParamsDto
      */

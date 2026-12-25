@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,25 +22,25 @@ import {
 } from './PaymentCheckoutDto';
 
 /**
- * CreateOrderResponseDto.
+ * Поле CreateOrderResponseDto.
  * @export
  * @interface CreateOrderResponseDto
  */
 export interface CreateOrderResponseDto {
     /**
-     * ID
+     * ID созданного заказа
      * @type {string}
      * @memberof CreateOrderResponseDto
      */
     orderId: string;
     /**
-     *
+     * Название платёжной системы
      * @type {string}
      * @memberof CreateOrderResponseDto
      */
     paySystemName: string;
     /**
-     * checkout
+     * Действие checkout
      * @type {PaymentCheckoutDto}
      * @memberof CreateOrderResponseDto
      */

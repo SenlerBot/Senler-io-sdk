@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,19 +10,19 @@
  * Do not edit the class manually.
  */
 /**
- * AppDescriptionDto.
+ * Поле AppDescriptionDto.
  * @export
  * @interface AppDescriptionDto
  */
 export interface AppDescriptionDto {
     /**
-     *
+     * Описание приложения на русском языке
      * @type {string}
      * @memberof AppDescriptionDto
      */
     ru: string;
     /**
-     *
+     * Описание приложения на английском языке
      * @type {string}
      * @memberof AppDescriptionDto
      */

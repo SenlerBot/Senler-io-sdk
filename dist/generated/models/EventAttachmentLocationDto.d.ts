@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,43 +10,43 @@
  * Do not edit the class manually.
  */
 /**
- * EventAttachmentLocationDto.
+ * Поле EventAttachmentLocationDto.
  * @export
  * @interface EventAttachmentLocationDto
  */
 export interface EventAttachmentLocationDto {
     /**
-     *
+     * Широта
      * @type {number}
      * @memberof EventAttachmentLocationDto
      */
     latitude: number;
     /**
-     *
+     * Долгота
      * @type {number}
      * @memberof EventAttachmentLocationDto
      */
     longitude: number;
     /**
-     * ,
+     * Название места, если платформа передала его
      * @type {string}
      * @memberof EventAttachmentLocationDto
      */
     title?: string;
     /**
-     * ,
+     * Адрес или текстовое описание места, если платформа передала его
      * @type {string}
      * @memberof EventAttachmentLocationDto
      */
     address?: string;
     /**
-     *
+     * Точность координат в метрах
      * @type {number}
      * @memberof EventAttachmentLocationDto
      */
     horizontalAccuracy?: number;
     /**
-     * live-location ,
+     * Период live-location в секундах, если поддерживается платформой
      * @type {number}
      * @memberof EventAttachmentLocationDto
      */

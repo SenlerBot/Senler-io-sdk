@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,67 +14,67 @@
 
 import { mapValues } from '../runtime';
 /**
- * MAXChannelDataDto.
+ * Поле MAXChannelDataDto.
  * @export
  * @interface MAXChannelDataDto
  */
 export interface MAXChannelDataDto {
     /**
-     * ID MAX
+     * ID MAX бота
      * @type {string}
      * @memberof MAXChannelDataDto
      */
     botId?: string;
     /**
-     * Username MAX
+     * Username MAX бота
      * @type {string}
      * @memberof MAXChannelDataDto
      */
     botUsername?: string;
     /**
-     * MAX
+     * Имя MAX бота
      * @type {string}
      * @memberof MAXChannelDataDto
      */
     botName?: string;
     /**
-     * URL MAX
+     * URL аватара MAX бота
      * @type {string}
      * @memberof MAXChannelDataDto
      */
     botAvatarUrl?: string;
     /**
-     * ID MAX API
+     * ID подписки от MAX API
      * @type {string}
      * @memberof MAXChannelDataDto
      */
     subscriptionId?: string;
     /**
-     *
+     * Включен ли вебхук
      * @type {boolean}
      * @memberof MAXChannelDataDto
      */
     webhookEnabled?: boolean;
     /**
-     *
+     * Статус вебхука
      * @type {string}
      * @memberof MAXChannelDataDto
      */
     webhookStatus?: MAXChannelDataDtoWebhookStatusEnum;
     /**
-     * ( )
+     * Ошибка вебхука (если есть)
      * @type {string}
      * @memberof MAXChannelDataDto
      */
     webhookError?: string;
     /**
-     * ( )
+     * Предупреждение вебхука (если есть)
      * @type {string}
      * @memberof MAXChannelDataDto
      */
     webhookWarning?: string;
     /**
-     *
+     * Время последней фактической проверки вебхука на стороне платформы
      * @type {string}
      * @memberof MAXChannelDataDto
      */

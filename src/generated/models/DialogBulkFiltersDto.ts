@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,235 +14,235 @@
 
 import { mapValues } from '../runtime';
 /**
- * DialogBulkFiltersDto.
+ * Поле DialogBulkFiltersDto.
  * @export
  * @interface DialogBulkFiltersDto
  */
 export interface DialogBulkFiltersDto {
     /**
-     * . , .
+     * Только доступные получатели сообщений. Продолжение страницы определяется курсором, а при поиске — исходным размером страницы.
      * @type {boolean}
      * @memberof DialogBulkFiltersDto
      */
     messageRecipientsOnly?: boolean;
     /**
-     * (UUID )
+     * Фильтр по назначенным операторам (UUID пользователей)
      * @type {Array<string>}
      * @memberof DialogBulkFiltersDto
      */
     operatorUserIds?: Array<string>;
     /**
-     *
+     * Фильтр по ответственным группам операторов
      * @type {Array<string>}
      * @memberof DialogBulkFiltersDto
      */
     supportGroupId?: Array<string>;
     /**
-     *
+     * Показать диалоги без ответственной группы
      * @type {string}
      * @memberof DialogBulkFiltersDto
      */
     supportGroupAssignment?: DialogBulkFiltersDtoSupportGroupAssignmentEnum;
     /**
-     * active , snoozed , all
+     * active — не отложенные, snoozed — отложенные, all — любые
      * @type {string}
      * @memberof DialogBulkFiltersDto
      */
     snoozeStatus?: DialogBulkFiltersDtoSnoozeStatusEnum;
     /**
-     * ( 2 )
+     * Текстовый поиск по содержимому сообщений (минимум 2 символа)
      * @type {string}
      * @memberof DialogBulkFiltersDto
      */
     q?: string;
     /**
-     * . false search.total_matches .
+     * Вычислять количество совпадений внутри каждого найденного диалога. При false поле search.total_matches отсутствует.
      * @type {boolean}
      * @memberof DialogBulkFiltersDto
      */
     includeMatchCounts?: boolean;
     /**
-     * q. false total . cursor- .
+     * Вычислять общее количество диалогов при текстовом поиске по q. При false поле total отсутствует. Не влияет на cursor-пагинацию без текста.
      * @type {boolean}
      * @memberof DialogBulkFiltersDto
      */
     includeTotal?: boolean;
     /**
-     * UUID (, 20 ).
+     * Фильтр по UUID каналов (массив, до 20 элементов).
      * @type {Array<string>}
      * @memberof DialogBulkFiltersDto
      */
     channelId?: Array<string>;
     /**
-     * UUID (, 20 )
+     * Фильтр по UUID агентов (массив, до 20 элементов)
      * @type {Array<string>}
      * @memberof DialogBulkFiltersDto
      */
     agentId?: Array<string>;
     /**
-     * , . .
+     * История тестов, созданных для этого агента. Не зависит от текущих назначений агентов.
      * @type {string}
      * @memberof DialogBulkFiltersDto
      */
     testAgentId?: string;
     /**
-     * ID
+     * Фильтр тестовых диалогов по ID автоматизации
      * @type {string}
      * @memberof DialogBulkFiltersDto
      */
     testAutomationId?: string;
     /**
-     *
+     * Фильтр тестовых диалогов по стартовому узлу автоматизации
      * @type {string}
      * @memberof DialogBulkFiltersDto
      */
     testAutomationTriggerNodeId?: string;
     /**
-     *
+     * Фильтр тестовых диалогов по сессии проверки триггера
      * @type {string}
      * @memberof DialogBulkFiltersDto
      */
     testAutomationTriggerSessionId?: string;
     /**
-     * ID , 24 . channel_id, . UUID channel_id.
+     * ID контакта в проекте, 24 шестнадцатеричных символа. Канал указывается отдельно в channel_id, если метод поддерживает выбор канала. Для ограничения по каналам передайте их UUID в отдельном фильтре channel_id.
      * @type {string}
      * @memberof DialogBulkFiltersDto
      */
     contactId?: string;
     /**
-     * 20 . ID , 24 . channel_id, .
+     * До 20 контактов проекта. Каждый элемент — ID контакта в проекте, 24 шестнадцатеричных символа. Канал указывается отдельно в channel_id, если метод поддерживает выбор канала.
      * @type {Array<string>}
      * @memberof DialogBulkFiltersDto
      */
     contactIds?: Array<string>;
     /**
-     * ID (ObjectId, , 100 )
+     * Фильтр по ID диалогов (ObjectId, массив, до 100 элементов)
      * @type {Array<string>}
      * @memberof DialogBulkFiltersDto
      */
     dialogIds?: Array<string>;
     /**
-     * . dialog_ids.
+     * Непрозрачная ссылка на сохранённую выборку диалогов из аналитики. Нельзя передавать вместе с dialog_ids.
      * @type {string}
      * @memberof DialogBulkFiltersDto
      */
     selectionRef?: string;
     /**
-     * . active completed ( archived)
+     * Фильтр по статусу диалога. Если не указан — возвращаются active и completed (без archived)
      * @type {string}
      * @memberof DialogBulkFiltersDto
      */
     status?: DialogBulkFiltersDtoStatusEnum;
     /**
-     * : answered - , unanswered -
+     * Фильтр по статусу ответа операторской стороны: answered - клиенту ответили, unanswered - клиент ждёт ответа
      * @type {string}
      * @memberof DialogBulkFiltersDto
      */
     operatorResponseStatus?: DialogBulkFiltersDtoOperatorResponseStatusEnum;
     /**
-     * : unanswered -
+     * Фильтр по статусу ответа контакта: unanswered - ждём ответа клиента на последнее исходящее сообщение
      * @type {string}
      * @memberof DialogBulkFiltersDto
      */
     contactResponseStatus?: DialogBulkFiltersDtoContactResponseStatusEnum;
     /**
-     * : me - , none -
+     * Фильтр по назначению оператора: me - назначенные на текущего пользователя, none - свободные
      * @type {string}
      * @memberof DialogBulkFiltersDto
      */
     operatorAssignment?: DialogBulkFiltersDtoOperatorAssignmentEnum;
     /**
-     * UUID
+     * Фильтр по UUID назначенного оператора
      * @type {string}
      * @memberof DialogBulkFiltersDto
      */
     operatorUserId?: string;
     /**
-     *
+     * Фильтр по типу диалога
      * @type {string}
      * @memberof DialogBulkFiltersDto
      */
     dialogType?: DialogBulkFiltersDtoDialogTypeEnum;
     /**
-     * ID ( VK/TG)
+     * Внешний ID диалога (для VK/TG)
      * @type {string}
      * @memberof DialogBulkFiltersDto
      */
     externalDialogId?: string;
     /**
-     * leaf space ID (ObjectId, , 20 )
+     * Фильтр по leaf space ID (ObjectId, массив, до 20 элементов)
      * @type {Array<string>}
      * @memberof DialogBulkFiltersDto
      */
     spaceId?: Array<string>;
     /**
-     * space path (space_ids ObjectId, 20 )
+     * Фильтр по любому уровню space path (space_ids содержит хотя бы один ObjectId, до 20 элементов)
      * @type {Array<string>}
      * @memberof DialogBulkFiltersDto
      */
     spaceIds?: Array<string>;
     /**
-     * : true - , false - , -
+     * Фильтр по наличию канала: true - только с каналом, false - только без канала, не передан - без фильтра
      * @type {boolean}
      * @memberof DialogBulkFiltersDto
      */
     hasChannel?: boolean;
     /**
-     * : true - , false -
+     * Фильтр по наличию контакта: true - только с контактом, false - только без контакта
      * @type {boolean}
      * @memberof DialogBulkFiltersDto
      */
     hasContact?: boolean;
     /**
-     * : true - , false -
+     * Фильтр по наличию событий: true - только с событиями, false - только без событий
      * @type {boolean}
      * @memberof DialogBulkFiltersDto
      */
     hasEvents?: boolean;
     /**
-     *
+     * Наличие заметок у сообщений диалога
      * @type {boolean}
      * @memberof DialogBulkFiltersDto
      */
     hasMessageNotes?: boolean;
     /**
-     * : true - , false -
+     * Фильтр по тестовым диалогам: true - только тестовые, false - без тестовых
      * @type {boolean}
      * @memberof DialogBulkFiltersDto
      */
     isTest?: boolean;
     /**
-     * : true - , false -
+     * Фильтр по отключенной автопривязке: true - только такие диалоги, false - только обычные
      * @type {boolean}
      * @memberof DialogBulkFiltersDto
      */
     autoAssignDisabled?: boolean;
     /**
-     * : all - , muted - , not_muted -
+     * Фильтр по отключению звуковых уведомлений: all - все диалоги, muted - звук отключён, not_muted - звук включён
      * @type {string}
      * @memberof DialogBulkFiltersDto
      */
     muteStatus?: DialogBulkFiltersDtoMuteStatusEnum;
     /**
-     * spam- email-: all - , spam - , not_spam -
+     * Фильтр по spam-статусу email-диалога: all - все, spam - только спам, not_spam - без спама
      * @type {string}
      * @memberof DialogBulkFiltersDto
      */
     spamStatus?: DialogBulkFiltersDtoSpamStatusEnum;
     /**
-     * ( , 50 )
+     * Теги для фильтрации (массив строк, до 50 элементов)
      * @type {Array<string>}
      * @memberof DialogBulkFiltersDto
      */
     tags?: Array<string>;
     /**
-     * (started_at >= )
+     * Начало временного диапазона (started_at >= значение)
      * @type {string}
      * @memberof DialogBulkFiltersDto
      */
     startedAfter?: string;
     /**
-     * (started_at <= )
+     * Конец временного диапазона (started_at <= значение)
      * @type {string}
      * @memberof DialogBulkFiltersDto
      */

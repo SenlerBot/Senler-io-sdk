@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,61 +10,61 @@
  * Do not edit the class manually.
  */
 /**
- * FunnelAppReportRecordDto.
+ * Поле FunnelAppReportRecordDto.
  * @export
  * @interface FunnelAppReportRecordDto
  */
 export interface FunnelAppReportRecordDto {
     /**
-     * ID
+     * Стабильный ID факта у источника
      * @type {string}
      * @memberof FunnelAppReportRecordDto
      */
     id: string;
     /**
-     *
+     * Внешний идентификатор
      * @type {string}
      * @memberof FunnelAppReportRecordDto
      */
     externalId: string | null;
     /**
-     * ID
+     * ID контакта
      * @type {string}
      * @memberof FunnelAppReportRecordDto
      */
     contactId?: string | null;
     /**
-     *
+     * Канал события
      * @type {string}
      * @memberof FunnelAppReportRecordDto
      */
     channelId?: string | null;
     /**
-     * , null . null current.
+     * Дата факта, null для интервального итога или текущего состояния без даты. Все три поля времени могут быть null только в режиме current.
      * @type {Date}
      * @memberof FunnelAppReportRecordDto
      */
     occurredAt: Date | null;
     /**
-     *
+     * Начало интервала включительно
      * @type {Date}
      * @memberof FunnelAppReportRecordDto
      */
     dateFrom: Date | null;
     /**
-     *
+     * Конец интервала не включается
      * @type {Date}
      * @memberof FunnelAppReportRecordDto
      */
     dateTo: Date | null;
     /**
-     *
+     * Значение показателя
      * @type {number}
      * @memberof FunnelAppReportRecordDto
      */
     value: number;
     /**
-     *
+     * Результат сопоставления с контактами
      * @type {string}
      * @memberof FunnelAppReportRecordDto
      */

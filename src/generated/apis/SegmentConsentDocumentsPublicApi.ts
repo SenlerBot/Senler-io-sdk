@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -35,8 +35,8 @@ export interface GetConsentsRequest {
 export class SegmentConsentDocumentsPublicApi extends runtime.BaseAPI {
 
     /**
-     * .
-     *
+     * Перенаправляет ранее выданную ссылку документа на каноническую страницу проекта.
+     * Открыть публичную страницу соглашения сегмента
      */
     async getConsentsRaw(requestParameters: GetConsentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ErrorResponse>> {
         if (requestParameters['segmentPublicId'] == null) {
@@ -79,8 +79,8 @@ export class SegmentConsentDocumentsPublicApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Перенаправляет ранее выданную ссылку документа на каноническую страницу проекта.
+     * Открыть публичную страницу соглашения сегмента
      */
     async getConsents(requestParameters: GetConsentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ErrorResponse> {
         const response = await this.getConsentsRaw(requestParameters, initOverrides);

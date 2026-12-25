@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,49 +14,49 @@
 
 import { mapValues } from '../runtime';
 /**
- * SegmentMembershipResponseDto.
+ * Поле SegmentMembershipResponseDto.
  * @export
  * @interface SegmentMembershipResponseDto
  */
 export interface SegmentMembershipResponseDto {
     /**
-     * ID
+     * ID сегмента
      * @type {string}
      * @memberof SegmentMembershipResponseDto
      */
     segmentId: string;
     /**
-     *
+     * Текущее участие в сегменте
      * @type {boolean}
      * @memberof SegmentMembershipResponseDto
      */
     isMember: boolean;
     /**
-     *
+     * Когда контакт добавлен в сегмент
      * @type {Date}
      * @memberof SegmentMembershipResponseDto
      */
     subscribedAt?: Date | null;
     /**
-     *
+     * Когда контакт вышел из сегмента
      * @type {Date}
      * @memberof SegmentMembershipResponseDto
      */
     unsubscribedAt?: Date | null;
     /**
-     *
+     * Источник подписки
      * @type {string}
      * @memberof SegmentMembershipResponseDto
      */
     source?: string | null;
     /**
-     * UUID -
+     * UUID канала-источника
      * @type {string}
      * @memberof SegmentMembershipResponseDto
      */
     sourceChannelId?: string | null;
     /**
-     *
+     * Данные источника подписки
      * @type {{ [key: string]: any; }}
      * @memberof SegmentMembershipResponseDto
      */

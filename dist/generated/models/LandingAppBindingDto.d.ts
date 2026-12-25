@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * LandingAppBindingDto.
+ * Поле LandingAppBindingDto.
  * @export
  * @interface LandingAppBindingDto
  */
 export interface LandingAppBindingDto {
     /**
-     * ID
+     * ID активного подключения плагина в этом проекте
      * @type {string}
      * @memberof LandingAppBindingDto
      */
     installationId: string;
     /**
-     * visitor-
+     * Точное имя visitor-действия из каталога плагина
      * @type {string}
      * @memberof LandingAppBindingDto
      */
     methodName: string;
     /**
-     * JSON Schema , 16 . .
+     * Публичные настройки действия по JSON Schema плагина, до 16 КБ. Без паролей и ключей.
      * @type {{ [key: string]: any; }}
      * @memberof LandingAppBindingDto
      */

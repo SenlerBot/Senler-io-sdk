@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,13 +10,13 @@
  * Do not edit the class manually.
  */
 /**
- * AppWebhookDeliveryResolvedResponseDto.
+ * Поле AppWebhookDeliveryResolvedResponseDto.
  * @export
  * @interface AppWebhookDeliveryResolvedResponseDto
  */
 export interface AppWebhookDeliveryResolvedResponseDto {
     /**
-     * ok.
+     * Поле ok.
      * @type {boolean}
      * @memberof AppWebhookDeliveryResolvedResponseDto
      */

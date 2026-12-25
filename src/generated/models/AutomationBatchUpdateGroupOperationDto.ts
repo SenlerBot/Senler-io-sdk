@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,61 +22,61 @@ import {
 } from './AutomationGroupBoundsDto';
 
 /**
- * AutomationBatchUpdateGroupOperationDto.
+ * Поле AutomationBatchUpdateGroupOperationDto.
  * @export
  * @interface AutomationBatchUpdateGroupOperationDto
  */
 export interface AutomationBatchUpdateGroupOperationDto {
     /**
-     * .
+     * Изменить визуальную группу.
      * @type {string}
      * @memberof AutomationBatchUpdateGroupOperationDto
      */
     kind: AutomationBatchUpdateGroupOperationDtoKindEnum;
     /**
-     * instance_id . expected_draft_revision.
+     * instance_id исходной группы. Дополнительная проверка к expected_draft_revision.
      * @type {string}
      * @memberof AutomationBatchUpdateGroupOperationDto
      */
     expectedInstanceId?: string;
     /**
-     * UUID .
+     * UUID группы.
      * @type {string}
      * @memberof AutomationBatchUpdateGroupOperationDto
      */
     groupId: string;
     /**
-     * .
+     * Новый заголовок группы.
      * @type {string}
      * @memberof AutomationBatchUpdateGroupOperationDto
      */
     title?: string;
     /**
-     * .
+     * Новое описание группы.
      * @type {string}
      * @memberof AutomationBatchUpdateGroupOperationDto
      */
     description?: string;
     /**
-     * .
+     * Новое положение или размер.
      * @type {AutomationGroupBoundsDto}
      * @memberof AutomationBatchUpdateGroupOperationDto
      */
     bounds?: AutomationGroupBoundsDto;
     /**
-     * .
+     * Новый состав группы.
      * @type {Array<string>}
      * @memberof AutomationBatchUpdateGroupOperationDto
      */
     nodeIds?: Array<string>;
     /**
-     * , .
+     * Ожидаемая ревизия заголовка, описания и состава.
      * @type {number}
      * @memberof AutomationBatchUpdateGroupOperationDto
      */
     expectedContentRevision?: number;
     /**
-     * .
+     * Ожидаемая ревизия положения и размера.
      * @type {number}
      * @memberof AutomationBatchUpdateGroupOperationDto
      */

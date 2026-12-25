@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,25 +14,25 @@
 
 import { mapValues } from '../runtime';
 /**
- * CreateOAuthLoginContinuationResponseDto.
+ * Поле CreateOAuthLoginContinuationResponseDto.
  * @export
  * @interface CreateOAuthLoginContinuationResponseDto
  */
 export interface CreateOAuthLoginContinuationResponseDto {
     /**
-     * OAuth-
+     * Короткоживущий токен для продолжения OAuth-входа
      * @type {string}
      * @memberof CreateOAuthLoginContinuationResponseDto
      */
     continuationToken: string;
     /**
-     * URL OAuth-
+     * Относительный URL для продолжения сохранённого OAuth-запроса
      * @type {string}
      * @memberof CreateOAuthLoginContinuationResponseDto
      */
     authorizeUrl: string;
     /**
-     *
+     * Срок действия продолжения входа в секундах
      * @type {number}
      * @memberof CreateOAuthLoginContinuationResponseDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,79 +12,79 @@
 import type { BookingExpectedPriceDto } from './BookingExpectedPriceDto';
 import type { BookingAppointmentStatus } from './BookingAppointmentStatus';
 /**
- * BookingChangeAppointmentDto.
+ * Поле BookingChangeAppointmentDto.
  * @export
  * @interface BookingChangeAppointmentDto
  */
 export interface BookingChangeAppointmentDto {
     /**
-     * ID
+     * ID выбранного группового занятия
      * @type {string}
      * @memberof BookingChangeAppointmentDto
      */
     sessionId?: string;
     /**
-     * . session_changed.
+     * Версия выбранного занятия. При изменении занятия после выбора запись отклоняется с session_changed.
      * @type {number}
      * @memberof BookingChangeAppointmentDto
      */
     expectedSessionRevision?: number;
     /**
-     * specialist_id . ID . .
+     * Вместо specialist_id для визита. По одному ID специалиста на каждую услугу в порядке визита. Один специалист может повторяться.
      * @type {Array<string>}
      * @memberof BookingChangeAppointmentDto
      */
     specialistIds?: Array<string>;
     /**
-     * . .
+     * Версии всех записей в порядке услуг. Сотрудник передаёт их при переносе или изменении статуса всего визита.
      * @type {Array<number>}
      * @memberof BookingChangeAppointmentDto
      */
     visitRevisions?: Array<number>;
     /**
-     * . .
+     * Подтверждённая новая цена за место при переносе отдельной записи. Без этого поля сохраняется прежняя цена.
      * @type {BookingExpectedPriceDto}
      * @memberof BookingChangeAppointmentDto
      */
     recalculatePrice?: BookingExpectedPriceDto;
     /**
-     * , . .
+     * Начало занятия, на автоматическую запись в которое клиент явно согласился. Передавать только после согласия клиента.
      * @type {Date}
      * @memberof BookingChangeAppointmentDto
      */
     waitlistConsentStartsAt?: Date;
     /**
-     * ID
+     * ID изменяемой записи
      * @type {string}
      * @memberof BookingChangeAppointmentDto
      */
     id: string;
     /**
-     *
+     * Версия изменяемой записи
      * @type {number}
      * @memberof BookingChangeAppointmentDto
      */
     expectedRevision: number;
     /**
-     *
+     * Новый мастер для индивидуальной записи
      * @type {string}
      * @memberof BookingChangeAppointmentDto
      */
     specialistId?: string;
     /**
-     *
+     * Новое абсолютное время индивидуальной записи
      * @type {Date}
      * @memberof BookingChangeAppointmentDto
      */
     startsAt?: Date;
     /**
-     *
+     * Новое состояние
      * @type {BookingAppointmentStatus}
      * @memberof BookingChangeAppointmentDto
      */
     status?: BookingAppointmentStatus;
     /**
-     *
+     * Новое количество мест
      * @type {number}
      * @memberof BookingChangeAppointmentDto
      */

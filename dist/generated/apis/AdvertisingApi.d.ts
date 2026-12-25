@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -118,173 +118,173 @@ export interface SummariesRecommendationsDraftRequest {
  */
 export declare class AdvertisingApi extends runtime.BaseAPI {
     /**
-     * , .
-     *
+     * Запрашивает импорт доступных кампаний, групп и объявлений из рекламной сети.
+     * Обновить кампании
      */
     accountsRefreshRaw(requestParameters: AccountsRefreshRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AdAcceptedDto>>;
     /**
-     * , .
-     *
+     * Запрашивает импорт доступных кампаний, групп и объявлений из рекламной сети.
+     * Обновить кампании
      */
     accountsRefresh(requestParameters: AccountsRefreshRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdAcceptedDto>;
     /**
-     * . , total_budget_minor 190 weekly_budget_minor . . end_date=null.
-     *
+     * Проверяет настройки и версию черновика. Для Директа укажи один бюджет, total_budget_minor на 1–90 полных дней или weekly_budget_minor на календарную неделю. При редактировании передавай только изменяемые настройки. Для снятия даты окончания Директа укажи end_date=null.
+     * Сохранить черновик рекламы
      */
     draftsRaw(requestParameters: DraftsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AdDraftResponseDto>>;
     /**
-     * . , total_budget_minor 190 weekly_budget_minor . . end_date=null.
-     *
+     * Проверяет настройки и версию черновика. Для Директа укажи один бюджет, total_budget_minor на 1–90 полных дней или weekly_budget_minor на календарную неделю. При редактировании передавай только изменяемые настройки. Для снятия даты окончания Директа укажи end_date=null.
+     * Сохранить черновик рекламы
      */
     drafts(requestParameters: DraftsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdDraftResponseDto>;
     /**
-     * , . campaigns_access = active. audiences_access = active.
-     *
+     * Возвращает привязанные кабинеты, состояние оплаты и доступы. Для автоматического выбора используй только кабинеты с campaigns_access = active. Для синхронизации аудиторий требуется audiences_access = active.
+     * Кабинеты проекта
      */
     getAccountsRaw(requestParameters: GetAccountsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AdAccountResponseDto>>>;
     /**
-     * , . campaigns_access = active. audiences_access = active.
-     *
+     * Возвращает привязанные кабинеты, состояние оплаты и доступы. Для автоматического выбора используй только кабинеты с campaigns_access = active. Для синхронизации аудиторий требуется audiences_access = active.
+     * Кабинеты проекта
      */
     getAccounts(requestParameters: GetAccountsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AdAccountResponseDto>>;
     /**
-     * (search ), , , , , .
-     *
+     * Выбор регионов (search по названию), изображений, пакетов, фидов, целей, счётчиков из кампаний или готовых аудиторий кабинета.
+     * Варианты рекламных настроек
      */
     getAccountsOptionsRaw(requestParameters: GetAccountsOptionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AdOptionDto>>>;
     /**
-     * (search ), , , , , .
-     *
+     * Выбор регионов (search по названию), изображений, пакетов, фидов, целей, счётчиков из кампаний или готовых аудиторий кабинета.
+     * Варианты рекламных настроек
      */
     getAccountsOptions(requestParameters: GetAccountsOptionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AdOptionDto>>;
     /**
-     * Senler .
-     *
+     * Возвращает связи сегментов Senler со списками рекламных площадок.
+     * Рекламные аудитории
      */
     getAudiencesRaw(requestParameters: GetAudiencesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AdAudiencePageDto>>;
     /**
-     * Senler .
-     *
+     * Возвращает связи сегментов Senler со списками рекламных площадок.
+     * Рекламные аудитории
      */
     getAudiences(requestParameters: GetAudiencesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdAudiencePageDto>;
     /**
-     * .
-     *
+     * Возвращает состояние связи сегмента со списком на площадке.
+     * Открыть рекламную аудиторию
      */
     getAudiences2Raw(requestParameters: GetAudiences2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AdAudienceResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает состояние связи сегмента со списком на площадке.
+     * Открыть рекламную аудиторию
      */
     getAudiences2(requestParameters: GetAudiences2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdAudienceResponseDto>;
     /**
-     * .
-     *
+     * Показывает рекламные черновики проекта и подтверждённые размещения.
+     * Черновики рекламы
      */
     getDraftsRaw(requestParameters: GetDraftsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AdDraftPageDto>>;
     /**
-     * .
-     *
+     * Показывает рекламные черновики проекта и подтверждённые размещения.
+     * Черновики рекламы
      */
     getDrafts(requestParameters: GetDraftsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdDraftPageDto>;
     /**
-     * .
-     *
+     * Возвращает сохранённую версию настроек по каждому кабинету.
+     * Открыть рекламный черновик
      */
     getDrafts2Raw(requestParameters: GetDrafts2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AdDraftResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает сохранённую версию настроек по каждому кабинету.
+     * Открыть рекламный черновик
      */
     getDrafts2(requestParameters: GetDrafts2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdDraftResponseDto>;
     /**
-     * .
-     *
+     * Показывает известный результат каждого подтверждённого размещения.
+     * Результат запуска по кабинетам
      */
     getDraftsResultsRaw(requestParameters: GetDraftsResultsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AdOperationResponseDto>>>;
     /**
-     * .
-     *
+     * Показывает известный результат каждого подтверждённого размещения.
+     * Результат запуска по кабинетам
      */
     getDraftsResults(requestParameters: GetDraftsResultsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AdOperationResponseDto>>;
     /**
-     * Senler.
-     *
+     * Обменивает одноразовый код и возвращает управление в кабинет Senler.
+     * Результат рекламной авторизации
      */
     getOauthCallbackRaw(requestParameters: GetOauthCallbackRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<string>>;
     /**
-     * Senler.
-     *
+     * Обменивает одноразовый код и возвращает управление в кабинет Senler.
+     * Результат рекламной авторизации
      */
     getOauthCallback(requestParameters: GetOauthCallbackRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<string>;
     /**
-     * , , Senler.
-     * ,
+     * Возвращает страницу объектов, включая кампании, созданные вне Senler.
+     * Кампании, группы и объявления
      */
     getObjectsRaw(requestParameters: GetObjectsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AdObjectPageDto>>;
     /**
-     * , , Senler.
-     * ,
+     * Возвращает страницу объектов, включая кампании, созданные вне Senler.
+     * Кампании, группы и объявления
      */
     getObjects(requestParameters: GetObjectsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdObjectPageDto>;
     /**
-     * , .
-     *
+     * Возвращает настройки, формат и идентификатор последней прочитанной версии.
+     * Настройки рекламного объекта
      */
     getObjects2Raw(requestParameters: GetObjects2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AdObjectResponseDto>>;
     /**
-     * , .
-     *
+     * Возвращает настройки, формат и идентификатор последней прочитанной версии.
+     * Настройки рекламного объекта
      */
     getObjects2(requestParameters: GetObjects2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdObjectResponseDto>;
     /**
-     * , , - .
-     *
+     * Возвращает показы, клики, расходы и атрибутированные бизнес-события за период.
+     * Показатели рекламной кампании
      */
     getObjectsStatisticsRaw(requestParameters: GetObjectsStatisticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AdCampaignMetricsDto>>;
     /**
-     * , , - .
-     *
+     * Возвращает показы, клики, расходы и атрибутированные бизнес-события за период.
+     * Показатели рекламной кампании
      */
     getObjectsStatistics(requestParameters: GetObjectsStatisticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdCampaignMetricsDto>;
     /**
-     * .
-     *
+     * Возвращает типы и версии форматов выбранной площадки.
+     * Доступные рекламные форматы
      */
     getTypesRaw(requestParameters: GetTypesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AdFormatResponseDto>>>;
     /**
-     * .
-     *
+     * Возвращает типы и версии форматов выбранной площадки.
+     * Доступные рекламные форматы
      */
     getTypes(requestParameters: GetTypesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AdFormatResponseDto>>;
     /**
-     * JSON Schema .
-     *
+     * Возвращает JSON Schema выбранной версии для заполнения и проверки полей.
+     * Параметры рекламного формата
      */
     getTypesDescribeRaw(requestParameters: GetTypesDescribeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AdFormatResponseDto>>;
     /**
-     * JSON Schema .
-     *
+     * Возвращает JSON Schema выбранной версии для заполнения и проверки полей.
+     * Параметры рекламного формата
      */
     getTypesDescribe(requestParameters: GetTypesDescribeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdFormatResponseDto>;
     /**
-     * . .
-     *
+     * Создаёт повторно используемую ссылку по опубликованному входу в бота проекта. Вставьте её в объявление для учёта записей и оплат этой кампании.
+     * Получить ссылку на бота для кампании
      */
     objectsBotLinkRaw(requestParameters: ObjectsBotLinkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AdBotLinkDto>>;
     /**
-     * . .
-     *
+     * Создаёт повторно используемую ссылку по опубликованному входу в бота проекта. Вставьте её в объявление для учёта записей и оплат этой кампании.
+     * Получить ссылку на бота для кампании
      */
     objectsBotLink(requestParameters: ObjectsBotLinkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdBotLinkDto>;
     /**
-     * . .
-     *
+     * Сохраняет редактируемый черновик для проверенного сегмента и кабинета из сводки. Повторное открытие возвращает тот же черновик.
+     * Подготовить рекламу из рекомендации
      */
     summariesRecommendationsDraftRaw(requestParameters: SummariesRecommendationsDraftRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AdDraftResponseDto>>;
     /**
-     * . .
-     *
+     * Сохраняет редактируемый черновик для проверенного сегмента и кабинета из сводки. Повторное открытие возвращает тот же черновик.
+     * Подготовить рекламу из рекомендации
      */
     summariesRecommendationsDraft(requestParameters: SummariesRecommendationsDraftRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdDraftResponseDto>;
 }

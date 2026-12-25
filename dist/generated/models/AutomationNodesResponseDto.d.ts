@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,49 +12,49 @@
 import type { AutomationSelectedNodeDto } from './AutomationSelectedNodeDto';
 import type { AutomationEdgeResponseDto } from './AutomationEdgeResponseDto';
 /**
- * AutomationNodesResponseDto.
+ * Поле AutomationNodesResponseDto.
  * @export
  * @interface AutomationNodesResponseDto
  */
 export interface AutomationNodesResponseDto {
     /**
-     * .
+     * Прочитанный вариант схемы.
      * @type {string}
      * @memberof AutomationNodesResponseDto
      */
     view: AutomationNodesResponseDtoViewEnum;
     /**
-     * . expected_revision .
+     * Ревизия черновика или номер опубликованной версии. Передайте как expected_revision для согласованного следующего чтения.
      * @type {number}
      * @memberof AutomationNodesResponseDto
      */
     revision: number;
     /**
-     * ID ; null .
+     * ID опубликованной версии; null для черновика.
      * @type {string}
      * @memberof AutomationNodesResponseDto
      */
     versionId: string | null;
     /**
-     * .
+     * Полные настройки только выбранных шагов.
      * @type {Array<AutomationSelectedNodeDto>}
      * @memberof AutomationNodesResponseDto
      */
     nodes: Array<AutomationSelectedNodeDto>;
     /**
-     * ID, .
+     * Запрошенные ID, отсутствующие в этой версии автоматизации.
      * @type {Array<string>}
      * @memberof AutomationNodesResponseDto
      */
     missingNodeIds: Array<string>;
     /**
-     * .
+     * Страница входящих и исходящих связей.
      * @type {Array<AutomationEdgeResponseDto>}
      * @memberof AutomationNodesResponseDto
      */
     edges?: Array<AutomationEdgeResponseDto>;
     /**
-     * ; null, .
+     * Курсор следующей страницы связей; null, если продолжения нет или связи не запрашивались.
      * @type {string}
      * @memberof AutomationNodesResponseDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,37 +10,37 @@
  * Do not edit the class manually.
  */
 /**
- * AgentOverallStatsDto.
+ * Поле AgentOverallStatsDto.
  * @export
  * @interface AgentOverallStatsDto
  */
 export interface AgentOverallStatsDto {
     /**
-     *
+     * Количество диалогов за период
      * @type {number}
      * @memberof AgentOverallStatsDto
      */
     dialogsCount: number;
     /**
-     *
+     * Количество сообщений за период
      * @type {number}
      * @memberof AgentOverallStatsDto
      */
     messagesCount: number;
     /**
-     *
+     * Среднее время ответа в мс
      * @type {number}
      * @memberof AgentOverallStatsDto
      */
     avgResponseTime: number;
     /**
-     * (0-100)
+     * Процент ошибок (0-100)
      * @type {number}
      * @memberof AgentOverallStatsDto
      */
     errorRate: number;
     /**
-     * % ( sales-)
+     * Конверсия в % (для sales-агентов)
      * @type {number}
      * @memberof AgentOverallStatsDto
      */

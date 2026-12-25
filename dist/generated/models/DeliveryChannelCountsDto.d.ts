@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,97 +10,97 @@
  * Do not edit the class manually.
  */
 /**
- * DeliveryChannelCountsDto.
+ * Поле DeliveryChannelCountsDto.
  * @export
  * @interface DeliveryChannelCountsDto
  */
 export interface DeliveryChannelCountsDto {
     /**
-     *
+     * Все контакты запуска
      * @type {number}
      * @memberof DeliveryChannelCountsDto
      */
     all: number;
     /**
-     * ; . delivered.
+     * Сообщение передано на отправку без зафиксированного отказа; включает ожидание подтверждения платформы. Для подтверждённой доставки используйте delivered.
      * @type {number}
      * @memberof DeliveryChannelCountsDto
      */
     sent: number;
     /**
-     * . .
+     * Платформа подтвердила приём сообщения. Это не подтверждение прочтения получателем.
      * @type {number}
      * @memberof DeliveryChannelCountsDto
      */
     delivered: number;
     /**
-     * , .
+     * Сообщение передано на отправку, но подтверждение платформы ещё не получено.
      * @type {number}
      * @memberof DeliveryChannelCountsDto
      */
     pendingDelivery: number;
     /**
-     *
+     * Есть подтверждение прочтения
      * @type {number}
      * @memberof DeliveryChannelCountsDto
      */
     read: number;
     /**
-     * ,
+     * Отправлено, подтверждение прочтения не зарегистрировано
      * @type {number}
      * @memberof DeliveryChannelCountsDto
      */
     readUnconfirmed: number;
     /**
-     * ,
+     * Количество получателей, перешедших по персональной ссылке
      * @type {number}
      * @memberof DeliveryChannelCountsDto
      */
     clicked: number;
     /**
-     * ,
+     * Количество всех переходов, включая повторные
      * @type {number}
      * @memberof DeliveryChannelCountsDto
      */
     clicks: number;
     /**
-     * ,
+     * Получатели, подтвердившие отписку по ссылке запуска
      * @type {number}
      * @memberof DeliveryChannelCountsDto
      */
     unsubscribed: number;
     /**
-     *
+     * Получатели сообщений с отслеживаемыми ссылками
      * @type {number}
      * @memberof DeliveryChannelCountsDto
      */
     withLinks: number;
     /**
-     *
+     * Получатели сообщений с персональной ссылкой отписки
      * @type {number}
      * @memberof DeliveryChannelCountsDto
      */
     withUnsubscribe: number;
     /**
-     *
+     * Отправка или доставка завершилась ошибкой
      * @type {number}
      * @memberof DeliveryChannelCountsDto
      */
     failed: number;
     /**
-     *
+     * Сообщение не отправлялось
      * @type {number}
      * @memberof DeliveryChannelCountsDto
      */
     notSent: number;
     /**
-     * UUID
+     * UUID канала отправки
      * @type {string}
      * @memberof DeliveryChannelCountsDto
      */
     channelId: string;
     /**
-     *
+     * Тип канала отправки
      * @type {string}
      * @memberof DeliveryChannelCountsDto
      */

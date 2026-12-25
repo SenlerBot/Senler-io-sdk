@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,43 +10,43 @@
  * Do not edit the class manually.
  */
 /**
- * BookingResourceDto.
+ * Поле BookingResourceDto.
  * @export
  * @interface BookingResourceDto
  */
 export interface BookingResourceDto {
     /**
-     * ID
+     * ID сущности
      * @type {string}
      * @memberof BookingResourceDto
      */
     id: string;
     /**
-     *
+     * Версия для защиты от перезаписи чужих изменений
      * @type {number}
      * @memberof BookingResourceDto
      */
     revision: number;
     /**
-     *
+     * Название ресурса
      * @type {string}
      * @memberof BookingResourceDto
      */
     name: string;
     /**
-     *
+     * Количество одновременно доступных единиц ресурса
      * @type {number}
      * @memberof BookingResourceDto
      */
     capacity: number;
     /**
-     *
+     * Ресурс доступен
      * @type {boolean}
      * @memberof BookingResourceDto
      */
     isEnabled: boolean;
     /**
-     *
+     * Тип ресурса или пустая строка
      * @type {string}
      * @memberof BookingResourceDto
      */

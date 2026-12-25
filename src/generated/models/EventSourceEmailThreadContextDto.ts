@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -36,37 +36,37 @@ import {
 } from './AnalyticsSnapshotDto';
 
 /**
- * EventSourceEmailThreadContextDto.
+ * Поле EventSourceEmailThreadContextDto.
  * @export
  * @interface EventSourceEmailThreadContextDto
  */
 export interface EventSourceEmailThreadContextDto {
     /**
-     * . AI.
+     * Снимок аналитики текущего визита. Не передаётся в инструкцию AI.
      * @type {Array<AnalyticsSnapshotDto>}
      * @memberof EventSourceEmailThreadContextDto
      */
     analytics?: Array<AnalyticsSnapshotDto>;
     /**
-     *
+     * Направление события
      * @type {string}
      * @memberof EventSourceEmailThreadContextDto
      */
     direction: EventSourceEmailThreadContextDtoDirectionEnum;
     /**
-     * UTM-
+     * UTM-метки источника
      * @type {EventAttributionDto}
      * @memberof EventSourceEmailThreadContextDto
      */
     attribution?: EventAttributionDto;
     /**
-     *
+     * Тип источника события
      * @type {string}
      * @memberof EventSourceEmailThreadContextDto
      */
     kind: EventSourceEmailThreadContextDtoKindEnum;
     /**
-     * Email
+     * Данные источника Email
      * @type {EventSourceEmailThreadDataDto}
      * @memberof EventSourceEmailThreadContextDto
      */

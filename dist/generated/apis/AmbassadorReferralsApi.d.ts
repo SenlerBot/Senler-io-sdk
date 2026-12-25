@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -20,13 +20,13 @@ export interface AmbassadorReferralsCreateRequest {
  */
 export declare class AmbassadorReferralsApi extends runtime.BaseAPI {
     /**
-     * . unique_id UUID ; ambassador_id 1-ID 2-ID Telegram. .
-     * Ambassador
+     * Проверяет секрет комнаты и защитный код. unique_id — UUID проекта; ambassador_id — 1-ID ВК или 2-ID Telegram. Повторы не выдают награду дважды.
+     * Принять активацию промокода Ambassador
      */
     ambassadorReferralsCreateRaw(requestParameters: AmbassadorReferralsCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AmbassadorWebhookResponseDto>>;
     /**
-     * . unique_id UUID ; ambassador_id 1-ID 2-ID Telegram. .
-     * Ambassador
+     * Проверяет секрет комнаты и защитный код. unique_id — UUID проекта; ambassador_id — 1-ID ВК или 2-ID Telegram. Повторы не выдают награду дважды.
+     * Принять активацию промокода Ambassador
      */
     ambassadorReferralsCreate(requestParameters: AmbassadorReferralsCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AmbassadorWebhookResponseDto>;
 }

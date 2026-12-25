@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,67 +12,67 @@
 import type { KnowledgeTableSheetWorkbookSessionDto } from './KnowledgeTableSheetWorkbookSessionDto';
 import type { KnowledgeTableSheetCurrentUserDto } from './KnowledgeTableSheetCurrentUserDto';
 /**
- * KnowledgeTableSheetSessionResponseDto.
+ * Поле KnowledgeTableSheetSessionResponseDto.
  * @export
  * @interface KnowledgeTableSheetSessionResponseDto
  */
 export interface KnowledgeTableSheetSessionResponseDto {
     /**
-     * UUID
+     * UUID таблицы базы данных
      * @type {string}
      * @memberof KnowledgeTableSheetSessionResponseDto
      */
     tableId: string;
     /**
-     * UUID
+     * UUID проекта
      * @type {string}
      * @memberof KnowledgeTableSheetSessionResponseDto
      */
     projectId: string;
     /**
-     * ID -
+     * ID приложения-владельца документации
      * @type {string}
      * @memberof KnowledgeTableSheetSessionResponseDto
      */
     appId?: string | null;
     /**
-     *
+     * Название таблицы базы данных
      * @type {string}
      * @memberof KnowledgeTableSheetSessionResponseDto
      */
     tableName: string;
     /**
-     *
+     * Роль инициатора в сессии редактирования таблицы
      * @type {string}
      * @memberof KnowledgeTableSheetSessionResponseDto
      */
     role: KnowledgeTableSheetSessionResponseDtoRoleEnum;
     /**
-     *
+     * Разрешено ли инициатору сессии редактировать таблицу
      * @type {boolean}
      * @memberof KnowledgeTableSheetSessionResponseDto
      */
     canEdit: boolean;
     /**
-     * JWT-
+     * JWT-токен доступа к табличному редактору
      * @type {string}
      * @memberof KnowledgeTableSheetSessionResponseDto
      */
     sheetAccessToken: string;
     /**
-     * JWT-
+     * Дата и время истечения JWT-токена доступа к табличному редактору
      * @type {Date}
      * @memberof KnowledgeTableSheetSessionResponseDto
      */
     sheetAccessTokenExpiresAt: Date;
     /**
-     * , API- OAuth-,
+     * Пользователь, API-ключ или OAuth-приложение, от имени которого открыта сессия
      * @type {KnowledgeTableSheetCurrentUserDto}
      * @memberof KnowledgeTableSheetSessionResponseDto
      */
     currentUser: KnowledgeTableSheetCurrentUserDto;
     /**
-     *
+     * Параметры подключения к совместному редактированию таблицы
      * @type {KnowledgeTableSheetWorkbookSessionDto}
      * @memberof KnowledgeTableSheetSessionResponseDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,55 +12,55 @@
 import type { ContactTableMappingDto } from './ContactTableMappingDto';
 import type { ContactTableDto } from './ContactTableDto';
 /**
- * StartContactTableDto.
+ * Поле StartContactTableDto.
  * @export
  * @interface StartContactTableDto
  */
 export interface StartContactTableDto {
     /**
-     *
+     * Идентификатор канала импорта
      * @type {string}
      * @memberof StartContactTableDto
      */
     channelId: string;
     /**
-     *
+     * Столбцы и строки таблицы для сопоставления полей и проверки импорта
      * @type {ContactTableDto}
      * @memberof StartContactTableDto
      */
     table: ContactTableDto;
     /**
-     * GPT Luna .
+     * Использовать GPT Luna для неоднозначных столбцов. Ручной выбор доступен всегда
      * @type {boolean}
      * @memberof StartContactTableDto
      */
     useAi?: boolean;
     /**
-     * mappings.
+     * Список значений поля mappings.
      * @type {Array<ContactTableMappingDto>}
      * @memberof StartContactTableDto
      */
     mappings: Array<ContactTableMappingDto>;
     /**
-     * create , . update , . upsert . ID .
+     * create добавляет только тех, кого ещё нет в выбранном канале. update дополняет тех, кто в нём уже есть. upsert выполняет оба действия. При совпадении платформы и внешнего ID используется та же карточка проекта.
      * @type {string}
      * @memberof StartContactTableDto
      */
     mode: StartContactTableDtoModeEnum;
     /**
-     * fill , keep , replace . . .
+     * fill заполняет пустые поля, keep сохраняет текущие значения, replace заменяет их непустыми значениями из файла. Правило поля имеет приоритет. Переменные контакта общие для всех его каналов.
      * @type {string}
      * @memberof StartContactTableDto
      */
     policy: StartContactTableDtoPolicyEnum;
     /**
-     * .
+     * Контрольная сумма актуального предпросмотра. Устаревший предпросмотр отклоняется
      * @type {string}
      * @memberof StartContactTableDto
      */
     fingerprint: string;
     /**
-     *
+     * Явное согласие пропустить строки с ошибками или конфликтами
      * @type {boolean}
      * @memberof StartContactTableDto
      */

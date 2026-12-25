@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -43,79 +43,79 @@ import {
 } from './LandingExperimentMarkerDto';
 
 /**
- * LandingResolvedResponseDto.
+ * Поле LandingResolvedResponseDto.
  * @export
  * @interface LandingResolvedResponseDto
  */
 export interface LandingResolvedResponseDto {
     /**
-     *
+     * Краткосрочный доступ к действиям плагинов
      * @type {string}
      * @memberof LandingResolvedResponseDto
      */
     appToken: string | null;
     /**
-     *
+     * Краткосрочный доступ к записи на услуги
      * @type {string}
      * @memberof LandingResolvedResponseDto
      */
     bookingToken: string | null;
     /**
-     * ; resume_expires_at
+     * Возобновление исходного контекста без повторного выбора блоков; действует до resume_expires_at
      * @type {string}
      * @memberof LandingResolvedResponseDto
      */
     resumeToken: string | null;
     /**
-     * , Unix milliseconds;
+     * Абсолютный срок возобновления, Unix milliseconds; продление его не изменяет
      * @type {number}
      * @memberof LandingResolvedResponseDto
      */
     resumeExpiresAt: number | null;
     /**
-     *
+     * Непрозрачный идентификатор посетителя и подтверждённой личности для восстановления незавершённой операции
      * @type {string}
      * @memberof LandingResolvedResponseDto
      */
     actorKey: string | null;
     /**
-     *
+     * Подготовленная для показа публикация подписной страницы
      * @type {LandingPublicResponseDto}
      * @memberof LandingResolvedResponseDto
      */
     landing: LandingPublicResponseDto;
     /**
-     * visit id.
+     * Поле visit id.
      * @type {string}
      * @memberof LandingResolvedResponseDto
      */
     visitId: string;
     /**
-     * page variant id.
+     * Поле page variant id.
      * @type {string}
      * @memberof LandingResolvedResponseDto
      */
     pageVariantId: string;
     /**
-     * selected blocks.
+     * Список значений поля selected blocks.
      * @type {Array<LandingResolvedBlockDto>}
      * @memberof LandingResolvedResponseDto
      */
     selectedBlocks: Array<LandingResolvedBlockDto>;
     /**
-     * . null
+     * Непрозрачный токен событий. null для принудительного просмотра
      * @type {string}
      * @memberof LandingResolvedResponseDto
      */
     eventToken: string | null;
     /**
-     * exposure markers.
+     * Список значений поля exposure markers.
      * @type {Array<LandingExperimentMarkerDto>}
      * @memberof LandingResolvedResponseDto
      */
     exposureMarkers: Array<LandingExperimentMarkerDto>;
     /**
-     * ; . .
+     * Совместимость с сохранёнными публичными клиентами; сервер пока возвращает пустой массив. Новые клиенты не должны зависеть от наличия поля.
      * @type {Array<LandingExperimentExposureDto>}
      * @memberof LandingResolvedResponseDto
      * @deprecated

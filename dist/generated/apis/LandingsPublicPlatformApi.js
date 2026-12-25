@@ -3,7 +3,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -54,8 +54,8 @@ const index_1 = require("../models/index");
  */
 class LandingsPublicPlatformApi extends runtime.BaseAPI {
     /**
-     * VK App .
-     * VK App
+     * Проверяет подписанный контекст VK App и возвращает публичные идентификаторы проекта и канала запуска.
+     * Определить проект и канал запуска VK App лендингов
      */
     async landingsPlatformVkAppContextResolveRaw(requestParameters, initOverrides) {
         if (requestParameters['resolveLandingVkAppContextDto'] == null) {
@@ -77,16 +77,16 @@ class LandingsPublicPlatformApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingVkAppContextResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * VK App .
-     * VK App
+     * Проверяет подписанный контекст VK App и возвращает публичные идентификаторы проекта и канала запуска.
+     * Определить проект и канал запуска VK App лендингов
      */
     async landingsPlatformVkAppContextResolve(requestParameters, initOverrides) {
         const response = await this.landingsPlatformVkAppContextResolveRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * VK App .
-     * VK App
+     * Проверяет контекст запуска VK App и сохраняет подтвержденную установку приложения для сообщества.
+     * Подтвердить установку VK App лендингов
      */
     async landingsPlatformVkAppInstallationConfirmRaw(requestParameters, initOverrides) {
         if (requestParameters['confirmLandingVkAppInstallationDto'] == null) {
@@ -108,16 +108,16 @@ class LandingsPublicPlatformApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingVkAppInstallationResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * VK App .
-     * VK App
+     * Проверяет контекст запуска VK App и сохраняет подтвержденную установку приложения для сообщества.
+     * Подтвердить установку VK App лендингов
      */
     async landingsPlatformVkAppInstallationConfirm(requestParameters, initOverrides) {
         const response = await this.landingsPlatformVkAppInstallationConfirmRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * MAX Mini App .
-     * MAX Mini App
+     * Проверяет одноразовый код из MAX Mini App и завершает привязку приложения к каналу проекта.
+     * Подтвердить MAX Mini App лендингов
      */
     async projectsLandingsPlatformMaxMiniAppVerificationConfirmRaw(requestParameters, initOverrides) {
         if (requestParameters['projectPublicId'] == null) {
@@ -142,16 +142,16 @@ class LandingsPublicPlatformApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingMaxMiniAppVerificationConfirmResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * MAX Mini App .
-     * MAX Mini App
+     * Проверяет одноразовый код из MAX Mini App и завершает привязку приложения к каналу проекта.
+     * Подтвердить MAX Mini App лендингов
      */
     async projectsLandingsPlatformMaxMiniAppVerificationConfirm(requestParameters, initOverrides) {
         const response = await this.projectsLandingsPlatformMaxMiniAppVerificationConfirmRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
-     * Telegram Mini App .
-     * Telegram Mini App
+     * Проверяет одноразовый код из Telegram Mini App и завершает привязку приложения к каналу проекта.
+     * Подтвердить Telegram Mini App лендингов
      */
     async projectsLandingsPlatformTelegramMiniAppVerificationConfirmRaw(requestParameters, initOverrides) {
         if (requestParameters['projectPublicId'] == null) {
@@ -176,8 +176,8 @@ class LandingsPublicPlatformApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingTelegramMiniAppVerificationConfirmResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * Telegram Mini App .
-     * Telegram Mini App
+     * Проверяет одноразовый код из Telegram Mini App и завершает привязку приложения к каналу проекта.
+     * Подтвердить Telegram Mini App лендингов
      */
     async projectsLandingsPlatformTelegramMiniAppVerificationConfirm(requestParameters, initOverrides) {
         const response = await this.projectsLandingsPlatformTelegramMiniAppVerificationConfirmRaw(requestParameters, initOverrides);

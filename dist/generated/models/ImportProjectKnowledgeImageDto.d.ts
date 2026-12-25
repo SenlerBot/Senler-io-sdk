@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,61 +10,61 @@
  * Do not edit the class manually.
  */
 /**
- * ImportProjectKnowledgeImageDto.
+ * Поле ImportProjectKnowledgeImageDto.
  * @export
  * @interface ImportProjectKnowledgeImageDto
  */
 export interface ImportProjectKnowledgeImageDto {
     /**
-     * HTTP(S) URL , storage_url . url attachment_id. PUT .
+     * Публичный HTTP(S) URL файла поддерживаемого методом формата, включая storage_url из генерации. Укажите ровно одно из url или attachment_id. Сервер сам скачивает и подтверждает файл без PUT и браузера.
      * @type {string}
      * @memberof ImportProjectKnowledgeImageDto
      */
     url?: string;
     /**
-     * ID - URL. fileId : url. . : . .
+     * ID готового медиа-вложения из сообщения или генерации вместо URL. Это не fileId из подтверждения загрузки: для повторного импорта такой загрузки используйте её url. Требуется право чтения исходного диалога. Исключение: собственное вложение пользователя в текущем разговоре с помощником кабинета при подтверждённой сервером личности. Права на целевой ресурс обязательны в обоих случаях.
      * @type {string}
      * @memberof ImportProjectKnowledgeImageDto
      */
     attachmentId?: string;
     /**
-     * . .
+     * Имя импортированного файла. Формат и размер проверяются по содержимому файла.
      * @type {string}
      * @memberof ImportProjectKnowledgeImageDto
      */
     fileName?: string;
     /**
-     * . 24 . . : API 409 24 ; .
+     * Ключ повтора операции в пределах пользователя и целевого ресурса. Успешный результат хранится 24 часа. Повтор с другими параметрами отклоняется. При сбое после начала применения результат может быть неизвестен: API возвращает 409 и блокирует повторное применение на 24 часа; сначала проверьте целевой ресурс.
      * @type {string}
      * @memberof ImportProjectKnowledgeImageDto
      */
     idempotencyKey?: string;
     /**
-     * UUID . null .
+     * UUID папки назначения. null или отсутствие поля сохраняет файл в корне.
      * @type {string}
      * @memberof ImportProjectKnowledgeImageDto
      */
     folderId?: string | null;
     /**
-     * .
+     * Название файла в базе данных.
      * @type {string}
      * @memberof ImportProjectKnowledgeImageDto
      */
     title?: string;
     /**
-     * .
+     * Язык документации и распознавания.
      * @type {string}
      * @memberof ImportProjectKnowledgeImageDto
      */
     locale?: ImportProjectKnowledgeImageDtoLocaleEnum;
     /**
-     * . ; none AI-.
+     * Режим распознавания изображения. При включении используется существующая очередь обработки и биллинг проекта; none сохраняет оригинал без AI-распознавания.
      * @type {string}
      * @memberof ImportProjectKnowledgeImageDto
      */
     imageRecognitionMode?: ImportProjectKnowledgeImageDtoImageRecognitionModeEnum;
     /**
-     * UUID , .
+     * UUID проекта, в базу данных которого сохраняется изображение.
      * @type {string}
      * @memberof ImportProjectKnowledgeImageDto
      */

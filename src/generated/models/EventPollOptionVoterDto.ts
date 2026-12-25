@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,43 +22,43 @@ import {
 } from './EventSenderDto';
 
 /**
- * EventPollOptionVoterDto.
+ * Поле EventPollOptionVoterDto.
  * @export
  * @interface EventPollOptionVoterDto
  */
 export interface EventPollOptionVoterDto {
     /**
-     * ID
+     * ID проголосовавшего пользователя на платформе
      * @type {string}
      * @memberof EventPollOptionVoterDto
      */
     voterId: string;
     /**
-     * ID ,
+     * ID контакта, если проголосовавший уже есть в базе
      * @type {string}
      * @memberof EventPollOptionVoterDto
      */
     contactId?: string;
     /**
-     * URL ,
+     * URL профиля проголосовавшего на платформе, если контакта нет в базе
      * @type {string}
      * @memberof EventPollOptionVoterDto
      */
     platformProfileUrl?: string;
     /**
-     * ID
+     * ID события голоса
      * @type {string}
      * @memberof EventPollOptionVoterDto
      */
     eventId?: string;
     /**
-     *
+     * Проголосовавший участник
      * @type {EventSenderDto}
      * @memberof EventPollOptionVoterDto
      */
     sender?: EventSenderDto;
     /**
-     *
+     * Когда голос был зафиксирован
      * @type {Date}
      * @memberof EventPollOptionVoterDto
      */

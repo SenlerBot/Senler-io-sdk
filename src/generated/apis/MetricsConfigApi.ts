@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -36,8 +37,8 @@ export interface GetMetricsConfigRequest {
 export class MetricsConfigApi extends runtime.BaseAPI {
 
     /**
-     * , .
-     *
+     * Возвращает режим каждого раздела, ручной выбор и итоговый набор действующих метрик.
+     * Получить полную конфигурацию метрик агента
      */
     async getMetricsConfigRaw(requestParameters: GetMetricsConfigRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentMetricsConfigurationDto>> {
         if (requestParameters['agentId'] == null) {
@@ -55,24 +56,7 @@ export class MetricsConfigApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{agentId}/metrics-config`.replace(`{${"agentId"}}`, encodeURIComponent(String(requestParameters['agentId']))),
             method: 'GET',
@@ -84,8 +68,8 @@ export class MetricsConfigApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает режим каждого раздела, ручной выбор и итоговый набор действующих метрик.
+     * Получить полную конфигурацию метрик агента
      */
     async getMetricsConfig(requestParameters: GetMetricsConfigRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentMetricsConfigurationDto> {
         const response = await this.getMetricsConfigRaw(requestParameters, initOverrides);

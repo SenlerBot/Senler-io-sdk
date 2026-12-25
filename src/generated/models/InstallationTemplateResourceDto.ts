@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,31 +14,31 @@
 
 import { mapValues } from '../runtime';
 /**
- * InstallationTemplateResourceDto.
+ * Поле InstallationTemplateResourceDto.
  * @export
  * @interface InstallationTemplateResourceDto
  */
 export interface InstallationTemplateResourceDto {
     /**
-     *
+     * Тип ресурса
      * @type {string}
      * @memberof InstallationTemplateResourceDto
      */
     resourceType: InstallationTemplateResourceDtoResourceTypeEnum;
     /**
-     *
+     * Название ресурса
      * @type {string}
      * @memberof InstallationTemplateResourceDto
      */
     name: string;
     /**
-     *
+     * Идентификатор ресурса в этом проекте
      * @type {string}
      * @memberof InstallationTemplateResourceDto
      */
     targetId?: string;
     /**
-     *
+     * Ресурс будет использован без копирования
      * @type {boolean}
      * @memberof InstallationTemplateResourceDto
      */

@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -98,8 +99,8 @@ export interface ProcessesListRequest {
 export class ProcessesApi extends runtime.BaseAPI {
 
     /**
-     * null, .
-     * Senler.ru
+     * Возвращает состояние последнего процесса импорта подписчиков указанного канала или null, если импорт ещё не запускался.
+     * Последняя загрузка контактов канала из Senler.ru
      */
     async getImportSenlerContactsRaw(requestParameters: GetImportSenlerContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SenlerImportStatusDto>> {
         if (requestParameters['channelId'] == null) {
@@ -117,24 +118,7 @@ export class ProcessesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/processes/import-senler-contacts/{channelId}`.replace(`{${"channelId"}}`, encodeURIComponent(String(requestParameters['channelId']))),
             method: 'GET',
@@ -146,8 +130,8 @@ export class ProcessesApi extends runtime.BaseAPI {
     }
 
     /**
-     * null, .
-     * Senler.ru
+     * Возвращает состояние последнего процесса импорта подписчиков указанного канала или null, если импорт ещё не запускался.
+     * Последняя загрузка контактов канала из Senler.ru
      */
     async getImportSenlerContacts(requestParameters: GetImportSenlerContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SenlerImportStatusDto> {
         const response = await this.getImportSenlerContactsRaw(requestParameters, initOverrides);
@@ -155,8 +139,8 @@ export class ProcessesApi extends runtime.BaseAPI {
     }
 
     /**
-     * processes_access:project:{projectId}. subscription_token getData: async () => ({ authorization: subscription_token }).  ** :** - process_created - process_updated , - process_deleted
-     *
+     * Возвращает подтверждение доступа для канала processes_access:project:{projectId}. Передавайте subscription_token через getData: async () => ({ authorization: subscription_token }).  **События в канале:** - process_created — создан новый процесс - process_updated — обновился статус, прогресс или результат процесса - process_deleted — процесс удалён из журнала
+     * Получить токен подписки на обновления процессов
      */
     async getRealtimeTokenRaw(requestParameters: GetRealtimeTokenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CentrifugoSubscriptionDto>> {
         if (requestParameters['projectId'] == null) {
@@ -178,24 +162,7 @@ export class ProcessesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/processes/realtime-token`,
             method: 'GET',
@@ -207,8 +174,8 @@ export class ProcessesApi extends runtime.BaseAPI {
     }
 
     /**
-     * processes_access:project:{projectId}. subscription_token getData: async () => ({ authorization: subscription_token }).  ** :** - process_created - process_updated , - process_deleted
-     *
+     * Возвращает подтверждение доступа для канала processes_access:project:{projectId}. Передавайте subscription_token через getData: async () => ({ authorization: subscription_token }).  **События в канале:** - process_created — создан новый процесс - process_updated — обновился статус, прогресс или результат процесса - process_deleted — процесс удалён из журнала
+     * Получить токен подписки на обновления процессов
      */
     async getRealtimeToken(requestParameters: GetRealtimeTokenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CentrifugoSubscriptionDto> {
         const response = await this.getRealtimeTokenRaw(requestParameters, initOverrides);
@@ -216,8 +183,8 @@ export class ProcessesApi extends runtime.BaseAPI {
     }
 
     /**
-     *
-     *
+     * Возвращает результат выполнения процесса
+     * Получить результат процесса
      */
     async getResultRaw(requestParameters: GetResultRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResultResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -235,24 +202,7 @@ export class ProcessesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/processes/{id}/result`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -264,8 +214,8 @@ export class ProcessesApi extends runtime.BaseAPI {
     }
 
     /**
-     *
-     *
+     * Возвращает результат выполнения процесса
+     * Получить результат процесса
      */
     async getResult(requestParameters: GetResultRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResultResponseDto> {
         const response = await this.getResultRaw(requestParameters, initOverrides);
@@ -273,8 +223,8 @@ export class ProcessesApi extends runtime.BaseAPI {
     }
 
     /**
-     * contacts_import_senler VK, Telegram MAX . ID . . . , . .
-     * Senler.ru
+     * Запускает contacts_import_senler для VK, Telegram или MAX либо возвращает активный процесс канала. При совпадении платформы и внешнего ID добавляет канал к существующему контакту проекта. Подписка сохраняется отдельно для каждого канала. Отметка чёрного списка из нового канала действует на весь контакт. Если канал уже есть у контакта, запись пропускается без изменений. Импорт не отправляет сообщения и не запускает автоматизации.
+     * Загрузить всех подписчиков Senler.ru в контакты канала
      */
     async importSenlerContactsRaw(requestParameters: ImportSenlerContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>> {
         if (requestParameters['createSenlerImportProcessDto'] == null) {
@@ -294,24 +244,7 @@ export class ProcessesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/processes/import-senler-contacts`,
             method: 'POST',
@@ -324,8 +257,8 @@ export class ProcessesApi extends runtime.BaseAPI {
     }
 
     /**
-     * contacts_import_senler VK, Telegram MAX . ID . . . , . .
-     * Senler.ru
+     * Запускает contacts_import_senler для VK, Telegram или MAX либо возвращает активный процесс канала. При совпадении платформы и внешнего ID добавляет канал к существующему контакту проекта. Подписка сохраняется отдельно для каждого канала. Отметка чёрного списка из нового канала действует на весь контакт. Если канал уже есть у контакта, запись пропускается без изменений. Импорт не отправляет сообщения и не запускает автоматизации.
+     * Загрузить всех подписчиков Senler.ru в контакты канала
      */
     async importSenlerContacts(requestParameters: ImportSenlerContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto> {
         const response = await this.importSenlerContactsRaw(requestParameters, initOverrides);
@@ -333,8 +266,8 @@ export class ProcessesApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , . . , , .
-     *
+     * Отменяет процесс, который ожидает запуска, готовится или выполняется. Повторный вызов после отмены удаляет запись из журнала. Для процесса, завершившегося успешно или с ошибкой, запись удаляется при первом вызове.
+     * Отменить активный процесс или удалить завершённый
      */
     async processesDeactivateRaw(requestParameters: ProcessesDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SuccessMessageDto>> {
         if (requestParameters['id'] == null) {
@@ -352,24 +285,7 @@ export class ProcessesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_processes"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_processes"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_processes"]],["oauth2-user",["can_manage_processes"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/processes/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'DELETE',
@@ -381,8 +297,8 @@ export class ProcessesApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , . . , , .
-     *
+     * Отменяет процесс, который ожидает запуска, готовится или выполняется. Повторный вызов после отмены удаляет запись из журнала. Для процесса, завершившегося успешно или с ошибкой, запись удаляется при первом вызове.
+     * Отменить активный процесс или удалить завершённый
      */
     async processesDeactivate(requestParameters: ProcessesDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuccessMessageDto> {
         const response = await this.processesDeactivateRaw(requestParameters, initOverrides);
@@ -390,8 +306,8 @@ export class ProcessesApi extends runtime.BaseAPI {
     }
 
     /**
-     * ,
-     *
+     * Возвращает подробную информацию о процессе, включая прогресс и результат
+     * Получить детали процесса
      */
     async processesGetByIdRaw(requestParameters: ProcessesGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -409,24 +325,7 @@ export class ProcessesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/processes/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -438,8 +337,8 @@ export class ProcessesApi extends runtime.BaseAPI {
     }
 
     /**
-     * ,
-     *
+     * Возвращает подробную информацию о процессе, включая прогресс и результат
+     * Получить детали процесса
      */
     async processesGetById(requestParameters: ProcessesGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto> {
         const response = await this.processesGetByIdRaw(requestParameters, initOverrides);
@@ -447,8 +346,8 @@ export class ProcessesApi extends runtime.BaseAPI {
     }
 
     /**
-     * ID . url . expires_in. .
-     *
+     * По ID завершённого процесса экспорта возвращает временную ссылку на результат выгрузки контактов. По ссылке url можно скачать готовый файл. Срок действия в секундах указан в expires_in. Проверяет право экспорта и доступ ко всем каналам файла.
+     * Получить ссылку на файл экспорта контактов
      */
     async processesGetDownloadRaw(requestParameters: ProcessesGetDownloadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ExportDownloadResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -466,24 +365,7 @@ export class ProcessesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/processes/{id}/download`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -495,8 +377,8 @@ export class ProcessesApi extends runtime.BaseAPI {
     }
 
     /**
-     * ID . url . expires_in. .
-     *
+     * По ID завершённого процесса экспорта возвращает временную ссылку на результат выгрузки контактов. По ссылке url можно скачать готовый файл. Срок действия в секундах указан в expires_in. Проверяет право экспорта и доступ ко всем каналам файла.
+     * Получить ссылку на файл экспорта контактов
      */
     async processesGetDownload(requestParameters: ProcessesGetDownloadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ExportDownloadResponseDto> {
         const response = await this.processesGetDownloadRaw(requestParameters, initOverrides);
@@ -504,8 +386,8 @@ export class ProcessesApi extends runtime.BaseAPI {
     }
 
     /**
-     * (/)
-     *
+     * Возвращает список фоновых процессов (экспорт/импорт) с фильтрами и пагинацией
+     * Получить список процессов проекта
      */
     async processesListRaw(requestParameters: ProcessesListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListProcessesResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -551,24 +433,7 @@ export class ProcessesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/processes`,
             method: 'GET',
@@ -580,8 +445,8 @@ export class ProcessesApi extends runtime.BaseAPI {
     }
 
     /**
-     * (/)
-     *
+     * Возвращает список фоновых процессов (экспорт/импорт) с фильтрами и пагинацией
+     * Получить список процессов проекта
      */
     async processesList(requestParameters: ProcessesListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListProcessesResponseDto> {
         const response = await this.processesListRaw(requestParameters, initOverrides);

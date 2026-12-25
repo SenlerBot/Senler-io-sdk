@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,13 +14,13 @@
 
 import { mapValues } from '../runtime';
 /**
- * HandoffDialogDto.
+ * Поле HandoffDialogDto.
  * @export
  * @interface HandoffDialogDto
  */
 export interface HandoffDialogDto {
     /**
-     * ;
+     * Группа для передачи человеку; по умолчанию используется текущая группа или настройка проекта
      * @type {string}
      * @memberof HandoffDialogDto
      */

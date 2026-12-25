@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -13,55 +13,55 @@ import type { BooleanTableGridCellDto } from './BooleanTableGridCellDto';
 import type { NumberTableGridCellDto } from './NumberTableGridCellDto';
 import type { TextTableGridCellDto } from './TextTableGridCellDto';
 /**
- * WriteTypedKnowledgeTableRangeDto.
+ * Поле WriteTypedKnowledgeTableRangeDto.
  * @export
  * @interface WriteTypedKnowledgeTableRangeDto
  */
 export interface WriteTypedKnowledgeTableRangeDto {
     /**
-     *
+     * Количество строк в прямоугольном блоке
      * @type {number}
      * @memberof WriteTypedKnowledgeTableRangeDto
      */
     rowCount: number;
     /**
-     *
+     * Количество колонок в прямоугольном блоке
      * @type {number}
      * @memberof WriteTypedKnowledgeTableRangeDto
      */
     columnCount: number;
     /**
-     * . 0 ; .
+     * Текстовые ячейки блока. Координаты считаются от 0 внутри блока; неуказанные ячейки записываются пустыми.
      * @type {Array<TextTableGridCellDto>}
      * @memberof WriteTypedKnowledgeTableRangeDto
      */
     textCells?: Array<TextTableGridCellDto>;
     /**
-     * . 0 ; .
+     * Числовые ячейки блока. Координаты считаются от 0 внутри блока; неуказанные ячейки записываются пустыми.
      * @type {Array<NumberTableGridCellDto>}
      * @memberof WriteTypedKnowledgeTableRangeDto
      */
     numberCells?: Array<NumberTableGridCellDto>;
     /**
-     * . 0 ; .
+     * Логические ячейки блока. Координаты считаются от 0 внутри блока; неуказанные ячейки записываются пустыми.
      * @type {Array<BooleanTableGridCellDto>}
      * @memberof WriteTypedKnowledgeTableRangeDto
      */
     booleanCells?: Array<BooleanTableGridCellDto>;
     /**
-     * ID ;
+     * ID листа; без значения используется первый лист
      * @type {string}
      * @memberof WriteTypedKnowledgeTableRangeDto
      */
     sheetId?: string;
     /**
-     *
+     * Только проверить операцию
      * @type {boolean}
      * @memberof WriteTypedKnowledgeTableRangeDto
      */
     dryRun?: boolean;
     /**
-     *
+     * Левая верхняя ячейка блока
      * @type {string}
      * @memberof WriteTypedKnowledgeTableRangeDto
      */

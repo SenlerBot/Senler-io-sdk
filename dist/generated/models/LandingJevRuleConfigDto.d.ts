@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,31 +10,31 @@
  * Do not edit the class manually.
  */
 /**
- * LandingJevRuleConfigDto.
+ * Поле LandingJevRuleConfigDto.
  * @export
  * @interface LandingJevRuleConfigDto
  */
 export interface LandingJevRuleConfigDto {
     /**
-     * : jev.
+     * Допустимые значения: jev.
      * @type {string}
      * @memberof LandingJevRuleConfigDto
      */
     kind: LandingJevRuleConfigDtoKindEnum;
     /**
-     * decision. Jev.
+     * Публичная активная модель типа decision. По умолчанию Jev.
      * @type {string}
      * @memberof LandingJevRuleConfigDto
      */
     aiModelId?: string;
     /**
-     * Markdown- @. : [](#/agent-reference/landing-context/history); history, segments, funnels, traffic, avatar.
+     * Markdown-инструкция с переменными и контекстом из @. Контекст: [История](#/agent-reference/landing-context/history); источники history, segments, funnels, traffic, avatar.
      * @type {string}
      * @memberof LandingJevRuleConfigDto
      */
     instruction: string;
     /**
-     * no data outcome id.
+     * Поле no data outcome id.
      * @type {string}
      * @memberof LandingJevRuleConfigDto
      */

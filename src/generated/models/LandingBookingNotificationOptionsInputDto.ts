@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,25 +14,25 @@
 
 import { mapValues } from '../runtime';
 /**
- * LandingBookingNotificationOptionsInputDto.
+ * Поле LandingBookingNotificationOptionsInputDto.
  * @export
  * @interface LandingBookingNotificationOptionsInputDto
  */
 export interface LandingBookingNotificationOptionsInputDto {
     /**
-     *
+     * Токен исходного или повторно открытого посещения
      * @type {string}
      * @memberof LandingBookingNotificationOptionsInputDto
      */
     bookingToken: string;
     /**
-     * . .
+     * Ключ сохранённой записи. До записи доступна проверка выбранного канала.
      * @type {string}
      * @memberof LandingBookingNotificationOptionsInputDto
      */
     requestKey?: string;
     /**
-     * ,
+     * Канал, через который открыт лендинг
      * @type {string}
      * @memberof LandingBookingNotificationOptionsInputDto
      */

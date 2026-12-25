@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,55 +11,55 @@
  */
 import type { ActionPerformerDto } from './ActionPerformerDto';
 /**
- * EditMessageResponseDto.
+ * Поле EditMessageResponseDto.
  * @export
  * @interface EditMessageResponseDto
  */
 export interface EditMessageResponseDto {
     /**
-     * ID
+     * ID события
      * @type {string}
      * @memberof EditMessageResponseDto
      */
     eventId: string;
     /**
-     *
+     * Новый текст сообщения
      * @type {string}
      * @memberof EditMessageResponseDto
      */
     newContent: string;
     /**
-     *
+     * Время редактирования
      * @type {Date}
      * @memberof EditMessageResponseDto
      */
     editedAt: Date;
     /**
-     * ( sender)
+     * Кто отредактировал (полный объект как sender)
      * @type {ActionPerformerDto}
      * @memberof EditMessageResponseDto
      */
     editedBy?: ActionPerformerDto;
     /**
-     *
+     * Текущий статус редактирования на внешней платформе
      * @type {string}
      * @memberof EditMessageResponseDto
      */
     platformEditStatus: EditMessageResponseDtoPlatformEditStatusEnum;
     /**
-     *
+     * Требуется ли синхронизация редактирования на внешней платформе
      * @type {boolean}
      * @memberof EditMessageResponseDto
      */
     platformEditRequired: boolean;
     /**
-     *
+     * Причина текущего состояния синхронизации с платформой
      * @type {string}
      * @memberof EditMessageResponseDto
      */
     platformEditReason?: EditMessageResponseDtoPlatformEditReasonEnum;
     /**
-     *
+     * Ошибка синхронизации редактирования на платформе
      * @type {string}
      * @memberof EditMessageResponseDto
      */

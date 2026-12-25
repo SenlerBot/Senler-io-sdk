@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,79 +14,79 @@
 
 import { mapValues } from '../runtime';
 /**
- * EventPollAnswerChangeDto.
+ * Поле EventPollAnswerChangeDto.
  * @export
  * @interface EventPollAnswerChangeDto
  */
 export interface EventPollAnswerChangeDto {
     /**
-     * ID ,
+     * ID события сообщения, к которому относится ответ
      * @type {string}
      * @memberof EventPollAnswerChangeDto
      */
     messageEventId?: string;
     /**
-     * Owner id
+     * Owner id опроса на платформе
      * @type {string}
      * @memberof EventPollAnswerChangeDto
      */
     ownerId?: string;
     /**
-     * ID
+     * ID опроса на платформе
      * @type {string}
      * @memberof EventPollAnswerChangeDto
      */
     pollId?: string;
     /**
-     * ID /
+     * ID проголосовавшего пользователя/чата на платформе
      * @type {string}
      * @memberof EventPollAnswerChangeDto
      */
     voterId?: string;
     /**
-     *
+     * Тип проголосовавшего субъекта
      * @type {string}
      * @memberof EventPollAnswerChangeDto
      */
     voterType?: EventPollAnswerChangeDtoVoterTypeEnum;
     /**
-     *
+     * Текущий набор выбранных вариантов
      * @type {Array<string>}
      * @memberof EventPollAnswerChangeDto
      */
     optionIds?: Array<string>;
     /**
-     *
+     * Предыдущий набор выбранных вариантов
      * @type {Array<string>}
      * @memberof EventPollAnswerChangeDto
      */
     previousOptionIds?: Array<string>;
     /**
-     *
+     * Добавленные варианты
      * @type {Array<string>}
      * @memberof EventPollAnswerChangeDto
      */
     addedOptionIds?: Array<string>;
     /**
-     *
+     * Снятые варианты
      * @type {Array<string>}
      * @memberof EventPollAnswerChangeDto
      */
     removedOptionIds?: Array<string>;
     /**
-     *
+     * Тексты выбранных вариантов
      * @type {Array<string>}
      * @memberof EventPollAnswerChangeDto
      */
     optionTexts?: Array<string>;
     /**
-     * ID
+     * ID входящего события платформы
      * @type {string}
      * @memberof EventPollAnswerChangeDto
      */
     platformEventId?: string;
     /**
-     *
+     * Время изменения ответа
      * @type {Date}
      * @memberof EventPollAnswerChangeDto
      */

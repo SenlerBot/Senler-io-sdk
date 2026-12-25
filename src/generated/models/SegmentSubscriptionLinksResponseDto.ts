@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,13 +22,13 @@ import {
 } from './DirectSubscriptionChannelLinksDto';
 
 /**
- * SegmentSubscriptionLinksResponseDto.
+ * Поле SegmentSubscriptionLinksResponseDto.
  * @export
  * @interface SegmentSubscriptionLinksResponseDto
  */
 export interface SegmentSubscriptionLinksResponseDto {
     /**
-     * . .
+     * Каналы с прямыми ссылками вступления в сегмент. Наличие ссылки или членства в сегменте не подтверждает оплату.
      * @type {Array<DirectSubscriptionChannelLinksDto>}
      * @memberof SegmentSubscriptionLinksResponseDto
      */

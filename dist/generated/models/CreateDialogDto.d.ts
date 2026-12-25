@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,37 +10,37 @@
  * Do not edit the class manually.
  */
 /**
- * CreateDialogDto.
+ * Поле CreateDialogDto.
  * @export
  * @interface CreateDialogDto
  */
 export interface CreateDialogDto {
     /**
-     * ID
+     * ID проекта
      * @type {string}
      * @memberof CreateDialogDto
      */
     projectId: string;
     /**
-     * ID , 24 . channel_id, . .
+     * ID контакта в проекте, 24 шестнадцатеричных символа. Канал указывается отдельно в channel_id, если метод поддерживает выбор канала. Без канала используется последняя доступная личная переписка.
      * @type {string}
      * @memberof CreateDialogDto
      */
     contactId?: string;
     /**
-     * UUID , .
+     * UUID канала, через который нужно открыть диалог с контактом.
      * @type {string}
      * @memberof CreateDialogDto
      */
     channelId?: string;
     /**
-     * ,
+     * Создать новый диалог, даже если у контакта в виджете уже есть диалоги
      * @type {boolean}
      * @memberof CreateDialogDto
      */
     forceCreate?: boolean;
     /**
-     * UTC (180 = , -300 = -)
+     * Смещение часового пояса пользователя в минутах от UTC (180 = МСК, -300 = Нью-Йорк)
      * @type {number}
      * @memberof CreateDialogDto
      */

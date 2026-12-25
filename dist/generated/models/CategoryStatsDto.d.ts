@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,19 +10,19 @@
  * Do not edit the class manually.
  */
 /**
- * CategoryStatsDto.
+ * Поле CategoryStatsDto.
  * @export
  * @interface CategoryStatsDto
  */
 export interface CategoryStatsDto {
     /**
-     *
+     * Количество файлов
      * @type {number}
      * @memberof CategoryStatsDto
      */
     count: number;
     /**
-     * ( )
+     * Общий размер в байтах (включая превью)
      * @type {number}
      * @memberof CategoryStatsDto
      */

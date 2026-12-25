@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -134,7 +134,7 @@ import {
 
 /**
  * @type DialogChatEventDtoSourceContext
- * kind data_*
+ * Нормализованный источник события с обязательным kind и ровно одной соответствующей data_* веткой
  * @export
  */
 export type DialogChatEventDtoSourceContext = { kind: 'avito_chat' } & EventSourceAvitoChatContextDto | { kind: 'discord_channel' } & EventSourceDiscordChannelContextDto | { kind: 'discord_dm' } & EventSourceDiscordDmContextDto | { kind: 'discord_thread' } & EventSourceDiscordThreadContextDto | { kind: 'email_thread' } & EventSourceEmailThreadContextDto | { kind: 'facebook_dm' } & EventSourceFacebookDmContextDto | { kind: 'inst_dm' } & EventSourceInstDmContextDto | { kind: 'max_channel' } & EventSourceMaxChannelContextDto | { kind: 'max_chat' } & EventSourceMaxChatContextDto | { kind: 'max_dialog' } & EventSourceMaxDialogContextDto | { kind: 'streamvi_broadcast' } & EventSourceStreamviBroadcastContextDto | { kind: 'telegram_chat' } & EventSourceTelegramChatContextDto | { kind: 'telegram_topic' } & EventSourceTelegramTopicContextDto | { kind: 'vk_peer' } & EventSourceVkPeerContextDto | { kind: 'vk_wall_post_comment' } & EventSourceVkWallPostCommentContextDto | { kind: 'whatsapp_chat' } & EventSourceWhatsAppChatContextDto | { kind: 'widget_contact' } & EventSourceWidgetContactContextDto;

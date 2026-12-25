@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -20,13 +20,13 @@ export interface GetMetricsConfigRequest {
  */
 export declare class MetricsConfigApi extends runtime.BaseAPI {
     /**
-     * , .
-     *
+     * Возвращает режим каждого раздела, ручной выбор и итоговый набор действующих метрик.
+     * Получить полную конфигурацию метрик агента
      */
     getMetricsConfigRaw(requestParameters: GetMetricsConfigRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentMetricsConfigurationDto>>;
     /**
-     * , .
-     *
+     * Возвращает режим каждого раздела, ручной выбор и итоговый набор действующих метрик.
+     * Получить полную конфигурацию метрик агента
      */
     getMetricsConfig(requestParameters: GetMetricsConfigRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentMetricsConfigurationDto>;
 }

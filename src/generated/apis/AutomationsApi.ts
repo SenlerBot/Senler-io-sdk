@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -781,8 +782,8 @@ export interface VersionsRestoreRequest {
 export class AutomationsApi extends runtime.BaseAPI {
 
     /**
-     * .
-     *
+     * Проверяет загруженный файл и добавляет его в доступный редактору список вложений автоматизации.
+     * Подтвердить загрузку вложения автоматизации
      */
     async attachmentsConfirmRaw(requestParameters: AttachmentsConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ConfirmUploadResponseDto>> {
         if (requestParameters['automationId'] == null) {
@@ -809,24 +810,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_automations"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_automations"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_automations"]],["oauth2-user",["can_manage_automations"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/{automationId}/attachments/confirm`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))),
             method: 'POST',
@@ -839,8 +823,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Проверяет загруженный файл и добавляет его в доступный редактору список вложений автоматизации.
+     * Подтвердить загрузку вложения автоматизации
      */
     async attachmentsConfirm(requestParameters: AttachmentsConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ConfirmUploadResponseDto> {
         const response = await this.attachmentsConfirmRaw(requestParameters, initOverrides);
@@ -848,8 +832,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * URL attachment_id , PDF, , , . URL Content-Type, HTML-. . action.message fileId config.message_attachments, [{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440021\"}]. attachment_id. 20 40 URL; . .
-     * URL attachment_id
+     * По прямому публичному URL или attachment_id загружает изображение, PDF, документ, аудио, видео или архив разрешённого для загрузки типа. URL должен возвращать файл с корректным Content-Type, а не HTML-страницу. Подтверждает файл с учётом квоты проекта. Для шага action.message перенесите значение fileId из ответа импорта в config.message_attachments, например [{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440021\"}]. В каждом элементе допустимо только поле attachment_id. Максимум 20 МБ и 40 мегапикселей для изображений по URL; меньший лимит проекта сохраняется. Автоматизация не публикуется и не запускается.
+     * Импортировать вложение автоматизации по URL или attachment_id
      */
     async attachmentsFromUrlRaw(requestParameters: AttachmentsFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ConfirmUploadResponseDto>> {
         if (requestParameters['automationId'] == null) {
@@ -876,24 +860,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_automations"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_automations"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_automations"]],["oauth2-user",["can_manage_automations"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/{automationId}/attachments/from-url`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))),
             method: 'POST',
@@ -906,8 +873,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * URL attachment_id , PDF, , , . URL Content-Type, HTML-. . action.message fileId config.message_attachments, [{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440021\"}]. attachment_id. 20 40 URL; . .
-     * URL attachment_id
+     * По прямому публичному URL или attachment_id загружает изображение, PDF, документ, аудио, видео или архив разрешённого для загрузки типа. URL должен возвращать файл с корректным Content-Type, а не HTML-страницу. Подтверждает файл с учётом квоты проекта. Для шага action.message перенесите значение fileId из ответа импорта в config.message_attachments, например [{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440021\"}]. В каждом элементе допустимо только поле attachment_id. Максимум 20 МБ и 40 мегапикселей для изображений по URL; меньший лимит проекта сохраняется. Автоматизация не публикуется и не запускается.
+     * Импортировать вложение автоматизации по URL или attachment_id
      */
     async attachmentsFromUrl(requestParameters: AttachmentsFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ConfirmUploadResponseDto> {
         const response = await this.attachmentsFromUrlRaw(requestParameters, initOverrides);
@@ -915,8 +882,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * upload-, . PUT confirm.
-     *
+     * Создаёт проектную upload-сессию, не привязанную к каналу или диалогу. После PUT вызовите confirm.
+     * Получить временную ссылку для загрузки вложения автоматизации
      */
     async attachmentsUploadUrlRaw(requestParameters: AttachmentsUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetUploadUrlResponseDto>> {
         if (requestParameters['automationId'] == null) {
@@ -943,24 +910,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_automations"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_automations"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_automations"]],["oauth2-user",["can_manage_automations"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/{automationId}/attachments/upload-url`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))),
             method: 'POST',
@@ -973,8 +923,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * upload-, . PUT confirm.
-     *
+     * Создаёт проектную upload-сессию, не привязанную к каналу или диалогу. После PUT вызовите confirm.
+     * Получить временную ссылку для загрузки вложения автоматизации
      */
     async attachmentsUploadUrl(requestParameters: AttachmentsUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetUploadUrlResponseDto> {
         const response = await this.attachmentsUploadUrlRaw(requestParameters, initOverrides);
@@ -982,8 +932,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Проверяет загруженный объект и назначает его текущим аватаром указанной автоматизации.
+     * Подтвердить загрузку аватара автоматизации
      */
     async automationsAvatarConfirmRaw(requestParameters: AutomationsAvatarConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ConfirmAutomationAvatarUploadResponseDto>> {
         if (requestParameters['automationId'] == null) {
@@ -1010,24 +960,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_automations"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_automations"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_automations"]],["oauth2-user",["can_manage_automations"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/{automationId}/avatar/confirm`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))),
             method: 'POST',
@@ -1040,8 +973,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Проверяет загруженный объект и назначает его текущим аватаром указанной автоматизации.
+     * Подтвердить загрузку аватара автоматизации
      */
     async automationsAvatarConfirm(requestParameters: AutomationsAvatarConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ConfirmAutomationAvatarUploadResponseDto> {
         const response = await this.automationsAvatarConfirmRaw(requestParameters, initOverrides);
@@ -1049,8 +982,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * PNG, JPEG WebP . 20 40 . PUT .
-     * URL attachment_id
+     * Сохраняет PNG, JPEG или WebP в хранилище и обновляет аватар автоматизации. Максимум 20 МБ и 40 мегапикселей. PUT и подтверждение не нужны.
+     * Установить аватар автоматизации по URL или attachment_id
      */
     async automationsAvatarFromUrlRaw(requestParameters: AutomationsAvatarFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ConfirmAutomationAvatarUploadResponseDto>> {
         if (requestParameters['automationId'] == null) {
@@ -1077,24 +1010,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_automations"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_automations"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_automations"]],["oauth2-user",["can_manage_automations"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/{automationId}/avatar/from-url`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))),
             method: 'POST',
@@ -1107,8 +1023,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * PNG, JPEG WebP . 20 40 . PUT .
-     * URL attachment_id
+     * Сохраняет PNG, JPEG или WebP в хранилище и обновляет аватар автоматизации. Максимум 20 МБ и 40 мегапикселей. PUT и подтверждение не нужны.
+     * Установить аватар автоматизации по URL или attachment_id
      */
     async automationsAvatarFromUrl(requestParameters: AutomationsAvatarFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ConfirmAutomationAvatarUploadResponseDto> {
         const response = await this.automationsAvatarFromUrlRaw(requestParameters, initOverrides);
@@ -1116,8 +1032,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Создаёт ограниченную по времени загрузочную сессию для изображения указанной автоматизации.
+     * Получить временную ссылку для загрузки аватара автоматизации
      */
     async automationsAvatarUploadUrlRaw(requestParameters: AutomationsAvatarUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationAvatarUploadUrlResponseDto>> {
         if (requestParameters['automationId'] == null) {
@@ -1144,24 +1060,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_automations"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_automations"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_automations"]],["oauth2-user",["can_manage_automations"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/{automationId}/avatar/upload-url`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))),
             method: 'POST',
@@ -1174,8 +1073,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Создаёт ограниченную по времени загрузочную сессию для изображения указанной автоматизации.
+     * Получить временную ссылку для загрузки аватара автоматизации
      */
     async automationsAvatarUploadUrl(requestParameters: AutomationsAvatarUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationAvatarUploadUrlResponseDto> {
         const response = await this.automationsAvatarUploadUrlRaw(requestParameters, initOverrides);
@@ -1183,8 +1082,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Mongo-. start_node_id draft_revision . , .
-     *
+     * Создаёт метаданные и нормализованный черновик с обязательным системным узлом «Начало» в одной Mongo-транзакции. Ответ содержит start_node_id узла «Начало» и draft_revision для первой правки. По умолчанию соедините «Начало» и каждый дополнительный источник запуска с первым исполняемым шагом, если пользователь не задал им отдельные ветки.
+     * Создать автоматизацию
      */
     async automationsCreateRaw(requestParameters: AutomationsCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationCreatedResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1215,24 +1114,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_automations"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_automations"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_automations"]],["oauth2-user",["can_manage_automations"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations`,
             method: 'POST',
@@ -1245,8 +1127,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Mongo-. start_node_id draft_revision . , .
-     *
+     * Создаёт метаданные и нормализованный черновик с обязательным системным узлом «Начало» в одной Mongo-транзакции. Ответ содержит start_node_id узла «Начало» и draft_revision для первой правки. По умолчанию соедините «Начало» и каждый дополнительный источник запуска с первым исполняемым шагом, если пользователь не задал им отдельные ветки.
+     * Создать автоматизацию
      */
     async automationsCreate(requestParameters: AutomationsCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationCreatedResponseDto> {
         const response = await this.automationsCreateRaw(requestParameters, initOverrides);
@@ -1254,8 +1136,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * deleted_at.
-     *
+     * Останавливает приём новых событий и мягко удаляет автоматизацию через deleted_at.
+     * Удалить автоматизацию
      */
     async automationsDeactivateRaw(requestParameters: AutomationsDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
         if (requestParameters['automationId'] == null) {
@@ -1273,24 +1155,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_automations"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_automations"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_automations"]],["oauth2-user",["can_manage_automations"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/{automationId}`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))),
             method: 'DELETE',
@@ -1302,16 +1167,16 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * deleted_at.
-     *
+     * Останавливает приём новых событий и мягко удаляет автоматизацию через deleted_at.
+     * Удалить автоматизацию
      */
     async automationsDeactivate(requestParameters: AutomationsDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.automationsDeactivateRaw(requestParameters, initOverrides);
     }
 
     /**
-     * , . .
-     *
+     * Возвращает настройки автоматизации, текущую ревизию черновика и точный признак неопубликованных изменений. Шаги и связи в ответ не входят.
+     * Получить автоматизацию
      */
     async automationsGetByIdRaw(requestParameters: AutomationsGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationDetailResponseDto>> {
         if (requestParameters['automationId'] == null) {
@@ -1329,24 +1194,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/{automationId}`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))),
             method: 'GET',
@@ -1358,8 +1206,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . .
-     *
+     * Возвращает настройки автоматизации, текущую ревизию черновика и точный признак неопубликованных изменений. Шаги и связи в ответ не входят.
+     * Получить автоматизацию
      */
     async automationsGetById(requestParameters: AutomationsGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationDetailResponseDto> {
         const response = await this.automationsGetByIdRaw(requestParameters, initOverrides);
@@ -1367,8 +1215,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . query-.
-     *
+     * Возвращает последний изолированный тестовый диалог актуального стартового шага автоматизации, не создавая новый. Стартовый шаг можно ограничить query-параметром.
+     * Получить текущий тестовый диалог автоматизации
      */
     async automationsGetTestDialogRaw(requestParameters: AutomationsGetTestDialogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CurrentAutomationTestDialogDataDto>> {
         if (requestParameters['automationId'] == null) {
@@ -1394,24 +1242,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_automations"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_automations"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_automations"]],["oauth2-user",["can_manage_automations"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/{automationId}/test-dialog`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))),
             method: 'GET',
@@ -1423,8 +1254,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . query-.
-     *
+     * Возвращает последний изолированный тестовый диалог актуального стартового шага автоматизации, не создавая новый. Стартовый шаг можно ограничить query-параметром.
+     * Получить текущий тестовый диалог автоматизации
      */
     async automationsGetTestDialog(requestParameters: AutomationsGetTestDialogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CurrentAutomationTestDialogDataDto> {
         const response = await this.automationsGetTestDialogRaw(requestParameters, initOverrides);
@@ -1432,8 +1263,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает неизменяемые снимки публикаций с автором и размером схемы.
+     * История опубликованных версий автоматизации
      */
     async automationsGetVersionsRaw(requestParameters: AutomationsGetVersionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationVersionHistoryResponseDto>> {
         if (requestParameters['automationId'] == null) {
@@ -1459,24 +1290,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/{automationId}/versions`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))),
             method: 'GET',
@@ -1488,8 +1302,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает неизменяемые снимки публикаций с автором и размером схемы.
+     * История опубликованных версий автоматизации
      */
     async automationsGetVersions(requestParameters: AutomationsGetVersionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationVersionHistoryResponseDto> {
         const response = await this.automationsGetVersionsRaw(requestParameters, initOverrides);
@@ -1497,8 +1311,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . : .
-     *
+     * Возвращает метаданные и признак неопубликованных изменений. Графы в ответ не входят: признак считается сравнением черновика с активной опубликованной версией.
+     * Получить автоматизации проекта
      */
     async automationsListRaw(requestParameters: AutomationsListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationListResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1556,24 +1370,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations`,
             method: 'GET',
@@ -1585,8 +1382,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . : .
-     *
+     * Возвращает метаданные и признак неопубликованных изменений. Графы в ответ не входят: признак считается сравнением черновика с активной опубликованной версией.
+     * Получить автоматизации проекта
      */
     async automationsList(requestParameters: AutomationsListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationListResponseDto> {
         const response = await this.automationsListRaw(requestParameters, initOverrides);
@@ -1594,8 +1391,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Позволяет поставить автоматизацию на паузу. Блокирует новые запуски и сохраняет прогресс текущих.
+     * Выключить автоматизацию и приостановить все запуски
      */
     async automationsPauseRaw(requestParameters: AutomationsPauseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationStatusResponseDto>> {
         if (requestParameters['automationId'] == null) {
@@ -1613,24 +1410,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_automations"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_automations"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_automations"]],["oauth2-user",["can_manage_automations"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/{automationId}/pause`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))),
             method: 'POST',
@@ -1642,8 +1422,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Позволяет поставить автоматизацию на паузу. Блокирует новые запуски и сохраняет прогресс текущих.
+     * Выключить автоматизацию и приостановить все запуски
      */
     async automationsPause(requestParameters: AutomationsPauseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationStatusResponseDto> {
         const response = await this.automationsPauseRaw(requestParameters, initOverrides);
@@ -1651,8 +1431,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Сохраняет сообщение только в изолированном диалоге указанной сессии. Запуск зафиксированной тестовой версии происходит только при совпадении условия триггера.
+     * Отправить первое сообщение в тестовый диалог автоматизации
      */
     async automationsTestDialogMessagesRaw(requestParameters: AutomationsTestDialogMessagesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SendFirstTestMessageResponseDto>> {
         if (requestParameters['automationId'] == null) {
@@ -1690,24 +1470,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_automations"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_automations"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_automations"]],["oauth2-user",["can_manage_automations"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/{automationId}/test-dialog/messages`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))),
             method: 'POST',
@@ -1720,8 +1483,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Сохраняет сообщение только в изолированном диалоге указанной сессии. Запуск зафиксированной тестовой версии происходит только при совпадении условия триггера.
+     * Отправить первое сообщение в тестовый диалог автоматизации
      */
     async automationsTestDialogMessages(requestParameters: AutomationsTestDialogMessagesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SendFirstTestMessageResponseDto> {
         const response = await this.automationsTestDialogMessagesRaw(requestParameters, initOverrides);
@@ -1729,8 +1492,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * ; .
-     *
+     * Меняет только метаданные и аудирует операцию; черновик и исполняемая опубликованная версия не изменяются.
+     * Переименовать или изменить описание автоматизации
      */
     async automationsUpdateRaw(requestParameters: AutomationsUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationDetailResponseDto>> {
         if (requestParameters['automationId'] == null) {
@@ -1757,24 +1520,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_automations"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_automations"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_automations"]],["oauth2-user",["can_manage_automations"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/{automationId}`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))),
             method: 'PATCH',
@@ -1787,8 +1533,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * ; .
-     *
+     * Меняет только метаданные и аудирует операцию; черновик и исполняемая опубликованная версия не изменяются.
+     * Переименовать или изменить описание автоматизации
      */
     async automationsUpdate(requestParameters: AutomationsUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationDetailResponseDto> {
         const response = await this.automationsUpdateRaw(requestParameters, initOverrides);
@@ -1796,8 +1542,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * 100 Mongo-. connect. source_node_id (), target_node_id () source_port ( ). . from_port to_port . reply . branch:<branch_id> ID config.ai_branches otherwise . getAutomationNodes allowed_source_ports. next, . ID , getAutomationNodes. , . update_node node_id. ID . ID . . , . segment_id, expected_draft_revision ID UUID, 0003. operation_id node_id UUID . {\"operation_id\":\"550e8400-e29b-41d4-a716-446655440000\",\"expected_draft_revision\":1,\"operations\":[{\"kind\":\"add_node\",\"node_id\":\"550e8400-e29b-41d4-a716-446655440001\",\"node_type\":\"trigger.segment_entered\",\"name\":\" \",\"config\":{\"segment_id\":\"507f1f77bcf86cd799439011\"}},{\"kind\":\"add_node\",\"node_id\":\"550e8400-e29b-41d4-a716-446655440002\",\"node_type\":\"action.message\",\"name\":\" \",\"config\":{\"message_text\":\" . !\",\"message_target_type\":\"current_context\"}},{\"kind\":\"connect\",\"source_node_id\":\"550e8400-e29b-41d4-a716-446655440001\",\"target_node_id\":\"550e8400-e29b-41d4-a716-446655440002\",\"source_port\":\"next\"},{\"kind\":\"connect\",\"source_node_id\":\"550e8400-e29b-41d4-a716-446655440003\",\"target_node_id\":\"550e8400-e29b-41d4-a716-446655440002\",\"source_port\":\"next\"}]} getAutomationNodes node_ids. config update_node . . operation_id. , operation_id. action.message fileId config.message_attachments, [{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440021\"}]. attachment_id. {\"operation_id\":\"550e8400-e29b-41d4-a716-446655440010\",\"expected_draft_revision\":7,\"operations\":[{\"kind\":\"update_node\",\"node_id\":\"550e8400-e29b-41d4-a716-446655440011\",\"config\":{\"message_text\":\"\",\"message_target_type\":\"current_context\",\"message_attachments\":[{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440021\"}]}},{\"kind\":\"update_node\",\"node_id\":\"550e8400-e29b-41d4-a716-446655440012\",\"config\":{\"message_text\":\"\",\"message_target_type\":\"current_context\",\"message_attachments\":[{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440022\"}]}}]} config_schema default_config getNodeTypes catalog_ids. MCP operation_id, draft_revision generated_ids UUID. generated_ids . HTTP response , response=changes . , . , operation_id. start_node_id , , . , . layoutAutomation . . position . . .
-     *
+     * Применяет до 100 операций над узлами и связями в одной Mongo-транзакции. Для операций connect. Передайте source_node_id (откуда), target_node_id (куда) и source_port (выход исходного шага). У целевого шага вход один. Полей from_port и to_port нет. Используйте reply для ответа пользователя на сообщение с включённым ожиданием. Для условия ИИ используйте branch:<branch_id> с ID из config.ai_branches либо otherwise для резервной ветки. Перед соединением вызовите getAutomationNodes для исходного шага и скопируйте нужное значение из allowed_source_ports. Для обычного продолжения используйте next, если он есть в списке. Если ID шага уже занят, прочитайте этот шаг через getAutomationNodes. Если нужные настройки уже сохранены, пропустите создание. Для изменения используйте update_node с тем же node_id. Новый ID нужен только для отдельного шага. При повторе ID внутри одного пакета устраните повтор и отправьте исправленный пакет. Пример тела запроса для автоматизации «Для диалогов». Он добавляет вход по сегменту и сообщение, соединяет их и подключает существующий системный узел «Начало» к тому же сообщению. Подставьте реальный segment_id, текущую expected_draft_revision и ID системного узла вместо UUID, оканчивающегося на 0003. Для operation_id и новых node_id создайте свои UUID и сохраняйте их при повторе того же запроса. {\"operation_id\":\"550e8400-e29b-41d4-a716-446655440000\",\"expected_draft_revision\":1,\"operations\":[{\"kind\":\"add_node\",\"node_id\":\"550e8400-e29b-41d4-a716-446655440001\",\"node_type\":\"trigger.segment_entered\",\"name\":\"Вступление в сегмент\",\"config\":{\"segment_id\":\"507f1f77bcf86cd799439011\"}},{\"kind\":\"add_node\",\"node_id\":\"550e8400-e29b-41d4-a716-446655440002\",\"node_type\":\"action.message\",\"name\":\"Подтверждение регистрации\",\"config\":{\"message_text\":\"Вы зарегистрированы. До встречи!\",\"message_target_type\":\"current_context\"}},{\"kind\":\"connect\",\"source_node_id\":\"550e8400-e29b-41d4-a716-446655440001\",\"target_node_id\":\"550e8400-e29b-41d4-a716-446655440002\",\"source_port\":\"next\"},{\"kind\":\"connect\",\"source_node_id\":\"550e8400-e29b-41d4-a716-446655440003\",\"target_node_id\":\"550e8400-e29b-41d4-a716-446655440002\",\"source_port\":\"next\"}]} Для вложений в нескольких шагах получите их настройки через getAutomationNodes по списку node_ids. При передаче config в update_node он заменяется целиком. Сохраните исходные поля и нужные вложения. Для нового пакета используйте новый operation_id. Если ответ потерялся, повторите тот же пакет с тем же operation_id. Для шага action.message перенесите значение fileId из ответа импорта в config.message_attachments, например [{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440021\"}]. В каждом элементе допустимо только поле attachment_id. Пример для двух шагов с разными файлами {\"operation_id\":\"550e8400-e29b-41d4-a716-446655440010\",\"expected_draft_revision\":7,\"operations\":[{\"kind\":\"update_node\",\"node_id\":\"550e8400-e29b-41d4-a716-446655440011\",\"config\":{\"message_text\":\"Программа\",\"message_target_type\":\"current_context\",\"message_attachments\":[{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440021\"}]}},{\"kind\":\"update_node\",\"node_id\":\"550e8400-e29b-41d4-a716-446655440012\",\"config\":{\"message_text\":\"Расписание\",\"message_target_type\":\"current_context\",\"message_attachments\":[{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440022\"}]}}]} Для настройки шагов получите их config_schema и default_config через getNodeTypes с catalog_ids. MCP получает operation_id, draft_revision этой записи и generated_ids только для назначенных сервером UUID. Индекс в generated_ids начинается с нуля. HTTP без response возвращает схему, response=changes даёт изменения редактору. Успех означает, что весь пакет сохранён. Ошибка проверки отклоняет весь пакет, а при потере ответа повторяйте тот же запрос с прежним operation_id. Для новой схемы возьмите start_node_id из ответа на создание, добавьте дополнительные триггеры перед исполняемыми шагами, затем связи. Подключите каждый вход к первому шагу, если для него не задана отдельная ветка. После создания всех связей вызовите layoutAutomation с ревизией из ответа. Он компактно разместит весь граф по связям. Без position при создании используется временная сетка. При точечных правках существующей схемы сохраняйте её расположение. Полную раскладку запускайте по запросу пользователя.
+     * Атомарно применить смысловые изменения черновика
      */
     async batchRaw(requestParameters: BatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Batch200Response>> {
         if (requestParameters['automationId'] == null) {
@@ -1832,24 +1578,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_automations"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_automations"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_automations"]],["oauth2-user",["can_manage_automations"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/{automationId}/batch`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))),
             method: 'POST',
@@ -1862,8 +1591,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * 100 Mongo-. connect. source_node_id (), target_node_id () source_port ( ). . from_port to_port . reply . branch:<branch_id> ID config.ai_branches otherwise . getAutomationNodes allowed_source_ports. next, . ID , getAutomationNodes. , . update_node node_id. ID . ID . . , . segment_id, expected_draft_revision ID UUID, 0003. operation_id node_id UUID . {\"operation_id\":\"550e8400-e29b-41d4-a716-446655440000\",\"expected_draft_revision\":1,\"operations\":[{\"kind\":\"add_node\",\"node_id\":\"550e8400-e29b-41d4-a716-446655440001\",\"node_type\":\"trigger.segment_entered\",\"name\":\" \",\"config\":{\"segment_id\":\"507f1f77bcf86cd799439011\"}},{\"kind\":\"add_node\",\"node_id\":\"550e8400-e29b-41d4-a716-446655440002\",\"node_type\":\"action.message\",\"name\":\" \",\"config\":{\"message_text\":\" . !\",\"message_target_type\":\"current_context\"}},{\"kind\":\"connect\",\"source_node_id\":\"550e8400-e29b-41d4-a716-446655440001\",\"target_node_id\":\"550e8400-e29b-41d4-a716-446655440002\",\"source_port\":\"next\"},{\"kind\":\"connect\",\"source_node_id\":\"550e8400-e29b-41d4-a716-446655440003\",\"target_node_id\":\"550e8400-e29b-41d4-a716-446655440002\",\"source_port\":\"next\"}]} getAutomationNodes node_ids. config update_node . . operation_id. , operation_id. action.message fileId config.message_attachments, [{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440021\"}]. attachment_id. {\"operation_id\":\"550e8400-e29b-41d4-a716-446655440010\",\"expected_draft_revision\":7,\"operations\":[{\"kind\":\"update_node\",\"node_id\":\"550e8400-e29b-41d4-a716-446655440011\",\"config\":{\"message_text\":\"\",\"message_target_type\":\"current_context\",\"message_attachments\":[{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440021\"}]}},{\"kind\":\"update_node\",\"node_id\":\"550e8400-e29b-41d4-a716-446655440012\",\"config\":{\"message_text\":\"\",\"message_target_type\":\"current_context\",\"message_attachments\":[{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440022\"}]}}]} config_schema default_config getNodeTypes catalog_ids. MCP operation_id, draft_revision generated_ids UUID. generated_ids . HTTP response , response=changes . , . , operation_id. start_node_id , , . , . layoutAutomation . . position . . .
-     *
+     * Применяет до 100 операций над узлами и связями в одной Mongo-транзакции. Для операций connect. Передайте source_node_id (откуда), target_node_id (куда) и source_port (выход исходного шага). У целевого шага вход один. Полей from_port и to_port нет. Используйте reply для ответа пользователя на сообщение с включённым ожиданием. Для условия ИИ используйте branch:<branch_id> с ID из config.ai_branches либо otherwise для резервной ветки. Перед соединением вызовите getAutomationNodes для исходного шага и скопируйте нужное значение из allowed_source_ports. Для обычного продолжения используйте next, если он есть в списке. Если ID шага уже занят, прочитайте этот шаг через getAutomationNodes. Если нужные настройки уже сохранены, пропустите создание. Для изменения используйте update_node с тем же node_id. Новый ID нужен только для отдельного шага. При повторе ID внутри одного пакета устраните повтор и отправьте исправленный пакет. Пример тела запроса для автоматизации «Для диалогов». Он добавляет вход по сегменту и сообщение, соединяет их и подключает существующий системный узел «Начало» к тому же сообщению. Подставьте реальный segment_id, текущую expected_draft_revision и ID системного узла вместо UUID, оканчивающегося на 0003. Для operation_id и новых node_id создайте свои UUID и сохраняйте их при повторе того же запроса. {\"operation_id\":\"550e8400-e29b-41d4-a716-446655440000\",\"expected_draft_revision\":1,\"operations\":[{\"kind\":\"add_node\",\"node_id\":\"550e8400-e29b-41d4-a716-446655440001\",\"node_type\":\"trigger.segment_entered\",\"name\":\"Вступление в сегмент\",\"config\":{\"segment_id\":\"507f1f77bcf86cd799439011\"}},{\"kind\":\"add_node\",\"node_id\":\"550e8400-e29b-41d4-a716-446655440002\",\"node_type\":\"action.message\",\"name\":\"Подтверждение регистрации\",\"config\":{\"message_text\":\"Вы зарегистрированы. До встречи!\",\"message_target_type\":\"current_context\"}},{\"kind\":\"connect\",\"source_node_id\":\"550e8400-e29b-41d4-a716-446655440001\",\"target_node_id\":\"550e8400-e29b-41d4-a716-446655440002\",\"source_port\":\"next\"},{\"kind\":\"connect\",\"source_node_id\":\"550e8400-e29b-41d4-a716-446655440003\",\"target_node_id\":\"550e8400-e29b-41d4-a716-446655440002\",\"source_port\":\"next\"}]} Для вложений в нескольких шагах получите их настройки через getAutomationNodes по списку node_ids. При передаче config в update_node он заменяется целиком. Сохраните исходные поля и нужные вложения. Для нового пакета используйте новый operation_id. Если ответ потерялся, повторите тот же пакет с тем же operation_id. Для шага action.message перенесите значение fileId из ответа импорта в config.message_attachments, например [{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440021\"}]. В каждом элементе допустимо только поле attachment_id. Пример для двух шагов с разными файлами {\"operation_id\":\"550e8400-e29b-41d4-a716-446655440010\",\"expected_draft_revision\":7,\"operations\":[{\"kind\":\"update_node\",\"node_id\":\"550e8400-e29b-41d4-a716-446655440011\",\"config\":{\"message_text\":\"Программа\",\"message_target_type\":\"current_context\",\"message_attachments\":[{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440021\"}]}},{\"kind\":\"update_node\",\"node_id\":\"550e8400-e29b-41d4-a716-446655440012\",\"config\":{\"message_text\":\"Расписание\",\"message_target_type\":\"current_context\",\"message_attachments\":[{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440022\"}]}}]} Для настройки шагов получите их config_schema и default_config через getNodeTypes с catalog_ids. MCP получает operation_id, draft_revision этой записи и generated_ids только для назначенных сервером UUID. Индекс в generated_ids начинается с нуля. HTTP без response возвращает схему, response=changes даёт изменения редактору. Успех означает, что весь пакет сохранён. Ошибка проверки отклоняет весь пакет, а при потере ответа повторяйте тот же запрос с прежним operation_id. Для новой схемы возьмите start_node_id из ответа на создание, добавьте дополнительные триггеры перед исполняемыми шагами, затем связи. Подключите каждый вход к первому шагу, если для него не задана отдельная ветка. После создания всех связей вызовите layoutAutomation с ревизией из ответа. Он компактно разместит весь граф по связям. Без position при создании используется временная сетка. При точечных правках существующей схемы сохраняйте её расположение. Полную раскладку запускайте по запросу пользователя.
+     * Атомарно применить смысловые изменения черновика
      */
     async batch(requestParameters: BatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Batch200Response> {
         const response = await this.batchRaw(requestParameters, initOverrides);
@@ -1871,8 +1600,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . Runner. .
-     *
+     * Проверяет подключение и отсутствие подтверждённой доставки. Создаёт одну задачу в существующей очереди Runner. Не перезапускает процесс целиком и не снимает паузы.
+     * Повторить выбранный шаг отправки после восстановления канала
      */
     async channelsDeliveryRecoveryRetryRaw(requestParameters: ChannelsDeliveryRecoveryRetryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RetryAutomationTaskResponseDto>> {
         if (requestParameters['channelId'] == null) {
@@ -1897,24 +1626,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_automations"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_automations"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_automations"]],["oauth2-user",["can_manage_automations"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/channels/{channelId}/delivery-recovery/{incidentId}/retry`.replace(`{${"channelId"}}`, encodeURIComponent(String(requestParameters['channelId']))).replace(`{${"incidentId"}}`, encodeURIComponent(String(requestParameters['incidentId']))),
             method: 'POST',
@@ -1926,8 +1638,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . Runner. .
-     *
+     * Проверяет подключение и отсутствие подтверждённой доставки. Создаёт одну задачу в существующей очереди Runner. Не перезапускает процесс целиком и не снимает паузы.
+     * Повторить выбранный шаг отправки после восстановления канала
      */
     async channelsDeliveryRecoveryRetry(requestParameters: ChannelsDeliveryRecoveryRetryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<RetryAutomationTaskResponseDto> {
         const response = await this.channelsDeliveryRecoveryRetryRaw(requestParameters, initOverrides);
@@ -1935,8 +1647,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Снимает указанное назначение, останавливает его незавершённые запуски и отключает старые кнопки.
+     * Исключить из автоматизации в диалоге
      */
     async deleteDialogsAssignmentsRaw(requestParameters: DeleteDialogsAssignmentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
         if (requestParameters['dialogId'] == null) {
@@ -1972,24 +1684,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialogs"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialogs"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialogs"]],["oauth2-user",["can_manage_dialogs"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/dialogs/{dialogId}/assignments/{automationId}`.replace(`{${"dialogId"}}`, encodeURIComponent(String(requestParameters['dialogId']))).replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))),
             method: 'DELETE',
@@ -2001,16 +1696,16 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Снимает указанное назначение, останавливает его незавершённые запуски и отключает старые кнопки.
+     * Исключить из автоматизации в диалоге
      */
     async deleteDialogsAssignments(requestParameters: DeleteDialogsAssignmentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.deleteDialogsAssignmentsRaw(requestParameters, initOverrides);
     }
 
     /**
-     * . . , , .
-     *
+     * Позволяет разъединить шаги автоматизации в черновике. Удаляется один переход. Оба шага, остальные связи, опубликованная версия и текущие запуски сохраняются.
+     * Удалить связь между шагами
      */
     async deleteEdgesRaw(requestParameters: DeleteEdgesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
         if (requestParameters['automationId'] == null) {
@@ -2048,24 +1743,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_automations"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_automations"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_automations"]],["oauth2-user",["can_manage_automations"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/{automationId}/edges/{edgeId}`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))).replace(`{${"edgeId"}}`, encodeURIComponent(String(requestParameters['edgeId']))),
             method: 'DELETE',
@@ -2078,16 +1756,16 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . . , , .
-     *
+     * Позволяет разъединить шаги автоматизации в черновике. Удаляется один переход. Оба шага, остальные связи, опубликованная версия и текущие запуски сохраняются.
+     * Удалить связь между шагами
      */
     async deleteEdges(requestParameters: DeleteEdgesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.deleteEdgesRaw(requestParameters, initOverrides);
     }
 
     /**
-     * . .
-     *
+     * Удаляет узел автоматизации и все его входящие и исходящие связи в черновике. Опубликованная версия не меняется.
+     * Удалить шаг автоматизации вместе со связями
      */
     async deleteNodesRaw(requestParameters: DeleteNodesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
         if (requestParameters['automationId'] == null) {
@@ -2125,24 +1803,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_automations"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_automations"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_automations"]],["oauth2-user",["can_manage_automations"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/{automationId}/nodes/{nodeId}`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))).replace(`{${"nodeId"}}`, encodeURIComponent(String(requestParameters['nodeId']))),
             method: 'DELETE',
@@ -2155,16 +1816,16 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Удаляет узел автоматизации и все его входящие и исходящие связи в черновике. Опубликованная версия не меняется.
+     * Удалить шаг автоматизации вместе со связями
      */
     async deleteNodes(requestParameters: DeleteNodesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.deleteNodesRaw(requestParameters, initOverrides);
     }
 
     /**
-     * cancelled. .
-     *
+     * Атомарно переводит ожидающую сессию в состояние cancelled. Уже совпавшая или завершённая сессия остаётся без изменений.
+     * Отменить ожидание тестового события
      */
     async deleteTestTriggerSessionsRaw(requestParameters: DeleteTestTriggerSessionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationTriggerTestSessionResponseDto>> {
         if (requestParameters['automationId'] == null) {
@@ -2189,24 +1850,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_automations"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_automations"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_automations"]],["oauth2-user",["can_manage_automations"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/{automationId}/test-trigger-sessions/{sessionId}`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))).replace(`{${"sessionId"}}`, encodeURIComponent(String(requestParameters['sessionId']))),
             method: 'DELETE',
@@ -2218,8 +1862,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * cancelled. .
-     *
+     * Атомарно переводит ожидающую сессию в состояние cancelled. Уже совпавшая или завершённая сессия остаётся без изменений.
+     * Отменить ожидание тестового события
      */
     async deleteTestTriggerSessions(requestParameters: DeleteTestTriggerSessionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationTriggerTestSessionResponseDto> {
         const response = await this.deleteTestTriggerSessionsRaw(requestParameters, initOverrides);
@@ -2227,8 +1871,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Запрашивает рабочий запуск опубликованной автоматизации в указанном диалоге. Действующее назначение не запускается повторно.
+     * Добавить диалог в автоматизацию с выбранного шага
      */
     async dialogsAssignmentsRaw(requestParameters: DialogsAssignmentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StartDialogAssignmentResultDto>> {
         if (requestParameters['dialogId'] == null) {
@@ -2262,24 +1906,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialogs", "can_manage_automations"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialogs", "can_manage_automations"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialogs","can_manage_automations"]],["oauth2-user",["can_manage_dialogs","can_manage_automations"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/dialogs/{dialogId}/assignments/{automationId}`.replace(`{${"dialogId"}}`, encodeURIComponent(String(requestParameters['dialogId']))).replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))),
             method: 'POST',
@@ -2292,8 +1919,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Запрашивает рабочий запуск опубликованной автоматизации в указанном диалоге. Действующее назначение не запускается повторно.
+     * Добавить диалог в автоматизацию с выбранного шага
      */
     async dialogsAssignments(requestParameters: DialogsAssignmentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StartDialogAssignmentResultDto> {
         const response = await this.dialogsAssignmentsRaw(requestParameters, initOverrides);
@@ -2301,8 +1928,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * source_node_id (), target_node_id () source_port ( ). . from_port to_port . reply . branch:<branch_id> ID config.ai_branches otherwise . getAutomationNodes allowed_source_ports. next, . operation_id. . . next , .
-     *
+     * Передайте source_node_id (откуда), target_node_id (куда) и source_port (выход исходного шага). У целевого шага вход один. Полей from_port и to_port нет. Используйте reply для ответа пользователя на сообщение с включённым ожиданием. Для условия ИИ используйте branch:<branch_id> с ID из config.ai_branches либо otherwise для резервной ветки. Перед соединением вызовите getAutomationNodes для исходного шага и скопируйте нужное значение из allowed_source_ports. Для обычного продолжения используйте next, если он есть в списке. При повторе запроса передайте тот же operation_id. Проверка и публикация черновика выявляют недопустимые ветви и циклы. Источники запуска нельзя соединять друг с другом. По умолчанию соедините выход next узла «Начало» и каждого дополнительного триггера с первым действием, если пользователь не задал отдельные ветки.
+     * Добавить связь между шагами автоматизации
      */
     async edgesRaw(requestParameters: EdgesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationEdgeResponseDto>> {
         if (requestParameters['automationId'] == null) {
@@ -2333,24 +1960,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_automations"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_automations"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_automations"]],["oauth2-user",["can_manage_automations"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/{automationId}/edges`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))),
             method: 'POST',
@@ -2363,8 +1973,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * source_node_id (), target_node_id () source_port ( ). . from_port to_port . reply . branch:<branch_id> ID config.ai_branches otherwise . getAutomationNodes allowed_source_ports. next, . operation_id. . . next , .
-     *
+     * Передайте source_node_id (откуда), target_node_id (куда) и source_port (выход исходного шага). У целевого шага вход один. Полей from_port и to_port нет. Используйте reply для ответа пользователя на сообщение с включённым ожиданием. Для условия ИИ используйте branch:<branch_id> с ID из config.ai_branches либо otherwise для резервной ветки. Перед соединением вызовите getAutomationNodes для исходного шага и скопируйте нужное значение из allowed_source_ports. Для обычного продолжения используйте next, если он есть в списке. При повторе запроса передайте тот же operation_id. Проверка и публикация черновика выявляют недопустимые ветви и циклы. Источники запуска нельзя соединять друг с другом. По умолчанию соедините выход next узла «Начало» и каждого дополнительного триггера с первым действием, если пользователь не задал отдельные ветки.
+     * Добавить связь между шагами автоматизации
      */
     async edges(requestParameters: EdgesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationEdgeResponseDto> {
         const response = await this.edgesRaw(requestParameters, initOverrides);
@@ -2372,8 +1982,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * mathjs-, . evaluate=false variables[].reference. evaluate=true ; null. , , . result_type . valid=false error .
-     *
+     * Чистая проверка тем же mathjs-вычислителем, что используется в шаге изменения переменной. evaluate=false проверяет синтаксис и возвращает ссылки variables[].reference. evaluate=true вычисляет только на переданных пробных значениях; отсутствующие значения считаются null. Не запускает сценарий, не читает и не изменяет реальные переменные, не вызывает ИИ. result_type показывает тип результата. При ошибке valid=false и error содержит пояснение.
+     * Проверить и вычислить формулу на пробных значениях
      */
     async formulaPreviewRaw(requestParameters: FormulaPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationFormulaPreviewResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -2404,24 +2014,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/formula-preview`,
             method: 'POST',
@@ -2434,8 +2027,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * mathjs-, . evaluate=false variables[].reference. evaluate=true ; null. , , . result_type . valid=false error .
-     *
+     * Чистая проверка тем же mathjs-вычислителем, что используется в шаге изменения переменной. evaluate=false проверяет синтаксис и возвращает ссылки variables[].reference. evaluate=true вычисляет только на переданных пробных значениях; отсутствующие значения считаются null. Не запускает сценарий, не читает и не изменяет реальные переменные, не вызывает ИИ. result_type показывает тип результата. При ошибке valid=false и error содержит пояснение.
+     * Проверить и вычислить формулу на пробных значениях
      */
     async formulaPreview(requestParameters: FormulaPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationFormulaPreviewResponseDto> {
         const response = await this.formulaPreviewRaw(requestParameters, initOverrides);
@@ -2443,8 +2036,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает подтверждённые файлы, которые можно использовать в шагах указанной автоматизации.
+     * Получить вложения автоматизации для редактора
      */
     async getAttachmentsRaw(requestParameters: GetAttachmentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationAttachmentsResponseDto>> {
         if (requestParameters['automationId'] == null) {
@@ -2462,24 +2055,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/{automationId}/attachments`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))),
             method: 'GET',
@@ -2491,8 +2067,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает подтверждённые файлы, которые можно использовать в шагах указанной автоматизации.
+     * Получить вложения автоматизации для редактора
      */
     async getAttachments(requestParameters: GetAttachmentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationAttachmentsResponseDto> {
         const response = await this.getAttachmentsRaw(requestParameters, initOverrides);
@@ -2500,8 +2076,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     * ,
+     * Возвращает сводку ошибок и процессов выбранной автоматизации, для которых требуется действие пользователя.
+     * Ошибки и процессы автоматизации, требующие внимания
      */
     async getAttentionRaw(requestParameters: GetAttentionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationAttentionSummaryDto>> {
         if (requestParameters['automationId'] == null) {
@@ -2519,24 +2095,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/{automationId}/attention`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))),
             method: 'GET',
@@ -2548,8 +2107,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     * ,
+     * Возвращает сводку ошибок и процессов выбранной автоматизации, для которых требуется действие пользователя.
+     * Ошибки и процессы автоматизации, требующие внимания
      */
     async getAttention(requestParameters: GetAttentionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationAttentionSummaryDto> {
         const response = await this.getAttentionRaw(requestParameters, initOverrides);
@@ -2557,8 +2116,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . . , has_more true.
-     *
+     * Возвращает до десяти автоматизаций проекта, которые вызывают эту точку входа в текущей опубликованной версии. Черновики и предыдущие версии не учитываются. Если есть другие вызовы, has_more равно true.
+     * Проверить использование точки входа перед удалением
      */
     async getCallEntriesCallersRaw(requestParameters: GetCallEntriesCallersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationEntryCallersDto>> {
         if (requestParameters['automationId'] == null) {
@@ -2583,24 +2142,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/{automationId}/call-entries/{entryId}/callers`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))).replace(`{${"entryId"}}`, encodeURIComponent(String(requestParameters['entryId']))),
             method: 'GET',
@@ -2612,8 +2154,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . . , has_more true.
-     *
+     * Возвращает до десяти автоматизаций проекта, которые вызывают эту точку входа в текущей опубликованной версии. Черновики и предыдущие версии не учитываются. Если есть другие вызовы, has_more равно true.
+     * Проверить использование точки входа перед удалением
      */
     async getCallEntriesCallers(requestParameters: GetCallEntriesCallersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationEntryCallersDto> {
         const response = await this.getCallEntriesCallersRaw(requestParameters, initOverrides);
@@ -2621,8 +2163,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , .
-     * -
+     * Показывает активные ошибки этого канала. История диалогов не сканируется, тестовые и отменённые процессы исключены.
+     * Неотправленные сообщения автоматизаций из-за подключения канала
      */
     async getChannelsDeliveryRecoveryRaw(requestParameters: GetChannelsDeliveryRecoveryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ChannelDeliveryRecoveryPageDto>> {
         if (requestParameters['channelId'] == null) {
@@ -2648,24 +2190,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/channels/{channelId}/delivery-recovery`.replace(`{${"channelId"}}`, encodeURIComponent(String(requestParameters['channelId']))),
             method: 'GET',
@@ -2677,8 +2202,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , .
-     * -
+     * Показывает активные ошибки этого канала. История диалогов не сканируется, тестовые и отменённые процессы исключены.
+     * Неотправленные сообщения автоматизаций из-за подключения канала
      */
     async getChannelsDeliveryRecovery(requestParameters: GetChannelsDeliveryRecoveryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ChannelDeliveryRecoveryPageDto> {
         const response = await this.getChannelsDeliveryRecoveryRaw(requestParameters, initOverrides);
@@ -2686,8 +2211,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , .
-     *
+     * Показывает действующие назначения, включая завершённые сценарии, до исключения контакта.
+     * Назначенные автоматизации диалога
      */
     async getDialogsAssignmentsRaw(requestParameters: GetDialogsAssignmentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogAutomationAssignmentsDto>> {
         if (requestParameters['dialogId'] == null) {
@@ -2709,24 +2234,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/dialogs/{dialogId}/assignments`.replace(`{${"dialogId"}}`, encodeURIComponent(String(requestParameters['dialogId']))),
             method: 'GET',
@@ -2738,8 +2246,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , .
-     *
+     * Показывает действующие назначения, включая завершённые сценарии, до исключения контакта.
+     * Назначенные автоматизации диалога
      */
     async getDialogsAssignments(requestParameters: GetDialogsAssignmentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogAutomationAssignmentsDto> {
         const response = await this.getDialogsAssignmentsRaw(requestParameters, initOverrides);
@@ -2747,8 +2255,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает новые процессы первыми и добавляет название связанной автоматизации.
+     * Получить процессы автоматизаций в диалоге
      */
     async getDialogsRunsRaw(requestParameters: GetDialogsRunsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogAutomationRunsResponseDto>> {
         if (requestParameters['dialogId'] == null) {
@@ -2806,24 +2314,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/dialogs/{dialogId}/runs`.replace(`{${"dialogId"}}`, encodeURIComponent(String(requestParameters['dialogId']))),
             method: 'GET',
@@ -2835,8 +2326,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает новые процессы первыми и добавляет название связанной автоматизации.
+     * Получить процессы автоматизаций в диалоге
      */
     async getDialogsRuns(requestParameters: GetDialogsRunsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogAutomationRunsResponseDto> {
         const response = await this.getDialogsRunsRaw(requestParameters, initOverrides);
@@ -2844,8 +2335,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * MCP. . action.set_variable variable_operation=formula, variable_formula variable_value_type, variable_value. {{ }}: number(run.year). previewFormula. variable_value .
-     *
+     * Общий справочник для интерфейса и MCP. Только перечисленные функции и операции поддерживаются. Для action.set_variable задайте variable_operation=formula, variable_formula и variable_value_type, удалите variable_value. Переменные записываются без {{ }}: number(run.year). Перед сохранением проверьте выражение через previewFormula. Обычный variable_value не вычисляет формулы.
+     * Получить функции и примеры формул изменения переменной
      */
     async getFormulaCatalogRaw(requestParameters: GetFormulaCatalogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationFormulaCatalogDto>> {
         if (requestParameters['projectId'] == null) {
@@ -2867,24 +2358,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/formula-catalog`,
             method: 'GET',
@@ -2896,8 +2370,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * MCP. . action.set_variable variable_operation=formula, variable_formula variable_value_type, variable_value. {{ }}: number(run.year). previewFormula. variable_value .
-     *
+     * Общий справочник для интерфейса и MCP. Только перечисленные функции и операции поддерживаются. Для action.set_variable задайте variable_operation=formula, variable_formula и variable_value_type, удалите variable_value. Переменные записываются без {{ }}: number(run.year). Перед сохранением проверьте выражение через previewFormula. Обычный variable_value не вычисляет формулы.
+     * Получить функции и примеры формул изменения переменной
      */
     async getFormulaCatalog(requestParameters: GetFormulaCatalogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationFormulaCatalogDto> {
         const response = await this.getFormulaCatalogRaw(requestParameters, initOverrides);
@@ -2905,8 +2379,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает доступные воронки проекта и их этапы для настройки шагов автоматизации.
+     * Получить воронки и этапы для шагов автоматизации
      */
     async getFunnelOptionsRaw(requestParameters: GetFunnelOptionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FunnelOptionsResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -2928,24 +2402,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/funnel-options`,
             method: 'GET',
@@ -2957,8 +2414,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает доступные воронки проекта и их этапы для настройки шагов автоматизации.
+     * Получить воронки и этапы для шагов автоматизации
      */
     async getFunnelOptions(requestParameters: GetFunnelOptionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FunnelOptionsResponseDto> {
         const response = await this.getFunnelOptionsRaw(requestParameters, initOverrides);
@@ -2966,8 +2423,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * nodes/edges React Flow JSON. searchAutomationNodes, getAutomationNodes: . ID start_node_id .
-     *
+     * Возвращает смысловые nodes/edges черновика или опубликованной версии без React Flow JSON. Для выборочного чтения сначала используйте searchAutomationNodes, затем getAutomationNodes: они не загружают весь граф в контекст. После создания ID системного шага «Начало» уже есть в start_node_id ответа на создание.
+     * Получить нормализованный граф
      */
     async getGraphRaw(requestParameters: GetGraphRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationGraphResponseDto>> {
         if (requestParameters['automationId'] == null) {
@@ -2989,24 +2446,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/{automationId}/graph`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))),
             method: 'GET',
@@ -3018,8 +2458,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * nodes/edges React Flow JSON. searchAutomationNodes, getAutomationNodes: . ID start_node_id .
-     *
+     * Возвращает смысловые nodes/edges черновика или опубликованной версии без React Flow JSON. Для выборочного чтения сначала используйте searchAutomationNodes, затем getAutomationNodes: они не загружают весь граф в контекст. После создания ID системного шага «Начало» уже есть в start_node_id ответа на создание.
+     * Получить нормализованный граф
      */
     async getGraph(requestParameters: GetGraphRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationGraphResponseDto> {
         const response = await this.getGraphRaw(requestParameters, initOverrides);
@@ -3027,8 +2467,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает статус операции текущего автора и количество найденных, решённых и пропущенных ошибок.
+     * Получить прогресс массового закрытия ошибок автоматизации
      */
     async getIncidentResolutionsRaw(requestParameters: GetIncidentResolutionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationIncidentResolutionDto>> {
         if (requestParameters['automationId'] == null) {
@@ -3053,24 +2493,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_automations"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_automations"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_automations"]],["oauth2-user",["can_manage_automations"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/{automationId}/incident-resolutions/{operationId}`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))).replace(`{${"operationId"}}`, encodeURIComponent(String(requestParameters['operationId']))),
             method: 'GET',
@@ -3082,8 +2505,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает статус операции текущего автора и количество найденных, решённых и пропущенных ошибок.
+     * Получить прогресс массового закрытия ошибок автоматизации
      */
     async getIncidentResolutions(requestParameters: GetIncidentResolutionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationIncidentResolutionDto> {
         const response = await this.getIncidentResolutionsRaw(requestParameters, initOverrides);
@@ -3091,8 +2514,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . catalog_ids=[\"action.table_write\"]. config_schema , default_config . catalog_ids MCP . next_cursor cursor.
-     *
+     * Возвращает параметры и схему настройки выбранных типов шагов. Для шага «Изменить строку таблицы» передайте catalog_ids=[\"action.table_write\"]. В ответе config_schema с обязательными полями и форматами, default_config для начальной настройки и именованные выходы. Без catalog_ids в MCP возвращается краткая страница каталога. Для продолжения передайте next_cursor в cursor.
+     * Получить каталог типов шагов и схему параметров шага
      */
     async getNodeTypesRaw(requestParameters: GetNodeTypesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetNodeTypes200Response>> {
         if (requestParameters['projectId'] == null) {
@@ -3134,24 +2557,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/node-types`,
             method: 'GET',
@@ -3163,8 +2569,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . catalog_ids=[\"action.table_write\"]. config_schema , default_config . catalog_ids MCP . next_cursor cursor.
-     *
+     * Возвращает параметры и схему настройки выбранных типов шагов. Для шага «Изменить строку таблицы» передайте catalog_ids=[\"action.table_write\"]. В ответе config_schema с обязательными полями и форматами, default_config для начальной настройки и именованные выходы. Без catalog_ids в MCP возвращается краткая страница каталога. Для продолжения передайте next_cursor в cursor.
+     * Получить каталог типов шагов и схему параметров шага
      */
     async getNodeTypes(requestParameters: GetNodeTypesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetNodeTypes200Response> {
         const response = await this.getNodeTypesRaw(requestParameters, initOverrides);
@@ -3172,8 +2578,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * 20 UUID . allowed_source_ports source_port . ID searchAutomationNodes. expected_revision , . include_edges ; ID . ID missing_node_ids.
-     *
+     * Читает полные настройки до 20 шагов по UUID без загрузки остальных шагов. Поле allowed_source_ports содержит точные значения source_port для новых связей. ID шагов можно получить через searchAutomationNodes. Передайте expected_revision из поиска, чтобы не смешивать версии. include_edges добавляет ограниченную страницу входящих и исходящих связей; соседние шаги читаются отдельным запросом по ID из связей. Отсутствующие ID перечисляются в missing_node_ids.
+     * Получить выбранные шаги автоматизации и их связи
      */
     async getNodesRaw(requestParameters: GetNodesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationNodesResponseDto>> {
         if (requestParameters['automationId'] == null) {
@@ -3222,24 +2628,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/{automationId}/nodes`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))),
             method: 'GET',
@@ -3251,8 +2640,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * 20 UUID . allowed_source_ports source_port . ID searchAutomationNodes. expected_revision , . include_edges ; ID . ID missing_node_ids.
-     *
+     * Читает полные настройки до 20 шагов по UUID без загрузки остальных шагов. Поле allowed_source_ports содержит точные значения source_port для новых связей. ID шагов можно получить через searchAutomationNodes. Передайте expected_revision из поиска, чтобы не смешивать версии. include_edges добавляет ограниченную страницу входящих и исходящих связей; соседние шаги читаются отдельным запросом по ID из связей. Отсутствующие ID перечисляются в missing_node_ids.
+     * Получить выбранные шаги автоматизации и их связи
      */
     async getNodes(requestParameters: GetNodesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationNodesResponseDto> {
         const response = await this.getNodesRaw(requestParameters, initOverrides);
@@ -3260,8 +2649,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     * JSON- HTTP-
+     * Возвращает сохранённый пример для выбора полей ответа в редакторе. Пример общий для проекта и не входит в настройки выполнения шага.
+     * Получить пример JSON-ответа HTTP-шага
      */
     async getNodesHttpResponseSampleRaw(requestParameters: GetNodesHttpResponseSampleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationHttpResponseSampleDto>> {
         if (requestParameters['automationId'] == null) {
@@ -3286,24 +2675,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/{automationId}/nodes/{nodeId}/http-response-sample`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))).replace(`{${"nodeId"}}`, encodeURIComponent(String(requestParameters['nodeId']))),
             method: 'GET',
@@ -3315,8 +2687,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     * JSON- HTTP-
+     * Возвращает сохранённый пример для выбора полей ответа в редакторе. Пример общий для проекта и не входит в настройки выполнения шага.
+     * Получить пример JSON-ответа HTTP-шага
      */
     async getNodesHttpResponseSample(requestParameters: GetNodesHttpResponseSampleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationHttpResponseSampleDto> {
         const response = await this.getNodesHttpResponseSampleRaw(requestParameters, initOverrides);
@@ -3324,8 +2696,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * (search) (types). types=[\"action.table_write\"]. ID, , , . node_ids UUID. getAutomationNodes node_ids expected_revision . getGraph.
-     * ID, ,
+     * В одной автоматизации ищет существующие шаги по части названия или текста сообщения (search) и по типам (types). Для поиска шага «Изменить строку таблицы» по типу передайте types=[\"action.table_write\"]. Возвращает ID, название, тип, ревизию и курсор. node_ids ограничивает поиск точными UUID. Полные настройки доступны через getAutomationNodes с node_ids и expected_revision из ответа. Для обзора схемы используйте getGraph.
+     * Найти шаг автоматизации по ID, типу, названию или тексту
      */
     async getNodesSearchRaw(requestParameters: GetNodesSearchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationNodeSearchResponseDto>> {
         if (requestParameters['automationId'] == null) {
@@ -3375,24 +2747,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/{automationId}/nodes/search`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))),
             method: 'GET',
@@ -3404,8 +2759,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * (search) (types). types=[\"action.table_write\"]. ID, , , . node_ids UUID. getAutomationNodes node_ids expected_revision . getGraph.
-     * ID, ,
+     * В одной автоматизации ищет существующие шаги по части названия или текста сообщения (search) и по типам (types). Для поиска шага «Изменить строку таблицы» по типу передайте types=[\"action.table_write\"]. Возвращает ID, название, тип, ревизию и курсор. node_ids ограничивает поиск точными UUID. Полные настройки доступны через getAutomationNodes с node_ids и expected_revision из ответа. Для обзора схемы используйте getGraph.
+     * Найти шаг автоматизации по ID, типу, названию или тексту
      */
     async getNodesSearch(requestParameters: GetNodesSearchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationNodeSearchResponseDto> {
         const response = await this.getNodesSearchRaw(requestParameters, initOverrides);
@@ -3413,8 +2768,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * reconnect; compaction snapshot .
-     * sequence
+     * Используется при reconnect; после compaction клиент заново получает snapshot графа.
+     * Получить операции после sequence
      */
     async getOperationsRaw(requestParameters: GetOperationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationOperationsResponseDto>> {
         if (requestParameters['automationId'] == null) {
@@ -3440,24 +2795,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/{automationId}/operations`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))),
             method: 'GET',
@@ -3469,8 +2807,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * reconnect; compaction snapshot .
-     * sequence
+     * Используется при reconnect; после compaction клиент заново получает snapshot графа.
+     * Получить операции после sequence
      */
     async getOperations(requestParameters: GetOperationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationOperationsResponseDto> {
         const response = await this.getOperationsRaw(requestParameters, initOverrides);
@@ -3478,8 +2816,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Возвращает группы и активных операторов проекта для настройки передачи и проверки назначения. Доступ оператора к конкретному диалогу проверяется при выполнении шага.
+     * Получить операторов и группы для шагов автоматизации
      */
     async getOperatorOptionsRaw(requestParameters: GetOperatorOptionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationOperatorOptionsDto>> {
         if (requestParameters['projectId'] == null) {
@@ -3501,24 +2839,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/operator-options`,
             method: 'GET',
@@ -3530,8 +2851,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Возвращает группы и активных операторов проекта для настройки передачи и проверки назначения. Доступ оператора к конкретному диалогу проверяется при выполнении шага.
+     * Получить операторов и группы для шагов автоматизации
      */
     async getOperatorOptions(requestParameters: GetOperatorOptionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationOperatorOptionsDto> {
         const response = await this.getOperatorOptionsRaw(requestParameters, initOverrides);
@@ -3539,8 +2860,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * ID. ID . .
-     *
+     * Страница метаданных с поиском и выборкой по ID. При выборе по ID включает названия опубликованных точек входа. Не вычисляет неопубликованные изменения.
+     * Выбрать автоматизации проекта
      */
     async getOptionsRaw(requestParameters: GetOptionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationOptionsResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -3598,24 +2919,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/options`,
             method: 'GET',
@@ -3627,8 +2931,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * ID. ID . .
-     *
+     * Страница метаданных с поиском и выборкой по ID. При выборе по ID включает названия опубликованных точек входа. Не вычисляет неопубликованные изменения.
+     * Выбрать автоматизации проекта
      */
     async getOptions(requestParameters: GetOptionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationOptionsResponseDto> {
         const response = await this.getOptionsRaw(requestParameters, initOverrides);
@@ -3636,8 +2940,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает данные выбранных запусков для отображения ссылок на процессы автоматизации.
+     * Получить названия и состояния запусков проекта
      */
     async getRunReferencesRaw(requestParameters: GetRunReferencesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<ProjectReferenceDto>>> {
         if (requestParameters['projectId'] == null) {
@@ -3663,24 +2967,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/run-references`,
             method: 'GET',
@@ -3692,8 +2979,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает данные выбранных запусков для отображения ссылок на процессы автоматизации.
+     * Получить названия и состояния запусков проекта
      */
     async getRunReferences(requestParameters: GetRunReferencesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<ProjectReferenceDto>> {
         const response = await this.getRunReferencesRaw(requestParameters, initOverrides);
@@ -3701,8 +2988,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , , . state=active.
-     *
+     * Показывает процессы автоматизации постранично. Историю запусков можно отфильтровать по состоянию, времени старта, контакту или диалогу. Для активных запусков укажите state=active.
+     * Получить список запусков автоматизации
      */
     async getRunsRaw(requestParameters: GetRunsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationRunsResponseDto>> {
         if (requestParameters['automationId'] == null) {
@@ -3776,24 +3063,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/{automationId}/runs`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))),
             method: 'GET',
@@ -3805,8 +3075,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , , . state=active.
-     *
+     * Показывает процессы автоматизации постранично. Историю запусков можно отфильтровать по состоянию, времени старта, контакту или диалогу. Для активных запусков укажите state=active.
+     * Получить список запусков автоматизации
      */
     async getRuns(requestParameters: GetRunsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationRunsResponseDto> {
         const response = await this.getRunsRaw(requestParameters, initOverrides);
@@ -3814,8 +3084,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , , .
-     *
+     * Возвращает процесс и его шаги, включая попытки, аренды, время готовности и статус каждого шага.
+     * Получить историю выполнения одного запуска автоматизации и статусы его шагов
      */
     async getRuns2Raw(requestParameters: GetRuns2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationRunDetailResponseDto>> {
         if (requestParameters['automationId'] == null) {
@@ -3840,24 +3110,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/{automationId}/runs/{runId}`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))).replace(`{${"runId"}}`, encodeURIComponent(String(requestParameters['runId']))),
             method: 'GET',
@@ -3869,8 +3122,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , , .
-     *
+     * Возвращает процесс и его шаги, включая попытки, аренды, время готовности и статус каждого шага.
+     * Получить историю выполнения одного запуска автоматизации и статусы его шагов
      */
     async getRuns2(requestParameters: GetRuns2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationRunDetailResponseDto> {
         const response = await this.getRuns2Raw(requestParameters, initOverrides);
@@ -3878,8 +3131,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает состояние, последнее проверенное событие и результат запуска зафиксированной тестовой версии.
+     * Получить состояние сессии проверки триггера
      */
     async getTestTriggerSessionsRaw(requestParameters: GetTestTriggerSessionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationTriggerTestSessionResponseDto>> {
         if (requestParameters['automationId'] == null) {
@@ -3904,24 +3157,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/{automationId}/test-trigger-sessions/{sessionId}`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))).replace(`{${"sessionId"}}`, encodeURIComponent(String(requestParameters['sessionId']))),
             method: 'GET',
@@ -3933,8 +3169,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает состояние, последнее проверенное событие и результат запуска зафиксированной тестовой версии.
+     * Получить состояние сессии проверки триггера
      */
     async getTestTriggerSessions(requestParameters: GetTestTriggerSessionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationTriggerTestSessionResponseDto> {
         const response = await this.getTestTriggerSessionsRaw(requestParameters, initOverrides);
@@ -3942,8 +3178,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * null, .
-     *
+     * Возвращает последнюю сохранённую сессию проверки триггера для этой автоматизации и текущего пользователя либо null, если сессий ещё нет.
+     * Получить последнюю сессию проверки триггера текущего пользователя
      */
     async getTestTriggerSessionsCurrentRaw(requestParameters: GetTestTriggerSessionsCurrentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationTriggerTestSessionResponseDto>> {
         if (requestParameters['automationId'] == null) {
@@ -3961,24 +3197,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/{automationId}/test-trigger-sessions/current`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))),
             method: 'GET',
@@ -3990,8 +3209,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * null, .
-     *
+     * Возвращает последнюю сохранённую сессию проверки триггера для этой автоматизации и текущего пользователя либо null, если сессий ещё нет.
+     * Получить последнюю сессию проверки триггера текущего пользователя
      */
     async getTestTriggerSessionsCurrent(requestParameters: GetTestTriggerSessionsCurrentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationTriggerTestSessionResponseDto> {
         const response = await this.getTestTriggerSessionsCurrentRaw(requestParameters, initOverrides);
@@ -3999,8 +3218,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Возвращает число разных клиентов с открытым вопросом на выбранных шагах. Учитываются рабочие процессы.
+     * От скольких клиентов ждут ответа на каждом шаге
      */
     async getWaitingClientsRaw(requestParameters: GetWaitingClientsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationWaitingClientsResponseDto>> {
         if (requestParameters['automationId'] == null) {
@@ -4029,24 +3248,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/{automationId}/waiting-clients`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))),
             method: 'GET',
@@ -4058,8 +3260,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Возвращает число разных клиентов с открытым вопросом на выбранных шагах. Учитываются рабочие процессы.
+     * От скольких клиентов ждут ответа на каждом шаге
      */
     async getWaitingClients(requestParameters: GetWaitingClientsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationWaitingClientsResponseDto> {
         const response = await this.getWaitingClientsRaw(requestParameters, initOverrides);
@@ -4067,8 +3269,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Сохраняет фильтры и время открытия окна. Подбор и закрытие ошибок начинаются после подтверждения.
+     * Подготовить массовое закрытие ошибок
      */
     async incidentResolutionsRaw(requestParameters: IncidentResolutionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationIncidentResolutionDto>> {
         if (requestParameters['automationId'] == null) {
@@ -4095,24 +3297,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_automations"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_automations"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_automations"]],["oauth2-user",["can_manage_automations"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/{automationId}/incident-resolutions`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))),
             method: 'POST',
@@ -4125,8 +3310,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Сохраняет фильтры и время открытия окна. Подбор и закрытие ошибок начинаются после подтверждения.
+     * Подготовить массовое закрытие ошибок
      */
     async incidentResolutions(requestParameters: IncidentResolutionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationIncidentResolutionDto> {
         const response = await this.incidentResolutionsRaw(requestParameters, initOverrides);
@@ -4134,8 +3319,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Отменяет подготовку до начала обработки ошибок. Уже запущенную обработку остановить этим методом нельзя.
+     * Отменить подготовку массового закрытия ошибок автоматизации
      */
     async incidentResolutionsCancelRaw(requestParameters: IncidentResolutionsCancelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationIncidentResolutionDto>> {
         if (requestParameters['automationId'] == null) {
@@ -4160,24 +3345,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_automations"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_automations"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_automations"]],["oauth2-user",["can_manage_automations"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/{automationId}/incident-resolutions/{operationId}/cancel`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))).replace(`{${"operationId"}}`, encodeURIComponent(String(requestParameters['operationId']))),
             method: 'POST',
@@ -4189,8 +3357,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Отменяет подготовку до начала обработки ошибок. Уже запущенную обработку остановить этим методом нельзя.
+     * Отменить подготовку массового закрытия ошибок автоматизации
      */
     async incidentResolutionsCancel(requestParameters: IncidentResolutionsCancelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationIncidentResolutionDto> {
         const response = await this.incidentResolutionsCancelRaw(requestParameters, initOverrides);
@@ -4198,8 +3366,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , . ID .
-     *
+     * Позволяет запустить массовое закрытие ошибок по сохранённым фильтрам. Учитывает только ошибки, которые возникли до открытия операции и всё ещё требуют внимания. Повтор с тем же ID возвращает текущий результат.
+     * Подтвердить массовое закрытие ошибок автоматизации
      */
     async incidentResolutionsConfirmRaw(requestParameters: IncidentResolutionsConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationIncidentResolutionDto>> {
         if (requestParameters['automationId'] == null) {
@@ -4224,24 +3392,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_automations"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_automations"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_automations"]],["oauth2-user",["can_manage_automations"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/{automationId}/incident-resolutions/{operationId}/confirm`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))).replace(`{${"operationId"}}`, encodeURIComponent(String(requestParameters['operationId']))),
             method: 'POST',
@@ -4253,8 +3404,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , . ID .
-     *
+     * Позволяет запустить массовое закрытие ошибок по сохранённым фильтрам. Учитывает только ошибки, которые возникли до открытия операции и всё ещё требуют внимания. Повтор с тем же ID возвращает текущий результат.
+     * Подтвердить массовое закрытие ошибок автоматизации
      */
     async incidentResolutionsConfirm(requestParameters: IncidentResolutionsConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationIncidentResolutionDto> {
         const response = await this.incidentResolutionsConfirmRaw(requestParameters, initOverrides);
@@ -4262,8 +3413,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * : , , , . . applyAutomationBatch , . ; . . MCP draft_revision . operation_id expected_draft_revision .
-     *
+     * Атомарно уплотняет весь черновик: размещает шаги слева направо по связям, сохраняет направление веток, учитывает высоту блоков, обратные связи и границы групп. Меняет только координаты и размеры групп. Для новой схемы создайте узлы и связи через applyAutomationBatch без ручного подбора координат, затем вызовите этот метод с ревизией из ответа. Для существующей схемы вызывайте при запросе на уплотнение или полную перераскладку; точечные правки не требуют этого метода. Редактор использует тот же алгоритм. MCP получает draft_revision и число перемещённых шагов. Повтор с тем же operation_id и expected_draft_revision не выполняет раскладку повторно.
+     * Компактно расположить шаги автоматизации по связям
      */
     async layoutRaw(requestParameters: LayoutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Layout200Response>> {
         if (requestParameters['automationId'] == null) {
@@ -4298,24 +3449,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_automations"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_automations"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_automations"]],["oauth2-user",["can_manage_automations"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/{automationId}/layout`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))),
             method: 'POST',
@@ -4328,8 +3462,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * : , , , . . applyAutomationBatch , . ; . . MCP draft_revision . operation_id expected_draft_revision .
-     *
+     * Атомарно уплотняет весь черновик: размещает шаги слева направо по связям, сохраняет направление веток, учитывает высоту блоков, обратные связи и границы групп. Меняет только координаты и размеры групп. Для новой схемы создайте узлы и связи через applyAutomationBatch без ручного подбора координат, затем вызовите этот метод с ревизией из ответа. Для существующей схемы вызывайте при запросе на уплотнение или полную перераскладку; точечные правки не требуют этого метода. Редактор использует тот же алгоритм. MCP получает draft_revision и число перемещённых шагов. Повтор с тем же operation_id и expected_draft_revision не выполняет раскладку повторно.
+     * Компактно расположить шаги автоматизации по связям
      */
     async layout(requestParameters: LayoutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Layout200Response> {
         const response = await this.layoutRaw(requestParameters, initOverrides);
@@ -4337,8 +3471,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . ID , getAutomationNodes. , . update_node node_id. ID . ID . config getNodeTypes catalog_ids. default_config config_schema . , . layoutAutomation . applyAutomationBatch. position . , getAutomationNodes include_edges. ID , searchAutomationNodes. . getGraph. .
-     *
+     * Создаёт один узел автоматизации выбранного типа. Если ID шага уже занят, прочитайте этот шаг через getAutomationNodes. Если нужные настройки уже сохранены, пропустите создание. Для изменения используйте update_node с тем же node_id. Новый ID нужен только для отдельного шага. При повторе ID внутри одного пакета устраните повтор и отправьте исправленный пакет. Перед заполнением config получите нужный элемент через getNodeTypes с catalog_ids. Используйте его default_config и config_schema вместо общей схемы конфигураций всех типов. Для новой схемы сначала создайте все дополнительные источники запуска, затем действия и связи. После этого вызовите layoutAutomation для компактной раскладки без ручного подбора координат. Полную схему удобнее создавать через applyAutomationBatch. Без position используется временная сетка по порядку добавления. Чтобы вставить шаг после кнопки, прочитайте её шаг и переходы через getAutomationNodes с include_edges. Если ID неизвестен, используйте searchAutomationNodes. Сохраните остальные переходы и расположение шагов. Для обзора всей схемы доступен getGraph. Источники запуска не могут иметь входящих связей.
+     * Добавить шаг в черновик автоматизации
      */
     async nodesRaw(requestParameters: NodesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationNodeResponseDto>> {
         if (requestParameters['automationId'] == null) {
@@ -4369,24 +3503,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_automations"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_automations"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_automations"]],["oauth2-user",["can_manage_automations"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/{automationId}/nodes`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))),
             method: 'POST',
@@ -4399,8 +3516,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . ID , getAutomationNodes. , . update_node node_id. ID . ID . config getNodeTypes catalog_ids. default_config config_schema . , . layoutAutomation . applyAutomationBatch. position . , getAutomationNodes include_edges. ID , searchAutomationNodes. . getGraph. .
-     *
+     * Создаёт один узел автоматизации выбранного типа. Если ID шага уже занят, прочитайте этот шаг через getAutomationNodes. Если нужные настройки уже сохранены, пропустите создание. Для изменения используйте update_node с тем же node_id. Новый ID нужен только для отдельного шага. При повторе ID внутри одного пакета устраните повтор и отправьте исправленный пакет. Перед заполнением config получите нужный элемент через getNodeTypes с catalog_ids. Используйте его default_config и config_schema вместо общей схемы конфигураций всех типов. Для новой схемы сначала создайте все дополнительные источники запуска, затем действия и связи. После этого вызовите layoutAutomation для компактной раскладки без ручного подбора координат. Полную схему удобнее создавать через applyAutomationBatch. Без position используется временная сетка по порядку добавления. Чтобы вставить шаг после кнопки, прочитайте её шаг и переходы через getAutomationNodes с include_edges. Если ID неизвестен, используйте searchAutomationNodes. Сохраните остальные переходы и расположение шагов. Для обзора всей схемы доступен getGraph. Источники запуска не могут иметь входящих связей.
+     * Добавить шаг в черновик автоматизации
      */
     async nodes(requestParameters: NodesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationNodeResponseDto> {
         const response = await this.nodesRaw(requestParameters, initOverrides);
@@ -4408,8 +3525,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , . ; . , request_id .
-     *
+     * Выполняет текущий код в изолированной среде на указанных тестовых данных. Возвращает логи, выход и предполагаемые действия без их применения. Реальные данные проекта не читаются и не изменяются; существование ресурсов не проверяется. Ожидание ограничено, повтор с тем же request_id отклоняется в течение двух минут.
+     * Выполнить пробный запуск кода шага
      */
     async nodesCodePreviewRaw(requestParameters: NodesCodePreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationCodePreviewResponseDto>> {
         if (requestParameters['automationId'] == null) {
@@ -4443,24 +3560,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_automations"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_automations"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_automations"]],["oauth2-user",["can_manage_automations"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/{automationId}/nodes/{nodeId}/code-preview`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))).replace(`{${"nodeId"}}`, encodeURIComponent(String(requestParameters['nodeId']))),
             method: 'POST',
@@ -4473,8 +3573,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , . ; . , request_id .
-     *
+     * Выполняет текущий код в изолированной среде на указанных тестовых данных. Возвращает логи, выход и предполагаемые действия без их применения. Реальные данные проекта не читаются и не изменяются; существование ресурсов не проверяется. Ожидание ограничено, повтор с тем же request_id отклоняется в течение двух минут.
+     * Выполнить пробный запуск кода шага
      */
     async nodesCodePreview(requestParameters: NodesCodePreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationCodePreviewResponseDto> {
         const response = await this.nodesCodePreviewRaw(requestParameters, initOverrides);
@@ -4482,8 +3582,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . . . JSON- . . request_id 10 .
-     * HTTP-
+     * Отправляет один готовый пробный запрос через сервис вебхуков. Оставленные шаблоны переменных отправляются как текст. Не запускает автоматизацию и не записывает переменные. JSON-ответ сохраняется как пример редактора. Ошибка сохранения примера возвращается отдельно от результата запроса. Повторная отправка с тем же request_id отклоняется в течение 10 минут.
+     * Выполнить пробный HTTP-запрос шага
      */
     async nodesHttpPreviewRaw(requestParameters: NodesHttpPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationHttpPreviewResponseDto>> {
         if (requestParameters['automationId'] == null) {
@@ -4517,24 +3617,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_automations"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_automations"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_automations"]],["oauth2-user",["can_manage_automations"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/{automationId}/nodes/{nodeId}/http-preview`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))).replace(`{${"nodeId"}}`, encodeURIComponent(String(requestParameters['nodeId']))),
             method: 'POST',
@@ -4547,8 +3630,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . . . JSON- . . request_id 10 .
-     * HTTP-
+     * Отправляет один готовый пробный запрос через сервис вебхуков. Оставленные шаблоны переменных отправляются как текст. Не запускает автоматизацию и не записывает переменные. JSON-ответ сохраняется как пример редактора. Ошибка сохранения примера возвращается отдельно от результата запроса. Повторная отправка с тем же request_id отклоняется в течение 10 минут.
+     * Выполнить пробный HTTP-запрос шага
      */
     async nodesHttpPreview(requestParameters: NodesHttpPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationHttpPreviewResponseDto> {
         const response = await this.nodesHttpPreviewRaw(requestParameters, initOverrides);
@@ -4556,8 +3639,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Применяет канонические правила типа узла и проверяет связанные ресурсы. Не изменяет черновик.
+     * Проверить настройки шага без сохранения
      */
     async nodesValidateRaw(requestParameters: NodesValidateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationNodeConfigValidationResponseDto>> {
         if (requestParameters['automationId'] == null) {
@@ -4584,24 +3667,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_automations"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_automations"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_automations"]],["oauth2-user",["can_manage_automations"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/{automationId}/nodes/validate`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))),
             method: 'POST',
@@ -4614,8 +3680,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Применяет канонические правила типа узла и проверяет связанные ресурсы. Не изменяет черновик.
+     * Проверить настройки шага без сохранения
      */
     async nodesValidate(requestParameters: NodesValidateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationNodeConfigValidationResponseDto> {
         const response = await this.nodesValidateRaw(requestParameters, initOverrides);
@@ -4623,8 +3689,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . , , . , .
-     *
+     * Проверяет схему и соответствие шагов между версиями, затем публикует новую версию. Текущие запуски, включая ожидающие и приостановленные, переходят на неё между шагами. Возврат к предыдущему шагу допустим через ответ клиента, кнопку сообщения или управляемый цикл.
+     * Опубликовать черновик как новую версию автоматизации
      */
     async publishRaw(requestParameters: PublishRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationVersionInfoDto>> {
         if (requestParameters['automationId'] == null) {
@@ -4651,24 +3717,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_automations"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_automations"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_automations"]],["oauth2-user",["can_manage_automations"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/{automationId}/publish`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))),
             method: 'POST',
@@ -4681,8 +3730,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . , , . , .
-     *
+     * Проверяет схему и соответствие шагов между версиями, затем публикует новую версию. Текущие запуски, включая ожидающие и приостановленные, переходят на неё между шагами. Возврат к предыдущему шагу допустим через ответ клиента, кнопку сообщения или управляемый цикл.
+     * Опубликовать черновик как новую версию автоматизации
      */
     async publish(requestParameters: PublishRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationVersionInfoDto> {
         const response = await this.publishRaw(requestParameters, initOverrides);
@@ -4690,8 +3739,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Снимает общую паузу и разрешает новые запуски. Ожидающие шаги сохраняют запланированное время выполнения.
+     * Включить автоматизацию после паузы
      */
     async resumeRaw(requestParameters: ResumeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationStatusResponseDto>> {
         if (requestParameters['automationId'] == null) {
@@ -4709,24 +3758,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_automations"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_automations"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_automations"]],["oauth2-user",["can_manage_automations"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/{automationId}/resume`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))),
             method: 'POST',
@@ -4738,8 +3770,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Снимает общую паузу и разрешает новые запуски. Ожидающие шаги сохраняют запланированное время выполнения.
+     * Включить автоматизацию после паузы
      */
     async resume(requestParameters: ResumeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationStatusResponseDto> {
         const response = await this.resumeRaw(requestParameters, initOverrides);
@@ -4747,8 +3779,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * production- .
-     *
+     * Создаёт production-процесс опубликованной фоновой автоматизации и передаёт заданные начальные значения переменных процесса.
+     * Запустить опубликованную фоновую автоматизацию
      */
     async runsRaw(requestParameters: RunsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StartAutomationRunResponseDto>> {
         if (requestParameters['automationId'] == null) {
@@ -4775,24 +3807,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_automations"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_automations"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_automations"]],["oauth2-user",["can_manage_automations"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/{automationId}/runs`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))),
             method: 'POST',
@@ -4805,8 +3820,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * production- .
-     *
+     * Создаёт production-процесс опубликованной фоновой автоматизации и передаёт заданные начальные значения переменных процесса.
+     * Запустить опубликованную фоновую автоматизацию
      */
     async runs(requestParameters: RunsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StartAutomationRunResponseDto> {
         const response = await this.runsRaw(requestParameters, initOverrides);
@@ -4814,8 +3829,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * : side effect , .
-     *
+     * Не является паузой: текущий side effect может безопасно закончиться, продолжения не создаются.
+     * Необратимо отменить конкретный процесс
      */
     async runsCancelRaw(requestParameters: RunsCancelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CancelAutomationRunResponseDto>> {
         if (requestParameters['automationId'] == null) {
@@ -4840,24 +3855,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_automations"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_automations"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_automations"]],["oauth2-user",["can_manage_automations"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/{automationId}/runs/{runId}/cancel`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))).replace(`{${"runId"}}`, encodeURIComponent(String(requestParameters['runId']))),
             method: 'POST',
@@ -4869,8 +3867,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * : side effect , .
-     *
+     * Не является паузой: текущий side effect может безопасно закончиться, продолжения не создаются.
+     * Необратимо отменить конкретный процесс
      */
     async runsCancel(requestParameters: RunsCancelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CancelAutomationRunResponseDto> {
         const response = await this.runsCancelRaw(requestParameters, initOverrides);
@@ -4878,8 +3876,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , .
-     *
+     * Закрывает один инцидент для всех участников проекта с записью автора и времени. Сохраняет историю ошибки, не возобновляет процесс и не повторяет шаг.
+     * Отметить ошибку решённой
      */
     async runsIncidentsResolveRaw(requestParameters: RunsIncidentsResolveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
         if (requestParameters['automationId'] == null) {
@@ -4911,24 +3909,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_automations"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_automations"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_automations"]],["oauth2-user",["can_manage_automations"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/{automationId}/runs/{runId}/incidents/{incidentId}/resolve`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))).replace(`{${"runId"}}`, encodeURIComponent(String(requestParameters['runId']))).replace(`{${"incidentId"}}`, encodeURIComponent(String(requestParameters['incidentId']))),
             method: 'POST',
@@ -4940,16 +3921,16 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , .
-     *
+     * Закрывает один инцидент для всех участников проекта с записью автора и времени. Сохраняет историю ошибки, не возобновляет процесс и не повторяет шаг.
+     * Отметить ошибку решённой
      */
     async runsIncidentsResolve(requestParameters: RunsIncidentsResolveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.runsIncidentsResolveRaw(requestParameters, initOverrides);
     }
 
     /**
-     * ID . paused=true , . paused=false .
-     *
+     * Укажите ID запуска. При paused=true текущий шаг может завершиться, а следующие ждут. При paused=false процесс продолжится после снятия всех общих пауз.
+     * Приостановить или возобновить один запуск автоматизации
      */
     async runsPauseRaw(requestParameters: RunsPauseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PauseAutomationRunResponseDto>> {
         if (requestParameters['automationId'] == null) {
@@ -4983,24 +3964,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_automations"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_automations"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_automations"]],["oauth2-user",["can_manage_automations"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/{automationId}/runs/{runId}/pause`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))).replace(`{${"runId"}}`, encodeURIComponent(String(requestParameters['runId']))),
             method: 'POST',
@@ -5013,8 +3977,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * ID . paused=true , . paused=false .
-     *
+     * Укажите ID запуска. При paused=true текущий шаг может завершиться, а следующие ждут. При paused=false процесс продолжится после снятия всех общих пауз.
+     * Приостановить или возобновить один запуск автоматизации
      */
     async runsPause(requestParameters: RunsPauseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PauseAutomationRunResponseDto> {
         const response = await this.runsPauseRaw(requestParameters, initOverrides);
@@ -5022,8 +3986,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . . .
-     *
+     * Позволяет перезапустить шаг, исчерпавший автоматические попытки. Создаёт новую задачу для этого шага. Повторный запрос возвращает ту же задачу.
+     * Повторить шаг автоматизации после ошибки
      */
     async runsTasksRetryRaw(requestParameters: RunsTasksRetryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RetryAutomationTaskResponseDto>> {
         if (requestParameters['automationId'] == null) {
@@ -5055,24 +4019,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_automations"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_automations"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_automations"]],["oauth2-user",["can_manage_automations"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/{automationId}/runs/{runId}/tasks/{taskId}/retry`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))).replace(`{${"runId"}}`, encodeURIComponent(String(requestParameters['runId']))).replace(`{${"taskId"}}`, encodeURIComponent(String(requestParameters['taskId']))),
             method: 'POST',
@@ -5084,8 +4031,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . . .
-     *
+     * Позволяет перезапустить шаг, исчерпавший автоматические попытки. Создаёт новую задачу для этого шага. Повторный запрос возвращает ту же задачу.
+     * Повторить шаг автоматизации после ошибки
      */
     async runsTasksRetry(requestParameters: RunsTasksRetryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<RetryAutomationTaskResponseDto> {
         const response = await this.runsTasksRetryRaw(requestParameters, initOverrides);
@@ -5093,8 +4040,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , execution plan durable start intent. , start intent. production- .
-     *
+     * Требует активный тариф проекта. Проверяет текущий черновик, фиксирует неизменяемый тестовый execution plan и формирует durable start intent. Если тарифа нет, запуск отклоняется до создания start intent. Публикация и production-триггеры не изменяются.
+     * Создать тестовый процесс текущего черновика
      */
     async testRunsRaw(requestParameters: TestRunsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TestAutomationRunResponseDto>> {
         if (requestParameters['automationId'] == null) {
@@ -5121,24 +4068,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_automations"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_automations"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_automations"]],["oauth2-user",["can_manage_automations"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/{automationId}/test-runs`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))),
             method: 'POST',
@@ -5151,8 +4081,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , execution plan durable start intent. , start intent. production- .
-     *
+     * Требует активный тариф проекта. Проверяет текущий черновик, фиксирует неизменяемый тестовый execution plan и формирует durable start intent. Если тарифа нет, запуск отклоняется до создания start intent. Публикация и production-триггеры не изменяются.
+     * Создать тестовый процесс текущего черновика
      */
     async testRuns(requestParameters: TestRunsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TestAutomationRunResponseDto> {
         const response = await this.testRunsRaw(requestParameters, initOverrides);
@@ -5160,8 +4090,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Фиксирует неизменяемую тестовую версию и создаёт отдельный тестовый диалог. Процесс не запускается до совпадения события.
+     * Начать ожидание тестового события для триггерного шага черновика
      */
     async testTriggerSessionsRaw(requestParameters: TestTriggerSessionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationTriggerTestSessionResponseDto>> {
         if (requestParameters['automationId'] == null) {
@@ -5188,24 +4118,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_automations"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_automations"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_automations"]],["oauth2-user",["can_manage_automations"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/{automationId}/test-trigger-sessions`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))),
             method: 'POST',
@@ -5218,8 +4131,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Фиксирует неизменяемую тестовую версию и создаёт отдельный тестовый диалог. Процесс не запускается до совпадения события.
+     * Начать ожидание тестового события для триггерного шага черновика
      */
     async testTriggerSessions(requestParameters: TestTriggerSessionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationTriggerTestSessionResponseDto> {
         const response = await this.testTriggerSessionsRaw(requestParameters, initOverrides);
@@ -5227,8 +4140,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . start intent .
-     *
+     * Проверяет типизированное тестовое событие в изолированной сессии. При совпадении ровно один раз создаёт start intent зафиксированной версии.
+     * Сымитировать немесседжевое событие для проверки триггера
      */
     async testTriggerSessionsEventsRaw(requestParameters: TestTriggerSessionsEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationTriggerTestSessionResponseDto>> {
         if (requestParameters['automationId'] == null) {
@@ -5262,24 +4175,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_automations"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_automations"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_automations"]],["oauth2-user",["can_manage_automations"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/{automationId}/test-trigger-sessions/{sessionId}/events`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))).replace(`{${"sessionId"}}`, encodeURIComponent(String(requestParameters['sessionId']))),
             method: 'POST',
@@ -5292,8 +4188,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . start intent .
-     *
+     * Проверяет типизированное тестовое событие в изолированной сессии. При совпадении ровно один раз создаёт start intent зафиксированной версии.
+     * Сымитировать немесседжевое событие для проверки триггера
      */
     async testTriggerSessionsEvents(requestParameters: TestTriggerSessionsEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationTriggerTestSessionResponseDto> {
         const response = await this.testTriggerSessionsEventsRaw(requestParameters, initOverrides);
@@ -5301,8 +4197,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . , , . . expected_instance_id instance_id operation_id. expected_content_revision config . . action.message fileId config.message_attachments, [{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440021\"}]. attachment_id. applyAutomationBatch. position expected_position_revision. layoutAutomation.
-     *
+     * Позволяет переименовать, настроить или переместить существующий шаг в черновике. Действие шага, например отправка сообщения или запись строки в таблицу, не выполняется. У содержимого и координат разные ревизии. Передайте expected_instance_id из instance_id шага и новый operation_id. Для изменения настроек укажите expected_content_revision и полный config с сохранением остальных полей. Позицию не передавайте. Для шага action.message перенесите значение fileId из ответа импорта в config.message_attachments, например [{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440021\"}]. В каждом элементе допустимо только поле attachment_id. Для нескольких шагов используйте applyAutomationBatch. Для перемещения укажите position и актуальную expected_position_revision. Для раскладки всей схемы используйте layoutAutomation.
+     * Изменить шаг автоматизации
      */
     async updateNodesRaw(requestParameters: UpdateNodesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationNodeResponseDto>> {
         if (requestParameters['automationId'] == null) {
@@ -5340,24 +4236,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_automations"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_automations"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_automations"]],["oauth2-user",["can_manage_automations"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/{automationId}/nodes/{nodeId}`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))).replace(`{${"nodeId"}}`, encodeURIComponent(String(requestParameters['nodeId']))),
             method: 'PATCH',
@@ -5370,8 +4249,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . , , . . expected_instance_id instance_id operation_id. expected_content_revision config . . action.message fileId config.message_attachments, [{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440021\"}]. attachment_id. applyAutomationBatch. position expected_position_revision. layoutAutomation.
-     *
+     * Позволяет переименовать, настроить или переместить существующий шаг в черновике. Действие шага, например отправка сообщения или запись строки в таблицу, не выполняется. У содержимого и координат разные ревизии. Передайте expected_instance_id из instance_id шага и новый operation_id. Для изменения настроек укажите expected_content_revision и полный config с сохранением остальных полей. Позицию не передавайте. Для шага action.message перенесите значение fileId из ответа импорта в config.message_attachments, например [{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440021\"}]. В каждом элементе допустимо только поле attachment_id. Для нескольких шагов используйте applyAutomationBatch. Для перемещения укажите position и актуальную expected_position_revision. Для раскладки всей схемы используйте layoutAutomation.
+     * Изменить шаг автоматизации
      */
     async updateNodes(requestParameters: UpdateNodesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationNodeResponseDto> {
         const response = await this.updateNodesRaw(requestParameters, initOverrides);
@@ -5379,8 +4258,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * JSON . body: null . expected_revision ; 409.
-     * JSON- HTTP-
+     * Сохраняет исходный JSON без преобразования чисел. body: null удаляет пример. expected_revision защищает от перезаписи изменений другого редактора; при конфликте возвращает 409.
+     * Сохранить или удалить пример JSON-ответа HTTP-шага
      */
     async updateNodesHttpResponseSampleRaw(requestParameters: UpdateNodesHttpResponseSampleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationHttpResponseSampleDto>> {
         if (requestParameters['automationId'] == null) {
@@ -5414,24 +4293,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_automations"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_automations"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_automations"]],["oauth2-user",["can_manage_automations"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/{automationId}/nodes/{nodeId}/http-response-sample`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))).replace(`{${"nodeId"}}`, encodeURIComponent(String(requestParameters['nodeId']))),
             method: 'PATCH',
@@ -5444,8 +4306,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * JSON . body: null . expected_revision ; 409.
-     * JSON- HTTP-
+     * Сохраняет исходный JSON без преобразования чисел. body: null удаляет пример. expected_revision защищает от перезаписи изменений другого редактора; при конфликте возвращает 409.
+     * Сохранить или удалить пример JSON-ответа HTTP-шага
      */
     async updateNodesHttpResponseSample(requestParameters: UpdateNodesHttpResponseSampleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationHttpResponseSampleDto> {
         const response = await this.updateNodesHttpResponseSampleRaw(requestParameters, initOverrides);
@@ -5453,8 +4315,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , , . .
-     *
+     * Проверяет схему автоматизации без запуска и публикации. Показывает ошибки в настройках шагов, ресурсах и ветках, предупреждает о недостижимых шагах и триггерах без продолжения. Перед сообщением об успешном создании исправьте ошибки и предупреждения.
+     * Проверить черновик автоматизации перед публикацией
      */
     async validateRaw(requestParameters: ValidateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationValidationResponseDto>> {
         if (requestParameters['automationId'] == null) {
@@ -5472,24 +4334,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_automations"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_automations"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_automations"]],["oauth2-user",["can_manage_automations"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/{automationId}/validate`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))),
             method: 'POST',
@@ -5501,8 +4346,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , , . .
-     *
+     * Проверяет схему автоматизации без запуска и публикации. Показывает ошибки в настройках шагов, ресурсах и ветках, предупреждает о недостижимых шагах и триггерах без продолжения. Перед сообщением об успешном создании исправьте ошибки и предупреждения.
+     * Проверить черновик автоматизации перед публикацией
      */
     async validate(requestParameters: ValidateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationValidationResponseDto> {
         const response = await this.validateRaw(requestParameters, initOverrides);
@@ -5510,8 +4355,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Вычисляет результат по настройкам шага на указанном примере. Переменные и черновик не меняются.
+     * Проверить преобразование переменной на пробном значении
      */
     async variableConversionPreviewRaw(requestParameters: VariableConversionPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationVariableConversionPreviewResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -5542,24 +4387,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_automations"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_automations"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_automations"]],["oauth2-user",["can_manage_automations"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/variable-conversion-preview`,
             method: 'POST',
@@ -5572,8 +4400,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Вычисляет результат по настройкам шага на указанном примере. Переменные и черновик не меняются.
+     * Проверить преобразование переменной на пробном значении
      */
     async variableConversionPreview(requestParameters: VariableConversionPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationVariableConversionPreviewResponseDto> {
         const response = await this.variableConversionPreviewRaw(requestParameters, initOverrides);
@@ -5581,8 +4409,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает результат проверки формата на указанном примере.
+     * Проверить формат пробного текста
      */
     async variableFormatPreviewRaw(requestParameters: VariableFormatPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationVariableFormatPreviewResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -5613,24 +4441,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_automations"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_automations"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_automations"]],["oauth2-user",["can_manage_automations"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/variable-format-preview`,
             method: 'POST',
@@ -5643,8 +4454,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает результат проверки формата на указанном примере.
+     * Проверить формат пробного текста
      */
     async variableFormatPreview(requestParameters: VariableFormatPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationVariableFormatPreviewResponseDto> {
         const response = await this.variableFormatPreviewRaw(requestParameters, initOverrides);
@@ -5652,8 +4463,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . MCP ID . .
-     *
+     * Заменяет текущий черновик снимком выбранной версии. MCP получает ID восстановленной версии и ревизию черновика. Активная опубликованная версия не меняется до следующей публикации.
+     * Восстановить опубликованную версию в черновик
      */
     async versionsRestoreRaw(requestParameters: VersionsRestoreRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<VersionsRestore200Response>> {
         if (requestParameters['automationId'] == null) {
@@ -5695,24 +4506,7 @@ export class AutomationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_automations"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_automations"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_automations"]],["oauth2-user",["can_manage_automations"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/automations/{automationId}/versions/{versionId}/restore`.replace(`{${"automationId"}}`, encodeURIComponent(String(requestParameters['automationId']))).replace(`{${"versionId"}}`, encodeURIComponent(String(requestParameters['versionId']))),
             method: 'POST',
@@ -5725,8 +4519,8 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . MCP ID . .
-     *
+     * Заменяет текущий черновик снимком выбранной версии. MCP получает ID восстановленной версии и ревизию черновика. Активная опубликованная версия не меняется до следующей публикации.
+     * Восстановить опубликованную версию в черновик
      */
     async versionsRestore(requestParameters: VersionsRestoreRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<VersionsRestore200Response> {
         const response = await this.versionsRestoreRaw(requestParameters, initOverrides);

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -50,7 +50,7 @@ import {
 
 /**
  * @type LandingCoverBlockResponseDtoAction
- *
+ * Действие кнопки блока
  * @export
  */
 export type LandingCoverBlockResponseDtoAction = { type: 'app_action' } & LandingAppActionDto | { type: 'open_booking' } & LandingOpenBookingActionDto | { type: 'open_landing' } & LandingOpenLandingActionResponseDto | { type: 'open_url' } & LandingOpenUrlActionResponseDto | { type: 'subscribe_segment' } & LandingSubscribeActionResponseDto;

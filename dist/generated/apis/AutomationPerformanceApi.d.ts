@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -38,43 +38,43 @@ export interface GetBillingProjectsAutomationPerformanceRequest {
  */
 export declare class AutomationPerformanceApi extends runtime.BaseAPI {
     /**
-     * .
-     *
+     * Агрегирует показатели выполнения автоматизаций за период и по фильтрам аналитического запроса.
+     * Подробная статистика производительности автоматизаций
      */
     getAnalyticsAutomationsRaw(requestParameters: GetAnalyticsAutomationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationPerformanceResponseDto>>;
     /**
-     * .
-     *
+     * Агрегирует показатели выполнения автоматизаций за период и по фильтрам аналитического запроса.
+     * Подробная статистика производительности автоматизаций
      */
     getAnalyticsAutomations(requestParameters: GetAnalyticsAutomationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationPerformanceResponseDto>;
     /**
-     * , 24 7 .
-     *
+     * Возвращает точные секундные пики, объём шагов и тарифные задержки за 24 часа или 7 дней.
+     * График использования одной автоматизации
      */
     getAutomationPerformanceAutomationsRaw(requestParameters: GetAutomationPerformanceAutomationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationUsageResponseDto>>;
     /**
-     * , 24 7 .
-     *
+     * Возвращает точные секундные пики, объём шагов и тарифные задержки за 24 часа или 7 дней.
+     * График использования одной автоматизации
      */
     getAutomationPerformanceAutomations(requestParameters: GetAutomationPerformanceAutomationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationUsageResponseDto>;
     /**
-     * .
-     * 24
+     * Возвращает одним ответом часовые пики и сводные показатели активных автоматизаций.
+     * Нагрузка автоматизаций проекта за последние 24 часа
      */
     getAutomationPerformanceProjectsOverviewRaw(requestParameters: GetAutomationPerformanceProjectsOverviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationUsageOverviewResponseDto>>;
     /**
-     * .
-     * 24
+     * Возвращает одним ответом часовые пики и сводные показатели активных автоматизаций.
+     * Нагрузка автоматизаций проекта за последние 24 часа
      */
     getAutomationPerformanceProjectsOverview(requestParameters: GetAutomationPerformanceProjectsOverviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationUsageOverviewResponseDto>;
     /**
-     * , .
-     * 24
+     * Возвращает показатели скорости, очередей и выполнения шагов выбранного проекта с учётом его часового пояса.
+     * Компактная статистика производительности автоматизаций за последние 24 часа
      */
     getBillingProjectsAutomationPerformanceRaw(requestParameters: GetBillingProjectsAutomationPerformanceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationPerformanceResponseDto>>;
     /**
-     * , .
-     * 24
+     * Возвращает показатели скорости, очередей и выполнения шагов выбранного проекта с учётом его часового пояса.
+     * Компактная статистика производительности автоматизаций за последние 24 часа
      */
     getBillingProjectsAutomationPerformance(requestParameters: GetBillingProjectsAutomationPerformanceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationPerformanceResponseDto>;
 }

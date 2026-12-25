@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,97 +29,97 @@ import {
 } from './OrderItemResponseDto';
 
 /**
- * OrderResponseDto.
+ * Поле OrderResponseDto.
  * @export
  * @interface OrderResponseDto
  */
 export interface OrderResponseDto {
     /**
-     * ID
+     * ID заказа
      * @type {string}
      * @memberof OrderResponseDto
      */
     id: string;
     /**
-     * , (/); : 1.25 = 125
+     * Итоговая сумма, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof OrderResponseDto
      */
     amount: number;
     /**
-     * , (/); : 1.25 = 125
+     * Сумма возвратов, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof OrderResponseDto
      */
     refundedAmount: number;
     /**
-     * (ISO 4217)
+     * Валюта (ISO 4217)
      * @type {string}
      * @memberof OrderResponseDto
      */
     currency: OrderResponseDtoCurrencyEnum;
     /**
-     *
+     * Статус заказа
      * @type {string}
      * @memberof OrderResponseDto
      */
     status: OrderResponseDtoStatusEnum;
     /**
-     * ID
+     * ID платежа во внешней системе
      * @type {string}
      * @memberof OrderResponseDto
      */
     externalPaymentId?: string | null;
     /**
-     *
+     * Код причины неуспешного платежа
      * @type {string}
      * @memberof OrderResponseDto
      */
     paymentFailureCode?: string | null;
     /**
-     *
+     * Краткое сообщение о причине неуспешного платежа
      * @type {string}
      * @memberof OrderResponseDto
      */
     paymentFailureMessage?: string | null;
     /**
-     *
+     * Дополнительные детали причины неуспешного платежа
      * @type {string}
      * @memberof OrderResponseDto
      */
     paymentFailureDetails?: string | null;
     /**
-     *
+     * Дата оплаты
      * @type {Date}
      * @memberof OrderResponseDto
      */
     paidAt?: Date | null;
     /**
-     *
+     * Описание
      * @type {string}
      * @memberof OrderResponseDto
      */
     description?: string | null;
     /**
-     *
+     * Дата создания
      * @type {Date}
      * @memberof OrderResponseDto
      */
     createdAt: Date;
     /**
-     *
+     * Дата обновления
      * @type {Date}
      * @memberof OrderResponseDto
      */
     updatedAt: Date;
     /**
-     *
+     * Платёжная система
      * @type {OrderPaySystemResponseDto}
      * @memberof OrderResponseDto
      */
     paySystem?: OrderPaySystemResponseDto | null;
     /**
-     *
+     * Элементы заказа
      * @type {Array<OrderItemResponseDto>}
      * @memberof OrderResponseDto
      */

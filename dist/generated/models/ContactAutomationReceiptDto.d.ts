@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,37 +10,37 @@
  * Do not edit the class manually.
  */
 /**
- * ContactAutomationReceiptDto.
+ * Поле ContactAutomationReceiptDto.
  * @export
  * @interface ContactAutomationReceiptDto
  */
 export interface ContactAutomationReceiptDto {
     /**
-     * .
+     * Идентификатор контакта.
      * @type {string}
      * @memberof ContactAutomationReceiptDto
      */
     contactId: string;
     /**
-     * channel id.
+     * Поле channel id.
      * @type {string}
      * @memberof ContactAutomationReceiptDto
      */
     channelId: string;
     /**
-     * automation id.
+     * Поле automation id.
      * @type {string}
      * @memberof ContactAutomationReceiptDto
      */
     automationId: string;
     /**
-     * request id.
+     * Поле request id.
      * @type {string}
      * @memberof ContactAutomationReceiptDto
      */
     requestId: string;
     /**
-     * pending , . request_id .
+     * pending означает, что запуск ожидает исполнения. Повторите вызов с прежним request_id для получения результата.
      * @type {string}
      * @memberof ContactAutomationReceiptDto
      */

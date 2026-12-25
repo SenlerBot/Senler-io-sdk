@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * EventButtonCallbackActionDto.
+ * Поле EventButtonCallbackActionDto.
  * @export
  * @interface EventButtonCallbackActionDto
  */
 export interface EventButtonCallbackActionDto {
     /**
-     * , .
+     * Тип действия кнопки, отправляющего технические данные на сервер.
      * @type {string}
      * @memberof EventButtonCallbackActionDto
      */
     type: EventButtonCallbackActionDtoTypeEnum;
     /**
-     * , .
+     * Технические данные действия, которые отправляются боту при нажатии.
      * @type {string}
      * @memberof EventButtonCallbackActionDto
      */
     data: string;
     /**
-     * VK . .
+     * В VK нажатие отправляет текст кнопки в чат и продолжает выбранную ветку. В остальных каналах кнопка передаёт событие нажатия.
      * @type {boolean}
      * @memberof EventButtonCallbackActionDto
      */

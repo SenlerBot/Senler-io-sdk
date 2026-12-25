@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,37 +14,37 @@
 
 import { mapValues } from '../runtime';
 /**
- * CountVariableContactsByArrayItemDto.
+ * Поле CountVariableContactsByArrayItemDto.
  * @export
  * @interface CountVariableContactsByArrayItemDto
  */
 export interface CountVariableContactsByArrayItemDto {
     /**
-     * UUID
+     * UUID проекта
      * @type {string}
      * @memberof CountVariableContactsByArrayItemDto
      */
     projectId: string;
     /**
-     * UUID . .
+     * UUID каналов. Без значения используются все доступные каналы.
      * @type {Array<string>}
      * @memberof CountVariableContactsByArrayItemDto
      */
     channelIds?: Array<string>;
     /**
-     * ID , 24 . channel_id, .
+     * ID контакта в проекте, 24 шестнадцатеричных символа. Канал указывается отдельно в channel_id, если метод поддерживает выбор канала.
      * @type {string}
      * @memberof CountVariableContactsByArrayItemDto
      */
     contactId?: string;
     /**
-     *
+     * Имя переменной контакта
      * @type {string}
      * @memberof CountVariableContactsByArrayItemDto
      */
     variableName: string;
     /**
-     * , . (mixed type)
+     * Элемент, который должен содержаться в массиве. (mixed type)
      * @type {{ [key: string]: any; }}
      * @memberof CountVariableContactsByArrayItemDto
      */

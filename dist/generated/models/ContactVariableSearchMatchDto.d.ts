@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * ContactVariableSearchMatchDto.
+ * Поле ContactVariableSearchMatchDto.
  * @export
  * @interface ContactVariableSearchMatchDto
  */
 export interface ContactVariableSearchMatchDto {
     /**
-     *
+     * Имя переменной
      * @type {string}
      * @memberof ContactVariableSearchMatchDto
      */
     name: string;
     /**
-     *
+     * Тип переменной
      * @type {string}
      * @memberof ContactVariableSearchMatchDto
      */
     type: ContactVariableSearchMatchDtoTypeEnum;
     /**
-     * . null, include_value=false. (mixed type)
+     * Сохранённое значение переменной. Равно null, если include_value=false. (mixed type)
      * @type {{ [key: string]: any; }}
      * @memberof ContactVariableSearchMatchDto
      */
@@ -36,7 +36,7 @@ export interface ContactVariableSearchMatchDto {
         [key: string]: any;
     } | null;
     /**
-     * . array.
+     * Количество элементов массива. Возвращается для переменных типа array.
      * @type {number}
      * @memberof ContactVariableSearchMatchDto
      */

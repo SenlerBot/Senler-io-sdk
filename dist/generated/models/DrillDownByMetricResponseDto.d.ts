@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -19,73 +19,73 @@ import type { MetricContextDto } from './MetricContextDto';
 import type { RecommendationDto } from './RecommendationDto';
 import type { PeriodInfoDto } from './PeriodInfoDto';
 /**
- * DrillDownByMetricResponseDto.
+ * Поле DrillDownByMetricResponseDto.
  * @export
  * @interface DrillDownByMetricResponseDto
  */
 export interface DrillDownByMetricResponseDto {
     /**
-     *
+     * Контекст метрики
      * @type {MetricContextDto}
      * @memberof DrillDownByMetricResponseDto
      */
     metric: MetricContextDto;
     /**
-     *
+     * Анализируемый период
      * @type {PeriodInfoDto}
      * @memberof DrillDownByMetricResponseDto
      */
     period: PeriodInfoDto;
     /**
-     *
+     * Режим и описание оценки
      * @type {EvaluationInfoDto}
      * @memberof DrillDownByMetricResponseDto
      */
     evaluationInfo: EvaluationInfoDto;
     /**
-     *
+     * Агрегированная статистика метрики
      * @type {MetricOverallStatsDto}
      * @memberof DrillDownByMetricResponseDto
      */
     overallStats: MetricOverallStatsDto;
     /**
-     * (-N score)
+     * Агенты с отклонениями (топ-N по score)
      * @type {Array<AgentMetricDeviationDto>}
      * @memberof DrillDownByMetricResponseDto
      */
     agents: Array<AgentMetricDeviationDto>;
     /**
-     *
+     * Временной ряд метрики
      * @type {Array<MetricTimeSeriesPointDto>}
      * @memberof DrillDownByMetricResponseDto
      */
     timeSeries: Array<MetricTimeSeriesPointDto>;
     /**
-     *
+     * Рекомендации по улучшению
      * @type {Array<RecommendationDto>}
      * @memberof DrillDownByMetricResponseDto
      */
     recommendations: Array<RecommendationDto>;
     /**
-     *
+     * Общее количество агентов с данными
      * @type {number}
      * @memberof DrillDownByMetricResponseDto
      */
     totalAgents: number;
     /**
-     *
+     * Агентов с отклонением в нежелательную сторону
      * @type {number}
      * @memberof DrillDownByMetricResponseDto
      */
     badCount: number;
     /**
-     * ( / )
+     * Пустое состояние (нет данных / нет проблем)
      * @type {EmptyStateDto}
      * @memberof DrillDownByMetricResponseDto
      */
     emptyState?: EmptyStateDto;
     /**
-     *
+     * Применённые фильтры
      * @type {AppliedFiltersDto}
      * @memberof DrillDownByMetricResponseDto
      */

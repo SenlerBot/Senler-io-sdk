@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,61 +14,61 @@
 
 import { mapValues } from '../runtime';
 /**
- * BookingPriceBreakdownDto.
+ * Поле BookingPriceBreakdownDto.
  * @export
  * @interface BookingPriceBreakdownDto
  */
 export interface BookingPriceBreakdownDto {
     /**
-     *
+     * Услуга визита
      * @type {string}
      * @memberof BookingPriceBreakdownDto
      */
     serviceId: string;
     /**
-     *
+     * Валюта услуги
      * @type {string}
      * @memberof BookingPriceBreakdownDto
      */
     currencyCode: string;
     /**
-     *
+     * Исходная цена за место
      * @type {number}
      * @memberof BookingPriceBreakdownDto
      */
     baseMinor: number;
     /**
-     *
+     * Цена до скидок за место
      * @type {number}
      * @memberof BookingPriceBreakdownDto
      */
     adjustedMinor: number;
     /**
-     *
+     * Итоговая цена за место
      * @type {number}
      * @memberof BookingPriceBreakdownDto
      */
     priceMinor: number;
     /**
-     *
+     * Идентификаторы применённых правил
      * @type {Array<string>}
      * @memberof BookingPriceBreakdownDto
      */
     ruleIds: Array<string>;
     /**
-     *
+     * Названия применённых правил или причина ручной скидки
      * @type {Array<string>}
      * @memberof BookingPriceBreakdownDto
      */
     labels: Array<string>;
     /**
-     *
+     * Суммы после каждого шага в минимальных единицах
      * @type {Array<number>}
      * @memberof BookingPriceBreakdownDto
      */
     steps: Array<number>;
     /**
-     *
+     * Применён ручной расчёт
      * @type {boolean}
      * @memberof BookingPriceBreakdownDto
      */

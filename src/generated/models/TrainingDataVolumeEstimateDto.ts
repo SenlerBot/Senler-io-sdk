@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,25 +14,25 @@
 
 import { mapValues } from '../runtime';
 /**
- * TrainingDataVolumeEstimateDto.
+ * Поле TrainingDataVolumeEstimateDto.
  * @export
  * @interface TrainingDataVolumeEstimateDto
  */
 export interface TrainingDataVolumeEstimateDto {
     /**
-     *
+     * Сколько сообщений выбранных каналов уже есть в базе
      * @type {number}
      * @memberof TrainingDataVolumeEstimateDto
      */
     storedMessages: number;
     /**
-     * ,
+     * Минимальная оценка сообщений, которые можно загрузить
      * @type {number}
      * @memberof TrainingDataVolumeEstimateDto
      */
     loadableMessagesMin: number;
     /**
-     * ,
+     * Максимальная оценка сообщений, которые можно загрузить
      * @type {number}
      * @memberof TrainingDataVolumeEstimateDto
      */

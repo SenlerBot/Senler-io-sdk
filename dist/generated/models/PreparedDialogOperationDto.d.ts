@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,37 +11,37 @@
  */
 import type { CreateDialogBulkOperationDto } from './CreateDialogBulkOperationDto';
 /**
- * PreparedDialogOperationDto.
+ * Поле PreparedDialogOperationDto.
  * @export
  * @interface PreparedDialogOperationDto
  */
 export interface PreparedDialogOperationDto {
     /**
-     * prepare id.
+     * Поле prepare id.
      * @type {string}
      * @memberof PreparedDialogOperationDto
      */
     prepareId: string;
     /**
-     * ready.
+     * Поле ready.
      * @type {boolean}
      * @memberof PreparedDialogOperationDto
      */
     ready: boolean;
     /**
-     * . ready=true.
+     * Число уникальных адресатов. Окончательно после ready=true.
      * @type {number}
      * @memberof PreparedDialogOperationDto
      */
     total: number;
     /**
-     * expires at.
+     * Поле expires at.
      * @type {Date}
      * @memberof PreparedDialogOperationDto
      */
     expiresAt: Date;
     /**
-     * .
+     * Путь к экрану подтверждения в кабинете.
      * @type {string}
      * @memberof PreparedDialogOperationDto
      */

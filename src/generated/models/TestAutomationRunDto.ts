@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,49 +14,49 @@
 
 import { mapValues } from '../runtime';
 /**
- * TestAutomationRunDto.
+ * Поле TestAutomationRunDto.
  * @export
  * @interface TestAutomationRunDto
  */
 export interface TestAutomationRunDto {
     /**
-     * UUID source-. , .
+     * UUID source-узла. Если не передан, используется «Начало».
      * @type {string}
      * @memberof TestAutomationRunDto
      */
     triggerNodeId?: string;
     /**
-     * UUID . .
+     * UUID дополнительной точки входа шага «Начало». По умолчанию используется основной выход.
      * @type {string}
      * @memberof TestAutomationRunDto
      */
     targetEntryId?: string;
     /**
-     * ID , 24 . channel_id, .
+     * ID контакта в проекте, 24 шестнадцатеричных символа. Канал указывается отдельно в channel_id, если метод поддерживает выбор канала.
      * @type {string}
      * @memberof TestAutomationRunDto
      */
     contactId?: string;
     /**
-     * contextual-. contact_id channel_id, .
+     * Контекст существующего диалога для contextual-автоматизации. Сервер добавит связанный contact_id и channel_id, если они есть.
      * @type {string}
      * @memberof TestAutomationRunDto
      */
     dialogId?: string | null;
     /**
-     * .
+     * Исходное сообщение для проверки режима ответа.
      * @type {string}
      * @memberof TestAutomationRunDto
      */
     sourceMessageId?: string | null;
     /**
-     * UUID contact_id. . channel_id API . , .
+     * UUID канала для теста с contact_id. Укажите доступный канал этого контакта. Без channel_id API выберет единственный подходящий канал или канал последнего входящего личного сообщения. Если подходят несколько каналов и такого сообщения нет, укажите канал явно.
      * @type {string}
      * @memberof TestAutomationRunDto
      */
     channelId?: string | null;
     /**
-     * . test_dialog=true: , execution payload.
+     * Параметры теста. Встроенный тестовый диалог передаёт test_dialog=true: сервер создаёт изолированный диалог, добавляет его в контекст запуска и не передаёт этот служебный признак в execution payload.
      * @type {{ [key: string]: any; }}
      * @memberof TestAutomationRunDto
      */

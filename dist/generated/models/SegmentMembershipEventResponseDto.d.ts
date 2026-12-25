@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,79 +10,79 @@
  * Do not edit the class manually.
  */
 /**
- * SegmentMembershipEventResponseDto.
+ * Поле SegmentMembershipEventResponseDto.
  * @export
  * @interface SegmentMembershipEventResponseDto
  */
 export interface SegmentMembershipEventResponseDto {
     /**
-     * ID
+     * ID перехода членства
      * @type {string}
      * @memberof SegmentMembershipEventResponseDto
      */
     eventId: string;
     /**
-     * ID
+     * ID сегмента
      * @type {string}
      * @memberof SegmentMembershipEventResponseDto
      */
     segmentId: string;
     /**
-     * ID
+     * ID контакта
      * @type {string}
      * @memberof SegmentMembershipEventResponseDto
      */
     contactId: string;
     /**
-     *
+     * Тип перехода членства
      * @type {string}
      * @memberof SegmentMembershipEventResponseDto
      */
     eventType: SegmentMembershipEventResponseDtoEventTypeEnum;
     /**
-     *
+     * Источник
      * @type {string}
      * @memberof SegmentMembershipEventResponseDto
      */
     source: SegmentMembershipEventResponseDtoSourceEnum;
     /**
-     *
+     * Причина изменения членства
      * @type {string}
      * @memberof SegmentMembershipEventResponseDto
      */
     reason: SegmentMembershipEventResponseDtoReasonEnum;
     /**
-     * UUID
+     * UUID канала
      * @type {string}
      * @memberof SegmentMembershipEventResponseDto
      */
     channelId: string | null;
     /**
-     * ID -
+     * ID лендинга-источника
      * @type {string}
      * @memberof SegmentMembershipEventResponseDto
      */
     landingId: string | null;
     /**
-     * ID
+     * ID опубликованной версии лендинга
      * @type {string}
      * @memberof SegmentMembershipEventResponseDto
      */
     landingVersionId: string | null;
     /**
-     * ID
+     * ID действия в блоке лендинга
      * @type {string}
      * @memberof SegmentMembershipEventResponseDto
      */
     landingActionId: string | null;
     /**
-     * ID -
+     * ID триггера-источника
      * @type {string}
      * @memberof SegmentMembershipEventResponseDto
      */
     triggerId: string | null;
     /**
-     *
+     * Данные события
      * @type {{ [key: string]: any; }}
      * @memberof SegmentMembershipEventResponseDto
      */
@@ -90,7 +90,7 @@ export interface SegmentMembershipEventResponseDto {
         [key: string]: any;
     };
     /**
-     *
+     * Момент изменения членства
      * @type {Date}
      * @memberof SegmentMembershipEventResponseDto
      */

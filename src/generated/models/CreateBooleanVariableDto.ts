@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,31 +14,31 @@
 
 import { mapValues } from '../runtime';
 /**
- * CreateBooleanVariableDto.
+ * Поле CreateBooleanVariableDto.
  * @export
  * @interface CreateBooleanVariableDto
  */
 export interface CreateBooleanVariableDto {
     /**
-     *
+     * Имя переменной
      * @type {string}
      * @memberof CreateBooleanVariableDto
      */
     name: string;
     /**
-     *
+     * Краткое описание
      * @type {string}
      * @memberof CreateBooleanVariableDto
      */
     description?: string;
     /**
-     * AI
+     * Детальная инструкция для AI агента
      * @type {string}
      * @memberof CreateBooleanVariableDto
      */
     agentInstruction?: string;
     /**
-     * value.
+     * Поле value.
      * @type {boolean}
      * @memberof CreateBooleanVariableDto
      */

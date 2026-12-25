@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,37 +22,37 @@ import {
 } from './TypingSenderDto';
 
 /**
- * DialogCurrentTypingDto.
+ * Поле DialogCurrentTypingDto.
  * @export
  * @interface DialogCurrentTypingDto
  */
 export interface DialogCurrentTypingDto {
     /**
-     *
+     * Информация об отправителе
      * @type {TypingSenderDto}
      * @memberof DialogCurrentTypingDto
      */
     sender: TypingSenderDto;
     /**
-     *
+     * Тип платформы
      * @type {string}
      * @memberof DialogCurrentTypingDto
      */
     platformType?: string;
     /**
-     *
+     * Время начала печатания
      * @type {string}
      * @memberof DialogCurrentTypingDto
      */
     startedAt?: string;
     /**
-     * .
+     * Срок завершения индикатора с заданной длительностью.
      * @type {Date}
      * @memberof DialogCurrentTypingDto
      */
     expiresAt?: Date;
     /**
-     * true - chunk ( ). false - typing .
+     * Если true - будут приходить chunk события (стриминг текста). Если false - только typing индикатор.
      * @type {boolean}
      * @memberof DialogCurrentTypingDto
      */

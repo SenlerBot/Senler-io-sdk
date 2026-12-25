@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,79 +22,79 @@ import {
 } from './ArrayItemsSchemaDto';
 
 /**
- * ValidationSchemaDto.
+ * Поле ValidationSchemaDto.
  * @export
  * @interface ValidationSchemaDto
  */
 export interface ValidationSchemaDto {
     /**
-     *
+     * Тип схемы
      * @type {string}
      * @memberof ValidationSchemaDto
      */
     type: ValidationSchemaDtoTypeEnum;
     /**
-     * string-
+     * Разрешённые значения string-метрики
      * @type {Array<string>}
      * @memberof ValidationSchemaDto
      */
     _enum?: Array<string>;
     /**
-     * string-
+     * Понятные подписи значений string-метрики
      * @type {{ [key: string]: string; }}
      * @memberof ValidationSchemaDto
      */
     enumLabels?: { [key: string]: string; };
     /**
-     * string- 0 1
+     * Оценки значений string-метрики от 0 до 1
      * @type {{ [key: string]: number; }}
      * @memberof ValidationSchemaDto
      */
     enumScores?: { [key: string]: number; };
     /**
-     *
+     * Максимальная длина строки
      * @type {number}
      * @memberof ValidationSchemaDto
      */
     maxLength?: number;
     /**
-     *
+     * Минимальное значение
      * @type {number}
      * @memberof ValidationSchemaDto
      */
     minimum?: number;
     /**
-     *
+     * Максимальное значение
      * @type {number}
      * @memberof ValidationSchemaDto
      */
     maximum?: number;
     /**
-     *
+     * Схема элементов массива
      * @type {ArrayItemsSchemaDto}
      * @memberof ValidationSchemaDto
      */
     items?: ArrayItemsSchemaDto;
     /**
-     *
+     * Максимальное количество элементов
      * @type {number}
      * @memberof ValidationSchemaDto
      */
     maxItems?: number;
     /**
-     *
+     * Алгоритм преобразования массива в числовую оценку
      * @type {string}
      * @memberof ValidationSchemaDto
      */
     scoringMode?: ValidationSchemaDtoScoringModeEnum;
     /**
-     * 0 1 scoring_mode=weights
+     * Веса элементов от 0 до 1 для scoring_mode=weights
      * @type {{ [key: string]: number; }}
      * @memberof ValidationSchemaDto
      */
     itemScores?: { [key: string]: number; };
     /**
-     *
+     * Режим обновления массива внутри темы обсуждения
      * @type {string}
      * @memberof ValidationSchemaDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,19 +10,19 @@
  * Do not edit the class manually.
  */
 /**
- * AssignContactDialogAgentDto.
+ * Поле AssignContactDialogAgentDto.
  * @export
  * @interface AssignContactDialogAgentDto
  */
 export interface AssignContactDialogAgentDto {
     /**
-     * UUID, .
+     * При повторе передайте прежний UUID, чтобы получить результат первого вызова.
      * @type {string}
      * @memberof AssignContactDialogAgentDto
      */
     requestId?: string;
     /**
-     * ID .
+     * ID активного агента этого проекта.
      * @type {string}
      * @memberof AssignContactDialogAgentDto
      */

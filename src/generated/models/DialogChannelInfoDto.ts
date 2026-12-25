@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,43 +14,43 @@
 
 import { mapValues } from '../runtime';
 /**
- * DialogChannelInfoDto.
+ * Поле DialogChannelInfoDto.
  * @export
  * @interface DialogChannelInfoDto
  */
 export interface DialogChannelInfoDto {
     /**
-     * ID
+     * ID канала
      * @type {string}
      * @memberof DialogChannelInfoDto
      */
     id: string;
     /**
-     *
+     * Название канала
      * @type {string}
      * @memberof DialogChannelInfoDto
      */
     name?: string;
     /**
-     * ()
+     * Тип канала (платформа)
      * @type {string}
      * @memberof DialogChannelInfoDto
      */
     type?: DialogChannelInfoDtoTypeEnum;
     /**
-     * ID
+     * Внешний ID канала
      * @type {string}
      * @memberof DialogChannelInfoDto
      */
     externalId?: string;
     /**
-     *
+     * Аватар канала
      * @type {string}
      * @memberof DialogChannelInfoDto
      */
     avatarUrl?: string;
     /**
-     *
+     * Активен ли канал
      * @type {boolean}
      * @memberof DialogChannelInfoDto
      */

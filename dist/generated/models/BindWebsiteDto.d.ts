@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,25 +11,25 @@
  */
 import type { DataSourceConfigDto } from './DataSourceConfigDto';
 /**
- * BindWebsiteDto.
+ * Поле BindWebsiteDto.
  * @export
  * @interface BindWebsiteDto
  */
 export interface BindWebsiteDto {
     /**
-     * URL
+     * URL сайта
      * @type {string}
      * @memberof BindWebsiteDto
      */
     url: string;
     /**
-     *
+     * Название сайта
      * @type {string}
      * @memberof BindWebsiteDto
      */
     name?: string;
     /**
-     *
+     * Конфигурация парсинга
      * @type {DataSourceConfigDto}
      * @memberof BindWebsiteDto
      */

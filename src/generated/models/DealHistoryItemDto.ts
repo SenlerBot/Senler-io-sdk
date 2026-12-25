@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,85 +14,85 @@
 
 import { mapValues } from '../runtime';
 /**
- * DealHistoryItemDto.
+ * Поле DealHistoryItemDto.
  * @export
  * @interface DealHistoryItemDto
  */
 export interface DealHistoryItemDto {
     /**
-     *
+     * Воронка сделок
      * @type {string}
      * @memberof DealHistoryItemDto
      */
     funnelId: string;
     /**
-     *
+     * Этап воронки
      * @type {string}
      * @memberof DealHistoryItemDto
      */
     stageId: string;
     /**
-     *
+     * Предыдущий этап
      * @type {string}
      * @memberof DealHistoryItemDto
      */
     fromStageId?: string;
     /**
-     *
+     * Результат этапа
      * @type {string}
      * @memberof DealHistoryItemDto
      */
     result: DealHistoryItemDtoResultEnum;
     /**
-     *
+     * Текущая версия записи для проверки конкурентных изменений
      * @type {number}
      * @memberof DealHistoryItemDto
      */
     revision: number;
     /**
-     *
+     * Автор операции
      * @type {string}
      * @memberof DealHistoryItemDto
      */
     actorId: string;
     /**
-     *
+     * Изменённые поля
      * @type {Array<string>}
      * @memberof DealHistoryItemDto
      */
     changes: Array<string>;
     /**
-     *
+     * Задача менеджера
      * @type {string}
      * @memberof DealHistoryItemDto
      */
     taskId?: string;
     /**
-     *
+     * Запись об оплате
      * @type {string}
      * @memberof DealHistoryItemDto
      */
     paymentId?: string;
     /**
-     *
+     * Исходная сделка
      * @type {string}
      * @memberof DealHistoryItemDto
      */
     sourceId?: string;
     /**
-     *
+     * Событие сделки
      * @type {string}
      * @memberof DealHistoryItemDto
      */
     action: string;
     /**
-     *
+     * Идентификатор события
      * @type {string}
      * @memberof DealHistoryItemDto
      */
     eventId: string;
     /**
-     *
+     * Время создания
      * @type {Date}
      * @memberof DealHistoryItemDto
      */

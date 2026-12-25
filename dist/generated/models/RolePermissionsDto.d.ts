@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,385 +10,385 @@
  * Do not edit the class manually.
  */
 /**
- * RolePermissionsDto.
+ * Поле RolePermissionsDto.
  * @export
  * @interface RolePermissionsDto
  */
 export interface RolePermissionsDto {
     /**
-     *
+     * Просмотр проекта
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canViewProjects: boolean;
     /**
-     *
+     * Управление проектом
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canManageProjects: boolean;
     /**
-     *
+     * Просмотр участников и их прав
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canViewAccess: boolean;
     /**
-     *
+     * Управление участниками проекта
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canManageAccess: boolean;
     /**
-     *
+     * Просмотр каналов
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canViewChannels: boolean;
     /**
-     * (, )
+     * Управление каналами (создание, редактирование)
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canManageChannels: boolean;
     /**
-     *
+     * Удаление и миграция каналов
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canDeleteChannels: boolean;
     /**
-     *
+     * Просмотр агентов
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canViewAgents: boolean;
     /**
-     *
+     * Управление агентами
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canManageAgents: boolean;
     /**
-     *
+     * Запуск агентов по событиям приложений
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canManageAgentEvents: boolean;
     /**
-     * ( )
+     * Просмотр диалогов (проектный уровень)
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canViewDialogs: boolean;
     /**
-     * ( )
+     * Управление диалогами (проектный уровень)
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canManageDialogs: boolean;
     /**
-     *
+     * Просмотр рассылок
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canViewDeliveries: boolean;
     /**
-     *
+     * Управление и запуск рассылок
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canManageDeliveries: boolean;
     /**
-     * spaces ( )
+     * Просмотр spaces (проектный уровень)
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canViewSpaces: boolean;
     /**
-     * spaces ( )
+     * Управление spaces (проектный уровень)
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canManageSpaces: boolean;
     /**
-     * ( )
+     * Просмотр контактов (проектный уровень)
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canViewContacts: boolean;
     /**
-     * ( )
+     * Управление контактами (проектный уровень)
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canManageContacts: boolean;
     /**
-     *
+     * Просмотр сегментов
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canViewSegments: boolean;
     /**
-     *
+     * Управление сегментами
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canManageSegments: boolean;
     /**
-     *
+     * Просмотр лендингов
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canViewLandings: boolean;
     /**
-     *
+     * Управление лендингами
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canManageLandings: boolean;
     /**
-     * -
+     * Просмотр онлайн-записи
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canViewBookings: boolean;
     /**
-     *
+     * Просмотр сделок
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canViewDeals: boolean;
     /**
-     *
+     * Изменение сделок и задач
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canManageDeals: boolean;
     /**
-     *
+     * Настройка воронок сделок
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canManageDealFunnels: boolean;
     /**
-     *
+     * Просмотр сумм сделок
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canViewDealAmounts: boolean;
     /**
-     *
+     * Учёт оплат и возвратов
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canManageDealPayments: boolean;
     /**
-     * -
+     * Управление онлайн-записью
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canManageBookings: boolean;
     /**
-     *
+     * Просмотр меток трафика
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canViewTrafficMarks: boolean;
     /**
-     *
+     * Управление метками трафика
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canManageTrafficMarks: boolean;
     /**
-     *
+     * Просмотр автоматизаций
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canViewAutomations: boolean;
     /**
-     *
+     * Управление схемами автоматизаций
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canManageAutomations: boolean;
     /**
-     * MCP
+     * Управление MCP серверами
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canManageMcpServers: boolean;
     /**
-     * MCP
+     * Просмотр MCP серверов
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canViewMcpServers: boolean;
     /**
-     *
+     * Просмотр источников данных
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canViewDataSources: boolean;
     /**
-     *
+     * Управление источниками данных
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canManageDataSources: boolean;
     /**
-     *
+     * Просмотр вебхуков и истории запросов
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canViewWebhooks: boolean;
     /**
-     *
+     * Управление вебхуками и секретами подписи
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canManageWebhooks: boolean;
     /**
-     * API
+     * Просмотр API токенов
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canViewApiTokens: boolean;
     /**
-     * API
+     * Управление API токенами
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canManageApiTokens: boolean;
     /**
-     *
+     * Просмотр готовых решений
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canViewProjectApps: boolean;
     /**
-     *
+     * Использование установленных приложений
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canUseProjectApps: boolean;
     /**
-     *
+     * Управление готовыми решениями
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canManageProjectApps: boolean;
     /**
-     *
+     * Просмотр рекламы
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canViewAdvertising: boolean;
     /**
-     *
+     * Управление рекламой
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canManageAdvertising: boolean;
     /**
-     *
+     * Просмотр аналитики
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canViewAnalytics: boolean;
     /**
-     * (, )
+     * Управление аналитикой (суммаризация, настройки)
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canManageAnalytics: boolean;
     /**
-     *
+     * Просмотр метрик
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canViewMetrics: boolean;
     /**
-     *
+     * Управление метриками
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canManageMetrics: boolean;
     /**
-     *
+     * Просмотр событий
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canViewEvents: boolean;
     /**
-     *
+     * Просмотр аудита проекта
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canViewAudit: boolean;
     /**
-     *
+     * Просмотр фоновых процессов
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canViewProcesses: boolean;
     /**
-     *
+     * Управление фоновыми процессами
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canManageProcesses: boolean;
     /**
-     *
+     * Просмотр базы данных
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canViewKnowledgeBase: boolean;
     /**
-     *
+     * Управление базой данных
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canManageKnowledgeBase: boolean;
     /**
-     *
+     * Просмотр биллинга
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canViewBilling: boolean;
     /**
-     *
+     * Управление биллингом
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canManageBilling: boolean;
     /**
-     *
+     * Просмотр хранилища
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canViewStorage: boolean;
     /**
-     *
+     * Управление хранилищем
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canManageStorage: boolean;
     /**
-     *
+     * Просмотр переменных проекта
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canViewProjectVariables: boolean;
     /**
-     *
+     * Управление переменными проекта
      * @type {boolean}
      * @memberof RolePermissionsDto
      */
     canManageProjectVariables: boolean;
     /**
-     *
+     * Доступ ко всем каналам
      * @type {boolean}
      * @memberof RolePermissionsDto
      */

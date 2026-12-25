@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -36,85 +36,85 @@ import {
 } from './AppInvitationStatus';
 
 /**
- * AppInvitationListItemDto.
+ * Поле AppInvitationListItemDto.
  * @export
  * @interface AppInvitationListItemDto
  */
 export interface AppInvitationListItemDto {
     /**
-     * ID
+     * ID приглашения в приложение
      * @type {string}
      * @memberof AppInvitationListItemDto
      */
     id: string;
     /**
-     * ID
+     * ID приложения
      * @type {string}
      * @memberof AppInvitationListItemDto
      */
     appId: string;
     /**
-     * ID
+     * ID приглашённого пользователя
      * @type {string}
      * @memberof AppInvitationListItemDto
      */
     userId?: string;
     /**
-     * Email
+     * Email приглашённого пользователя
      * @type {string}
      * @memberof AppInvitationListItemDto
      */
     email?: string;
     /**
-     * ,
+     * Роль, которую получит пользователь
      * @type {AppRole}
      * @memberof AppInvitationListItemDto
      */
     role: AppRole;
     /**
-     *
+     * Статус приглашения
      * @type {AppInvitationStatus}
      * @memberof AppInvitationListItemDto
      */
     status: AppInvitationStatus;
     /**
-     *
+     * Дата истечения приглашения
      * @type {string}
      * @memberof AppInvitationListItemDto
      */
     expiresAt: string;
     /**
-     *
+     * Дата создания приглашения
      * @type {string}
      * @memberof AppInvitationListItemDto
      */
     createdAt: string;
     /**
-     *
+     * Дата последней отправки приглашения
      * @type {string}
      * @memberof AppInvitationListItemDto
      */
     lastSentAt?: string;
     /**
-     *
+     * Дата принятия или отклонения приглашения
      * @type {string}
      * @memberof AppInvitationListItemDto
      */
     resolvedAt?: string;
     /**
-     * ,
+     * Пользователь, который отправил приглашение
      * @type {AppMemberUserDto}
      * @memberof AppInvitationListItemDto
      */
     invitedBy: AppMemberUserDto;
     /**
-     * , ID
+     * Приглашённый пользователь, если приглашение по ID
      * @type {AppMemberUserDto}
      * @memberof AppInvitationListItemDto
      */
     invitedUser?: AppMemberUserDto;
     /**
-     * , . null = .
+     * Дата, после которой можно переотправить. null = можно прямо сейчас.
      * @type {string}
      * @memberof AppInvitationListItemDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,25 +22,25 @@ import {
 } from './VkValidationGroupInfoDto';
 
 /**
- * ValidateVKTokenResultDto.
+ * Поле ValidateVKTokenResultDto.
  * @export
  * @interface ValidateVKTokenResultDto
  */
 export interface ValidateVKTokenResultDto {
     /**
-     *
+     * Токен валиден
      * @type {boolean}
      * @memberof ValidateVKTokenResultDto
      */
     isValid: boolean;
     /**
-     *
+     * Ошибка валидации
      * @type {string}
      * @memberof ValidateVKTokenResultDto
      */
     error?: string;
     /**
-     *
+     * Информация о группе
      * @type {VkValidationGroupInfoDto}
      * @memberof ValidateVKTokenResultDto
      */

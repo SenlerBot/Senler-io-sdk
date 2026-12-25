@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -13,31 +13,31 @@ import type { DeliveryChannelCountsDto } from './DeliveryChannelCountsDto';
 import type { DeliveryContactCountsDto } from './DeliveryContactCountsDto';
 import type { DeliveryContactDto } from './DeliveryContactDto';
 /**
- * SearchContactsByDeliveryResponseDto.
+ * Поле SearchContactsByDeliveryResponseDto.
  * @export
  * @interface SearchContactsByDeliveryResponseDto
  */
 export interface SearchContactsByDeliveryResponseDto {
     /**
-     * . counts counts_by_channel.
+     * Только текущая страница получателей. Общие результаты запуска смотрите в counts и counts_by_channel.
      * @type {Array<DeliveryContactDto>}
      * @memberof SearchContactsByDeliveryResponseDto
      */
     items: Array<DeliveryContactDto>;
     /**
-     * , channel_ids contact_id, result.
+     * Итоги по всем получателям выбранного запуска с учётом доступных каналов, channel_ids и contact_id, независимо от страницы и фильтра result.
      * @type {DeliveryContactCountsDto}
      * @memberof SearchContactsByDeliveryResponseDto
      */
     counts: DeliveryContactCountsDto;
     /**
-     * , counts. .
+     * Итоги по каналам для той же выборки, что counts. Не ограничены текущей страницей получателей.
      * @type {Array<DeliveryChannelCountsDto>}
      * @memberof SearchContactsByDeliveryResponseDto
      */
     countsByChannel: Array<DeliveryChannelCountsDto>;
     /**
-     * cursor . null , .
+     * Передайте как cursor для следующей страницы с теми же фильтрами. null означает, что список завершён.
      * @type {string}
      * @memberof SearchContactsByDeliveryResponseDto
      */

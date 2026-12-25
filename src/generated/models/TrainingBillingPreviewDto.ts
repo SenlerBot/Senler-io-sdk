@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,43 +14,43 @@
 
 import { mapValues } from '../runtime';
 /**
- * TrainingBillingPreviewDto.
+ * Поле TrainingBillingPreviewDto.
  * @export
  * @interface TrainingBillingPreviewDto
  */
 export interface TrainingBillingPreviewDto {
     /**
-     *
+     * Способ оплаты запуска
      * @type {string}
      * @memberof TrainingBillingPreviewDto
      */
     kind: TrainingBillingPreviewDtoKindEnum;
     /**
-     *
+     * Лимит бесплатных запусков текущего тарифа
      * @type {number}
      * @memberof TrainingBillingPreviewDto
      */
     freeRunsLimit: number;
     /**
-     *
+     * Сколько бесплатных запусков уже использовано
      * @type {number}
      * @memberof TrainingBillingPreviewDto
      */
     freeRunsUsed: number;
     /**
-     *
+     * Сколько бесплатных запусков останется после этого запуска
      * @type {number}
      * @memberof TrainingBillingPreviewDto
      */
     freeRunsRemainingAfterStart: number;
     /**
-     * , ; 1 = 10000 ; : 12.5 = 125000
+     * Минимально ожидаемое списание, целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof TrainingBillingPreviewDto
      */
     chargeCreditsMin: number;
     /**
-     * , ; 1 = 10000 ; : 12.5 = 125000
+     * Максимально ожидаемое списание, целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof TrainingBillingPreviewDto
      */

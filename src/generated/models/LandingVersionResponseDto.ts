@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -43,85 +43,85 @@ import {
 } from './LandingSettingsDto';
 
 /**
- * LandingVersionResponseDto.
+ * Поле LandingVersionResponseDto.
  * @export
  * @interface LandingVersionResponseDto
  */
 export interface LandingVersionResponseDto {
     /**
-     *
+     * Общие правила и варианты этой версии
      * @type {LandingPersonalizationResponseDto}
      * @memberof LandingVersionResponseDto
      */
     personalization: LandingPersonalizationResponseDto;
     /**
-     * ID
+     * ID версии лендинга
      * @type {string}
      * @memberof LandingVersionResponseDto
      */
     id: string;
     /**
-     *
+     * Название в снимке версии
      * @type {string}
      * @memberof LandingVersionResponseDto
      */
     name: string;
     /**
-     *
+     * Тип версии
      * @type {string}
      * @memberof LandingVersionResponseDto
      */
     kind: LandingVersionResponseDtoKindEnum;
     /**
-     *
+     * Состояние версии
      * @type {string}
      * @memberof LandingVersionResponseDto
      */
     status: LandingVersionResponseDtoStatusEnum;
     /**
-     *
+     * Номер публикации
      * @type {number}
      * @memberof LandingVersionResponseDto
      */
     number: number | null;
     /**
-     *
+     * Общие настройки страницы
      * @type {LandingSettingsDto}
      * @memberof LandingVersionResponseDto
      */
     settings: LandingSettingsDto;
     /**
-     *
+     * Ревизия порядка блоков
      * @type {number}
      * @memberof LandingVersionResponseDto
      */
     orderRevision: number;
     /**
-     *
+     * Ревизия общих настроек
      * @type {number}
      * @memberof LandingVersionResponseDto
      */
     settingsRevision: number;
     /**
-     *
+     * Дата публикации
      * @type {Date}
      * @memberof LandingVersionResponseDto
      */
     publishedAt: Date | null;
     /**
-     * ,
+     * Дата, после которой версия может быть очищена
      * @type {Date}
      * @memberof LandingVersionResponseDto
      */
     deleteAfter: Date | null;
     /**
-     *
+     * Блоки версии
      * @type {Array<LandingVersionResponseDtoBlocksInner>}
      * @memberof LandingVersionResponseDto
      */
     blocks: Array<LandingVersionResponseDtoBlocksInner>;
     /**
-     * . ; block_id .
+     * Предупреждения по видимым блокам. Не препятствуют сохранению или публикации; block_id указывает на блок для настройки.
      * @type {Array<LandingPublicationWarningDto>}
      * @memberof LandingVersionResponseDto
      */

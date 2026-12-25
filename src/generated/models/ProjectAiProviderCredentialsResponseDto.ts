@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,43 +22,43 @@ import {
 } from './ProjectAiProviderCredentialResponseDto';
 
 /**
- * ProjectAiProviderCredentialsResponseDto.
+ * Поле ProjectAiProviderCredentialsResponseDto.
  * @export
  * @interface ProjectAiProviderCredentialsResponseDto
  */
 export interface ProjectAiProviderCredentialsResponseDto {
     /**
-     *
+     * Разрешены ли собственные ключи действующим тарифом
      * @type {boolean}
      * @memberof ProjectAiProviderCredentialsResponseDto
      */
     allowed: boolean;
     /**
-     * credentials.
+     * Список значений поля credentials.
      * @type {Array<ProjectAiProviderCredentialResponseDto>}
      * @memberof ProjectAiProviderCredentialsResponseDto
      */
     credentials: Array<ProjectAiProviderCredentialResponseDto>;
     /**
-     *
+     * Включено ли использование собственных ключей в настройках проекта
      * @type {boolean}
      * @memberof ProjectAiProviderCredentialsResponseDto
      */
     useProjectAiCredentials: boolean;
     /**
-     * Senler
+     * Разрешена ли подстановка аккаунтов Senler
      * @type {boolean}
      * @memberof ProjectAiProviderCredentialsResponseDto
      */
     allowPlatformAiFallback: boolean;
     /**
-     *
+     * Есть ли сейчас хотя бы один проверенный собственный ключ
      * @type {boolean}
      * @memberof ProjectAiProviderCredentialsResponseDto
      */
     projectCredentialsActive: boolean;
     /**
-     * Senler
+     * Можно ли сейчас выполнить запрос через аккаунты Senler
      * @type {boolean}
      * @memberof ProjectAiProviderCredentialsResponseDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,31 +10,31 @@
  * Do not edit the class manually.
  */
 /**
- * StartContactFileDto.
+ * Поле StartContactFileDto.
  * @export
  * @interface StartContactFileDto
  */
 export interface StartContactFileDto {
     /**
-     * channel id.
+     * Поле channel id.
      * @type {string}
      * @memberof StartContactFileDto
      */
     channelId: string;
     /**
-     *
+     * Идентификатор процесса подготовки или импорта
      * @type {string}
      * @memberof StartContactFileDto
      */
     processId: string;
     /**
-     * fingerprint.
+     * Поле fingerprint.
      * @type {string}
      * @memberof StartContactFileDto
      */
     fingerprint: string;
     /**
-     * skip invalid.
+     * Поле skip invalid.
      * @type {boolean}
      * @memberof StartContactFileDto
      */

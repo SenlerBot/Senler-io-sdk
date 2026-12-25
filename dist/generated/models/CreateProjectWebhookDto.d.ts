@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,55 +11,55 @@
  */
 import type { ProjectWebhookHeaderDto } from './ProjectWebhookHeaderDto';
 /**
- * CreateProjectWebhookDto.
+ * Поле CreateProjectWebhookDto.
  * @export
  * @interface CreateProjectWebhookDto
  */
 export interface CreateProjectWebhookDto {
     /**
-     *
+     * Понятное пользователю название исходящего уведомления
      * @type {string}
      * @memberof CreateProjectWebhookDto
      */
     name: string;
     /**
-     * ,
+     * Типы событий, которые получит подписчик вебхука
      * @type {Array<string>}
      * @memberof CreateProjectWebhookDto
      */
     events: Array<CreateProjectWebhookDtoEventsEnum>;
     /**
-     * http: URL. hermes: Senler , .
+     * http: отправка на URL. hermes: Senler выдаёт адрес подключения, после проверки автоматически включает подписку.
      * @type {string}
      * @memberof CreateProjectWebhookDto
      */
     kind?: CreateProjectWebhookDtoKindEnum;
     /**
-     * active : hermes . disabled , . http disabled, .
+     * active по умолчанию: для hermes доставка включится автоматически после проверки подключения. disabled сохраняет ручную паузу, в том числе после успешного теста. Для http можно создать disabled, проверить получателя и затем включить доставку.
      * @type {string}
      * @memberof CreateProjectWebhookDto
      */
     status?: CreateProjectWebhookDtoStatusEnum;
     /**
-     * http; hermes . HTTP- standard-webhooks. ; , . standard-webhooks: webhook-id, webhook-timestamp (Unix-), webhook-signature (v1,Base64 HMAC-SHA256 id.timestamp.rawBody). Base64- webhook_secret whsec_. senler-v1 ( Senler): x-webhook-*. ; secret .
+     * Только для http; для hermes не передавать. Для нового HTTP-вебхука без этого поля сервер выбирает standard-webhooks. Формат можно менять после создания; он применяется к следующим отправкам, включая повторы. standard-webhooks: webhook-id, webhook-timestamp (Unix-секунды), webhook-signature (v1,Base64 HMAC-SHA256 от id.timestamp.rawBody). Ключ — Base64-декодированный webhook_secret без whsec_. senler-v1 (стандарт Senler): x-webhook-*. Смена формата не перевыпускает ключ; получите его представление для выбранного формата через secret и настройте получателя.
      * @type {string}
      * @memberof CreateProjectWebhookDto
      */
     signatureScheme?: CreateProjectWebhookDtoSignatureSchemeEnum;
     /**
-     * , . http. Senler ; . standard-webhooks whsec_ Base64- 2464 . ; . null .
+     * Секрет подписи, выданный получателем. Только для http. При создании без поля Senler генерирует секрет; при обновлении без поля сохраняется текущий. Для standard-webhooks укажите whsec_ и Base64-ключ длиной 24–64 байта. Хранится зашифрованным; обычные ответы не содержат секрет. Пустая строка и null не допускаются.
      * @type {string}
      * @memberof CreateProjectWebhookDto
      */
     webhookSecret?: string;
     /**
-     * http. hermes : .
+     * Обязателен для http. Для hermes не передавать: адрес выдаётся в ответе.
      * @type {string}
      * @memberof CreateProjectWebhookDto
      */
     url?: string;
     /**
-     * . ; [] , . 16 . HMAC .
+     * Дополнительные заголовки для каждой доставки и теста. При обновлении массив заменяет весь набор; [] удаляет все заголовки, отсутствие поля сохраняет набор. До 16 КиБ суммарно. HMAC и служебные заголовки менять нельзя.
      * @type {Array<ProjectWebhookHeaderDto>}
      * @memberof CreateProjectWebhookDto
      */

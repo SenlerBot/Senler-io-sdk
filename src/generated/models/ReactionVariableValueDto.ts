@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,13 +22,13 @@ import {
 } from './ReactionValueDto';
 
 /**
- * ReactionVariableValueDto.
+ * Поле ReactionVariableValueDto.
  * @export
  * @interface ReactionVariableValueDto
  */
 export interface ReactionVariableValueDto {
     /**
-     * value.
+     * Поле value.
      * @type {ReactionValueDto}
      * @memberof ReactionVariableValueDto
      */

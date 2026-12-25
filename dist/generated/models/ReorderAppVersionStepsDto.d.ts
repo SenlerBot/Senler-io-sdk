@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,19 +10,19 @@
  * Do not edit the class manually.
  */
 /**
- * ReorderAppVersionStepsDto.
+ * Поле ReorderAppVersionStepsDto.
  * @export
  * @interface ReorderAppVersionStepsDto
  */
 export interface ReorderAppVersionStepsDto {
     /**
-     * ,
+     * Сценарий, внутри которого меняется порядок шагов
      * @type {string}
      * @memberof ReorderAppVersionStepsDto
      */
     phase: ReorderAppVersionStepsDtoPhaseEnum;
     /**
-     * ID
+     * Полный список ID шагов сценария в новом порядке
      * @type {Array<string>}
      * @memberof ReorderAppVersionStepsDto
      */

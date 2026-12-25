@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,37 +10,37 @@
  * Do not edit the class manually.
  */
 /**
- * StorageTariffDto.
+ * Поле StorageTariffDto.
  * @export
  * @interface StorageTariffDto
  */
 export interface StorageTariffDto {
     /**
-     * ID
+     * ID тарифа
      * @type {string}
      * @memberof StorageTariffDto
      */
     id: string;
     /**
-     * (ru)
+     * Название тарифа (ru)
      * @type {string}
      * @memberof StorageTariffDto
      */
     nameRu: string;
     /**
-     * (en)
+     * Название тарифа (en)
      * @type {string}
      * @memberof StorageTariffDto
      */
     nameEn: string;
     /**
-     *
+     * Пробный тариф
      * @type {boolean}
      * @memberof StorageTariffDto
      */
     isFree: boolean;
     /**
-     *
+     * Лимит хранилища тарифа в байтах
      * @type {number}
      * @memberof StorageTariffDto
      */

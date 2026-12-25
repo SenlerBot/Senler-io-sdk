@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -129,253 +129,253 @@ export interface UpdateAgentsWizardProgressRequest {
  */
 export declare class AgentsApi extends runtime.BaseAPI {
     /**
-     * . . . MCP ; . prepareSubscription getSubscriptionLinks. .
-     *
+     * Создает отсутствующий черновик лендинга и служебную подписку. Повторный вызов сохраняет существующие блоки и правки. Не публикует страницу и не включает триггеры. Используйте перед редактированием лендинга через MCP или кабинет; затем опубликуйте агента. Для прямой ссылки без лендинга используйте prepareSubscription и getSubscriptionLinks. Простой запрос существующей ссылки не требует этого вызова.
+     * Подготовить черновик лендинга агента
      */
     agentsAcquisitionRaw(requestParameters: AgentsAcquisitionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentAcquisitionResponseDto>>;
     /**
-     * . . . MCP ; . prepareSubscription getSubscriptionLinks. .
-     *
+     * Создает отсутствующий черновик лендинга и служебную подписку. Повторный вызов сохраняет существующие блоки и правки. Не публикует страницу и не включает триггеры. Используйте перед редактированием лендинга через MCP или кабинет; затем опубликуйте агента. Для прямой ссылки без лендинга используйте prepareSubscription и getSubscriptionLinks. Простой запрос существующей ссылки не требует этого вызова.
+     * Подготовить черновик лендинга агента
      */
     agentsAcquisition(requestParameters: AgentsAcquisitionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentAcquisitionResponseDto>;
     /**
-     * is_active = true . .
-     *
+     * Устанавливает is_active = true для опубликованной версии агента. Черновики не затрагиваются.
+     * Активировать агента
      */
     agentsActivateRaw(requestParameters: AgentsActivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentSettingsResponseDto>>;
     /**
-     * is_active = true . .
-     *
+     * Устанавливает is_active = true для опубликованной версии агента. Черновики не затрагиваются.
+     * Активировать агента
      */
     agentsActivate(requestParameters: AgentsActivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentSettingsResponseDto>;
     /**
-     * is_active = false . .
-     *
+     * Устанавливает is_active = false для опубликованной версии агента. Черновики не затрагиваются.
+     * Деактивировать агента
      */
     agentsDeactivateRaw(requestParameters: AgentsDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentSettingsResponseDto>>;
     /**
-     * is_active = false . .
-     *
+     * Устанавливает is_active = false для опубликованной версии агента. Черновики не затрагиваются.
+     * Деактивировать агента
      */
     agentsDeactivate(requestParameters: AgentsDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentSettingsResponseDto>;
     /**
-     * .
-     *
+     * Перезаписывает черновик данными из опубликованной версии агента.
+     * Откатить черновик к опубликованной версии
      */
     agentsRevertRaw(requestParameters: AgentsRevertRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentDraftSettingsResponseDto>>;
     /**
-     * .
-     *
+     * Перезаписывает черновик данными из опубликованной версии агента.
+     * Откатить черновик к опубликованной версии
      */
     agentsRevert(requestParameters: AgentsRevertRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDraftSettingsResponseDto>;
     /**
-     * . , . . state next_action; . , getSubscriptionLinks.
-     *
+     * Идемпотентно подготавливает служебный сегмент и настройки подписки. Не создает лендинг, не публикует изменения и не меняет работающие триггеры. Существующая опубликованная подписка сохраняется. Ответ содержит state и next_action; для нового черновика требуется публикация агента. Используйте только при запросе настройки подписки, а для чтения ссылок — getSubscriptionLinks.
+     * Подготовить подписку на агента без лендинга
      */
     agentsSubscriptionDraftRaw(requestParameters: AgentsSubscriptionDraftRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentSubscriptionLinksResponseDto>>;
     /**
-     * . , . . state next_action; . , getSubscriptionLinks.
-     *
+     * Идемпотентно подготавливает служебный сегмент и настройки подписки. Не создает лендинг, не публикует изменения и не меняет работающие триггеры. Существующая опубликованная подписка сохраняется. Ответ содержит state и next_action; для нового черновика требуется публикация агента. Используйте только при запросе настройки подписки, а для чтения ссылок — getSubscriptionLinks.
+     * Подготовить подписку на агента без лендинга
      */
     agentsSubscriptionDraft(requestParameters: AgentsSubscriptionDraftRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentSubscriptionLinksResponseDto>;
     /**
-     * . can_manage_agents.
-     *
+     * Удаляет агента. Требуется право can_manage_agents.
+     * Удалить агента
      */
     deleteAgentsRaw(requestParameters: DeleteAgentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
     /**
-     * . can_manage_agents.
-     *
+     * Удаляет агента. Требуется право can_manage_agents.
+     * Удалить агента
      */
     deleteAgents(requestParameters: DeleteAgentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
     /**
-     * , .
-     *
+     * Отменяет неопубликованные изменения настроек агента, его подписной страницы и настроек сегмента подписчиков.
+     * Удалить черновик агента
      */
     deleteAgentsDraftRaw(requestParameters: DeleteAgentsDraftRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
     /**
-     * , .
-     *
+     * Отменяет неопубликованные изменения настроек агента, его подписной страницы и настроек сегмента подписчиков.
+     * Удалить черновик агента
      */
     deleteAgentsDraft(requestParameters: DeleteAgentsDraftRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
     /**
-     * . .
-     *
+     * Возвращает агентов из указанного проекта. Требуется наличие прав доступа.
+     * Получить список агентов
      */
     getAgentsRaw(requestParameters: GetAgentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentSettingsListResponseDto>>;
     /**
-     * . .
-     *
+     * Возвращает агентов из указанного проекта. Требуется наличие прав доступа.
+     * Получить список агентов
      */
     getAgents(requestParameters: GetAgentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentSettingsListResponseDto>;
     /**
-     * .
-     * ID
+     * Возвращает агента если у вас есть доступ к его проекту.
+     * Получить агента по ID
      */
     getAgents2Raw(requestParameters: GetAgents2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentSettingsResponseDto>>;
     /**
-     * .
-     * ID
+     * Возвращает агента если у вас есть доступ к его проекту.
+     * Получить агента по ID
      */
     getAgents2(requestParameters: GetAgents2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentSettingsResponseDto>;
     /**
-     * /, .
-     *
+     * Возвращает опубликованные правила проекта/каналов, которые будут перезаписаны выбранной настройкой автоназначения.
+     * Проверить конфликты автоназначения агента
      */
     getAgentsAutoAssignmentPreviewRaw(requestParameters: GetAgentsAutoAssignmentPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentAutoAssignmentPreviewResponseDto>>;
     /**
-     * /, .
-     *
+     * Возвращает опубликованные правила проекта/каналов, которые будут перезаписаны выбранной настройкой автоназначения.
+     * Проверить конфликты автоназначения агента
      */
     getAgentsAutoAssignmentPreview(requestParameters: GetAgentsAutoAssignmentPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentAutoAssignmentPreviewResponseDto>;
     /**
-     * .
-     * ID MCP
+     * Возвращает агентов из указанного списка если у вас есть доступ.
+     * Получить агентов по ID списка MCP серверов
      */
     getAgentsByListRaw(requestParameters: GetAgentsByListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentsByListResponseDto>>;
     /**
-     * .
-     * ID MCP
+     * Возвращает агентов из указанного списка если у вас есть доступ.
+     * Получить агентов по ID списка MCP серверов
      */
     getAgentsByList(requestParameters: GetAgentsByListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentsByListResponseDto>;
     /**
-     * , .
-     *
+     * Возвращает черновик агента, если он существует.
+     * Получить черновик агента
      */
     getAgentsDraftRaw(requestParameters: GetAgentsDraftRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentDraftSettingsStateResponseDto>>;
     /**
-     * , .
-     *
+     * Возвращает черновик агента, если он существует.
+     * Получить черновик агента
      */
     getAgentsDraft(requestParameters: GetAgentsDraftRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDraftSettingsStateResponseDto>;
     /**
-     * . , null: AgentAuthoring_createDraftSnapshot . .
-     *
+     * Возвращает полный текст инструкции черновика отдельно от остальных настроек. Если черновика нет, возвращает null: создайте его методом AgentAuthoring_createDraftSnapshot и повторите чтение. Для правки черновика отдельно читать опубликованную инструкцию не нужно.
+     * Получить инструкцию черновика агента
      */
     getAgentsDraftInstructionRaw(requestParameters: GetAgentsDraftInstructionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentInstructionResponseDto>>;
     /**
-     * . , null: AgentAuthoring_createDraftSnapshot . .
-     *
+     * Возвращает полный текст инструкции черновика отдельно от остальных настроек. Если черновика нет, возвращает null: создайте его методом AgentAuthoring_createDraftSnapshot и повторите чтение. Для правки черновика отдельно читать опубликованную инструкцию не нужно.
+     * Получить инструкцию черновика агента
      */
     getAgentsDraftInstruction(requestParameters: GetAgentsDraftInstructionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentInstructionResponseDto>;
     /**
-     * .
-     * ,
+     * Возвращает события активных установок приложений и текущий выбор событий для агента.
+     * Получить события приложений, доступные агенту
      */
     getAgentsInstalledAppEventsRaw(requestParameters: GetAgentsInstalledAppEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AgentInstalledAppEventsGroupDto>>>;
     /**
-     * .
-     * ,
+     * Возвращает события активных установок приложений и текущий выбор событий для агента.
+     * Получить события приложений, доступные агенту
      */
     getAgentsInstalledAppEvents(requestParameters: GetAgentsInstalledAppEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AgentInstalledAppEventsGroupDto>>;
     /**
-     * .
-     *
+     * Возвращает инструменты приложений проекта и признак доступности каждого инструмента выбранному агенту.
+     * Получить инструменты установленных приложений
      */
     getAgentsInstalledAppToolsRaw(requestParameters: GetAgentsInstalledAppToolsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AgentInstalledAppToolsGroupDto>>>;
     /**
-     * .
-     *
+     * Возвращает инструменты приложений проекта и признак доступности каждого инструмента выбранному агенту.
+     * Получить инструменты установленных приложений
      */
     getAgentsInstalledAppTools(requestParameters: GetAgentsInstalledAppToolsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AgentInstalledAppToolsGroupDto>>;
     /**
-     * .
-     *
+     * Возвращает полный текст опубликованной инструкции отдельно от остальных настроек агента.
+     * Получить опубликованную инструкцию агента
      */
     getAgentsInstructionRaw(requestParameters: GetAgentsInstructionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentInstructionResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает полный текст опубликованной инструкции отдельно от остальных настроек агента.
+     * Получить опубликованную инструкцию агента
      */
     getAgentsInstruction(requestParameters: GetAgentsInstructionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentInstructionResponseDto>;
     /**
-     * ID, . .
-     *
+     * Возвращает ID, названия и доступность групп указанного проекта без состава групп и данных сотрудников. Для выбора при передаче доступны только активные группы.
+     * Получить группы операторов для настройки агента
      */
     getAgentsOperatorHandoffGroupsRaw(requestParameters: GetAgentsOperatorHandoffGroupsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<OperatorHandoffGroupDto>>>;
     /**
-     * ID, . .
-     *
+     * Возвращает ID, названия и доступность групп указанного проекта без состава групп и данных сотрудников. Для выбора при передаче доступны только активные группы.
+     * Получить группы операторов для настройки агента
      */
     getAgentsOperatorHandoffGroups(requestParameters: GetAgentsOperatorHandoffGroupsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<OperatorHandoffGroupDto>>;
     /**
-     * . ID . .
-     *
+     * Активные участники проекта с ролью оператора. Возвращает только ID пользователя и имя. Доступ к конкретному диалогу дополнительно проверяется при передаче.
+     * Получить операторов для настройки агента
      */
     getAgentsOperatorHandoffOperatorsRaw(requestParameters: GetAgentsOperatorHandoffOperatorsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<OperatorHandoffOperatorDto>>>;
     /**
-     * . ID . .
-     *
+     * Активные участники проекта с ролью оператора. Возвращает только ID пользователя и имя. Доступ к конкретному диалогу дополнительно проверяется при передаче.
+     * Получить операторов для настройки агента
      */
     getAgentsOperatorHandoffOperators(requestParameters: GetAgentsOperatorHandoffOperatorsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<OperatorHandoffOperatorDto>>;
     /**
-     * : . , . state=not_prepared prepareSubscription; state=draft . . ; .
-     *
+     * Только чтение: ничего не создает и не публикует. Возвращает ссылки для опубликованной подписки, даже если лендинга нет. state=not_prepared требует prepareSubscription; state=draft требует публикации агента. У каждого канала указана доступность ссылки и причина ограничения. Эта ссылка подписывает на конкретного агента; она отличается от обычного адреса бота и от ссылки на лендинг.
+     * Получить прямые ссылки подписки на агента без лендинга
      */
     getAgentsSubscriptionLinksRaw(requestParameters: GetAgentsSubscriptionLinksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentSubscriptionLinksResponseDto>>;
     /**
-     * : . , . state=not_prepared prepareSubscription; state=draft . . ; .
-     *
+     * Только чтение: ничего не создает и не публикует. Возвращает ссылки для опубликованной подписки, даже если лендинга нет. state=not_prepared требует prepareSubscription; state=draft требует публикации агента. У каждого канала указана доступность ссылки и причина ограничения. Эта ссылка подписывает на конкретного агента; она отличается от обычного адреса бота и от ссылки на лендинг.
+     * Получить прямые ссылки подписки на агента без лендинга
      */
     getAgentsSubscriptionLinks(requestParameters: GetAgentsSubscriptionLinksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentSubscriptionLinksResponseDto>;
     /**
-     * , , .
-     *
+     * Учитывает черновик настроек агента, лендинга, соглашений сегмента и незавершённую пакетную операцию.
+     * Получить состояние неопубликованных изменений агента
      */
     getAgentsUnpublishedStateRaw(requestParameters: GetAgentsUnpublishedStateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentUnpublishedStateResponseDto>>;
     /**
-     * , , .
-     *
+     * Учитывает черновик настроек агента, лендинга, соглашений сегмента и незавершённую пакетную операцию.
+     * Получить состояние неопубликованных изменений агента
      */
     getAgentsUnpublishedState(requestParameters: GetAgentsUnpublishedStateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentUnpublishedStateResponseDto>;
     /**
-     * . .
-     * MCP-
+     * Читает каталог активного сервера этого проекта. Не вызывает инструменты и не использует авторизацию контакта.
+     * Получить инструменты MCP-сервера для инструкции агента
      */
     getProjectsInstructionMcpToolsRaw(requestParameters: GetProjectsInstructionMcpToolsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<InstructionMcpToolDto>>>;
     /**
-     * . .
-     * MCP-
+     * Читает каталог активного сервера этого проекта. Не вызывает инструменты и не использует авторизацию контакта.
+     * Получить инструменты MCP-сервера для инструкции агента
      */
     getProjectsInstructionMcpTools(requestParameters: GetProjectsInstructionMcpToolsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<InstructionMcpToolDto>>;
     /**
-     * ; . AgentsUser_getDraftInstruction; , . . expected_updated_at : ; , updated_at , 409 . append_if_missing replace_exact; replace_all . : , , markdown AgentInstructionReferences_resolve . ID {{contact_data.id}}, ID {{contact_data.channel_id}}, ID {{contact_data.external_user_id}}. replace_exact; . append_if_missing . replace_all . , ; . . , . : , . . ; .
-     * : ,
+     * Изменяет только существующий черновик; для применения нужна публикация. Для чтения текста используйте AgentsUser_getDraftInstruction; этот метод описывает порядок действий, если черновика ещё нет. Переданные источники базы данных сохраняются с инструкцией в одной транзакции. expected_updated_at необязателен: без него операция применяется к текущей инструкции черновика; если он передан, это должен быть updated_at именно черновика, иначе возвращается 409 без записи. Для точечных правок используйте append_if_missing или replace_exact; replace_all заменяет текущий текст целиком. Полный цикл для ссылок: создайте ресурс, подключите его к черновику с нужными правами, получите готовый markdown методом AgentInstructionReferences_resolve и вставьте его без изменений. Для подстановки ID контакта в проекте используйте {{contact_data.id}}, ID текущего канала — {{contact_data.channel_id}}, ID пользователя на платформе — {{contact_data.external_user_id}}. Для изменения существующего правила используйте актуальную инструкцию из контекста или прочитайте её и замените соответствующий фрагмент через replace_exact; не дописывайте противоположное правило рядом со старым. append_if_missing добавляет действительно новое правило и проверяет только буквальное совпадение. replace_all используйте для намеренной полной переработки или явного выбора текста при конфликте. Если фрагмент не найден или неоднозначен, перечитайте текст и уточните фрагмент; не обходите ошибку полной заменой. Передавайте только нужные источники и права. После завершения всех согласованных правок один раз перечитайте итоговую инструкцию, проверьте отсутствие заменённых старых правил и нужные связи. Сохранение текста само по себе не доказывает работоспособность: перед таким выводом проверьте инструменты, права и режим выполнения. Уже согласованная точная правка не требует повторного подтверждения. Рабочая версия и черновик выбираются по запросу пользователя; сохранение черновика не является публикацией.
+     * Изменить текст инструкции черновика: добавить, заменить или удалить правило
      */
     updateAgentsDraftInstructionRaw(requestParameters: UpdateAgentsDraftInstructionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PatchAgentInstructionResponseDto>>;
     /**
-     * ; . AgentsUser_getDraftInstruction; , . . expected_updated_at : ; , updated_at , 409 . append_if_missing replace_exact; replace_all . : , , markdown AgentInstructionReferences_resolve . ID {{contact_data.id}}, ID {{contact_data.channel_id}}, ID {{contact_data.external_user_id}}. replace_exact; . append_if_missing . replace_all . , ; . . , . : , . . ; .
-     * : ,
+     * Изменяет только существующий черновик; для применения нужна публикация. Для чтения текста используйте AgentsUser_getDraftInstruction; этот метод описывает порядок действий, если черновика ещё нет. Переданные источники базы данных сохраняются с инструкцией в одной транзакции. expected_updated_at необязателен: без него операция применяется к текущей инструкции черновика; если он передан, это должен быть updated_at именно черновика, иначе возвращается 409 без записи. Для точечных правок используйте append_if_missing или replace_exact; replace_all заменяет текущий текст целиком. Полный цикл для ссылок: создайте ресурс, подключите его к черновику с нужными правами, получите готовый markdown методом AgentInstructionReferences_resolve и вставьте его без изменений. Для подстановки ID контакта в проекте используйте {{contact_data.id}}, ID текущего канала — {{contact_data.channel_id}}, ID пользователя на платформе — {{contact_data.external_user_id}}. Для изменения существующего правила используйте актуальную инструкцию из контекста или прочитайте её и замените соответствующий фрагмент через replace_exact; не дописывайте противоположное правило рядом со старым. append_if_missing добавляет действительно новое правило и проверяет только буквальное совпадение. replace_all используйте для намеренной полной переработки или явного выбора текста при конфликте. Если фрагмент не найден или неоднозначен, перечитайте текст и уточните фрагмент; не обходите ошибку полной заменой. Передавайте только нужные источники и права. После завершения всех согласованных правок один раз перечитайте итоговую инструкцию, проверьте отсутствие заменённых старых правил и нужные связи. Сохранение текста само по себе не доказывает работоспособность: перед таким выводом проверьте инструменты, права и режим выполнения. Уже согласованная точная правка не требует повторного подтверждения. Рабочая версия и черновик выбираются по запросу пользователя; сохранение черновика не является публикацией.
+     * Изменить текст инструкции черновика: добавить, заменить или удалить правило
      */
     updateAgentsDraftInstruction(requestParameters: UpdateAgentsDraftInstructionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PatchAgentInstructionResponseDto>;
     /**
-     * , .
-     * ,
+     * Полностью заменяет набор событий установленных приложений, которые могут запускать агента.
+     * Выбрать события приложений, на которые реагирует агент
      */
     updateAgentsInstalledAppEventsRaw(requestParameters: UpdateAgentsInstalledAppEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AgentInstalledAppEventsGroupDto>>>;
     /**
-     * , .
-     * ,
+     * Полностью заменяет набор событий установленных приложений, которые могут запускать агента.
+     * Выбрать события приложений, на которые реагирует агент
      */
     updateAgentsInstalledAppEvents(requestParameters: UpdateAgentsInstalledAppEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AgentInstalledAppEventsGroupDto>>;
     /**
-     * . can_manage_agents.
-     *
+     * Восстанавливает ранее удалённого агента. Требуется право can_manage_agents.
+     * Восстановить удалённого агента
      */
     updateAgentsRestoreRaw(requestParameters: UpdateAgentsRestoreRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentSettingsResponseDto>>;
     /**
-     * . can_manage_agents.
-     *
+     * Восстанавливает ранее удалённого агента. Требуется право can_manage_agents.
+     * Восстановить удалённого агента
      */
     updateAgentsRestore(requestParameters: UpdateAgentsRestoreRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentSettingsResponseDto>;
     /**
-     * .
-     *
+     * Сохраняет текущий шаг и данные мастера создания агента.
+     * Сохранить прогресс мастера создания агента
      */
     updateAgentsWizardProgressRaw(requestParameters: UpdateAgentsWizardProgressRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SuccessResponseDto>>;
     /**
-     * .
-     *
+     * Сохраняет текущий шаг и данные мастера создания агента.
+     * Сохранить прогресс мастера создания агента
      */
     updateAgentsWizardProgress(requestParameters: UpdateAgentsWizardProgressRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuccessResponseDto>;
 }

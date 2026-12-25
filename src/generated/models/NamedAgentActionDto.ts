@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,31 +14,31 @@
 
 import { mapValues } from '../runtime';
 /**
- * NamedAgentActionDto.
+ * Поле NamedAgentActionDto.
  * @export
  * @interface NamedAgentActionDto
  */
 export interface NamedAgentActionDto {
     /**
-     *
+     * Запустить агента в диалоге после назначения
      * @type {boolean}
      * @memberof NamedAgentActionDto
      */
     invokeAgent?: boolean;
     /**
-     * ,
+     * Запустить агента, даже если он уже назначен диалогу
      * @type {boolean}
      * @memberof NamedAgentActionDto
      */
     invokeAlreadyAssignedAgent?: boolean;
     /**
-     * : assign-dialog-agent.
+     * Допустимые значения: assign-dialog-agent.
      * @type {string}
      * @memberof NamedAgentActionDto
      */
     type: NamedAgentActionDtoTypeEnum;
     /**
-     * agent id.
+     * Поле agent id.
      * @type {string}
      * @memberof NamedAgentActionDto
      */

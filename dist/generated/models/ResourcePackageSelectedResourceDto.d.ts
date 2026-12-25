@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,19 +10,19 @@
  * Do not edit the class manually.
  */
 /**
- * ResourcePackageSelectedResourceDto.
+ * Поле ResourcePackageSelectedResourceDto.
  * @export
  * @interface ResourcePackageSelectedResourceDto
  */
 export interface ResourcePackageSelectedResourceDto {
     /**
-     *
+     * Тип ресурса
      * @type {string}
      * @memberof ResourcePackageSelectedResourceDto
      */
     resourceType: ResourcePackageSelectedResourceDtoResourceTypeEnum;
     /**
-     * : ID , UUID .
+     * Идентификатор ресурса в формате его типа: ID автоматизации, UUID агента или базы данных либо имя переменной.
      * @type {string}
      * @memberof ResourcePackageSelectedResourceDto
      */

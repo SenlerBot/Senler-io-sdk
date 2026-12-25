@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -66,8 +67,8 @@ export interface IconUploadUrlRequest {
 export class AppsIconApi extends runtime.BaseAPI {
 
     /**
-     * .
-     *
+     * Удаляет иконку приложения.
+     * Удалить иконку приложения
      */
     async deleteIconRaw(requestParameters: DeleteIconRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -85,11 +86,7 @@ export class AppsIconApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_settings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_settings"]]]);
         const response = await this.request({
             path: `/api/apps/{id}/icon`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'DELETE',
@@ -101,8 +98,8 @@ export class AppsIconApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Удаляет иконку приложения.
+     * Удалить иконку приложения
      */
     async deleteIcon(requestParameters: DeleteIconRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppResponseDto> {
         const response = await this.deleteIconRaw(requestParameters, initOverrides);
@@ -110,8 +107,8 @@ export class AppsIconApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Проверяет загруженную иконку и сохраняет ссылку на неё.
+     * Подтвердить загрузку иконки приложения
      */
     async iconConfirmRaw(requestParameters: IconConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -138,11 +135,7 @@ export class AppsIconApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_settings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_settings"]]]);
         const response = await this.request({
             path: `/api/apps/{id}/icon/confirm`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -155,8 +148,8 @@ export class AppsIconApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Проверяет загруженную иконку и сохраняет ссылку на неё.
+     * Подтвердить загрузку иконки приложения
      */
     async iconConfirm(requestParameters: IconConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppResponseDto> {
         const response = await this.iconConfirmRaw(requestParameters, initOverrides);
@@ -164,8 +157,8 @@ export class AppsIconApi extends runtime.BaseAPI {
     }
 
     /**
-     * PNG, JPEG WebP, icon_url. JSON- API MCP PUT . 20 40 .
-     * URL attachment_id
+     * Скачивает PNG, JPEG или WebP, сохраняет в хранилище и сразу обновляет icon_url. Полный JSON-вызов для API и MCP без PUT и отдельного подтверждения. Максимум 20 МБ и 40 мегапикселей.
+     * Установить иконку приложения по URL или attachment_id
      */
     async iconFromUrlRaw(requestParameters: IconFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -192,11 +185,7 @@ export class AppsIconApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_settings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_settings"]]]);
         const response = await this.request({
             path: `/api/apps/{id}/icon/from-url`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -209,8 +198,8 @@ export class AppsIconApi extends runtime.BaseAPI {
     }
 
     /**
-     * PNG, JPEG WebP, icon_url. JSON- API MCP PUT . 20 40 .
-     * URL attachment_id
+     * Скачивает PNG, JPEG или WebP, сохраняет в хранилище и сразу обновляет icon_url. Полный JSON-вызов для API и MCP без PUT и отдельного подтверждения. Максимум 20 МБ и 40 мегапикселей.
+     * Установить иконку приложения по URL или attachment_id
      */
     async iconFromUrl(requestParameters: IconFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppResponseDto> {
         const response = await this.iconFromUrlRaw(requestParameters, initOverrides);
@@ -218,8 +207,8 @@ export class AppsIconApi extends runtime.BaseAPI {
     }
 
     /**
-     * S3- .
-     * S3-
+     * Возвращает временную S3-ссылку для прямой загрузки иконки приложения.
+     * Получить временную S3-ссылку для иконки приложения
      */
     async iconUploadUrlRaw(requestParameters: IconUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<S3UploadUrlResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -246,11 +235,7 @@ export class AppsIconApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_settings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_settings"]]]);
         const response = await this.request({
             path: `/api/apps/{id}/icon/upload-url`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -263,8 +248,8 @@ export class AppsIconApi extends runtime.BaseAPI {
     }
 
     /**
-     * S3- .
-     * S3-
+     * Возвращает временную S3-ссылку для прямой загрузки иконки приложения.
+     * Получить временную S3-ссылку для иконки приложения
      */
     async iconUploadUrl(requestParameters: IconUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<S3UploadUrlResponseDto> {
         const response = await this.iconUploadUrlRaw(requestParameters, initOverrides);

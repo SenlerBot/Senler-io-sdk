@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,19 +12,19 @@
 import type { EstimateTokensPricingDto } from './EstimateTokensPricingDto';
 import type { EstimateMessagesPricingDto } from './EstimateMessagesPricingDto';
 /**
- * EstimateModelPricingDto.
+ * Поле EstimateModelPricingDto.
  * @export
  * @interface EstimateModelPricingDto
  */
 export interface EstimateModelPricingDto {
     /**
-     *
+     * Цены за токены
      * @type {EstimateTokensPricingDto}
      * @memberof EstimateModelPricingDto
      */
     tokens?: EstimateTokensPricingDto;
     /**
-     *
+     * Цены за сообщения
      * @type {EstimateMessagesPricingDto}
      * @memberof EstimateModelPricingDto
      */

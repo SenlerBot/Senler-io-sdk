@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -13,55 +13,55 @@ import type { LandingPublicResponseDtoBlocksInner } from './LandingPublicRespons
 import type { LandingVariablesDto } from './LandingVariablesDto';
 import type { LandingSettingsDto } from './LandingSettingsDto';
 /**
- * LandingPublicResponseDto.
+ * Поле LandingPublicResponseDto.
  * @export
  * @interface LandingPublicResponseDto
  */
 export interface LandingPublicResponseDto {
     /**
-     *
+     * Язык публичного интерфейса лендинга
      * @type {string}
      * @memberof LandingPublicResponseDto
      */
     language: LandingPublicResponseDtoLanguageEnum;
     /**
-     *
+     * Название лендинга
      * @type {string}
      * @memberof LandingPublicResponseDto
      */
     name: string;
     /**
-     * ID
+     * Публичный ID лендинга
      * @type {string}
      * @memberof LandingPublicResponseDto
      */
     publicId: string;
     /**
-     * ID
+     * Публичный ID проекта
      * @type {string}
      * @memberof LandingPublicResponseDto
      */
     projectPublicId: string;
     /**
-     *
+     * Общие настройки опубликованной версии
      * @type {LandingSettingsDto}
      * @memberof LandingPublicResponseDto
      */
     settings: LandingSettingsDto;
     /**
-     * . 0
+     * Номер публикации. 0 допускается только в авторизованном предпросмотре черновика
      * @type {number}
      * @memberof LandingPublicResponseDto
      */
     publicationNumber: number;
     /**
-     * . , .
+     * Выбранные опубликованные блоки. Пустой список возможен, когда правила скрыли все блоки.
      * @type {Array<LandingPublicResponseDtoBlocksInner>}
      * @memberof LandingPublicResponseDto
      */
     blocks: Array<LandingPublicResponseDtoBlocksInner>;
     /**
-     *
+     * Значения переменных проекта и контакта для опубликованного шаблона
      * @type {LandingVariablesDto}
      * @memberof LandingPublicResponseDto
      */

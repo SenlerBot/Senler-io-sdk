@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,37 +11,37 @@
  */
 import type { UpdateDialogSlaPriorityThresholdDto } from './UpdateDialogSlaPriorityThresholdDto';
 /**
- * UpdateDialogSlaThresholdsByPriorityDto.
+ * Поле UpdateDialogSlaThresholdsByPriorityDto.
  * @export
  * @interface UpdateDialogSlaThresholdsByPriorityDto
  */
 export interface UpdateDialogSlaThresholdsByPriorityDto {
     /**
-     * SLA
+     * Новый порог SLA для диалогов без приоритета
      * @type {UpdateDialogSlaPriorityThresholdDto}
      * @memberof UpdateDialogSlaThresholdsByPriorityDto
      */
     noPriority?: UpdateDialogSlaPriorityThresholdDto;
     /**
-     * SLA
+     * Новый порог SLA для низкого приоритета
      * @type {UpdateDialogSlaPriorityThresholdDto}
      * @memberof UpdateDialogSlaThresholdsByPriorityDto
      */
     low?: UpdateDialogSlaPriorityThresholdDto;
     /**
-     * SLA
+     * Новый порог SLA для среднего приоритета
      * @type {UpdateDialogSlaPriorityThresholdDto}
      * @memberof UpdateDialogSlaThresholdsByPriorityDto
      */
     medium?: UpdateDialogSlaPriorityThresholdDto;
     /**
-     * SLA
+     * Новый порог SLA для высокого приоритета
      * @type {UpdateDialogSlaPriorityThresholdDto}
      * @memberof UpdateDialogSlaThresholdsByPriorityDto
      */
     high?: UpdateDialogSlaPriorityThresholdDto;
     /**
-     * SLA
+     * Новый порог SLA для срочного приоритета
      * @type {UpdateDialogSlaPriorityThresholdDto}
      * @memberof UpdateDialogSlaThresholdsByPriorityDto
      */

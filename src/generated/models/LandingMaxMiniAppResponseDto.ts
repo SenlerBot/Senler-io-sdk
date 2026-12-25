@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,37 +22,37 @@ import {
 } from './LandingMaxMiniAppResponseDtoTarget';
 
 /**
- * LandingMaxMiniAppResponseDto.
+ * Поле LandingMaxMiniAppResponseDto.
  * @export
  * @interface LandingMaxMiniAppResponseDto
  */
 export interface LandingMaxMiniAppResponseDto {
     /**
-     * UUID MAX-
+     * UUID MAX-канала
      * @type {string}
      * @memberof LandingMaxMiniAppResponseDto
      */
     channelId: string;
     /**
-     * MAX- @.
+     * Имя пользователя MAX-бота без @.
      * @type {string}
      * @memberof LandingMaxMiniAppResponseDto
      */
     botUsername: string | null;
     /**
-     * MAX Mini App.
+     * Статус подтверждения MAX Mini App.
      * @type {string}
      * @memberof LandingMaxMiniAppResponseDto
      */
     status: LandingMaxMiniAppResponseDtoStatusEnum;
     /**
-     * MAX Mini App.
+     * Типизированный код ошибки последней проверки MAX Mini App.
      * @type {string}
      * @memberof LandingMaxMiniAppResponseDto
      */
     error: LandingMaxMiniAppResponseDtoErrorEnum | null;
     /**
-     * MAX Mini App.
+     * Дата последней проверки MAX Mini App.
      * @type {Date}
      * @memberof LandingMaxMiniAppResponseDto
      */
@@ -64,7 +64,7 @@ export interface LandingMaxMiniAppResponseDto {
      */
     target: LandingMaxMiniAppResponseDtoTarget;
     /**
-     * URL . MAX.
+     * Постоянный URL страницы канала. Смена отображаемого лендинга не требует менять его в MAX.
      * @type {string}
      * @memberof LandingMaxMiniAppResponseDto
      */

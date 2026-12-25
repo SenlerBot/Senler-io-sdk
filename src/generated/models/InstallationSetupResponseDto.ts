@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,55 +29,55 @@ import {
 } from './InstallationSetupAgentResponseDto';
 
 /**
- * InstallationSetupResponseDto.
+ * Поле InstallationSetupResponseDto.
  * @export
  * @interface InstallationSetupResponseDto
  */
 export interface InstallationSetupResponseDto {
     /**
-     * ID
+     * ID установки приложения
      * @type {string}
      * @memberof InstallationSetupResponseDto
      */
     installationId: string;
     /**
-     * ID
+     * ID приложения
      * @type {string}
      * @memberof InstallationSetupResponseDto
      */
     appId: string;
     /**
-     * ID
+     * ID проекта
      * @type {string}
      * @memberof InstallationSetupResponseDto
      */
     projectId: string;
     /**
-     *
+     * Статус установки приложения
      * @type {string}
      * @memberof InstallationSetupResponseDto
      */
     installationStatus: InstallationSetupResponseDtoInstallationStatusEnum;
     /**
-     *
+     * Текущий сценарий шагов
      * @type {string}
      * @memberof InstallationSetupResponseDto
      */
     phase: InstallationSetupResponseDtoPhaseEnum;
     /**
-     *
+     * Номер установленной версии приложения
      * @type {number}
      * @memberof InstallationSetupResponseDto
      */
     installedVersion: number | null;
     /**
-     * ,
+     * Агенты, доступные для настройки установки
      * @type {Array<InstallationSetupAgentResponseDto>}
      * @memberof InstallationSetupResponseDto
      */
     availableAgents: Array<InstallationSetupAgentResponseDto>;
     /**
-     *
+     * Шаги настройки установки
      * @type {Array<InstallationSetupStepResponseDto>}
      * @memberof InstallationSetupResponseDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,19 +11,19 @@
  */
 import type { ContactCreditOperationDto } from './ContactCreditOperationDto';
 /**
- * ContactCreditOperationsDto.
+ * Поле ContactCreditOperationsDto.
  * @export
  * @interface ContactCreditOperationsDto
  */
 export interface ContactCreditOperationsDto {
     /**
-     * .
+     * Последние операции кредитного счёта.
      * @type {Array<ContactCreditOperationDto>}
      * @memberof ContactCreditOperationsDto
      */
     items: Array<ContactCreditOperationDto>;
     /**
-     * Cursor .
+     * Cursor следующей страницы.
      * @type {string}
      * @memberof ContactCreditOperationsDto
      */

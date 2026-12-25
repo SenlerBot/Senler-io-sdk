@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,37 +14,37 @@
 
 import { mapValues } from '../runtime';
 /**
- * BookingServiceDiscountDto.
+ * Поле BookingServiceDiscountDto.
  * @export
  * @interface BookingServiceDiscountDto
  */
 export interface BookingServiceDiscountDto {
     /**
-     *
+     * Скидка задана в процентах
      * @type {boolean}
      * @memberof BookingServiceDiscountDto
      */
     percent: boolean;
     /**
-     *
+     * Процент или сумма в минимальных единицах валюты за услугу
      * @type {number}
      * @memberof BookingServiceDiscountDto
      */
     value: number;
     /**
-     *
+     * Валюта фиксированной скидки
      * @type {string}
      * @memberof BookingServiceDiscountDto
      */
     currencyCode: string;
     /**
-     *
+     * Основание скидки
      * @type {string}
      * @memberof BookingServiceDiscountDto
      */
     reason: string;
     /**
-     *
+     * Услуга со своей скидкой вместо общей
      * @type {string}
      * @memberof BookingServiceDiscountDto
      */

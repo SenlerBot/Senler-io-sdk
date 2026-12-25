@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,37 +14,37 @@
 
 import { mapValues } from '../runtime';
 /**
- * EventModerationDto.
+ * Поле EventModerationDto.
  * @export
  * @interface EventModerationDto
  */
 export interface EventModerationDto {
     /**
-     * ID
+     * ID администратора
      * @type {string}
      * @memberof EventModerationDto
      */
     adminId?: string;
     /**
-     *
+     * Причина модерации
      * @type {string}
      * @memberof EventModerationDto
      */
     reason?: string;
     /**
-     *
+     * Комментарий модератора
      * @type {string}
      * @memberof EventModerationDto
      */
     comment?: string;
     /**
-     *
+     * Дата разблокировки
      * @type {Date}
      * @memberof EventModerationDto
      */
     unblockDate?: Date;
     /**
-     *
+     * Флаг блокировки до конца периода
      * @type {boolean}
      * @memberof EventModerationDto
      */

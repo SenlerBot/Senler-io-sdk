@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,25 +22,25 @@ import {
 } from './AppWebhookDeliveryTaskSummaryResponseDto';
 
 /**
- * AppWebhookDeliveryTaskPageResponseDto.
+ * Поле AppWebhookDeliveryTaskPageResponseDto.
  * @export
  * @interface AppWebhookDeliveryTaskPageResponseDto
  */
 export interface AppWebhookDeliveryTaskPageResponseDto {
     /**
-     * .
+     * Список элементов ответа.
      * @type {Array<AppWebhookDeliveryTaskSummaryResponseDto>}
      * @memberof AppWebhookDeliveryTaskPageResponseDto
      */
     items: Array<AppWebhookDeliveryTaskSummaryResponseDto>;
     /**
-     * null,
+     * Курсор следующей страницы или null, если журнал закончился
      * @type {string}
      * @memberof AppWebhookDeliveryTaskPageResponseDto
      */
     nextCursor: string | null;
     /**
-     * has more.
+     * Поле has more.
      * @type {boolean}
      * @memberof AppWebhookDeliveryTaskPageResponseDto
      */

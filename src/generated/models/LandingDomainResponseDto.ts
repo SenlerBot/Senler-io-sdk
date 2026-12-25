@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,73 +22,73 @@ import {
 } from './LandingAddressResponseDto';
 
 /**
- * LandingDomainResponseDto.
+ * Поле LandingDomainResponseDto.
  * @export
  * @interface LandingDomainResponseDto
  */
 export interface LandingDomainResponseDto {
     /**
-     * ID
+     * ID домена
      * @type {string}
      * @memberof LandingDomainResponseDto
      */
     id: string;
     /**
-     *
+     * Нормализованное имя домена
      * @type {string}
      * @memberof LandingDomainResponseDto
      */
     hostname: string;
     /**
-     * DNS
+     * Подтверждены владение доменом и маршрутизация DNS
      * @type {boolean}
      * @memberof LandingDomainResponseDto
      */
     verified: boolean;
     /**
-     * TXT-
+     * Найдена TXT-запись подтверждения
      * @type {boolean}
      * @memberof LandingDomainResponseDto
      */
     ownershipValid: boolean;
     /**
-     * DNS
+     * DNS направлен на сервер лендингов
      * @type {boolean}
      * @memberof LandingDomainResponseDto
      */
     routingValid: boolean;
     /**
-     * HTTPS
+     * HTTPS и ответ сервера лендингов успешно проверены
      * @type {boolean}
      * @memberof LandingDomainResponseDto
      */
     httpsReady: boolean;
     /**
-     * : dns_unavailable https_unavailable
+     * Ошибка последней проверки: dns_unavailable или https_unavailable
      * @type {string}
      * @memberof LandingDomainResponseDto
      */
     checkError: string | null;
     /**
-     * DNS
+     * Последняя проверка DNS
      * @type {Date}
      * @memberof LandingDomainResponseDto
      */
     checkedAt: Date | null;
     /**
-     * TXT-
+     * Имя TXT-записи для подтверждения владения
      * @type {string}
      * @memberof LandingDomainResponseDto
      */
     txtName: string;
     /**
-     * TXT-
+     * Значение TXT-записи для подтверждения владения
      * @type {string}
      * @memberof LandingDomainResponseDto
      */
     txtValue: string;
     /**
-     *
+     * Адреса лендингов на домене
      * @type {Array<LandingAddressResponseDto>}
      * @memberof LandingDomainResponseDto
      */

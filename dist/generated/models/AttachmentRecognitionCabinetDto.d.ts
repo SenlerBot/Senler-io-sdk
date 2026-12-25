@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,37 +10,37 @@
  * Do not edit the class manually.
  */
 /**
- * AttachmentRecognitionCabinetDto.
+ * Поле AttachmentRecognitionCabinetDto.
  * @export
  * @interface AttachmentRecognitionCabinetDto
  */
 export interface AttachmentRecognitionCabinetDto {
     /**
-     * /
+     * Расшифровка голоса / описание изображения
      * @type {string}
      * @memberof AttachmentRecognitionCabinetDto
      */
     text?: string;
     /**
-     * ( )
+     * Обнаруженные объекты (для изображений)
      * @type {Array<string>}
      * @memberof AttachmentRecognitionCabinetDto
      */
     detectedObjects?: Array<string>;
     /**
-     * ( )
+     * Язык (для голоса)
      * @type {string}
      * @memberof AttachmentRecognitionCabinetDto
      */
     language?: string;
     /**
-     * AI
+     * Модель AI
      * @type {string}
      * @memberof AttachmentRecognitionCabinetDto
      */
     model?: string;
     /**
-     * (ISO date string)
+     * Когда распознано (ISO date string)
      * @type {Date}
      * @memberof AttachmentRecognitionCabinetDto
      */

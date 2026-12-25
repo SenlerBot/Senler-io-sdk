@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,25 +22,25 @@ import {
 } from './LandingUnavailableOpeningLinkDtoSetup';
 
 /**
- * LandingUnavailableOpeningLinkDto.
+ * Поле LandingUnavailableOpeningLinkDto.
  * @export
  * @interface LandingUnavailableOpeningLinkDto
  */
 export interface LandingUnavailableOpeningLinkDto {
     /**
-     * : channel_web, vk_app, telegram_bot_bridge, telegram_mini_app, max_mini_app.
+     * Допустимые значения: channel_web, vk_app, telegram_bot_bridge, telegram_mini_app, max_mini_app.
      * @type {string}
      * @memberof LandingUnavailableOpeningLinkDto
      */
     kind: LandingUnavailableOpeningLinkDtoKindEnum;
     /**
-     * : unavailable.
+     * Допустимые значения: unavailable.
      * @type {string}
      * @memberof LandingUnavailableOpeningLinkDto
      */
     status: LandingUnavailableOpeningLinkDtoStatusEnum;
     /**
-     * : channel_paused, channel_token_not_found, vk_app_config_missing, vk_group_identity_missing, vk_app_confirmation_required, telegram_bot_username_missing, telegram_app_config_missing, max_bot_username_missing, max_app_config_missing.
+     * Допустимые значения: channel_paused, channel_token_not_found, vk_app_config_missing, vk_group_identity_missing, vk_app_confirmation_required, telegram_bot_username_missing, telegram_app_config_missing, max_bot_username_missing, max_app_config_missing.
      * @type {string}
      * @memberof LandingUnavailableOpeningLinkDto
      */

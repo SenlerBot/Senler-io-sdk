@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -15,181 +15,181 @@ import type { DealNoteDto } from './DealNoteDto';
 import type { DealTaskSummaryDto } from './DealTaskSummaryDto';
 import type { DealPaymentDto } from './DealPaymentDto';
 /**
- * DealDto.
+ * Поле DealDto.
  * @export
  * @interface DealDto
  */
 export interface DealDto {
     /**
-     *
+     * Идентификатор записи
      * @type {string}
      * @memberof DealDto
      */
     id: string;
     /**
-     *
+     * Проект
      * @type {string}
      * @memberof DealDto
      */
     projectId: string;
     /**
-     *
+     * Контакт проекта
      * @type {string}
      * @memberof DealDto
      */
     contactId: string;
     /**
-     *
+     * Воронка сделок
      * @type {string}
      * @memberof DealDto
      */
     funnelId: string;
     /**
-     *
+     * Номер в проекте
      * @type {number}
      * @memberof DealDto
      */
     number: number;
     /**
-     *
+     * Текущая версия записи для проверки конкурентных изменений
      * @type {number}
      * @memberof DealDto
      */
     revision: number;
     /**
-     *
+     * Название
      * @type {string}
      * @memberof DealDto
      */
     title: string;
     /**
-     *
+     * Описание сделки
      * @type {string}
      * @memberof DealDto
      */
     description: string;
     /**
-     *
+     * Этап воронки
      * @type {string}
      * @memberof DealDto
      */
     stageId: string;
     /**
-     *
+     * Результат этапа
      * @type {string}
      * @memberof DealDto
      */
     result: DealDtoResultEnum;
     /**
-     * .
+     * Сумма в минимальных единицах валюты. Для исправления оплаты укажите новый итог
      * @type {number}
      * @memberof DealDto
      */
     amount?: number;
     /**
-     *
+     * Итог поступлений с учётом возвратов в минимальных единицах
      * @type {number}
      * @memberof DealDto
      */
     paid?: number;
     /**
-     *
+     * Состояние оплаты
      * @type {string}
      * @memberof DealDto
      */
     paymentStatus?: DealDtoPaymentStatusEnum;
     /**
-     * ISO 4217
+     * Код валюты ISO 4217
      * @type {string}
      * @memberof DealDto
      */
     currency: string;
     /**
-     *
+     * Ответственный участник проекта
      * @type {string}
      * @memberof DealDto
      */
     assigneeId?: string;
     /**
-     *
+     * Срок выполнения
      * @type {Date}
      * @memberof DealDto
      */
     dueAt?: Date;
     /**
-     *
+     * Способ доставки
      * @type {string}
      * @memberof DealDto
      */
     delivery?: string;
     /**
-     * -
+     * Трек-номер или ссылка
      * @type {string}
      * @memberof DealDto
      */
     tracking?: string;
     /**
-     *
+     * Причина отказа
      * @type {string}
      * @memberof DealDto
      */
     lossReason?: string;
     /**
-     *
+     * Значения полей
      * @type {Array<DealValueDto>}
      * @memberof DealDto
      */
     values: Array<DealValueDto>;
     /**
-     *
+     * Заметки менеджеров
      * @type {Array<DealNoteDto>}
      * @memberof DealDto
      */
     notes?: Array<DealNoteDto>;
     /**
-     *
+     * Ближайшая открытая задача
      * @type {DealTaskSummaryDto}
      * @memberof DealDto
      */
     nextTask?: DealTaskSummaryDto;
     /**
-     *
+     * Время создания
      * @type {Date}
      * @memberof DealDto
      */
     createdAt: Date;
     /**
-     *
+     * Время последнего изменения
      * @type {Date}
      * @memberof DealDto
      */
     updatedAt: Date;
     /**
-     *
+     * Время перехода на этап
      * @type {Date}
      * @memberof DealDto
      */
     stageEnteredAt: Date;
     /**
-     *
+     * Время закрытия
      * @type {Date}
      * @memberof DealDto
      */
     closedAt?: Date;
     /**
-     *
+     * Имя контакта
      * @type {string}
      * @memberof DealDto
      */
     contactName?: string;
     /**
-     *
+     * Задачи менеджеров
      * @type {Array<DealTaskDto>}
      * @memberof DealDto
      */
     tasks?: Array<DealTaskDto>;
     /**
-     *
+     * История оплат
      * @type {Array<DealPaymentDto>}
      * @memberof DealDto
      */

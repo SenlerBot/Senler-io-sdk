@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * SaveLandingAddressDto.
+ * Поле SaveLandingAddressDto.
  * @export
  * @interface SaveLandingAddressDto
  */
 export interface SaveLandingAddressDto {
     /**
-     * ID
+     * ID лендинга в этом проекте
      * @type {string}
      * @memberof SaveLandingAddressDto
      */
     landingId: string;
     /**
-     * ; /
+     * Короткий путь; / открывает лендинг в корне домена
      * @type {string}
      * @memberof SaveLandingAddressDto
      */
     path: string;
     /**
-     * ID ; null . .
+     * ID изменяемого адреса; null при первом назначении. Защищает от изменения устаревшей формы.
      * @type {string}
      * @memberof SaveLandingAddressDto
      */

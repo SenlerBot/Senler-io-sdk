@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,31 +12,31 @@
 import type { AppWebhookAnalyticsItemDto } from './AppWebhookAnalyticsItemDto';
 import type { AppWebhookAnalyticsMetricsDto } from './AppWebhookAnalyticsMetricsDto';
 /**
- * AppWebhooksAnalyticsResponseDto.
+ * Поле AppWebhooksAnalyticsResponseDto.
  * @export
  * @interface AppWebhooksAnalyticsResponseDto
  */
 export interface AppWebhooksAnalyticsResponseDto {
     /**
-     * UTC
+     * Начало периода в UTC
      * @type {Date}
      * @memberof AppWebhooksAnalyticsResponseDto
      */
     from: Date;
     /**
-     * UTC
+     * Конец периода в UTC
      * @type {Date}
      * @memberof AppWebhooksAnalyticsResponseDto
      */
     to: Date;
     /**
-     *
+     * Метрики по вебхукам
      * @type {Array<AppWebhookAnalyticsItemDto>}
      * @memberof AppWebhooksAnalyticsResponseDto
      */
     items: Array<AppWebhookAnalyticsItemDto>;
     /**
-     *
+     * Итоги по всем вебхукам
      * @type {AppWebhookAnalyticsMetricsDto}
      * @memberof AppWebhooksAnalyticsResponseDto
      */

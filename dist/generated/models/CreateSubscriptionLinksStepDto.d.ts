@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,43 +12,43 @@
 import type { AppVersionSubscriptionLinkDto } from './AppVersionSubscriptionLinkDto';
 import type { LocalizedTextDto } from './LocalizedTextDto';
 /**
- * CreateSubscriptionLinksStepDto.
+ * Поле CreateSubscriptionLinksStepDto.
  * @export
  * @interface CreateSubscriptionLinksStepDto
  */
 export interface CreateSubscriptionLinksStepDto {
     /**
-     * ,
+     * Сценарий, в котором показывается шаг
      * @type {string}
      * @memberof CreateSubscriptionLinksStepDto
      */
     phase: CreateSubscriptionLinksStepDtoPhaseEnum;
     /**
-     *
+     * Заголовок шага настройки
      * @type {LocalizedTextDto}
      * @memberof CreateSubscriptionLinksStepDto
      */
     title: LocalizedTextDto;
     /**
-     *
+     * Описание шага настройки
      * @type {LocalizedTextDto}
      * @memberof CreateSubscriptionLinksStepDto
      */
     description?: LocalizedTextDto;
     /**
-     * . custom_instruction .
+     * Обязательно ли выполнить шаг настройки. Для custom_instruction значение не используется.
      * @type {boolean}
      * @memberof CreateSubscriptionLinksStepDto
      */
     isRequired?: boolean;
     /**
-     *
+     * Порядок отображения шага
      * @type {number}
      * @memberof CreateSubscriptionLinksStepDto
      */
     order?: number;
     /**
-     * subscription links.
+     * Список значений поля subscription links.
      * @type {Array<AppVersionSubscriptionLinkDto>}
      * @memberof CreateSubscriptionLinksStepDto
      */

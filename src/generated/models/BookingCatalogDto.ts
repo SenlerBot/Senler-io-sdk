@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -78,61 +78,61 @@ import {
 } from './BookingResourceDto';
 
 /**
- * BookingCatalogDto.
+ * Поле BookingCatalogDto.
  * @export
  * @interface BookingCatalogDto
  */
 export interface BookingCatalogDto {
     /**
-     *
+     * Категории услуг проекта
      * @type {Array<BookingCategoryDto>}
      * @memberof BookingCatalogDto
      */
     categories: Array<BookingCategoryDto>;
     /**
-     *
+     * Специализации проекта
      * @type {Array<BookingPositionDto>}
      * @memberof BookingCatalogDto
      */
     positions: Array<BookingPositionDto>;
     /**
-     *
+     * Настройки проекта
      * @type {BookingSettingsDto}
      * @memberof BookingCatalogDto
      */
     settings: BookingSettingsDto;
     /**
-     *
+     * Общий справочник валют
      * @type {Array<BookingCurrencyDto>}
      * @memberof BookingCatalogDto
      */
     currencies: Array<BookingCurrencyDto>;
     /**
-     *
+     * Услуги
      * @type {Array<BookingServiceDto>}
      * @memberof BookingCatalogDto
      */
     services: Array<BookingServiceDto>;
     /**
-     *
+     * Специалисты и их услуги
      * @type {Array<BookingSpecialistDto>}
      * @memberof BookingCatalogDto
      */
     specialists: Array<BookingSpecialistDto>;
     /**
-     *
+     * Ресурсы
      * @type {Array<BookingResourceDto>}
      * @memberof BookingCatalogDto
      */
     resources: Array<BookingResourceDto>;
     /**
-     *
+     * Недельное расписание
      * @type {Array<BookingScheduleDto>}
      * @memberof BookingCatalogDto
      */
     schedule: Array<BookingScheduleDto>;
     /**
-     *
+     * Серии занятий
      * @type {Array<BookingSeriesDto>}
      * @memberof BookingCatalogDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,25 +14,25 @@
 
 import { mapValues } from '../runtime';
 /**
- * UnmergeKnowledgeTableCellsDto.
+ * Поле UnmergeKnowledgeTableCellsDto.
  * @export
  * @interface UnmergeKnowledgeTableCellsDto
  */
 export interface UnmergeKnowledgeTableCellsDto {
     /**
-     * . , .
+     * Идентификатор листа. Если не передан, используется первый лист.
      * @type {string}
      * @memberof UnmergeKnowledgeTableCellsDto
      */
     sheetId?: string;
     /**
-     * .
+     * Проверить запрос и вернуть предварительный результат без изменения таблицы.
      * @type {boolean}
      * @memberof UnmergeKnowledgeTableCellsDto
      */
     dryRun?: boolean;
     /**
-     * A1, A1:D20.
+     * Диапазон ячеек в формате A1, например A1:D20.
      * @type {string}
      * @memberof UnmergeKnowledgeTableCellsDto
      */

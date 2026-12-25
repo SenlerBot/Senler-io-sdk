@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,13 +10,13 @@
  * Do not edit the class manually.
  */
 /**
- * PauseAutomationRunDto.
+ * Поле PauseAutomationRunDto.
  * @export
  * @interface PauseAutomationRunDto
  */
 export interface PauseAutomationRunDto {
     /**
-     * true , false .
+     * true — поставить процесс на паузу, false — возобновить.
      * @type {boolean}
      * @memberof PauseAutomationRunDto
      */

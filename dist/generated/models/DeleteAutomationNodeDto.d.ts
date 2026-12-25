@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * DeleteAutomationNodeDto.
+ * Поле DeleteAutomationNodeDto.
  * @export
  * @interface DeleteAutomationNodeDto
  */
 export interface DeleteAutomationNodeDto {
     /**
-     * instance_id .
+     * instance_id удаляемого шага из прочитанного черновика.
      * @type {string}
      * @memberof DeleteAutomationNodeDto
      */
     expectedInstanceId: string;
     /**
-     * .
+     * Ожидаемая ревизия содержимого.
      * @type {number}
      * @memberof DeleteAutomationNodeDto
      */
     expectedContentRevision: number;
     /**
-     * UUID .
+     * Идемпотентный UUID операции.
      * @type {string}
      * @memberof DeleteAutomationNodeDto
      */

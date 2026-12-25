@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,67 +11,67 @@
  */
 import type { LandingAppAttributionDto } from './LandingAppAttributionDto';
 /**
- * LandingAcquisitionIdentityDto.
+ * Поле LandingAcquisitionIdentityDto.
  * @export
  * @interface LandingAcquisitionIdentityDto
  */
 export interface LandingAcquisitionIdentityDto {
     /**
-     * , .
+     * Контекст приложений из ссылки, передаваемый адресату после успешной подписки на сегмент.
      * @type {Array<LandingAppAttributionDto>}
      * @memberof LandingAcquisitionIdentityDto
      */
     appContexts?: Array<LandingAppAttributionDto>;
     /**
-     *
+     * Источник подписки
      * @type {string}
      * @memberof LandingAcquisitionIdentityDto
      */
     source: LandingAcquisitionIdentityDtoSourceEnum;
     /**
-     * ID .
+     * Публичный ID канала в контексте приложения.
      * @type {string}
      * @memberof LandingAcquisitionIdentityDto
      */
     channelPublicId: string;
     /**
-     * Telegram, MAX VK.
+     * Подписанные параметры запуска Telegram, MAX или VK.
      * @type {string}
      * @memberof LandingAcquisitionIdentityDto
      */
     platformPayload: string;
     /**
-     * ID , .
+     * Короткий ID метки, полученный из помеченной ссылки.
      * @type {string}
      * @memberof LandingAcquisitionIdentityDto
      */
     trafficMarkPublicId?: string;
     /**
-     * (utm_source).
+     * Динамический источник трафика (utm_source).
      * @type {string}
      * @memberof LandingAcquisitionIdentityDto
      */
     utmSource?: string;
     /**
-     * (utm_medium).
+     * Динамический тип трафика (utm_medium).
      * @type {string}
      * @memberof LandingAcquisitionIdentityDto
      */
     utmMedium?: string;
     /**
-     * (utm_campaign).
+     * Динамическая кампания (utm_campaign).
      * @type {string}
      * @memberof LandingAcquisitionIdentityDto
      */
     utmCampaign?: string;
     /**
-     * (utm_content).
+     * Динамический вариант материала (utm_content).
      * @type {string}
      * @memberof LandingAcquisitionIdentityDto
      */
     utmContent?: string;
     /**
-     * (utm_term).
+     * Динамический ключ или аудитория (utm_term).
      * @type {string}
      * @memberof LandingAcquisitionIdentityDto
      */

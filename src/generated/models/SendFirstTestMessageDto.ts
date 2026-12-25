@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -36,67 +36,67 @@ import {
 } from './MessageButtonDto';
 
 /**
- * SendFirstTestMessageDto.
+ * Поле SendFirstTestMessageDto.
  * @export
  * @interface SendFirstTestMessageDto
  */
 export interface SendFirstTestMessageDto {
     /**
-     * content, . plain_text ; markdown , , , , <u></u> <spoiler> </spoiler>. .
+     * Формат исходного content, независимо от канала. plain_text сохраняет символы буквально; markdown поддерживает списки, таблицы, ссылки, код, <u>подчёркивание</u> и <spoiler>скрытый текст</spoiler>. При редактировании без этого поля сохраняется текущий формат сообщения.
      * @type {string}
      * @memberof SendFirstTestMessageDto
      */
     contentFormat?: SendFirstTestMessageDtoContentFormatEnum;
     /**
-     * WhatsApp. ; .
+     * Одобренный шаблон WhatsApp. Текст формирует сервер; вложение используется как заголовок шаблона.
      * @type {WhatsAppTemplateInputDto}
      * @memberof SendFirstTestMessageDto
      */
     whatsappTemplate?: WhatsAppTemplateInputDto;
     /**
-     *
+     * Содержимое сообщения
      * @type {string}
      * @memberof SendFirstTestMessageDto
      */
     content: string;
     /**
-     * . .
+     * Отключить карточки предпросмотра ссылок в поддерживаемых каналах. Ссылки остаются кликабельными.
      * @type {boolean}
      * @memberof SendFirstTestMessageDto
      */
     disableLinkPreview?: boolean;
     /**
-     *
+     * Тип клиента
      * @type {string}
      * @memberof SendFirstTestMessageDto
      */
     clientType?: SendFirstTestMessageDtoClientTypeEnum;
     /**
-     * . fileId confirm; .
+     * Подтверждённые вложения. Передавайте только fileId из ответа confirm; сервер проверит владельца и цель загрузки.
      * @type {Array<MessageAttachmentReferenceDto>}
      * @memberof SendFirstTestMessageDto
      */
     attachments?: Array<MessageAttachmentReferenceDto>;
     /**
-     * .
+     * Кнопки сообщения.
      * @type {Array<MessageButtonDto>}
      * @memberof SendFirstTestMessageDto
      */
     buttons?: Array<MessageButtonDto>;
     /**
-     * ID ,
+     * Стабильный ID локального черновика, которому принадлежат загруженные до первой отправки вложения
      * @type {string}
      * @memberof SendFirstTestMessageDto
      */
     draftId: string;
     /**
-     *
+     * Ключ идемпотентности конкретной первой отправки общего тестового черновика
      * @type {string}
      * @memberof SendFirstTestMessageDto
      */
     idempotencyKey: string;
     /**
-     * , . .
+     * Диалог, из которого начат общий новый тестовый черновик. Не передаётся для первого тестового диалога агента.
      * @type {string}
      * @memberof SendFirstTestMessageDto
      */

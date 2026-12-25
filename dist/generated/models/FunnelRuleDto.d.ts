@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,67 +12,67 @@
 import type { FunnelTriggerFilterDto } from './FunnelTriggerFilterDto';
 import type { FunnelConditionDto } from './FunnelConditionDto';
 /**
- * FunnelRuleDto.
+ * Поле FunnelRuleDto.
  * @export
  * @interface FunnelRuleDto
  */
 export interface FunnelRuleDto {
     /**
-     * UUID
+     * Постоянный UUID правила
      * @type {string}
      * @memberof FunnelRuleDto
      */
     id: string;
     /**
-     *
+     * Название правила
      * @type {string}
      * @memberof FunnelRuleDto
      */
     name: string;
     /**
-     *
+     * Правило включено
      * @type {boolean}
      * @memberof FunnelRuleDto
      */
     enabled: boolean;
     /**
-     *
+     * Событие в неизменяемом снимке прежнего правила
      * @type {string}
      * @memberof FunnelRuleDto
      */
     trigger?: FunnelRuleDtoTriggerEnum;
     /**
-     *
+     * Любое из перечисленных событий запускает проверку параметров
      * @type {Set<string>}
      * @memberof FunnelRuleDto
      */
     triggers?: Set<FunnelRuleDtoTriggersEnum>;
     /**
-     * .
+     * Выбор ресурса и нового статуса для событий. События без фильтра реагируют на любое изменение
      * @type {Array<FunnelTriggerFilterDto>}
      * @memberof FunnelRuleDto
      */
     triggerFilters?: Array<FunnelTriggerFilterDto>;
     /**
-     * , .
+     * Предыдущие этапы, вычисленные по порядку столбцов. Вход извне воронки также разрешён
      * @type {Array<string>}
      * @memberof FunnelRuleDto
      */
     readonly fromStageIds: Array<string>;
     /**
-     * ; null
+     * Целевой этап; null сохраняется только в истории прежних правил выхода
      * @type {string}
      * @memberof FunnelRuleDto
      */
     toStageId: string | null;
     /**
-     *
+     * Все условия или любое
      * @type {string}
      * @memberof FunnelRuleDto
      */
     match: FunnelRuleDtoMatchEnum;
     /**
-     *
+     * Условия перехода
      * @type {Array<FunnelConditionDto>}
      * @memberof FunnelRuleDto
      */

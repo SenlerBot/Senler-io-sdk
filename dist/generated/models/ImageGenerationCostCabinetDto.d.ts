@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,73 +10,73 @@
  * Do not edit the class manually.
  */
 /**
- * ImageGenerationCostCabinetDto.
+ * Поле ImageGenerationCostCabinetDto.
  * @export
  * @interface ImageGenerationCostCabinetDto
  */
 export interface ImageGenerationCostCabinetDto {
     /**
-     *
+     * Модель
      * @type {string}
      * @memberof ImageGenerationCostCabinetDto
      */
     model?: string;
     /**
-     * image-,
+     * Тип image-тарификации, по которому посчитана генерация
      * @type {string}
      * @memberof ImageGenerationCostCabinetDto
      */
     pricingType?: ImageGenerationCostCabinetDtoPricingTypeEnum;
     /**
-     *
+     * Операция
      * @type {string}
      * @memberof ImageGenerationCostCabinetDto
      */
     operation?: ImageGenerationCostCabinetDtoOperationEnum;
     /**
-     *
+     * Качество
      * @type {string}
      * @memberof ImageGenerationCostCabinetDto
      */
     quality?: ImageGenerationCostCabinetDtoQualityEnum;
     /**
-     *
+     * Размер
      * @type {string}
      * @memberof ImageGenerationCostCabinetDto
      */
     size?: string;
     /**
-     *
+     * Разрешение
      * @type {string}
      * @memberof ImageGenerationCostCabinetDto
      */
     resolution?: string;
     /**
-     *
+     * Количество изображений
      * @type {number}
      * @memberof ImageGenerationCostCabinetDto
      */
     imageCount?: number;
     /**
-     * Text input
+     * Text input токены
      * @type {number}
      * @memberof ImageGenerationCostCabinetDto
      */
     textInputTokens?: number;
     /**
-     * Image input
+     * Image input токены
      * @type {number}
      * @memberof ImageGenerationCostCabinetDto
      */
     imageInputTokens?: number;
     /**
-     * Image output
+     * Image output токены
      * @type {number}
      * @memberof ImageGenerationCostCabinetDto
      */
     imageOutputTokens?: number;
     /**
-     * Cached input
+     * Cached input токены
      * @type {number}
      * @memberof ImageGenerationCostCabinetDto
      */

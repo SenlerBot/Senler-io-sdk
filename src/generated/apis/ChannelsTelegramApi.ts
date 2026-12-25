@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -84,8 +85,8 @@ export interface TokensTelegramWebhookRequest {
 export class ChannelsTelegramApi extends runtime.BaseAPI {
 
     /**
-     * Telegram bot token @BotFather. Telegram Bot API, , . , @BotFather bot token.
-     * Telegram
+     * Создает Telegram канал по реальному bot token из @BotFather. Метод проверяет токен через Telegram Bot API, создаёт канал, сохраняет токен и настраивает входящие уведомления. Если токена еще нет, сначала создайте или выберите бота в @BotFather и передайте выданный bot token.
+     * Создать Telegram канал
      */
     async telegramRaw(requestParameters: TelegramRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateTelegramChannelResponseDto>> {
         if (requestParameters['createTelegramChannelDto'] == null) {
@@ -105,24 +106,7 @@ export class ChannelsTelegramApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_channels"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_channels"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_channels"]],["oauth2-user",["can_manage_channels"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/channels/telegram`,
             method: 'POST',
@@ -135,8 +119,8 @@ export class ChannelsTelegramApi extends runtime.BaseAPI {
     }
 
     /**
-     * Telegram bot token @BotFather. Telegram Bot API, , . , @BotFather bot token.
-     * Telegram
+     * Создает Telegram канал по реальному bot token из @BotFather. Метод проверяет токен через Telegram Bot API, создаёт канал, сохраняет токен и настраивает входящие уведомления. Если токена еще нет, сначала создайте или выберите бота в @BotFather и передайте выданный bot token.
+     * Создать Telegram канал
      */
     async telegram(requestParameters: TelegramRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateTelegramChannelResponseDto> {
         const response = await this.telegramRaw(requestParameters, initOverrides);
@@ -144,8 +128,8 @@ export class ChannelsTelegramApi extends runtime.BaseAPI {
     }
 
     /**
-     * token Telegram Telegram . Token bot_id, channel.external_id. .
-     * Telegram
+     * Привязывает или ротирует token Telegram бота для уже подключенного Telegram канала. Token должен принадлежать тому же bot_id, который уже зафиксирован в channel.external_id. Для каналов без источника автоматически устанавливает вебхук.
+     * Привязать Telegram токен к каналу
      */
     async tokensTelegramBindRaw(requestParameters: TokensTelegramBindRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ChannelTokenResponseDto>> {
         if (requestParameters['channelId'] == null) {
@@ -172,24 +156,7 @@ export class ChannelsTelegramApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_channels"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_channels"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_channels"]],["oauth2-user",["can_manage_channels"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/channels/{channelId}/tokens/telegram/bind`.replace(`{${"channelId"}}`, encodeURIComponent(String(requestParameters['channelId']))),
             method: 'POST',
@@ -202,8 +169,8 @@ export class ChannelsTelegramApi extends runtime.BaseAPI {
     }
 
     /**
-     * token Telegram Telegram . Token bot_id, channel.external_id. .
-     * Telegram
+     * Привязывает или ротирует token Telegram бота для уже подключенного Telegram канала. Token должен принадлежать тому же bot_id, который уже зафиксирован в channel.external_id. Для каналов без источника автоматически устанавливает вебхук.
+     * Привязать Telegram токен к каналу
      */
     async tokensTelegramBind(requestParameters: TokensTelegramBindRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ChannelTokenResponseDto> {
         const response = await this.tokensTelegramBindRaw(requestParameters, initOverrides);
@@ -211,8 +178,8 @@ export class ChannelsTelegramApi extends runtime.BaseAPI {
     }
 
     /**
-     * Telegram Bot API .
-     * Telegram
+     * Проверяет текущий статус входящих уведомлений через Telegram Bot API и обновляет канал.
+     * Проверить статус входящих уведомлений Telegram
      */
     async tokensTelegramCheckWebhookStatusRaw(requestParameters: TokensTelegramCheckWebhookStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CheckWebhookStatusResultDto>> {
         if (requestParameters['channelId'] == null) {
@@ -230,24 +197,7 @@ export class ChannelsTelegramApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_channels"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_channels"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_channels"]],["oauth2-user",["can_manage_channels"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/channels/{channelId}/tokens/telegram/check-webhook-status`.replace(`{${"channelId"}}`, encodeURIComponent(String(requestParameters['channelId']))),
             method: 'POST',
@@ -259,8 +209,8 @@ export class ChannelsTelegramApi extends runtime.BaseAPI {
     }
 
     /**
-     * Telegram Bot API .
-     * Telegram
+     * Проверяет текущий статус входящих уведомлений через Telegram Bot API и обновляет канал.
+     * Проверить статус входящих уведомлений Telegram
      */
     async tokensTelegramCheckWebhookStatus(requestParameters: TokensTelegramCheckWebhookStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CheckWebhookStatusResultDto> {
         const response = await this.tokensTelegramCheckWebhookStatusRaw(requestParameters, initOverrides);
@@ -268,8 +218,8 @@ export class ChannelsTelegramApi extends runtime.BaseAPI {
     }
 
     /**
-     * Telegram S3
-     * Telegram
+     * Скачивает аватарку бота из Telegram и загружает её в S3
+     * Обновить аватарку Telegram бота
      */
     async tokensTelegramRefreshAvatarRaw(requestParameters: TokensTelegramRefreshAvatarRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ChannelTokenResponseDto>> {
         if (requestParameters['channelId'] == null) {
@@ -287,24 +237,7 @@ export class ChannelsTelegramApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_channels"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_channels"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_channels"]],["oauth2-user",["can_manage_channels"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/channels/{channelId}/tokens/telegram/refresh-avatar`.replace(`{${"channelId"}}`, encodeURIComponent(String(requestParameters['channelId']))),
             method: 'POST',
@@ -316,8 +249,8 @@ export class ChannelsTelegramApi extends runtime.BaseAPI {
     }
 
     /**
-     * Telegram S3
-     * Telegram
+     * Скачивает аватарку бота из Telegram и загружает её в S3
+     * Обновить аватарку Telegram бота
      */
     async tokensTelegramRefreshAvatar(requestParameters: TokensTelegramRefreshAvatarRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ChannelTokenResponseDto> {
         const response = await this.tokensTelegramRefreshAvatarRaw(requestParameters, initOverrides);
@@ -325,8 +258,8 @@ export class ChannelsTelegramApi extends runtime.BaseAPI {
     }
 
     /**
-     * Telegram Bot API
-     * Telegram
+     * Проверяет токен Telegram бота через Bot API
+     * Проверить валидность Telegram токена
      */
     async tokensTelegramValidateRaw(requestParameters: TokensTelegramValidateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ValidateTelegramTokenResultDto>> {
         if (requestParameters['channelId'] == null) {
@@ -344,24 +277,7 @@ export class ChannelsTelegramApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_channels"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_channels"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_channels"]],["oauth2-user",["can_manage_channels"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/channels/{channelId}/tokens/telegram/validate`.replace(`{${"channelId"}}`, encodeURIComponent(String(requestParameters['channelId']))),
             method: 'POST',
@@ -373,8 +289,8 @@ export class ChannelsTelegramApi extends runtime.BaseAPI {
     }
 
     /**
-     * Telegram Bot API
-     * Telegram
+     * Проверяет токен Telegram бота через Bot API
+     * Проверить валидность Telegram токена
      */
     async tokensTelegramValidate(requestParameters: TokensTelegramValidateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ValidateTelegramTokenResultDto> {
         const response = await this.tokensTelegramValidateRaw(requestParameters, initOverrides);
@@ -382,8 +298,8 @@ export class ChannelsTelegramApi extends runtime.BaseAPI {
     }
 
     /**
-     * Telegram ( )
-     * Telegram
+     * Установить или удалить вебхук Telegram (только для каналов без источника)
+     * Управление Telegram вебхуком
      */
     async tokensTelegramWebhookRaw(requestParameters: TokensTelegramWebhookRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SetupWebhookResultDto>> {
         if (requestParameters['channelId'] == null) {
@@ -410,24 +326,7 @@ export class ChannelsTelegramApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_channels"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_channels"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_channels"]],["oauth2-user",["can_manage_channels"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/channels/{channelId}/tokens/telegram/webhook`.replace(`{${"channelId"}}`, encodeURIComponent(String(requestParameters['channelId']))),
             method: 'POST',
@@ -440,8 +339,8 @@ export class ChannelsTelegramApi extends runtime.BaseAPI {
     }
 
     /**
-     * Telegram ( )
-     * Telegram
+     * Установить или удалить вебхук Telegram (только для каналов без источника)
+     * Управление Telegram вебхуком
      */
     async tokensTelegramWebhook(requestParameters: TokensTelegramWebhookRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SetupWebhookResultDto> {
         const response = await this.tokensTelegramWebhookRaw(requestParameters, initOverrides);

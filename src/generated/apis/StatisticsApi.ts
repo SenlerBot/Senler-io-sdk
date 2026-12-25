@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -130,8 +131,8 @@ export interface StatisticsGetLiveVoiceRequest {
 export class StatisticsApi extends runtime.BaseAPI {
 
     /**
-     * , , heatmap .
-     *
+     * Возвращает сообщения, диалоги, графики и heatmap активности.
+     * Статистика коммуникаций
      */
     async getCommunicationsRaw(requestParameters: GetCommunicationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CabinetStatisticsCommunicationsResponseDto>> {
         if (requestParameters['period'] == null) {
@@ -176,24 +177,7 @@ export class StatisticsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/analytics/communications`,
             method: 'GET',
@@ -205,8 +189,8 @@ export class StatisticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , heatmap .
-     *
+     * Возвращает сообщения, диалоги, графики и heatmap активности.
+     * Статистика коммуникаций
      */
     async getCommunications(requestParameters: GetCommunicationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CabinetStatisticsCommunicationsResponseDto> {
         const response = await this.getCommunicationsRaw(requestParameters, initOverrides);
@@ -214,8 +198,8 @@ export class StatisticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * cursor-.
-     *
+     * Возвращает события подписки и отписки контактов за выбранный период с cursor-пагинацией.
+     * Журнал подписок и отписок контактов
      */
     async getContactsSubscriptionEventsRaw(requestParameters: GetContactsSubscriptionEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CabinetStatisticsContactSubscriptionEventsResponseDto>> {
         if (requestParameters['period'] == null) {
@@ -268,24 +252,7 @@ export class StatisticsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/analytics/contacts/subscription-events`,
             method: 'GET',
@@ -297,8 +264,8 @@ export class StatisticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * cursor-.
-     *
+     * Возвращает события подписки и отписки контактов за выбранный период с cursor-пагинацией.
+     * Журнал подписок и отписок контактов
      */
     async getContactsSubscriptionEvents(requestParameters: GetContactsSubscriptionEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CabinetStatisticsContactSubscriptionEventsResponseDto> {
         const response = await this.getContactsSubscriptionEventsRaw(requestParameters, initOverrides);
@@ -306,8 +273,8 @@ export class StatisticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , . AI- , ; . project_currency_cost event-time credit_rate, . GET /api/billing/projects/:projectId/credit-usage-summary.
-     *
+     * Возвращает карточки, прогноз баланса, график и разрезы затрат. Расход AI-ответов разбит на взаимоисключающие компоненты, включая встроенные инструменты модели; вызовы инструментов доступны отдельным перекрывающимся срезом. project_currency_cost — технический эквивалент по внутреннему event-time credit_rate, а не стоимость по оплаченному тарифу. Для ответа пользователю о стоимости используйте GET /api/billing/projects/:projectId/credit-usage-summary.
+     * Статистика затрат
      */
     async getCostsRaw(requestParameters: GetCostsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CabinetStatisticsCostsResponseDto>> {
         if (requestParameters['period'] == null) {
@@ -356,24 +323,7 @@ export class StatisticsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/analytics/costs`,
             method: 'GET',
@@ -385,8 +335,8 @@ export class StatisticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , . AI- , ; . project_currency_cost event-time credit_rate, . GET /api/billing/projects/:projectId/credit-usage-summary.
-     *
+     * Возвращает карточки, прогноз баланса, график и разрезы затрат. Расход AI-ответов разбит на взаимоисключающие компоненты, включая встроенные инструменты модели; вызовы инструментов доступны отдельным перекрывающимся срезом. project_currency_cost — технический эквивалент по внутреннему event-time credit_rate, а не стоимость по оплаченному тарифу. Для ответа пользователю о стоимости используйте GET /api/billing/projects/:projectId/credit-usage-summary.
+     * Статистика затрат
      */
     async getCosts(requestParameters: GetCostsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CabinetStatisticsCostsResponseDto> {
         const response = await this.getCostsRaw(requestParameters, initOverrides);
@@ -394,8 +344,8 @@ export class StatisticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , AI-. , . .
-     * AI-
+     * Возвращает пагинированную атрибуцию расходов только тех вызовов инструментов, которые связаны с завершёнными и сохранёнными AI-ответами. Это перекрывающийся срез атомарных категорий, а не дополнительная категория расходов. Несвязанные вызовы инструментов проекта сюда не входят.
+     * Расходы AI-ответов по инструментам
      */
     async getCostsAiResponseToolsRaw(requestParameters: GetCostsAiResponseToolsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CabinetStatisticsAiResponseToolsResponseDto>> {
         if (requestParameters['period'] == null) {
@@ -444,24 +394,7 @@ export class StatisticsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/analytics/costs/ai-response-tools`,
             method: 'GET',
@@ -473,8 +406,8 @@ export class StatisticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , AI-. , . .
-     * AI-
+     * Возвращает пагинированную атрибуцию расходов только тех вызовов инструментов, которые связаны с завершёнными и сохранёнными AI-ответами. Это перекрывающийся срез атомарных категорий, а не дополнительная категория расходов. Несвязанные вызовы инструментов проекта сюда не входят.
+     * Расходы AI-ответов по инструментам
      */
     async getCostsAiResponseTools(requestParameters: GetCostsAiResponseToolsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CabinetStatisticsAiResponseToolsResponseDto> {
         const response = await this.getCostsAiResponseToolsRaw(requestParameters, initOverrides);
@@ -482,7 +415,7 @@ export class StatisticsApi extends runtime.BaseAPI {
     }
 
     /**
-     *
+     * Статистика исходящих сообщений по времени каждого действия
      */
     async getMessagesRaw(requestParameters: GetMessagesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MessageStatisticsResponseDto>> {
         if (requestParameters['period'] == null) {
@@ -531,24 +464,7 @@ export class StatisticsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/analytics/messages`,
             method: 'GET',
@@ -560,7 +476,7 @@ export class StatisticsApi extends runtime.BaseAPI {
     }
 
     /**
-     *
+     * Статистика исходящих сообщений по времени каждого действия
      */
     async getMessages(requestParameters: GetMessagesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MessageStatisticsResponseDto> {
         const response = await this.getMessagesRaw(requestParameters, initOverrides);
@@ -568,8 +484,8 @@ export class StatisticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . AI- summary.ai_response_costs.average_direct_credits_per_response.
-     *
+     * Возвращает основные карточки, прогноз баланса и состояние базы контактов. Полная средняя стоимость одного завершённого AI-ответа находится в summary.ai_response_costs.average_direct_credits_per_response.
+     * Обзор статистики кабинета
      */
     async getOverviewRaw(requestParameters: GetOverviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CabinetStatisticsOverviewResponseDto>> {
         if (requestParameters['period'] == null) {
@@ -618,24 +534,7 @@ export class StatisticsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/analytics/overview`,
             method: 'GET',
@@ -647,8 +546,8 @@ export class StatisticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . AI- summary.ai_response_costs.average_direct_credits_per_response.
-     *
+     * Возвращает основные карточки, прогноз баланса и состояние базы контактов. Полная средняя стоимость одного завершённого AI-ответа находится в summary.ai_response_costs.average_direct_credits_per_response.
+     * Обзор статистики кабинета
      */
     async getOverview(requestParameters: GetOverviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CabinetStatisticsOverviewResponseDto> {
         const response = await this.getOverviewRaw(requestParameters, initOverrides);
@@ -656,8 +555,8 @@ export class StatisticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает карточки контактов, состояние базы и графики подписок.
+     * Статистика контактов
      */
     async statisticsGetContactsRaw(requestParameters: StatisticsGetContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CabinetStatisticsContactsResponseDto>> {
         if (requestParameters['period'] == null) {
@@ -702,24 +601,7 @@ export class StatisticsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/analytics/contacts`,
             method: 'GET',
@@ -731,8 +613,8 @@ export class StatisticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает карточки контактов, состояние базы и графики подписок.
+     * Статистика контактов
      */
     async statisticsGetContacts(requestParameters: StatisticsGetContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CabinetStatisticsContactsResponseDto> {
         const response = await this.statisticsGetContactsRaw(requestParameters, initOverrides);
@@ -740,8 +622,8 @@ export class StatisticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . . AI-.
-     *
+     * Длительность и кредиты голосовых сессий. Эти списания входят в общие расходы. Работа агента и его инструментов учитывается отдельно в обычных AI-ответах.
+     * Расходы на живое голосовое общение
      */
     async statisticsGetLiveVoiceRaw(requestParameters: StatisticsGetLiveVoiceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LiveVoiceStatisticsDto>> {
         if (requestParameters['period'] == null) {
@@ -786,24 +668,7 @@ export class StatisticsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/analytics/live-voice`,
             method: 'GET',
@@ -815,8 +680,8 @@ export class StatisticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . . AI-.
-     *
+     * Длительность и кредиты голосовых сессий. Эти списания входят в общие расходы. Работа агента и его инструментов учитывается отдельно в обычных AI-ответах.
+     * Расходы на живое голосовое общение
      */
     async statisticsGetLiveVoice(requestParameters: StatisticsGetLiveVoiceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LiveVoiceStatisticsDto> {
         const response = await this.statisticsGetLiveVoiceRaw(requestParameters, initOverrides);

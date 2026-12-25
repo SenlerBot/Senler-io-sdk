@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,37 +14,37 @@
 
 import { mapValues } from '../runtime';
 /**
- * TelegramBotInfoDto.
+ * Поле TelegramBotInfoDto.
  * @export
  * @interface TelegramBotInfoDto
  */
 export interface TelegramBotInfoDto {
     /**
-     * ID Telegram
+     * ID Telegram бота
      * @type {number}
      * @memberof TelegramBotInfoDto
      */
     id: number;
     /**
-     * Username Telegram
+     * Username Telegram бота
      * @type {string}
      * @memberof TelegramBotInfoDto
      */
     username: string;
     /**
-     * Telegram
+     * Имя Telegram бота
      * @type {string}
      * @memberof TelegramBotInfoDto
      */
     firstName: string;
     /**
-     *
+     * Может ли бот вступать в группы
      * @type {boolean}
      * @memberof TelegramBotInfoDto
      */
     canJoinGroups: boolean;
     /**
-     *
+     * Может ли бот читать все сообщения в группах
      * @type {boolean}
      * @memberof TelegramBotInfoDto
      */

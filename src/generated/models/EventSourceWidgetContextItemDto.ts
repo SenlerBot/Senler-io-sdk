@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,55 +22,55 @@ import {
 } from './EventSourceWidgetContextItemDisplayDto';
 
 /**
- * EventSourceWidgetContextItemDto.
+ * Поле EventSourceWidgetContextItemDto.
  * @export
  * @interface EventSourceWidgetContextItemDto
  */
 export interface EventSourceWidgetContextItemDto {
     /**
-     * ID
+     * Стабильный ID элемента контекста
      * @type {string}
      * @memberof EventSourceWidgetContextItemDto
      */
     id: string;
     /**
-     *
+     * Тип контекста
      * @type {string}
      * @memberof EventSourceWidgetContextItemDto
      */
     kind: string;
     /**
-     *
+     * Роль контекста в сообщении
      * @type {string}
      * @memberof EventSourceWidgetContextItemDto
      */
     role: EventSourceWidgetContextItemDtoRoleEnum;
     /**
-     * , . false.
+     * Скрыть элемент в интерфейсе виджета, сохранив его в истории и контексте агента. По умолчанию false.
      * @type {boolean}
      * @memberof EventSourceWidgetContextItemDto
      */
     hidden?: boolean;
     /**
-     *
+     * Данные для отображения тега
      * @type {EventSourceWidgetContextItemDisplayDto}
      * @memberof EventSourceWidgetContextItemDto
      */
     display: EventSourceWidgetContextItemDisplayDto;
     /**
-     *
+     * Ссылка на актуальную сущность или маршрут для догрузки подробностей
      * @type {{ [key: string]: any; }}
      * @memberof EventSourceWidgetContextItemDto
      */
     ref?: { [key: string]: any; };
     /**
-     *
+     * Снимок важных данных на момент отправки
      * @type {{ [key: string]: any; }}
      * @memberof EventSourceWidgetContextItemDto
      */
     snapshot?: { [key: string]: any; };
     /**
-     * payload
+     * Структурированный payload конкретного типа контекста
      * @type {{ [key: string]: any; }}
      * @memberof EventSourceWidgetContextItemDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,31 +14,31 @@
 
 import { mapValues } from '../runtime';
 /**
- * MetricValueDistributionItemDto.
+ * Поле MetricValueDistributionItemDto.
  * @export
  * @interface MetricValueDistributionItemDto
  */
 export interface MetricValueDistributionItemDto {
     /**
-     *
+     * Сохранённое значение метрики
      * @type {string}
      * @memberof MetricValueDistributionItemDto
      */
     value: string;
     /**
-     *
+     * Понятная подпись значения из схемы метрики
      * @type {string}
      * @memberof MetricValueDistributionItemDto
      */
     label: string;
     /**
-     * , ; array
+     * Количество наблюдений, в которых присутствует значение; элементы array считаются отдельно
      * @type {number}
      * @memberof MetricValueDistributionItemDto
      */
     observationsCount: number;
     /**
-     * , %
+     * Доля среди всех зафиксированных значений метрики, %
      * @type {number}
      * @memberof MetricValueDistributionItemDto
      */

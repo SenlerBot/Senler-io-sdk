@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,49 +14,49 @@
 
 import { mapValues } from '../runtime';
 /**
- * AudioPricingGuideDto.
+ * Поле AudioPricingGuideDto.
  * @export
  * @interface AudioPricingGuideDto
  */
 export interface AudioPricingGuideDto {
     /**
-     * - audio_generation/speech_recognition
+     * Тип аудио-тарификации для audio_generation/speech_recognition
      * @type {string}
      * @memberof AudioPricingGuideDto
      */
     type?: AudioPricingGuideDtoTypeEnum;
     /**
-     * usage-
+     * Какие usage-поля система будет использовать при расчете себестоимости и списаний
      * @type {Array<string>}
      * @memberof AudioPricingGuideDto
      */
     usageFields: Array<string>;
     /**
-     * usage-
+     * Какие usage-поля можно передавать дополнительно
      * @type {Array<string>}
      * @memberof AudioPricingGuideDto
      */
     optionalUsageFields: Array<string>;
     /**
-     * provider pricing
+     * Какие provider pricing поля должны быть заполнены в админке
      * @type {Array<string>}
      * @memberof AudioPricingGuideDto
      */
     providerFields: Array<string>;
     /**
-     * provider pricing
+     * Какие provider pricing поля можно заполнять дополнительно
      * @type {Array<string>}
      * @memberof AudioPricingGuideDto
      */
     optionalProviderFields: Array<string>;
     /**
-     * client pricing
+     * Какие client pricing поля должны быть заполнены для корректного списания кредитов
      * @type {Array<string>}
      * @memberof AudioPricingGuideDto
      */
     clientFields: Array<string>;
     /**
-     * client pricing
+     * Какие client pricing поля можно заполнять дополнительно
      * @type {Array<string>}
      * @memberof AudioPricingGuideDto
      */

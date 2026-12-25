@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -15,55 +15,55 @@ import type { StatisticsBreakdownsDto } from './StatisticsBreakdownsDto';
 import type { StatisticsSourceFreshnessDto } from './StatisticsSourceFreshnessDto';
 import type { StatisticsCostsSummaryDto } from './StatisticsCostsSummaryDto';
 /**
- * CabinetStatisticsCostsResponseDto.
+ * Поле CabinetStatisticsCostsResponseDto.
  * @export
  * @interface CabinetStatisticsCostsResponseDto
  */
 export interface CabinetStatisticsCostsResponseDto {
     /**
-     * ;
+     * Актуальность источников; задержка не скрывает накопленные данные
      * @type {Array<StatisticsSourceFreshnessDto>}
      * @memberof CabinetStatisticsCostsResponseDto
      */
     freshness: Array<StatisticsSourceFreshnessDto>;
     /**
-     *
+     * Начало периода
      * @type {Date}
      * @memberof CabinetStatisticsCostsResponseDto
      */
     periodStart: Date;
     /**
-     *
+     * Конец периода
      * @type {Date}
      * @memberof CabinetStatisticsCostsResponseDto
      */
     periodEnd: Date;
     /**
-     *
+     * Гранулярность временного графика
      * @type {string}
      * @memberof CabinetStatisticsCostsResponseDto
      */
     granularity: CabinetStatisticsCostsResponseDtoGranularityEnum;
     /**
-     *
+     * Карточки затрат
      * @type {StatisticsCostsSummaryDto}
      * @memberof CabinetStatisticsCostsResponseDto
      */
     summary: StatisticsCostsSummaryDto;
     /**
-     *
+     * Прогноз кредитного баланса
      * @type {StatisticsBalanceForecastDto}
      * @memberof CabinetStatisticsCostsResponseDto
      */
     balanceForecast: StatisticsBalanceForecastDto;
     /**
-     *
+     * График затрат
      * @type {StatisticsCostsChartDto}
      * @memberof CabinetStatisticsCostsResponseDto
      */
     charts: StatisticsCostsChartDto;
     /**
-     *
+     * Разрезы затрат по каналам и агентам
      * @type {StatisticsBreakdownsDto}
      * @memberof CabinetStatisticsCostsResponseDto
      */

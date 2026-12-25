@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,37 +11,37 @@
  */
 import type { ProductMetricPointDto } from './ProductMetricPointDto';
 /**
- * ProductUsageMetricDto.
+ * Поле ProductUsageMetricDto.
  * @export
  * @interface ProductUsageMetricDto
  */
 export interface ProductUsageMetricDto {
     /**
-     *
+     * Значение за выбранный период
      * @type {number}
      * @memberof ProductUsageMetricDto
      */
     current: number;
     /**
-     *
+     * Значение за предыдущий равный период
      * @type {number}
      * @memberof ProductUsageMetricDto
      */
     previous: number;
     /**
-     * ; null
+     * Изменение в процентах; null при нулевой базе
      * @type {number}
      * @memberof ProductUsageMetricDto
      */
     changePercent: number | null;
     /**
-     *
+     * Динамика за выбранный период
      * @type {Array<ProductMetricPointDto>}
      * @memberof ProductUsageMetricDto
      */
     series: Array<ProductMetricPointDto>;
     /**
-     *
+     * Ключ счётчика
      * @type {string}
      * @memberof ProductUsageMetricDto
      */

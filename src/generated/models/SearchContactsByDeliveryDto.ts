@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,61 +14,61 @@
 
 import { mapValues } from '../runtime';
 /**
- * SearchContactsByDeliveryDto.
+ * Поле SearchContactsByDeliveryDto.
  * @export
  * @interface SearchContactsByDeliveryDto
  */
 export interface SearchContactsByDeliveryDto {
     /**
-     * UUID
+     * UUID проекта
      * @type {string}
      * @memberof SearchContactsByDeliveryDto
      */
     projectId: string;
     /**
-     * UUID
+     * UUID рассылки
      * @type {string}
      * @memberof SearchContactsByDeliveryDto
      */
     deliveryId: string;
     /**
-     * UUID
+     * UUID запуска рассылки
      * @type {string}
      * @memberof SearchContactsByDeliveryDto
      */
     runId: string;
     /**
-     * UUID . .
+     * UUID каналов. Без значения используются все доступные каналы.
      * @type {Array<string>}
      * @memberof SearchContactsByDeliveryDto
      */
     channelIds?: Array<string>;
     /**
-     * ID , 24 . channel_id, . UUID channel_ids.
+     * ID контакта в проекте, 24 шестнадцатеричных символа. Канал указывается отдельно в channel_id, если метод поддерживает выбор канала. Для отбора отправок по каналам передайте их UUID в массиве channel_ids.
      * @type {string}
      * @memberof SearchContactsByDeliveryDto
      */
     contactId?: string;
     /**
-     * . .
+     * Результат отправки. Без значения возвращаются все получатели запуска.
      * @type {string}
      * @memberof SearchContactsByDeliveryDto
      */
     result?: SearchContactsByDeliveryDtoResultEnum;
     /**
-     * . , .
+     * Вернуть только итоги по доступным каналам. Список получателей будет пустым, курсор не используется.
      * @type {boolean}
      * @memberof SearchContactsByDeliveryDto
      */
     countsOnly?: boolean;
     /**
-     *
+     * Максимум контактов на странице
      * @type {number}
      * @memberof SearchContactsByDeliveryDto
      */
     limit?: number;
     /**
-     * ID
+     * ID последнего элемента предыдущей страницы
      * @type {string}
      * @memberof SearchContactsByDeliveryDto
      */

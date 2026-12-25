@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,26 +22,26 @@ import {
 } from './AgentAssignmentRuleResponseDto';
 
 /**
- * AgentAssignmentRulesListDto.
+ * Поле AgentAssignmentRulesListDto.
  * @export
  * @interface AgentAssignmentRulesListDto
  */
 export interface AgentAssignmentRulesListDto {
     /**
-     * .
+     * Массив правил автоназначения.
      *
-     * :
-     * 1. ( )
-     * 2.
-     * 3.
+     * Порядок:
+     * 1. Дефолтное правило проекта (если есть)
+     * 2. Правила сегментов
+     * 3. Исключения для каналов
      *
-     * . , .
+     * Внутри каждой области действия новые правила идут выше. Каждое правило содержит вложенные данные агента и канала, если они есть.
      * @type {Array<AgentAssignmentRuleResponseDto>}
      * @memberof AgentAssignmentRulesListDto
      */
     items: Array<AgentAssignmentRuleResponseDto>;
     /**
-     *
+     * Общее количество правил в проекте
      * @type {number}
      * @memberof AgentAssignmentRulesListDto
      */

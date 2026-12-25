@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,37 +10,37 @@
  * Do not edit the class manually.
  */
 /**
- * ResourcePackageImportParamsDto.
+ * Поле ResourcePackageImportParamsDto.
  * @export
  * @interface ResourcePackageImportParamsDto
  */
 export interface ResourcePackageImportParamsDto {
     /**
-     *
+     * Включить и опубликовать скопированные ресурсы после проверки
      * @type {boolean}
      * @memberof ResourcePackageImportParamsDto
      */
     resourcePackageActivate?: boolean;
     /**
-     *
+     * Каналы проекта назначения для скопированных ресурсов
      * @type {Array<string>}
      * @memberof ResourcePackageImportParamsDto
      */
     channelIds?: Array<string>;
     /**
-     * UUID
+     * UUID пакета ресурсов
      * @type {string}
      * @memberof ResourcePackageImportParamsDto
      */
     resourcePackageId: string;
     /**
-     * UUID ,
+     * UUID ссылки, если импорт запущен по ссылке на пакет ресурсов
      * @type {string}
      * @memberof ResourcePackageImportParamsDto
      */
     resourcePackageLinkId?: string | null;
     /**
-     *
+     * Новое название основного ресурса при импорте
      * @type {string}
      * @memberof ResourcePackageImportParamsDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * EventGenerationSummaryDto.
+ * Поле EventGenerationSummaryDto.
  * @export
  * @interface EventGenerationSummaryDto
  */
 export interface EventGenerationSummaryDto {
     /**
-     * summary
+     * Текст summary
      * @type {string}
      * @memberof EventGenerationSummaryDto
      */
     text?: string;
     /**
-     * summary
+     * Статус генерации summary
      * @type {string}
      * @memberof EventGenerationSummaryDto
      */
     status?: EventGenerationSummaryDtoStatusEnum;
     /**
-     * summary
+     * Роль summary
      * @type {string}
      * @memberof EventGenerationSummaryDto
      */

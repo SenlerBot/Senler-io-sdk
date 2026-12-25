@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -57,83 +57,83 @@ export interface UpdateIncomingPolicyRequest {
  */
 export declare class StorageApi extends runtime.BaseAPI {
     /**
-     * S3
-     *
+     * Удаляет файл из S3 и помечает в БД как удалённый
+     * Удалить файл из хранилища
      */
     deleteFilesRaw(requestParameters: DeleteFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StorageFileDeleteResponseDto>>;
     /**
-     * S3
-     *
+     * Удаляет файл из S3 и помечает в БД как удалённый
+     * Удалить файл из хранилища
      */
     deleteFiles(requestParameters: DeleteFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StorageFileDeleteResponseDto>;
     /**
-     * pending, uploaded confirmed . . .
-     *
+     * Удаляет файлы проекта со статусом pending, uploaded или confirmed независимо от их возраста. В выборку попадают и только что загруженные файлы. Возвращает число удалённых файлов и их суммарный размер.
+     * Очистить хранилище проекта от неиспользованных загрузок
      */
     deleteOrphanedRaw(requestParameters: DeleteOrphanedRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StorageOrphanedDeleteResponseDto>>;
     /**
-     * pending, uploaded confirmed . . .
-     *
+     * Удаляет файлы проекта со статусом pending, uploaded или confirmed независимо от их возраста. В выборку попадают и только что загруженные файлы. Возвращает число удалённых файлов и их суммарный размер.
+     * Очистить хранилище проекта от неиспользованных загрузок
      */
     deleteOrphaned(requestParameters: DeleteOrphanedRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StorageOrphanedDeleteResponseDto>;
     /**
-     * .
-     * ID
+     * Возвращает сведения о подходящих файлах для выбора в проекте с учётом прав доступа.
+     * Найти доступные файлы проекта по имени или ID
      */
     getFileReferencesRaw(requestParameters: GetFileReferencesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<ProjectReferenceDto>>>;
     /**
-     * .
-     * ID
+     * Возвращает сведения о подходящих файлах для выбора в проекте с учётом прав доступа.
+     * Найти доступные файлы проекта по имени или ID
      */
     getFileReferences(requestParameters: GetFileReferencesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<ProjectReferenceDto>>;
     /**
-     *
-     *
+     * Получить список всех файлов с фильтрацией и пагинацией
+     * Список файлов хранилища проекта
      */
     getFilesRaw(requestParameters: GetFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StorageFilesListResponseDto>>;
     /**
-     *
-     *
+     * Получить список всех файлов с фильтрацией и пагинацией
+     * Список файлов хранилища проекта
      */
     getFiles(requestParameters: GetFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StorageFilesListResponseDto>;
     /**
-     * .
-     *
+     * Возвращает текущие настройки хранения входящих вложений для указанного проекта.
+     * Настройки хранения вложений сообщений
      */
     getIncomingPolicyRaw(requestParameters: GetIncomingPolicyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IncomingStoragePolicyDto>>;
     /**
-     * .
-     *
+     * Возвращает текущие настройки хранения входящих вложений для указанного проекта.
+     * Настройки хранения вложений сообщений
      */
     getIncomingPolicy(requestParameters: GetIncomingPolicyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<IncomingStoragePolicyDto>;
     /**
-     * . 24 .
-     *
+     * Ограниченная выборка без удаления файлов. Первые 24 часа после успешной загрузки файлы исключены из очистки.
+     * Предварительная оценка очистки вложений сообщений
      */
     getIncomingPolicyPreviewRaw(requestParameters: GetIncomingPolicyPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IncomingStorageCleanupPreviewDto>>;
     /**
-     * . 24 .
-     *
+     * Ограниченная выборка без удаления файлов. Первые 24 часа после успешной загрузки файлы исключены из очистки.
+     * Предварительная оценка очистки вложений сообщений
      */
     getIncomingPolicyPreview(requestParameters: GetIncomingPolicyPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<IncomingStorageCleanupPreviewDto>;
     /**
-     * , , . , .
-     * ,
+     * Возвращает информацию о занятом месте, количестве файлов, разбивку по типам и диалогам. Все размеры включают как оригиналы, так и превью изображений.
+     * Проверить, сколько места занимают файлы в хранилище проекта
      */
     getStatsRaw(requestParameters: GetStatsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StorageStatsResponseDto>>;
     /**
-     * , , . , .
-     * ,
+     * Возвращает информацию о занятом месте, количестве файлов, разбивку по типам и диалогам. Все размеры включают как оригиналы, так и превью изображений.
+     * Проверить, сколько места занимают файлы в хранилище проекта
      */
     getStats(requestParameters: GetStatsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StorageStatsResponseDto>;
     /**
-     * .
-     *
+     * Обновляет настройки хранения вложений проекта и записывает изменение в журнал аудита.
+     * Изменить долю вложений сообщений и автоочистку
      */
     updateIncomingPolicyRaw(requestParameters: UpdateIncomingPolicyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IncomingStoragePolicyDto>>;
     /**
-     * .
-     *
+     * Обновляет настройки хранения вложений проекта и записывает изменение в журнал аудита.
+     * Изменить долю вложений сообщений и автоочистку
      */
     updateIncomingPolicy(requestParameters: UpdateIncomingPolicyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<IncomingStoragePolicyDto>;
 }

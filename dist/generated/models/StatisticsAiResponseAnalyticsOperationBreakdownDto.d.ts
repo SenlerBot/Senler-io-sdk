@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,31 +12,31 @@
 import type { StatisticsNullableMetricDeltaDto } from './StatisticsNullableMetricDeltaDto';
 import type { StatisticsAiResponseCostComponentDto } from './StatisticsAiResponseCostComponentDto';
 /**
- * StatisticsAiResponseAnalyticsOperationBreakdownDto.
+ * Поле StatisticsAiResponseAnalyticsOperationBreakdownDto.
  * @export
  * @interface StatisticsAiResponseAnalyticsOperationBreakdownDto
  */
 export interface StatisticsAiResponseAnalyticsOperationBreakdownDto {
     /**
-     *
+     * Стоимость извлечения метрик и создания сводок
      * @type {StatisticsAiResponseCostComponentDto}
      * @memberof StatisticsAiResponseAnalyticsOperationBreakdownDto
      */
     cost: StatisticsAiResponseCostComponentDto;
     /**
-     *
+     * Количество единых операций извлечения метрик и суммаризации
      * @type {StatisticsNullableMetricDeltaDto}
      * @memberof StatisticsAiResponseAnalyticsOperationBreakdownDto
      */
     operations: StatisticsNullableMetricDeltaDto;
     /**
-     *
+     * Входные токены модели аналитики
      * @type {StatisticsNullableMetricDeltaDto}
      * @memberof StatisticsAiResponseAnalyticsOperationBreakdownDto
      */
     inputTokens: StatisticsNullableMetricDeltaDto;
     /**
-     *
+     * Выходные токены модели аналитики
      * @type {StatisticsNullableMetricDeltaDto}
      * @memberof StatisticsAiResponseAnalyticsOperationBreakdownDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,19 +14,19 @@
 
 import { mapValues } from '../runtime';
 /**
- * LandingBlockDeleteMutationResponseDto.
+ * Поле LandingBlockDeleteMutationResponseDto.
  * @export
  * @interface LandingBlockDeleteMutationResponseDto
  */
 export interface LandingBlockDeleteMutationResponseDto {
     /**
-     * ID
+     * ID удалённого логического блока
      * @type {string}
      * @memberof LandingBlockDeleteMutationResponseDto
      */
     deletedBlockId: string;
     /**
-     *
+     * Новая ревизия порядка блоков
      * @type {number}
      * @memberof LandingBlockDeleteMutationResponseDto
      */

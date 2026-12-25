@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -66,103 +66,103 @@ export interface BookingSessionsRequest {
  */
 export declare class LandingsPublicBookingApi extends runtime.BaseAPI {
     /**
-     * request_key . pending , , operations/result.
-     *
+     * Стабильный request_key обязателен при повторах. pending означает, что команда принята, но ответ нужно получить через operations/result.
+     * Записаться через опубликованный блок или кнопку
      */
     bookingAppointmentsRaw(requestParameters: BookingAppointmentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookingOperationDto>>;
     /**
-     * request_key . pending , , operations/result.
-     *
+     * Стабильный request_key обязателен при повторах. pending означает, что команда принята, но ответ нужно получить через operations/result.
+     * Записаться через опубликованный блок или кнопку
      */
     bookingAppointments(requestParameters: BookingAppointmentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingOperationDto>;
     /**
-     * 31 . .
-     *
+     * Период ограничен 31 днём и горизонтом записи. Доступность повторно проверяется при сохранении.
+     * Получить свободное время услуги или визита из нескольких услуг
      */
     bookingAvailabilityRaw(requestParameters: BookingAvailabilityRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookingAvailabilityDto>>;
     /**
-     * 31 . .
-     *
+     * Период ограничен 31 днём и горизонтом записи. Доступность повторно проверяется при сохранении.
+     * Получить свободное время услуги или визита из нескольких услуг
      */
     bookingAvailability(requestParameters: BookingAvailabilityRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingAvailabilityDto>;
     /**
-     * 31 . .
-     *
+     * Возвращает локальные даты проекта за период до 31 дня. Учитывает все выбранные услуги и ограничения опубликованного блока или кнопки.
+     * Получить дни со свободным временем для визита
      */
     bookingAvailabilityDaysRaw(requestParameters: BookingAvailabilityDaysRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBookingDaysDto>>;
     /**
-     * 31 . .
-     *
+     * Возвращает локальные даты проекта за период до 31 дня. Учитывает все выбранные услуги и ограничения опубликованного блока или кнопки.
+     * Получить дни со свободным временем для визита
      */
     bookingAvailabilityDays(requestParameters: BookingAvailabilityDaysRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBookingDaysDto>;
     /**
-     * .
-     * -
+     * Токен показанной страницы ограничивает доступ опубликованной конфигурацией выбранного блока или действия.
+     * Получить разрешённый каталог онлайн-записи для показанного блока или кнопки
      */
     bookingCatalogRaw(requestParameters: BookingCatalogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBookingCatalogDto>>;
     /**
-     * .
-     * -
+     * Токен показанной страницы ограничивает доступ опубликованной конфигурацией выбранного блока или действия.
+     * Получить разрешённый каталог онлайн-записи для показанного блока или кнопки
      */
     bookingCatalog(requestParameters: BookingCatalogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBookingCatalogDto>;
     /**
-     * channel_public_id. , , launch_url .
-     *
+     * Проверяет принадлежность сохранённой записи посетителю и подключает уведомления через выбранный channel_public_id. Возвращает состояние подключения и, если требуется подтверждение в мессенджере, launch_url для перехода в канал.
+     * Подключить сообщения о сохранённой записи
      */
     bookingNotificationsConnectRaw(requestParameters: BookingNotificationsConnectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBookingNotificationConnectionDto>>;
     /**
-     * channel_public_id. , , launch_url .
-     *
+     * Проверяет принадлежность сохранённой записи посетителю и подключает уведомления через выбранный channel_public_id. Возвращает состояние подключения и, если требуется подтверждение в мессенджере, launch_url для перехода в канал.
+     * Подключить сообщения о сохранённой записи
      */
     bookingNotificationsConnect(requestParameters: BookingNotificationsConnectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBookingNotificationConnectionDto>;
     /**
-     * booking_token Telegram, VK MAX . request_key; channel_public_id.
-     *
+     * Проверяет контекст посетителя по booking_token и возвращает доступные каналы Telegram, VK и MAX вместе с состоянием подключения уведомлений. Для сохранённой записи передайте request_key; до сохранения укажите channel_public_id.
+     * Получить каналы для уведомлений о своей записи
      */
     bookingNotificationsOptionsRaw(requestParameters: BookingNotificationsOptionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBookingNotificationOptionsDto>>;
     /**
-     * booking_token Telegram, VK MAX . request_key; channel_public_id.
-     *
+     * Проверяет контекст посетителя по booking_token и возвращает доступные каналы Telegram, VK и MAX вместе с состоянием подключения уведомлений. Для сохранённой записи передайте request_key; до сохранения укажите channel_public_id.
+     * Получить каналы для уведомлений о своей записи
      */
     bookingNotificationsOptions(requestParameters: BookingNotificationsOptionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBookingNotificationOptionsDto>;
     /**
-     * 404; request_key.
-     *
+     * До сохранения возвращает 404; повторный запрос использует тот же request_key.
+     * Получить результат своей команды после задержки или потери ответа
      */
     bookingOperationsResultRaw(requestParameters: BookingOperationsResultRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBookingOperationResultDto>>;
     /**
-     * 404; request_key.
-     *
+     * До сохранения возвращает 404; повторный запрос использует тот же request_key.
+     * Получить результат своей команды после задержки или потери ответа
      */
     bookingOperationsResult(requestParameters: BookingOperationsResultRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBookingOperationResultDto>;
     /**
-     * . .
-     *
+     * Использует только услуги опубликованного блока и контакт подтверждённого посетителя. Возвращает цены без внутренних условий акций.
+     * Рассчитать стоимость выбранного визита
      */
     bookingQuoteRaw(requestParameters: BookingQuoteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBookingQuoteDto>>;
     /**
-     * . .
-     *
+     * Использует только услуги опубликованного блока и контакт подтверждённого посетителя. Возвращает цены без внутренних условий акций.
+     * Рассчитать стоимость выбранного визита
      */
     bookingQuote(requestParameters: BookingQuoteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBookingQuoteDto>;
     /**
-     * . .
-     *
+     * Проверяет принадлежность предыдущей записи посетителю. Сохраняет опубликованные ограничения и исходную операцию.
+     * Подготовить следующую запись с подтверждённым аккаунтом клиента
      */
     bookingRestartRaw(requestParameters: BookingRestartRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBookingRestartDto>>;
     /**
-     * . .
-     *
+     * Проверяет принадлежность предыдущей записи посетителю. Сохраняет опубликованные ограничения и исходную операцию.
+     * Подготовить следующую запись с подтверждённым аккаунтом клиента
      */
     bookingRestart(requestParameters: BookingRestartRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBookingRestartDto>;
     /**
-     * , , .
-     * 31
+     * Возвращает только занятия, разрешённые опубликованной конфигурацией, с количеством свободных мест.
+     * Получить доступные групповые занятия за период до 31 дня
      */
     bookingSessionsRaw(requestParameters: BookingSessionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBookingSessionsDto>>;
     /**
-     * , , .
-     * 31
+     * Возвращает только занятия, разрешённые опубликованной конфигурацией, с количеством свободных мест.
+     * Получить доступные групповые занятия за период до 31 дня
      */
     bookingSessions(requestParameters: BookingSessionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBookingSessionsDto>;
 }

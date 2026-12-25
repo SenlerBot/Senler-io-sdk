@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,19 +11,19 @@
  */
 import type { ChannelWebhooksRefreshParamsDto } from './ChannelWebhooksRefreshParamsDto';
 /**
- * ChannelWebhooksRefreshPayloadDto.
+ * Поле ChannelWebhooksRefreshPayloadDto.
  * @export
  * @interface ChannelWebhooksRefreshPayloadDto
  */
 export interface ChannelWebhooksRefreshPayloadDto {
     /**
-     * ID . admin/global null.
+     * ID проекта. Для admin/global процесса всегда null.
      * @type {string}
      * @memberof ChannelWebhooksRefreshPayloadDto
      */
     projectId: string | null;
     /**
-     *
+     * Параметры процесса обновления входящих уведомлений
      * @type {ChannelWebhooksRefreshParamsDto}
      * @memberof ChannelWebhooksRefreshPayloadDto
      */

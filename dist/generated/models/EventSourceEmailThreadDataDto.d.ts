@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,55 +10,55 @@
  * Do not edit the class manually.
  */
 /**
- * EventSourceEmailThreadDataDto.
+ * Поле EventSourceEmailThreadDataDto.
  * @export
  * @interface EventSourceEmailThreadDataDto
  */
 export interface EventSourceEmailThreadDataDto {
     /**
-     * Email
+     * Email отправителя
      * @type {string}
      * @memberof EventSourceEmailThreadDataDto
      */
     from: string;
     /**
-     * Email
+     * Email получателя
      * @type {string}
      * @memberof EventSourceEmailThreadDataDto
      */
     to: string;
     /**
-     * ID email-
+     * ID email-сообщения
      * @type {string}
      * @memberof EventSourceEmailThreadDataDto
      */
     messageId?: string;
     /**
-     * ID email-
+     * ID email-цепочки
      * @type {string}
      * @memberof EventSourceEmailThreadDataDto
      */
     threadId?: string;
     /**
-     * ID email-
+     * ID исходного email-сообщения
      * @type {string}
      * @memberof EventSourceEmailThreadDataDto
      */
     inReplyTo?: string;
     /**
-     * email-
+     * Цепочка ссылок email-сообщения
      * @type {Array<string>}
      * @memberof EventSourceEmailThreadDataDto
      */
     references?: Array<string>;
     /**
-     * IMAP UID email-
+     * IMAP UID для действий с email-сообщением
      * @type {string}
      * @memberof EventSourceEmailThreadDataDto
      */
     imapUid?: string;
     /**
-     * IMAP- email-
+     * IMAP-папка для действий с email-сообщением
      * @type {string}
      * @memberof EventSourceEmailThreadDataDto
      */

@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -106,8 +107,8 @@ export interface GetMarketingTrafficSourcesRequest {
 export class EventsApi extends runtime.BaseAPI {
 
     /**
-     * . .
-     *
+     * Возвращает аналитику истории событий по проекту. Доступ определяется правами пользователя на проект.
+     * Получить аналитику истории
      */
     async eventsGetAnalyticsRaw(requestParameters: EventsGetAnalyticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScopedAnalyticsResponseDto>> {
         if (requestParameters['period'] == null) {
@@ -140,24 +141,7 @@ export class EventsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_view_events"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_view_events"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_view_events"]],["oauth2-user",["can_view_events"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/events/analytics`,
             method: 'GET',
@@ -169,8 +153,8 @@ export class EventsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Возвращает аналитику истории событий по проекту. Доступ определяется правами пользователя на проект.
+     * Получить аналитику истории
      */
     async eventsGetAnalytics(requestParameters: EventsGetAnalyticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScopedAnalyticsResponseDto> {
         const response = await this.eventsGetAnalyticsRaw(requestParameters, initOverrides);
@@ -178,8 +162,8 @@ export class EventsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * ID
+     * Возвращает событие из доступных пользователю каналов.
+     * Получить событие по ID
      */
     async eventsGetByIdRaw(requestParameters: EventsGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CabinetEventDetailDto>> {
         if (requestParameters['eventId'] == null) {
@@ -197,24 +181,7 @@ export class EventsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_view_events"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_view_events"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_view_events"]],["oauth2-user",["can_view_events"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/events/{eventId}`.replace(`{${"eventId"}}`, encodeURIComponent(String(requestParameters['eventId']))),
             method: 'GET',
@@ -226,8 +193,8 @@ export class EventsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * ID
+     * Возвращает событие из доступных пользователю каналов.
+     * Получить событие по ID
      */
     async eventsGetById(requestParameters: EventsGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CabinetEventDetailDto> {
         const response = await this.eventsGetByIdRaw(requestParameters, initOverrides);
@@ -235,8 +202,8 @@ export class EventsApi extends runtime.BaseAPI {
     }
 
     /**
-     * ().  .  **:** - , , - -  ** :**  1. 7 : `?period=7d&action_type=message_created&target_type=message`  2. : `?agent_id=UUID&date_from=2024-01-01&date_to=2024-01-31`  . QueryEventsUnifiedDto .
-     *
+     * Для владельцев каналов (интеграций).  Возвращает события из доступных пользователю каналов.  **Возможности:** - Фильтрация по времени, объектам, типу события и важности - Поиск по тексту - Постраничная навигация и сортировка  **Примеры использования:**  1. Все сообщения за 7 дней: `?period=7d&action_type=message_created&target_type=message`  2. Важные события агента за период: `?agent_id=UUID&date_from=2024-01-01&date_to=2024-01-31`  См. QueryEventsUnifiedDto для полного списка параметров.
+     * Универсальный поиск событий с фильтрами
      */
     async eventsListRaw(requestParameters: EventsListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CabinetEventsPageDto>> {
         if (requestParameters['projectId'] == null) {
@@ -362,24 +329,7 @@ export class EventsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_view_events"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_view_events"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_view_events"]],["oauth2-user",["can_view_events"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/events`,
             method: 'GET',
@@ -391,8 +341,8 @@ export class EventsApi extends runtime.BaseAPI {
     }
 
     /**
-     * ().  .  **:** - , , - -  ** :**  1. 7 : `?period=7d&action_type=message_created&target_type=message`  2. : `?agent_id=UUID&date_from=2024-01-01&date_to=2024-01-31`  . QueryEventsUnifiedDto .
-     *
+     * Для владельцев каналов (интеграций).  Возвращает события из доступных пользователю каналов.  **Возможности:** - Фильтрация по времени, объектам, типу события и важности - Поиск по тексту - Постраничная навигация и сортировка  **Примеры использования:**  1. Все сообщения за 7 дней: `?period=7d&action_type=message_created&target_type=message`  2. Важные события агента за период: `?agent_id=UUID&date_from=2024-01-01&date_to=2024-01-31`  См. QueryEventsUnifiedDto для полного списка параметров.
+     * Универсальный поиск событий с фильтрами
      */
     async eventsList(requestParameters: EventsListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CabinetEventsPageDto> {
         const response = await this.eventsListRaw(requestParameters, initOverrides);
@@ -400,8 +350,8 @@ export class EventsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает быстрые маркетинговые метрики с учетом прав доступа пользователя.
+     * Получить быстрые маркетинговые метрики
      */
     async getMarketingQuickMetricsRaw(requestParameters: GetMarketingQuickMetricsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<QuickMetricsResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -427,24 +377,7 @@ export class EventsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_view_events"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_view_events"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_view_events"]],["oauth2-user",["can_view_events"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/events/marketing/quick-metrics`,
             method: 'GET',
@@ -456,8 +389,8 @@ export class EventsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает быстрые маркетинговые метрики с учетом прав доступа пользователя.
+     * Получить быстрые маркетинговые метрики
      */
     async getMarketingQuickMetrics(requestParameters: GetMarketingQuickMetricsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<QuickMetricsResponseDto> {
         const response = await this.getMarketingQuickMetricsRaw(requestParameters, initOverrides);
@@ -465,8 +398,8 @@ export class EventsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает анализ каналов трафика с учетом прав доступа пользователя.
+     * Получить анализ каналов трафика
      */
     async getMarketingTrafficChannelsRaw(requestParameters: GetMarketingTrafficChannelsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TrafficChannelsResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -492,24 +425,7 @@ export class EventsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_view_events"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_view_events"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_view_events"]],["oauth2-user",["can_view_events"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/events/marketing/traffic-channels`,
             method: 'GET',
@@ -521,8 +437,8 @@ export class EventsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает анализ каналов трафика с учетом прав доступа пользователя.
+     * Получить анализ каналов трафика
      */
     async getMarketingTrafficChannels(requestParameters: GetMarketingTrafficChannelsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TrafficChannelsResponseDto> {
         const response = await this.getMarketingTrafficChannelsRaw(requestParameters, initOverrides);
@@ -530,8 +446,8 @@ export class EventsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * (UTM-)
+     * Возвращает анализ источников трафика с учетом прав доступа пользователя.
+     * Получить анализ источников трафика (UTM-кампании)
      */
     async getMarketingTrafficSourcesRaw(requestParameters: GetMarketingTrafficSourcesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TrafficSourcesResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -557,24 +473,7 @@ export class EventsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_view_events"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_view_events"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_view_events"]],["oauth2-user",["can_view_events"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/events/marketing/traffic-sources`,
             method: 'GET',
@@ -586,8 +485,8 @@ export class EventsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * (UTM-)
+     * Возвращает анализ источников трафика с учетом прав доступа пользователя.
+     * Получить анализ источников трафика (UTM-кампании)
      */
     async getMarketingTrafficSources(requestParameters: GetMarketingTrafficSourcesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TrafficSourcesResponseDto> {
         const response = await this.getMarketingTrafficSourcesRaw(requestParameters, initOverrides);

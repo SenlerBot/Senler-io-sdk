@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -25,23 +25,23 @@ export interface AppCatalogListRequest {
  */
 export declare class AppCatalogApi extends runtime.BaseAPI {
     /**
-     * .
-     *
+     * Возвращает данные опубликованного приложения из каталога.
+     * Получить приложение каталога
      */
     appCatalogGetByIdRaw(requestParameters: AppCatalogGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppCatalogResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает данные опубликованного приложения из каталога.
+     * Получить приложение каталога
      */
     appCatalogGetById(requestParameters: AppCatalogGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppCatalogResponseDto>;
     /**
-     * .
-     *
+     * Возвращает опубликованные приложения из каталога.
+     * Получить публичные приложения каталога
      */
     appCatalogListRaw(requestParameters: AppCatalogListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AppCatalogResponseDto>>>;
     /**
-     * .
-     *
+     * Возвращает опубликованные приложения из каталога.
+     * Получить публичные приложения каталога
      */
     appCatalogList(requestParameters?: AppCatalogListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AppCatalogResponseDto>>;
 }

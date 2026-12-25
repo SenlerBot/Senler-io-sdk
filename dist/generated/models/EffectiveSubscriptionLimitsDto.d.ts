@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,37 +10,37 @@
  * Do not edit the class manually.
  */
 /**
- * EffectiveSubscriptionLimitsDto.
+ * Поле EffectiveSubscriptionLimitsDto.
  * @export
  * @interface EffectiveSubscriptionLimitsDto
  */
 export interface EffectiveSubscriptionLimitsDto {
     /**
-     * , ; 1 = 10000 ; : 12.5 = 125000
+     * Итоговый месячный лимит кредитов, целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof EffectiveSubscriptionLimitsDto
      */
     creditsPerMonth: number;
     /**
-     * automation steps per second.
+     * Поле automation steps per second.
      * @type {number}
      * @memberof EffectiveSubscriptionLimitsDto
      */
     automationStepsPerSecond: number;
     /**
-     * mailing messages per day.
+     * Поле mailing messages per day.
      * @type {number}
      * @memberof EffectiveSubscriptionLimitsDto
      */
     mailingMessagesPerDay: number;
     /**
-     * API-
+     * Суточный лимит внешних API-запросов
      * @type {number}
      * @memberof EffectiveSubscriptionLimitsDto
      */
     apiRequestsPerDay: number;
     /**
-     *
+     * Итоговый лимит хранилища проекта в байтах
      * @type {number}
      * @memberof EffectiveSubscriptionLimitsDto
      */

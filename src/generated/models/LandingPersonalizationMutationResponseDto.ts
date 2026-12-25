@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,97 +29,97 @@ import {
 } from './LandingVersionResponseDto';
 
 /**
- * LandingPersonalizationMutationResponseDto.
+ * Поле LandingPersonalizationMutationResponseDto.
  * @export
  * @interface LandingPersonalizationMutationResponseDto
  */
 export interface LandingPersonalizationMutationResponseDto {
     /**
-     * ID
+     * ID лендинга
      * @type {string}
      * @memberof LandingPersonalizationMutationResponseDto
      */
     id: string;
     /**
-     * ID
+     * ID проекта
      * @type {string}
      * @memberof LandingPersonalizationMutationResponseDto
      */
     projectId: string;
     /**
-     *
+     * Название лендинга
      * @type {string}
      * @memberof LandingPersonalizationMutationResponseDto
      */
     name: string;
     /**
-     * ID
+     * Публичный ID лендинга
      * @type {string}
      * @memberof LandingPersonalizationMutationResponseDto
      */
     publicId: string;
     /**
-     *
+     * Разрешена ли работа опубликованного лендинга
      * @type {boolean}
      * @memberof LandingPersonalizationMutationResponseDto
      */
     isEnabled: boolean;
     /**
-     *
+     * Дата мягкого удаления лендинга
      * @type {Date}
      * @memberof LandingPersonalizationMutationResponseDto
      */
     deletedAt: Date | null;
     /**
-     * -
+     * Агент-владелец лендинга
      * @type {string}
      * @memberof LandingPersonalizationMutationResponseDto
      */
     agentId: string | null;
     /**
-     *
+     * Доступен ли лендинг только для чтения в ручном редакторе
      * @type {boolean}
      * @memberof LandingPersonalizationMutationResponseDto
      */
     isReadOnly: boolean;
     /**
-     * ID
+     * ID текущего черновика
      * @type {string}
      * @memberof LandingPersonalizationMutationResponseDto
      */
     draftVersionId: string;
     /**
-     * ID
+     * ID активной опубликованной версии
      * @type {string}
      * @memberof LandingPersonalizationMutationResponseDto
      */
     publishedVersionId: string | null;
     /**
-     *
+     * Текущий редактируемый черновик
      * @type {LandingVersionResponseDto}
      * @memberof LandingPersonalizationMutationResponseDto
      */
     draft: LandingVersionResponseDto;
     /**
-     *
+     * Активная опубликованная версия
      * @type {LandingVersionResponseDto}
      * @memberof LandingPersonalizationMutationResponseDto
      */
     published: LandingVersionResponseDto | null;
     /**
-     *
+     * Публичная ссылка на лендинг
      * @type {string}
      * @memberof LandingPersonalizationMutationResponseDto
      */
     webUrl: string | null;
     /**
-     *
+     * Есть ли в текущем черновике изменения относительно активной опубликованной версии
      * @type {boolean}
      * @memberof LandingPersonalizationMutationResponseDto
      */
     hasUnpublishedChanges: boolean;
     /**
-     * update_content create_variant. ; .
+     * Точное подтверждение update_content или create_variant. Ревизия и содержимое фиксируются при записи; общий черновик может содержать более новые изменения.
      * @type {LandingVariantAcknowledgementDto}
      * @memberof LandingPersonalizationMutationResponseDto
      */

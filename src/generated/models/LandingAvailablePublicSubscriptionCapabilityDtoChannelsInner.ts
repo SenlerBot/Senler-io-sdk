@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,7 +29,7 @@ import {
 
 /**
  * @type LandingAvailablePublicSubscriptionCapabilityDtoChannelsInner
- * :
+ * Элемент массива: По одному каноническому способу для каждого разрешённого канала
  * @export
  */
 export type LandingAvailablePublicSubscriptionCapabilityDtoChannelsInner = { status: 'available' } & LandingAvailableChannelSubscriptionCapabilityDto | { status: 'unavailable' } & LandingUnavailableChannelSubscriptionCapabilityDto;

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,55 +14,55 @@
 
 import { mapValues } from '../runtime';
 /**
- * ProjectAttachmentUploadLimitsByChannelDto.
+ * Поле ProjectAttachmentUploadLimitsByChannelDto.
  * @export
  * @interface ProjectAttachmentUploadLimitsByChannelDto
  */
 export interface ProjectAttachmentUploadLimitsByChannelDto {
     /**
-     * . , .
+     * Лимит загрузки вложений для канала в мегабайтах. Если ключ канала не передан, используется общий лимит проекта.
      * @type {number}
      * @memberof ProjectAttachmentUploadLimitsByChannelDto
      */
     vk?: number;
     /**
-     * . , .
+     * Лимит загрузки вложений для канала в мегабайтах. Если ключ канала не передан, используется общий лимит проекта.
      * @type {number}
      * @memberof ProjectAttachmentUploadLimitsByChannelDto
      */
     tg?: number;
     /**
-     * . , .
+     * Лимит загрузки вложений для канала в мегабайтах. Если ключ канала не передан, используется общий лимит проекта.
      * @type {number}
      * @memberof ProjectAttachmentUploadLimitsByChannelDto
      */
     max?: number;
     /**
-     * . , .
+     * Лимит загрузки вложений для канала в мегабайтах. Если ключ канала не передан, используется общий лимит проекта.
      * @type {number}
      * @memberof ProjectAttachmentUploadLimitsByChannelDto
      */
     discord?: number;
     /**
-     * . , .
+     * Лимит загрузки вложений для канала в мегабайтах. Если ключ канала не передан, используется общий лимит проекта.
      * @type {number}
      * @memberof ProjectAttachmentUploadLimitsByChannelDto
      */
     widget?: number;
     /**
-     * . , .
+     * Лимит загрузки вложений для канала в мегабайтах. Если ключ канала не передан, используется общий лимит проекта.
      * @type {number}
      * @memberof ProjectAttachmentUploadLimitsByChannelDto
      */
     streamvi?: number;
     /**
-     * . , .
+     * Лимит загрузки вложений для канала в мегабайтах. Если ключ канала не передан, используется общий лимит проекта.
      * @type {number}
      * @memberof ProjectAttachmentUploadLimitsByChannelDto
      */
     email?: number;
     /**
-     * . , .
+     * Лимит загрузки вложений для канала в мегабайтах. Если ключ канала не передан, используется общий лимит проекта.
      * @type {number}
      * @memberof ProjectAttachmentUploadLimitsByChannelDto
      */

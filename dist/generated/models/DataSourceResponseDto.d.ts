@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,115 +12,115 @@
 import type { DataSourceConfigDto } from './DataSourceConfigDto';
 import type { DataSourceMetaDto } from './DataSourceMetaDto';
 /**
- * DataSourceResponseDto.
+ * Поле DataSourceResponseDto.
  * @export
  * @interface DataSourceResponseDto
  */
 export interface DataSourceResponseDto {
     /**
-     * UUID
+     * UUID источника
      * @type {string}
      * @memberof DataSourceResponseDto
      */
     id: string;
     /**
-     * ID (UUID)
+     * ID проекта (UUID)
      * @type {string}
      * @memberof DataSourceResponseDto
      */
     projectId: string;
     /**
-     *
+     * Тип источника
      * @type {string}
      * @memberof DataSourceResponseDto
      */
     sourceType: DataSourceResponseDtoSourceTypeEnum;
     /**
-     *
+     * Название источника
      * @type {string}
      * @memberof DataSourceResponseDto
      */
     name: string;
     /**
-     * URL
+     * URL источника
      * @type {string}
      * @memberof DataSourceResponseDto
      */
     sourceUrl?: string | null;
     /**
-     * ID
+     * ID источника
      * @type {string}
      * @memberof DataSourceResponseDto
      */
     sourceId?: string | null;
     /**
-     *
+     * Конфигурация источника
      * @type {DataSourceConfigDto}
      * @memberof DataSourceResponseDto
      */
     config: DataSourceConfigDto;
     /**
-     *
+     * Валиден ли источник
      * @type {boolean}
      * @memberof DataSourceResponseDto
      */
     isValid: boolean;
     /**
-     *
+     * Время последней проверки
      * @type {string}
      * @memberof DataSourceResponseDto
      */
     lastCheckedAt?: string;
     /**
-     *
+     * Ошибка валидации
      * @type {string}
      * @memberof DataSourceResponseDto
      */
     validationError?: string | null;
     /**
-     *
+     * Время последнего парсинга
      * @type {string}
      * @memberof DataSourceResponseDto
      */
     lastParsedAt?: string;
     /**
-     *
+     * Всего распарсено элементов
      * @type {number}
      * @memberof DataSourceResponseDto
      */
     totalItemsParsed: number;
     /**
-     *
+     * Количество парсингов
      * @type {number}
      * @memberof DataSourceResponseDto
      */
     parseCount: number;
     /**
-     *
+     * Метаданные
      * @type {DataSourceMetaDto}
      * @memberof DataSourceResponseDto
      */
     meta: DataSourceMetaDto;
     /**
-     *
+     * Активен ли источник
      * @type {boolean}
      * @memberof DataSourceResponseDto
      */
     isActive: boolean;
     /**
-     *
+     * Включен ли для обучения
      * @type {boolean}
      * @memberof DataSourceResponseDto
      */
     isEnabledForTraining: boolean;
     /**
-     *
+     * Дата создания
      * @type {string}
      * @memberof DataSourceResponseDto
      */
     createdAt: string;
     /**
-     *
+     * Дата обновления
      * @type {string}
      * @memberof DataSourceResponseDto
      */

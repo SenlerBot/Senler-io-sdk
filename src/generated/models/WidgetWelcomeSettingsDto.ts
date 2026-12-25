@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,31 +22,31 @@ import {
 } from './WidgetWelcomeMessageDto';
 
 /**
- * WidgetWelcomeSettingsDto.
+ * Поле WidgetWelcomeSettingsDto.
  * @export
  * @interface WidgetWelcomeSettingsDto
  */
 export interface WidgetWelcomeSettingsDto {
     /**
-     * :
+     * Вид приветствия: текст по центру или сообщение из автоматизации
      * @type {string}
      * @memberof WidgetWelcomeSettingsDto
      */
     mode: WidgetWelcomeSettingsDtoModeEnum;
     /**
-     *
+     * Опубликованная автоматизация того же проекта
      * @type {string}
      * @memberof WidgetWelcomeSettingsDto
      */
     automationId?: string;
     /**
-     *
+     * Шаг сообщения в опубликованной версии автоматизации
      * @type {string}
      * @memberof WidgetWelcomeSettingsDto
      */
     nodeId?: string;
     /**
-     * , . .
+     * Дополнительные стартовые сообщения, доступные всем посетителям виджета. Сообщение по умолчанию разрешено автоматически.
      * @type {Array<WidgetWelcomeMessageDto>}
      * @memberof WidgetWelcomeSettingsDto
      */

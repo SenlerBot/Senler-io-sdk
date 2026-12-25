@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,31 +14,31 @@
 
 import { mapValues } from '../runtime';
 /**
- * ResourcePackageResourcePreviewDto.
+ * Поле ResourcePackageResourcePreviewDto.
  * @export
  * @interface ResourcePackageResourcePreviewDto
  */
 export interface ResourcePackageResourcePreviewDto {
     /**
-     * , . .
+     * Ссылки на лендинги исходного проекта, не включённые в пакет. Эти адреса останутся в тексте после копирования.
      * @type {Array<string>}
      * @memberof ResourcePackageResourcePreviewDto
      */
     unresolvedLandingLinks?: Array<string>;
     /**
-     * ID
+     * Локальный ID ресурса внутри пакета
      * @type {string}
      * @memberof ResourcePackageResourcePreviewDto
      */
     localId: string;
     /**
-     *
+     * Тип ресурса
      * @type {string}
      * @memberof ResourcePackageResourcePreviewDto
      */
     resourceType: ResourcePackageResourcePreviewDtoResourceTypeEnum;
     /**
-     *
+     * Отображаемое название
      * @type {string}
      * @memberof ResourcePackageResourcePreviewDto
      */

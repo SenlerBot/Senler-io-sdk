@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,49 +22,49 @@ import {
 } from './InstallationSubscriptionLinkOptionResponseDto';
 
 /**
- * InstallationSubscriptionLinkResponseDto.
+ * Поле InstallationSubscriptionLinkResponseDto.
  * @export
  * @interface InstallationSubscriptionLinkResponseDto
  */
 export interface InstallationSubscriptionLinkResponseDto {
     /**
-     *
+     * Позиция ссылки в настройке шага
      * @type {number}
      * @memberof InstallationSubscriptionLinkResponseDto
      */
     linkIndex: number;
     /**
-     * app_resource_id
+     * Стабильный app_resource_id целевого ресурса
      * @type {string}
      * @memberof InstallationSubscriptionLinkResponseDto
      */
     resourceId: string;
     /**
-     *
+     * Название установленного целевого ресурса
      * @type {string}
      * @memberof InstallationSubscriptionLinkResponseDto
      */
     resourceName: string | null;
     /**
-     *
+     * Точный способ открытия ссылки
      * @type {string}
      * @memberof InstallationSubscriptionLinkResponseDto
      */
     kind: InstallationSubscriptionLinkResponseDtoKindEnum;
     /**
-     * . - null.
+     * Тип канала. Для общей веб-ссылки равен null.
      * @type {string}
      * @memberof InstallationSubscriptionLinkResponseDto
      */
     channelType: InstallationSubscriptionLinkResponseDtoChannelTypeEnum | null;
     /**
-     *
+     * Выбранный конкретный канал
      * @type {string}
      * @memberof InstallationSubscriptionLinkResponseDto
      */
     selectedChannelId: string | null;
     /**
-     *
+     * Доступные конкретные каналы и сформированные ссылки
      * @type {Array<InstallationSubscriptionLinkOptionResponseDto>}
      * @memberof InstallationSubscriptionLinkResponseDto
      */

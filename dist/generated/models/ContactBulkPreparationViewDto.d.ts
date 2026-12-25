@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,43 +12,43 @@
 import type { BulkContactActionDto } from './BulkContactActionDto';
 import type { BulkContactAudienceDto } from './BulkContactAudienceDto';
 /**
- * ContactBulkPreparationViewDto.
+ * Поле ContactBulkPreparationViewDto.
  * @export
  * @interface ContactBulkPreparationViewDto
  */
 export interface ContactBulkPreparationViewDto {
     /**
-     * prepare id.
+     * Поле prepare id.
      * @type {string}
      * @memberof ContactBulkPreparationViewDto
      */
     prepareId: string;
     /**
-     * ready.
+     * Поле ready.
      * @type {boolean}
      * @memberof ContactBulkPreparationViewDto
      */
     ready: boolean;
     /**
-     * . ready=true.
+     * Число уникальных адресатов. Окончательно после ready=true.
      * @type {number}
      * @memberof ContactBulkPreparationViewDto
      */
     total: number;
     /**
-     * expires at.
+     * Поле expires at.
      * @type {Date}
      * @memberof ContactBulkPreparationViewDto
      */
     expiresAt: Date;
     /**
-     * .
+     * Путь к экрану подтверждения в кабинете.
      * @type {string}
      * @memberof ContactBulkPreparationViewDto
      */
     confirmationPath: string;
     /**
-     * . ready=true total . .
+     * Количество подходящих пар контакта и канала до группировки. После ready=true поле total показывает число запланированных запусков после выбора каналов. При выполнении часть запусков может быть пропущена.
      * @type {number}
      * @memberof ContactBulkPreparationViewDto
      */

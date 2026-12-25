@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,43 +10,43 @@
  * Do not edit the class manually.
  */
 /**
- * ReplyTargetTelegramChatDataDto.
+ * Поле ReplyTargetTelegramChatDataDto.
  * @export
  * @interface ReplyTargetTelegramChatDataDto
  */
 export interface ReplyTargetTelegramChatDataDto {
     /**
-     * ID Telegram
+     * ID чата Telegram
      * @type {string}
      * @memberof ReplyTargetTelegramChatDataDto
      */
     chatId: string;
     /**
-     * ID
+     * ID связанного чата
      * @type {string}
      * @memberof ReplyTargetTelegramChatDataDto
      */
     linkedChatId?: string;
     /**
-     * Telegram
+     * Тип Telegram чата
      * @type {string}
      * @memberof ReplyTargetTelegramChatDataDto
      */
     chatType?: ReplyTargetTelegramChatDataDtoChatTypeEnum;
     /**
-     *
+     * Название чата
      * @type {string}
      * @memberof ReplyTargetTelegramChatDataDto
      */
     chatTitle?: string;
     /**
-     * Username
+     * Username чата
      * @type {string}
      * @memberof ReplyTargetTelegramChatDataDto
      */
     chatUsername?: string;
     /**
-     * ID Telegram
+     * ID темы Telegram для личных сообщений канала
      * @type {number}
      * @memberof ReplyTargetTelegramChatDataDto
      */

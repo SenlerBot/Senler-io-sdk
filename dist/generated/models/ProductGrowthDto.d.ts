@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,31 +11,31 @@
  */
 import type { ProductMetricComparisonDto } from './ProductMetricComparisonDto';
 /**
- * ProductGrowthDto.
+ * Поле ProductGrowthDto.
  * @export
  * @interface ProductGrowthDto
  */
 export interface ProductGrowthDto {
     /**
-     *
+     * Вид сущности
      * @type {string}
      * @memberof ProductGrowthDto
      */
     entityType: ProductGrowthDtoEntityTypeEnum;
     /**
-     * ; null
+     * Количество сейчас; null до первоначального заполнения
      * @type {number}
      * @memberof ProductGrowthDto
      */
     total: number | null;
     /**
-     *
+     * Создано за период
      * @type {ProductMetricComparisonDto}
      * @memberof ProductGrowthDto
      */
     created: ProductMetricComparisonDto;
     /**
-     *
+     * Удалено за период
      * @type {ProductMetricComparisonDto}
      * @memberof ProductGrowthDto
      */

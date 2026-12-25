@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,121 +29,121 @@ import {
 } from './BookingServicePriceDto';
 
 /**
- * BookingServiceDto.
+ * Поле BookingServiceDto.
  * @export
  * @interface BookingServiceDto
  */
 export interface BookingServiceDto {
     /**
-     * ID
+     * ID сущности
      * @type {string}
      * @memberof BookingServiceDto
      */
     id: string;
     /**
-     *
+     * Версия для защиты от перезаписи чужих изменений
      * @type {number}
      * @memberof BookingServiceDto
      */
     revision: number;
     /**
-     *
+     * Изменения базовой цены по датам и цены специалистов
      * @type {Array<BookingServicePriceDto>}
      * @memberof BookingServiceDto
      */
     prices?: Array<BookingServicePriceDto>;
     /**
-     * , service-photo
+     * Фото услуги, загруженное через service-photo
      * @type {string}
      * @memberof BookingServiceDto
      */
     photoUrl?: string | null;
     /**
-     *
+     * Описание услуги для клиента
      * @type {string}
      * @memberof BookingServiceDto
      */
     description?: string;
     /**
-     *
+     * Название услуги
      * @type {string}
      * @memberof BookingServiceDto
      */
     name: string;
     /**
-     * ; null
+     * Категория услуг этого проекта; null означает без категории
      * @type {string}
      * @memberof BookingServiceDto
      */
     categoryId: string | null;
     /**
-     *
+     * Формат услуги
      * @type {BookingServiceType}
      * @memberof BookingServiceDto
      */
     type: BookingServiceType;
     /**
-     *
+     * Длительность в минутах
      * @type {number}
      * @memberof BookingServiceDto
      */
     durationMinutes: number;
     /**
-     *
+     * Перерыв после услуги в минутах
      * @type {number}
      * @memberof BookingServiceDto
      */
     bufferMinutes: number;
     /**
-     *
+     * Цена одного места в минимальных единицах валюты
      * @type {number}
      * @memberof BookingServiceDto
      */
     priceMinor: number;
     /**
-     *
+     * Код валюты из общего справочника
      * @type {string}
      * @memberof BookingServiceDto
      */
     currencyCode: string;
     /**
-     * ; 1
+     * Вместимость; для индивидуальной услуги 1
      * @type {number}
      * @memberof BookingServiceDto
      */
     defaultCapacity: number;
     /**
-     *
+     * Максимальное количество мест в заявке
      * @type {number}
      * @memberof BookingServiceDto
      */
     maxSeatsPerBooking: number;
     /**
-     *
+     * Разрешить лист ожидания
      * @type {boolean}
      * @memberof BookingServiceDto
      */
     waitlistEnabled: boolean;
     /**
-     *
+     * Автоматически записывать согласившихся клиентов из листа ожидания
      * @type {boolean}
      * @memberof BookingServiceDto
      */
     waitlistAutoPromote?: boolean;
     /**
-     *
+     * Ресурс по умолчанию
      * @type {string}
      * @memberof BookingServiceDto
      */
     defaultResourceId: string | null;
     /**
-     *
+     * Услуга активна и доступна для новых записей
      * @type {boolean}
      * @memberof BookingServiceDto
      */
     isActive: boolean;
     /**
-     * ; ,
+     * Текущее название категории; пустая строка, если категория не выбрана
      * @type {string}
      * @memberof BookingServiceDto
      */

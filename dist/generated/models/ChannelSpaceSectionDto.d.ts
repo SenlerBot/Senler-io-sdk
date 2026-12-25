@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,49 +10,49 @@
  * Do not edit the class manually.
  */
 /**
- * ChannelSpaceSectionDto.
+ * Поле ChannelSpaceSectionDto.
  * @export
  * @interface ChannelSpaceSectionDto
  */
 export interface ChannelSpaceSectionDto {
     /**
-     * ID
+     * Стабильный ID раздела для этого типа канала
      * @type {string}
      * @memberof ChannelSpaceSectionDto
      */
     id: string;
     /**
-     *
+     * Название раздела на русском языке
      * @type {string}
      * @memberof ChannelSpaceSectionDto
      */
     labelRu: string;
     /**
-     *
+     * Название раздела на английском языке
      * @type {string}
      * @memberof ChannelSpaceSectionDto
      */
     labelEn: string;
     /**
-     * ,
+     * Виды пространств, входящие в раздел
      * @type {Array<string>}
      * @memberof ChannelSpaceSectionDto
      */
     kinds: Array<ChannelSpaceSectionDtoKindsEnum>;
     /**
-     * ,
+     * Вид пространства, выбранный по умолчанию при открытии раздела
      * @type {string}
      * @memberof ChannelSpaceSectionDto
      */
     defaultKind: ChannelSpaceSectionDtoDefaultKindEnum;
     /**
-     *
+     * Общий визуальный тип пространств в разделе
      * @type {string}
      * @memberof ChannelSpaceSectionDto
      */
     spaceType: ChannelSpaceSectionDtoSpaceTypeEnum;
     /**
-     *
+     * Количество пространств в этом разделе для выбранного канала
      * @type {number}
      * @memberof ChannelSpaceSectionDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,31 +14,31 @@
 
 import { mapValues } from '../runtime';
 /**
- * EventReactionAssetDto.
+ * Поле EventReactionAssetDto.
  * @export
  * @interface EventReactionAssetDto
  */
 export interface EventReactionAssetDto {
     /**
-     *
+     * Читаемая подпись реакции платформы
      * @type {string}
      * @memberof EventReactionAssetDto
      */
     label?: string;
     /**
-     *
+     * Статичная картинка реакции
      * @type {string}
      * @memberof EventReactionAssetDto
      */
     staticUrl?: string;
     /**
-     *
+     * Малая анимация реакции
      * @type {string}
      * @memberof EventReactionAssetDto
      */
     smallAnimationUrl?: string;
     /**
-     *
+     * Большая анимация реакции
      * @type {string}
      * @memberof EventReactionAssetDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -18,67 +18,67 @@ import type { AgentContextDto } from './AgentContextDto';
 import type { AgentMetricItemDto } from './AgentMetricItemDto';
 import type { PeriodInfoDto } from './PeriodInfoDto';
 /**
- * DrillDownByAgentResponseDto.
+ * Поле DrillDownByAgentResponseDto.
  * @export
  * @interface DrillDownByAgentResponseDto
  */
 export interface DrillDownByAgentResponseDto {
     /**
-     *
+     * Контекст агента
      * @type {AgentContextDto}
      * @memberof DrillDownByAgentResponseDto
      */
     agent: AgentContextDto;
     /**
-     *
+     * Анализируемый период
      * @type {PeriodInfoDto}
      * @memberof DrillDownByAgentResponseDto
      */
     period: PeriodInfoDto;
     /**
-     *
+     * Режим и описание оценки
      * @type {EvaluationInfoDto}
      * @memberof DrillDownByAgentResponseDto
      */
     evaluationInfo: EvaluationInfoDto;
     /**
-     * (, , )
+     * Общая статистика агента (диалоги, сообщения, ошибки)
      * @type {AgentOverallStatsDto}
      * @memberof DrillDownByAgentResponseDto
      */
     overallStats: AgentOverallStatsDto;
     /**
-     * ( score)
+     * Метрики агента (отсортированы по score)
      * @type {Array<AgentMetricItemDto>}
      * @memberof DrillDownByAgentResponseDto
      */
     metrics: Array<AgentMetricItemDto>;
     /**
-     *
+     * Временной ряд агента
      * @type {Array<AgentTimeSeriesPointDto>}
      * @memberof DrillDownByAgentResponseDto
      */
     timeSeries: Array<AgentTimeSeriesPointDto>;
     /**
-     *
+     * Общее количество метрик у агента
      * @type {number}
      * @memberof DrillDownByAgentResponseDto
      */
     totalMetrics: number;
     /**
-     *
+     * Метрик с отклонением в нежелательную сторону
      * @type {number}
      * @memberof DrillDownByAgentResponseDto
      */
     badCount: number;
     /**
-     * ( / )
+     * Пустое состояние (нет данных / нет проблем)
      * @type {EmptyStateDto}
      * @memberof DrillDownByAgentResponseDto
      */
     emptyState?: EmptyStateDto;
     /**
-     *
+     * Применённые фильтры
      * @type {AppliedFiltersDto}
      * @memberof DrillDownByAgentResponseDto
      */

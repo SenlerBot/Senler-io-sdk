@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * LandingDomainResolutionDto.
+ * Поле LandingDomainResolutionDto.
  * @export
  * @interface LandingDomainResolutionDto
  */
 export interface LandingDomainResolutionDto {
     /**
-     * ID
+     * Публичный ID проекта
      * @type {string}
      * @memberof LandingDomainResolutionDto
      */
     projectPublicId: string;
     /**
-     * ID
+     * Публичный ID опубликованного лендинга
      * @type {string}
      * @memberof LandingDomainResolutionDto
      */
     landingPublicId: string;
     /**
-     * HTTPS- query-
+     * Канонический HTTPS-адрес без query-параметров
      * @type {string}
      * @memberof LandingDomainResolutionDto
      */

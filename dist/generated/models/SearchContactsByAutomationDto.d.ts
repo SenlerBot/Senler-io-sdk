@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,67 +10,67 @@
  * Do not edit the class manually.
  */
 /**
- * SearchContactsByAutomationDto.
+ * Поле SearchContactsByAutomationDto.
  * @export
  * @interface SearchContactsByAutomationDto
  */
 export interface SearchContactsByAutomationDto {
     /**
-     *
+     * История подходящих шагов или только последний шаг контакта
      * @type {string}
      * @memberof SearchContactsByAutomationDto
      */
     taskScope?: SearchContactsByAutomationDtoTaskScopeEnum;
     /**
-     * UUID
+     * UUID нажатой кнопки шага
      * @type {string}
      * @memberof SearchContactsByAutomationDto
      */
     buttonId?: string;
     /**
-     * UUID
+     * UUID проекта
      * @type {string}
      * @memberof SearchContactsByAutomationDto
      */
     projectId: string;
     /**
-     * ID
+     * ID автоматизации
      * @type {string}
      * @memberof SearchContactsByAutomationDto
      */
     automationId: string;
     /**
-     * UUID . ; .
+     * UUID каналов. Без значения используются все доступные каналы; пустой массив не возвращает контактов.
      * @type {Array<string>}
      * @memberof SearchContactsByAutomationDto
      */
     channelIds?: Array<string>;
     /**
-     * UUID
+     * UUID шага автоматизации
      * @type {string}
      * @memberof SearchContactsByAutomationDto
      */
     nodeId?: string;
     /**
-     * . .
+     * Статус шага. Без значения возвращаются контакты с любым статусом.
      * @type {string}
      * @memberof SearchContactsByAutomationDto
      */
     status?: SearchContactsByAutomationDtoStatusEnum;
     /**
-     * ID , 24 . channel_id, .
+     * ID контакта в проекте, 24 шестнадцатеричных символа. Канал указывается отдельно в channel_id, если метод поддерживает выбор канала.
      * @type {string}
      * @memberof SearchContactsByAutomationDto
      */
     contactId?: string;
     /**
-     *
+     * Курсор следующей страницы
      * @type {string}
      * @memberof SearchContactsByAutomationDto
      */
     cursor?: string;
     /**
-     *
+     * Максимум контактов в странице
      * @type {number}
      * @memberof SearchContactsByAutomationDto
      */

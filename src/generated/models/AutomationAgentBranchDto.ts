@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,25 +14,25 @@
 
 import { mapValues } from '../runtime';
 /**
- * AutomationAgentBranchDto.
+ * Поле AutomationAgentBranchDto.
  * @export
  * @interface AutomationAgentBranchDto
  */
 export interface AutomationAgentBranchDto {
     /**
-     * UUID .
+     * Стабильный UUID дополнительного выхода агента.
      * @type {string}
      * @memberof AutomationAgentBranchDto
      */
     branchId: string;
     /**
-     * .
+     * Название дополнительного выхода.
      * @type {string}
      * @memberof AutomationAgentBranchDto
      */
     name: string;
     /**
-     * , .
+     * Условие, при котором агент должен выбрать этот выход.
      * @type {string}
      * @memberof AutomationAgentBranchDto
      */

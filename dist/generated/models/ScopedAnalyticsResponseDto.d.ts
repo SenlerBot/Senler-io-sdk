@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,97 +22,97 @@ import type { PlatformStats } from './PlatformStats';
 import type { AgentUsageStats } from './AgentUsageStats';
 import type { ModelsByType } from './ModelsByType';
 /**
- * ScopedAnalyticsResponseDto.
+ * Поле ScopedAnalyticsResponseDto.
  * @export
  * @interface ScopedAnalyticsResponseDto
  */
 export interface ScopedAnalyticsResponseDto {
     /**
-     * ()
+     * Период анализа (начало)
      * @type {string}
      * @memberof ScopedAnalyticsResponseDto
      */
     periodStart: string;
     /**
-     * ()
+     * Период анализа (конец)
      * @type {string}
      * @memberof ScopedAnalyticsResponseDto
      */
     periodEnd: string;
     /**
-     *
+     * Общая статистика
      * @type {AnalyticsOverview}
      * @memberof ScopedAnalyticsResponseDto
      */
     overview: AnalyticsOverview;
     /**
-     *
+     * Сравнение с предыдущим периодом
      * @type {ComparisonMetrics}
      * @memberof ScopedAnalyticsResponseDto
      */
     comparison?: ComparisonMetrics;
     /**
-     * ( )
+     * Статистика по типам событий (отсортировано по убыванию)
      * @type {Array<EventTypeStats>}
      * @memberof ScopedAnalyticsResponseDto
      */
     eventTypes: Array<EventTypeStats>;
     /**
-     * -10 ( events_count DESC)
+     * Топ-10 серверов (отсортировано по events_count DESC)
      * @type {Array<ServerUsageStats>}
      * @memberof ScopedAnalyticsResponseDto
      */
     topServers: Array<ServerUsageStats>;
     /**
-     * ( )
+     * Временной ряд событий (хронологический порядок)
      * @type {Array<TimeSeriesDataPoint>}
      * @memberof ScopedAnalyticsResponseDto
      */
     timeSeries: Array<TimeSeriesDataPoint>;
     /**
-     * , . ; . unavailable_storage_stats.
+     * Текущее количество записей во всей системе, независимо от периода. Только для общей административной аналитики; для проекта или приложения массив пустой. Недоступные источники перечислены в unavailable_storage_stats.
      * @type {Array<StorageStats>}
      * @memberof ScopedAnalyticsResponseDto
      */
     storageStats: Array<StorageStats>;
     /**
-     * , . .
+     * Названия хранилищ, техническую статистику которых временно не удалось получить. Их количество записей не подменяется нулём.
      * @type {Array<string>}
      * @memberof ScopedAnalyticsResponseDto
      */
     unavailableStorageStats?: Array<string>;
     /**
-     * , ,
+     * Расходы событий без административных оплат, балансов, выручки и маржи
      * @type {ScopedFinancialMetrics}
      * @memberof ScopedAnalyticsResponseDto
      */
     financial?: ScopedFinancialMetrics;
     /**
-     *
+     * Статистика сообщений
      * @type {MessageMetrics}
      * @memberof ScopedAnalyticsResponseDto
      */
     messages?: MessageMetrics;
     /**
-     * AI (-10, count DESC)
+     * Статистика моделей AI по типам (топ-10, отсортировано по count DESC)
      * @type {ModelsByType}
      * @memberof ScopedAnalyticsResponseDto
      */
     modelsByType?: ModelsByType;
     /**
-     * -10 ( events_count DESC)
+     * Топ-10 агентов (отсортировано по events_count DESC)
      * @type {Array<AgentUsageStats>}
      * @memberof ScopedAnalyticsResponseDto
      */
     topAgents?: Array<AgentUsageStats>;
     /**
-     * -10 ( events_count DESC)
+     * Топ-10 проектов (отсортировано по events_count DESC)
      * @type {Array<ProjectUsageStats>}
      * @memberof ScopedAnalyticsResponseDto
      */
     topProjects?: Array<ProjectUsageStats>;
     /**
-     * ( events_count DESC)
+     * Статистика по платформам (отсортировано по events_count DESC)
      * @type {Array<PlatformStats>}
      * @memberof ScopedAnalyticsResponseDto
      */

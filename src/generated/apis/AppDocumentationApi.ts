@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -263,8 +264,8 @@ export interface UpdateDocumentationTablesRequest {
 export class AppDocumentationApi extends runtime.BaseAPI {
 
     /**
-     * .
-     *
+     * Удаляет файл приложения вместе с его поисковым документом.
+     * Удалить файл документации приложения
      */
     async deleteDocumentationFilesRaw(requestParameters: DeleteDocumentationFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
         if (requestParameters['appId'] == null) {
@@ -289,11 +290,7 @@ export class AppDocumentationApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_documentation"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_documentation"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/documentation/files/{id}`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'DELETE',
@@ -305,16 +302,16 @@ export class AppDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Удаляет файл приложения вместе с его поисковым документом.
+     * Удалить файл документации приложения
      */
     async deleteDocumentationFiles(requestParameters: DeleteDocumentationFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.deleteDocumentationFilesRaw(requestParameters, initOverrides);
     }
 
     /**
-     * . , .
-     *
+     * Помечает выбранную папку удалённой. Вложенные страницы, таблицы и подпапки удаляются отдельно.
+     * Удалить папку документации приложения
      */
     async deleteDocumentationFoldersRaw(requestParameters: DeleteDocumentationFoldersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
         if (requestParameters['appId'] == null) {
@@ -339,11 +336,7 @@ export class AppDocumentationApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_documentation"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_documentation"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/documentation/folders/{id}`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'DELETE',
@@ -355,16 +348,16 @@ export class AppDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , .
-     *
+     * Помечает выбранную папку удалённой. Вложенные страницы, таблицы и подпапки удаляются отдельно.
+     * Удалить папку документации приложения
      */
     async deleteDocumentationFolders(requestParameters: DeleteDocumentationFoldersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.deleteDocumentationFoldersRaw(requestParameters, initOverrides);
     }
 
     /**
-     * Markdown-.
-     *
+     * Удаляет все языковые варианты одной логической Markdown-страницы.
+     * Удалить страницу документации приложения
      */
     async deleteDocumentationPagesRaw(requestParameters: DeleteDocumentationPagesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
         if (requestParameters['appId'] == null) {
@@ -389,11 +382,7 @@ export class AppDocumentationApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_documentation"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_documentation"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/documentation/pages/{id}`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'DELETE',
@@ -405,16 +394,16 @@ export class AppDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * Markdown-.
-     *
+     * Удаляет все языковые варианты одной логической Markdown-страницы.
+     * Удалить страницу документации приложения
      */
     async deleteDocumentationPages(requestParameters: DeleteDocumentationPagesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.deleteDocumentationPagesRaw(requestParameters, initOverrides);
     }
 
     /**
-     * .
-     *
+     * Удаляет таблицу приложения вместе с её поисковым документом.
+     * Удалить таблицу документации приложения
      */
     async deleteDocumentationTablesRaw(requestParameters: DeleteDocumentationTablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
         if (requestParameters['appId'] == null) {
@@ -439,11 +428,7 @@ export class AppDocumentationApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_documentation"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_documentation"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/documentation/tables/{id}`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'DELETE',
@@ -455,16 +440,16 @@ export class AppDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Удаляет таблицу приложения вместе с её поисковым документом.
+     * Удалить таблицу документации приложения
      */
     async deleteDocumentationTables(requestParameters: DeleteDocumentationTablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.deleteDocumentationTablesRaw(requestParameters, initOverrides);
     }
 
     /**
-     * Markdown- .
-     * Markdown-
+     * Создаёт редактируемую Markdown-страницу на выбранном языке.
+     * Создать Markdown-файл документации приложения
      */
     async documentationFilesRaw(requestParameters: DocumentationFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeFileResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -491,11 +476,7 @@ export class AppDocumentationApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_documentation"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_documentation"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/documentation/files`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))),
             method: 'POST',
@@ -508,8 +489,8 @@ export class AppDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * Markdown- .
-     * Markdown-
+     * Создаёт редактируемую Markdown-страницу на выбранном языке.
+     * Создать Markdown-файл документации приложения
      */
     async documentationFiles(requestParameters: DocumentationFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeFileResponseDto> {
         const response = await this.documentationFilesRaw(requestParameters, initOverrides);
@@ -517,8 +498,8 @@ export class AppDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * PNG, JPEG, WebP GIF . 20 40 . , JSON.
-     * URL attachment_id
+     * Сохраняет оригинал PNG, JPEG, WebP или GIF в документацию приложения через обычную загрузку базы данных. Максимум 20 МБ и 40 мегапикселей. Язык, папка и распознавание задаются в JSON.
+     * Загрузить изображение документации приложения по URL или attachment_id
      */
     async documentationFilesFromUrlRaw(requestParameters: DocumentationFilesFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeFileResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -545,11 +526,7 @@ export class AppDocumentationApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_documentation"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_documentation"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/documentation/files/from-url`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))),
             method: 'POST',
@@ -562,8 +539,8 @@ export class AppDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * PNG, JPEG, WebP GIF . 20 40 . , JSON.
-     * URL attachment_id
+     * Сохраняет оригинал PNG, JPEG, WebP или GIF в документацию приложения через обычную загрузку базы данных. Максимум 20 МБ и 40 мегапикселей. Язык, папка и распознавание задаются в JSON.
+     * Загрузить изображение документации приложения по URL или attachment_id
      */
     async documentationFilesFromUrl(requestParameters: DocumentationFilesFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeFileResponseDto> {
         const response = await this.documentationFilesFromUrlRaw(requestParameters, initOverrides);
@@ -571,8 +548,8 @@ export class AppDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * ZIP .
-     *
+     * Сканирует файл или ZIP без импорта и возвращает варианты затрат.
+     * Оценить распознавание изображений документации приложения
      */
     async documentationFilesRecognitionEstimateRaw(requestParameters: DocumentationFilesRecognitionEstimateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeImageRecognitionEstimateResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -604,11 +581,7 @@ export class AppDocumentationApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_documentation"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_documentation"]]]);
         const consumes: runtime.Consume[] = [
             { contentType: 'multipart/form-data' },
         ];
@@ -645,8 +618,8 @@ export class AppDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * ZIP .
-     *
+     * Сканирует файл или ZIP без импорта и возвращает варианты затрат.
+     * Оценить распознавание изображений документации приложения
      */
     async documentationFilesRecognitionEstimate(requestParameters: DocumentationFilesRecognitionEstimateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeImageRecognitionEstimateResponseDto> {
         const response = await this.documentationFilesRecognitionEstimateRaw(requestParameters, initOverrides);
@@ -654,8 +627,8 @@ export class AppDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Загружает один файл, назначает ему язык и запускает извлечение содержимого.
+     * Загрузить файл документации приложения
      */
     async documentationFilesUploadRaw(requestParameters: DocumentationFilesUploadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeFileResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -687,11 +660,7 @@ export class AppDocumentationApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_documentation"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_documentation"]]]);
         const consumes: runtime.Consume[] = [
             { contentType: 'multipart/form-data' },
         ];
@@ -740,8 +709,8 @@ export class AppDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Загружает один файл, назначает ему язык и запускает извлечение содержимого.
+     * Загрузить файл документации приложения
      */
     async documentationFilesUpload(requestParameters: DocumentationFilesUploadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeFileResponseDto> {
         const response = await this.documentationFilesUploadRaw(requestParameters, initOverrides);
@@ -749,8 +718,8 @@ export class AppDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * ZIP .
-     * ZIP-
+     * Импортирует структуру папок и файлов из ZIP с единым выбранным языком.
+     * Загрузить ZIP-архив документации приложения
      */
     async documentationFilesUploadArchiveRaw(requestParameters: DocumentationFilesUploadArchiveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<UploadKnowledgeArchiveResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -782,11 +751,7 @@ export class AppDocumentationApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_documentation"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_documentation"]]]);
         const consumes: runtime.Consume[] = [
             { contentType: 'multipart/form-data' },
         ];
@@ -835,8 +800,8 @@ export class AppDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * ZIP .
-     * ZIP-
+     * Импортирует структуру папок и файлов из ZIP с единым выбранным языком.
+     * Загрузить ZIP-архив документации приложения
      */
     async documentationFilesUploadArchive(requestParameters: DocumentationFilesUploadArchiveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UploadKnowledgeArchiveResponseDto> {
         const response = await this.documentationFilesUploadArchiveRaw(requestParameters, initOverrides);
@@ -844,8 +809,8 @@ export class AppDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Создаёт папку в документации приложения после проверки права на управление.
+     * Создать папку документации приложения
      */
     async documentationFoldersRaw(requestParameters: DocumentationFoldersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeFolderResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -872,11 +837,7 @@ export class AppDocumentationApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_documentation"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_documentation"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/documentation/folders`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))),
             method: 'POST',
@@ -889,8 +850,8 @@ export class AppDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Создаёт папку в документации приложения после проверки права на управление.
+     * Создать папку документации приложения
      */
     async documentationFolders(requestParameters: DocumentationFoldersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeFolderResponseDto> {
         const response = await this.documentationFoldersRaw(requestParameters, initOverrides);
@@ -898,8 +859,8 @@ export class AppDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Создаёт таблицу базы данных приложения на выбранном языке.
+     * Создать таблицу документации приложения
      */
     async documentationTablesRaw(requestParameters: DocumentationTablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -926,11 +887,7 @@ export class AppDocumentationApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_documentation"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_documentation"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/documentation/tables`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))),
             method: 'POST',
@@ -943,8 +900,8 @@ export class AppDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Создаёт таблицу базы данных приложения на выбранном языке.
+     * Создать таблицу документации приложения
      */
     async documentationTables(requestParameters: DocumentationTablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableResponseDto> {
         const response = await this.documentationTablesRaw(requestParameters, initOverrides);
@@ -952,8 +909,8 @@ export class AppDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Импортирует табличный файл в базу данных приложения и назначает ему язык.
+     * Загрузить таблицу документации приложения
      */
     async documentationTablesUploadRaw(requestParameters: DocumentationTablesUploadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -985,11 +942,7 @@ export class AppDocumentationApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_documentation"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_documentation"]]]);
         const consumes: runtime.Consume[] = [
             { contentType: 'multipart/form-data' },
         ];
@@ -1034,8 +987,8 @@ export class AppDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Импортирует табличный файл в базу данных приложения и назначает ему язык.
+     * Загрузить таблицу документации приложения
      */
     async documentationTablesUpload(requestParameters: DocumentationTablesUploadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableResponseDto> {
         const response = await this.documentationTablesUploadRaw(requestParameters, initOverrides);
@@ -1043,8 +996,8 @@ export class AppDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * slug, URL, .
-     *
+     * Возвращает slug, публичный URL, доступные языки и состояние публикации.
+     * Получить настройки документации приложения
      */
     async getDocumentationRaw(requestParameters: GetDocumentationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppDocumentationSettingsResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -1062,11 +1015,7 @@ export class AppDocumentationApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/documentation`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))),
             method: 'GET',
@@ -1078,8 +1027,8 @@ export class AppDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * slug, URL, .
-     *
+     * Возвращает slug, публичный URL, доступные языки и состояние публикации.
+     * Получить настройки документации приложения
      */
     async getDocumentation(requestParameters: GetDocumentationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppDocumentationSettingsResponseDto> {
         const response = await this.getDocumentationRaw(requestParameters, initOverrides);
@@ -1087,8 +1036,8 @@ export class AppDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает файл только после проверки его принадлежности выбранному приложению.
+     * Получить файл документации приложения
      */
     async getDocumentationFilesRaw(requestParameters: GetDocumentationFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeFileResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -1113,11 +1062,7 @@ export class AppDocumentationApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/documentation/files/{id}`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -1129,8 +1074,8 @@ export class AppDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает файл только после проверки его принадлежности выбранному приложению.
+     * Получить файл документации приложения
      */
     async getDocumentationFiles(requestParameters: GetDocumentationFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeFileResponseDto> {
         const response = await this.getDocumentationFilesRaw(requestParameters, initOverrides);
@@ -1138,8 +1083,8 @@ export class AppDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * Markdown-.
-     *
+     * Возвращает русскую и английскую версии одной Markdown-страницы.
+     * Получить логическую страницу документации приложения
      */
     async getDocumentationPagesRaw(requestParameters: GetDocumentationPagesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppDocumentationPageResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -1164,11 +1109,7 @@ export class AppDocumentationApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/documentation/pages/{id}`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -1180,8 +1121,8 @@ export class AppDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * Markdown-.
-     *
+     * Возвращает русскую и английскую версии одной Markdown-страницы.
+     * Получить логическую страницу документации приложения
      */
     async getDocumentationPages(requestParameters: GetDocumentationPagesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppDocumentationPageResponseDto> {
         const response = await this.getDocumentationPagesRaw(requestParameters, initOverrides);
@@ -1189,8 +1130,8 @@ export class AppDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает папки, файлы и таблицы внутри вычисленной сервером области приложения.
+     * Получить ресурсы документации приложения
      */
     async getDocumentationResourcesRaw(requestParameters: GetDocumentationResourcesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeResourceListResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -1212,11 +1153,7 @@ export class AppDocumentationApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/documentation/resources`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))),
             method: 'GET',
@@ -1228,8 +1165,8 @@ export class AppDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает папки, файлы и таблицы внутри вычисленной сервером области приложения.
+     * Получить ресурсы документации приложения
      */
     async getDocumentationResources(requestParameters: GetDocumentationResourcesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeResourceListResponseDto> {
         const response = await this.getDocumentationResourcesRaw(requestParameters, initOverrides);
@@ -1237,8 +1174,8 @@ export class AppDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает ресурсы приложения по переданным идентификаторам без смены владельца.
+     * Получить выбранные ресурсы документации приложения
      */
     async getDocumentationResourcesResolveRaw(requestParameters: GetDocumentationResourcesResolveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeResourcesResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -1268,11 +1205,7 @@ export class AppDocumentationApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/documentation/resources/resolve`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))),
             method: 'GET',
@@ -1284,8 +1217,8 @@ export class AppDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает ресурсы приложения по переданным идентификаторам без смены владельца.
+     * Получить выбранные ресурсы документации приложения
      */
     async getDocumentationResourcesResolve(requestParameters: GetDocumentationResourcesResolveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeResourcesResponseDto> {
         const response = await this.getDocumentationResourcesResolveRaw(requestParameters, initOverrides);
@@ -1293,8 +1226,8 @@ export class AppDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Ищет файлы и таблицы только в базе данных выбранного приложения.
+     * Искать в документации приложения
      */
     async getDocumentationSearchRaw(requestParameters: GetDocumentationSearchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PaginatedKnowledgeBaseSearchResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -1343,11 +1276,7 @@ export class AppDocumentationApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/documentation/search`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))),
             method: 'GET',
@@ -1359,8 +1288,8 @@ export class AppDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Ищет файлы и таблицы только в базе данных выбранного приложения.
+     * Искать в документации приложения
      */
     async getDocumentationSearch(requestParameters: GetDocumentationSearchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PaginatedKnowledgeBaseSearchResponseDto> {
         const response = await this.getDocumentationSearchRaw(requestParameters, initOverrides);
@@ -1368,8 +1297,8 @@ export class AppDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает таблицу только из области документации выбранного приложения.
+     * Получить таблицу документации приложения
      */
     async getDocumentationTablesRaw(requestParameters: GetDocumentationTablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -1394,11 +1323,7 @@ export class AppDocumentationApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/documentation/tables/{id}`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -1410,8 +1335,8 @@ export class AppDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает таблицу только из области документации выбранного приложения.
+     * Получить таблицу документации приложения
      */
     async getDocumentationTables(requestParameters: GetDocumentationTablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableResponseDto> {
         const response = await this.getDocumentationTablesRaw(requestParameters, initOverrides);
@@ -1419,8 +1344,8 @@ export class AppDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * slug, redirect-.
-     * slug
+     * Сохраняет уникальный публичный slug, оставляя прежнее значение redirect-алиасом.
+     * Обновить публичный slug документации приложения
      */
     async updateDocumentationRaw(requestParameters: UpdateDocumentationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppDocumentationSettingsResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -1447,11 +1372,7 @@ export class AppDocumentationApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_documentation"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_documentation"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/documentation`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))),
             method: 'PATCH',
@@ -1464,8 +1385,8 @@ export class AppDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * slug, redirect-.
-     * slug
+     * Сохраняет уникальный публичный slug, оставляя прежнее значение redirect-алиасом.
+     * Обновить публичный slug документации приложения
      */
     async updateDocumentation(requestParameters: UpdateDocumentationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppDocumentationSettingsResponseDto> {
         const response = await this.updateDocumentationRaw(requestParameters, initOverrides);
@@ -1473,8 +1394,8 @@ export class AppDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , .
-     *
+     * Обновляет заголовок, содержимое, язык или расположение файла приложения.
+     * Обновить файл документации приложения
      */
     async updateDocumentationFilesRaw(requestParameters: UpdateDocumentationFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeFileResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -1508,11 +1429,7 @@ export class AppDocumentationApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_documentation"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_documentation"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/documentation/files/{id}`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -1525,8 +1442,8 @@ export class AppDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , .
-     *
+     * Обновляет заголовок, содержимое, язык или расположение файла приложения.
+     * Обновить файл документации приложения
      */
     async updateDocumentationFiles(requestParameters: UpdateDocumentationFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeFileResponseDto> {
         const response = await this.updateDocumentationFilesRaw(requestParameters, initOverrides);
@@ -1534,8 +1451,8 @@ export class AppDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Изменяет название или родительскую папку внутри документации приложения.
+     * Обновить папку документации приложения
      */
     async updateDocumentationFoldersRaw(requestParameters: UpdateDocumentationFoldersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeFolderResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -1569,11 +1486,7 @@ export class AppDocumentationApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_documentation"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_documentation"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/documentation/folders/{id}`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -1586,8 +1499,8 @@ export class AppDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Изменяет название или родительскую папку внутри документации приложения.
+     * Обновить папку документации приложения
      */
     async updateDocumentationFolders(requestParameters: UpdateDocumentationFoldersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeFolderResponseDto> {
         const response = await this.updateDocumentationFoldersRaw(requestParameters, initOverrides);
@@ -1595,8 +1508,8 @@ export class AppDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * Markdown- .
-     *
+     * Сохраняет полный порядок папок и логических Markdown-страниц внутри выбранной папки.
+     * Изменить порядок публичного меню документации приложения
      */
     async updateDocumentationOrderRaw(requestParameters: UpdateDocumentationOrderRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
         if (requestParameters['appId'] == null) {
@@ -1623,11 +1536,7 @@ export class AppDocumentationApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_documentation"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_documentation"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/documentation/order`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))),
             method: 'PUT',
@@ -1640,16 +1549,16 @@ export class AppDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * Markdown- .
-     *
+     * Сохраняет полный порядок папок и логических Markdown-страниц внутри выбранной папки.
+     * Изменить порядок публичного меню документации приложения
      */
     async updateDocumentationOrder(requestParameters: UpdateDocumentationOrderRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.updateDocumentationOrderRaw(requestParameters, initOverrides);
     }
 
     /**
-     * , Markdown-.
-     *
+     * Одним запросом создаёт, обновляет или удаляет языковые варианты общей Markdown-страницы.
+     * Обновить переводы страницы документации приложения
      */
     async updateDocumentationPagesRaw(requestParameters: UpdateDocumentationPagesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppDocumentationPageResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -1683,11 +1592,7 @@ export class AppDocumentationApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_documentation"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_documentation"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/documentation/pages/{id}`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -1700,8 +1605,8 @@ export class AppDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * , Markdown-.
-     *
+     * Одним запросом создаёт, обновляет или удаляет языковые варианты общей Markdown-страницы.
+     * Обновить переводы страницы документации приложения
      */
     async updateDocumentationPages(requestParameters: UpdateDocumentationPagesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppDocumentationPageResponseDto> {
         const response = await this.updateDocumentationPagesRaw(requestParameters, initOverrides);
@@ -1709,8 +1614,8 @@ export class AppDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Обновляет название, язык или расположение таблицы приложения.
+     * Обновить таблицу документации приложения
      */
     async updateDocumentationTablesRaw(requestParameters: UpdateDocumentationTablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -1744,11 +1649,7 @@ export class AppDocumentationApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_documentation"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_documentation"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/documentation/tables/{id}`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -1761,8 +1662,8 @@ export class AppDocumentationApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Обновляет название, язык или расположение таблицы приложения.
+     * Обновить таблицу документации приложения
      */
     async updateDocumentationTables(requestParameters: UpdateDocumentationTablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableResponseDto> {
         const response = await this.updateDocumentationTablesRaw(requestParameters, initOverrides);

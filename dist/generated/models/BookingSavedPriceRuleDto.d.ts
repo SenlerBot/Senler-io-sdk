@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,151 +10,151 @@
  * Do not edit the class manually.
  */
 /**
- * BookingSavedPriceRuleDto.
+ * Поле BookingSavedPriceRuleDto.
  * @export
  * @interface BookingSavedPriceRuleDto
  */
 export interface BookingSavedPriceRuleDto {
     /**
-     *
+     * Название правила или акции
      * @type {string}
      * @memberof BookingSavedPriceRuleDto
      */
     name: string;
     /**
-     *
+     * Механика расчёта
      * @type {string}
      * @memberof BookingSavedPriceRuleDto
      */
     kind: BookingSavedPriceRuleDtoKindEnum;
     /**
-     *
+     * Учитывать при расчёте
      * @type {boolean}
      * @memberof BookingSavedPriceRuleDto
      */
     enabled: boolean;
     /**
-     * , .
+     * Услуги, на которые распространяется правило. Пустой список означает все услуги
      * @type {Array<string>}
      * @memberof BookingSavedPriceRuleDto
      */
     serviceIds: Array<string>;
     /**
-     * .
+     * Специалисты. Пустой список означает всех специалистов
      * @type {Array<string>}
      * @memberof BookingSavedPriceRuleDto
      */
     specialistIds: Array<string>;
     /**
-     *
+     * Хотя бы одна из этих услуг должна входить в визит для подарка или комплекта
      * @type {Array<string>}
      * @memberof BookingSavedPriceRuleDto
      */
     triggerIds: Array<string>;
     /**
-     * .
+     * Любой из сегментов контакта. Пустой список означает всех клиентов
      * @type {Array<string>}
      * @memberof BookingSavedPriceRuleDto
      */
     segmentIds: Array<string>;
     /**
-     * ID , 24 . channel_id, .
+     * ID контакта в проекте, 24 шестнадцатеричных символа. Канал указывается отдельно в channel_id, если метод поддерживает выбор канала. Контакт для персональной скидки
      * @type {string}
      * @memberof BookingSavedPriceRuleDto
      */
     contactId?: string;
     /**
-     * ,
+     * Процент, сумма изменения или новая цена
      * @type {string}
      * @memberof BookingSavedPriceRuleDto
      */
     unit: BookingSavedPriceRuleDtoUnitEnum;
     /**
-     * .
+     * Целый процент либо сумма в минимальных единицах. Отрицательное изменение допускается для гибкой цены
      * @type {number}
      * @memberof BookingSavedPriceRuleDto
      */
     value: number;
     /**
-     *
+     * Валюта суммы или шага округления
      * @type {string}
      * @memberof BookingSavedPriceRuleDto
      */
     currencyCode: string;
     /**
-     *
+     * Шаг округления гибкой цены в минимальных единицах валюты
      * @type {number}
      * @memberof BookingSavedPriceRuleDto
      */
     rounding: number;
     /**
-     * ,
+     * Применять границы дат к визиту, созданию записи или обеим датам
      * @type {string}
      * @memberof BookingSavedPriceRuleDto
      */
     period: BookingSavedPriceRuleDtoPeriodEnum;
     /**
-     *
+     * Начало периода включительно
      * @type {Date}
      * @memberof BookingSavedPriceRuleDto
      */
     from?: Date;
     /**
-     *
+     * Конец периода включительно
      * @type {Date}
      * @memberof BookingSavedPriceRuleDto
      */
     to?: Date;
     /**
-     * (1) (7),
+     * Дни недели визита с понедельника (1) до воскресенья (7), пустой список означает каждый день
      * @type {Array<number>}
      * @memberof BookingSavedPriceRuleDto
      */
     weekdays: Array<number>;
     /**
-     *
+     * Начало интервала по часовому поясу проекта
      * @type {string}
      * @memberof BookingSavedPriceRuleDto
      */
     start?: string;
     /**
-     * ,
+     * Конец интервала, не включая эту минуту
      * @type {string}
      * @memberof BookingSavedPriceRuleDto
      */
     end?: string;
     /**
-     * ,
+     * Дней до визита, радиус дня рождения или номер каждого льготного визита
      * @type {number}
      * @memberof BookingSavedPriceRuleDto
      */
     threshold: number;
     /**
-     *
+     * Промокод без учёта регистра
      * @type {string}
      * @memberof BookingSavedPriceRuleDto
      */
     code?: string;
     /**
-     * ,
+     * Лимит использований, ноль означает без ограничений
      * @type {number}
      * @memberof BookingSavedPriceRuleDto
      */
     limit: number;
     /**
-     *
+     * Не более одного визита на контакт
      * @type {boolean}
      * @memberof BookingSavedPriceRuleDto
      */
     once: boolean;
     /**
-     *
+     * Применить персональную скидку к остатку после акции
      * @type {boolean}
      * @memberof BookingSavedPriceRuleDto
      */
     stack: boolean;
     /**
-     *
+     * Идентификатор правила
      * @type {string}
      * @memberof BookingSavedPriceRuleDto
      */

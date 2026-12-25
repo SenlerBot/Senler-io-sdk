@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,19 +11,19 @@
  */
 import type { AgentAssignmentPermissionDto } from './AgentAssignmentPermissionDto';
 /**
- * AgentAssignmentPolicyDto.
+ * Поле AgentAssignmentPolicyDto.
  * @export
  * @interface AgentAssignmentPolicyDto
  */
 export interface AgentAssignmentPolicyDto {
     /**
-     *
+     * Разрешить назначать выбранных агентов в текущий диалог
      * @type {boolean}
      * @memberof AgentAssignmentPolicyDto
      */
     enabled: boolean;
     /**
-     * .
+     * Разрешённые пары агент — роль. При включённом назначении нужна хотя бы одна пара
      * @type {Array<AgentAssignmentPermissionDto>}
      * @memberof AgentAssignmentPolicyDto
      */

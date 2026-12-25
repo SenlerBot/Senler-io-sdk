@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * AmbassadorWebhookRewardDto.
+ * Поле AmbassadorWebhookRewardDto.
  * @export
  * @interface AmbassadorWebhookRewardDto
  */
 export interface AmbassadorWebhookRewardDto {
     /**
-     *
+     * Тип награды
      * @type {string}
      * @memberof AmbassadorWebhookRewardDto
      */
     type: AmbassadorWebhookRewardDtoTypeEnum;
     /**
-     * ( )
+     * Номинал в рублях (не в копейках)
      * @type {number}
      * @memberof AmbassadorWebhookRewardDto
      */
     value: number;
     /**
-     * ,
+     * Точное обозначение рублей, настроенное для комнаты
      * @type {string}
      * @memberof AmbassadorWebhookRewardDto
      */

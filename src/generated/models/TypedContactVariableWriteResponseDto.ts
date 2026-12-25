@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,55 +14,55 @@
 
 import { mapValues } from '../runtime';
 /**
- * TypedContactVariableWriteResponseDto.
+ * Поле TypedContactVariableWriteResponseDto.
  * @export
  * @interface TypedContactVariableWriteResponseDto
  */
 export interface TypedContactVariableWriteResponseDto {
     /**
-     * ID
+     * ID контакта
      * @type {string}
      * @memberof TypedContactVariableWriteResponseDto
      */
     contactId: string;
     /**
-     * ID
+     * ID проекта
      * @type {string}
      * @memberof TypedContactVariableWriteResponseDto
      */
     projectId: string;
     /**
-     * ID (null = )
+     * ID приложения (null = обычная переменная контакта)
      * @type {string}
      * @memberof TypedContactVariableWriteResponseDto
      */
     appId: string | null;
     /**
-     *
+     * Имя переменной
      * @type {string}
      * @memberof TypedContactVariableWriteResponseDto
      */
     name: string;
     /**
-     *  (mixed type)
+     * Значение переменной (mixed type)
      * @type {{ [key: string]: any; }}
      * @memberof TypedContactVariableWriteResponseDto
      */
     value: { [key: string]: any; } | null;
     /**
-     *
+     * Дата создания
      * @type {Date}
      * @memberof TypedContactVariableWriteResponseDto
      */
     createdAt: Date;
     /**
-     *
+     * Дата обновления
      * @type {Date}
      * @memberof TypedContactVariableWriteResponseDto
      */
     updatedAt: Date;
     /**
-     * . if_absent false, .
+     * Выполнена ли запрошенная запись. Для if_absent равно false, если значение уже было.
      * @type {boolean}
      * @memberof TypedContactVariableWriteResponseDto
      */

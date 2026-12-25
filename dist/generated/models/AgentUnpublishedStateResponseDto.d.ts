@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,13 +10,13 @@
  * Do not edit the class manually.
  */
 /**
- * AgentUnpublishedStateResponseDto.
+ * Поле AgentUnpublishedStateResponseDto.
  * @export
  * @interface AgentUnpublishedStateResponseDto
  */
 export interface AgentUnpublishedStateResponseDto {
     /**
-     * ,
+     * Есть ли в черновике агента или связанных ресурсах изменения, которые ещё не опубликованы
      * @type {boolean}
      * @memberof AgentUnpublishedStateResponseDto
      */

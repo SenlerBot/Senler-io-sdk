@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,43 +14,43 @@
 
 import { mapValues } from '../runtime';
 /**
- * VariableSchemaDto.
+ * Поле VariableSchemaDto.
  * @export
  * @interface VariableSchemaDto
  */
 export interface VariableSchemaDto {
     /**
-     *
+     * Тип элементов массива
      * @type {string}
      * @memberof VariableSchemaDto
      */
     itemType?: VariableSchemaDtoItemTypeEnum;
     /**
-     * ( itemType=object)
+     * Схема элементов массива (для itemType=object)
      * @type {object}
      * @memberof VariableSchemaDto
      */
     itemSchema?: object;
     /**
-     * ( 1000, 100000)
+     * Максимальное количество элементов (по умолчанию 1000, максимум 100000)
      * @type {number}
      * @memberof VariableSchemaDto
      */
     maxItems?: number;
     /**
-     *
+     * Свойства объекта
      * @type {object}
      * @memberof VariableSchemaDto
      */
     properties?: object;
     /**
-     *
+     * Обязательные свойства
      * @type {Array<string>}
      * @memberof VariableSchemaDto
      */
     required?: Array<string>;
     /**
-     * ( 100)
+     * Максимальное количество свойств (по умолчанию 100)
      * @type {number}
      * @memberof VariableSchemaDto
      */

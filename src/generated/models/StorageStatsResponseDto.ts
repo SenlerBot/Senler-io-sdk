@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -50,139 +50,139 @@ import {
 } from './StorageTariffDto';
 
 /**
- * StorageStatsResponseDto.
+ * Поле StorageStatsResponseDto.
  * @export
  * @interface StorageStatsResponseDto
  */
 export interface StorageStatsResponseDto {
     /**
-     * ( )
+     * Общее количество файлов (кроме удаленных)
      * @type {number}
      * @memberof StorageStatsResponseDto
      */
     totalFiles: number;
     /**
-     * (file_size + preview_size)
+     * Общий размер в байтах (file_size + preview_size)
      * @type {number}
      * @memberof StorageStatsResponseDto
      */
     totalSize: number;
     /**
-     * ()
+     * Общий размер (форматированный)
      * @type {string}
      * @memberof StorageStatsResponseDto
      */
     totalSizeFormatted: string;
     /**
-     *
+     * Лимит хранилища по текущему тарифу в байтах
      * @type {number}
      * @memberof StorageStatsResponseDto
      */
     storageLimitBytes: number;
     /**
-     *
+     * Доступный остаток хранилища в байтах
      * @type {number}
      * @memberof StorageStatsResponseDto
      */
     availableSize: number;
     /**
-     * ()
+     * Доступный остаток хранилища (форматированный)
      * @type {string}
      * @memberof StorageStatsResponseDto
      */
     availableSizeFormatted: string;
     /**
-     *
+     * Процент занятого места от лимита
      * @type {number}
      * @memberof StorageStatsResponseDto
      */
     usagePercent: number;
     /**
-     *
+     * Занято больше лимита текущего тарифа
      * @type {boolean}
      * @memberof StorageStatsResponseDto
      */
     isOverLimit: boolean;
     /**
-     * ,
+     * Текущий тариф, из которого взят лимит хранилища
      * @type {StorageTariffDto}
      * @memberof StorageStatsResponseDto
      */
     tariff?: StorageTariffDto | null;
     /**
-     * (status = used)
+     * Количество использованных файлов (status = used)
      * @type {number}
      * @memberof StorageStatsResponseDto
      */
     usedFiles: number;
     /**
-     * ( )
+     * Размер использованных файлов в байтах (включая превью)
      * @type {number}
      * @memberof StorageStatsResponseDto
      */
     usedSize: number;
     /**
-     * ()
+     * Размер использованных файлов (форматированный)
      * @type {string}
      * @memberof StorageStatsResponseDto
      */
     usedSizeFormatted: string;
     /**
-     *
+     * Количество временных файлов
      * @type {number}
      * @memberof StorageStatsResponseDto
      */
     tempFiles: number;
     /**
-     * ( )
+     * Размер временных файлов в байтах (включая превью)
      * @type {number}
      * @memberof StorageStatsResponseDto
      */
     tempSize: number;
     /**
-     * ()
+     * Размер временных файлов (форматированный)
      * @type {string}
      * @memberof StorageStatsResponseDto
      */
     tempSizeFormatted: string;
     /**
-     * ,
+     * Количество вложений, ожидающих свободного места
      * @type {number}
      * @memberof StorageStatsResponseDto
      */
     quotaPendingFiles: number;
     /**
-     * ,
+     * Суммарный размер вложений, ожидающих свободного места
      * @type {number}
      * @memberof StorageStatsResponseDto
      */
     quotaPendingSize: number;
     /**
-     * ()
+     * Размер ожидающих вложений (форматированный)
      * @type {string}
      * @memberof StorageStatsResponseDto
      */
     quotaPendingSizeFormatted: string;
     /**
-     * (image, video, audio, document)
+     * Статистика по категориям медиа (image, video, audio, document)
      * @type {ByCategoryStatsDto}
      * @memberof StorageStatsResponseDto
      */
     byCategory: ByCategoryStatsDto;
     /**
-     * (widget, tg, vk, max, ai)
+     * Статистика по типу платформы (widget, tg, vk, max, ai)
      * @type {ByPlatformTypeStatsDto}
      * @memberof StorageStatsResponseDto
      */
     byPlatformType: ByPlatformTypeStatsDto;
     /**
-     *
+     * Статистика по продуктовому источнику файла
      * @type {ByStorageSourceStatsDto}
      * @memberof StorageStatsResponseDto
      */
     byStorageSource: ByStorageSourceStatsDto;
     /**
-     * 10
+     * Топ 10 диалогов по занятому месту
      * @type {Array<TopDialogDto>}
      * @memberof StorageStatsResponseDto
      */

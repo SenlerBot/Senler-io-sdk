@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,37 +22,37 @@ import {
 } from './KnowledgeFileResponseDto';
 
 /**
- * AppDocumentationPageResponseDto.
+ * Поле AppDocumentationPageResponseDto.
  * @export
  * @interface AppDocumentationPageResponseDto
  */
 export interface AppDocumentationPageResponseDto {
     /**
-     * UUID
+     * Стабильный UUID логической страницы
      * @type {string}
      * @memberof AppDocumentationPageResponseDto
      */
     pageId: string;
     /**
-     * ; null , slug
+     * Публичный адрес общей страницы; null у страниц, созданных до поддержки slug
      * @type {string}
      * @memberof AppDocumentationPageResponseDto
      */
     pageSlug: string | null;
     /**
-     * UUID
+     * UUID общей папки страницы
      * @type {string}
      * @memberof AppDocumentationPageResponseDto
      */
     folderId: string | null;
     /**
-     *
+     * Русский вариант страницы
      * @type {KnowledgeFileResponseDto}
      * @memberof AppDocumentationPageResponseDto
      */
     ru: KnowledgeFileResponseDto | null;
     /**
-     *
+     * Английский вариант страницы
      * @type {KnowledgeFileResponseDto}
      * @memberof AppDocumentationPageResponseDto
      */

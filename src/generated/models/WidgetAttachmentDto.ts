@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -50,115 +50,115 @@ import {
 } from './AttachmentFlagsDto';
 
 /**
- * . sticker . Telegram animated sticker mime_type=application/tgs: sticker animated, inline autoplay TGS renderer, preview_url fallback.
+ * Вложение виджета. sticker остаётся отдельным типом. Для Telegram animated sticker также возможен mime_type=application/tgs: такой sticker считается animated, но для inline autoplay клиенту нужен отдельный TGS renderer, иначе используйте preview_url как fallback.
  * @export
  * @interface WidgetAttachmentDto
  */
 export interface WidgetAttachmentDto {
     /**
-     * UUID ( React keys )
+     * UUID вложения (для React keys и идентификации)
      * @type {string}
      * @memberof WidgetAttachmentDto
      */
     id: string;
     /**
-     * ( ): photo - (JPG, PNG, WebP), video - (MP4, WebM), document - (PDF, DOCX), voice - (OGG, MP3), audio - /, sticker - , photo.
+     * Тип вложения (унифицированные названия): photo - изображения (JPG, PNG, WebP), video - видео файлы (MP4, WebM), document - документы (PDF, DOCX), voice - голосовые сообщения (OGG, MP3), audio - аудио файлы/музыка, sticker - отдельный тип платформенного стикера, не photo.
      * @type {string}
      * @memberof WidgetAttachmentDto
      */
     type: WidgetAttachmentDtoTypeEnum;
     /**
-     * . ready , content_url .
+     * Единый статус подготовки вложения. ready означает, что доступен content_url или вложение не требует файла.
      * @type {string}
      * @memberof WidgetAttachmentDto
      */
     status: WidgetAttachmentDtoStatusEnum;
     /**
-     * URL . storage_path source_url.
+     * URL вложения для показа или скачивания. Вычисляется из storage_path или безопасного source_url.
      * @type {string}
      * @memberof WidgetAttachmentDto
      */
     contentUrl?: string;
     /**
-     * URL . , content_url.
+     * URL превью. Пока оптимизированного превью нет, для изображений может совпадать с content_url.
      * @type {string}
      * @memberof WidgetAttachmentDto
      */
     previewUrl?: string;
     /**
-     *
+     * Название файла
      * @type {string}
      * @memberof WidgetAttachmentDto
      */
     name?: string;
     /**
-     *
+     * Размер файла в байтах
      * @type {number}
      * @memberof WidgetAttachmentDto
      */
     size?: number;
     /**
-     * MIME . animated sticker video/webm, Telegram animated sticker application/tgs.
+     * MIME тип файла. Для animated sticker чаще всего приходит video/webm, а для Telegram animated sticker также возможен application/tgs.
      * @type {string}
      * @memberof WidgetAttachmentDto
      */
     mimeType?: string;
     /**
-     * / ()
+     * Ширина изображения/видео (пиксели)
      * @type {number}
      * @memberof WidgetAttachmentDto
      */
     width?: number;
     /**
-     * / ()
+     * Высота изображения/видео (пиксели)
      * @type {number}
      * @memberof WidgetAttachmentDto
      */
     height?: number;
     /**
-     * / ()
+     * Длительность аудио/видео (секунды)
      * @type {number}
      * @memberof WidgetAttachmentDto
      */
     durationSeconds?: number;
     /**
-     * . animated sticker : flags.isAnimated=true. Inline autoplay mime_type=video/webm, application/tgs renderer fallback preview_url.
+     * Флаги вложения. Для animated sticker ориентир: flags.isAnimated=true. Inline autoplay возможен при mime_type=video/webm, а application/tgs требует отдельный renderer или fallback на preview_url.
      * @type {AttachmentFlagsDto}
      * @memberof WidgetAttachmentDto
      */
     flags?: AttachmentFlagsDto;
     /**
-     * : pending ( ), completed (), disabled (), failed ()
+     * Статус распознавания: pending (в процессе), completed (готово), disabled (отключено), failed (ошибка)
      * @type {string}
      * @memberof WidgetAttachmentDto
      */
     recognitionStatus?: WidgetAttachmentDtoRecognitionStatusEnum;
     /**
-     * ( )
+     * Данные распознавания (расшифровка голосового сообщения или описание изображения)
      * @type {AttachmentRecognitionDto}
      * @memberof WidgetAttachmentDto
      */
     recognition?: AttachmentRecognitionDto;
     /**
-     * ,
+     * Данные генерации для файлов, созданных агентом
      * @type {AttachmentGenerationDto}
      * @memberof WidgetAttachmentDto
      */
     generation?: AttachmentGenerationDto;
     /**
-     *
+     * Структурная причина ошибки подготовки или недоступности вложения
      * @type {string}
      * @memberof WidgetAttachmentDto
      */
     errorCode?: WidgetAttachmentDtoErrorCodeEnum;
     /**
-     *
+     * Статус доставки вложения на внешнюю платформу
      * @type {string}
      * @memberof WidgetAttachmentDto
      */
     deliveryStatus?: WidgetAttachmentDtoDeliveryStatusEnum;
     /**
-     *
+     * Текущий этап доставки вложения на внешнюю платформу
      * @type {string}
      * @memberof WidgetAttachmentDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,49 +14,49 @@
 
 import { mapValues } from '../runtime';
 /**
- * BulkSegmentOptionsDto.
+ * Поле BulkSegmentOptionsDto.
  * @export
  * @interface BulkSegmentOptionsDto
  */
 export interface BulkSegmentOptionsDto {
     /**
-     * Mongo ID
+     * Mongo ID сегмента
      * @type {string}
      * @memberof BulkSegmentOptionsDto
      */
     segmentId: string;
     /**
-     *
+     * Добавить контактов в сегмент или удалить из него
      * @type {string}
      * @memberof BulkSegmentOptionsDto
      */
     action: BulkSegmentOptionsDtoActionEnum;
     /**
-     *
+     * Назначить агентов сегмента в последний по активности незархивированный диалог
      * @type {boolean}
      * @memberof BulkSegmentOptionsDto
      */
     assignSegmentAgents: boolean;
     /**
-     *
+     * Запустить назначенных агентов сегмента в целевом диалоге
      * @type {boolean}
      * @memberof BulkSegmentOptionsDto
      */
     invokeSegmentAgents: boolean;
     /**
-     * ,
+     * Запустить также агентов сегмента, уже назначенных целевому диалогу
      * @type {boolean}
      * @memberof BulkSegmentOptionsDto
      */
     invokeAlreadyAssignedSegmentAgents: boolean;
     /**
-     *
+     * Запустить автоматизации входа в сегмент в последнем незархивированном диалоге
      * @type {boolean}
      * @memberof BulkSegmentOptionsDto
      */
     startSegmentAutomations: boolean;
     /**
-     * , . .
+     * Разрешить ещё один запуск автоматизаций входа в сегмент для контакта, который уже состоит в них или ожидает запуска. Участие сохраняется и после завершения процесса.
      * @type {boolean}
      * @memberof BulkSegmentOptionsDto
      */

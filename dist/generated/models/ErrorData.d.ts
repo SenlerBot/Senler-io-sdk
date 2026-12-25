@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,19 +11,19 @@
  */
 import type { ErrorDataData } from './ErrorDataData';
 /**
- * API: name, msg data. HTTP- .
+ * Подробности ошибки API: программный код name, сообщение msg и дополнительные сведения data. HTTP-статус передаётся отдельно в статусе ответа.
  * @export
  * @interface ErrorData
  */
 export interface ErrorData {
     /**
-     * , auth.unauthorized validation.wrong_params. HTTP- , msg.
+     * Программный код ошибки, например auth.unauthorized или validation.wrong_params. Используйте его вместе с HTTP-статусом для обработки ошибки, а не текст msg.
      * @type {string}
      * @memberof ErrorData
      */
     name: string;
     /**
-     * . Accept-Language; .
+     * Сообщение для пользователя. Язык зависит от Accept-Language; текст не является стабильным кодом ошибки.
      * @type {string}
      * @memberof ErrorData
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -42,63 +42,63 @@ export interface UpdateRestoreRequest {
  */
 export declare class AgentAssignmentRulesApi extends runtime.BaseAPI {
     /**
-     * . channel_id segment_id; , .
-     *
+     * Создает новое правило автоматического назначения агента. Область действия задается полем channel_id или segment_id; если оба поля не указаны, правило действует на весь проект.
+     * Создать правило автоназначения
      */
     agentAssignmentRulesCreateRaw(requestParameters: AgentAssignmentRulesCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentAssignmentRuleResponseDto>>;
     /**
-     * . channel_id segment_id; , .
-     *
+     * Создает новое правило автоматического назначения агента. Область действия задается полем channel_id или segment_id; если оба поля не указаны, правило действует на весь проект.
+     * Создать правило автоназначения
      */
     agentAssignmentRulesCreate(requestParameters: AgentAssignmentRulesCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentAssignmentRuleResponseDto>;
     /**
-     * ruleId . .
-     *
+     * По ruleId убирает одно правило автоматического назначения. Удаление обратимо.
+     * Удалить правило автоназначения
      */
     agentAssignmentRulesDeactivateRaw(requestParameters: AgentAssignmentRulesDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SuccessResponseDto>>;
     /**
-     * ruleId . .
-     *
+     * По ruleId убирает одно правило автоматического назначения. Удаление обратимо.
+     * Удалить правило автоназначения
      */
     agentAssignmentRulesDeactivate(requestParameters: AgentAssignmentRulesDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuccessResponseDto>;
     /**
-     * ruleId , (agent_id), . is_active , .
-     * ID
+     * По ruleId можно узнать, какой агент привязан к правилу назначения (agent_id), для каких диалогов и в какой роли он назначается. Поле is_active позволяет проверить, активно ли правило автоназначения.
+     * Получить правило автоназначения агента по ID
      */
     agentAssignmentRulesGetByIdRaw(requestParameters: AgentAssignmentRulesGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentAssignmentRuleResponseDto>>;
     /**
-     * ruleId , (agent_id), . is_active , .
-     * ID
+     * По ruleId можно узнать, какой агент привязан к правилу назначения (agent_id), для каких диалогов и в какой роли он назначается. Поле is_active позволяет проверить, активно ли правило автоназначения.
+     * Получить правило автоназначения агента по ID
      */
     agentAssignmentRulesGetById(requestParameters: AgentAssignmentRulesGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentAssignmentRuleResponseDto>;
     /**
-     * . , .
-     *
+     * Возвращает список правил назначения агентов в проекте. Включает правило по умолчанию, правила для сегментов и исключения для каналов.
+     * Получить все правила автоназначения проекта
      */
     agentAssignmentRulesListRaw(requestParameters: AgentAssignmentRulesListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentAssignmentRulesListDto>>;
     /**
-     * . , .
-     *
+     * Возвращает список правил назначения агентов в проекте. Включает правило по умолчанию, правила для сегментов и исключения для каналов.
+     * Получить все правила автоназначения проекта
      */
     agentAssignmentRulesList(requestParameters: AgentAssignmentRulesListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentAssignmentRulesListDto>;
     /**
-     * , . , is_active=false, is_active=true. agent_id=null .
-     *
+     * Позволяет заменить агента, изменить тип диалогов или приостановить правило автоматического назначения. Чтобы временно отключить правило, передайте is_active=false, чтобы снова включить — is_active=true. При agent_id=null диалог остаётся без агента для этой роли.
+     * Изменить правило автоназначения агента
      */
     agentAssignmentRulesUpdateRaw(requestParameters: AgentAssignmentRulesUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentAssignmentRuleResponseDto>>;
     /**
-     * , . , is_active=false, is_active=true. agent_id=null .
-     *
+     * Позволяет заменить агента, изменить тип диалогов или приостановить правило автоматического назначения. Чтобы временно отключить правило, передайте is_active=false, чтобы снова включить — is_active=true. При agent_id=null диалог остаётся без агента для этой роли.
+     * Изменить правило автоназначения агента
      */
     agentAssignmentRulesUpdate(requestParameters: AgentAssignmentRulesUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentAssignmentRuleResponseDto>;
     /**
-     * , ruleId. , is_active.
-     *
+     * Чтобы отменить удаление правила автоназначения, передайте ruleId. Возвращает восстановленное правило и его настройки, включая признак активности is_active.
+     * Восстановить удалённое правило автоназначения агента
      */
     updateRestoreRaw(requestParameters: UpdateRestoreRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentAssignmentRuleResponseDto>>;
     /**
-     * , ruleId. , is_active.
-     *
+     * Чтобы отменить удаление правила автоназначения, передайте ruleId. Возвращает восстановленное правило и его настройки, включая признак активности is_active.
+     * Восстановить удалённое правило автоназначения агента
      */
     updateRestore(requestParameters: UpdateRestoreRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentAssignmentRuleResponseDto>;
 }

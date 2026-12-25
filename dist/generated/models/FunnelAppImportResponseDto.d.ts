@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * FunnelAppImportResponseDto.
+ * Поле FunnelAppImportResponseDto.
  * @export
  * @interface FunnelAppImportResponseDto
  */
 export interface FunnelAppImportResponseDto {
     /**
-     * ;
+     * Количество сохранённых фактов страницы; повторный импорт обновляет те же факты
      * @type {number}
      * @memberof FunnelAppImportResponseDto
      */
     saved: number;
     /**
-     *
+     * Записи без однозначно определённого контакта
      * @type {number}
      * @memberof FunnelAppImportResponseDto
      */
     unmatched: number;
     /**
-     * , null
+     * Следующая страница импорта, null — страницы закончились
      * @type {string}
      * @memberof FunnelAppImportResponseDto
      */

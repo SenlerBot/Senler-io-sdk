@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,43 +29,43 @@ import {
 } from './AutomationNodePositionDto';
 
 /**
- * CreateAutomationNodeDto.
+ * Поле CreateAutomationNodeDto.
  * @export
  * @interface CreateAutomationNodeDto
  */
 export interface CreateAutomationNodeDto {
     /**
-     * UUID . , API .
+     * Стабильный UUID узла. Если не передан, API создаст его автоматически.
      * @type {string}
      * @memberof CreateAutomationNodeDto
      */
     nodeId?: string;
     /**
-     * .
+     * Смысловой тип узла.
      * @type {string}
      * @memberof CreateAutomationNodeDto
      */
     type: CreateAutomationNodeDtoTypeEnum;
     /**
-     * .
+     * Отображаемое название узла.
      * @type {string}
      * @memberof CreateAutomationNodeDto
      */
     name: string;
     /**
-     * . : layoutAutomation. API 220 180 . x y.
+     * Позиция на холсте. Для новой схемы можно не передавать: после создания шагов и связей вызовите layoutAutomation. До этого API использует временную сетку из четырёх столбцов с шагом 220 × 180 по порядку добавления. Рекомендации для ручного перемещения указаны в x и y.
      * @type {AutomationNodePositionDto}
      * @memberof CreateAutomationNodeDto
      */
     position?: AutomationNodePositionDto;
     /**
-     * , .
+     * Настройки, соответствующие выбранному типу узла.
      * @type {AutomationNodeConfigDto}
      * @memberof CreateAutomationNodeDto
      */
     config: AutomationNodeConfigDto;
     /**
-     * UUID .
+     * Идемпотентный UUID операции.
      * @type {string}
      * @memberof CreateAutomationNodeDto
      */

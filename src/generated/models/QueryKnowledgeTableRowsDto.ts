@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,61 +29,61 @@ import {
 } from './KnowledgeTableRowsSortDto';
 
 /**
- * QueryKnowledgeTableRowsDto.
+ * Поле QueryKnowledgeTableRowsDto.
  * @export
  * @interface QueryKnowledgeTableRowsDto
  */
 export interface QueryKnowledgeTableRowsDto {
     /**
-     * A1. . / .
+     * Шапка в формате A1. По умолчанию используется первая строка листа. Для нескольких строк названия объединяются сверху вниз через « / ».
      * @type {string}
      * @memberof QueryKnowledgeTableRowsDto
      */
     headerRange?: string;
     /**
-     * A1 . .
+     * Область данных в формате A1 ниже шапки и в пределах её столбцов. По умолчанию от строки после шапки до конца данных.
      * @type {string}
      * @memberof QueryKnowledgeTableRowsDto
      */
     dataRange?: string;
     /**
-     * . . group_by.
+     * Вернуть только эти колонки по уникальным названиям из шапки. Фильтровать и сортировать можно по другим колонкам. Не совмещается с group_by.
      * @type {Array<string>}
      * @memberof QueryKnowledgeTableRowsDto
      */
     columns?: Array<string>;
     /**
-     * groups count. : ", " . 1 "1" . null. columns; sort.column group_by. sort .
+     * Сгруппировать все отфильтрованные строки по точным значениям этих колонок и вернуть groups с count. Строки не нормализуются и не разбиваются: "Египет, Турция" — отдельное значение. Число 1 и строка "1" различаются. Пустые ячейки объединяются как null. Не совмещается с columns; sort.column должен входить в group_by. Без sort группы идут по первому появлению в листе.
      * @type {Array<string>}
      * @memberof QueryKnowledgeTableRowsDto
      */
     groupBy?: Array<string>;
     /**
-     * . , .
+     * Идентификатор листа. Если не передан, используется первый лист.
      * @type {string}
      * @memberof QueryKnowledgeTableRowsDto
      */
     sheetId?: string;
     /**
-     * .
+     * Фильтры по значениям колонок в выбранной области.
      * @type {Array<KnowledgeTableRowsFilterDto>}
      * @memberof QueryKnowledgeTableRowsDto
      */
     filters?: Array<KnowledgeTableRowsFilterDto>;
     /**
-     * .
+     * Сортировка строк по одной колонке из выбранной шапки.
      * @type {KnowledgeTableRowsSortDto}
      * @memberof QueryKnowledgeTableRowsDto
      */
     sort?: KnowledgeTableRowsSortDto;
     /**
-     * , group_by . .
+     * Максимальное количество строк, а при group_by — групп в ответе. Подсчёт выполняется до пагинации.
      * @type {number}
      * @memberof QueryKnowledgeTableRowsDto
      */
     limit?: number;
     /**
-     * , group_by . offset limit, .
+     * Сколько строк, а при group_by — групп пропустить. Для следующей страницы увеличьте offset на limit, сохранив остальные параметры.
      * @type {number}
      * @memberof QueryKnowledgeTableRowsDto
      */

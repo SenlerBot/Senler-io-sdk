@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,85 +11,85 @@
  */
 import type { ValidationSchemaDto } from './ValidationSchemaDto';
 /**
- * MetricDefinitionDto.
+ * Поле MetricDefinitionDto.
  * @export
  * @interface MetricDefinitionDto
  */
 export interface MetricDefinitionDto {
     /**
-     * ID
+     * ID метрики
      * @type {string}
      * @memberof MetricDefinitionDto
      */
     id: string;
     /**
-     *
+     * Ключ метрики
      * @type {string}
      * @memberof MetricDefinitionDto
      */
     metricKey: string;
     /**
-     *
+     * Название метрики
      * @type {string}
      * @memberof MetricDefinitionDto
      */
     name: string;
     /**
-     *
+     * Описание метрики
      * @type {string}
      * @memberof MetricDefinitionDto
      */
     description?: string;
     /**
-     * ( builtin)
+     * Название метрики на русском (для builtin)
      * @type {string}
      * @memberof MetricDefinitionDto
      */
     nameRu?: string;
     /**
-     * ( builtin)
+     * Название метрики на английском (для builtin)
      * @type {string}
      * @memberof MetricDefinitionDto
      */
     nameEn?: string;
     /**
-     * ( builtin)
+     * Описание метрики на русском (для builtin)
      * @type {string}
      * @memberof MetricDefinitionDto
      */
     descriptionRu?: string;
     /**
-     * ( builtin)
+     * Описание метрики на английском (для builtin)
      * @type {string}
      * @memberof MetricDefinitionDto
      */
     descriptionEn?: string;
     /**
-     *
+     * Тип значения метрики
      * @type {string}
      * @memberof MetricDefinitionDto
      */
     valueType: MetricDefinitionDtoValueTypeEnum;
     /**
-     * (null = , = )
+     * Типы агентов (null = для всех типов, массив = для конкретных типов)
      * @type {Array<string>}
      * @memberof MetricDefinitionDto
      */
     agentTypes?: Array<string> | null;
     /**
-     *
+     * Встроенная метрика
      * @type {boolean}
      * @memberof MetricDefinitionDto
      */
     isBuiltin: boolean;
     /**
-     * AI
+     * Промпт для AI извлечения
      * @type {string}
      * @memberof MetricDefinitionDto
      */
     aiExtractionPrompt: string;
     /**
-     *  (mixed type)
+     * Пример значения (mixed type)
      * @type {{ [key: string]: any; }}
      * @memberof MetricDefinitionDto
      */
@@ -97,9 +97,9 @@ export interface MetricDefinitionDto {
         [key: string]: any;
     } | null;
     /**
-     * JSON Schema (read-only, ).
+     * JSON Schema для валидации (read-only, генерируется автоматически).
      *
-     * value_type:
+     * Формат зависит от value_type:
      * - string: { type: "string", enum?: [...], enum_labels?: {...}, enum_scores?: {...}, maxLength?: number }
      * - number: { type: "number", minimum?: number, maximum?: number }
      * - integer: { type: "integer", minimum?: number, maximum?: number }
@@ -107,74 +107,74 @@ export interface MetricDefinitionDto {
      * - array: { type: "array", scoring_mode: "count"|"order"|"weights", items?: { type: "string", enum: [...], enum_labels?: {...} }, maxItems?: number, item_scores?: {...}, accumulation_mode?: "union"|"latest" }
      * - object: { type: "object" }
      *
-     * direction validation_schema direction.
+     * direction НЕ входит в validation_schema — он в отдельном поле direction.
      * @type {ValidationSchemaDto}
      * @memberof MetricDefinitionDto
      */
     validationSchema?: ValidationSchemaDto;
     /**
-     * ID ( )
+     * ID проекта (для кастомных метрик проекта)
      * @type {string}
      * @memberof MetricDefinitionDto
      */
     projectId?: string;
     /**
-     *
+     * Создатель метрики
      * @type {string}
      * @memberof MetricDefinitionDto
      */
     createdBy?: string;
     /**
-     *
+     * Активна ли метрика
      * @type {boolean}
      * @memberof MetricDefinitionDto
      */
     isActive: boolean;
     /**
-     * severity- ( /). text/object false.
+     * Участвует ли в severity-аналитике (топ хороших/плохих). Для text/object всегда false.
      * @type {boolean}
      * @memberof MetricDefinitionDto
      */
     isAnalyzable: boolean;
     /**
-     * :
+     * Уровень измерения метрики: отдельное событие или тема обсуждения
      * @type {string}
      * @memberof MetricDefinitionDto
      */
     measurementScope: MetricDefinitionDtoMeasurementScopeEnum;
     /**
-     * : primary , facet . event null.
+     * Роль метрики обсуждения: primary группирует темы, facet дополняет тему. Для event всегда null.
      * @type {string}
      * @memberof MetricDefinitionDto
      */
     discussionRole: MetricDefinitionDtoDiscussionRoleEnum | null;
     /**
-     * ( "").
+     * Направление метрики для аналитики (что считается "хорошо").
      *
-     * null analyzable.
+     * null — метрика не analyzable.
      *
-     * value_type:
+     * Варианты зависят от value_type:
      * - string/number: higher_is_better, lower_is_better
      * - boolean: true_is_better, false_is_better
-     * - array: higher_is_better, lower_is_better; validation_schema.scoring_mode
+     * - array: higher_is_better, lower_is_better; способ расчёта задаёт validation_schema.scoring_mode
      * @type {string}
      * @memberof MetricDefinitionDto
      */
     direction?: MetricDefinitionDtoDirectionEnum | null;
     /**
-     * ( ) . null = .
+     * Норма (целевое значение) для нормативного режима аналитики. null = авторасчёт.
      * @type {number}
      * @memberof MetricDefinitionDto
      */
     norm?: number;
     /**
-     *
+     * Дата создания
      * @type {Date}
      * @memberof MetricDefinitionDto
      */
     createdAt: Date;
     /**
-     *
+     * Дата обновления
      * @type {Date}
      * @memberof MetricDefinitionDto
      */

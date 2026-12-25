@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,31 +22,31 @@ import {
 } from './AutomationBooleanConditionConfigDto';
 
 /**
- * AutomationGroupedConditionDto.
+ * Поле AutomationGroupedConditionDto.
  * @export
  * @interface AutomationGroupedConditionDto
  */
 export interface AutomationGroupedConditionDto {
     /**
-     * condition id.
+     * Поле condition id.
      * @type {string}
      * @memberof AutomationGroupedConditionDto
      */
     conditionId: string;
     /**
-     * name.
+     * Поле name.
      * @type {string}
      * @memberof AutomationGroupedConditionDto
      */
     name: string;
     /**
-     * : condition.variable, condition.date_time, condition.segment, condition.funnel_stage, condition.automation, condition.agent, condition.operator_assignment, condition.channel_type, condition.contact_channel_state, condition.table_row.
+     * Допустимые значения: condition.variable, condition.date_time, condition.segment, condition.funnel_stage, condition.automation, condition.agent, condition.operator_assignment, condition.channel_type, condition.contact_channel_state, condition.table_row.
      * @type {string}
      * @memberof AutomationGroupedConditionDto
      */
     type: AutomationGroupedConditionDtoTypeEnum;
     /**
-     *
+     * Условия группы и правила их объединения
      * @type {AutomationBooleanConditionConfigDto}
      * @memberof AutomationGroupedConditionDto
      */

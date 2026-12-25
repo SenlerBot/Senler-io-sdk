@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,43 +10,43 @@
  * Do not edit the class manually.
  */
 /**
- * OperatorHandoffPolicyDto.
+ * Поле OperatorHandoffPolicyDto.
  * @export
  * @interface OperatorHandoffPolicyDto
  */
 export interface OperatorHandoffPolicyDto {
     /**
-     *
+     * Разрешить агенту передавать диалог оператору
      * @type {boolean}
      * @memberof OperatorHandoffPolicyDto
      */
     enabled: boolean;
     /**
-     *
+     * Разрешить выбор одной из указанных групп операторов при передаче
      * @type {boolean}
      * @memberof OperatorHandoffPolicyDto
      */
     allowGroupSelection: boolean;
     /**
-     *
+     * Разрешить выбор конкретного оператора из указанного списка
      * @type {boolean}
      * @memberof OperatorHandoffPolicyDto
      */
     allowOperatorSelection: boolean;
     /**
-     * -.
+     * Разрешённые пользователи-операторы. При включённом выборе нужен хотя бы один оператор
      * @type {Set<string>}
      * @memberof OperatorHandoffPolicyDto
      */
     operatorUserIds: Set<string>;
     /**
-     * ,
+     * Отключать только текущего агента при передаче оператору, сохраняя других агентов
      * @type {boolean}
      * @memberof OperatorHandoffPolicyDto
      */
     detachCurrentAgent: boolean;
     /**
-     * .
+     * Разрешённые группы операторов. При включённом выборе нужна хотя бы одна группа
      * @type {Set<string>}
      * @memberof OperatorHandoffPolicyDto
      */

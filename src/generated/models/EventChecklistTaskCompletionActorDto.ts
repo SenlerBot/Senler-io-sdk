@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,43 +14,43 @@
 
 import { mapValues } from '../runtime';
 /**
- * EventChecklistTaskCompletionActorDto.
+ * Поле EventChecklistTaskCompletionActorDto.
  * @export
  * @interface EventChecklistTaskCompletionActorDto
  */
 export interface EventChecklistTaskCompletionActorDto {
     /**
-     * ,
+     * Тип участника, завершившего задачу
      * @type {string}
      * @memberof EventChecklistTaskCompletionActorDto
      */
     type: EventChecklistTaskCompletionActorDtoTypeEnum;
     /**
-     * ID
+     * ID участника на платформе
      * @type {string}
      * @memberof EventChecklistTaskCompletionActorDto
      */
     id: string;
     /**
-     * Telegram
+     * Имя пользователя Telegram
      * @type {string}
      * @memberof EventChecklistTaskCompletionActorDto
      */
     firstName?: string;
     /**
-     * Telegram
+     * Фамилия пользователя Telegram
      * @type {string}
      * @memberof EventChecklistTaskCompletionActorDto
      */
     lastName?: string;
     /**
-     * Telegram username
+     * Telegram username участника
      * @type {string}
      * @memberof EventChecklistTaskCompletionActorDto
      */
     username?: string;
     /**
-     * Telegram
+     * Название чата Telegram
      * @type {string}
      * @memberof EventChecklistTaskCompletionActorDto
      */

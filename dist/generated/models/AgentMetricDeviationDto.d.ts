@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,85 +10,85 @@
  * Do not edit the class manually.
  */
 /**
- * AgentMetricDeviationDto.
+ * Поле AgentMetricDeviationDto.
  * @export
  * @interface AgentMetricDeviationDto
  */
 export interface AgentMetricDeviationDto {
     /**
-     * ID (UUID)
+     * ID агента (UUID)
      * @type {string}
      * @memberof AgentMetricDeviationDto
      */
     agentId: string;
     /**
-     *
+     * Название агента
      * @type {string}
      * @memberof AgentMetricDeviationDto
      */
     agentName: string;
     /**
-     * URL
+     * URL аватарки
      * @type {string}
      * @memberof AgentMetricDeviationDto
      */
     avatarUrl?: string;
     /**
-     *
+     * Тип агента
      * @type {string}
      * @memberof AgentMetricDeviationDto
      */
     agentType: string;
     /**
-     *
+     * Значение метрики у агента
      * @type {number}
      * @memberof AgentMetricDeviationDto
      */
     value: number;
     /**
-     * Baseline: , ( evaluation_mode)
+     * Baseline: среднее, предыдущее или норма (зависит от evaluation_mode)
      * @type {number}
      * @memberof AgentMetricDeviationDto
      */
     baseline: number;
     /**
-     * Score (||) . >= 0
+     * Score (|отклонение|) для сортировки. Всегда >= 0
      * @type {number}
      * @memberof AgentMetricDeviationDto
      */
     score: number;
     /**
-     * baseline %. = , =
+     * Отклонение от baseline в %. Положительное = выше, отрицательное = ниже
      * @type {number}
      * @memberof AgentMetricDeviationDto
      */
     deviationPercent: number;
     /**
-     * . deviation_percent good/bad. null non-analyzable.
+     * Нормализованное направление метрики. Вместе с deviation_percent определяет good/bad. null если non-analyzable.
      * @type {string}
      * @memberof AgentMetricDeviationDto
      */
     direction: AgentMetricDeviationDtoDirectionEnum | null;
     /**
-     * vs %
+     * Изменение vs предыдущий период в %
      * @type {number}
      * @memberof AgentMetricDeviationDto
      */
     changePercent: number;
     /**
-     *
+     * Количество наблюдений метрики
      * @type {number}
      * @memberof AgentMetricDeviationDto
      */
     observationsCount: number;
     /**
-     *
+     * Количество диалогов
      * @type {number}
      * @memberof AgentMetricDeviationDto
      */
     dialogsCount: number;
     /**
-     *
+     * Среднее значение метрики по всем агентам
      * @type {number}
      * @memberof AgentMetricDeviationDto
      */

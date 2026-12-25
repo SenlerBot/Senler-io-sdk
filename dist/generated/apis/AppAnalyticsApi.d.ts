@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -28,23 +28,23 @@ export interface GetAnalyticsByAgentRequest {
  */
 export declare class AppAnalyticsApi extends runtime.BaseAPI {
     /**
-     * .
-     *
+     * Возвращает сводную аналитику приложения по всем установкам.
+     * Аналитика приложения
      */
     getAnalyticsRaw(requestParameters: GetAnalyticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScopedAnalyticsResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает сводную аналитику приложения по всем установкам.
+     * Аналитика приложения
      */
     getAnalytics(requestParameters: GetAnalyticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScopedAnalyticsResponseDto>;
     /**
-     * .
-     *
+     * Возвращает аналитику агента приложения по всем проектам.
+     * Аналитика агента приложения
      */
     getAnalyticsByAgentRaw(requestParameters: GetAnalyticsByAgentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScopedAnalyticsResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает аналитику агента приложения по всем проектам.
+     * Аналитика агента приложения
      */
     getAnalyticsByAgent(requestParameters: GetAnalyticsByAgentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScopedAnalyticsResponseDto>;
 }

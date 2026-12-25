@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,37 +11,37 @@
  */
 import type { WidgetThemeDto } from './WidgetThemeDto';
 /**
- * UpdateChannelDto.
+ * Поле UpdateChannelDto.
  * @export
  * @interface UpdateChannelDto
  */
 export interface UpdateChannelDto {
     /**
-     * . platform-managed display name, widget email.
+     * Название канала. Редактируется вручную только для каналов без platform-managed display name, например widget и email.
      * @type {string}
      * @memberof UpdateChannelDto
      */
     name?: string;
     /**
-     * URL . user-managed avatar, widget email. API .
+     * URL аватара канала. Редактируется вручную только для каналов с user-managed avatar, например widget и email. Для платформ с синхронизацией из внешнего API поле управляется платформой.
      * @type {string}
      * @memberof UpdateChannelDto
      */
     avatarUrl?: string;
     /**
-     * ( )
+     * Временно приостановлен (не принимает и не отправляет сообщения)
      * @type {boolean}
      * @memberof UpdateChannelDto
      */
     isPaused?: boolean;
     /**
-     * CORS ( widget)
+     * Разрешенные домены для CORS (для widget)
      * @type {Array<string>}
      * @memberof UpdateChannelDto
      */
     allowedDomains?: Array<string>;
     /**
-     *
+     * Настройки темы виджета
      * @type {WidgetThemeDto}
      * @memberof UpdateChannelDto
      */

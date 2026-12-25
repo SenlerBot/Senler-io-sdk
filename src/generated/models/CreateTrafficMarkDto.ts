@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,43 +14,43 @@
 
 import { mapValues } from '../runtime';
 /**
- * CreateTrafficMarkDto.
+ * Поле CreateTrafficMarkDto.
  * @export
  * @interface CreateTrafficMarkDto
  */
 export interface CreateTrafficMarkDto {
     /**
-     *
+     * Понятное пользователю название метки
      * @type {string}
      * @memberof CreateTrafficMarkDto
      */
     name: string;
     /**
-     * (utm_source)
+     * Источник трафика (utm_source)
      * @type {string}
      * @memberof CreateTrafficMarkDto
      */
     utmSource: string;
     /**
-     * (utm_medium)
+     * Тип трафика (utm_medium)
      * @type {string}
      * @memberof CreateTrafficMarkDto
      */
     utmMedium?: string;
     /**
-     * (utm_campaign)
+     * Кампания (utm_campaign)
      * @type {string}
      * @memberof CreateTrafficMarkDto
      */
     utmCampaign?: string;
     /**
-     * (utm_content)
+     * Вариант материала (utm_content)
      * @type {string}
      * @memberof CreateTrafficMarkDto
      */
     utmContent?: string;
     /**
-     * (utm_term)
+     * Ключ или аудитория (utm_term)
      * @type {string}
      * @memberof CreateTrafficMarkDto
      */

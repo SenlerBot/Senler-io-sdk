@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,55 +22,55 @@ import {
 } from './AgentInstalledAppToolConfiguredParameterDto';
 
 /**
- * AgentInstalledAppToolInstanceDto.
+ * Поле AgentInstalledAppToolInstanceDto.
  * @export
  * @interface AgentInstalledAppToolInstanceDto
  */
 export interface AgentInstalledAppToolInstanceDto {
     /**
-     * ID
+     * Стабильный ID экземпляра
      * @type {string}
      * @memberof AgentInstalledAppToolInstanceDto
      */
     id: string;
     /**
-     * ,
+     * Точное имя инструмента, доступное модели
      * @type {string}
      * @memberof AgentInstalledAppToolInstanceDto
      */
     runtimeName: string;
     /**
-     *
+     * Название экземпляра в агенте
      * @type {string}
      * @memberof AgentInstalledAppToolInstanceDto
      */
     title: string;
     /**
-     *
+     * Обычные настройки экземпляра
      * @type {object}
      * @memberof AgentInstalledAppToolInstanceDto
      */
     _configuration: object;
     /**
-     * configured parameters.
+     * Список значений поля configured parameters.
      * @type {Array<AgentInstalledAppToolConfiguredParameterDto>}
      * @memberof AgentInstalledAppToolInstanceDto
      */
     configuredParameters: Array<AgentInstalledAppToolConfiguredParameterDto>;
     /**
-     *
+     * Сохранены ли приватные данные
      * @type {boolean}
      * @memberof AgentInstalledAppToolInstanceDto
      */
     hasPrivateData: boolean;
     /**
-     *
+     * Нужны ли приватные данные для работы экземпляра
      * @type {boolean}
      * @memberof AgentInstalledAppToolInstanceDto
      */
     privateDataRequired: boolean;
     /**
-     * : active, setup_required.
+     * Допустимые значения: active, setup_required.
      * @type {string}
      * @memberof AgentInstalledAppToolInstanceDto
      */

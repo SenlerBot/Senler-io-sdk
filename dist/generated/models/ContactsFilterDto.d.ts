@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,43 +14,43 @@ import type { ContactAudienceConditionDto } from './ContactAudienceConditionDto'
 import type { ContactSubscriptionUtmPathDto } from './ContactSubscriptionUtmPathDto';
 import type { ContactFunnelFilterDto } from './ContactFunnelFilterDto';
 /**
- * ContactsFilterDto.
+ * Поле ContactsFilterDto.
  * @export
  * @interface ContactsFilterDto
  */
 export interface ContactsFilterDto {
     /**
-     * . .
+     * Условия по тегам сегментов и участию в сегментах. Все строки объединяются через И.
      * @type {Array<ContactAudienceConditionDto>}
      * @memberof ContactsFilterDto
      */
     audienceConditions?: Array<ContactAudienceConditionDto>;
     /**
-     * REF VK
+     * REF из данных подписки VK
      * @type {string}
      * @memberof ContactsFilterDto
      */
     ref?: string;
     /**
-     * REF_SOURCE VK
+     * REF_SOURCE из данных подписки VK
      * @type {string}
      * @memberof ContactsFilterDto
      */
     refSource?: string;
     /**
-     *
+     * Тег действующего сегмента
      * @type {string}
      * @memberof ContactsFilterDto
      */
     segmentTag?: string;
     /**
-     *
+     * Исключить участников действующего сегмента с тегом
      * @type {string}
      * @memberof ContactsFilterDto
      */
     excludeSegmentTag?: string;
     /**
-     *
+     * Пол из профиля
      * @type {string}
      * @memberof ContactsFilterDto
      */
@@ -62,217 +62,217 @@ export interface ContactsFilterDto {
      */
     consent?: ContactConsentFilterDto;
     /**
-     * , UTC
+     * Первый день периода последнего входящего сообщения в личном диалоге, UTC
      * @type {Date}
      * @memberof ContactsFilterDto
      */
     lastIncomingFrom?: Date;
     /**
-     * , UTC
+     * Последний день периода последнего входящего сообщения, UTC
      * @type {Date}
      * @memberof ContactsFilterDto
      */
     lastIncomingTo?: Date;
     /**
-     *
+     * Нет зарегистрированных входящих сообщений в личном диалоге
      * @type {boolean}
      * @memberof ContactsFilterDto
      */
     noIncoming?: boolean;
     /**
-     * ,
+     * Город, точное значение без учёта регистра
      * @type {string}
      * @memberof ContactsFilterDto
      */
     city?: string;
     /**
-     * ,
+     * Страна, точное значение без учёта регистра
      * @type {string}
      * @memberof ContactsFilterDto
      */
     country?: string;
     /**
-     * ,
+     * Код языка профиля, точное значение без учёта регистра
      * @type {string}
      * @memberof ContactsFilterDto
      */
     languageCode?: string;
     /**
-     *
+     * Минимальный полный возраст включительно
      * @type {number}
      * @memberof ContactsFilterDto
      */
     ageMin?: number;
     /**
-     *
+     * Максимальный полный возраст включительно
      * @type {number}
      * @memberof ContactsFilterDto
      */
     ageMax?: number;
     /**
-     * ,
+     * Месяц действующей даты рождения, включая даты без года
      * @type {number}
      * @memberof ContactsFilterDto
      */
     birthMonth?: number;
     /**
-     * ,
+     * Поля профиля без известного значения, объединяются через И
      * @type {Array<string>}
      * @memberof ContactsFilterDto
      */
     missingProfileFields?: Array<ContactsFilterDtoMissingProfileFieldsEnum>;
     /**
-     *
+     * Исключить действующих участников любого из указанных сегментов
      * @type {Array<string>}
      * @memberof ContactsFilterDto
      */
     excludeSegmentIds?: Array<string>;
     /**
-     * ,
+     * Вступление в сегмент начиная с даты, проверяется для той же подписки
      * @type {Date}
      * @memberof ContactsFilterDto
      */
     subscribedAtFrom?: Date;
     /**
-     *
+     * Вступление в сегмент до даты включительно
      * @type {Date}
      * @memberof ContactsFilterDto
      */
     subscribedAtTo?: Date;
     /**
-     * . ;
+     * Текущее участие в воронках. Ветки объединяются через ИЛИ; воронка и этап проверяются у одного участия
      * @type {Array<ContactFunnelFilterDto>}
      * @memberof ContactsFilterDto
      */
     funnels?: Array<ContactFunnelFilterDto>;
     /**
-     * , . ID , 24 . channel_id, .
+     * Чтобы не ограничивать выборку, пропустите поле. Каждый элемент — ID контакта в проекте, 24 шестнадцатеричных символа. Канал указывается отдельно в channel_id, если метод поддерживает выбор канала.
      * @type {Array<string>}
      * @memberof ContactsFilterDto
      */
     contactIds?: Array<string>;
     /**
-     * UUID .
+     * UUID каналов. Один или несколько
      * @type {Array<string>}
      * @memberof ContactsFilterDto
      */
     channelIds?: Array<string>;
     /**
-     *
+     * Тип канала
      * @type {string}
      * @memberof ContactsFilterDto
      */
     channelType?: ContactsFilterDtoChannelTypeEnum;
     /**
-     *
+     * Платформа разрешает отправлять контакту сообщения
      * @type {boolean}
      * @memberof ContactsFilterDto
      */
     isSubscribed?: boolean;
     /**
-     *
+     * В черном списке
      * @type {boolean}
      * @memberof ContactsFilterDto
      */
     isBlacklisted?: boolean;
     /**
-     *
+     * Контакт отписался от рассылок проекта
      * @type {boolean}
      * @memberof ContactsFilterDto
      */
     isDeliveryUnsubscribed?: boolean;
     /**
-     * . false.
+     * Блокировка в сообществе ВКонтакте. Остальные каналы соответствуют значению false.
      * @type {boolean}
      * @memberof ContactsFilterDto
      */
     isBlocked?: boolean;
     /**
-     * , . .
+     * Событие, при обработке которого контакт впервые создан в канале. Фиксируется при создании и не меняется при последующих событиях.
      * @type {Array<string>}
      * @memberof ContactsFilterDto
      */
     contactSource?: Array<ContactsFilterDtoContactSourceEnum>;
     /**
-     *
+     * Контакт появился в канале не раньше указанного времени
      * @type {Date}
      * @memberof ContactsFilterDto
      */
     createdAtFrom?: Date;
     /**
-     *
+     * Контакт появился в канале не позже указанного времени
      * @type {Date}
      * @memberof ContactsFilterDto
      */
     createdAtTo?: Date;
     /**
-     *
+     * Данные контакта в канале обновлены не раньше указанного времени
      * @type {Date}
      * @memberof ContactsFilterDto
      */
     updatedAtFrom?: Date;
     /**
-     *
+     * Данные контакта в канале обновлены не позже указанного времени
      * @type {Date}
      * @memberof ContactsFilterDto
      */
     updatedAtTo?: Date;
     /**
-     * email
+     * Наличие непустого email
      * @type {boolean}
      * @memberof ContactsFilterDto
      */
     hasEmail?: boolean;
     /**
-     *
+     * Наличие непустого телефона
      * @type {boolean}
      * @memberof ContactsFilterDto
      */
     hasPhone?: boolean;
     /**
-     * /username/ID
+     * Поиск по имени/username/ID
      * @type {string}
      * @memberof ContactsFilterDto
      */
     search?: string;
     /**
-     * space ID (ObjectId, , 20 )
+     * Фильтр по space ID (ObjectId, массив, до 20 элементов)
      * @type {Array<string>}
      * @memberof ContactsFilterDto
      */
     spaceId?: Array<string>;
     /**
-     * membership space: true = , false =
+     * Фильтр по membership в space: true = текущий участник, false = бывший участник
      * @type {boolean}
      * @memberof ContactsFilterDto
      */
     spaceIsMember?: boolean;
     /**
-     * ID (ObjectId, 20 )
+     * Фильтр по ID сегмента (ObjectId, массив до 20 элементов)
      * @type {Array<string>}
      * @memberof ContactsFilterDto
      */
     segmentId?: Array<string>;
     /**
-     * : true = , false =
+     * Фильтр по членству в сегменте: true = текущий участник, false = бывший
      * @type {boolean}
      * @memberof ContactsFilterDto
      */
     segmentIsMember?: boolean;
     /**
-     * ,
+     * Фильтр по сегментам, для которых контакт ожидает принятия соглашений
      * @type {Array<string>}
      * @memberof ContactsFilterDto
      */
     pendingSegmentId?: Array<string>;
     /**
-     * UTM- . . .
+     * UTM-метки перехода. Достаточно совпадения одной ветки. При отборе по подписке проверяются метки вступления в тот же сегмент.
      * @type {Array<ContactSubscriptionUtmPathDto>}
      * @memberof ContactsFilterDto
      */
     utmPaths?: Array<ContactSubscriptionUtmPathDto>;
     /**
-     * utm_paths. .
+     * Каналы перехода для utm_paths. Без этого условия учитываются все доступные источники независимо от канала доставки.
      * @type {Array<string>}
      * @memberof ContactsFilterDto
      */

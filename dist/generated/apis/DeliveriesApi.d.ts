@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -136,225 +136,225 @@ export interface UpdateScheduleRequest {
  */
 export declare class DeliveriesApi extends runtime.BaseAPI {
     /**
-     * . .
-     *
+     * Позволяет отменить текущую отправку рассылки. Возвращает рассылку с актуальным статусом запуска.
+     * Остановить отправку активной рассылки
      */
     cancelRaw(requestParameters: CancelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeliveryResponseDto>>;
     /**
-     * . .
-     *
+     * Позволяет отменить текущую отправку рассылки. Возвращает рассылку с актуальным статусом запуска.
+     * Остановить отправку активной рассылки
      */
     cancel(requestParameters: CancelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeliveryResponseDto>;
     /**
-     * . .
-     *
+     * Устаревший способ копирования внутри проекта. Для переноса и копирования используйте пакеты ресурсов.
+     * Скопировать рассылку
      * @deprecated
      */
     copyRaw(requestParameters: CopyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeliveryResponseDto>>;
     /**
-     * . .
-     *
+     * Устаревший способ копирования внутри проекта. Для переноса и копирования используйте пакеты ресурсов.
+     * Скопировать рассылку
      * @deprecated
      */
     copy(requestParameters: CopyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeliveryResponseDto>;
     /**
-     * . ready scheduled_at=null. .
-     *
+     * Позволяет снять рассылку с расписания и убрать дату отправки до первого запуска. Возвращает рассылку со статусом ready и scheduled_at=null. Текст и аудитория сохраняются.
+     * Отменить запуск рассылки на запланированную дату
      */
     deleteScheduleRaw(requestParameters: DeleteScheduleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeliveryResponseDto>>;
     /**
-     * . ready scheduled_at=null. .
-     *
+     * Позволяет снять рассылку с расписания и убрать дату отправки до первого запуска. Возвращает рассылку со статусом ready и scheduled_at=null. Текст и аудитория сохраняются.
+     * Отменить запуск рассылки на запланированную дату
      */
     deleteSchedule(requestParameters: DeleteScheduleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeliveryResponseDto>;
     /**
-     * , .
-     *
+     * Проверяет загруженный файл и возвращает типизированное вложение, которое можно сохранить в рассылке.
+     * Подтвердить загрузку вложения рассылки
      */
     deliveriesAttachmentsConfirmRaw(requestParameters: DeliveriesAttachmentsConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ConfirmUploadResponseDto>>;
     /**
-     * , .
-     *
+     * Проверяет загруженный файл и возвращает типизированное вложение, которое можно сохранить в рассылке.
+     * Подтвердить загрузку вложения рассылки
      */
     deliveriesAttachmentsConfirm(requestParameters: DeliveriesAttachmentsConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ConfirmUploadResponseDto>;
     /**
-     * URL attachment_id , PDF, , , . URL Content-Type, HTML-. . fileId . 20 40 URL; . .
-     * URL attachment_id
+     * По прямому публичному URL или attachment_id загружает изображение, PDF, документ, аудио, видео или архив разрешённого для загрузки типа. URL должен возвращать файл с корректным Content-Type, а не HTML-страницу. Подтверждает файл с учётом квоты проекта. Передайте fileId из ответа при сохранении рассылки. Максимум 20 МБ и 40 мегапикселей для изображений по URL; меньший лимит проекта сохраняется. Рассылка не отправляется.
+     * Импортировать вложение рассылки по URL или attachment_id
      */
     deliveriesAttachmentsFromUrlRaw(requestParameters: DeliveriesAttachmentsFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ConfirmUploadResponseDto>>;
     /**
-     * URL attachment_id , PDF, , , . URL Content-Type, HTML-. . fileId . 20 40 URL; . .
-     * URL attachment_id
+     * По прямому публичному URL или attachment_id загружает изображение, PDF, документ, аудио, видео или архив разрешённого для загрузки типа. URL должен возвращать файл с корректным Content-Type, а не HTML-страницу. Подтверждает файл с учётом квоты проекта. Передайте fileId из ответа при сохранении рассылки. Максимум 20 МБ и 40 мегапикселей для изображений по URL; меньший лимит проекта сохраняется. Рассылка не отправляется.
+     * Импортировать вложение рассылки по URL или attachment_id
      */
     deliveriesAttachmentsFromUrl(requestParameters: DeliveriesAttachmentsFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ConfirmUploadResponseDto>;
     /**
-     * URL .
-     * S3 upload URL
+     * Выдает одноразовый URL для прямой загрузки файла вложения рассылки в хранилище проекта.
+     * Получить S3 upload URL для вложения рассылки
      */
     deliveriesAttachmentsUploadUrlRaw(requestParameters: DeliveriesAttachmentsUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetUploadUrlResponseDto>>;
     /**
-     * URL .
-     * S3 upload URL
+     * Выдает одноразовый URL для прямой загрузки файла вложения рассылки в хранилище проекта.
+     * Получить S3 upload URL для вложения рассылки
      */
     deliveriesAttachmentsUploadUrl(requestParameters: DeliveriesAttachmentsUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetUploadUrlResponseDto>;
     /**
-     * . id. .
-     *
+     * Создаёт черновик только с названием. Сохраните текст и все согласованные фильтры методом обновления для возвращённого id. Создание черновика не меняет аудиторию и не запускает рассылку.
+     * Создать рассылку
      */
     deliveriesCreateRaw(requestParameters: DeliveriesCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeliveryResponseDto>>;
     /**
-     * . id. .
-     *
+     * Создаёт черновик только с названием. Сохраните текст и все согласованные фильтры методом обновления для возвращённого id. Создание черновика не меняет аудиторию и не запускает рассылку.
+     * Создать рассылку
      */
     deliveriesCreate(requestParameters: DeliveriesCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeliveryResponseDto>;
     /**
-     * , .
-     *
+     * Мягко удаляет рассылку проекта, если она сейчас не находится в активной отправке.
+     * Удалить рассылку
      */
     deliveriesDeactivateRaw(requestParameters: DeliveriesDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SuccessMessageDto>>;
     /**
-     * , .
-     *
+     * Мягко удаляет рассылку проекта, если она сейчас не находится в активной отправке.
+     * Удалить рассылку
      */
     deliveriesDeactivate(requestParameters: DeliveriesDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuccessMessageDto>;
     /**
-     * ID , , , . , filters, exclude_segment_ids.
-     *
+     * По ID возвращает сохранённый текст и настройки рассылки, вложения, статус, расписание и сведения о последнем запуске. Чтобы проверить условия отбора, прочитайте сохранённые фильтры в filters, включая exclude_segment_ids.
+     * Получить рассылку
      */
     deliveriesGetByIdRaw(requestParameters: DeliveriesGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeliveryResponseDto>>;
     /**
-     * ID , , , . , filters, exclude_segment_ids.
-     *
+     * По ID возвращает сохранённый текст и настройки рассылки, вложения, статус, расписание и сведения о последнем запуске. Чтобы проверить условия отбора, прочитайте сохранённые фильтры в filters, включая exclude_segment_ids.
+     * Получить рассылку
      */
     deliveriesGetById(requestParameters: DeliveriesGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeliveryResponseDto>;
     /**
-     * 100 . ID cursor. run_id .
-     *
+     * Возвращает до 100 запусков проекта от новых к старым. Для следующей страницы передайте ID последнего запуска в cursor. Параметр run_id выбирает один запуск.
+     * Выбрать завершённый запуск рассылки для проверки истории контакта
      */
     deliveriesGetRunsRaw(requestParameters: DeliveriesGetRunsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<DeliveryHistoryRunDto>>>;
     /**
-     * 100 . ID cursor. run_id .
-     *
+     * Возвращает до 100 запусков проекта от новых к старым. Для следующей страницы передайте ID последнего запуска в cursor. Параметр run_id выбирает один запуск.
+     * Выбрать завершённый запуск рассылки для проверки истории контакта
      */
     deliveriesGetRuns(requestParameters: DeliveriesGetRunsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<DeliveryHistoryRunDto>>;
     /**
-     * : , , .
-     *
+     * Возвращает рассылки проекта для выбранной вкладки статуса: ожидание, обработка, завершенные или удаленные.
+     * Получить список рассылок проекта
      */
     deliveriesListRaw(requestParameters: DeliveriesListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListDeliveriesResponseDto>>;
     /**
-     * : , , .
-     *
+     * Возвращает рассылки проекта для выбранной вкладки статуса: ожидание, обработка, завершенные или удаленные.
+     * Получить список рассылок проекта
      */
     deliveriesList(requestParameters: DeliveriesListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListDeliveriesResponseDto>;
     /**
-     * , , , (disable_link_preview=true) (track_link_clicks=false). . attachments ID. . filters. , . , 20 ID filters.exclude_segment_ids. . , . segment_is_member=false . pending_segment_id segment_id segment_is_member. . filters , . .
-     *
+     * До первого запуска можно изменить название, текст, заменить вложения, отключить предпросмотр ссылок (disable_link_preview=true) и отслеживание переходов (track_link_clicks=false). Пропущенные поля сохраняются. В attachments передайте итоговый список вложений по ID. Пустой массив снимает все вложения. Для изменения аудитории передайте весь объект filters. Чтобы убрать сегмент из отбора, сохраните остальные условия. Чтобы исключить участников сегментов из получателей рассылки, укажите до 20 ID в filters.exclude_segment_ids. Добавить исключения можно вместе с изменением текста. Исключаются текущие участники во всех каналах контакта, в том числе при оплате через другой канал. Значение segment_is_member=false выбирает бывших участников. Для ожидающих вступления укажите pending_segment_id вместо segment_id и segment_is_member. Подходят только каналы с незавершённой заявкой и разрешением на сообщения. Без filters отбор сохраняется, пустой объект снимает условия. Возвращает сохранённую рассылку.
+     * Обновить рассылку
      */
     deliveriesUpdateRaw(requestParameters: DeliveriesUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeliveryResponseDto>>;
     /**
-     * , , , (disable_link_preview=true) (track_link_clicks=false). . attachments ID. . filters. , . , 20 ID filters.exclude_segment_ids. . , . segment_is_member=false . pending_segment_id segment_id segment_is_member. . filters , . .
-     *
+     * До первого запуска можно изменить название, текст, заменить вложения, отключить предпросмотр ссылок (disable_link_preview=true) и отслеживание переходов (track_link_clicks=false). Пропущенные поля сохраняются. В attachments передайте итоговый список вложений по ID. Пустой массив снимает все вложения. Для изменения аудитории передайте весь объект filters. Чтобы убрать сегмент из отбора, сохраните остальные условия. Чтобы исключить участников сегментов из получателей рассылки, укажите до 20 ID в filters.exclude_segment_ids. Добавить исключения можно вместе с изменением текста. Исключаются текущие участники во всех каналах контакта, в том числе при оплате через другой канал. Значение segment_is_member=false выбирает бывших участников. Для ожидающих вступления укажите pending_segment_id вместо segment_id и segment_is_member. Подходят только каналы с незавершённой заявкой и разрешением на сообщения. Без filters отбор сохраняется, пустой объект снимает условия. Возвращает сохранённую рассылку.
+     * Обновить рассылку
      */
     deliveriesUpdate(requestParameters: DeliveriesUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeliveryResponseDto>;
     /**
-     * . , . . . , , filter_source=saved. delivery_id saved_filters, saved_filters.exclude_segment_ids. filter_source=query . saved_filters . total_unique_recipients=0, . .
-     *
+     * Предпросмотр аудитории без отправки сообщений. Показывает, кто получит рассылку и какие контакты попадут в выборку. Возвращает охват рассылки в уникальных получателях и страницу списка. Один аккаунт на одной платформе учитывается один раз. Чтобы узнать, кому уйдёт рассылка с учётом сохранённых фильтров и исключений, укажите filter_source=saved. Сверьте delivery_id и saved_filters, включая saved_filters.exclude_segment_ids. При filter_source=query применяются переданные условия без сохранения. Пустой saved_filters означает отсутствие дополнительных условий. Если total_unique_recipients=0, получателей нет. Явный выбор неподдерживаемого канала вызывает ошибку.
+     * Проверить получателей рассылки до запуска
      */
     getAudiencePreviewRaw(requestParameters: GetAudiencePreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeliveryAudiencePreviewResponseDto>>;
     /**
-     * . , . . . , , filter_source=saved. delivery_id saved_filters, saved_filters.exclude_segment_ids. filter_source=query . saved_filters . total_unique_recipients=0, . .
-     *
+     * Предпросмотр аудитории без отправки сообщений. Показывает, кто получит рассылку и какие контакты попадут в выборку. Возвращает охват рассылки в уникальных получателях и страницу списка. Один аккаунт на одной платформе учитывается один раз. Чтобы узнать, кому уйдёт рассылка с учётом сохранённых фильтров и исключений, укажите filter_source=saved. Сверьте delivery_id и saved_filters, включая saved_filters.exclude_segment_ids. При filter_source=query применяются переданные условия без сохранения. Пустой saved_filters означает отсутствие дополнительных условий. Если total_unique_recipients=0, получателей нет. Явный выбор неподдерживаемого канала вызывает ошибку.
+     * Проверить получателей рассылки до запуска
      */
     getAudiencePreview(requestParameters: GetAudiencePreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeliveryAudiencePreviewResponseDto>;
     /**
-     * , .
-     * ,
+     * Возвращает число неотправленных сообщений, использованный суточный лимит и доступный сейчас объём отправки.
+     * Узнать, сколько сообщений рассылки можно отправить сейчас с учётом суточного лимита
      */
     getStartPreviewRaw(requestParameters: GetStartPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeliveryStartPreviewResponseDto>>;
     /**
-     * , .
-     * ,
+     * Возвращает число неотправленных сообщений, использованный суточный лимит и доступный сейчас объём отправки.
+     * Узнать, сколько сообщений рассылки можно отправить сейчас с учётом суточного лимита
      */
     getStartPreview(requestParameters: GetStartPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeliveryStartPreviewResponseDto>;
     /**
-     * , . .
-     *
+     * Показывает, кто из участников проекта может получить тестовое сообщение рассылки через выбранный канал. Сообщения не отправляются.
+     * Список тестовых получателей рассылки в канале
      */
     getTestRecipientsRaw(requestParameters: GetTestRecipientsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeliveryTestRecipientsResponseDto>>;
     /**
-     * , . .
-     *
+     * Показывает, кто из участников проекта может получить тестовое сообщение рассылки через выбранный канал. Сообщения не отправляются.
+     * Список тестовых получателей рассылки в канале
      */
     getTestRecipients(requestParameters: GetTestRecipientsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeliveryTestRecipientsResponseDto>;
     /**
-     * delivery run, worker.
-     *
+     * Создает delivery run, запускает процесс сбора контактов по фильтрам и последующую отправку через worker.
+     * Запустить рассылку как фоновый процесс
      */
     startRaw(requestParameters: StartRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StartDeliveryResponseDto>>;
     /**
-     * delivery run, worker.
-     *
+     * Создает delivery run, запускает процесс сбора контактов по фильтрам и последующую отправку через worker.
+     * Запустить рассылку как фоновый процесс
      */
     start(requestParameters: StartRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StartDeliveryResponseDto>;
     /**
-     * prepare_id , , . .
-     *
+     * По prepare_id показывает, готов ли запуск к подтверждению, сколько получателей ожидают отправку и сколько сообщений можно отправить сейчас с учётом суточного лимита. Возвращает путь к подтверждению в кабинете.
+     * Проверить подготовку запуска рассылки
      */
     startPreparationRaw(requestParameters: StartPreparationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PreparedDeliveryStartDto>>;
     /**
-     * prepare_id , , . .
-     *
+     * По prepare_id показывает, готов ли запуск к подтверждению, сколько получателей ожидают отправку и сколько сообщений можно отправить сейчас с учётом суточного лимита. Возвращает путь к подтверждению в кабинете.
+     * Проверить подготовку запуска рассылки
      */
     startPreparation(requestParameters: StartPreparationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PreparedDeliveryStartDto>;
     /**
-     * expected_filters , ID . {} . 409 . request_id . prepare_id, , , . . . .
-     *
+     * Для нового запуска помощник обязан передать в expected_filters все согласованные условия, включая каждый ID исключаемого сегмента. Передавайте {} только для согласованной отправки всей доступной базе. При 409 исправьте отбор и проверьте его заново. По request_id создаёт подготовку запуска. Возвращает prepare_id, число сообщений, доступных для отправки сейчас, и путь к подтверждению в кабинете. Подготовка не отправляет сообщения. При продолжении ранее начатой рассылки получатели уже определены. Запуск подтверждает пользователь.
+     * Подготовить запуск рассылки к подтверждению
      */
     startPrepareRaw(requestParameters: StartPrepareRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PreparedDeliveryStartDto>>;
     /**
-     * expected_filters , ID . {} . 409 . request_id . prepare_id, , , . . . .
-     *
+     * Для нового запуска помощник обязан передать в expected_filters все согласованные условия, включая каждый ID исключаемого сегмента. Передавайте {} только для согласованной отправки всей доступной базе. При 409 исправьте отбор и проверьте его заново. По request_id создаёт подготовку запуска. Возвращает prepare_id, число сообщений, доступных для отправки сейчас, и путь к подтверждению в кабинете. Подготовка не отправляет сообщения. При продолжении ранее начатой рассылки получатели уже определены. Запуск подтверждает пользователь.
+     * Подготовить запуск рассылки к подтверждению
      */
     startPrepare(requestParameters: StartPrepareRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PreparedDeliveryStartDto>;
     /**
-     * .
-     *
+     * Отправляет текущий текст и вложения рассылки выбранным контактам одного канала без создания фонового запуска.
+     * Отправить тест рассылки выбранным контактам канала
      */
     testRaw(requestParameters: TestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TestDeliveryResponseDto>>;
     /**
-     * .
-     *
+     * Отправляет текущий текст и вложения рассылки выбранным контактам одного канала без создания фонового запуска.
+     * Отправить тест рассылки выбранным контактам канала
      */
     test(requestParameters: TestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TestDeliveryResponseDto>;
     /**
-     * Telegram/MAX deep-link . VK ID AllowMessagesFromCommunity; VK ID , VK_AUTH_REQUIRED.
-     *
+     * Для Telegram/MAX создаёт deep-link текущего бота. Для VK возвращает ID сообщества для виджета AllowMessagesFromCommunity; если VK ID не привязан, возвращает VK_AUTH_REQUIRED.
+     * Создать ссылку добавления тестового получателя
      */
     testRecipientLinkRaw(requestParameters: TestRecipientLinkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeliveryTestRecipientLinkResponseDto>>;
     /**
-     * Telegram/MAX deep-link . VK ID AllowMessagesFromCommunity; VK ID , VK_AUTH_REQUIRED.
-     *
+     * Для Telegram/MAX создаёт deep-link текущего бота. Для VK возвращает ID сообщества для виджета AllowMessagesFromCommunity; если VK ID не привязан, возвращает VK_AUTH_REQUIRED.
+     * Создать ссылку добавления тестового получателя
      */
     testRecipientLink(requestParameters: TestRecipientLinkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeliveryTestRecipientLinkResponseDto>;
     /**
-     * VK .
-     * VK-
+     * Проверяет разрешение сообщений от выбранного сообщества VK и добавляет текущего участника проекта в получатели тестовой отправки.
+     * Подтвердить VK-получателя тестовой отправки
      */
     testRecipientVkConfirmRaw(requestParameters: TestRecipientVkConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeliveryTestRecipientDto>>;
     /**
-     * VK .
-     * VK-
+     * Проверяет разрешение сообщений от выбранного сообщества VK и добавляет текущего участника проекта в получатели тестовой отправки.
+     * Подтвердить VK-получателя тестовой отправки
      */
     testRecipientVkConfirm(requestParameters: TestRecipientVkConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeliveryTestRecipientDto>;
     /**
-     * . UTC scheduled_at. scheduled.
-     *
+     * Позволяет запланировать запуск рассылки или перенести его до первой отправки. Передайте будущую дату и время в UTC в поле scheduled_at. Статус изменится на scheduled.
+     * Назначить дату отправки рассылки
      */
     updateScheduleRaw(requestParameters: UpdateScheduleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeliveryResponseDto>>;
     /**
-     * . UTC scheduled_at. scheduled.
-     *
+     * Позволяет запланировать запуск рассылки или перенести его до первой отправки. Передайте будущую дату и время в UTC в поле scheduled_at. Статус изменится на scheduled.
+     * Назначить дату отправки рассылки
      */
     updateSchedule(requestParameters: UpdateScheduleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeliveryResponseDto>;
 }

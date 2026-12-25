@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,31 +14,31 @@ import type { AudioGenModelStats } from './AudioGenModelStats';
 import type { ImageGenModelStats } from './ImageGenModelStats';
 import type { TextModelStats } from './TextModelStats';
 /**
- * ModelsByType.
+ * Поле ModelsByType.
  * @export
  * @interface ModelsByType
  */
 export interface ModelsByType {
     /**
-     * (LLM) - GPT, Claude, Gemini. vision-capable .
+     * Текстовые модели (LLM) - GPT, Claude, Gemini. Включает vision-capable модели.
      * @type {Array<TextModelStats>}
      * @memberof ModelsByType
      */
     text?: Array<TextModelStats>;
     /**
-     *
+     * Генерация изображений
      * @type {Array<ImageGenModelStats>}
      * @memberof ModelsByType
      */
     imageGeneration?: Array<ImageGenModelStats>;
     /**
-     * (TTS)
+     * Генерация аудио (TTS)
      * @type {Array<AudioGenModelStats>}
      * @memberof ModelsByType
      */
     audioGeneration?: Array<AudioGenModelStats>;
     /**
-     * (STT) - Whisper
+     * Распознавание речи (STT) - Whisper
      * @type {Array<SpeechRecModelStats>}
      * @memberof ModelsByType
      */

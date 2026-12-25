@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,37 +14,37 @@
 
 import { mapValues } from '../runtime';
 /**
- * details by agent.*.
+ * Поле details by agent.*.
  * @export
  * @interface BillingTransactionDtoDetailsByAgentValue
  */
 export interface BillingTransactionDtoDetailsByAgentValue {
     /**
-     * usage events.
+     * Поле usage events.
      * @type {number}
      * @memberof BillingTransactionDtoDetailsByAgentValue
      */
     usageEvents?: number;
     /**
-     * , (/); : 1.25 = 125
+     * Стоимость, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof BillingTransactionDtoDetailsByAgentValue
      */
     cost?: number;
     /**
-     * tokens.
+     * Поле tokens.
      * @type {number}
      * @memberof BillingTransactionDtoDetailsByAgentValue
      */
     tokens?: number;
     /**
-     * type.
+     * Поле type.
      * @type {string}
      * @memberof BillingTransactionDtoDetailsByAgentValue
      */
     type?: string;
     /**
-     * is no agent.
+     * Поле is no agent.
      * @type {boolean}
      * @memberof BillingTransactionDtoDetailsByAgentValue
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,85 +12,85 @@
 import type { AutomationTelegramWidgetActionDto } from './AutomationTelegramWidgetActionDto';
 import type { AutomationTelegramWidgetBindingDto } from './AutomationTelegramWidgetBindingDto';
 /**
- * AutomationTelegramWidgetConfigDto.
+ * Поле AutomationTelegramWidgetConfigDto.
  * @export
  * @interface AutomationTelegramWidgetConfigDto
  */
 export interface AutomationTelegramWidgetConfigDto {
     /**
-     * : send, update.
+     * Допустимые значения: send, update.
      * @type {string}
      * @memberof AutomationTelegramWidgetConfigDto
      */
     operation: AutomationTelegramWidgetConfigDtoOperationEnum;
     /**
-     * html.
+     * Поле html.
      * @type {string}
      * @memberof AutomationTelegramWidgetConfigDto
      */
     html: string;
     /**
-     * css.
+     * Поле css.
      * @type {string}
      * @memberof AutomationTelegramWidgetConfigDto
      */
     css: string;
     /**
-     * js.
+     * Поле js.
      * @type {string}
      * @memberof AutomationTelegramWidgetConfigDto
      */
     js: string;
     /**
-     * caption.
+     * Поле caption.
      * @type {string}
      * @memberof AutomationTelegramWidgetConfigDto
      */
     caption: string;
     /**
-     * bindings.
+     * Список значений поля bindings.
      * @type {Array<AutomationTelegramWidgetBindingDto>}
      * @memberof AutomationTelegramWidgetConfigDto
      */
     bindings: Array<AutomationTelegramWidgetBindingDto>;
     /**
-     * actions.
+     * Список значений поля actions.
      * @type {Array<AutomationTelegramWidgetActionDto>}
      * @memberof AutomationTelegramWidgetConfigDto
      */
     actions: Array<AutomationTelegramWidgetActionDto>;
     /**
-     * . .
+     * Исходная автоматизация. Не передавайте для текущей автоматизации.
      * @type {string}
      * @memberof AutomationTelegramWidgetConfigDto
      */
     sourceAutomationId?: string;
     /**
-     * . operation=update.
+     * Шаг отправки виджета. Обязателен при operation=update.
      * @type {string}
      * @memberof AutomationTelegramWidgetConfigDto
      */
     sourceNodeId?: string;
     /**
-     * allow repeated clicks.
+     * Поле allow repeated clicks.
      * @type {boolean}
      * @memberof AutomationTelegramWidgetConfigDto
      */
     allowRepeatedClicks: boolean;
     /**
-     * continue after send.
+     * Поле continue after send.
      * @type {boolean}
      * @memberof AutomationTelegramWidgetConfigDto
      */
     continueAfterSend: boolean;
     /**
-     * width.
+     * Поле width.
      * @type {number}
      * @memberof AutomationTelegramWidgetConfigDto
      */
     width?: number;
     /**
-     * height.
+     * Поле height.
      * @type {number}
      * @memberof AutomationTelegramWidgetConfigDto
      */

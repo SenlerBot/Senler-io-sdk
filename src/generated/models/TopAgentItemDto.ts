@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,73 +29,73 @@ import {
 } from './AgentProblemMetricDto';
 
 /**
- * TopAgentItemDto.
+ * Поле TopAgentItemDto.
  * @export
  * @interface TopAgentItemDto
  */
 export interface TopAgentItemDto {
     /**
-     * ID (UUID)
+     * ID агента (UUID)
      * @type {string}
      * @memberof TopAgentItemDto
      */
     agentId: string;
     /**
-     *
+     * Название агента
      * @type {string}
      * @memberof TopAgentItemDto
      */
     agentName: string;
     /**
-     * URL
+     * URL аватарки
      * @type {string}
      * @memberof TopAgentItemDto
      */
     avatarUrl?: string;
     /**
-     *
+     * Тип агента
      * @type {string}
      * @memberof TopAgentItemDto
      */
     agentType: string;
     /**
-     * ID (UUID)
+     * ID проекта (UUID)
      * @type {string}
      * @memberof TopAgentItemDto
      */
     projectId: string;
     /**
-     * score .
+     * Агрегированный score по всем метрикам. Чем выше — тем больше отклонение
      * @type {number}
      * @memberof TopAgentItemDto
      */
     score: number;
     /**
-     *
+     * Количество метрик с отклонением в нежелательную сторону
      * @type {number}
      * @memberof TopAgentItemDto
      */
     badMetricsCount: number;
     /**
-     * -3 ()
+     * Топ-3 проблемных метрик (превью)
      * @type {Array<AgentProblemMetricDto>}
      * @memberof TopAgentItemDto
      */
     topProblemMetrics: Array<AgentProblemMetricDto>;
     /**
-     *
+     * Общая статистика агента
      * @type {AgentOverallStatsDto}
      * @memberof TopAgentItemDto
      */
     overallStats: AgentOverallStatsDto;
     /**
-     *
+     * Общее количество наблюдений оценочных метрик
      * @type {number}
      * @memberof TopAgentItemDto
      */
     metricObservationsCount: number;
     /**
-     * UI-
+     * Краткое описание для UI-карточки
      * @type {string}
      * @memberof TopAgentItemDto
      */

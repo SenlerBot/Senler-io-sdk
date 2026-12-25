@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,25 +14,25 @@
 
 import { mapValues } from '../runtime';
 /**
- * EventStatusReadDto.
+ * Поле EventStatusReadDto.
  * @export
  * @interface EventStatusReadDto
  */
 export interface EventStatusReadDto {
     /**
-     *
+     * Сообщение прочитано
      * @type {boolean}
      * @memberof EventStatusReadDto
      */
     isRead?: boolean;
     /**
-     *
+     * Когда прочитано
      * @type {Date}
      * @memberof EventStatusReadDto
      */
     readAt?: Date;
     /**
-     * read-marker
+     * Кто последним поставил read-marker
      * @type {string}
      * @memberof EventStatusReadDto
      */

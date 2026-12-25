@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,31 +14,31 @@
 
 import { mapValues } from '../runtime';
 /**
- * LandingPublicOpenLandingActionDto.
+ * Поле LandingPublicOpenLandingActionDto.
  * @export
  * @interface LandingPublicOpenLandingActionDto
  */
 export interface LandingPublicOpenLandingActionDto {
     /**
-     * ID
+     * ID действия
      * @type {string}
      * @memberof LandingPublicOpenLandingActionDto
      */
     id: string;
     /**
-     *
+     * Открыть лендинг проекта
      * @type {string}
      * @memberof LandingPublicOpenLandingActionDto
      */
     type: LandingPublicOpenLandingActionDtoTypeEnum;
     /**
-     * ID . null .
+     * Публичный ID целевого лендинга. null — лендинг недоступен.
      * @type {string}
      * @memberof LandingPublicOpenLandingActionDto
      */
     landingPublicId: string | null;
     /**
-     * - ; Mini App .
+     * Опубликованный веб-адрес цели; внутри Mini App используется маршрут платформы.
      * @type {string}
      * @memberof LandingPublicOpenLandingActionDto
      */

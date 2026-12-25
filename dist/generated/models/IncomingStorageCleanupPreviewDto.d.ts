@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * IncomingStorageCleanupPreviewDto.
+ * Поле IncomingStorageCleanupPreviewDto.
  * @export
  * @interface IncomingStorageCleanupPreviewDto
  */
 export interface IncomingStorageCleanupPreviewDto {
     /**
-     * .
+     * Количество подходящих файлов в ограниченной выборке.
      * @type {number}
      * @memberof IncomingStorageCleanupPreviewDto
      */
     filesCount: number;
     /**
-     * , , .
+     * Объём файлов в выборке, включая превью, байт.
      * @type {number}
      * @memberof IncomingStorageCleanupPreviewDto
      */
     totalBytes: number;
     /**
-     * .
+     * Есть дополнительные кандидаты за пределами выборки.
      * @type {boolean}
      * @memberof IncomingStorageCleanupPreviewDto
      */

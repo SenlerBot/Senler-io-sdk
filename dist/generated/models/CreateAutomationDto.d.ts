@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,31 +10,31 @@
  * Do not edit the class manually.
  */
 /**
- * CreateAutomationDto.
+ * Поле CreateAutomationDto.
  * @export
  * @interface CreateAutomationDto
  */
 export interface CreateAutomationDto {
     /**
-     * .
+     * Название автоматизации.
      * @type {string}
      * @memberof CreateAutomationDto
      */
     name: string;
     /**
-     * .
+     * Описание назначения автоматизации.
      * @type {string}
      * @memberof CreateAutomationDto
      */
     description?: string | null;
     /**
-     * : contextual , background .
+     * Тип контекста: contextual запускается для диалога или контакта, background не имеет неявного получателя.
      * @type {string}
      * @memberof CreateAutomationDto
      */
     type: CreateAutomationDtoTypeEnum;
     /**
-     * , . .
+     * Типы каналов, для которых настраивается автоматизация. Поле управляет доступными опциями редактора и не участвует в исполнении автоматизации.
      * @type {Set<string>}
      * @memberof CreateAutomationDto
      */

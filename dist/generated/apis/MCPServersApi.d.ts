@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -153,253 +153,253 @@ export interface UpdateListsRestoreRequest {
  */
 export declare class MCPServersApi extends runtime.BaseAPI {
     /**
-     * MCP .
-     * MCP
+     * Импортирует список MCP серверов в проект.
+     * Импортировать MCP серверы
      */
     _importRaw(requestParameters: ImportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ImportServersResponseDto>>;
     /**
-     * MCP .
-     * MCP
+     * Импортирует список MCP серверов в проект.
+     * Импортировать MCP серверы
      */
     _import(requestParameters: ImportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ImportServersResponseDto>;
     /**
-     * . . .
-     * MCP-
+     * Запрашивает список инструментов с сохранёнными настройками проекта и сохраняет результат проверки. Не вызывает инструменты. Для доступа от имени контакта проверка выполняется в диалоге.
+     * Проверить подключение собственного MCP-сервера
      */
     checkConnectionRaw(requestParameters: CheckConnectionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<McpConnectionCheckDto>>;
     /**
-     * . . .
-     * MCP-
+     * Запрашивает список инструментов с сохранёнными настройками проекта и сохраняет результат проверки. Не вызывает инструменты. Для доступа от имени контакта проверка выполняется в диалоге.
+     * Проверить подключение собственного MCP-сервера
      */
     checkConnection(requestParameters: CheckConnectionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<McpConnectionCheckDto>;
     /**
-     * OAuth- MCP URL .
-     * OAuth MCP
+     * Запускает OAuth-авторизацию внешнего MCP сервера и возвращает URL для перехода пользователя.
+     * Начать OAuth для кастомного MCP сервера
      */
     customOauthStartRaw(requestParameters: CustomOauthStartRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StartCustomMcpOAuthResponseDto>>;
     /**
-     * OAuth- MCP URL .
-     * OAuth MCP
+     * Запускает OAuth-авторизацию внешнего MCP сервера и возвращает URL для перехода пользователя.
+     * Начать OAuth для кастомного MCP сервера
      */
     customOauthStart(requestParameters: CustomOauthStartRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StartCustomMcpOAuthResponseDto>;
     /**
-     * , . MCP- .
-     * MCP-
+     * Удаляет набор, если он не подключён ни к одному агенту. Входящие в набор MCP-серверы остаются в проекте.
+     * Удалить набор MCP-серверов
      */
     deleteListsRaw(requestParameters: DeleteListsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
     /**
-     * , . MCP- .
-     * MCP-
+     * Удаляет набор, если он не подключён ни к одному агенту. Входящие в набор MCP-серверы остаются в проекте.
+     * Удалить набор MCP-серверов
      */
     deleteLists(requestParameters: DeleteListsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
     /**
-     * , . MCP- .
-     * MCP-
+     * Исключает сервер из выбранного набора для всех агентов, которые его используют. Само подключение MCP-сервера остаётся в проекте.
+     * Убрать один MCP-сервер из набора
      */
     deleteListsServersRaw(requestParameters: DeleteListsServersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<McpServerListResponseDto>>;
     /**
-     * , . MCP- .
-     * MCP-
+     * Исключает сервер из выбранного набора для всех агентов, которые его используют. Само подключение MCP-сервера остаётся в проекте.
+     * Убрать один MCP-сервер из набора
      */
     deleteListsServers(requestParameters: DeleteListsServersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<McpServerListResponseDto>;
     /**
-     * MCP .
-     * MCP
+     * Удаляет учётные данные проекта для установленного MCP сервера.
+     * Отозвать учётные данные проекта для MCP
      */
     deleteProjectCredentialRaw(requestParameters: DeleteProjectCredentialRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<McpServerProjectCredentialStatusResponseDto>>;
     /**
-     * MCP .
-     * MCP
+     * Удаляет учётные данные проекта для установленного MCP сервера.
+     * Отозвать учётные данные проекта для MCP
      */
     deleteProjectCredential(requestParameters: DeleteProjectCredentialRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<McpServerProjectCredentialStatusResponseDto>;
     /**
-     * OAuth- MCP , HTML- .
-     * OAuth- MCP
+     * Обрабатывает код OAuth-авторизации MCP сервера, сохраняет токены и возвращает HTML-страницу с результатом.
+     * Обработать возврат после OAuth-авторизации MCP сервера
      */
     getCustomOauthCallbackRaw(requestParameters: GetCustomOauthCallbackRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<string>>;
     /**
-     * OAuth- MCP , HTML- .
-     * OAuth- MCP
+     * Обрабатывает код OAuth-авторизации MCP сервера, сохраняет токены и возвращает HTML-страницу с результатом.
+     * Обработать возврат после OAuth-авторизации MCP сервера
      */
     getCustomOauthCallback(requestParameters?: GetCustomOauthCallbackRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<string>;
     /**
-     * OAuth- MCP .
-     * OAuth MCP
+     * Проверяет поддержку OAuth-авторизации у внешнего MCP сервера без регистрации клиента и без запуска входа.
+     * Проверить OAuth у кастомного MCP сервера
      */
     getCustomOauthStatusRaw(requestParameters: GetCustomOauthStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CustomMcpOAuthStatusResponseDto>>;
     /**
-     * OAuth- MCP .
-     * OAuth MCP
+     * Проверяет поддержку OAuth-авторизации у внешнего MCP сервера без регистрации клиента и без запуска входа.
+     * Проверить OAuth у кастомного MCP сервера
      */
     getCustomOauthStatus(requestParameters: GetCustomOauthStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CustomMcpOAuthStatusResponseDto>;
     /**
-     * MCP .
-     * MCP
+     * Экспортирует MCP серверы проекта.
+     * Экспортировать MCP серверы
      */
     getExportRaw(requestParameters: GetExportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ExportServersResponseDto>>;
     /**
-     * MCP .
-     * MCP
+     * Экспортирует MCP серверы проекта.
+     * Экспортировать MCP серверы
      */
     getExport(requestParameters: GetExportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ExportServersResponseDto>;
     /**
-     * , MCP .
-     * MCP
+     * Поиск по источникам базы данных, привязанным к MCP серверам проекта.
+     * Поиск по базе данных MCP сервера
      */
     getKnowledgeBaseSearchRaw(requestParameters: GetKnowledgeBaseSearchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PaginatedKnowledgeBaseSearchResponseDto>>;
     /**
-     * , MCP .
-     * MCP
+     * Поиск по источникам базы данных, привязанным к MCP серверам проекта.
+     * Поиск по базе данных MCP сервера
      */
     getKnowledgeBaseSearch(requestParameters: GetKnowledgeBaseSearchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PaginatedKnowledgeBaseSearchResponseDto>;
     /**
-     * MCP .
-     * MCP
+     * Возвращает списки MCP серверов из указанного проекта.
+     * Получить все списки MCP серверов
      */
     getListsRaw(requestParameters: GetListsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<McpServerListsResponseDto>>;
     /**
-     * MCP .
-     * MCP
+     * Возвращает списки MCP серверов из указанного проекта.
+     * Получить все списки MCP серверов
      */
     getLists(requestParameters: GetListsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<McpServerListsResponseDto>;
     /**
-     * .
-     * MCP ID
+     * Возвращает список если у вас есть доступ к его проекту.
+     * Получить список MCP серверов по ID
      */
     getLists2Raw(requestParameters: GetLists2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<McpServerListResponseDto>>;
     /**
-     * .
-     * MCP ID
+     * Возвращает список если у вас есть доступ к его проекту.
+     * Получить список MCP серверов по ID
      */
     getLists2(requestParameters: GetLists2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<McpServerListResponseDto>;
     /**
-     * MCP .
-     * MCP
+     * Возвращает статус учётных данных проекта для установленного MCP сервера.
+     * Получить статус учётных данных проекта для MCP
      */
     getProjectCredentialStatusRaw(requestParameters: GetProjectCredentialStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<McpServerProjectCredentialStatusResponseDto>>;
     /**
-     * MCP .
-     * MCP
+     * Возвращает статус учётных данных проекта для установленного MCP сервера.
+     * Получить статус учётных данных проекта для MCP
      */
     getProjectCredentialStatus(requestParameters: GetProjectCredentialStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<McpServerProjectCredentialStatusResponseDto>;
     /**
-     * MCP . can_manage_mcp_servers.
-     * MCP
+     * Создает список MCP серверов в указанном проекте. Требуется право can_manage_mcp_servers.
+     * Создать список MCP серверов
      */
     listsRaw(requestParameters: ListsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<McpServerListResponseDto>>;
     /**
-     * MCP . can_manage_mcp_servers.
-     * MCP
+     * Создает список MCP серверов в указанном проекте. Требуется право can_manage_mcp_servers.
+     * Создать список MCP серверов
      */
     lists(requestParameters: ListsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<McpServerListResponseDto>;
     /**
-     * MCP .
-     * MCP
+     * Добавляет MCP сервер в список.
+     * Добавить MCP сервер в список
      */
     listsServersRaw(requestParameters: ListsServersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<McpServerListResponseDto>>;
     /**
-     * MCP .
-     * MCP
+     * Добавляет MCP сервер в список.
+     * Добавить MCP сервер в список
      */
     listsServers(requestParameters: ListsServersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<McpServerListResponseDto>;
     /**
-     * MCP . can_manage_mcp_servers.
-     * MCP
+     * Создает MCP сервер в указанном проекте. Требуется право can_manage_mcp_servers.
+     * Создать MCP сервер
      */
     mcpServersCreateRaw(requestParameters: McpServersCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateServerResponseDto>>;
     /**
-     * MCP . can_manage_mcp_servers.
-     * MCP
+     * Создает MCP сервер в указанном проекте. Требуется право can_manage_mcp_servers.
+     * Создать MCP сервер
      */
     mcpServersCreate(requestParameters: McpServersCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateServerResponseDto>;
     /**
-     * MCP . can_manage_mcp_servers.
-     * MCP
+     * Удаляет MCP сервер проекта. Требуется право can_manage_mcp_servers.
+     * Удалить MCP сервер
      */
     mcpServersDeactivateRaw(requestParameters: McpServersDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
     /**
-     * MCP . can_manage_mcp_servers.
-     * MCP
+     * Удаляет MCP сервер проекта. Требуется право can_manage_mcp_servers.
+     * Удалить MCP сервер
      */
     mcpServersDeactivate(requestParameters: McpServersDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
     /**
-     * MCP .
-     * MCP ID
+     * Возвращает MCP сервер если у вас есть доступ к его проекту.
+     * Получить MCP сервер по ID
      */
     mcpServersGetByIdRaw(requestParameters: McpServersGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetServerResponseDto>>;
     /**
-     * MCP .
-     * MCP ID
+     * Возвращает MCP сервер если у вас есть доступ к его проекту.
+     * Получить MCP сервер по ID
      */
     mcpServersGetById(requestParameters: McpServersGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetServerResponseDto>;
     /**
-     * MCP .
-     * MCP
+     * Возвращает MCP серверы проекта.
+     * Получить список MCP серверов
      */
     mcpServersListRaw(requestParameters: McpServersListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PaginatedServersResponseDto>>;
     /**
-     * MCP .
-     * MCP
+     * Возвращает MCP серверы проекта.
+     * Получить список MCP серверов
      */
     mcpServersList(requestParameters: McpServersListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PaginatedServersResponseDto>;
     /**
-     * MCP . can_manage_mcp_servers.
-     * MCP
+     * Обновляет MCP сервер проекта. Требуется право can_manage_mcp_servers.
+     * Обновить MCP сервер
      */
     mcpServersUpdateRaw(requestParameters: McpServersUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<UpdateServerResponseDto>>;
     /**
-     * MCP . can_manage_mcp_servers.
-     * MCP
+     * Обновляет MCP сервер проекта. Требуется право can_manage_mcp_servers.
+     * Обновить MCP сервер
      */
     mcpServersUpdate(requestParameters: McpServersUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UpdateServerResponseDto>;
     /**
-     * MCP .
-     * MCP
+     * Сохраняет учётные данные проекта для установленного MCP сервера.
+     * Сохранить учётные данные проекта для MCP вручную
      */
     projectCredentialManualRaw(requestParameters: ProjectCredentialManualRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<McpServerProjectCredentialStatusResponseDto>>;
     /**
-     * MCP .
-     * MCP
+     * Сохраняет учётные данные проекта для установленного MCP сервера.
+     * Сохранить учётные данные проекта для MCP вручную
      */
     projectCredentialManual(requestParameters: ProjectCredentialManualRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<McpServerProjectCredentialStatusResponseDto>;
     /**
-     * OAuth- MCP .
-     * OAuth MCP
+     * Запускает OAuth-авторизацию установленного MCP сервера и сохраняет результат как учётные данные проекта.
+     * Начать OAuth для учётных данных проекта MCP
      */
     projectCredentialOauthStartRaw(requestParameters: ProjectCredentialOauthStartRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StartCustomMcpOAuthResponseDto>>;
     /**
-     * OAuth- MCP .
-     * OAuth MCP
+     * Запускает OAuth-авторизацию установленного MCP сервера и сохраняет результат как учётные данные проекта.
+     * Начать OAuth для учётных данных проекта MCP
      */
     projectCredentialOauthStart(requestParameters: ProjectCredentialOauthStartRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StartCustomMcpOAuthResponseDto>;
     /**
-     * MCP .
-     * MCP
+     * Повторно проверяет активные учётные данные проекта для установленного MCP сервера и сохраняет статус.
+     * Проверить учётные данные проекта для MCP
      */
     projectCredentialValidateRaw(requestParameters: ProjectCredentialValidateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<McpServerProjectCredentialStatusResponseDto>>;
     /**
-     * MCP .
-     * MCP
+     * Повторно проверяет активные учётные данные проекта для установленного MCP сервера и сохраняет статус.
+     * Проверить учётные данные проекта для MCP
      */
     projectCredentialValidate(requestParameters: ProjectCredentialValidateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<McpServerProjectCredentialStatusResponseDto>;
     /**
-     * .
-     * MCP
+     * Обновляет список если у вас есть доступ к его проекту.
+     * Обновить список MCP серверов
      */
     updateListsRaw(requestParameters: UpdateListsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<McpServerListResponseDto>>;
     /**
-     * .
-     * MCP
+     * Обновляет список если у вас есть доступ к его проекту.
+     * Обновить список MCP серверов
      */
     updateLists(requestParameters: UpdateListsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<McpServerListResponseDto>;
     /**
-     * .
-     * MCP
+     * Восстанавливает ранее удалённый список серверов.
+     * Восстановить удалённый список MCP серверов
      */
     updateListsRestoreRaw(requestParameters: UpdateListsRestoreRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<McpServerListResponseDto>>;
     /**
-     * .
-     * MCP
+     * Восстанавливает ранее удалённый список серверов.
+     * Восстановить удалённый список MCP серверов
      */
     updateListsRestore(requestParameters: UpdateListsRestoreRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<McpServerListResponseDto>;
 }

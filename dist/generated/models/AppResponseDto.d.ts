@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -18,169 +18,169 @@ import type { AppCurrentAccessResponseDto } from './AppCurrentAccessResponseDto'
 import type { AppToolsSettingsResponseDto } from './AppToolsSettingsResponseDto';
 import type { AppAgentEventResponseDto } from './AppAgentEventResponseDto';
 /**
- * AppResponseDto.
+ * Поле AppResponseDto.
  * @export
  * @interface AppResponseDto
  */
 export interface AppResponseDto {
     /**
-     * ID
+     * ID приложения
      * @type {string}
      * @memberof AppResponseDto
      */
     id: string;
     /**
-     *
+     * Название приложения
      * @type {string}
      * @memberof AppResponseDto
      */
     name: string;
     /**
-     *
+     * Описание приложения на русском и английском языках
      * @type {AppDescriptionDto}
      * @memberof AppResponseDto
      */
     description: AppDescriptionDto;
     /**
-     * URL
+     * URL иконки приложения
      * @type {string}
      * @memberof AppResponseDto
      */
     iconUrl: string | null;
     /**
-     * URL 706x398.
+     * URL обложки приложения 706x398.
      * @type {string}
      * @memberof AppResponseDto
      */
     coverUrl: string | null;
     /**
-     * URL
+     * URL сайта приложения
      * @type {string}
      * @memberof AppResponseDto
      */
     websiteUrl: string | null;
     /**
-     * OAuth client_id
+     * OAuth client_id приложения
      * @type {string}
      * @memberof AppResponseDto
      */
     clientId: string;
     /**
-     * OAuth-
+     * Независимые политики OAuth-доступа к проекту и от имени пользователя
      * @type {AppOAuthAccessDto}
      * @memberof AppResponseDto
      */
     oauthAccess: AppOAuthAccessDto;
     /**
-     *
+     * Показывать ли настройки агентов готового решения в проектах установки
      * @type {boolean}
      * @memberof AppResponseDto
      */
     allowInstalledAgentSettingsView: boolean;
     /**
-     * redirect URI OAuth
+     * Разрешённые redirect URI для OAuth
      * @type {Array<string>}
      * @memberof AppResponseDto
      */
     redirectUris: Array<string>;
     /**
-     *
+     * Является ли приложение системным
      * @type {boolean}
      * @memberof AppResponseDto
      */
     isFirstParty: boolean;
     /**
-     * : oauth , sales_funnel , plugin
+     * Тип приложения: oauth — интеграция на сайте, sales_funnel — готовое решение, plugin — плагин
      * @type {string}
      * @memberof AppResponseDto
      */
     type: AppResponseDtoTypeEnum;
     /**
-     * MCP-
+     * Настройки MCP-инструментов приложения
      * @type {AppToolsSettingsResponseDto}
      * @memberof AppResponseDto
      */
     tools: AppToolsSettingsResponseDto | null;
     /**
-     * ,
+     * События, которые приложение может передавать агентам
      * @type {Array<AppAgentEventResponseDto>}
      * @memberof AppResponseDto
      */
     agentEvents: Array<AppAgentEventResponseDto>;
     /**
-     *
+     * Настройки встроенной страницы приложения
      * @type {AppDeveloperEmbeddedPageSettingsResponseDto}
      * @memberof AppResponseDto
      */
     embeddedPage: AppDeveloperEmbeddedPageSettingsResponseDto | null;
     /**
-     * MCP
+     * Настройки действий приложения для MCP проекта и пользователя
      * @type {AppActionSettingsResponseDto}
      * @memberof AppResponseDto
      */
     appActions: AppActionSettingsResponseDto | null;
     /**
-     * ID -
+     * ID проекта-источника приложения
      * @type {string}
      * @memberof AppResponseDto
      */
     sourceProjectId: string | null;
     /**
-     * -
+     * Проект-источник приложения
      * @type {AppSourceProjectResponseDto}
      * @memberof AppResponseDto
      */
     sourceProject: AppSourceProjectResponseDto | null;
     /**
-     *
+     * Статус публикации приложения
      * @type {string}
      * @memberof AppResponseDto
      */
     publicationStatus: AppResponseDtoPublicationStatusEnum;
     /**
-     *
+     * Отображается ли приложение в публичном каталоге
      * @type {boolean}
      * @memberof AppResponseDto
      */
     isCatalogVisible: boolean;
     /**
-     * slug ,
+     * Публичный slug документации, если разработчик его задал
      * @type {string}
      * @memberof AppResponseDto
      */
     documentationSlug: string | null;
     /**
-     *
+     * Комментарий модератора
      * @type {string}
      * @memberof AppResponseDto
      */
     moderationComment: string | null;
     /**
-     *
+     * Дата отправки на модерацию
      * @type {Date}
      * @memberof AppResponseDto
      */
     moderationRequestedAt: Date | null;
     /**
-     *
+     * Дата проверки модератором
      * @type {Date}
      * @memberof AppResponseDto
      */
     moderationReviewedAt: Date | null;
     /**
-     *
+     * Дата мягкого удаления приложения
      * @type {Date}
      * @memberof AppResponseDto
      */
     deletedAt: Date | null;
     /**
-     *
+     * Дата создания приложения
      * @type {Date}
      * @memberof AppResponseDto
      */
     createdAt: Date;
     /**
-     * . null API.
+     * Текущая роль и права пользователя. null в административном API.
      * @type {AppCurrentAccessResponseDto}
      * @memberof AppResponseDto
      */

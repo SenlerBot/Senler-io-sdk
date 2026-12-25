@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,73 +10,73 @@
  * Do not edit the class manually.
  */
 /**
- * TrainingRunBillingSummaryDto.
+ * Поле TrainingRunBillingSummaryDto.
  * @export
  * @interface TrainingRunBillingSummaryDto
  */
 export interface TrainingRunBillingSummaryDto {
     /**
-     * ID
+     * ID запуска обучения
      * @type {string}
      * @memberof TrainingRunBillingSummaryDto
      */
     runId: string;
     /**
-     *
+     * Запуск не списывает кредиты
      * @type {boolean}
      * @memberof TrainingRunBillingSummaryDto
      */
     billingExempt: boolean;
     /**
-     * AI-
+     * Все асинхронные AI-события стоимости запуска уже учтены
      * @type {boolean}
      * @memberof TrainingRunBillingSummaryDto
      */
     billingFinalized: boolean;
     /**
-     * , ; 1 = 10000 ; : 12.5 = 125000
+     * Минимальная оценка до запуска, целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof TrainingRunBillingSummaryDto
      */
     estimatedCreditsMin: number;
     /**
-     * , ; 1 = 10000 ; : 12.5 = 125000
+     * Максимальная оценка до запуска, целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof TrainingRunBillingSummaryDto
      */
     estimatedCreditsMax: number;
     /**
-     * , ; 1 = 10000 ; : 12.5 = 125000
+     * Подтвержденный предел списания, целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof TrainingRunBillingSummaryDto
      */
     acceptedMaxCredits?: number;
     /**
-     * AI , ; 1 = 10000 ; : 12.5 = 125000
+     * Фактическая стоимость AI без льготы, целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof TrainingRunBillingSummaryDto
      */
     nominalCreditsUsed: number;
     /**
-     * , ; 1 = 10000 ; : 12.5 = 125000
+     * Фактически списанные кредиты, целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof TrainingRunBillingSummaryDto
      */
     chargedCreditsUsed: number;
     /**
-     *
+     * Минимальная оценка времени в секундах
      * @type {number}
      * @memberof TrainingRunBillingSummaryDto
      */
     estimatedSecondsMin: number;
     /**
-     *
+     * Максимальная оценка времени в секундах
      * @type {number}
      * @memberof TrainingRunBillingSummaryDto
      */
     estimatedSecondsMax: number;
     /**
-     *
+     * Фактическая длительность запуска в секундах
      * @type {number}
      * @memberof TrainingRunBillingSummaryDto
      */

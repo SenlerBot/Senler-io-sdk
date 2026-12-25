@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -36,73 +36,73 @@ import {
 } from './UploadKnowledgeArchiveResponseDto';
 
 /**
- * KnowledgeArchiveImportOperationResponseDto.
+ * Поле KnowledgeArchiveImportOperationResponseDto.
  * @export
  * @interface KnowledgeArchiveImportOperationResponseDto
  */
 export interface KnowledgeArchiveImportOperationResponseDto {
     /**
-     * UUID
+     * UUID операции импорта
      * @type {string}
      * @memberof KnowledgeArchiveImportOperationResponseDto
      */
     id: string;
     /**
-     *
+     * Состояние операции
      * @type {string}
      * @memberof KnowledgeArchiveImportOperationResponseDto
      */
     status: KnowledgeArchiveImportOperationResponseDtoStatusEnum;
     /**
-     *
+     * Прогресс операции
      * @type {KnowledgeArchiveImportOperationProgressDto}
      * @memberof KnowledgeArchiveImportOperationResponseDto
      */
     progress: KnowledgeArchiveImportOperationProgressDto;
     /**
-     *
+     * Количество попыток фонового импорта
      * @type {number}
      * @memberof KnowledgeArchiveImportOperationResponseDto
      */
     attempts: number;
     /**
-     * ; null,
+     * Последняя ошибка операции; null, если ошибок нет
      * @type {KnowledgeArchiveImportOperationErrorDto}
      * @memberof KnowledgeArchiveImportOperationResponseDto
      */
     error: KnowledgeArchiveImportOperationErrorDto | null;
     /**
-     *
+     * Публичный путь для проверки состояния операции
      * @type {string}
      * @memberof KnowledgeArchiveImportOperationResponseDto
      */
     statusUrl: string;
     /**
-     * ; null,
+     * Результат импорта; null, пока операция не завершена
      * @type {UploadKnowledgeArchiveResponseDto}
      * @memberof KnowledgeArchiveImportOperationResponseDto
      */
     result: UploadKnowledgeArchiveResponseDto | null;
     /**
-     * ; null,
+     * Существуют ли сейчас все ресурсы завершённого результата; null, если результат не запрашивался
      * @type {object}
      * @memberof KnowledgeArchiveImportOperationResponseDto
      */
     resultIsCurrent: object | null;
     /**
-     *
+     * Дата создания операции
      * @type {Date}
      * @memberof KnowledgeArchiveImportOperationResponseDto
      */
     createdAt: Date;
     /**
-     *
+     * Дата последнего изменения операции
      * @type {Date}
      * @memberof KnowledgeArchiveImportOperationResponseDto
      */
     updatedAt: Date;
     /**
-     *
+     * Дата завершения операции
      * @type {Date}
      * @memberof KnowledgeArchiveImportOperationResponseDto
      */

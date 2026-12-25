@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,61 +11,61 @@
  */
 import type { PublicDocumentationAppDto } from './PublicDocumentationAppDto';
 /**
- * PublicDocumentationSearchResultDto.
+ * Поле PublicDocumentationSearchResultDto.
  * @export
  * @interface PublicDocumentationSearchResultDto
  */
 export interface PublicDocumentationSearchResultDto {
     /**
-     *
+     * Источник
      * @type {string}
      * @memberof PublicDocumentationSearchResultDto
      */
     source: PublicDocumentationSearchResultDtoSourceEnum;
     /**
-     *
+     * Язык результата
      * @type {string}
      * @memberof PublicDocumentationSearchResultDto
      */
     locale: string | null;
     /**
-     *
+     * Заголовок ресурса
      * @type {string}
      * @memberof PublicDocumentationSearchResultDto
      */
     title: string;
     /**
-     * 1200
+     * Фрагмент до 1200 символов
      * @type {string}
      * @memberof PublicDocumentationSearchResultDto
      */
     snippet: string;
     /**
-     *
+     * Тип ресурса
      * @type {string}
      * @memberof PublicDocumentationSearchResultDto
      */
     resourceType: string;
     /**
-     *
+     * Тип файла
      * @type {string}
      * @memberof PublicDocumentationSearchResultDto
      */
     fileKind: string | null;
     /**
-     *
+     * Приложение
      * @type {PublicDocumentationAppDto}
      * @memberof PublicDocumentationSearchResultDto
      */
     app: PublicDocumentationAppDto | null;
     /**
-     * URL
+     * Публичный URL
      * @type {string}
      * @memberof PublicDocumentationSearchResultDto
      */
     url: string | null;
     /**
-     * Markdown
+     * Ссылка для чтения полного Markdown через метод документации
      * @type {string}
      * @memberof PublicDocumentationSearchResultDto
      */

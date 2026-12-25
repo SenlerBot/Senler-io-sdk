@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * AppActionSettingsResponseDto.
+ * Поле AppActionSettingsResponseDto.
  * @export
  * @interface AppActionSettingsResponseDto
  */
 export interface AppActionSettingsResponseDto {
     /**
-     * MCP
+     * Доступны ли действия приложения в подключённых MCP проекта
      * @type {boolean}
      * @memberof AppActionSettingsResponseDto
      */
     enabled: boolean;
     /**
-     * MCP-
+     * Стабильный префикс имён MCP-методов
      * @type {string}
      * @memberof AppActionSettingsResponseDto
      */
     namespace: string;
     /**
-     * URL OpenAPI 3
+     * URL OpenAPI 3 схемы серверной части приложения
      * @type {string}
      * @memberof AppActionSettingsResponseDto
      */

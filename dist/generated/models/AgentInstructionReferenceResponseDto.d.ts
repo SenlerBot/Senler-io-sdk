@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,31 +10,31 @@
  * Do not edit the class manually.
  */
 /**
- * AgentInstructionReferenceResponseDto.
+ * Поле AgentInstructionReferenceResponseDto.
  * @export
  * @interface AgentInstructionReferenceResponseDto
  */
 export interface AgentInstructionReferenceResponseDto {
     /**
-     * : knowledge_file, knowledge_folder, knowledge_table, project_variable, contact_variable, dialog_variable, segment, funnel_stage, plugin_tool, plugin_event, mcp_server.
+     * Допустимые значения: knowledge_file, knowledge_folder, knowledge_table, project_variable, contact_variable, dialog_variable, segment, funnel_stage, plugin_tool, plugin_event, mcp_server.
      * @type {string}
      * @memberof AgentInstructionReferenceResponseDto
      */
     resourceType: AgentInstructionReferenceResponseDtoResourceTypeEnum;
     /**
-     * ID
+     * Проверенный ID ресурса
      * @type {string}
      * @memberof AgentInstructionReferenceResponseDto
      */
     resourceId: string;
     /**
-     * , @-
+     * Текст, который будет виден в @-теге редактора
      * @type {string}
      * @memberof AgentInstructionReferenceResponseDto
      */
     title: string;
     /**
-     * Markdown-. .
+     * Готовая каноническая Markdown-ссылка. Вставьте её в инструкцию без ручного изменения.
      * @type {string}
      * @memberof AgentInstructionReferenceResponseDto
      */

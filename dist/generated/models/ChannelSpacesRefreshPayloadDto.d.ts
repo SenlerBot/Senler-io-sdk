@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,19 +11,19 @@
  */
 import type { ChannelSpacesRefreshParamsDto } from './ChannelSpacesRefreshParamsDto';
 /**
- * ChannelSpacesRefreshPayloadDto.
+ * Поле ChannelSpacesRefreshPayloadDto.
  * @export
  * @interface ChannelSpacesRefreshPayloadDto
  */
 export interface ChannelSpacesRefreshPayloadDto {
     /**
-     * ID
+     * ID проекта
      * @type {string}
      * @memberof ChannelSpacesRefreshPayloadDto
      */
     projectId: string;
     /**
-     * refresh
+     * Параметры refresh процесса
      * @type {ChannelSpacesRefreshParamsDto}
      * @memberof ChannelSpacesRefreshPayloadDto
      */

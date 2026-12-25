@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,37 +22,37 @@ import {
 } from './StatisticsMetricDeltaDto';
 
 /**
- * StatisticsContactsSummaryDto.
+ * Поле StatisticsContactsSummaryDto.
  * @export
  * @interface StatisticsContactsSummaryDto
  */
 export interface StatisticsContactsSummaryDto {
     /**
-     *
+     * Новые контакты
      * @type {StatisticsMetricDeltaDto}
      * @memberof StatisticsContactsSummaryDto
      */
     newContacts: StatisticsMetricDeltaDto;
     /**
-     *
+     * Активные контакты
      * @type {StatisticsMetricDeltaDto}
      * @memberof StatisticsContactsSummaryDto
      */
     activeContacts: StatisticsMetricDeltaDto;
     /**
-     * ,
+     * Контакты, подписавшиеся за период
      * @type {StatisticsMetricDeltaDto}
      * @memberof StatisticsContactsSummaryDto
      */
     contactSubscriptions: StatisticsMetricDeltaDto;
     /**
-     * ,
+     * Контакты, отписавшиеся за период
      * @type {StatisticsMetricDeltaDto}
      * @memberof StatisticsContactsSummaryDto
      */
     contactUnsubscriptions: StatisticsMetricDeltaDto;
     /**
-     * :
+     * Чистый прирост контактов: новые контакты минус отписки
      * @type {StatisticsMetricDeltaDto}
      * @memberof StatisticsContactsSummaryDto
      */

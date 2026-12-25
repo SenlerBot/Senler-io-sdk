@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,25 +12,25 @@
 import type { ContactResponseDto } from './ContactResponseDto';
 import type { AutomationContactTaskDto } from './AutomationContactTaskDto';
 /**
- * AutomationContactDto.
+ * Поле AutomationContactDto.
  * @export
  * @interface AutomationContactDto
  */
 export interface AutomationContactDto {
     /**
-     * . task.channel_id.
+     * Профиль для отображения. Канал задачи берите только из task.channel_id.
      * @type {ContactResponseDto}
      * @memberof AutomationContactDto
      */
     contact: ContactResponseDto;
     /**
-     * , .
+     * Остальные доступные профили контакта, когда у задачи нет канала.
      * @type {Array<ContactResponseDto>}
      * @memberof AutomationContactDto
      */
     additionalProfiles?: Array<ContactResponseDto>;
     /**
-     * . , .
+     * Последняя задача контакта в автоматизации. Фильтры канала, шага и статуса применяются к ней.
      * @type {AutomationContactTaskDto}
      * @memberof AutomationContactDto
      */

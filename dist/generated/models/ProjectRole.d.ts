@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,7 +10,7 @@
  * Do not edit the class manually.
  */
 /**
- * project_members. null API key, OAuth, admin microservice-, project_members.
+ * Роль из project_members. null для API key, OAuth, admin и microservice-доступа, где нет записи project_members.
  * @export
  */
 export declare const ProjectRole: {

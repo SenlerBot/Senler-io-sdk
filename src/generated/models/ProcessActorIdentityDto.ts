@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,19 +14,19 @@
 
 import { mapValues } from '../runtime';
 /**
- * ProcessActorIdentityDto.
+ * Поле ProcessActorIdentityDto.
  * @export
  * @interface ProcessActorIdentityDto
  */
 export interface ProcessActorIdentityDto {
     /**
-     *
+     * Тип инициатора операции
      * @type {string}
      * @memberof ProcessActorIdentityDto
      */
     type: ProcessActorIdentityDtoTypeEnum;
     /**
-     * ID , , API-
+     * ID пользователя, установки приложения, API-ключа или системного инициатора
      * @type {string}
      * @memberof ProcessActorIdentityDto
      */

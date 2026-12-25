@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,37 +14,37 @@
 
 import { mapValues } from '../runtime';
 /**
- * McpCredentialConnectedIdentityDto.
+ * Поле McpCredentialConnectedIdentityDto.
  * @export
  * @interface McpCredentialConnectedIdentityDto
  */
 export interface McpCredentialConnectedIdentityDto {
     /**
-     * , MCP
+     * Тип внешней сущности, подключённой через учётные данные MCP
      * @type {string}
      * @memberof McpCredentialConnectedIdentityDto
      */
     type: McpCredentialConnectedIdentityDtoTypeEnum;
     /**
-     *
+     * Название подключённой внешней сущности
      * @type {string}
      * @memberof McpCredentialConnectedIdentityDto
      */
     name?: string | null;
     /**
-     * ID
+     * ID подключённой сущности у внешнего провайдера
      * @type {string}
      * @memberof McpCredentialConnectedIdentityDto
      */
     externalId?: string | null;
     /**
-     * URL
+     * URL аватарки подключённой внешней сущности
      * @type {string}
      * @memberof McpCredentialConnectedIdentityDto
      */
     avatarUrl?: string | null;
     /**
-     *
+     * Ключ внешнего провайдера
      * @type {string}
      * @memberof McpCredentialConnectedIdentityDto
      */

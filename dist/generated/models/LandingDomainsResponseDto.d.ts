@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,25 +11,25 @@
  */
 import type { LandingDomainResponseDto } from './LandingDomainResponseDto';
 /**
- * LandingDomainsResponseDto.
+ * Поле LandingDomainsResponseDto.
  * @export
  * @interface LandingDomainsResponseDto
  */
 export interface LandingDomainsResponseDto {
     /**
-     *
+     * Сервер собственных доменов настроен администратором
      * @type {boolean}
      * @memberof LandingDomainsResponseDto
      */
     configured: boolean;
     /**
-     * CNAME ALIAS/ANAME;
+     * Цель CNAME или ALIAS/ANAME; пусто до настройки сервера
      * @type {string}
      * @memberof LandingDomainsResponseDto
      */
     dnsTarget: string;
     /**
-     * ( 20)
+     * Домены проекта (до 20)
      * @type {Array<LandingDomainResponseDto>}
      * @memberof LandingDomainsResponseDto
      */

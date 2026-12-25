@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -54,83 +54,83 @@ export interface ProcessesListRequest {
  */
 export declare class ProcessesApi extends runtime.BaseAPI {
     /**
-     * null, .
-     * Senler.ru
+     * Возвращает состояние последнего процесса импорта подписчиков указанного канала или null, если импорт ещё не запускался.
+     * Последняя загрузка контактов канала из Senler.ru
      */
     getImportSenlerContactsRaw(requestParameters: GetImportSenlerContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SenlerImportStatusDto>>;
     /**
-     * null, .
-     * Senler.ru
+     * Возвращает состояние последнего процесса импорта подписчиков указанного канала или null, если импорт ещё не запускался.
+     * Последняя загрузка контактов канала из Senler.ru
      */
     getImportSenlerContacts(requestParameters: GetImportSenlerContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SenlerImportStatusDto>;
     /**
-     * processes_access:project:{projectId}. subscription_token getData: async () => ({ authorization: subscription_token }).  ** :** - process_created - process_updated , - process_deleted
-     *
+     * Возвращает подтверждение доступа для канала processes_access:project:{projectId}. Передавайте subscription_token через getData: async () => ({ authorization: subscription_token }).  **События в канале:** - process_created — создан новый процесс - process_updated — обновился статус, прогресс или результат процесса - process_deleted — процесс удалён из журнала
+     * Получить токен подписки на обновления процессов
      */
     getRealtimeTokenRaw(requestParameters: GetRealtimeTokenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CentrifugoSubscriptionDto>>;
     /**
-     * processes_access:project:{projectId}. subscription_token getData: async () => ({ authorization: subscription_token }).  ** :** - process_created - process_updated , - process_deleted
-     *
+     * Возвращает подтверждение доступа для канала processes_access:project:{projectId}. Передавайте subscription_token через getData: async () => ({ authorization: subscription_token }).  **События в канале:** - process_created — создан новый процесс - process_updated — обновился статус, прогресс или результат процесса - process_deleted — процесс удалён из журнала
+     * Получить токен подписки на обновления процессов
      */
     getRealtimeToken(requestParameters: GetRealtimeTokenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CentrifugoSubscriptionDto>;
     /**
-     *
-     *
+     * Возвращает результат выполнения процесса
+     * Получить результат процесса
      */
     getResultRaw(requestParameters: GetResultRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResultResponseDto>>;
     /**
-     *
-     *
+     * Возвращает результат выполнения процесса
+     * Получить результат процесса
      */
     getResult(requestParameters: GetResultRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResultResponseDto>;
     /**
-     * contacts_import_senler VK, Telegram MAX . ID . . . , . .
-     * Senler.ru
+     * Запускает contacts_import_senler для VK, Telegram или MAX либо возвращает активный процесс канала. При совпадении платформы и внешнего ID добавляет канал к существующему контакту проекта. Подписка сохраняется отдельно для каждого канала. Отметка чёрного списка из нового канала действует на весь контакт. Если канал уже есть у контакта, запись пропускается без изменений. Импорт не отправляет сообщения и не запускает автоматизации.
+     * Загрузить всех подписчиков Senler.ru в контакты канала
      */
     importSenlerContactsRaw(requestParameters: ImportSenlerContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>>;
     /**
-     * contacts_import_senler VK, Telegram MAX . ID . . . , . .
-     * Senler.ru
+     * Запускает contacts_import_senler для VK, Telegram или MAX либо возвращает активный процесс канала. При совпадении платформы и внешнего ID добавляет канал к существующему контакту проекта. Подписка сохраняется отдельно для каждого канала. Отметка чёрного списка из нового канала действует на весь контакт. Если канал уже есть у контакта, запись пропускается без изменений. Импорт не отправляет сообщения и не запускает автоматизации.
+     * Загрузить всех подписчиков Senler.ru в контакты канала
      */
     importSenlerContacts(requestParameters: ImportSenlerContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto>;
     /**
-     * , , . . , , .
-     *
+     * Отменяет процесс, который ожидает запуска, готовится или выполняется. Повторный вызов после отмены удаляет запись из журнала. Для процесса, завершившегося успешно или с ошибкой, запись удаляется при первом вызове.
+     * Отменить активный процесс или удалить завершённый
      */
     processesDeactivateRaw(requestParameters: ProcessesDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SuccessMessageDto>>;
     /**
-     * , , . . , , .
-     *
+     * Отменяет процесс, который ожидает запуска, готовится или выполняется. Повторный вызов после отмены удаляет запись из журнала. Для процесса, завершившегося успешно или с ошибкой, запись удаляется при первом вызове.
+     * Отменить активный процесс или удалить завершённый
      */
     processesDeactivate(requestParameters: ProcessesDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuccessMessageDto>;
     /**
-     * ,
-     *
+     * Возвращает подробную информацию о процессе, включая прогресс и результат
+     * Получить детали процесса
      */
     processesGetByIdRaw(requestParameters: ProcessesGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>>;
     /**
-     * ,
-     *
+     * Возвращает подробную информацию о процессе, включая прогресс и результат
+     * Получить детали процесса
      */
     processesGetById(requestParameters: ProcessesGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto>;
     /**
-     * ID . url . expires_in. .
-     *
+     * По ID завершённого процесса экспорта возвращает временную ссылку на результат выгрузки контактов. По ссылке url можно скачать готовый файл. Срок действия в секундах указан в expires_in. Проверяет право экспорта и доступ ко всем каналам файла.
+     * Получить ссылку на файл экспорта контактов
      */
     processesGetDownloadRaw(requestParameters: ProcessesGetDownloadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ExportDownloadResponseDto>>;
     /**
-     * ID . url . expires_in. .
-     *
+     * По ID завершённого процесса экспорта возвращает временную ссылку на результат выгрузки контактов. По ссылке url можно скачать готовый файл. Срок действия в секундах указан в expires_in. Проверяет право экспорта и доступ ко всем каналам файла.
+     * Получить ссылку на файл экспорта контактов
      */
     processesGetDownload(requestParameters: ProcessesGetDownloadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ExportDownloadResponseDto>;
     /**
-     * (/)
-     *
+     * Возвращает список фоновых процессов (экспорт/импорт) с фильтрами и пагинацией
+     * Получить список процессов проекта
      */
     processesListRaw(requestParameters: ProcessesListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ListProcessesResponseDto>>;
     /**
-     * (/)
-     *
+     * Возвращает список фоновых процессов (экспорт/импорт) с фильтрами и пагинацией
+     * Получить список процессов проекта
      */
     processesList(requestParameters: ProcessesListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListProcessesResponseDto>;
 }

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,19 +22,19 @@ import {
 } from './BulkContactActionDto';
 
 /**
- * ExecuteSingleContactOperationDto.
+ * Поле ExecuteSingleContactOperationDto.
  * @export
  * @interface ExecuteSingleContactOperationDto
  */
 export interface ExecuteSingleContactOperationDto {
     /**
-     * project id.
+     * Поле project id.
      * @type {string}
      * @memberof ExecuteSingleContactOperationDto
      */
     projectId: string;
     /**
-     * . UUID.
+     * Идентификатор попытки подготовки. При повторе запроса используйте прежний UUID.
      * @type {string}
      * @memberof ExecuteSingleContactOperationDto
      */
@@ -46,13 +46,13 @@ export interface ExecuteSingleContactOperationDto {
      */
     action: BulkContactActionDto;
     /**
-     * ID , 24 . channel_id, .
+     * ID контакта в проекте, 24 шестнадцатеричных символа. Канал указывается отдельно в channel_id, если метод поддерживает выбор канала.
      * @type {string}
      * @memberof ExecuteSingleContactOperationDto
      */
     contactId: string;
     /**
-     *
+     * Исходный канал действия с контактом
      * @type {string}
      * @memberof ExecuteSingleContactOperationDto
      */

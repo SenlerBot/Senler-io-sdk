@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,43 +14,43 @@
 
 import { mapValues } from '../runtime';
 /**
- * LandingMaxMiniAppVerificationResponseDto.
+ * Поле LandingMaxMiniAppVerificationResponseDto.
  * @export
  * @interface LandingMaxMiniAppVerificationResponseDto
  */
 export interface LandingMaxMiniAppVerificationResponseDto {
     /**
-     * UUID MAX-
+     * UUID MAX-канала
      * @type {string}
      * @memberof LandingMaxMiniAppVerificationResponseDto
      */
     channelId: string;
     /**
-     * MAX- @.
+     * Имя пользователя MAX-бота без @.
      * @type {string}
      * @memberof LandingMaxMiniAppVerificationResponseDto
      */
     botUsername: string | null;
     /**
-     * .
+     * Статус запуска проверки.
      * @type {string}
      * @memberof LandingMaxMiniAppVerificationResponseDto
      */
     status: LandingMaxMiniAppVerificationResponseDtoStatusEnum;
     /**
-     * MAX.
+     * Ссылка для открытия проверки в MAX.
      * @type {string}
      * @memberof LandingMaxMiniAppVerificationResponseDto
      */
     verificationUrl: string | null;
     /**
-     * .
+     * Время истечения токена подтверждения.
      * @type {Date}
      * @memberof LandingMaxMiniAppVerificationResponseDto
      */
     expiresAt: Date | null;
     /**
-     * , .
+     * Типизированный код ошибки, если проверку нельзя запустить.
      * @type {string}
      * @memberof LandingMaxMiniAppVerificationResponseDto
      */

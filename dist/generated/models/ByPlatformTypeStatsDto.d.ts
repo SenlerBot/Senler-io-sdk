@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,7 +11,7 @@
  */
 import type { CategoryStatsDto } from './CategoryStatsDto';
 /**
- * ByPlatformTypeStatsDto.
+ * Поле ByPlatformTypeStatsDto.
  * @export
  * @interface ByPlatformTypeStatsDto
  */
@@ -41,19 +41,19 @@ export interface ByPlatformTypeStatsDto {
      */
     avito?: CategoryStatsDto;
     /**
-     * Instagram
+     * Платформа Instagram
      * @type {CategoryStatsDto}
      * @memberof ByPlatformTypeStatsDto
      */
     inst?: CategoryStatsDto;
     /**
-     * Facebook
+     * Платформа Facebook
      * @type {CategoryStatsDto}
      * @memberof ByPlatformTypeStatsDto
      */
     facebook?: CategoryStatsDto;
     /**
-     * WhatsApp
+     * Платформа WhatsApp
      * @type {CategoryStatsDto}
      * @memberof ByPlatformTypeStatsDto
      */
@@ -65,7 +65,7 @@ export interface ByPlatformTypeStatsDto {
      */
     discord?: CategoryStatsDto;
     /**
-     *
+     * Виджет
      * @type {CategoryStatsDto}
      * @memberof ByPlatformTypeStatsDto
      */
@@ -77,25 +77,25 @@ export interface ByPlatformTypeStatsDto {
      */
     streamvi?: CategoryStatsDto;
     /**
-     * Email-
+     * Email-файлы
      * @type {CategoryStatsDto}
      * @memberof ByPlatformTypeStatsDto
      */
     email?: CategoryStatsDto;
     /**
-     * Web ()
+     * Web (кабинет)
      * @type {CategoryStatsDto}
      * @memberof ByPlatformTypeStatsDto
      */
     web?: CategoryStatsDto;
     /**
-     * AI
+     * AI агент
      * @type {CategoryStatsDto}
      * @memberof ByPlatformTypeStatsDto
      */
     ai?: CategoryStatsDto;
     /**
-     *
+     * Автоматизации
      * @type {CategoryStatsDto}
      * @memberof ByPlatformTypeStatsDto
      */

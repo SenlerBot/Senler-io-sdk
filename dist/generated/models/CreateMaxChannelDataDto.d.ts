@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,25 +11,25 @@
  */
 import type { ChannelResponseDto } from './ChannelResponseDto';
 /**
- * CreateMaxChannelDataDto.
+ * Поле CreateMaxChannelDataDto.
  * @export
  * @interface CreateMaxChannelDataDto
  */
 export interface CreateMaxChannelDataDto {
     /**
-     * MAX
+     * Созданный MAX канал
      * @type {ChannelResponseDto}
      * @memberof CreateMaxChannelDataDto
      */
     channel: ChannelResponseDto;
     /**
-     * URL MAX
+     * URL входящих уведомлений MAX
      * @type {string}
      * @memberof CreateMaxChannelDataDto
      */
     webhookUrl: string;
     /**
-     * MAX
+     * Секрет для проверки входящих уведомлений MAX
      * @type {string}
      * @memberof CreateMaxChannelDataDto
      */

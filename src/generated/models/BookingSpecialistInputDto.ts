@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,67 +14,67 @@
 
 import { mapValues } from '../runtime';
 /**
- * BookingSpecialistInputDto.
+ * Поле BookingSpecialistInputDto.
  * @export
  * @interface BookingSpecialistInputDto
  */
 export interface BookingSpecialistInputDto {
     /**
-     * ID ;
+     * ID существующей сущности; отсутствует при создании
      * @type {string}
      * @memberof BookingSpecialistInputDto
      */
     id?: string;
     /**
-     * ;
+     * Версия прочитанной сущности; обязательна при изменении
      * @type {number}
      * @memberof BookingSpecialistInputDto
      */
     expectedRevision?: number;
     /**
-     *
+     * О специалисте
      * @type {string}
      * @memberof BookingSpecialistInputDto
      */
     description?: string;
     /**
-     *
+     * Публичная фотография специалиста
      * @type {string}
      * @memberof BookingSpecialistInputDto
      */
     photoUrl?: string | null;
     /**
-     *
+     * Отображаемое имя
      * @type {string}
      * @memberof BookingSpecialistInputDto
      */
     displayName: string;
     /**
-     * ID null, . position_id, position.
+     * ID специализации в проекте или null, чтобы снять её. Передайте либо position_id, либо position.
      * @type {string}
      * @memberof BookingSpecialistInputDto
      */
     positionId?: string | null;
     /**
-     * position_id. , .
+     * При переносе по названию вместо position_id. Новое название добавится в список, пустая строка снимает специализацию.
      * @type {string}
      * @memberof BookingSpecialistInputDto
      */
     position?: string;
     /**
-     * ;
+     * Связанный участник проекта; может отсутствовать
      * @type {string}
      * @memberof BookingSpecialistInputDto
      */
     projectMemberId: string | null;
     /**
-     *
+     * Услуги специалиста
      * @type {Array<string>}
      * @memberof BookingSpecialistInputDto
      */
     serviceIds: Array<string>;
     /**
-     *
+     * Специалист активен и доступен для новых записей
      * @type {boolean}
      * @memberof BookingSpecialistInputDto
      */

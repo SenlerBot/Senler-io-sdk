@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,19 +10,19 @@
  * Do not edit the class manually.
  */
 /**
- * InstructionMcpToolDto.
+ * Поле InstructionMcpToolDto.
  * @export
  * @interface InstructionMcpToolDto
  */
 export interface InstructionMcpToolDto {
     /**
-     * MCP-
+     * Точное имя публичного метода из каталога этого MCP-сервера
      * @type {string}
      * @memberof InstructionMcpToolDto
      */
     name: string;
     /**
-     *
+     * Описание инструмента из каталога сервера
      * @type {string}
      * @memberof InstructionMcpToolDto
      */

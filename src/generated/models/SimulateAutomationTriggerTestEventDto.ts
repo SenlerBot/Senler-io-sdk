@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,19 +22,19 @@ import {
 } from './SimulateAutomationTriggerTestEventPayloadDto';
 
 /**
- * SimulateAutomationTriggerTestEventDto.
+ * Поле SimulateAutomationTriggerTestEventDto.
  * @export
  * @interface SimulateAutomationTriggerTestEventDto
  */
 export interface SimulateAutomationTriggerTestEventDto {
     /**
-     * : bot_started, chat_member_added, chat_member_removed, message_created, reaction_added, reaction_removed, like_added, like_removed, contact_blacklisted, vk_message_allow, landing_form_submitted, dialog_closed, dialog_operator_assigned, dialog_operator_unassigned, dialog_snoozed, segment_subscribed, app_event_received, booking_changed, deal_created, deal_stage_changed, deal_payment_received, deal_closed, payment_received, telegram_post_stars.
+     * Допустимые значения: bot_started, chat_member_added, chat_member_removed, message_created, reaction_added, reaction_removed, like_added, like_removed, contact_blacklisted, vk_message_allow, landing_form_submitted, dialog_closed, dialog_operator_assigned, dialog_operator_unassigned, dialog_snoozed, segment_subscribed, app_event_received, booking_changed, deal_created, deal_stage_changed, deal_payment_received, deal_closed, payment_received, telegram_post_stars.
      * @type {string}
      * @memberof SimulateAutomationTriggerTestEventDto
      */
     eventType: SimulateAutomationTriggerTestEventDtoEventTypeEnum;
     /**
-     * . , event_type.
+     * Дополнительные поля тестового события. Передавайте только параметры, относящиеся к выбранному event_type.
      * @type {SimulateAutomationTriggerTestEventPayloadDto}
      * @memberof SimulateAutomationTriggerTestEventDto
      */

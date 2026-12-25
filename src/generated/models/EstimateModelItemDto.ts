@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,61 +29,61 @@ import {
 } from './EstimatedCostDto';
 
 /**
- * EstimateModelItemDto.
+ * Поле EstimateModelItemDto.
  * @export
  * @interface EstimateModelItemDto
  */
 export interface EstimateModelItemDto {
     /**
-     *
+     * Для выбранной модели доступен собственный ключ проекта
      * @type {boolean}
      * @memberof EstimateModelItemDto
      */
     usesProjectCredentials: boolean;
     /**
-     * Senler,
+     * Настройки проекта разрешают оплату этой модели кредитами Senler, в том числе при резервном подключении
      * @type {boolean}
      * @memberof EstimateModelItemDto
      */
     platformCredentialsAllowed: boolean;
     /**
-     * ID
+     * ID модели
      * @type {string}
      * @memberof EstimateModelItemDto
      */
     modelId: string;
     /**
-     * Slug
+     * Slug модели
      * @type {string}
      * @memberof EstimateModelItemDto
      */
     modelSlug: string;
     /**
-     *
+     * Отображаемое имя
      * @type {string}
      * @memberof EstimateModelItemDto
      */
     displayName: string;
     /**
-     *
+     * Режим тарификации
      * @type {string}
      * @memberof EstimateModelItemDto
      */
     billingMode: EstimateModelItemDtoBillingModeEnum;
     /**
-     *
+     * Цены модели
      * @type {EstimateModelPricingDto}
      * @memberof EstimateModelItemDto
      */
     pricing: EstimateModelPricingDto;
     /**
-     *
+     * Оценка стоимости
      * @type {EstimatedCostDto}
      * @memberof EstimateModelItemDto
      */
     estimatedCost: EstimatedCostDto;
     /**
-     *
+     * Текущая модель из настроек проекта
      * @type {boolean}
      * @memberof EstimateModelItemDto
      */

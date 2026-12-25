@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -367,8 +368,8 @@ export interface UpdateToolsSettingsRequest {
 export class AppsApi extends runtime.BaseAPI {
 
     /**
-     * , .
-     *
+     * Объявляет событие и схему данных, которые приложение может передавать агентам.
+     * Добавить событие для агентов
      */
     async agentEventsRaw(requestParameters: AgentEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppAgentEventResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -395,11 +396,7 @@ export class AppsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_settings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_settings"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/agent-events`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))),
             method: 'POST',
@@ -412,8 +409,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Объявляет событие и схему данных, которые приложение может передавать агентам.
+     * Добавить событие для агентов
      */
     async agentEvents(requestParameters: AgentEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppAgentEventResponseDto> {
         const response = await this.agentEventsRaw(requestParameters, initOverrides);
@@ -421,8 +418,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает данные приложения.
+     * Получить приложение
      */
     async appsGetByIdRaw(requestParameters: AppsGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -440,11 +437,7 @@ export class AppsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/apps/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -456,8 +449,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает данные приложения.
+     * Получить приложение
      */
     async appsGetById(requestParameters: AppsGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppResponseDto> {
         const response = await this.appsGetByIdRaw(requestParameters, initOverrides);
@@ -465,8 +458,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает приложения разработчика.
+     * Получить мои приложения
      */
     async appsListRaw(requestParameters: AppsListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AppListItemResponseDto>>> {
         const queryParameters: any = {};
@@ -477,11 +470,7 @@ export class AppsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/apps`,
             method: 'GET',
@@ -493,8 +482,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает приложения разработчика.
+     * Получить мои приложения
      */
     async appsList(requestParameters: AppsListRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AppListItemResponseDto>> {
         const response = await this.appsListRaw(requestParameters, initOverrides);
@@ -502,8 +491,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Создаёт черновик шага и адрес, на который платформа отправит запрос при выполнении.
+     * Создать шаг автоматизации
      */
     async automationStepsRaw(requestParameters: AutomationStepsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppAutomationStepResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -530,11 +519,7 @@ export class AppsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_settings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_settings"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/automation-steps`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))),
             method: 'POST',
@@ -547,8 +532,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Создаёт черновик шага и адрес, на который платформа отправит запрос при выполнении.
+     * Создать шаг автоматизации
      */
     async automationSteps(requestParameters: AutomationStepsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppAutomationStepResponseDto> {
         const response = await this.automationStepsRaw(requestParameters, initOverrides);
@@ -556,8 +541,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * PNG, JPEG WebP. key icon_asset_key . 20 40 . .
-     * URL attachment_id
+     * Скачивает и подтверждает PNG, JPEG или WebP. Передайте key из ответа в icon_asset_key при создании или изменении шага. Максимум 20 МБ и 40 мегапикселей. Шаг не публикуется.
+     * Загрузить иконку шага по URL или attachment_id
      */
     async automationStepsIconFromUrlRaw(requestParameters: AutomationStepsIconFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppAutomationStepIconImportResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -584,11 +569,7 @@ export class AppsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_settings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_settings"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/automation-steps/icon/from-url`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))),
             method: 'POST',
@@ -601,8 +582,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * PNG, JPEG WebP. key icon_asset_key . 20 40 . .
-     * URL attachment_id
+     * Скачивает и подтверждает PNG, JPEG или WebP. Передайте key из ответа в icon_asset_key при создании или изменении шага. Максимум 20 МБ и 40 мегапикселей. Шаг не публикуется.
+     * Загрузить иконку шага по URL или attachment_id
      */
     async automationStepsIconFromUrl(requestParameters: AutomationStepsIconFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppAutomationStepIconImportResponseDto> {
         const response = await this.automationStepsIconFromUrlRaw(requestParameters, initOverrides);
@@ -610,8 +591,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * S3- .
-     *
+     * Загруженный S3-ключ сохраняется вместе с определением шага.
+     * Получить временную ссылку для загрузки иконки шага
      */
     async automationStepsIconUploadUrlRaw(requestParameters: AutomationStepsIconUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppAutomationStepIconUploadUrlResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -638,11 +619,7 @@ export class AppsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_settings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_settings"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/automation-steps/icon/upload-url`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))),
             method: 'POST',
@@ -655,8 +632,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * S3- .
-     *
+     * Загруженный S3-ключ сохраняется вместе с определением шага.
+     * Получить временную ссылку для загрузки иконки шага
      */
     async automationStepsIconUploadUrl(requestParameters: AutomationStepsIconUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppAutomationStepIconUploadUrlResponseDto> {
         const response = await this.automationStepsIconUploadUrlRaw(requestParameters, initOverrides);
@@ -664,8 +641,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Удаляет событие и отключает его во всех ранее созданных настройках агентов.
+     * Удалить событие для агентов
      */
     async deleteAgentEventsRaw(requestParameters: DeleteAgentEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
         if (requestParameters['appId'] == null) {
@@ -690,11 +667,7 @@ export class AppsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_settings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_settings"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/agent-events/{eventId}`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"eventId"}}`, encodeURIComponent(String(requestParameters['eventId']))),
             method: 'DELETE',
@@ -706,16 +679,16 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Удаляет событие и отключает его во всех ранее созданных настройках агентов.
+     * Удалить событие для агентов
      */
     async deleteAgentEvents(requestParameters: DeleteAgentEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.deleteAgentEventsRaw(requestParameters, initOverrides);
     }
 
     /**
-     * .
-     *
+     * Опубликованный или отключённый шаг нужно сохранить для действующих автоматизаций.
+     * Удалить черновик шага автоматизации
      */
     async deleteAutomationStepsRaw(requestParameters: DeleteAutomationStepsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
         if (requestParameters['appId'] == null) {
@@ -740,11 +713,7 @@ export class AppsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_settings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_settings"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/automation-steps/{stepId}`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"stepId"}}`, encodeURIComponent(String(requestParameters['stepId']))),
             method: 'DELETE',
@@ -756,16 +725,16 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Опубликованный или отключённый шаг нужно сохранить для действующих автоматизаций.
+     * Удалить черновик шага автоматизации
      */
     async deleteAutomationSteps(requestParameters: DeleteAutomationStepsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.deleteAutomationStepsRaw(requestParameters, initOverrides);
     }
 
     /**
-     * , . .
-     *
+     * Скрывает элемент из списка новых подключений, сохраняя уже созданные. Требует права управления настройками приложения.
+     * Мягко удалить элемент приложения для воронок
      */
     async deleteFunnelElementsRaw(requestParameters: DeleteFunnelElementsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
         if (requestParameters['appId'] == null) {
@@ -790,11 +759,7 @@ export class AppsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_settings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_settings"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/funnel-elements/{elementId}`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"elementId"}}`, encodeURIComponent(String(requestParameters['elementId']))),
             method: 'DELETE',
@@ -806,16 +771,16 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . .
-     *
+     * Скрывает элемент из списка новых подключений, сохраняя уже созданные. Требует права управления настройками приложения.
+     * Мягко удалить элемент приложения для воронок
      */
     async deleteFunnelElements(requestParameters: DeleteFunnelElementsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.deleteFunnelElementsRaw(requestParameters, initOverrides);
     }
 
     /**
-     * .
-     *
+     * Отзывает выбранную установку приложения и связанные с ней токены.
+     * Удалить приложение из проекта разработчиком
      */
     async deleteInstallationsRaw(requestParameters: DeleteInstallationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeveloperAppInstallationRemoveResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -840,11 +805,7 @@ export class AppsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_settings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_settings"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/installations/{installationId}`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"installationId"}}`, encodeURIComponent(String(requestParameters['installationId']))),
             method: 'DELETE',
@@ -856,8 +817,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Отзывает выбранную установку приложения и связанные с ней токены.
+     * Удалить приложение из проекта разработчиком
      */
     async deleteInstallations(requestParameters: DeleteInstallationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeveloperAppInstallationRemoveResponseDto> {
         const response = await this.deleteInstallationsRaw(requestParameters, initOverrides);
@@ -865,8 +826,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Мягко удаляет определение и прекращает выполнение на опубликованных лендингах. Требует права управления настройками приложения.
+     * Удалить блок или действие для лендинга
      */
     async deleteLandingComponentsRaw(requestParameters: DeleteLandingComponentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
         if (requestParameters['appId'] == null) {
@@ -891,11 +852,7 @@ export class AppsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_settings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_settings"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/landing-components/{componentId}`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"componentId"}}`, encodeURIComponent(String(requestParameters['componentId']))),
             method: 'DELETE',
@@ -907,16 +864,16 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Мягко удаляет определение и прекращает выполнение на опубликованных лендингах. Требует права управления настройками приложения.
+     * Удалить блок или действие для лендинга
      */
     async deleteLandingComponents(requestParameters: DeleteLandingComponentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.deleteLandingComponentsRaw(requestParameters, initOverrides);
     }
 
     /**
-     * .
-     *
+     * Удаляет ручной инструмент из указанного приложения.
+     * Удалить инструмент приложения
      */
     async deleteToolsRaw(requestParameters: DeleteToolsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
         if (requestParameters['appId'] == null) {
@@ -941,11 +898,7 @@ export class AppsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_settings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_settings"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/tools/{toolId}`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"toolId"}}`, encodeURIComponent(String(requestParameters['toolId']))),
             method: 'DELETE',
@@ -957,16 +910,16 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Удаляет ручной инструмент из указанного приложения.
+     * Удалить инструмент приложения
      */
     async deleteTools(requestParameters: DeleteToolsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.deleteToolsRaw(requestParameters, initOverrides);
     }
 
     /**
-     * . .
-     *
+     * Добавляет элемент плагина с показателями и возможностями сопоставления. Требует права управления настройками приложения.
+     * Создать элемент приложения для воронок
      */
     async funnelElementsRaw(requestParameters: FunnelElementsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppFunnelElementResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -993,11 +946,7 @@ export class AppsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_settings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_settings"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/funnel-elements`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))),
             method: 'POST',
@@ -1010,8 +959,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Добавляет элемент плагина с показателями и возможностями сопоставления. Требует права управления настройками приложения.
+     * Создать элемент приложения для воронок
      */
     async funnelElements(requestParameters: FunnelElementsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppFunnelElementResponseDto> {
         const response = await this.funnelElementsRaw(requestParameters, initOverrides);
@@ -1019,8 +968,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает черновики, опубликованные и отключённые шаги приложения.
+     * Получить шаги автоматизаций приложения
      */
     async getAutomationStepsRaw(requestParameters: GetAutomationStepsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppAutomationStepsResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -1038,11 +987,7 @@ export class AppsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_settings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_settings"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/automation-steps`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))),
             method: 'GET',
@@ -1054,8 +999,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает черновики, опубликованные и отключённые шаги приложения.
+     * Получить шаги автоматизаций приложения
      */
     async getAutomationSteps(requestParameters: GetAutomationStepsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppAutomationStepsResponseDto> {
         const response = await this.getAutomationStepsRaw(requestParameters, initOverrides);
@@ -1063,8 +1008,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает короткоживущий код запуска для выбранного доступного проекта.
+     * Подготовить тестовый запуск встроенной страницы
      */
     async getEmbeddedPageTestRaw(requestParameters: GetEmbeddedPageTestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppEmbeddedPageTestLaunchResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -1093,11 +1038,7 @@ export class AppsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_settings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_settings"]]]);
         const response = await this.request({
             path: `/api/apps/{id}/embedded-page/test`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -1109,8 +1050,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает короткоживущий код запуска для выбранного доступного проекта.
+     * Подготовить тестовый запуск встроенной страницы
      */
     async getEmbeddedPageTest(requestParameters: GetEmbeddedPageTestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppEmbeddedPageTestLaunchResponseDto> {
         const response = await this.getEmbeddedPageTestRaw(requestParameters, initOverrides);
@@ -1118,8 +1059,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Возвращает активные определения элементов. Требует права управления настройками приложения.
+     * Элементы приложения для воронок
      */
     async getFunnelElementsRaw(requestParameters: GetFunnelElementsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppFunnelElementsResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -1137,11 +1078,7 @@ export class AppsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_settings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_settings"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/funnel-elements`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))),
             method: 'GET',
@@ -1153,8 +1090,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Возвращает активные определения элементов. Требует права управления настройками приложения.
+     * Элементы приложения для воронок
      */
     async getFunnelElements(requestParameters: GetFunnelElementsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppFunnelElementsResponseDto> {
         const response = await this.getFunnelElementsRaw(requestParameters, initOverrides);
@@ -1162,8 +1099,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает график установок и удалений, а также проекты приложения.
+     * Получить установки приложения разработчика
      */
     async getInstallationsRaw(requestParameters: GetInstallationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeveloperAppInstallationsResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -1201,11 +1138,7 @@ export class AppsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_view_app_analytics"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_view_app_analytics"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/installations`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))),
             method: 'GET',
@@ -1217,8 +1150,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает график установок и удалений, а также проекты приложения.
+     * Получить установки приложения разработчика
      */
     async getInstallations(requestParameters: GetInstallationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeveloperAppInstallationsResponseDto> {
         const response = await this.getInstallationsRaw(requestParameters, initOverrides);
@@ -1226,8 +1159,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . .
-     *
+     * Возвращает определения, созданные в карточке приложения. Требует права управления настройками приложения.
+     * Блоки и действия приложения для лендингов
      */
     async getLandingComponentsRaw(requestParameters: GetLandingComponentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppLandingComponentsResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -1245,11 +1178,7 @@ export class AppsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_settings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_settings"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/landing-components`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))),
             method: 'GET',
@@ -1261,8 +1190,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . .
-     *
+     * Возвращает определения, созданные в карточке приложения. Требует права управления настройками приложения.
+     * Блоки и действия приложения для лендингов
      */
     async getLandingComponents(requestParameters: GetLandingComponentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppLandingComponentsResponseDto> {
         const response = await this.getLandingComponentsRaw(requestParameters, initOverrides);
@@ -1270,8 +1199,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * iframe- POST- . .
-     *
+     * Регистрирует iframe-блок или POST-действие кнопки и его поля настройки. Требует права управления настройками приложения.
+     * Добавить блок или действие для лендинга
      */
     async landingComponentsRaw(requestParameters: LandingComponentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppLandingComponentResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -1298,11 +1227,7 @@ export class AppsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_settings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_settings"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/landing-components`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))),
             method: 'POST',
@@ -1315,8 +1240,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * iframe- POST- . .
-     *
+     * Регистрирует iframe-блок или POST-действие кнопки и его поля настройки. Требует права управления настройками приложения.
+     * Добавить блок или действие для лендинга
      */
     async landingComponents(requestParameters: LandingComponentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppLandingComponentResponseDto> {
         const response = await this.landingComponentsRaw(requestParameters, initOverrides);
@@ -1324,8 +1249,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * OAuth- grant_type: authorization_code ( ) refresh_token ( ). OAuth client credentials Authorization: Basic .
-     * access token
+     * Для стандартных OAuth-клиентов поддерживает grant_type: authorization_code (обмен кода после согласия пользователя) и refresh_token (обновление токена). OAuth client credentials можно передавать через Authorization: Basic или в теле запроса.
+     * Получить или обновить access token
      */
     async oauthTokenRaw(requestParameters: OauthTokenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OauthToken200Response>> {
         if (requestParameters['grantType'] == null) {
@@ -1398,8 +1323,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * OAuth- grant_type: authorization_code ( ) refresh_token ( ). OAuth client credentials Authorization: Basic .
-     * access token
+     * Для стандартных OAuth-клиентов поддерживает grant_type: authorization_code (обмен кода после согласия пользователя) и refresh_token (обновление токена). OAuth client credentials можно передавать через Authorization: Basic или в теле запроса.
+     * Получить или обновить access token
      */
     async oauthToken(requestParameters: OauthTokenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OauthToken200Response> {
         const response = await this.oauthTokenRaw(requestParameters, initOverrides);
@@ -1407,8 +1332,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * client_secret. scope can_create_apps.
-     * OAuth
+     * Создаёт приложение и однократно возвращает client_secret. Требует scope can_create_apps.
+     * Создать приложение через пользовательский OAuth
      */
     async provisionRaw(requestParameters: ProvisionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppProvisionResponseDto>> {
         if (requestParameters['createAppDto'] == null) {
@@ -1428,11 +1353,7 @@ export class AppsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_create_apps"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_create_apps"]]]);
         const response = await this.request({
             path: `/api/apps/provision`,
             method: 'POST',
@@ -1445,8 +1366,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * client_secret. scope can_create_apps.
-     * OAuth
+     * Создаёт приложение и однократно возвращает client_secret. Требует scope can_create_apps.
+     * Создать приложение через пользовательский OAuth
      */
     async provision(requestParameters: ProvisionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppProvisionResponseDto> {
         const response = await this.provisionRaw(requestParameters, initOverrides);
@@ -1454,8 +1375,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * - .
-     *
+     * Создаёт проект-источник для приложения воронки продаж.
+     * Создать исходный проект приложения
      */
     async sourceProjectRaw(requestParameters: SourceProjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -1473,11 +1394,7 @@ export class AppsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/apps/{id}/source-project`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -1489,8 +1406,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * - .
-     *
+     * Создаёт проект-источник для приложения воронки продаж.
+     * Создать исходный проект приложения
      */
     async sourceProject(requestParameters: SourceProjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppResponseDto> {
         const response = await this.sourceProjectRaw(requestParameters, initOverrides);
@@ -1498,8 +1415,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Отправляет приложение на проверку перед публикацией в каталоге.
+     * Отправить приложение на модерацию
      */
     async submitForModerationRaw(requestParameters: SubmitForModerationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -1517,11 +1434,7 @@ export class AppsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_catalog"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_catalog"]]]);
         const response = await this.request({
             path: `/api/apps/{id}/submit-for-moderation`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -1533,8 +1446,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Отправляет приложение на проверку перед публикацией в каталоге.
+     * Отправить приложение на модерацию
      */
     async submitForModeration(requestParameters: SubmitForModerationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppResponseDto> {
         const response = await this.submitForModerationRaw(requestParameters, initOverrides);
@@ -1542,8 +1455,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Создаёт ручной инструмент в конструкторе указанного приложения.
+     * Добавить инструмент приложения
      */
     async toolsRaw(requestParameters: ToolsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppManualToolResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -1570,11 +1483,7 @@ export class AppsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_settings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_settings"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/tools`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))),
             method: 'POST',
@@ -1587,8 +1496,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Создаёт ручной инструмент в конструкторе указанного приложения.
+     * Добавить инструмент приложения
      */
     async tools(requestParameters: ToolsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppManualToolResponseDto> {
         const response = await this.toolsRaw(requestParameters, initOverrides);
@@ -1596,8 +1505,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Обновляет пользовательские описания и схему данных объявленного события.
+     * Изменить событие для агентов
      */
     async updateAgentEventsRaw(requestParameters: UpdateAgentEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppAgentEventResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -1631,11 +1540,7 @@ export class AppsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_settings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_settings"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/agent-events/{eventId}`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"eventId"}}`, encodeURIComponent(String(requestParameters['eventId']))),
             method: 'PATCH',
@@ -1648,8 +1553,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Обновляет пользовательские описания и схему данных объявленного события.
+     * Изменить событие для агентов
      */
     async updateAgentEvents(requestParameters: UpdateAgentEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppAgentEventResponseDto> {
         const response = await this.updateAgentEventsRaw(requestParameters, initOverrides);
@@ -1657,8 +1562,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * OpenAPI- MCP-.
-     *
+     * Задаёт OpenAPI-схему серверной части приложения и стабильное пространство имён MCP-действий.
+     * Обновить настройки действий приложения
      */
     async updateAppActionsRaw(requestParameters: UpdateAppActionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -1685,11 +1590,7 @@ export class AppsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_settings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_settings"]]]);
         const response = await this.request({
             path: `/api/apps/{id}/app-actions`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -1702,8 +1603,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * OpenAPI- MCP-.
-     *
+     * Задаёт OpenAPI-схему серверной части приложения и стабильное пространство имён MCP-действий.
+     * Обновить настройки действий приложения
      */
     async updateAppActions(requestParameters: UpdateAppActionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppResponseDto> {
         const response = await this.updateAppActionsRaw(requestParameters, initOverrides);
@@ -1711,8 +1612,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Обновляет стабильный контракт шага. После первой публикации изменения ограничены правилами обратной совместимости для уже сохранённых автоматизаций.
+     * Изменить шаг автоматизации
      */
     async updateAutomationStepsRaw(requestParameters: UpdateAutomationStepsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppAutomationStepResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -1746,11 +1647,7 @@ export class AppsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_settings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_settings"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/automation-steps/{stepId}`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"stepId"}}`, encodeURIComponent(String(requestParameters['stepId']))),
             method: 'PATCH',
@@ -1763,8 +1660,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Обновляет стабильный контракт шага. После первой публикации изменения ограничены правилами обратной совместимости для уже сохранённых автоматизаций.
+     * Изменить шаг автоматизации
      */
     async updateAutomationSteps(requestParameters: UpdateAutomationStepsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppAutomationStepResponseDto> {
         const response = await this.updateAutomationStepsRaw(requestParameters, initOverrides);
@@ -1772,8 +1669,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , .
-     *
+     * Публикация делает шаг доступным в каталоге автоматизаций. Отключение скрывает его для новых схем, не удаляя из уже сохранённых автоматизаций.
+     * Опубликовать или отключить шаг автоматизации
      */
     async updateAutomationStepsStatusRaw(requestParameters: UpdateAutomationStepsStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppAutomationStepResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -1807,11 +1704,7 @@ export class AppsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_settings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_settings"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/automation-steps/{stepId}/status`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"stepId"}}`, encodeURIComponent(String(requestParameters['stepId']))),
             method: 'PATCH',
@@ -1824,8 +1717,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , .
-     *
+     * Публикация делает шаг доступным в каталоге автоматизаций. Отключение скрывает его для новых схем, не удаляя из уже сохранённых автоматизаций.
+     * Опубликовать или отключить шаг автоматизации
      */
     async updateAutomationStepsStatus(requestParameters: UpdateAutomationStepsStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppAutomationStepResponseDto> {
         const response = await this.updateAutomationStepsStatusRaw(requestParameters, initOverrides);
@@ -1833,8 +1726,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Скрывает или показывает одобренное приложение в публичном каталоге.
+     * Изменить видимость приложения в каталоге
      */
     async updateCatalogVisibilityRaw(requestParameters: UpdateCatalogVisibilityRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -1861,11 +1754,7 @@ export class AppsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_catalog"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_catalog"]]]);
         const response = await this.request({
             path: `/api/apps/{id}/catalog-visibility`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -1878,8 +1767,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Скрывает или показывает одобренное приложение в публичном каталоге.
+     * Изменить видимость приложения в каталоге
      */
     async updateCatalogVisibility(requestParameters: UpdateCatalogVisibilityRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppResponseDto> {
         const response = await this.updateCatalogVisibilityRaw(requestParameters, initOverrides);
@@ -1887,8 +1776,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Изменяет только настройки встроенной страницы плагина.
+     * Обновить настройки встроенной страницы приложения
      */
     async updateEmbeddedPageSettingsRaw(requestParameters: UpdateEmbeddedPageSettingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -1915,11 +1804,7 @@ export class AppsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_settings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_settings"]]]);
         const response = await this.request({
             path: `/api/apps/{id}/embedded-page-settings`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -1932,8 +1817,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Изменяет только настройки встроенной страницы плагина.
+     * Обновить настройки встроенной страницы приложения
      */
     async updateEmbeddedPageSettings(requestParameters: UpdateEmbeddedPageSettingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppResponseDto> {
         const response = await this.updateEmbeddedPageSettingsRaw(requestParameters, initOverrides);
@@ -1941,8 +1826,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Сохраняет новую ревизию определения без изменения существующих подключений. Требует права управления настройками приложения.
+     * Изменить элемент приложения для воронок
      */
     async updateFunnelElementsRaw(requestParameters: UpdateFunnelElementsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppFunnelElementResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -1976,11 +1861,7 @@ export class AppsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_settings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_settings"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/funnel-elements/{elementId}`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"elementId"}}`, encodeURIComponent(String(requestParameters['elementId']))),
             method: 'PATCH',
@@ -1993,8 +1874,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Сохраняет новую ревизию определения без изменения существующих подключений. Требует права управления настройками приложения.
+     * Изменить элемент приложения для воронок
      */
     async updateFunnelElements(requestParameters: UpdateFunnelElementsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppFunnelElementResponseDto> {
         const response = await this.updateFunnelElementsRaw(requestParameters, initOverrides);
@@ -2002,8 +1883,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , .
-     *
+     * Изменяет только название, описание, сайт и общие настройки приложения.
+     * Обновить основные настройки приложения
      */
     async updateGeneralSettingsRaw(requestParameters: UpdateGeneralSettingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -2030,11 +1911,7 @@ export class AppsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_settings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_settings"]]]);
         const response = await this.request({
             path: `/api/apps/{id}/general-settings`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -2047,8 +1924,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , .
-     *
+     * Изменяет только название, описание, сайт и общие настройки приложения.
+     * Обновить основные настройки приложения
      */
     async updateGeneralSettings(requestParameters: UpdateGeneralSettingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppResponseDto> {
         const response = await this.updateGeneralSettingsRaw(requestParameters, initOverrides);
@@ -2056,8 +1933,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . . .
-     *
+     * Обновляет определение и увеличивает его ревизию. Ключ и тип остаются постоянными. Требует права управления настройками приложения.
+     * Изменить блок или действие для лендинга
      */
     async updateLandingComponentsRaw(requestParameters: UpdateLandingComponentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppLandingComponentResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -2091,11 +1968,7 @@ export class AppsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_settings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_settings"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/landing-components/{componentId}`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"componentId"}}`, encodeURIComponent(String(requestParameters['componentId']))),
             method: 'PATCH',
@@ -2108,8 +1981,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . . .
-     *
+     * Обновляет определение и увеличивает его ревизию. Ключ и тип остаются постоянными. Требует права управления настройками приложения.
+     * Изменить блок или действие для лендинга
      */
     async updateLandingComponents(requestParameters: UpdateLandingComponentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppLandingComponentResponseDto> {
         const response = await this.updateLandingComponentsRaw(requestParameters, initOverrides);
@@ -2117,8 +1990,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * OAuth- .
-     * OAuth-
+     * Изменяет только OAuth-политику доступа к проекту.
+     * Обновить проектную OAuth-политику приложения
      */
     async updateOauthAccessProjectRaw(requestParameters: UpdateOauthAccessProjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -2145,11 +2018,7 @@ export class AppsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_oauth"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_oauth"]]]);
         const response = await this.request({
             path: `/api/apps/{id}/oauth-access/project`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -2162,8 +2031,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * OAuth- .
-     * OAuth-
+     * Изменяет только OAuth-политику доступа к проекту.
+     * Обновить проектную OAuth-политику приложения
      */
     async updateOauthAccessProject(requestParameters: UpdateOauthAccessProjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppResponseDto> {
         const response = await this.updateOauthAccessProjectRaw(requestParameters, initOverrides);
@@ -2171,8 +2040,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * OAuth- .
-     * OAuth-
+     * Изменяет только OAuth-политику доступа от имени пользователя.
+     * Обновить пользовательскую OAuth-политику приложения
      */
     async updateOauthAccessUserRaw(requestParameters: UpdateOauthAccessUserRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -2199,11 +2068,7 @@ export class AppsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_oauth"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_oauth"]]]);
         const response = await this.request({
             path: `/api/apps/{id}/oauth-access/user`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -2216,8 +2081,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * OAuth- .
-     * OAuth-
+     * Изменяет только OAuth-политику доступа от имени пользователя.
+     * Обновить пользовательскую OAuth-политику приложения
      */
     async updateOauthAccessUser(requestParameters: UpdateOauthAccessUserRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppResponseDto> {
         const response = await this.updateOauthAccessUserRaw(requestParameters, initOverrides);
@@ -2225,8 +2090,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * OAuth redirect URI.
-     * OAuth redirect URI
+     * Изменяет только список разрешённых OAuth redirect URI.
+     * Обновить OAuth redirect URI приложения
      */
     async updateOauthRedirectUrisRaw(requestParameters: UpdateOauthRedirectUrisRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -2253,11 +2118,7 @@ export class AppsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_oauth"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_oauth"]]]);
         const response = await this.request({
             path: `/api/apps/{id}/oauth-redirect-uris`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -2270,8 +2131,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * OAuth redirect URI.
-     * OAuth redirect URI
+     * Изменяет только список разрешённых OAuth redirect URI.
+     * Обновить OAuth redirect URI приложения
      */
     async updateOauthRedirectUris(requestParameters: UpdateOauthRedirectUrisRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppResponseDto> {
         const response = await this.updateOauthRedirectUrisRaw(requestParameters, initOverrides);
@@ -2279,8 +2140,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Обновляет определение ручного инструмента указанного приложения.
+     * Изменить инструмент приложения
      */
     async updateToolsRaw(requestParameters: UpdateToolsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppManualToolResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -2314,11 +2175,7 @@ export class AppsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_settings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_settings"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/tools/{toolId}`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"toolId"}}`, encodeURIComponent(String(requestParameters['toolId']))),
             method: 'PATCH',
@@ -2331,8 +2188,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Обновляет определение ручного инструмента указанного приложения.
+     * Изменить инструмент приложения
      */
     async updateTools(requestParameters: UpdateToolsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppManualToolResponseDto> {
         const response = await this.updateToolsRaw(requestParameters, initOverrides);
@@ -2340,8 +2197,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Изменяет только настройки инструментов плагина.
+     * Обновить настройки инструментов приложения
      */
     async updateToolsSettingsRaw(requestParameters: UpdateToolsSettingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -2368,11 +2225,7 @@ export class AppsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_settings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_settings"]]]);
         const response = await this.request({
             path: `/api/apps/{id}/tools-settings`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -2385,8 +2238,8 @@ export class AppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Изменяет только настройки инструментов плагина.
+     * Обновить настройки инструментов приложения
      */
     async updateToolsSettings(requestParameters: UpdateToolsSettingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppResponseDto> {
         const response = await this.updateToolsSettingsRaw(requestParameters, initOverrides);

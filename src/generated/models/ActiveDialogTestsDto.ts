@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,19 +22,19 @@ import {
 } from './ActiveDialogTestDto';
 
 /**
- * ActiveDialogTestsDto.
+ * Поле ActiveDialogTestsDto.
  * @export
  * @interface ActiveDialogTestsDto
  */
 export interface ActiveDialogTestsDto {
     /**
-     * - , .
+     * Активные ИИ-тесты проекта, начиная с новых.
      * @type {Array<ActiveDialogTestDto>}
      * @memberof ActiveDialogTestsDto
      */
     items: Array<ActiveDialogTestDto>;
     /**
-     * - .
+     * Лимит одновременных ИИ-тестов в проекте.
      * @type {number}
      * @memberof ActiveDialogTestsDto
      */

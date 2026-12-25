@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -200,283 +200,283 @@ export interface UpdateSummarizeSettingsRequest {
  */
 export declare class AnalyticsApi extends runtime.BaseAPI {
     /**
-     * . pausing. paused , .
-     *
+     * Запрашивает паузу с сохранением результата текущего платного запроса. У работающей задачи сначала возможен статус pausing. Статус paused означает, что задача приостановлена.
+     * Поставить фоновый анализ на паузу
      */
     analysisJobsPauseRaw(requestParameters: AnalysisJobsPauseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AnalysisJobDto>>;
     /**
-     * . pausing. paused , .
-     *
+     * Запрашивает паузу с сохранением результата текущего платного запроса. У работающей задачи сначала возможен статус pausing. Статус paused означает, что задача приостановлена.
+     * Поставить фоновый анализ на паузу
      */
     analysisJobsPause(requestParameters: AnalysisJobsPauseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AnalysisJobDto>;
     /**
-     * . max_credits .
-     *
+     * Возвращает задачу в очередь для продолжения с сохранённого места. max_credits задаёт общий лимит с учётом уже потраченных кредитов.
+     * Продолжить анализ с сохранённого места в пределах разрешённого лимита расходов
      */
     analysisJobsResumeRaw(requestParameters: AnalysisJobsResumeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AnalysisJobDto>>;
     /**
-     * . max_credits .
-     *
+     * Возвращает задачу в очередь для продолжения с сохранённого места. max_credits задаёт общий лимит с учётом уже потраченных кредитов.
+     * Продолжить анализ с сохранённого места в пределах разрешённого лимита расходов
      */
     analysisJobsResume(requestParameters: AnalysisJobsResumeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AnalysisJobDto>;
     /**
-     * check_mode=dialog_tests. , . ; .
-     *
+     * Для задач с check_mode=dialog_tests. Сохраняет готовые результаты, останавливает тестовые диалоги и запрещает продолжение этой задачи. Возвращает ответ сразу; активная работа завершается в фоне.
+     * Окончательно остановить тест диалогов в редакторе
      */
     analysisJobsStopRaw(requestParameters: AnalysisJobsStopRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AnalysisJobDto>>;
     /**
-     * check_mode=dialog_tests. , . ; .
-     *
+     * Для задач с check_mode=dialog_tests. Сохраняет готовые результаты, останавливает тестовые диалоги и запрещает продолжение этой задачи. Возвращает ответ сразу; активная работа завершается в фоне.
+     * Окончательно остановить тест диалогов в редакторе
      */
     analysisJobsStop(requestParameters: AnalysisJobsStopRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AnalysisJobDto>;
     /**
-     * . . check; .
-     * AI-
+     * Сохраняет выбранную группу и запускает фоновую проверку. Обновление страницы не прерывает работу. Прогресс доступен через check; повтор операции не запускает повторную оплату.
+     * Запустить фоновую AI-диагностику
      */
     diagnosticsGenerateRaw(requestParameters: DiagnosticsGenerateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DiagnosticsResultDto>>;
     /**
-     * . . check; .
-     * AI-
+     * Сохраняет выбранную группу и запускает фоновую проверку. Обновление страницы не прерывает работу. Прогресс доступен через check; повтор операции не запускает повторную оплату.
+     * Запустить фоновую AI-диагностику
      */
     diagnosticsGenerate(requestParameters: DiagnosticsGenerateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DiagnosticsResultDto>;
     /**
-     * . AI .
-     *
+     * Сохраняет явно открываемую пользователем подборку только из уже проверенных сущностей. Не вызывает AI и не списывает кредиты.
+     * Сохранить готовые результаты диагностики
      */
     diagnosticsSaveRaw(requestParameters: DiagnosticsSaveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DiagnosticsResponseDto>>;
     /**
-     * . AI .
-     *
+     * Сохраняет явно открываемую пользователем подборку только из уже проверенных сущностей. Не вызывает AI и не списывает кредиты.
+     * Сохранить готовые результаты диагностики
      */
     diagnosticsSave(requestParameters: DiagnosticsSaveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DiagnosticsResponseDto>;
     /**
-     * .
-     * ,
+     * Возвращает показатели охвата агентов проекта сбором метрик.
+     * Узнать, у скольких агентов проекта включён сбор метрик
      */
     getAgentMetricsCoverageRaw(requestParameters: GetAgentMetricsCoverageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentMetricsCoverageDto>>;
     /**
-     * .
-     * ,
+     * Возвращает показатели охвата агентов проекта сбором метрик.
+     * Узнать, у скольких агентов проекта включён сбор метрик
      */
     getAgentMetricsCoverage(requestParameters: GetAgentMetricsCoverageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentMetricsCoverageDto>;
     /**
-     * agentId. . , .
-     *
+     * Помогает найти проблемные показатели конкретного агента по agentId. Первыми идут метрики с наибольшей оценкой отклонения. Для каждой показывает значение, базу сравнения и процент отклонения.
+     * Показать отклонения по метрикам одного агента
      */
     getAgentsTopMetricsRaw(requestParameters: GetAgentsTopMetricsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DrillDownByAgentResponseDto>>;
     /**
-     * agentId. . , .
-     *
+     * Помогает найти проблемные показатели конкретного агента по agentId. Первыми идут метрики с наибольшей оценкой отклонения. Для каждой показывает значение, базу сравнения и процент отклонения.
+     * Показать отклонения по метрикам одного агента
      */
     getAgentsTopMetrics(requestParameters: GetAgentsTopMetricsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DrillDownByAgentResponseDto>;
     /**
-     * job_id , .
-     *
+     * По job_id возвращает текущий статус задачи в проекте, её прогресс и расход кредитов.
+     * Получить прогресс фонового анализа
      */
     getAnalysisJobsRaw(requestParameters: GetAnalysisJobsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AnalysisJobDto>>;
     /**
-     * job_id , .
-     *
+     * По job_id возвращает текущий статус задачи в проекте, её прогресс и расход кредитов.
+     * Получить прогресс фонового анализа
      */
     getAnalysisJobs(requestParameters: GetAnalysisJobsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AnalysisJobDto>;
     /**
-     * , -, . .
-     * -
+     * Возвращает запуски, которые занимают место в лимите ИИ-тестов, включая разборы с тестовыми диалогами. Просмотр не запускает ИИ.
+     * Получить активные ИИ-тесты проекта
      */
     getAnalysisJobsActiveDialogTestsRaw(requestParameters: GetAnalysisJobsActiveDialogTestsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ActiveDialogTestsDto>>;
     /**
-     * , -, . .
-     * -
+     * Возвращает запуски, которые занимают место в лимите ИИ-тестов, включая разборы с тестовыми диалогами. Просмотр не запускает ИИ.
+     * Получить активные ИИ-тесты проекта
      */
     getAnalysisJobsActiveDialogTests(requestParameters: GetAnalysisJobsActiveDialogTestsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ActiveDialogTestsDto>;
     /**
-     * 20 , . next_cursor. AI .
-     * AI-
+     * Возвращает до 20 сводок проекта, включая приостановленные задачи и ранее сохранённые отчёты. Для следующей страницы передайте next_cursor. Запрос не запускает AI и не изменяет данные.
+     * Получить сохранённые и незавершённые AI-сводки
      */
     getAnalysisJobsInsightHistoryRaw(requestParameters: GetAnalysisJobsInsightHistoryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<InsightHistoryDto>>;
     /**
-     * 20 , . next_cursor. AI .
-     * AI-
+     * Возвращает до 20 сводок проекта, включая приостановленные задачи и ранее сохранённые отчёты. Для следующей страницы передайте next_cursor. Запрос не запускает AI и не изменяет данные.
+     * Получить сохранённые и незавершённые AI-сводки
      */
     getAnalysisJobsInsightHistory(requestParameters: GetAnalysisJobsInsightHistoryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<InsightHistoryDto>;
     /**
-     * . , , null.
-     *
+     * Для выбранного вида анализа возвращает самую свежую активную задачу проекта. Если активных задач нет, возвращает последнюю созданную задачу, а если задач ещё не было — null.
+     * Получить последний фоновый анализ
      */
     getAnalysisJobsLatestRaw(requestParameters: GetAnalysisJobsLatestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AnalysisJobDto>>;
     /**
-     * . , , null.
-     *
+     * Для выбранного вида анализа возвращает самую свежую активную задачу проекта. Если активных задач нет, возвращает последнюю созданную задачу, а если задач ещё не было — null.
+     * Получить последний фоновый анализ
      */
     getAnalysisJobsLatest(requestParameters: GetAnalysisJobsLatestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AnalysisJobDto>;
     /**
-     * AI- . , , . .
-     *
+     * Собирает ограниченную группу кандидатов и известные замечания без AI-вызовов и списания кредитов. Можно выбрать весь проект, только агентов, только автоматизации или конкретную сущность. Неудачные выполнения учитываются как активность.
+     * Подготовить диагностику сущностей
      */
     getDiagnosticsRaw(requestParameters: GetDiagnosticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DiagnosticsResponseDto>>;
     /**
-     * AI- . , , . .
-     *
+     * Собирает ограниченную группу кандидатов и известные замечания без AI-вызовов и списания кредитов. Можно выбрать весь проект, только агентов, только автоматизации или конкретную сущность. Неудачные выполнения учитываются как активность.
+     * Подготовить диагностику сущностей
      */
     getDiagnostics(requestParameters: GetDiagnosticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DiagnosticsResponseDto>;
     /**
-     * , AI-. . snapshot_id ID ID .
-     *
+     * Возвращает сохранённый прогресс, результаты и расходы без AI-вызова. Доступ определяется текущими правами проекта. snapshot_id принимает постоянный ID отчёта или ID рабочих данных.
+     * Открыть сохранённую проверку диагностики
      */
     getDiagnosticsCheckRaw(requestParameters: GetDiagnosticsCheckRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DiagnosticsResponseDto>>;
     /**
-     * , AI-. . snapshot_id ID ID .
-     *
+     * Возвращает сохранённый прогресс, результаты и расходы без AI-вызова. Доступ определяется текущими правами проекта. snapshot_id принимает постоянный ID отчёта или ID рабочих данных.
+     * Открыть сохранённую проверку диагностики
      */
     getDiagnosticsCheck(requestParameters: GetDiagnosticsCheckRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DiagnosticsResponseDto>;
     /**
-     * , 500 . previous_cursor. .
-     *
+     * Возвращает одну сохранённую группу тестов этого отчёта, до 500 вариантов. Для более ранней группы используйте previous_cursor. Не запускает ИИ и не списывает кредиты.
+     * Открыть предыдущие тестовые диалоги отчёта
      */
     getDiagnosticsDialogTestsRaw(requestParameters: GetDiagnosticsDialogTestsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogTestingResultDto>>;
     /**
-     * , 500 . previous_cursor. .
-     *
+     * Возвращает одну сохранённую группу тестов этого отчёта, до 500 вариантов. Для более ранней группы используйте previous_cursor. Не запускает ИИ и не списывает кредиты.
+     * Открыть предыдущие тестовые диалоги отчёта
      */
     getDiagnosticsDialogTests(requestParameters: GetDiagnosticsDialogTestsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogTestingResultDto>;
     /**
-     * . 30 ; entity_type .
-     *
+     * Поиск по имени включает сущности без активности. Возвращает до 30 результатов каждого выбранного типа; entity_type ограничивает поиск агентами или автоматизациями.
+     * Найти сущность для диагностики
      */
     getDiagnosticsEntitiesRaw(requestParameters: GetDiagnosticsEntitiesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DiagnosticEntityOptionsDto>>;
     /**
-     * . 30 ; entity_type .
-     *
+     * Поиск по имени включает сущности без активности. Возвращает до 30 результатов каждого выбранного типа; entity_type ограничивает поиск агентами или автоматизациями.
+     * Найти сущность для диагностики
      */
     getDiagnosticsEntities(requestParameters: GetDiagnosticsEntitiesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DiagnosticEntityOptionsDto>;
     /**
-     * AI- ; .
-     *
+     * Оценивает AI-разбор неизменяемого снимка; повторно используемые результаты не включаются в стоимость.
+     * Оценить стоимость диагностики
      */
     getDiagnosticsEstimateRaw(requestParameters: GetDiagnosticsEstimateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DiagnosticsEstimateDto>>;
     /**
-     * AI- ; .
-     *
+     * Оценивает AI-разбор неизменяемого снимка; повторно используемые результаты не включаются в стоимость.
+     * Оценить стоимость диагностики
      */
     getDiagnosticsEstimate(requestParameters: GetDiagnosticsEstimateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DiagnosticsEstimateDto>;
     /**
-     * , 20 . . next_cursor.
-     * -
+     * Запуски проекта, по 20 записей. Фильтры вида и активности применяются до пагинации. Следующая страница запрашивается с next_cursor.
+     * История комплексных проверок и самостоятельных ИИ-тестов
      */
     getDiagnosticsHistoryRaw(requestParameters: GetDiagnosticsHistoryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DiagnosticsHistoryDto>>;
     /**
-     * , 20 . . next_cursor.
-     * -
+     * Запуски проекта, по 20 записей. Фильтры вида и активности применяются до пагинации. Следующая страница запрашивается с next_cursor.
+     * История комплексных проверок и самостоятельных ИИ-тестов
      */
     getDiagnosticsHistory(requestParameters: GetDiagnosticsHistoryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DiagnosticsHistoryDto>;
     /**
-     * , .
-     *
+     * Возвращает собранные метрики с фильтрами, пагинацией и агрегированной сводкой.
+     * Лог метрик
      */
     getMetricsLogRaw(requestParameters: GetMetricsLogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MetricsLogResponseDto>>;
     /**
-     * , .
-     *
+     * Возвращает собранные метрики с фильтрами, пагинацией и агрегированной сводкой.
+     * Лог метрик
      */
     getMetricsLog(requestParameters: GetMetricsLogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MetricsLogResponseDto>;
     /**
-     * metricId , . , .
-     *
+     * По metricId сравнивает агентов по одной метрике и показывает, у каких агентов отклонения по выбранному показателю больше. Возвращает среднее значение и процент отклонения у каждого агента, динамику показателя и рекомендации.
+     * Сравнить агентов по выбранной метрике
      */
     getMetricsTopAgentsRaw(requestParameters: GetMetricsTopAgentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DrillDownByMetricResponseDto>>;
     /**
-     * metricId , . , .
-     *
+     * По metricId сравнивает агентов по одной метрике и показывает, у каких агентов отклонения по выбранному показателю больше. Возвращает среднее значение и процент отклонения у каждого агента, динамику показателя и рекомендации.
+     * Сравнить агентов по выбранной метрике
      */
     getMetricsTopAgents(requestParameters: GetMetricsTopAgentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DrillDownByMetricResponseDto>;
     /**
-     * . ID items[].id -.
-     * - ID
+     * По идентификатору сводки возвращает сохранённый отчёт суммаризации проекта с выводами и рекомендациями. ID отчёта можно взять из items[].id в истории ИИ-сводок.
+     * Получить ИИ-сводку проекта по ID
      */
     getSummarizeRaw(requestParameters: GetSummarizeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SummarizationResponseDto>>;
     /**
-     * . ID items[].id -.
-     * - ID
+     * По идентификатору сводки возвращает сохранённый отчёт суммаризации проекта с выводами и рекомендациями. ID отчёта можно взять из items[].id в истории ИИ-сводок.
+     * Получить ИИ-сводку проекта по ID
      */
     getSummarize(requestParameters: GetSummarizeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SummarizationResponseDto>;
     /**
-     * . .
-     * -
+     * Показывает примерную стоимость суммаризации проекта за выбранный период для каждой доступной модели и текущий баланс проекта. Генерация сводки запускается отдельно.
+     * Оценить стоимость ИИ-сводки проекта
      */
     getSummarizeEstimateRaw(requestParameters: GetSummarizeEstimateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<EstimateSummarizationResponseDto>>;
     /**
-     * . .
-     * -
+     * Показывает примерную стоимость суммаризации проекта за выбранный период для каждой доступной модели и текущий баланс проекта. Генерация сводки запускается отдельно.
+     * Оценить стоимость ИИ-сводки проекта
      */
     getSummarizeEstimate(requestParameters: GetSummarizeEstimateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<EstimateSummarizationResponseDto>;
     /**
-     * , . 10 . offset.
-     * -
+     * Возвращает сохранённые отчёты суммаризации проекта с выводами и рекомендациями, начиная с самого нового. По умолчанию в ответе до 10 полных отчётов. Для следующей страницы передайте offset.
+     * Показать историю готовых ИИ-сводок проекта
      */
     getSummarizeHistoryRaw(requestParameters: GetSummarizeHistoryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SummarizationHistoryResponseDto>>;
     /**
-     * , . 10 . offset.
-     * -
+     * Возвращает сохранённые отчёты суммаризации проекта с выводами и рекомендациями, начиная с самого нового. По умолчанию в ответе до 10 полных отчётов. Для следующей страницы передайте offset.
+     * Показать историю готовых ИИ-сводок проекта
      */
     getSummarizeHistory(requestParameters: GetSummarizeHistoryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SummarizationHistoryResponseDto>;
     /**
-     * . , null.
-     * -
+     * Возвращает последнюю сохранённую суммаризацию проекта с выводами и рекомендациями. Если готовых сводок ещё нет, возвращает null.
+     * Получить последнюю ИИ-сводку проекта
      */
     getSummarizeLatestRaw(requestParameters: GetSummarizeLatestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SummarizationResponseDto>>;
     /**
-     * . , null.
-     * -
+     * Возвращает последнюю сохранённую суммаризацию проекта с выводами и рекомендациями. Если готовых сводок ещё нет, возвращает null.
+     * Получить последнюю ИИ-сводку проекта
      */
     getSummarizeLatest(requestParameters: GetSummarizeLatestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SummarizationResponseDto>;
     /**
-     * .
-     *
+     * Текущие настройки автоматической суммаризации для проекта.
+     * Настройки автоматической суммаризации
      */
     getSummarizeSettingsRaw(requestParameters: GetSummarizeSettingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SummarizationSettingsResponseDto>>;
     /**
-     * .
-     *
+     * Текущие настройки автоматической суммаризации для проекта.
+     * Настройки автоматической суммаризации
      */
     getSummarizeSettings(requestParameters: GetSummarizeSettingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SummarizationSettingsResponseDto>;
     /**
-     * (top=worst) (score). top=best . .
-     *
+     * По умолчанию (top=worst) первыми идут агенты с наибольшим общим отклонением по метрикам (score). При top=best первыми идут агенты с наименьшим отклонением. Для каждого агента возвращает оценку и до трёх проблемных метрик.
+     * Показать рейтинг агентов по метрикам
      */
     getTopAgentsRaw(requestParameters: GetTopAgentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TopAgentsResponseDto>>;
     /**
-     * (top=worst) (score). top=best . .
-     *
+     * По умолчанию (top=worst) первыми идут агенты с наибольшим общим отклонением по метрикам (score). При top=best первыми идут агенты с наименьшим отклонением. Для каждого агента возвращает оценку и до трёх проблемных метрик.
+     * Показать рейтинг агентов по метрикам
      */
     getTopAgents(requestParameters: GetTopAgentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TopAgentsResponseDto>;
     /**
-     * , . (top=worst), top=best .
-     *
+     * Показывает, какие метрики проекта сильнее всего отклоняются за период. По умолчанию отбирает проблемные показатели (top=worst), а при top=best — показатели с благоприятной оценкой.
+     * Показать рейтинг метрик проекта по отклонениям
      */
     getTopMetricsRaw(requestParameters: GetTopMetricsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TopMetricsResponseDto>>;
     /**
-     * , . (top=worst), top=best .
-     *
+     * Показывает, какие метрики проекта сильнее всего отклоняются за период. По умолчанию отбирает проблемные показатели (top=worst), а при top=best — показатели с благоприятной оценкой.
+     * Показать рейтинг метрик проекта по отклонениям
      */
     getTopMetrics(requestParameters: GetTopMetricsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TopMetricsResponseDto>;
     /**
-     * - id . (model_id), (max_credits) (operation_id).
-     * -
+     * Запускает платный ИИ-анализ проекта и сразу возвращает id фоновой задачи. Для суммаризации укажите модель (model_id), лимит расходов (max_credits) и идентификатор операции (operation_id).
+     * Запустить генерацию ИИ-сводки проекта
      */
     summarizeRaw(requestParameters: SummarizeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AnalysisJobDto>>;
     /**
-     * - id . (model_id), (max_credits) (operation_id).
-     * -
+     * Запускает платный ИИ-анализ проекта и сразу возвращает id фоновой задачи. Для суммаризации укажите модель (model_id), лимит расходов (max_credits) и идентификатор операции (operation_id).
+     * Запустить генерацию ИИ-сводки проекта
      */
     summarize(requestParameters: SummarizeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AnalysisJobDto>;
     /**
-     * / , .
-     *
+     * Включить/выключить автоматическую суммаризацию, настроить период и расписание.
+     * Обновить настройки суммаризации
      */
     updateSummarizeSettingsRaw(requestParameters: UpdateSummarizeSettingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SummarizationSettingsResponseDto>>;
     /**
-     * / , .
-     *
+     * Включить/выключить автоматическую суммаризацию, настроить период и расписание.
+     * Обновить настройки суммаризации
      */
     updateSummarizeSettings(requestParameters: UpdateSummarizeSettingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SummarizationSettingsResponseDto>;
 }

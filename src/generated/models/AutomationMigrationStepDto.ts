@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,37 +14,37 @@
 
 import { mapValues } from '../runtime';
 /**
- * AutomationMigrationStepDto.
+ * Поле AutomationMigrationStepDto.
  * @export
  * @interface AutomationMigrationStepDto
  */
 export interface AutomationMigrationStepDto {
     /**
-     * UUID .
+     * UUID логического шага.
      * @type {string}
      * @memberof AutomationMigrationStepDto
      */
     nodeId: string;
     /**
-     * .
+     * Название шага.
      * @type {string}
      * @memberof AutomationMigrationStepDto
      */
     name: string;
     /**
-     * .
+     * Смысловой тип шага.
      * @type {string}
      * @memberof AutomationMigrationStepDto
      */
     type: AutomationMigrationStepDtoTypeEnum;
     /**
-     * UUID . reason = end ID end_branch_node_ids. ambiguous .
+     * UUID предлагаемого шага новой версии. При reason = end передайте исходный ID в end_branch_node_ids. При ambiguous выберите действие вручную.
      * @type {string}
      * @memberof AutomationMigrationStepDto
      */
     target?: string;
     /**
-     * .
+     * Почему выбран этот вариант или требуется ручной выбор.
      * @type {string}
      * @memberof AutomationMigrationStepDto
      */

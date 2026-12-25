@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,37 +14,37 @@
 
 import { mapValues } from '../runtime';
 /**
- * DialogAutomationAssignmentDto.
+ * Поле DialogAutomationAssignmentDto.
  * @export
  * @interface DialogAutomationAssignmentDto
  */
 export interface DialogAutomationAssignmentDto {
     /**
-     * automation id.
+     * Поле automation id.
      * @type {string}
      * @memberof DialogAutomationAssignmentDto
      */
     automationId: string;
     /**
-     * generation.
+     * Поле generation.
      * @type {number}
      * @memberof DialogAutomationAssignmentDto
      */
     generation: number;
     /**
-     * automation name.
+     * Поле automation name.
      * @type {string}
      * @memberof DialogAutomationAssignmentDto
      */
     automationName: string | null;
     /**
-     * latest run id.
+     * Поле latest run id.
      * @type {string}
      * @memberof DialogAutomationAssignmentDto
      */
     latestRunId: string | null;
     /**
-     * , .
+     * Состояние последнего запуска, если он ещё доступен в истории.
      * @type {string}
      * @memberof DialogAutomationAssignmentDto
      */

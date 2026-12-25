@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,67 +14,67 @@ import type { BookingReminderDto } from './BookingReminderDto';
 import type { LandingBookingCurrentAppointmentDto } from './LandingBookingCurrentAppointmentDto';
 import type { BookingCreatedAppointmentDto } from './BookingCreatedAppointmentDto';
 /**
- * LandingBookingOperationResultDto.
+ * Поле LandingBookingOperationResultDto.
  * @export
  * @interface LandingBookingOperationResultDto
  */
 export interface LandingBookingOperationResultDto {
     /**
-     * ,
+     * Сохраненные услуги и их состояние на момент создания, без контактных данных
      * @type {Array<BookingCreatedAppointmentDto>}
      * @memberof LandingBookingOperationResultDto
      */
     createdAppointments?: Array<BookingCreatedAppointmentDto>;
     /**
-     * ;
+     * Время записи после выполнения команды; сохраняется неизменным при повторе
      * @type {BookingReminderDto}
      * @memberof LandingBookingOperationResultDto
      */
     reminder?: BookingReminderDto;
     /**
-     * ID
+     * ID операции
      * @type {string}
      * @memberof LandingBookingOperationResultDto
      */
     operationId: string;
     /**
-     *
+     * Ключ исходного запроса
      * @type {string}
      * @memberof LandingBookingOperationResultDto
      */
     requestKey: string;
     /**
-     *
+     * Итог или ожидание результата
      * @type {BookingOperationStatus}
      * @memberof LandingBookingOperationResultDto
      */
     status: BookingOperationStatus;
     /**
-     *
+     * Тип измененной сущности
      * @type {string}
      * @memberof LandingBookingOperationResultDto
      */
     entityType: string;
     /**
-     * ID
+     * ID измененной сущности
      * @type {string}
      * @memberof LandingBookingOperationResultDto
      */
     entityId: string | null;
     /**
-     *
+     * Версия измененной сущности
      * @type {number}
      * @memberof LandingBookingOperationResultDto
      */
     revision: number;
     /**
-     * , unavailable revision_conflict
+     * Машиночитаемая причина отказа, например unavailable или revision_conflict
      * @type {string}
      * @memberof LandingBookingOperationResultDto
      */
     errorCode: string | null;
     /**
-     * ,
+     * Актуальные данные всех услуг визита, если их удалось проверить по исходной записи
      * @type {Array<LandingBookingCurrentAppointmentDto>}
      * @memberof LandingBookingOperationResultDto
      */

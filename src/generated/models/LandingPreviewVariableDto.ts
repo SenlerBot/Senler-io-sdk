@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,31 +14,31 @@
 
 import { mapValues } from '../runtime';
 /**
- * LandingPreviewVariableDto.
+ * Поле LandingPreviewVariableDto.
  * @export
  * @interface LandingPreviewVariableDto
  */
 export interface LandingPreviewVariableDto {
     /**
-     * : project, contact, dialog, contact_data.
+     * Допустимые значения: project, contact, dialog, contact_data.
      * @type {string}
      * @memberof LandingPreviewVariableDto
      */
     scope: LandingPreviewVariableDtoScopeEnum;
     /**
-     * name.
+     * Поле name.
      * @type {string}
      * @memberof LandingPreviewVariableDto
      */
     name: string;
     /**
-     * : string, number, boolean, json, date, array, object, reaction.
+     * Допустимые значения: string, number, boolean, json, date, array, object, reaction.
      * @type {string}
      * @memberof LandingPreviewVariableDto
      */
     type: LandingPreviewVariableDtoTypeEnum;
     /**
-     * ; null (mixed type)
+     * Тестовое значение; null — переменная не установлена (mixed type)
      * @type {{ [key: string]: any; }}
      * @memberof LandingPreviewVariableDto
      */

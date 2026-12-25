@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -13,25 +13,25 @@ import type { KnowledgeTableResponseDto } from './KnowledgeTableResponseDto';
 import type { KnowledgeFileResponseDto } from './KnowledgeFileResponseDto';
 import type { KnowledgeFolderResponseDto } from './KnowledgeFolderResponseDto';
 /**
- * KnowledgeResourcesResponseDto.
+ * Поле KnowledgeResourcesResponseDto.
  * @export
  * @interface KnowledgeResourcesResponseDto
  */
 export interface KnowledgeResourcesResponseDto {
     /**
-     *
+     * Папки
      * @type {Array<KnowledgeFolderResponseDto>}
      * @memberof KnowledgeResourcesResponseDto
      */
     folders: Array<KnowledgeFolderResponseDto>;
     /**
-     *
+     * Файлы
      * @type {Array<KnowledgeFileResponseDto>}
      * @memberof KnowledgeResourcesResponseDto
      */
     files: Array<KnowledgeFileResponseDto>;
     /**
-     *
+     * Таблицы
      * @type {Array<KnowledgeTableResponseDto>}
      * @memberof KnowledgeResourcesResponseDto
      */

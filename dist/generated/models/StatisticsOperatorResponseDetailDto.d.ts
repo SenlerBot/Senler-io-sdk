@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -13,55 +13,55 @@ import type { StatisticsOperatorResponseDistributionDto } from './StatisticsOper
 import type { StatisticsOperatorResponseTimeSeriesPointDto } from './StatisticsOperatorResponseTimeSeriesPointDto';
 import type { StatisticsOperatorResponseChannelDto } from './StatisticsOperatorResponseChannelDto';
 /**
- * StatisticsOperatorResponseDetailDto.
+ * Поле StatisticsOperatorResponseDetailDto.
  * @export
  * @interface StatisticsOperatorResponseDetailDto
  */
 export interface StatisticsOperatorResponseDetailDto {
     /**
-     * ID -
+     * ID пользователя-оператора
      * @type {string}
      * @memberof StatisticsOperatorResponseDetailDto
      */
     operatorUserId: string;
     /**
-     * Email
+     * Email оператора
      * @type {string}
      * @memberof StatisticsOperatorResponseDetailDto
      */
     operatorEmail?: string | null;
     /**
-     *
+     * Имя оператора
      * @type {string}
      * @memberof StatisticsOperatorResponseDetailDto
      */
     operatorFirstName?: string | null;
     /**
-     *
+     * Фамилия оператора
      * @type {string}
      * @memberof StatisticsOperatorResponseDetailDto
      */
     operatorLastName?: string | null;
     /**
-     *
+     * Аватар оператора
      * @type {string}
      * @memberof StatisticsOperatorResponseDetailDto
      */
     operatorAvatarUrl?: string | null;
     /**
-     *
+     * Сводка по времени ответа оператора
      * @type {StatisticsOperatorResponseDistributionDto}
      * @memberof StatisticsOperatorResponseDetailDto
      */
     summary: StatisticsOperatorResponseDistributionDto;
     /**
-     *
+     * Динамика времени ответа оператора
      * @type {Array<StatisticsOperatorResponseTimeSeriesPointDto>}
      * @memberof StatisticsOperatorResponseDetailDto
      */
     timeSeries: Array<StatisticsOperatorResponseTimeSeriesPointDto>;
     /**
-     *
+     * Разрез времени ответа оператора по каналам
      * @type {Array<StatisticsOperatorResponseChannelDto>}
      * @memberof StatisticsOperatorResponseDetailDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,91 +14,91 @@
 
 import { mapValues } from '../runtime';
 /**
- * BookingSessionInputDto.
+ * Поле BookingSessionInputDto.
  * @export
  * @interface BookingSessionInputDto
  */
 export interface BookingSessionInputDto {
     /**
-     * ID ;
+     * ID существующей сущности; отсутствует при создании
      * @type {string}
      * @memberof BookingSessionInputDto
      */
     id?: string;
     /**
-     * ;
+     * Версия прочитанной сущности; обязательна при изменении
      * @type {number}
      * @memberof BookingSessionInputDto
      */
     expectedRevision?: number;
     /**
-     * . ;
+     * Длительность занятия в минутах. При создании по умолчанию берётся из услуги; при изменении сохраняется текущее значение
      * @type {number}
      * @memberof BookingSessionInputDto
      */
     durationMinutes?: number;
     /**
-     * .
+     * Цена места для новых записей в минимальных единицах валюты. Уже записанные клиенты сохраняют свою цену
      * @type {number}
      * @memberof BookingSessionInputDto
      */
     priceMinor?: number;
     /**
-     * ID
+     * ID услуги
      * @type {string}
      * @memberof BookingSessionInputDto
      */
     serviceId: string;
     /**
-     *
+     * Название занятия
      * @type {string}
      * @memberof BookingSessionInputDto
      */
     title: string;
     /**
-     *
+     * Мастер или ведущий
      * @type {string}
      * @memberof BookingSessionInputDto
      */
     specialistId: string | null;
     /**
-     *
+     * Занимаемый ресурс
      * @type {string}
      * @memberof BookingSessionInputDto
      */
     resourceId: string | null;
     /**
-     *
+     * Абсолютное время начала с часовым поясом
      * @type {Date}
      * @memberof BookingSessionInputDto
      */
     startsAt: Date;
     /**
-     *
+     * Вместимость занятия
      * @type {number}
      * @memberof BookingSessionInputDto
      */
     capacity: number;
     /**
-     *
+     * Доступно на лендинге
      * @type {boolean}
      * @memberof BookingSessionInputDto
      */
     onlineEnabled: boolean;
     /**
-     *
+     * Разрешен лист ожидания
      * @type {boolean}
      * @memberof BookingSessionInputDto
      */
     waitlistEnabled: boolean;
     /**
-     *
+     * Автоматически записывать согласившихся клиентов из листа ожидания
      * @type {boolean}
      * @memberof BookingSessionInputDto
      */
     waitlistAutoPromote?: boolean;
     /**
-     *
+     * Область изменения повторяющегося занятия
      * @type {string}
      * @memberof BookingSessionInputDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,19 +14,19 @@
 
 import { mapValues } from '../runtime';
 /**
- * InterveneDto.
+ * Поле InterveneDto.
  * @export
  * @interface InterveneDto
  */
 export interface InterveneDto {
     /**
-     *
+     * Текст сообщения для вмешательства
      * @type {string}
      * @memberof InterveneDto
      */
     content: string;
     /**
-     * UUID . .
+     * Обязательный UUID пользователя. Автор сообщения определяется по данным авторизации.
      * @type {string}
      * @memberof InterveneDto
      */

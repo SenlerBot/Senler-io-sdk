@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,43 +22,43 @@ import {
 } from './FunnelValueDto';
 
 /**
- * FunnelConditionDto.
+ * Поле FunnelConditionDto.
  * @export
  * @interface FunnelConditionDto
  */
 export interface FunnelConditionDto {
     /**
-     *
+     * Параметр контакта или связанного с ним события
      * @type {string}
      * @memberof FunnelConditionDto
      */
     kind: FunnelConditionDtoKindEnum;
     /**
-     *
+     * Оператор сравнения
      * @type {string}
      * @memberof FunnelConditionDto
      */
     operator: FunnelConditionDtoOperatorEnum;
     /**
-     * ID , , , space,
+     * ID сегмента, агента анализа, автоматизации, space, документа или приложения переменной
      * @type {string}
      * @memberof FunnelConditionDto
      */
     resourceId?: string;
     /**
-     * ID , ,
+     * ID метрики, шага, версия согласия или имя переменной
      * @type {string}
      * @memberof FunnelConditionDto
      */
     key?: string;
     /**
-     *
+     * Роль назначенного агента
      * @type {string}
      * @memberof FunnelConditionDto
      */
     role?: FunnelConditionDtoRoleEnum;
     /**
-     * ; exists/missing. segment: current/former/pending; mailing: all/sent/failed/not_sent; between: ISO- [ , ],
+     * Одно типизированное значение; пустой объект для exists/missing. segment: current/former/pending; mailing: all/sent/failed/not_sent; between: две ISO-границы [от включительно, до исключительно], пустая строка — открытая граница
      * @type {FunnelValueDto}
      * @memberof FunnelConditionDto
      */

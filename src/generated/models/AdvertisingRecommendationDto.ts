@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,49 +14,49 @@
 
 import { mapValues } from '../runtime';
 /**
- * AdvertisingRecommendationDto.
+ * Поле AdvertisingRecommendationDto.
  * @export
  * @interface AdvertisingRecommendationDto
  */
 export interface AdvertisingRecommendationDto {
     /**
-     *
+     * Ключ совета внутри сводки
      * @type {string}
      * @memberof AdvertisingRecommendationDto
      */
     key: string;
     /**
-     *
+     * Заголовок совета
      * @type {string}
      * @memberof AdvertisingRecommendationDto
      */
     title: string;
     /**
-     *
+     * Основание рекомендации
      * @type {string}
      * @memberof AdvertisingRecommendationDto
      */
     reason: string;
     /**
-     *
+     * Действие по рекомендации
      * @type {string}
      * @memberof AdvertisingRecommendationDto
      */
     action: AdvertisingRecommendationDtoActionEnum;
     /**
-     *
+     * Сегмент проекта
      * @type {string}
      * @memberof AdvertisingRecommendationDto
      */
     segmentId: string;
     /**
-     *
+     * Кампания
      * @type {string}
      * @memberof AdvertisingRecommendationDto
      */
     campaignId?: string;
     /**
-     *
+     * Кабинет
      * @type {string}
      * @memberof AdvertisingRecommendationDto
      */

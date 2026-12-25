@@ -1,3 +1,4 @@
+import { bearerToken } from './authorization';
 import type { Middleware, RequestContext, ResponseContext, FetchAPI } from './generated/runtime';
 
 export interface TokenState {
@@ -29,7 +30,7 @@ export function createAuthMiddleware(options: AuthMiddlewareOptions): Middleware
   return {
     pre: async (context: RequestContext): Promise<RequestContext> => {
       const headers = new Headers(context.init.headers);
-      headers.set('Authorization', `Bearer ${tokenState.accessToken}`);
+      headers.set('Authorization', bearerToken(tokenState.accessToken));
       context.init.headers = headers;
       return context;
     },
@@ -44,7 +45,9 @@ export function createAuthMiddleware(options: AuthMiddlewareOptions): Middleware
         return context.response;
       }
 
-      if (!refreshPromise) {
+      // A late 401 may refer to a token that another request already renewed.
+      const sent = new Headers(context.init.headers).get('Authorization');
+      if (!refreshPromise && sent === bearerToken(tokenState.accessToken)) {
         refreshPromise = performRefresh(tokenState, basePath, fetchFn, onTokenRefreshed).finally(
           () => {
             refreshPromise = null;
@@ -55,7 +58,7 @@ export function createAuthMiddleware(options: AuthMiddlewareOptions): Middleware
       await refreshPromise;
 
       const retryHeaders = new Headers(context.init.headers);
-      retryHeaders.set('Authorization', `Bearer ${tokenState.accessToken}`);
+      retryHeaders.set('Authorization', bearerToken(tokenState.accessToken));
       return fetchFn(context.url, { ...context.init, headers: retryHeaders });
     },
   };

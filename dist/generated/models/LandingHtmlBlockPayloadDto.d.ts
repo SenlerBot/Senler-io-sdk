@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * LandingHtmlBlockPayloadDto.
+ * Поле LandingHtmlBlockPayloadDto.
  * @export
  * @interface LandingHtmlBlockPayloadDto
  */
 export interface LandingHtmlBlockPayloadDto {
     /**
-     * HTML-. style, style on* ( onclick), iframe : css, addEventListener js. script ; JavaScript.
+     * Разметка HTML-блока. Теги style, атрибуты style и on* (например onclick), iframe удаляются при отображении: стили передавайте в css, обработчики — через addEventListener в js. Скрипты в тегах script поддерживаются только на публичной странице; предпросмотр не выполняет JavaScript.
      * @type {string}
      * @memberof LandingHtmlBlockPayloadDto
      */
     html: string;
     /**
-     * CSS HTML-, style. :scope . ; CSS . , .
+     * CSS только этого HTML-блока, без тега style. :scope — корень блока. Поддерживаемые правила описаны в статье «Собственные стили лендинга»; недопустимый CSS не применяется целиком. Задайте отступы и адаптивную ширину, затем проверьте узкий и широкий экран.
      * @type {string}
      * @memberof LandingHtmlBlockPayloadDto
      */
     css: string;
     /**
-     * JavaScript script; addEventListener. . ; ID , payload.js . . HTML , SenlerLanding SDK; . payload js .
+     * JavaScript без тега script; обработчики добавляйте через addEventListener. Черновик сохраняет незавершённый код. Перед публикацией синтаксис проверяется без выполнения кода; ошибка содержит ID блока, поле payload.js и место ошибки. Эта проверка не подтверждает работу сценария в браузере. Выполняется на публичной странице после скриптов в HTML этого блока, когда доступен SenlerLanding SDK; в предпросмотре не выполняется. При замене payload пустое или отсутствующее js не сохраняет прежний код.
      * @type {string}
      * @memberof LandingHtmlBlockPayloadDto
      */

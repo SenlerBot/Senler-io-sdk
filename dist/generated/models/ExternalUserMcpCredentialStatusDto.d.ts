@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,73 +11,73 @@
  */
 import type { McpCredentialConnectedIdentityDto } from './McpCredentialConnectedIdentityDto';
 /**
- * ExternalUserMcpCredentialStatusDto.
+ * Поле ExternalUserMcpCredentialStatusDto.
  * @export
  * @interface ExternalUserMcpCredentialStatusDto
  */
 export interface ExternalUserMcpCredentialStatusDto {
     /**
-     * ID
+     * ID проекта
      * @type {string}
      * @memberof ExternalUserMcpCredentialStatusDto
      */
     projectId: string;
     /**
-     * ID -,
+     * ID виджет-канала, который использует внешний сайт
      * @type {string}
      * @memberof ExternalUserMcpCredentialStatusDto
      */
     channelId: string;
     /**
-     * ID
+     * ID пользователя внешнего сайта
      * @type {string}
      * @memberof ExternalUserMcpCredentialStatusDto
      */
     externalUserId: string;
     /**
-     * ID MCP
+     * ID установленного MCP сервера
      * @type {string}
      * @memberof ExternalUserMcpCredentialStatusDto
      */
     mcpServerId: string;
     /**
-     * MCP
+     * Есть ли сохранённые учётные данные внешнего пользователя для MCP
      * @type {boolean}
      * @memberof ExternalUserMcpCredentialStatusDto
      */
     hasCredential: boolean;
     /**
-     * MCP
+     * Способ подключения учётных данных внешнего пользователя к MCP серверу
      * @type {string}
      * @memberof ExternalUserMcpCredentialStatusDto
      */
     authMethod?: ExternalUserMcpCredentialStatusDtoAuthMethodEnum;
     /**
-     *
+     * Дата истечения учётных данных
      * @type {Date}
      * @memberof ExternalUserMcpCredentialStatusDto
      */
     expiresAt?: Date | null;
     /**
-     *
+     * Последний статус проверки учётных данных внешнего пользователя
      * @type {string}
      * @memberof ExternalUserMcpCredentialStatusDto
      */
     validationStatus?: ExternalUserMcpCredentialStatusDtoValidationStatusEnum | null;
     /**
-     *
+     * Последняя ошибка проверки учётных данных
      * @type {string}
      * @memberof ExternalUserMcpCredentialStatusDto
      */
     validationError?: string | null;
     /**
-     *
+     * Дата последней проверки учётных данных
      * @type {Date}
      * @memberof ExternalUserMcpCredentialStatusDto
      */
     validatedAt?: Date | null;
     /**
-     * identity ,
+     * Публичная identity внешней сущности, подключенной через эти учётные данные
      * @type {McpCredentialConnectedIdentityDto}
      * @memberof ExternalUserMcpCredentialStatusDto
      */

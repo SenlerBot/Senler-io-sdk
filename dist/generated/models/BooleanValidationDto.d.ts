@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,16 +10,16 @@
  * Do not edit the class manually.
  */
 /**
- * BooleanValidationDto.
+ * Поле BooleanValidationDto.
  * @export
  * @interface BooleanValidationDto
  */
 export interface BooleanValidationDto {
     /**
-     * ( is_analyzable = true).
+     * Направление для аналитики (обязателен если is_analyzable = true).
      *
-     * - true_is_better: true = (is_satisfied, goal_reached, deal_closed)
-     * - false_is_better: false = (has_complaints, needs_escalation, is_confused)
+     * - true_is_better: true = хорошо (is_satisfied, goal_reached, deal_closed)
+     * - false_is_better: false = хорошо (has_complaints, needs_escalation, is_confused)
      * @type {string}
      * @memberof BooleanValidationDto
      */

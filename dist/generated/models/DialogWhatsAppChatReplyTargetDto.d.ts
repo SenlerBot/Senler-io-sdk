@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,25 +11,25 @@
  */
 import type { ReplyTargetWhatsAppDataDto } from './ReplyTargetWhatsAppDataDto';
 /**
- * DialogWhatsAppChatReplyTargetDto.
+ * Поле DialogWhatsAppChatReplyTargetDto.
  * @export
  * @interface DialogWhatsAppChatReplyTargetDto
  */
 export interface DialogWhatsAppChatReplyTargetDto {
     /**
-     *
+     * Тип канала доставки
      * @type {string}
      * @memberof DialogWhatsAppChatReplyTargetDto
      */
     channelType: DialogWhatsAppChatReplyTargetDtoChannelTypeEnum;
     /**
-     * WhatsApp
+     * Личная переписка в WhatsApp
      * @type {string}
      * @memberof DialogWhatsAppChatReplyTargetDto
      */
     kind: DialogWhatsAppChatReplyTargetDtoKindEnum;
     /**
-     * WhatsApp
+     * Аккаунт и получатель ответа в WhatsApp
      * @type {ReplyTargetWhatsAppDataDto}
      * @memberof DialogWhatsAppChatReplyTargetDto
      */

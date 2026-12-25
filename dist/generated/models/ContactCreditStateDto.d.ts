@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,49 +11,49 @@
  */
 import type { ContactCreditPeriodStateDto } from './ContactCreditPeriodStateDto';
 /**
- * ContactCreditStateDto.
+ * Поле ContactCreditStateDto.
  * @export
  * @interface ContactCreditStateDto
  */
 export interface ContactCreditStateDto {
     /**
-     * .
+     * Действует ли общий лимит контакта во всех его каналах.
      * @type {boolean}
      * @memberof ContactCreditStateDto
      */
     enabled: boolean;
     /**
-     * .
+     * Можно ли начать следующую обработку агентом.
      * @type {boolean}
      * @memberof ContactCreditStateDto
      */
     canStartAgent: boolean;
     /**
-     * ; null ., ; 1 = 10000 ; : 12.5 = 125000
+     * Общий доступный остаток; null означает отсутствие лимита., целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof ContactCreditStateDto
      */
     remainingCredits: number | null;
     /**
-     * ., ; 1 = 10000 ; : 12.5 = 125000
+     * Неотрицательный отображаемый остаток купленных кредитов., целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof ContactCreditStateDto
      */
     purchasedCreditsBalance: number;
     /**
-     * .
+     * Исчерпан ли общий доступный остаток.
      * @type {boolean}
      * @memberof ContactCreditStateDto
      */
     exhausted: boolean;
     /**
-     * .
+     * Состояние каждого активного периода.
      * @type {Array<ContactCreditPeriodStateDto>}
      * @memberof ContactCreditStateDto
      */
     periods: Array<ContactCreditPeriodStateDto>;
     /**
-     * .
+     * Показывать ли в виджете предложение приобрести кредиты.
      * @type {boolean}
      * @memberof ContactCreditStateDto
      */

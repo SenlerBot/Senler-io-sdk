@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,97 +10,97 @@
  * Do not edit the class manually.
  */
 /**
- * DealTaskDto.
+ * Поле DealTaskDto.
  * @export
  * @interface DealTaskDto
  */
 export interface DealTaskDto {
     /**
-     *
+     * Идентификатор записи
      * @type {string}
      * @memberof DealTaskDto
      */
     id: string;
     /**
-     *
+     * Проект
      * @type {string}
      * @memberof DealTaskDto
      */
     projectId: string;
     /**
-     *
+     * Сделка
      * @type {string}
      * @memberof DealTaskDto
      */
     dealId: string;
     /**
-     *
+     * Контакт проекта
      * @type {string}
      * @memberof DealTaskDto
      */
     contactId: string;
     /**
-     *
+     * Название
      * @type {string}
      * @memberof DealTaskDto
      */
     title: string;
     /**
-     *
+     * Вид операции или задачи
      * @type {string}
      * @memberof DealTaskDto
      */
     kind: DealTaskDtoKindEnum;
     /**
-     *
+     * Состояние задачи
      * @type {string}
      * @memberof DealTaskDto
      */
     status: DealTaskDtoStatusEnum;
     /**
-     *
+     * Можно ли вернуть выполненную задачу в работу
      * @type {boolean}
      * @memberof DealTaskDto
      */
     canReopen: boolean;
     /**
-     *
+     * Ответственный участник проекта
      * @type {string}
      * @memberof DealTaskDto
      */
     assigneeId?: string;
     /**
-     *
+     * Срок выполнения
      * @type {Date}
      * @memberof DealTaskDto
      */
     dueAt: Date;
     /**
-     *
+     * Время создания
      * @type {Date}
      * @memberof DealTaskDto
      */
     createdAt: Date;
     /**
-     *
+     * Время последнего изменения
      * @type {Date}
      * @memberof DealTaskDto
      */
     updatedAt: Date;
     /**
-     *
+     * Версия связанной сделки
      * @type {number}
      * @memberof DealTaskDto
      */
     dealRevision?: number;
     /**
-     *
+     * Название сделки
      * @type {string}
      * @memberof DealTaskDto
      */
     dealTitle?: string;
     /**
-     *
+     * Номер сделки
      * @type {number}
      * @memberof DealTaskDto
      */

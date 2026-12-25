@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -450,8 +451,8 @@ export interface UpdateLandingBlocksWidgetRequest {
 export class AgentLandingBlocksApi extends runtime.BaseAPI {
 
     /**
-     * . . expected_revision.
-     *
+     * Удаляет кнопку вместе с её действием. Остальные поля блока сохраняются. Передайте текущую версию блока в expected_revision.
+     * Убрать кнопку и действие из блока лендинга агента
      */
     async deleteLandingBlocksActionRaw(requestParameters: DeleteLandingBlocksActionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -489,24 +490,7 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{resourceId}/landing/blocks/{blockId}/action`.replace(`{${"resourceId"}}`, encodeURIComponent(String(requestParameters['resourceId']))).replace(`{${"blockId"}}`, encodeURIComponent(String(requestParameters['blockId']))),
             method: 'DELETE',
@@ -519,8 +503,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . . expected_revision.
-     *
+     * Удаляет кнопку вместе с её действием. Остальные поля блока сохраняются. Передайте текущую версию блока в expected_revision.
+     * Убрать кнопку и действие из блока лендинга агента
      */
     async deleteLandingBlocksAction(requestParameters: DeleteLandingBlocksActionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto> {
         const response = await this.deleteLandingBlocksActionRaw(requestParameters, initOverrides);
@@ -528,8 +512,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . expected_order_revision. block_id.
-     *
+     * Добавляет блок в черновик без публикации. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id.
+     * Добавить блок плагина на лендинг агента
      */
     async landingBlocksAppRaw(requestParameters: LandingBlocksAppRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -560,24 +544,7 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{resourceId}/landing/blocks/app`.replace(`{${"resourceId"}}`, encodeURIComponent(String(requestParameters['resourceId']))),
             method: 'POST',
@@ -590,8 +557,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . expected_order_revision. block_id.
-     *
+     * Добавляет блок в черновик без публикации. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id.
+     * Добавить блок плагина на лендинг агента
      */
     async landingBlocksApp(requestParameters: LandingBlocksAppRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto> {
         const response = await this.landingBlocksAppRaw(requestParameters, initOverrides);
@@ -599,8 +566,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . expected_order_revision. block_id.
-     * -
+     * Добавляет блок в черновик без публикации. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id.
+     * Добавить блок онлайн-записи на лендинг агента
      */
     async landingBlocksBookingRaw(requestParameters: LandingBlocksBookingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -631,24 +598,7 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{resourceId}/landing/blocks/booking`.replace(`{${"resourceId"}}`, encodeURIComponent(String(requestParameters['resourceId']))),
             method: 'POST',
@@ -661,8 +611,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . expected_order_revision. block_id.
-     * -
+     * Добавляет блок в черновик без публикации. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id.
+     * Добавить блок онлайн-записи на лендинг агента
      */
     async landingBlocksBooking(requestParameters: LandingBlocksBookingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto> {
         const response = await this.landingBlocksBookingRaw(requestParameters, initOverrides);
@@ -670,8 +620,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . expected_order_revision. block_id.
-     *
+     * Добавляет блок в черновик без публикации. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id.
+     * Добавить блок с кнопкой на лендинг агента
      */
     async landingBlocksButtonRaw(requestParameters: LandingBlocksButtonRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -702,24 +652,7 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{resourceId}/landing/blocks/button`.replace(`{${"resourceId"}}`, encodeURIComponent(String(requestParameters['resourceId']))),
             method: 'POST',
@@ -732,8 +665,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . expected_order_revision. block_id.
-     *
+     * Добавляет блок в черновик без публикации. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id.
+     * Добавить блок с кнопкой на лендинг агента
      */
     async landingBlocksButton(requestParameters: LandingBlocksButtonRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto> {
         const response = await this.landingBlocksButtonRaw(requestParameters, initOverrides);
@@ -741,8 +674,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . expected_order_revision. block_id.
-     *
+     * Добавляет в черновик обложку с заголовком, текстом и фоном. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id.
+     * Добавить обложку на лендинг агента
      */
     async landingBlocksCoverRaw(requestParameters: LandingBlocksCoverRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -773,24 +706,7 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{resourceId}/landing/blocks/cover`.replace(`{${"resourceId"}}`, encodeURIComponent(String(requestParameters['resourceId']))),
             method: 'POST',
@@ -803,8 +719,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . expected_order_revision. block_id.
-     *
+     * Добавляет в черновик обложку с заголовком, текстом и фоном. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id.
+     * Добавить обложку на лендинг агента
      */
     async landingBlocksCover(requestParameters: LandingBlocksCoverRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto> {
         const response = await this.landingBlocksCoverRaw(requestParameters, initOverrides);
@@ -812,8 +728,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . expected_order_revision. block_id.
-     *
+     * Добавляет блок в черновик без публикации. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id.
+     * Добавить блок преимуществ на лендинг агента
      */
     async landingBlocksFeaturesRaw(requestParameters: LandingBlocksFeaturesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -844,24 +760,7 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{resourceId}/landing/blocks/features`.replace(`{${"resourceId"}}`, encodeURIComponent(String(requestParameters['resourceId']))),
             method: 'POST',
@@ -874,8 +773,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . expected_order_revision. block_id.
-     *
+     * Добавляет блок в черновик без публикации. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id.
+     * Добавить блок преимуществ на лендинг агента
      */
     async landingBlocksFeatures(requestParameters: LandingBlocksFeaturesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto> {
         const response = await this.landingBlocksFeaturesRaw(requestParameters, initOverrides);
@@ -883,8 +782,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . expected_order_revision. block_id.
-     *
+     * Добавляет блок в черновик без публикации. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id.
+     * Добавить форму сбора контактов на лендинг агента
      */
     async landingBlocksFormRaw(requestParameters: LandingBlocksFormRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -915,24 +814,7 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{resourceId}/landing/blocks/form`.replace(`{${"resourceId"}}`, encodeURIComponent(String(requestParameters['resourceId']))),
             method: 'POST',
@@ -945,8 +827,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . expected_order_revision. block_id.
-     *
+     * Добавляет блок в черновик без публикации. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id.
+     * Добавить форму сбора контактов на лендинг агента
      */
     async landingBlocksForm(requestParameters: LandingBlocksFormRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto> {
         const response = await this.landingBlocksFormRaw(requestParameters, initOverrides);
@@ -954,8 +836,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . expected_order_revision. block_id. , CSS JS . style on*- HTML. HTML.
-     * HTML-
+     * Добавляет блок в черновик без публикации. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id. Передайте разметку, CSS и JS отдельно. При отображении удаляются style и on*-атрибуты HTML. Перед работой прочитайте руководство «Создание и изменение лендингов» и статью о блоке HTML.
+     * Добавить HTML-блок на лендинг агента
      */
     async landingBlocksHtmlRaw(requestParameters: LandingBlocksHtmlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -986,24 +868,7 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{resourceId}/landing/blocks/html`.replace(`{${"resourceId"}}`, encodeURIComponent(String(requestParameters['resourceId']))),
             method: 'POST',
@@ -1016,8 +881,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . expected_order_revision. block_id. , CSS JS . style on*- HTML. HTML.
-     * HTML-
+     * Добавляет блок в черновик без публикации. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id. Передайте разметку, CSS и JS отдельно. При отображении удаляются style и on*-атрибуты HTML. Перед работой прочитайте руководство «Создание и изменение лендингов» и статью о блоке HTML.
+     * Добавить HTML-блок на лендинг агента
      */
     async landingBlocksHtml(requestParameters: LandingBlocksHtmlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto> {
         const response = await this.landingBlocksHtmlRaw(requestParameters, initOverrides);
@@ -1025,8 +890,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . . expected_order_revision. block_id.
-     *
+     * Добавляет изображение отдельным блоком в черновик. Передайте картинку для компьютеров и мобильных устройств. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id.
+     * Добавить картинку на лендинг агента
      */
     async landingBlocksImageRaw(requestParameters: LandingBlocksImageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -1057,24 +922,7 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{resourceId}/landing/blocks/image`.replace(`{${"resourceId"}}`, encodeURIComponent(String(requestParameters['resourceId']))),
             method: 'POST',
@@ -1087,8 +935,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . . expected_order_revision. block_id.
-     *
+     * Добавляет изображение отдельным блоком в черновик. Передайте картинку для компьютеров и мобильных устройств. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id.
+     * Добавить картинку на лендинг агента
      */
     async landingBlocksImage(requestParameters: LandingBlocksImageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto> {
         const response = await this.landingBlocksImageRaw(requestParameters, initOverrides);
@@ -1096,8 +944,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * cover, button timer.
-     *
+     * Одной операцией сохраняет содержимое и действие блока cover, button или timer.
+     * Добавить блок с кнопкой и действием на лендинг агента
      */
     async landingBlocksInteractiveRaw(requestParameters: LandingBlocksInteractiveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -1128,24 +976,7 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{resourceId}/landing/blocks/interactive`.replace(`{${"resourceId"}}`, encodeURIComponent(String(requestParameters['resourceId']))),
             method: 'POST',
@@ -1158,8 +989,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * cover, button timer.
-     *
+     * Одной операцией сохраняет содержимое и действие блока cover, button или timer.
+     * Добавить блок с кнопкой и действием на лендинг агента
      */
     async landingBlocksInteractive(requestParameters: LandingBlocksInteractiveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto> {
         const response = await this.landingBlocksInteractiveRaw(requestParameters, initOverrides);
@@ -1167,8 +998,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * ( other). {} payload. . expected_order_revision. block_id.
-     *
+     * Добавляет горизонтальный разделитель (тип other). Передайте пустой объект {} в payload. У разделителя нет собственных настроек. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id.
+     * Добавить разделитель на лендинг агента
      */
     async landingBlocksOtherRaw(requestParameters: LandingBlocksOtherRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -1199,24 +1030,7 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{resourceId}/landing/blocks/other`.replace(`{${"resourceId"}}`, encodeURIComponent(String(requestParameters['resourceId']))),
             method: 'POST',
@@ -1229,8 +1043,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * ( other). {} payload. . expected_order_revision. block_id.
-     *
+     * Добавляет горизонтальный разделитель (тип other). Передайте пустой объект {} в payload. У разделителя нет собственных настроек. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id.
+     * Добавить разделитель на лендинг агента
      */
     async landingBlocksOther(requestParameters: LandingBlocksOtherRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto> {
         const response = await this.landingBlocksOtherRaw(requestParameters, initOverrides);
@@ -1238,8 +1052,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . payload.items. expected_order_revision. block_id.
-     *
+     * Добавляет в черновик каталог товаров отдельным блоком. Передайте товары в payload.items. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id.
+     * Добавить блок товаров на лендинг агента
      */
     async landingBlocksProductsRaw(requestParameters: LandingBlocksProductsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -1270,24 +1084,7 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{resourceId}/landing/blocks/products`.replace(`{${"resourceId"}}`, encodeURIComponent(String(requestParameters['resourceId']))),
             method: 'POST',
@@ -1300,8 +1097,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . payload.items. expected_order_revision. block_id.
-     *
+     * Добавляет в черновик каталог товаров отдельным блоком. Передайте товары в payload.items. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id.
+     * Добавить блок товаров на лендинг агента
      */
     async landingBlocksProducts(requestParameters: LandingBlocksProductsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto> {
         const response = await this.landingBlocksProductsRaw(requestParameters, initOverrides);
@@ -1309,8 +1106,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . expected_order_revision. block_id.
-     *
+     * Добавляет блок в черновик без публикации. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id.
+     * Добавить блок отзывов на лендинг агента
      */
     async landingBlocksReviewsRaw(requestParameters: LandingBlocksReviewsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -1341,24 +1138,7 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{resourceId}/landing/blocks/reviews`.replace(`{${"resourceId"}}`, encodeURIComponent(String(requestParameters['resourceId']))),
             method: 'POST',
@@ -1371,8 +1151,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . expected_order_revision. block_id.
-     *
+     * Добавляет блок в черновик без публикации. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id.
+     * Добавить блок отзывов на лендинг агента
      */
     async landingBlocksReviews(requestParameters: LandingBlocksReviewsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto> {
         const response = await this.landingBlocksReviewsRaw(requestParameters, initOverrides);
@@ -1380,8 +1160,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . expected_order_revision. block_id.
-     *
+     * Добавляет блок в черновик без публикации. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id.
+     * Добавить текстовый блок на лендинг агента
      */
     async landingBlocksTextRaw(requestParameters: LandingBlocksTextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -1412,24 +1192,7 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{resourceId}/landing/blocks/text`.replace(`{${"resourceId"}}`, encodeURIComponent(String(requestParameters['resourceId']))),
             method: 'POST',
@@ -1442,8 +1205,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . expected_order_revision. block_id.
-     *
+     * Добавляет блок в черновик без публикации. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id.
+     * Добавить текстовый блок на лендинг агента
      */
     async landingBlocksText(requestParameters: LandingBlocksTextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto> {
         const response = await this.landingBlocksTextRaw(requestParameters, initOverrides);
@@ -1451,8 +1214,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . payload.content.datetime_end. expected_order_revision. block_id.
-     *
+     * Добавляет таймер обратного отсчёта в черновик. Время окончания задаётся в payload.content.datetime_end. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id.
+     * Добавить таймер на лендинг агента
      */
     async landingBlocksTimerRaw(requestParameters: LandingBlocksTimerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -1483,24 +1246,7 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{resourceId}/landing/blocks/timer`.replace(`{${"resourceId"}}`, encodeURIComponent(String(requestParameters['resourceId']))),
             method: 'POST',
@@ -1513,8 +1259,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . payload.content.datetime_end. expected_order_revision. block_id.
-     *
+     * Добавляет таймер обратного отсчёта в черновик. Время окончания задаётся в payload.content.datetime_end. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id.
+     * Добавить таймер на лендинг агента
      */
     async landingBlocksTimer(requestParameters: LandingBlocksTimerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto> {
         const response = await this.landingBlocksTimerRaw(requestParameters, initOverrides);
@@ -1522,8 +1268,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , payload.video.url. expected_order_revision. block_id.
-     *
+     * Добавляет в черновик видео отдельным блоком. Чтобы вставить видеоролик, передайте ссылку на видео в payload.video.url. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id.
+     * Добавить видео на лендинг агента
      */
     async landingBlocksVideoRaw(requestParameters: LandingBlocksVideoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -1554,24 +1300,7 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{resourceId}/landing/blocks/video`.replace(`{${"resourceId"}}`, encodeURIComponent(String(requestParameters['resourceId']))),
             method: 'POST',
@@ -1584,8 +1313,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , payload.video.url. expected_order_revision. block_id.
-     *
+     * Добавляет в черновик видео отдельным блоком. Чтобы вставить видеоролик, передайте ссылку на видео в payload.video.url. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id.
+     * Добавить видео на лендинг агента
      */
     async landingBlocksVideo(requestParameters: LandingBlocksVideoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto> {
         const response = await this.landingBlocksVideoRaw(requestParameters, initOverrides);
@@ -1593,8 +1322,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . payload.channel_id payload.placement. expected_order_revision. block_id.
-     *
+     * Создаёт в черновике блок виджета чата. Укажите канал чата в payload.channel_id и способ размещения в payload.placement. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id.
+     * Добавить виджет в блок лендинга агента
      */
     async landingBlocksWidgetRaw(requestParameters: LandingBlocksWidgetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockCreateMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -1625,24 +1354,7 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{resourceId}/landing/blocks/widget`.replace(`{${"resourceId"}}`, encodeURIComponent(String(requestParameters['resourceId']))),
             method: 'POST',
@@ -1655,8 +1367,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . payload.channel_id payload.placement. expected_order_revision. block_id.
-     *
+     * Создаёт в черновике блок виджета чата. Укажите канал чата в payload.channel_id и способ размещения в payload.placement. Укажите текущую expected_order_revision. При повторе запроса сохраняйте исходный block_id.
+     * Добавить виджет в блок лендинга агента
      */
     async landingBlocksWidget(requestParameters: LandingBlocksWidgetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockCreateMutationResponseDto> {
         const response = await this.landingBlocksWidgetRaw(requestParameters, initOverrides);
@@ -1664,8 +1376,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . app.method_name. app.installation_id .
-     *
+     * В черновике лендинга агента сохраняет кнопку блока и действие подключённого плагина. При нажатии посетителем вызывается метод из app.method_name. Передайте app.installation_id и текущую ревизию блока.
+     * Привязать действие плагина к кнопке лендинга агента
      */
     async updateLandingBlocksActionAppActionRaw(requestParameters: UpdateLandingBlocksActionAppActionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -1703,24 +1415,7 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{resourceId}/landing/blocks/{blockId}/action/app-action`.replace(`{${"resourceId"}}`, encodeURIComponent(String(requestParameters['resourceId']))).replace(`{${"blockId"}}`, encodeURIComponent(String(requestParameters['blockId']))),
             method: 'PUT',
@@ -1733,8 +1428,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . app.method_name. app.installation_id .
-     *
+     * В черновике лендинга агента сохраняет кнопку блока и действие подключённого плагина. При нажатии посетителем вызывается метод из app.method_name. Передайте app.installation_id и текущую ревизию блока.
+     * Привязать действие плагина к кнопке лендинга агента
      */
     async updateLandingBlocksActionAppAction(requestParameters: UpdateLandingBlocksActionAppActionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto> {
         const response = await this.updateLandingBlocksActionAppActionRaw(requestParameters, initOverrides);
@@ -1742,8 +1437,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * - .
-     * -
+     * Сохраняет кнопку и разрешённые цели онлайн-записи атомарно.
+     * Настроить открытие онлайн-записи по кнопке лендинга агента
      */
     async updateLandingBlocksActionOpenBookingRaw(requestParameters: UpdateLandingBlocksActionOpenBookingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -1781,24 +1476,7 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{resourceId}/landing/blocks/{blockId}/action/open-booking`.replace(`{${"resourceId"}}`, encodeURIComponent(String(requestParameters['resourceId']))).replace(`{${"blockId"}}`, encodeURIComponent(String(requestParameters['blockId']))),
             method: 'PUT',
@@ -1811,8 +1489,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * - .
-     * -
+     * Сохраняет кнопку и разрешённые цели онлайн-записи атомарно.
+     * Настроить открытие онлайн-записи по кнопке лендинга агента
      */
     async updateLandingBlocksActionOpenBooking(requestParameters: UpdateLandingBlocksActionOpenBookingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto> {
         const response = await this.updateLandingBlocksActionOpenBookingRaw(requestParameters, initOverrides);
@@ -1820,8 +1498,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Сохраняет кнопку и целевой лендинг атомарно.
+     * Настроить переход с кнопки лендинга агента на лендинг проекта
      */
     async updateLandingBlocksActionOpenLandingRaw(requestParameters: UpdateLandingBlocksActionOpenLandingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -1859,24 +1537,7 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{resourceId}/landing/blocks/{blockId}/action/open-landing`.replace(`{${"resourceId"}}`, encodeURIComponent(String(requestParameters['resourceId']))).replace(`{${"blockId"}}`, encodeURIComponent(String(requestParameters['blockId']))),
             method: 'PUT',
@@ -1889,8 +1550,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Сохраняет кнопку и целевой лендинг атомарно.
+     * Настроить переход с кнопки лендинга агента на лендинг проекта
      */
     async updateLandingBlocksActionOpenLanding(requestParameters: UpdateLandingBlocksActionOpenLandingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto> {
         const response = await this.updateLandingBlocksActionOpenLandingRaw(requestParameters, initOverrides);
@@ -1898,8 +1559,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . url. .
-     *
+     * Задаёт переход на внешний сайт по нажатию кнопки. В черновике лендинга агента сохраняет кнопку блока и адрес из url. Передайте текущую ревизию блока.
+     * Привязать ссылку к кнопке лендинга агента
      */
     async updateLandingBlocksActionOpenUrlRaw(requestParameters: UpdateLandingBlocksActionOpenUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -1937,24 +1598,7 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{resourceId}/landing/blocks/{blockId}/action/open-url`.replace(`{${"resourceId"}}`, encodeURIComponent(String(requestParameters['resourceId']))).replace(`{${"blockId"}}`, encodeURIComponent(String(requestParameters['blockId']))),
             method: 'PUT',
@@ -1967,8 +1611,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . url. .
-     *
+     * Задаёт переход на внешний сайт по нажатию кнопки. В черновике лендинга агента сохраняет кнопку блока и адрес из url. Передайте текущую ревизию блока.
+     * Привязать ссылку к кнопке лендинга агента
      */
     async updateLandingBlocksActionOpenUrl(requestParameters: UpdateLandingBlocksActionOpenUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto> {
         const response = await this.updateLandingBlocksActionOpenUrlRaw(requestParameters, initOverrides);
@@ -1976,8 +1620,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * ; .
-     *
+     * Атомарно сохраняет визуальную кнопку и действие; целевой сегмент определяется самим агентом.
+     * Задать действие подписки на агента
      */
     async updateLandingBlocksActionSubscribeSegmentRaw(requestParameters: UpdateLandingBlocksActionSubscribeSegmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -2015,24 +1659,7 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{resourceId}/landing/blocks/{blockId}/action/subscribe-segment`.replace(`{${"resourceId"}}`, encodeURIComponent(String(requestParameters['resourceId']))).replace(`{${"blockId"}}`, encodeURIComponent(String(requestParameters['blockId']))),
             method: 'PUT',
@@ -2045,8 +1672,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * ; .
-     *
+     * Атомарно сохраняет визуальную кнопку и действие; целевой сегмент определяется самим агентом.
+     * Задать действие подписки на агента
      */
     async updateLandingBlocksActionSubscribeSegment(requestParameters: UpdateLandingBlocksActionSubscribeSegmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto> {
         const response = await this.updateLandingBlocksActionSubscribeSegmentRaw(requestParameters, initOverrides);
@@ -2054,8 +1681,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * payload . , . expected_revision. 409 . .
-     *
+     * Заменяет весь payload блока в черновике без публикации. Сначала прочитайте блок и сохраните поля, которые хотите оставить. Передайте текущую expected_revision. При 409 перечитайте блок. Действие блока сохраняется.
+     * Изменить блок плагина на лендинге агента
      */
     async updateLandingBlocksAppRaw(requestParameters: UpdateLandingBlocksAppRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -2093,24 +1720,7 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{resourceId}/landing/blocks/{blockId}/app`.replace(`{${"resourceId"}}`, encodeURIComponent(String(requestParameters['resourceId']))).replace(`{${"blockId"}}`, encodeURIComponent(String(requestParameters['blockId']))),
             method: 'PUT',
@@ -2123,8 +1733,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * payload . , . expected_revision. 409 . .
-     *
+     * Заменяет весь payload блока в черновике без публикации. Сначала прочитайте блок и сохраните поля, которые хотите оставить. Передайте текущую expected_revision. При 409 перечитайте блок. Действие блока сохраняется.
+     * Изменить блок плагина на лендинге агента
      */
     async updateLandingBlocksApp(requestParameters: UpdateLandingBlocksAppRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto> {
         const response = await this.updateLandingBlocksAppRaw(requestParameters, initOverrides);
@@ -2132,8 +1742,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * payload . , . expected_revision. 409 . .
-     * -
+     * Заменяет весь payload блока в черновике без публикации. Сначала прочитайте блок и сохраните поля, которые хотите оставить. Передайте текущую expected_revision. При 409 перечитайте блок. Действие блока сохраняется.
+     * Изменить блок онлайн-записи на лендинге агента
      */
     async updateLandingBlocksBookingRaw(requestParameters: UpdateLandingBlocksBookingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -2171,24 +1781,7 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{resourceId}/landing/blocks/{blockId}/booking`.replace(`{${"resourceId"}}`, encodeURIComponent(String(requestParameters['resourceId']))).replace(`{${"blockId"}}`, encodeURIComponent(String(requestParameters['blockId']))),
             method: 'PUT',
@@ -2201,8 +1794,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * payload . , . expected_revision. 409 . .
-     * -
+     * Заменяет весь payload блока в черновике без публикации. Сначала прочитайте блок и сохраните поля, которые хотите оставить. Передайте текущую expected_revision. При 409 перечитайте блок. Действие блока сохраняется.
+     * Изменить блок онлайн-записи на лендинге агента
      */
     async updateLandingBlocksBooking(requestParameters: UpdateLandingBlocksBookingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto> {
         const response = await this.updateLandingBlocksBookingRaw(requestParameters, initOverrides);
@@ -2210,8 +1803,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . payload expected_revision. . 409 .
-     *
+     * Заменяет содержимое отдельного блока с кнопкой в черновике. Передайте весь payload с текстом и цветами кнопки и текущую expected_revision. Действие кнопки сохраняется. При 409 перечитайте блок.
+     * Изменить текст и вид кнопки на лендинге агента
      */
     async updateLandingBlocksButtonRaw(requestParameters: UpdateLandingBlocksButtonRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -2249,24 +1842,7 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{resourceId}/landing/blocks/{blockId}/button`.replace(`{${"resourceId"}}`, encodeURIComponent(String(requestParameters['resourceId']))).replace(`{${"blockId"}}`, encodeURIComponent(String(requestParameters['blockId']))),
             method: 'PUT',
@@ -2279,8 +1855,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . payload expected_revision. . 409 .
-     *
+     * Заменяет содержимое отдельного блока с кнопкой в черновике. Передайте весь payload с текстом и цветами кнопки и текущую expected_revision. Действие кнопки сохраняется. При 409 перечитайте блок.
+     * Изменить текст и вид кнопки на лендинге агента
      */
     async updateLandingBlocksButton(requestParameters: UpdateLandingBlocksButtonRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto> {
         const response = await this.updateLandingBlocksButtonRaw(requestParameters, initOverrides);
@@ -2288,8 +1864,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * payload . , . expected_revision. 409 . .
-     *
+     * Заменяет весь payload блока в черновике без публикации. Сначала прочитайте блок и сохраните поля, которые хотите оставить. Передайте текущую expected_revision. При 409 перечитайте блок. Действие блока сохраняется.
+     * Изменить обложку на лендинге агента
      */
     async updateLandingBlocksCoverRaw(requestParameters: UpdateLandingBlocksCoverRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -2327,24 +1903,7 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{resourceId}/landing/blocks/{blockId}/cover`.replace(`{${"resourceId"}}`, encodeURIComponent(String(requestParameters['resourceId']))).replace(`{${"blockId"}}`, encodeURIComponent(String(requestParameters['blockId']))),
             method: 'PUT',
@@ -2357,8 +1916,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * payload . , . expected_revision. 409 . .
-     *
+     * Заменяет весь payload блока в черновике без публикации. Сначала прочитайте блок и сохраните поля, которые хотите оставить. Передайте текущую expected_revision. При 409 перечитайте блок. Действие блока сохраняется.
+     * Изменить обложку на лендинге агента
      */
     async updateLandingBlocksCover(requestParameters: UpdateLandingBlocksCoverRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto> {
         const response = await this.updateLandingBlocksCoverRaw(requestParameters, initOverrides);
@@ -2366,8 +1925,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * payload . , . expected_revision. 409 . .
-     *
+     * Заменяет весь payload блока в черновике без публикации. Сначала прочитайте блок и сохраните поля, которые хотите оставить. Передайте текущую expected_revision. При 409 перечитайте блок. Действие блока сохраняется.
+     * Изменить блок преимуществ на лендинге агента
      */
     async updateLandingBlocksFeaturesRaw(requestParameters: UpdateLandingBlocksFeaturesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -2405,24 +1964,7 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{resourceId}/landing/blocks/{blockId}/features`.replace(`{${"resourceId"}}`, encodeURIComponent(String(requestParameters['resourceId']))).replace(`{${"blockId"}}`, encodeURIComponent(String(requestParameters['blockId']))),
             method: 'PUT',
@@ -2435,8 +1977,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * payload . , . expected_revision. 409 . .
-     *
+     * Заменяет весь payload блока в черновике без публикации. Сначала прочитайте блок и сохраните поля, которые хотите оставить. Передайте текущую expected_revision. При 409 перечитайте блок. Действие блока сохраняется.
+     * Изменить блок преимуществ на лендинге агента
      */
     async updateLandingBlocksFeatures(requestParameters: UpdateLandingBlocksFeaturesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto> {
         const response = await this.updateLandingBlocksFeaturesRaw(requestParameters, initOverrides);
@@ -2444,8 +1986,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * payload . , . expected_revision. 409 . .
-     *
+     * Заменяет весь payload блока в черновике без публикации. Сначала прочитайте блок и сохраните поля, которые хотите оставить. Передайте текущую expected_revision. При 409 перечитайте блок. Действие блока сохраняется.
+     * Изменить форму сбора контактов на лендинге агента
      */
     async updateLandingBlocksFormRaw(requestParameters: UpdateLandingBlocksFormRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -2483,24 +2025,7 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{resourceId}/landing/blocks/{blockId}/form`.replace(`{${"resourceId"}}`, encodeURIComponent(String(requestParameters['resourceId']))).replace(`{${"blockId"}}`, encodeURIComponent(String(requestParameters['blockId']))),
             method: 'PUT',
@@ -2513,8 +2038,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * payload . , . expected_revision. 409 . .
-     *
+     * Заменяет весь payload блока в черновике без публикации. Сначала прочитайте блок и сохраните поля, которые хотите оставить. Передайте текущую expected_revision. При 409 перечитайте блок. Действие блока сохраняется.
+     * Изменить форму сбора контактов на лендинге агента
      */
     async updateLandingBlocksForm(requestParameters: UpdateLandingBlocksFormRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto> {
         const response = await this.updateLandingBlocksFormRaw(requestParameters, initOverrides);
@@ -2522,8 +2047,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * HTML- . PATCH blocks/:blockId/html. payload , CSS JavaScript . , payload.js. expected_revision. 409 . . style on*- HTML. HTML.
-     * HTML-
+     * Полностью заменяет содержимое HTML-блока в черновике без публикации. Для небольшой правки используйте PATCH blocks/:blockId/html. Прочитайте блок и передайте весь payload с разметкой, CSS и JavaScript в отдельных полях. Чтобы сохранить скрипт, включите его в payload.js. Укажите текущую expected_revision. При 409 перечитайте блок. Действие блока сохраняется. При отображении удаляются style и on*-атрибуты HTML. Перед работой прочитайте руководство «Создание и изменение лендингов» и статью о блоке HTML.
+     * Обновить HTML-блок лендинга агента целиком
      */
     async updateLandingBlocksHtmlRaw(requestParameters: UpdateLandingBlocksHtmlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -2561,24 +2086,7 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{resourceId}/landing/blocks/{blockId}/html`.replace(`{${"resourceId"}}`, encodeURIComponent(String(requestParameters['resourceId']))).replace(`{${"blockId"}}`, encodeURIComponent(String(requestParameters['blockId']))),
             method: 'PUT',
@@ -2591,8 +2099,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * HTML- . PATCH blocks/:blockId/html. payload , CSS JavaScript . , payload.js. expected_revision. 409 . . style on*- HTML. HTML.
-     * HTML-
+     * Полностью заменяет содержимое HTML-блока в черновике без публикации. Для небольшой правки используйте PATCH blocks/:blockId/html. Прочитайте блок и передайте весь payload с разметкой, CSS и JavaScript в отдельных полях. Чтобы сохранить скрипт, включите его в payload.js. Укажите текущую expected_revision. При 409 перечитайте блок. Действие блока сохраняется. При отображении удаляются style и on*-атрибуты HTML. Перед работой прочитайте руководство «Создание и изменение лендингов» и статью о блоке HTML.
+     * Обновить HTML-блок лендинга агента целиком
      */
     async updateLandingBlocksHtml(requestParameters: UpdateLandingBlocksHtmlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto> {
         const response = await this.updateLandingBlocksHtmlRaw(requestParameters, initOverrides);
@@ -2600,8 +2108,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . expected_revision . . , , API 409 . . , . block_id revision. MCP read_tool_result path.
-     * HTML, CSS JavaScript
+     * Заменяет указанные фрагменты кода в черновике без публикации. Передайте текущую expected_revision и точные фрагменты из блока. Все замены выполняются по порядку и сохраняются вместе. Если версия устарела, фрагмент отсутствует или встречается несколько раз, API вернёт 409 без сохранения. Перечитайте блок и уточните фрагмент. Остальной код, видимость и действие сохраняются. В ответе только block_id и новая revision. Для чтения поля большого сохранённого результата MCP используйте read_tool_result с path.
+     * Заменить фрагмент HTML, CSS или JavaScript на лендинге агента
      */
     async updateLandingBlocksHtml2Raw(requestParameters: UpdateLandingBlocksHtml2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingHtmlPatchResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -2639,24 +2147,7 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{resourceId}/landing/blocks/{blockId}/html`.replace(`{${"resourceId"}}`, encodeURIComponent(String(requestParameters['resourceId']))).replace(`{${"blockId"}}`, encodeURIComponent(String(requestParameters['blockId']))),
             method: 'PATCH',
@@ -2669,8 +2160,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . expected_revision . . , , API 409 . . , . block_id revision. MCP read_tool_result path.
-     * HTML, CSS JavaScript
+     * Заменяет указанные фрагменты кода в черновике без публикации. Передайте текущую expected_revision и точные фрагменты из блока. Все замены выполняются по порядку и сохраняются вместе. Если версия устарела, фрагмент отсутствует или встречается несколько раз, API вернёт 409 без сохранения. Перечитайте блок и уточните фрагмент. Остальной код, видимость и действие сохраняются. В ответе только block_id и новая revision. Для чтения поля большого сохранённого результата MCP используйте read_tool_result с path.
+     * Заменить фрагмент HTML, CSS или JavaScript на лендинге агента
      */
     async updateLandingBlocksHtml2(requestParameters: UpdateLandingBlocksHtml2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingHtmlPatchResponseDto> {
         const response = await this.updateLandingBlocksHtml2Raw(requestParameters, initOverrides);
@@ -2678,8 +2169,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * , payload expected_revision. , . . 409 . .
-     *
+     * Чтобы изменить картинку в существующем блоке, передайте весь payload и текущую expected_revision. Сохраните заголовок и адреса изображений, которые хотите оставить. Действие блока сохраняется. При 409 перечитайте блок. Изменения остаются в черновике.
+     * Заменить изображение в блоке лендинга агента
      */
     async updateLandingBlocksImageRaw(requestParameters: UpdateLandingBlocksImageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -2717,24 +2208,7 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{resourceId}/landing/blocks/{blockId}/image`.replace(`{${"resourceId"}}`, encodeURIComponent(String(requestParameters['resourceId']))).replace(`{${"blockId"}}`, encodeURIComponent(String(requestParameters['blockId']))),
             method: 'PUT',
@@ -2747,8 +2221,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * , payload expected_revision. , . . 409 . .
-     *
+     * Чтобы изменить картинку в существующем блоке, передайте весь payload и текущую expected_revision. Сохраните заголовок и адреса изображений, которые хотите оставить. Действие блока сохраняется. При 409 перечитайте блок. Изменения остаются в черновике.
+     * Заменить изображение в блоке лендинга агента
      */
     async updateLandingBlocksImage(requestParameters: UpdateLandingBlocksImageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto> {
         const response = await this.updateLandingBlocksImageRaw(requestParameters, initOverrides);
@@ -2756,8 +2230,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * cover, button timer.
-     *
+     * Одной операцией сохраняет содержимое и действие блока cover, button или timer.
+     * Изменить блок и его действие на лендинге агента
      */
     async updateLandingBlocksInteractiveRaw(requestParameters: UpdateLandingBlocksInteractiveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -2795,24 +2269,7 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{resourceId}/landing/blocks/{blockId}/interactive`.replace(`{${"resourceId"}}`, encodeURIComponent(String(requestParameters['resourceId']))).replace(`{${"blockId"}}`, encodeURIComponent(String(requestParameters['blockId']))),
             method: 'PUT',
@@ -2825,8 +2282,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * cover, button timer.
-     *
+     * Одной операцией сохраняет содержимое и действие блока cover, button или timer.
+     * Изменить блок и его действие на лендинге агента
      */
     async updateLandingBlocksInteractive(requestParameters: UpdateLandingBlocksInteractiveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto> {
         const response = await this.updateLandingBlocksInteractiveRaw(requestParameters, initOverrides);
@@ -2834,8 +2291,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * is_visible ( other). expected_revision {} payload.
-     *
+     * Меняет is_visible у разделителя (тип other). Передайте текущую expected_revision и пустой объект {} в payload.
+     * Изменить видимость разделителя лендинга агента
      */
     async updateLandingBlocksOtherRaw(requestParameters: UpdateLandingBlocksOtherRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -2873,24 +2330,7 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{resourceId}/landing/blocks/{blockId}/other`.replace(`{${"resourceId"}}`, encodeURIComponent(String(requestParameters['resourceId']))).replace(`{${"blockId"}}`, encodeURIComponent(String(requestParameters['blockId']))),
             method: 'PUT',
@@ -2903,8 +2343,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * is_visible ( other). expected_revision {} payload.
-     *
+     * Меняет is_visible у разделителя (тип other). Передайте текущую expected_revision и пустой объект {} в payload.
+     * Изменить видимость разделителя лендинга агента
      */
     async updateLandingBlocksOther(requestParameters: UpdateLandingBlocksOtherRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto> {
         const response = await this.updateLandingBlocksOtherRaw(requestParameters, initOverrides);
@@ -2912,8 +2352,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * payload . , . expected_revision. 409 . .
-     *
+     * Заменяет весь payload блока в черновике без публикации. Сначала прочитайте блок и сохраните поля, которые хотите оставить. Передайте текущую expected_revision. При 409 перечитайте блок. Действие блока сохраняется.
+     * Изменить блок товаров на лендинге агента
      */
     async updateLandingBlocksProductsRaw(requestParameters: UpdateLandingBlocksProductsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -2951,24 +2391,7 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{resourceId}/landing/blocks/{blockId}/products`.replace(`{${"resourceId"}}`, encodeURIComponent(String(requestParameters['resourceId']))).replace(`{${"blockId"}}`, encodeURIComponent(String(requestParameters['blockId']))),
             method: 'PUT',
@@ -2981,8 +2404,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * payload . , . expected_revision. 409 . .
-     *
+     * Заменяет весь payload блока в черновике без публикации. Сначала прочитайте блок и сохраните поля, которые хотите оставить. Передайте текущую expected_revision. При 409 перечитайте блок. Действие блока сохраняется.
+     * Изменить блок товаров на лендинге агента
      */
     async updateLandingBlocksProducts(requestParameters: UpdateLandingBlocksProductsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto> {
         const response = await this.updateLandingBlocksProductsRaw(requestParameters, initOverrides);
@@ -2990,8 +2413,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * payload . , . expected_revision. 409 . .
-     *
+     * Заменяет весь payload блока в черновике без публикации. Сначала прочитайте блок и сохраните поля, которые хотите оставить. Передайте текущую expected_revision. При 409 перечитайте блок. Действие блока сохраняется.
+     * Изменить блок отзывов на лендинге агента
      */
     async updateLandingBlocksReviewsRaw(requestParameters: UpdateLandingBlocksReviewsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -3029,24 +2452,7 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{resourceId}/landing/blocks/{blockId}/reviews`.replace(`{${"resourceId"}}`, encodeURIComponent(String(requestParameters['resourceId']))).replace(`{${"blockId"}}`, encodeURIComponent(String(requestParameters['blockId']))),
             method: 'PUT',
@@ -3059,8 +2465,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * payload . , . expected_revision. 409 . .
-     *
+     * Заменяет весь payload блока в черновике без публикации. Сначала прочитайте блок и сохраните поля, которые хотите оставить. Передайте текущую expected_revision. При 409 перечитайте блок. Действие блока сохраняется.
+     * Изменить блок отзывов на лендинге агента
      */
     async updateLandingBlocksReviews(requestParameters: UpdateLandingBlocksReviewsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto> {
         const response = await this.updateLandingBlocksReviewsRaw(requestParameters, initOverrides);
@@ -3068,8 +2474,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * payload . , . expected_revision. 409 . .
-     *
+     * Заменяет весь payload блока в черновике без публикации. Сначала прочитайте блок и сохраните поля, которые хотите оставить. Передайте текущую expected_revision. При 409 перечитайте блок. Действие блока сохраняется.
+     * Изменить содержимое текстового блока лендинга агента
      */
     async updateLandingBlocksTextRaw(requestParameters: UpdateLandingBlocksTextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -3107,24 +2513,7 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{resourceId}/landing/blocks/{blockId}/text`.replace(`{${"resourceId"}}`, encodeURIComponent(String(requestParameters['resourceId']))).replace(`{${"blockId"}}`, encodeURIComponent(String(requestParameters['blockId']))),
             method: 'PUT',
@@ -3137,8 +2526,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * payload . , . expected_revision. 409 . .
-     *
+     * Заменяет весь payload блока в черновике без публикации. Сначала прочитайте блок и сохраните поля, которые хотите оставить. Передайте текущую expected_revision. При 409 перечитайте блок. Действие блока сохраняется.
+     * Изменить содержимое текстового блока лендинга агента
      */
     async updateLandingBlocksText(requestParameters: UpdateLandingBlocksTextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto> {
         const response = await this.updateLandingBlocksTextRaw(requestParameters, initOverrides);
@@ -3146,8 +2535,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * payload . , . expected_revision. 409 . .
-     *
+     * Заменяет весь payload блока в черновике без публикации. Сначала прочитайте блок и сохраните поля, которые хотите оставить. Передайте текущую expected_revision. При 409 перечитайте блок. Действие блока сохраняется.
+     * Изменить таймер на лендинге агента
      */
     async updateLandingBlocksTimerRaw(requestParameters: UpdateLandingBlocksTimerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -3185,24 +2574,7 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{resourceId}/landing/blocks/{blockId}/timer`.replace(`{${"resourceId"}}`, encodeURIComponent(String(requestParameters['resourceId']))).replace(`{${"blockId"}}`, encodeURIComponent(String(requestParameters['blockId']))),
             method: 'PUT',
@@ -3215,8 +2587,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * payload . , . expected_revision. 409 . .
-     *
+     * Заменяет весь payload блока в черновике без публикации. Сначала прочитайте блок и сохраните поля, которые хотите оставить. Передайте текущую expected_revision. При 409 перечитайте блок. Действие блока сохраняется.
+     * Изменить таймер на лендинге агента
      */
     async updateLandingBlocksTimer(requestParameters: UpdateLandingBlocksTimerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto> {
         const response = await this.updateLandingBlocksTimerRaw(requestParameters, initOverrides);
@@ -3224,8 +2596,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * payload . , . expected_revision. 409 . .
-     *
+     * Заменяет весь payload блока в черновике без публикации. Сначала прочитайте блок и сохраните поля, которые хотите оставить. Передайте текущую expected_revision. При 409 перечитайте блок. Действие блока сохраняется.
+     * Изменить видео на лендинге агента
      */
     async updateLandingBlocksVideoRaw(requestParameters: UpdateLandingBlocksVideoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -3263,24 +2635,7 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{resourceId}/landing/blocks/{blockId}/video`.replace(`{${"resourceId"}}`, encodeURIComponent(String(requestParameters['resourceId']))).replace(`{${"blockId"}}`, encodeURIComponent(String(requestParameters['blockId']))),
             method: 'PUT',
@@ -3293,8 +2648,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * payload . , . expected_revision. 409 . .
-     *
+     * Заменяет весь payload блока в черновике без публикации. Сначала прочитайте блок и сохраните поля, которые хотите оставить. Передайте текущую expected_revision. При 409 перечитайте блок. Действие блока сохраняется.
+     * Изменить видео на лендинге агента
      */
     async updateLandingBlocksVideo(requestParameters: UpdateLandingBlocksVideoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto> {
         const response = await this.updateLandingBlocksVideoRaw(requestParameters, initOverrides);
@@ -3302,8 +2657,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * payload . , . expected_revision. 409 . .
-     *
+     * Заменяет весь payload блока в черновике без публикации. Сначала прочитайте блок и сохраните поля, которые хотите оставить. Передайте текущую expected_revision. При 409 перечитайте блок. Действие блока сохраняется.
+     * Изменить виджет на лендинге агента
      */
     async updateLandingBlocksWidgetRaw(requestParameters: UpdateLandingBlocksWidgetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockContentMutationResponseDto>> {
         if (requestParameters['resourceId'] == null) {
@@ -3341,24 +2696,7 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{resourceId}/landing/blocks/{blockId}/widget`.replace(`{${"resourceId"}}`, encodeURIComponent(String(requestParameters['resourceId']))).replace(`{${"blockId"}}`, encodeURIComponent(String(requestParameters['blockId']))),
             method: 'PUT',
@@ -3371,8 +2709,8 @@ export class AgentLandingBlocksApi extends runtime.BaseAPI {
     }
 
     /**
-     * payload . , . expected_revision. 409 . .
-     *
+     * Заменяет весь payload блока в черновике без публикации. Сначала прочитайте блок и сохраните поля, которые хотите оставить. Передайте текущую expected_revision. При 409 перечитайте блок. Действие блока сохраняется.
+     * Изменить виджет на лендинге агента
      */
     async updateLandingBlocksWidget(requestParameters: UpdateLandingBlocksWidgetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockContentMutationResponseDto> {
         const response = await this.updateLandingBlocksWidgetRaw(requestParameters, initOverrides);

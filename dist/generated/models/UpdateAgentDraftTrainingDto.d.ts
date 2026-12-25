@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,31 +11,31 @@
  */
 import type { TrainingMode } from './TrainingMode';
 /**
- * UpdateAgentDraftTrainingDto.
+ * Поле UpdateAgentDraftTrainingDto.
  * @export
  * @interface UpdateAgentDraftTrainingDto
  */
 export interface UpdateAgentDraftTrainingDto {
     /**
-     *
+     * Режим обучения
      * @type {TrainingMode}
      * @memberof UpdateAgentDraftTrainingDto
      */
     trainingMode?: TrainingMode;
     /**
-     *
+     * Время начала обучения
      * @type {Date}
      * @memberof UpdateAgentDraftTrainingDto
      */
     trainingStartedAt?: Date;
     /**
-     *
+     * Время завершения обучения
      * @type {Date}
      * @memberof UpdateAgentDraftTrainingDto
      */
     trainingCompletedAt?: Date;
     /**
-     * training config.
+     * Поле training config.
      * @type {{ [key: string]: any; }}
      * @memberof UpdateAgentDraftTrainingDto
      */
@@ -43,7 +43,7 @@ export interface UpdateAgentDraftTrainingDto {
         [key: string]: any;
     };
     /**
-     * training progress.
+     * Поле training progress.
      * @type {{ [key: string]: any; }}
      * @memberof UpdateAgentDraftTrainingDto
      */
@@ -51,7 +51,7 @@ export interface UpdateAgentDraftTrainingDto {
         [key: string]: any;
     };
     /**
-     * training stats.
+     * Поле training stats.
      * @type {{ [key: string]: any; }}
      * @memberof UpdateAgentDraftTrainingDto
      */

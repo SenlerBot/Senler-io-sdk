@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,25 +11,25 @@
  */
 import type { OperatorReplyDraftErrorCode } from './OperatorReplyDraftErrorCode';
 /**
- * OperatorReplyDraftErrorDataDto.
+ * Поле OperatorReplyDraftErrorDataDto.
  * @export
  * @interface OperatorReplyDraftErrorDataDto
  */
 export interface OperatorReplyDraftErrorDataDto {
     /**
-     *
+     * Стабильный код ошибки генерации черновика ответа оператора
      * @type {OperatorReplyDraftErrorCode}
      * @memberof OperatorReplyDraftErrorDataDto
      */
     code: OperatorReplyDraftErrorCode;
     /**
-     * HTTP- .
+     * Идентификатор HTTP-запроса при ошибке сервера.
      * @type {string}
      * @memberof OperatorReplyDraftErrorDataDto
      */
     requestId?: string;
     /**
-     * .
+     * Идентификатор конкретной ошибки сервера в журнале.
      * @type {string}
      * @memberof OperatorReplyDraftErrorDataDto
      */

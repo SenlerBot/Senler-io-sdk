@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,25 +14,25 @@
 
 import { mapValues } from '../runtime';
 /**
- * AppLandingActionMetadataDto.
+ * Поле AppLandingActionMetadataDto.
  * @export
  * @interface AppLandingActionMetadataDto
  */
 export interface AppLandingActionMetadataDto {
     /**
-     *
+     * Название блока или действия для редактора и посетителя
      * @type {string}
      * @memberof AppLandingActionMetadataDto
      */
     title: string;
     /**
-     * , Senler
+     * Требуется личность, проверенная Senler через платформу
      * @type {boolean}
      * @memberof AppLandingActionMetadataDto
      */
     requiresIdentity: boolean;
     /**
-     * HTTPS- iframe Senler Bridge. credentials.
+     * Публичная HTTPS-страница iframe с Senler Bridge. Без токенов и credentials.
      * @type {string}
      * @memberof AppLandingActionMetadataDto
      */

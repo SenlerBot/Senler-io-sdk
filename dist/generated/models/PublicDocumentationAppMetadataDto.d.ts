@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,55 +11,55 @@
  */
 import type { AppDescriptionDto } from './AppDescriptionDto';
 /**
- * PublicDocumentationAppMetadataDto.
+ * Поле PublicDocumentationAppMetadataDto.
  * @export
  * @interface PublicDocumentationAppMetadataDto
  */
 export interface PublicDocumentationAppMetadataDto {
     /**
-     * ID
+     * ID приложения
      * @type {string}
      * @memberof PublicDocumentationAppMetadataDto
      */
     id: string;
     /**
-     *
+     * Ключ приложения в публичном маршруте документации
      * @type {string}
      * @memberof PublicDocumentationAppMetadataDto
      */
     slug: string;
     /**
-     *
+     * Название приложения
      * @type {string}
      * @memberof PublicDocumentationAppMetadataDto
      */
     name: string;
     /**
-     * : oauth , sales_funnel , plugin
+     * Тип приложения: oauth — интеграция на сайте, sales_funnel — готовое решение, plugin — плагин
      * @type {string}
      * @memberof PublicDocumentationAppMetadataDto
      */
     type: PublicDocumentationAppMetadataDtoTypeEnum;
     /**
-     *
+     * Локализованное описание
      * @type {AppDescriptionDto}
      * @memberof PublicDocumentationAppMetadataDto
      */
     description: AppDescriptionDto;
     /**
-     * URL
+     * URL иконки
      * @type {string}
      * @memberof PublicDocumentationAppMetadataDto
      */
     iconUrl: string | null;
     /**
-     * Markdown-
+     * Доступные языки Markdown-документации
      * @type {Array<string>}
      * @memberof PublicDocumentationAppMetadataDto
      */
     locales: Array<string>;
     /**
-     * Alias , slug
+     * Alias из запроса, если использован прежний slug
      * @type {string}
      * @memberof PublicDocumentationAppMetadataDto
      */

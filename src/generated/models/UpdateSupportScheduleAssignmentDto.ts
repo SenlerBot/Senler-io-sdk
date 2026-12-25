@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,55 +14,55 @@
 
 import { mapValues } from '../runtime';
 /**
- * UpdateSupportScheduleAssignmentDto.
+ * Поле UpdateSupportScheduleAssignmentDto.
  * @export
  * @interface UpdateSupportScheduleAssignmentDto
  */
 export interface UpdateSupportScheduleAssignmentDto {
     /**
-     * . true is_day_off. false , is_day_off . , is_day_off: false.
+     * Признак отпуска. При true также устанавливается is_day_off. При false отпуск становится обычным выходным, если is_day_off не снят. Без поля существующий отпуск сохраняется, кроме явного is_day_off: false.
      * @type {boolean}
      * @memberof UpdateSupportScheduleAssignmentDto
      */
     isVacation?: boolean;
     /**
-     * ( ) . true ; false , is_vacation true.
+     * Нерабочий день (выходной или отпуск) в часовом поясе графика. При true смена и группы очищаются; false возвращает рабочий интервал и снимает отпуск, если is_vacation явно не передан как true.
      * @type {boolean}
      * @memberof UpdateSupportScheduleAssignmentDto
      */
     isDayOff?: boolean;
     /**
-     * ; null , []
+     * Группы на эту смену из состава групп оператора; null означает все его группы, [] — без групп
      * @type {Array<string>}
      * @memberof UpdateSupportScheduleAssignmentDto
      */
     groupIds?: Array<string> | null;
     /**
-     * , ISO 8601 timezone offset
+     * Начало назначения оператора, ISO 8601 с timezone offset
      * @type {Date}
      * @memberof UpdateSupportScheduleAssignmentDto
      */
     startsAt?: Date;
     /**
-     * , ISO 8601 timezone offset
+     * Конец назначения оператора, ISO 8601 с timezone offset
      * @type {Date}
      * @memberof UpdateSupportScheduleAssignmentDto
      */
     endsAt?: Date;
     /**
-     * ID ,
+     * ID участника проекта, отмеченного оператором техподдержки
      * @type {string}
      * @memberof UpdateSupportScheduleAssignmentDto
      */
     projectMemberId?: string;
     /**
-     * ID . Null .
+     * ID шаблона смены для отображения. Null снимает связь с шаблоном.
      * @type {string}
      * @memberof UpdateSupportScheduleAssignmentDto
      */
     shiftId?: string | null;
     /**
-     *
+     * Заметка для календаря
      * @type {string}
      * @memberof UpdateSupportScheduleAssignmentDto
      */

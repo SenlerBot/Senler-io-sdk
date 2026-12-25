@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,43 +10,43 @@
  * Do not edit the class manually.
  */
 /**
- * SubscriptionScheduledChangeDto.
+ * Поле SubscriptionScheduledChangeDto.
  * @export
  * @interface SubscriptionScheduledChangeDto
  */
 export interface SubscriptionScheduledChangeDto {
     /**
-     *
+     * Позиция подписки
      * @type {string}
      * @memberof SubscriptionScheduledChangeDto
      */
     itemKind: SubscriptionScheduledChangeDtoItemKindEnum;
     /**
-     *
+     * Запланированное действие
      * @type {string}
      * @memberof SubscriptionScheduledChangeDto
      */
     action: SubscriptionScheduledChangeDtoActionEnum;
     /**
-     *
+     * Целевой тариф
      * @type {string}
      * @memberof SubscriptionScheduledChangeDto
      */
     targetTariffId: string | null;
     /**
-     *
+     * Целевой уровень доппакета
      * @type {string}
      * @memberof SubscriptionScheduledChangeDto
      */
     targetAddonId: string | null;
     /**
-     *
+     * Новый период оплаты
      * @type {string}
      * @memberof SubscriptionScheduledChangeDto
      */
     targetPeriod: SubscriptionScheduledChangeDtoTargetPeriodEnum | null;
     /**
-     *
+     * Дата применения
      * @type {Date}
      * @memberof SubscriptionScheduledChangeDto
      */

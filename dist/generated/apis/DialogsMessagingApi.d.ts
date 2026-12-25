@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -36,43 +36,43 @@ export interface SendRequest {
  */
 export declare class DialogsMessagingApi extends runtime.BaseAPI {
     /**
-     * , AI-.
-     *
+     * Разрешает экземпляр кнопки на сервере, регистрирует нажатие и передаёт его AI-агенту.
+     * Обработать нажатие на кнопку в диалоге
      */
     buttonClickRaw(requestParameters: ButtonClickRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ButtonClickResponseDto>>;
     /**
-     * , AI-.
-     *
+     * Разрешает экземпляр кнопки на сервере, регистрирует нажатие и передаёт его AI-агенту.
+     * Обработать нажатие на кнопку в диалоге
      */
     buttonClick(requestParameters: ButtonClickRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ButtonClickResponseDto>;
     /**
-     * content. . user_id .
-     *
+     * Добавляет в историю диалога сообщение с текстом из content. Автор определяется по данным авторизации. Поле user_id обязательно в запросе.
+     * Вмешаться в диалог текстовым сообщением
      */
     interveneRaw(requestParameters: InterveneRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogChatEventDto>>;
     /**
-     * content. . user_id .
-     *
+     * Добавляет в историю диалога сообщение с текстом из content. Автор определяется по данным авторизации. Поле user_id обязательно в запросе.
+     * Вмешаться в диалог текстовым сообщением
      */
     intervene(requestParameters: InterveneRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogChatEventDto>;
     /**
-     * . .
-     *
+     * Возвращает текст черновика по истории диалога и текущему агенту. Сообщение не отправляется клиенту и не добавляется в историю.
+     * Подготовить черновик ответа клиенту от имени оператора без отправки
      */
     operatorReplyDraftRaw(requestParameters: OperatorReplyDraftRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OperatorReplyDraftResponseDto>>;
     /**
-     * . .
-     *
+     * Возвращает текст черновика по истории диалога и текущему агенту. Сообщение не отправляется клиенту и не добавляется в историю.
+     * Подготовить черновик ответа клиенту от имени оператора без отправки
      */
     operatorReplyDraft(requestParameters: OperatorReplyDraftRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OperatorReplyDraftResponseDto>;
     /**
-     * . .
-     *
+     * Отправляет сообщение оператора в диалог. Для обычных диалогов сообщение всегда адресовано контакту.
+     * Отправить сообщение в диалог
      */
     sendRaw(requestParameters: SendRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SendMessageResponseDto>>;
     /**
-     * . .
-     *
+     * Отправляет сообщение оператора в диалог. Для обычных диалогов сообщение всегда адресовано контакту.
+     * Отправить сообщение в диалог
      */
     send(requestParameters: SendRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SendMessageResponseDto>;
 }

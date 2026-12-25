@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,19 +14,19 @@
 
 import { mapValues } from '../runtime';
 /**
- * TestAutomationRunResponseDto.
+ * Поле TestAutomationRunResponseDto.
  * @export
  * @interface TestAutomationRunResponseDto
  */
 export interface TestAutomationRunResponseDto {
     /**
-     * Mongo ID start intent.
+     * Mongo ID созданного start intent.
      * @type {string}
      * @memberof TestAutomationRunResponseDto
      */
     startIntentId: string;
     /**
-     * ID .
+     * Идемпотентный ID тестового исходного события.
      * @type {string}
      * @memberof TestAutomationRunResponseDto
      */

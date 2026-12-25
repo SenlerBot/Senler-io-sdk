@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,25 +29,25 @@ import {
 } from './LandingGeneralLinkDto';
 
 /**
- * LandingShareLinksResponseDto.
+ * Поле LandingShareLinksResponseDto.
  * @export
  * @interface LandingShareLinksResponseDto
  */
 export interface LandingShareLinksResponseDto {
     /**
-     *
+     * Есть ли текущая опубликованная версия
      * @type {boolean}
      * @memberof LandingShareLinksResponseDto
      */
     isPublished: boolean;
     /**
-     * -. , .
+     * Основная веб-ссылка. Отсутствует, пока публикации нет.
      * @type {LandingGeneralLinkDto}
      * @memberof LandingShareLinksResponseDto
      */
     generalLink: LandingGeneralLinkDto | null;
     /**
-     * channels.
+     * Список значений поля channels.
      * @type {Array<LandingShareLinksChannelDto>}
      * @memberof LandingShareLinksResponseDto
      */

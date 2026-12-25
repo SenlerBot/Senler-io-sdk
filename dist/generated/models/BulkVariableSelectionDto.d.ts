@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,37 +10,37 @@
  * Do not edit the class manually.
  */
 /**
- * BulkVariableSelectionDto.
+ * Поле BulkVariableSelectionDto.
  * @export
  * @interface BulkVariableSelectionDto
  */
 export interface BulkVariableSelectionDto {
     /**
-     * UUID . .
+     * UUID каналов. Без значения используются все доступные каналы.
      * @type {Array<string>}
      * @memberof BulkVariableSelectionDto
      */
     channelIds?: Array<string>;
     /**
-     * ID , 24 . channel_id, .
+     * ID контакта в проекте, 24 шестнадцатеричных символа. Канал указывается отдельно в channel_id, если метод поддерживает выбор канала.
      * @type {string}
      * @memberof BulkVariableSelectionDto
      */
     contactId?: string;
     /**
-     *
+     * Имя переменной контакта
      * @type {string}
      * @memberof BulkVariableSelectionDto
      */
     variableName: string;
     /**
-     * : exists, equals, not_set, not_equals, greater, less, between, contains, not_contains, array_contains, array_contains_any, array_contains_all, array_is_empty, array_is_not_empty, array_length_equals, array_length_at_least, array_length_at_most.
+     * Допустимые значения: exists, equals, not_set, not_equals, greater, less, between, contains, not_contains, array_contains, array_contains_any, array_contains_all, array_is_empty, array_is_not_empty, array_length_equals, array_length_at_least, array_length_at_most.
      * @type {string}
      * @memberof BulkVariableSelectionDto
      */
     operator: BulkVariableSelectionDtoOperatorEnum;
     /**
-     * . (mixed type)
+     * Значение условия или элемент массива. (mixed type)
      * @type {{ [key: string]: any; }}
      * @memberof BulkVariableSelectionDto
      */
@@ -48,7 +48,7 @@ export interface BulkVariableSelectionDto {
         [key: string]: any;
     } | null;
     /**
-     * . (mixed type)
+     * Верхняя граница диапазона. (mixed type)
      * @type {{ [key: string]: any; }}
      * @memberof BulkVariableSelectionDto
      */
@@ -56,13 +56,13 @@ export interface BulkVariableSelectionDto {
         [key: string]: any;
     } | null;
     /**
-     * .
+     * Список элементов ответа.
      * @type {Array<any>}
      * @memberof BulkVariableSelectionDto
      */
     items?: Array<any>;
     /**
-     * length.
+     * Поле length.
      * @type {number}
      * @memberof BulkVariableSelectionDto
      */

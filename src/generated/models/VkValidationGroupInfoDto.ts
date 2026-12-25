@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,31 +14,31 @@
 
 import { mapValues } from '../runtime';
 /**
- * VkValidationGroupInfoDto.
+ * Поле VkValidationGroupInfoDto.
  * @export
  * @interface VkValidationGroupInfoDto
  */
 export interface VkValidationGroupInfoDto {
     /**
-     * ID
+     * ID группы ВКонтакте
      * @type {number}
      * @memberof VkValidationGroupInfoDto
      */
     id: number;
     /**
-     * VK
+     * Название VK группы
      * @type {string}
      * @memberof VkValidationGroupInfoDto
      */
     name: string;
     /**
-     * Screen name VK
+     * Screen name VK группы
      * @type {string}
      * @memberof VkValidationGroupInfoDto
      */
     screenName: string;
     /**
-     * VK
+     * Тип сообщества VK
      * @type {string}
      * @memberof VkValidationGroupInfoDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -36,37 +36,37 @@ import {
 } from './LandingPreviewRuleOutcomeDto';
 
 /**
- * PreviewAnonymousLandingDto.
+ * Поле PreviewAnonymousLandingDto.
  * @export
  * @interface PreviewAnonymousLandingDto
  */
 export interface PreviewAnonymousLandingDto {
     /**
-     * . .
+     * Ручной предпросмотр результатов правил без вычисления условий и вызова ИИ. Невыбранные результаты используют запасной показ.
      * @type {Array<LandingPreviewRuleOutcomeDto>}
      * @memberof PreviewAnonymousLandingDto
      */
     ruleOutcomes?: Array<LandingPreviewRuleOutcomeDto>;
     /**
-     * ;
+     * Эмуляция входных данных; переопределяет контекст только для этого предпросмотра
      * @type {LandingPreviewDataDto}
      * @memberof PreviewAnonymousLandingDto
      */
     inputData?: LandingPreviewDataDto;
     /**
-     * page variant id.
+     * Поле page variant id.
      * @type {string}
      * @memberof PreviewAnonymousLandingDto
      */
     pageVariantId?: string;
     /**
-     * block variant ids.
+     * Список значений поля block variant ids.
      * @type {Array<string>}
      * @memberof PreviewAnonymousLandingDto
      */
     blockVariantIds?: Array<string>;
     /**
-     *
+     * Источник посещения и метки трафика
      * @type {LandingVisitTrafficDto}
      * @memberof PreviewAnonymousLandingDto
      */

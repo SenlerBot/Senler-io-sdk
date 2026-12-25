@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * KnowledgeArchiveImportOperationErrorDto.
+ * Поле KnowledgeArchiveImportOperationErrorDto.
  * @export
  * @interface KnowledgeArchiveImportOperationErrorDto
  */
 export interface KnowledgeArchiveImportOperationErrorDto {
     /**
-     *
+     * Стабильный код ошибки
      * @type {string}
      * @memberof KnowledgeArchiveImportOperationErrorDto
      */
     name: string;
     /**
-     *
+     * Сообщение об ошибке
      * @type {string}
      * @memberof KnowledgeArchiveImportOperationErrorDto
      */
     msg: string;
     /**
-     *
+     * Структурированные сведения об ошибке
      * @type {{ [key: string]: any; }}
      * @memberof KnowledgeArchiveImportOperationErrorDto
      */

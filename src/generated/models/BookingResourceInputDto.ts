@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,43 +14,43 @@
 
 import { mapValues } from '../runtime';
 /**
- * BookingResourceInputDto.
+ * Поле BookingResourceInputDto.
  * @export
  * @interface BookingResourceInputDto
  */
 export interface BookingResourceInputDto {
     /**
-     * ID ;
+     * ID существующей сущности; отсутствует при создании
      * @type {string}
      * @memberof BookingResourceInputDto
      */
     id?: string;
     /**
-     * ;
+     * Версия прочитанной сущности; обязательна при изменении
      * @type {number}
      * @memberof BookingResourceInputDto
      */
     expectedRevision?: number;
     /**
-     *
+     * Название ресурса
      * @type {string}
      * @memberof BookingResourceInputDto
      */
     name: string;
     /**
-     * . , .
+     * Тип ресурса. При редактировании можно пропустить, чтобы сохранить текущее значение.
      * @type {string}
      * @memberof BookingResourceInputDto
      */
     type?: string;
     /**
-     *
+     * Количество одновременно доступных единиц ресурса
      * @type {number}
      * @memberof BookingResourceInputDto
      */
     capacity: number;
     /**
-     *
+     * Ресурс доступен
      * @type {boolean}
      * @memberof BookingResourceInputDto
      */

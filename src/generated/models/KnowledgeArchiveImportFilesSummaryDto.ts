@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,55 +14,55 @@
 
 import { mapValues } from '../runtime';
 /**
- * KnowledgeArchiveImportFilesSummaryDto.
+ * Поле KnowledgeArchiveImportFilesSummaryDto.
  * @export
  * @interface KnowledgeArchiveImportFilesSummaryDto
  */
 export interface KnowledgeArchiveImportFilesSummaryDto {
     /**
-     *
+     * Всего файлов в плане импорта
      * @type {number}
      * @memberof KnowledgeArchiveImportFilesSummaryDto
      */
     total: number;
     /**
-     *
+     * Создано новых файлов
      * @type {number}
      * @memberof KnowledgeArchiveImportFilesSummaryDto
      */
     created: number;
     /**
-     *
+     * Заменено существующих файлов
      * @type {number}
      * @memberof KnowledgeArchiveImportFilesSummaryDto
      */
     replaced: number;
     /**
-     * ,
+     * Оставлено без изменений, потому что содержимое совпадает
      * @type {number}
      * @memberof KnowledgeArchiveImportFilesSummaryDto
      */
     unchanged: number;
     /**
-     * duplicate_resolution=rename
+     * Переименовано файлов при duplicate_resolution=rename
      * @type {number}
      * @memberof KnowledgeArchiveImportFilesSummaryDto
      */
     renamed: number;
     /**
-     *
+     * Файлов поставлено в очередь извлечения текста
      * @type {number}
      * @memberof KnowledgeArchiveImportFilesSummaryDto
      */
     extractionQueued: number;
     /**
-     *
+     * Суммарный размер импортированных файлов в байтах
      * @type {number}
      * @memberof KnowledgeArchiveImportFilesSummaryDto
      */
     totalBytes: number;
     /**
-     *
+     * Количество файлов по типам базы данных
      * @type {{ [key: string]: number; }}
      * @memberof KnowledgeArchiveImportFilesSummaryDto
      */

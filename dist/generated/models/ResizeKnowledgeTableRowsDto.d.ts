@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,37 +10,37 @@
  * Do not edit the class manually.
  */
 /**
- * ResizeKnowledgeTableRowsDto.
+ * Поле ResizeKnowledgeTableRowsDto.
  * @export
  * @interface ResizeKnowledgeTableRowsDto
  */
 export interface ResizeKnowledgeTableRowsDto {
     /**
-     * . , .
+     * Идентификатор листа. Если не передан, используется первый лист.
      * @type {string}
      * @memberof ResizeKnowledgeTableRowsDto
      */
     sheetId?: string;
     /**
-     * .
+     * Проверить запрос и вернуть предварительный результат без изменения таблицы.
      * @type {boolean}
      * @memberof ResizeKnowledgeTableRowsDto
      */
     dryRun?: boolean;
     /**
-     * , 1.
+     * Первая строка для изменения высоты, начиная с 1.
      * @type {number}
      * @memberof ResizeKnowledgeTableRowsDto
      */
     startRow: number;
     /**
-     * .
+     * Количество строк.
      * @type {number}
      * @memberof ResizeKnowledgeTableRowsDto
      */
     count: number;
     /**
-     * .
+     * Высота строки в пикселях.
      * @type {number}
      * @memberof ResizeKnowledgeTableRowsDto
      */

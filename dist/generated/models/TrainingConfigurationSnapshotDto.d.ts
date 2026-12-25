@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,37 +11,37 @@
  */
 import type { TrainingMode } from './TrainingMode';
 /**
- * TrainingConfigurationSnapshotDto.
+ * Поле TrainingConfigurationSnapshotDto.
  * @export
  * @interface TrainingConfigurationSnapshotDto
  */
 export interface TrainingConfigurationSnapshotDto {
     /**
-     *
+     * Режим фактически запущенного обучения
      * @type {TrainingMode}
      * @memberof TrainingConfigurationSnapshotDto
      */
     mode: TrainingMode;
     /**
-     * ID
+     * ID источников сайтов запуска
      * @type {Array<string>}
      * @memberof TrainingConfigurationSnapshotDto
      */
     websiteSourceIds: Array<string>;
     /**
-     * ID
+     * ID каналов запуска
      * @type {Array<string>}
      * @memberof TrainingConfigurationSnapshotDto
      */
     channelIds: Array<string>;
     /**
-     *
+     * Глубина истории каналов запуска
      * @type {number}
      * @memberof TrainingConfigurationSnapshotDto
      */
     historyDepthDays: number;
     /**
-     *
+     * Дозагрузка истории каналов была включена
      * @type {boolean}
      * @memberof TrainingConfigurationSnapshotDto
      */

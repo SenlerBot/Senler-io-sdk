@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,97 +14,97 @@
 
 import { mapValues } from '../runtime';
 /**
- * ResourcePackageLinkAccessItemDto.
+ * Поле ResourcePackageLinkAccessItemDto.
  * @export
  * @interface ResourcePackageLinkAccessItemDto
  */
 export interface ResourcePackageLinkAccessItemDto {
     /**
-     * UUID .
+     * UUID ссылки.
      * @type {string}
      * @memberof ResourcePackageLinkAccessItemDto
      */
     id: string;
     /**
-     * UUID .
+     * UUID пакета.
      * @type {string}
      * @memberof ResourcePackageLinkAccessItemDto
      */
     packageId: string;
     /**
-     * .
+     * Название пакета.
      * @type {string}
      * @memberof ResourcePackageLinkAccessItemDto
      */
     packageName: string;
     /**
-     * UUID .
+     * UUID исходного проекта.
      * @type {string}
      * @memberof ResourcePackageLinkAccessItemDto
      */
     sourceProjectId: string;
     /**
-     * .
+     * Тип основного ресурса.
      * @type {string}
      * @memberof ResourcePackageLinkAccessItemDto
      */
     rootResourceType: ResourcePackageLinkAccessItemDtoRootResourceTypeEnum;
     /**
-     * .
+     * Идентификатор основного ресурса в источнике.
      * @type {string}
      * @memberof ResourcePackageLinkAccessItemDto
      */
     rootResourceId: string;
     /**
-     * .
+     * Количество ресурсов в пакете.
      * @type {number}
      * @memberof ResourcePackageLinkAccessItemDto
      */
     resourcesCount: number;
     /**
-     * , .
+     * Раздел кабинета, в котором создана ссылка.
      * @type {string}
      * @memberof ResourcePackageLinkAccessItemDto
      */
     sourceSection: ResourcePackageLinkAccessItemDtoSourceSectionEnum;
     /**
-     * .
+     * Ссылка для передачи пакета.
      * @type {string}
      * @memberof ResourcePackageLinkAccessItemDto
      */
     url: string;
     /**
-     * .
+     * Статус ссылки.
      * @type {string}
      * @memberof ResourcePackageLinkAccessItemDto
      */
     status: ResourcePackageLinkAccessItemDtoStatusEnum;
     /**
-     * .
+     * Состояние ссылки в списке.
      * @type {string}
      * @memberof ResourcePackageLinkAccessItemDto
      */
     state: ResourcePackageLinkAccessItemDtoStateEnum;
     /**
-     * . null.
+     * Причина попадания в архив. Для активных ссылок значение null.
      * @type {string}
      * @memberof ResourcePackageLinkAccessItemDto
      */
     archiveReason: ResourcePackageLinkAccessItemDtoArchiveReasonEnum | null;
     /**
-     * . Null , .
+     * Дата окончания действия. Null означает, что ссылка не истекает.
      * @type {Date}
      * @memberof ResourcePackageLinkAccessItemDto
      */
     expiresAt: Date | null;
     /**
-     *
+     * Дата и время отзыва
      * @type {Date}
      * @memberof ResourcePackageLinkAccessItemDto
      */
     revokedAt: Date | null;
     /**
-     *
+     * Дата и время создания
      * @type {Date}
      * @memberof ResourcePackageLinkAccessItemDto
      */

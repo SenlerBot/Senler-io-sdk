@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,31 +14,31 @@
 
 import { mapValues } from '../runtime';
 /**
- * StorageFileDeleteResponseDto.
+ * Поле StorageFileDeleteResponseDto.
  * @export
  * @interface StorageFileDeleteResponseDto
  */
 export interface StorageFileDeleteResponseDto {
     /**
-     *
+     * Файл удалён
      * @type {boolean}
      * @memberof StorageFileDeleteResponseDto
      */
     success: boolean;
     /**
-     * ID
+     * ID удалённого файла
      * @type {string}
      * @memberof StorageFileDeleteResponseDto
      */
     fileId: string;
     /**
-     *
+     * Освобождённое место в байтах
      * @type {number}
      * @memberof StorageFileDeleteResponseDto
      */
     freedSpace: number;
     /**
-     *
+     * Освобождённое место в человекочитаемом формате
      * @type {string}
      * @memberof StorageFileDeleteResponseDto
      */

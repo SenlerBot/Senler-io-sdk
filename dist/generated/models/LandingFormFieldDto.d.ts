@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,49 +10,49 @@
  * Do not edit the class manually.
  */
 /**
- * LandingFormFieldDto.
+ * Поле LandingFormFieldDto.
  * @export
  * @interface LandingFormFieldDto
  */
 export interface LandingFormFieldDto {
     /**
-     * run.form.answers
+     * Стабильный ключ ответа в run.form.answers
      * @type {string}
      * @memberof LandingFormFieldDto
      */
     key: string;
     /**
-     *
+     * Вид поля
      * @type {string}
      * @memberof LandingFormFieldDto
      */
     type: LandingFormFieldDtoTypeEnum;
     /**
-     *
+     * Подпись поля
      * @type {string}
      * @memberof LandingFormFieldDto
      */
     label: string;
     /**
-     *
+     * Обязательное поле
      * @type {boolean}
      * @memberof LandingFormFieldDto
      */
     required: boolean;
     /**
-     *
+     * Варианты для выбора
      * @type {Array<string>}
      * @memberof LandingFormFieldDto
      */
     options?: Array<string>;
     /**
-     *
+     * Имя переменной контакта для сохранения ответа
      * @type {string}
      * @memberof LandingFormFieldDto
      */
     variable?: string;
     /**
-     * . . .
+     * Сохранять телефон или почту в профиле. У нового поля выключено. При редактировании пропуск сохраняет настройку.
      * @type {boolean}
      * @memberof LandingFormFieldDto
      */

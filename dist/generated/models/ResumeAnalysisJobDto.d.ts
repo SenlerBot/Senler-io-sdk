@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * ResumeAnalysisJobDto.
+ * Поле ResumeAnalysisJobDto.
  * @export
  * @interface ResumeAnalysisJobDto
  */
 export interface ResumeAnalysisJobDto {
     /**
-     * project id.
+     * Поле project id.
      * @type {string}
      * @memberof ResumeAnalysisJobDto
      */
     projectId: string;
     /**
-     * job id.
+     * Поле job id.
      * @type {string}
      * @memberof ResumeAnalysisJobDto
      */
     jobId: string;
     /**
-     * (1 = 10000 ).
+     * Новый общий лимит расходов в минимальных единицах кредита (1 кредит = 10000 единиц).
      * @type {number}
      * @memberof ResumeAnalysisJobDto
      */

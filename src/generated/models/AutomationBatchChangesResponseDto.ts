@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,25 +29,25 @@ import {
 } from './AutomationDraftOperationResponseDto';
 
 /**
- * AutomationBatchChangesResponseDto.
+ * Поле AutomationBatchChangesResponseDto.
  * @export
  * @interface AutomationBatchChangesResponseDto
  */
 export interface AutomationBatchChangesResponseDto {
     /**
-     * .
+     * Применённая операция с порядковым номером и данными изменённых элементов.
      * @type {AutomationDraftOperationResponseDto}
      * @memberof AutomationBatchChangesResponseDto
      */
     operation: AutomationDraftOperationResponseDto;
     /**
-     * . .
+     * Состояние черновика на момент чтения. Оно может включать более поздние правки.
      * @type {AutomationDraftInfoDto}
      * @memberof AutomationBatchChangesResponseDto
      */
     draft: AutomationDraftInfoDto;
     /**
-     * operation_sequence .
+     * Отличается ли черновик с указанным operation_sequence от опубликованной схемы.
      * @type {boolean}
      * @memberof AutomationBatchChangesResponseDto
      */

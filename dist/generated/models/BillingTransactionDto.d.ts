@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,151 +14,151 @@ import type { BillingTransactionDtoDetailsByAgentValue } from './BillingTransact
 import type { BillingTransactionDtoDetailsByModelValue } from './BillingTransactionDtoDetailsByModelValue';
 import type { ReferralTransactionDetailsDto } from './ReferralTransactionDetailsDto';
 /**
- * BillingTransactionDto.
+ * Поле BillingTransactionDto.
  * @export
  * @interface BillingTransactionDto
  */
 export interface BillingTransactionDto {
     /**
-     * . .
+     * Подробности реферальной операции. Для остальных операций поле не передаётся.
      * @type {ReferralTransactionDetailsDto}
      * @memberof BillingTransactionDto
      */
     referral?: ReferralTransactionDetailsDto | null;
     /**
-     * ID
+     * ID транзакции
      * @type {string}
      * @memberof BillingTransactionDto
      */
     id: string | null;
     /**
-     * ID
+     * ID проекта
      * @type {string}
      * @memberof BillingTransactionDto
      */
     projectId: string;
     /**
-     *
+     * Тип транзакции
      * @type {string}
      * @memberof BillingTransactionDto
      */
     type: BillingTransactionDtoTypeEnum;
     /**
-     * ( ), (/); : 1.25 = 125
+     * Сумма операции (отрицательная для списаний), целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof BillingTransactionDto
      */
     amount: number;
     /**
-     *
+     * Валюта транзакции
      * @type {string}
      * @memberof BillingTransactionDto
      */
     currency: string;
     /**
-     * , (/); : 1.25 = 125
+     * Суммарный баланс до операции, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof BillingTransactionDto
      */
     balanceBefore: number;
     /**
-     * , (/); : 1.25 = 125
+     * Суммарный баланс после операции, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof BillingTransactionDto
      */
     balanceAfter: number;
     /**
-     *
+     * Валюта баланса
      * @type {string}
      * @memberof BillingTransactionDto
      */
     balanceCurrency: string;
     /**
-     * , (/); : 1.25 = 125
+     * Баланс пополнений до операции, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof BillingTransactionDto
      */
     depositBalanceBefore: number;
     /**
-     * , (/); : 1.25 = 125
+     * Баланс пополнений после операции, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof BillingTransactionDto
      */
     depositBalanceAfter: number;
     /**
-     * , (/); : 1.25 = 125
+     * Бонусный баланс до операции, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof BillingTransactionDto
      */
     bonusBalanceBefore: number;
     /**
-     * , (/); : 1.25 = 125
+     * Бонусный баланс после операции, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof BillingTransactionDto
      */
     bonusBalanceAfter: number;
     /**
-     * , (/); : 1.25 = 125
+     * Баланс прибыли до операции, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof BillingTransactionDto
      */
     profitBalanceBefore: number;
     /**
-     * , (/); : 1.25 = 125
+     * Баланс прибыли после операции, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof BillingTransactionDto
      */
     profitBalanceAfter: number;
     /**
-     *
+     * Начало периода
      * @type {Date}
      * @memberof BillingTransactionDto
      */
     periodStart?: Date | null;
     /**
-     *
+     * Конец периода
      * @type {Date}
      * @memberof BillingTransactionDto
      */
     periodEnd?: Date | null;
     /**
-     * usage-
+     * Количество usage-событий
      * @type {number}
      * @memberof BillingTransactionDto
      */
     usageEventsCount?: number | null;
     /**
-     *
+     * Общее количество токенов
      * @type {number}
      * @memberof BillingTransactionDto
      */
     totalTokens?: number | null;
     /**
-     *
+     * Описание транзакции
      * @type {string}
      * @memberof BillingTransactionDto
      */
     description?: string | null;
     /**
-     *
+     * Дата создания
      * @type {Date}
      * @memberof BillingTransactionDto
      */
     createdAt: Date;
     /**
-     * ( )
+     * Статус (для живых инвойсов)
      * @type {string}
      * @memberof BillingTransactionDto
      */
     status?: string | null;
     /**
-     * ()
+     * Флаг текущего (незакрытого) инвойса
      * @type {boolean}
      * @memberof BillingTransactionDto
      */
     isLive?: boolean | null;
     /**
-     *
+     * Детализация по агентам
      * @type {{ [key: string]: BillingTransactionDtoDetailsByAgentValue; }}
      * @memberof BillingTransactionDto
      */
@@ -166,7 +166,7 @@ export interface BillingTransactionDto {
         [key: string]: BillingTransactionDtoDetailsByAgentValue;
     } | null;
     /**
-     *
+     * Детализация по моделям
      * @type {{ [key: string]: BillingTransactionDtoDetailsByModelValue; }}
      * @memberof BillingTransactionDto
      */
@@ -174,73 +174,73 @@ export interface BillingTransactionDto {
         [key: string]: BillingTransactionDtoDetailsByModelValue;
     } | null;
     /**
-     *
+     * Исходная валюта при конвертации
      * @type {string}
      * @memberof BillingTransactionDto
      */
     conversionFromCurrency?: string | null;
     /**
-     *
+     * Целевая валюта при конвертации
      * @type {string}
      * @memberof BillingTransactionDto
      */
     conversionToCurrency?: string | null;
     /**
-     * , 1 ; : 1 USD = 95.5 RUB
+     * Курс обмена при конвертации, число в основных единицах целевой валюты за 1 основную единицу исходной валюты; пример: 1 USD = 95.5 RUB
      * @type {number}
      * @memberof BillingTransactionDto
      */
     conversionRate?: number | null;
     /**
-     * , (/); : 1.25 = 125
+     * Сумма в исходной валюте при конвертации, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof BillingTransactionDto
      */
     conversionAmountFrom?: number | null;
     /**
-     * , (/); : 1.25 = 125
+     * Сумма в целевой валюте при конвертации, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof BillingTransactionDto
      */
     conversionAmountTo?: number | null;
     /**
-     *
+     * Способ оплаты
      * @type {string}
      * @memberof BillingTransactionDto
      */
     paymentMethod?: string | null;
     /**
-     * ID
+     * ID платежа во внешней системе
      * @type {string}
      * @memberof BillingTransactionDto
      */
     paymentId?: string | null;
     /**
-     * ID
+     * ID заказа
      * @type {string}
      * @memberof BillingTransactionDto
      */
     orderId?: string | null;
     /**
-     * ID
+     * ID платёжной системы
      * @type {string}
      * @memberof BillingTransactionDto
      */
     paySystemId?: string | null;
     /**
-     * ID
+     * ID аккаунта платёжной системы
      * @type {string}
      * @memberof BillingTransactionDto
      */
     paySystemAccountId?: string | null;
     /**
-     * ( )
+     * Название тарифа (для покупки тарифа)
      * @type {LocalizedTextDto}
      * @memberof BillingTransactionDto
      */
     tariffName?: LocalizedTextDto | null;
     /**
-     *
+     * Название дополнения
      * @type {LocalizedTextDto}
      * @memberof BillingTransactionDto
      */

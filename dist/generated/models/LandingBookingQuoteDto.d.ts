@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,31 +11,31 @@
  */
 import type { BookingQuotedPriceDto } from './BookingQuotedPriceDto';
 /**
- * LandingBookingQuoteDto.
+ * Поле LandingBookingQuoteDto.
  * @export
  * @interface LandingBookingQuoteDto
  */
 export interface LandingBookingQuoteDto {
     /**
-     *
+     * Цены за место по порядку выбранных услуг
      * @type {Array<BookingQuotedPriceDto>}
      * @memberof LandingBookingQuoteDto
      */
     items: Array<BookingQuotedPriceDto>;
     /**
-     *
+     * Для этой записи можно указать промокод
      * @type {boolean}
      * @memberof LandingBookingQuoteDto
      */
     acceptsCode: boolean;
     /**
-     *
+     * Указанный промокод подходит
      * @type {boolean}
      * @memberof LandingBookingQuoteDto
      */
     codeValid: boolean;
     /**
-     *
+     * Промокод уменьшил итоговую стоимость
      * @type {boolean}
      * @memberof LandingBookingQuoteDto
      */

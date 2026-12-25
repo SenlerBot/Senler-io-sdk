@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,49 +11,49 @@
  */
 import type { LandingAppBlockPayloadDto } from './LandingAppBlockPayloadDto';
 /**
- * CreateAppLandingBlockDto.
+ * Поле CreateAppLandingBlockDto.
  * @export
  * @interface CreateAppLandingBlockDto
  */
 export interface CreateAppLandingBlockDto {
     /**
-     * ID . ID .
+     * Постоянный ID нового блока. Повтор с тем же ID возвращает существующий блок без повторного создания.
      * @type {string}
      * @memberof CreateAppLandingBlockDto
      */
     blockId?: string;
     /**
-     * ;
+     * Вариант страницы; по умолчанию запасная страница
      * @type {string}
      * @memberof CreateAppLandingBlockDto
      */
     pageVariantId?: string;
     /**
-     * order_revision . 409 .
+     * Текущая order_revision из последнего чтения или ответа записи. При конфликте 409 перечитайте порядок перед повтором.
      * @type {number}
      * @memberof CreateAppLandingBlockDto
      */
     expectedOrderRevision: number;
     /**
-     *
+     * Показывать блок на странице
      * @type {boolean}
      * @memberof CreateAppLandingBlockDto
      */
     isVisible: boolean;
     /**
-     *
+     * Поставить новый блок после указанного логического блока
      * @type {string}
      * @memberof CreateAppLandingBlockDto
      */
     afterBlockId?: string;
     /**
-     *
+     * Поставить новый блок перед указанным логическим блоком
      * @type {string}
      * @memberof CreateAppLandingBlockDto
      */
     beforeBlockId?: string;
     /**
-     * .
+     * Настройки блока подключённого плагина.
      * @type {LandingAppBlockPayloadDto}
      * @memberof CreateAppLandingBlockDto
      */

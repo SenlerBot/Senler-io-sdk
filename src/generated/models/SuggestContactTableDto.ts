@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,31 +22,31 @@ import {
 } from './ContactTableDto';
 
 /**
- * SuggestContactTableDto.
+ * Поле SuggestContactTableDto.
  * @export
  * @interface SuggestContactTableDto
  */
 export interface SuggestContactTableDto {
     /**
-     *
+     * Идентификатор канала импорта
      * @type {string}
      * @memberof SuggestContactTableDto
      */
     channelId: string;
     /**
-     *
+     * Столбцы и строки таблицы для сопоставления полей и проверки импорта
      * @type {ContactTableDto}
      * @memberof SuggestContactTableDto
      */
     table: ContactTableDto;
     /**
-     * GPT Luna .
+     * Использовать GPT Luna для неоднозначных столбцов. Ручной выбор доступен всегда
      * @type {boolean}
      * @memberof SuggestContactTableDto
      */
     useAi?: boolean;
     /**
-     * : auto , yes , no . rows
+     * Режим первой строки исходного файла: auto — определить заголовки автоматически, yes — использовать первую строку как заголовки, no — считать её данными. При передаче этого параметра rows должен включать первую строку файла
      * @type {string}
      * @memberof SuggestContactTableDto
      */

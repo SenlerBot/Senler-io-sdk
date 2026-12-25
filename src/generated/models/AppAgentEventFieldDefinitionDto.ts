@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,31 +22,31 @@ import {
 } from './AppAgentEventLocalizedDescriptionDto';
 
 /**
- * AppAgentEventFieldDefinitionDto.
+ * Поле AppAgentEventFieldDefinitionDto.
  * @export
  * @interface AppAgentEventFieldDefinitionDto
  */
 export interface AppAgentEventFieldDefinitionDto {
     /**
-     * data
+     * Имя поля в data
      * @type {string}
      * @memberof AppAgentEventFieldDefinitionDto
      */
     name: string;
     /**
-     *
+     * Тип значения
      * @type {string}
      * @memberof AppAgentEventFieldDefinitionDto
      */
     type: AppAgentEventFieldDefinitionDtoTypeEnum;
     /**
-     *
+     * Описание поля на русском и английском языках
      * @type {AppAgentEventLocalizedDescriptionDto}
      * @memberof AppAgentEventFieldDefinitionDto
      */
     description: AppAgentEventLocalizedDescriptionDto;
     /**
-     * data
+     * Обязательно ли поле в data
      * @type {boolean}
      * @memberof AppAgentEventFieldDefinitionDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,43 +14,43 @@
 
 import { mapValues } from '../runtime';
 /**
- * TrainingEstimatePhaseDto.
+ * Поле TrainingEstimatePhaseDto.
  * @export
  * @interface TrainingEstimatePhaseDto
  */
 export interface TrainingEstimatePhaseDto {
     /**
-     *
+     * Ключ этапа
      * @type {string}
      * @memberof TrainingEstimatePhaseDto
      */
     key: TrainingEstimatePhaseDtoKeyEnum;
     /**
-     *
+     * Название этапа
      * @type {string}
      * @memberof TrainingEstimatePhaseDto
      */
     title: string;
     /**
-     *
+     * Минимальная оценка времени в секундах
      * @type {number}
      * @memberof TrainingEstimatePhaseDto
      */
     minSeconds: number;
     /**
-     *
+     * Максимальная оценка времени в секундах
      * @type {number}
      * @memberof TrainingEstimatePhaseDto
      */
     maxSeconds: number;
     /**
-     * . AI , ; 1 = 10000 ; : 12.5 = 125000
+     * Минимальная оценка кредитов. Ненулевое значение только для AI этапов, целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof TrainingEstimatePhaseDto
      */
     creditsMin: number;
     /**
-     * . AI , ; 1 = 10000 ; : 12.5 = 125000
+     * Максимальная оценка кредитов. Ненулевое значение только для AI этапов, целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof TrainingEstimatePhaseDto
      */

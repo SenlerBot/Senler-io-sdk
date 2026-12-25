@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,67 +11,67 @@
  */
 import type { SubscriptionInvoiceLineDto } from './SubscriptionInvoiceLineDto';
 /**
- * SubscriptionChangePreviewResponseDto.
+ * Поле SubscriptionChangePreviewResponseDto.
  * @export
  * @interface SubscriptionChangePreviewResponseDto
  */
 export interface SubscriptionChangePreviewResponseDto {
     /**
-     * : immediate, scheduled.
+     * Допустимые значения: immediate, scheduled.
      * @type {string}
      * @memberof SubscriptionChangePreviewResponseDto
      */
     mode: SubscriptionChangePreviewResponseDtoModeEnum;
     /**
-     *
+     * Тип изменения всей конфигурации подписки
      * @type {string}
      * @memberof SubscriptionChangePreviewResponseDto
      */
     tariffChangeStatus: SubscriptionChangePreviewResponseDtoTariffChangeStatusEnum | null;
     /**
-     * : USD, RUB.
+     * Допустимые значения: USD, RUB.
      * @type {string}
      * @memberof SubscriptionChangePreviewResponseDto
      */
     currency: SubscriptionChangePreviewResponseDtoCurrencyEnum;
     /**
-     * , (/); : 1.25 = 125
+     * Полная сумма изменения подписки, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof SubscriptionChangePreviewResponseDto
      */
     totalAmount: number;
     /**
-     * , , (/); : 1.25 = 125
+     * Часть суммы, оплачиваемая с баланса проекта, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof SubscriptionChangePreviewResponseDto
      */
     balanceAmount: number;
     /**
-     * , (/); : 1.25 = 125
+     * Часть суммы для оплаты через платёжную систему, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof SubscriptionChangePreviewResponseDto
      */
     externalAmount: number;
     /**
-     * effective at.
+     * Поле effective at.
      * @type {Date}
      * @memberof SubscriptionChangePreviewResponseDto
      */
     effectiveAt: Date | null;
     /**
-     * lines.
+     * Список значений поля lines.
      * @type {Array<SubscriptionInvoiceLineDto>}
      * @memberof SubscriptionChangePreviewResponseDto
      */
     lines: Array<SubscriptionInvoiceLineDto>;
     /**
-     * . Null ., (/); : 1.25 = 125
+     * Стоимость будущего периода для отложенного изменения. Null для изменения сейчас., целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof SubscriptionChangePreviewResponseDto
      */
     futurePeriodAmount: number | null;
     /**
-     * .
+     * Состав будущего периода для отложенного изменения.
      * @type {Array<SubscriptionInvoiceLineDto>}
      * @memberof SubscriptionChangePreviewResponseDto
      */

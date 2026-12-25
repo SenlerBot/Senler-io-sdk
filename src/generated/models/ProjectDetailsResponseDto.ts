@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -36,31 +36,31 @@ import {
 } from './ProjectBalanceInfoDto';
 
 /**
- * ProjectDetailsResponseDto.
+ * Поле ProjectDetailsResponseDto.
  * @export
  * @interface ProjectDetailsResponseDto
  */
 export interface ProjectDetailsResponseDto {
     /**
-     *
+     * Информация о проекте
      * @type {ProjectCardDto}
      * @memberof ProjectDetailsResponseDto
      */
     project: ProjectCardDto;
     /**
-     * : , RU . ; .
+     * Показывать российское пояснение к платформам: русский язык проекта, страна RU или ещё не указанная страна. Не зависит от прав на биллинг; русский язык интерфейса дополнительно включает пояснение на клиенте.
      * @type {boolean}
      * @memberof ProjectDetailsResponseDto
      */
     showRussianPlatformNotice: boolean;
     /**
-     *
+     * Текущий доступ к проекту
      * @type {ProjectAccessDto}
      * @memberof ProjectDetailsResponseDto
      */
     access: ProjectAccessDto;
     /**
-     * ,
+     * Баланс, тариф и кредиты проекта
      * @type {ProjectBalanceInfoDto}
      * @memberof ProjectDetailsResponseDto
      */

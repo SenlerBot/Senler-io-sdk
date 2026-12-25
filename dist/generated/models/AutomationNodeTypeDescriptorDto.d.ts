@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,61 +11,61 @@
  */
 import type { AutomationNodeConfigDto } from './AutomationNodeConfigDto';
 /**
- * AutomationNodeTypeDescriptorDto.
+ * Поле AutomationNodeTypeDescriptorDto.
  * @export
  * @interface AutomationNodeTypeDescriptorDto
  */
 export interface AutomationNodeTypeDescriptorDto {
     /**
-     * . .
+     * Стабильный элемент каталога. Для шагов приложений отличается от типа узла.
      * @type {string}
      * @memberof AutomationNodeTypeDescriptorDto
      */
     catalogId: string;
     /**
-     * .
+     * Стабильный тип узла.
      * @type {string}
      * @memberof AutomationNodeTypeDescriptorDto
      */
     type: AutomationNodeTypeDescriptorDtoTypeEnum;
     /**
-     * .
+     * Группа в каталоге редактора.
      * @type {string}
      * @memberof AutomationNodeTypeDescriptorDto
      */
     group: AutomationNodeTypeDescriptorDtoGroupEnum;
     /**
-     * UI .
+     * Название для UI и агента.
      * @type {string}
      * @memberof AutomationNodeTypeDescriptorDto
      */
     title: string;
     /**
-     * .
+     * Назначение и обязательные настройки.
      * @type {string}
      * @memberof AutomationNodeTypeDescriptorDto
      */
     description: string;
     /**
-     * .
+     * Именованные выходы узла.
      * @type {Array<string>}
      * @memberof AutomationNodeTypeDescriptorDto
      */
     outputPorts: Array<string>;
     /**
-     * , .
+     * Типы автоматизаций, в которых доступен узел.
      * @type {Array<string>}
      * @memberof AutomationNodeTypeDescriptorDto
      */
     automationTypes: Array<AutomationNodeTypeDescriptorDtoAutomationTypesEnum>;
     /**
-     * . false .
+     * Можно ли добавить новый узел из этого элемента. false сохраняет контракт только для уже существующих узлов.
      * @type {boolean}
      * @memberof AutomationNodeTypeDescriptorDto
      */
     availableForNewNodes: boolean;
     /**
-     * JSON Schema . .
+     * JSON Schema конфигурации узла. Координаты редактора в неё не входят.
      * @type {{ [key: string]: any; }}
      * @memberof AutomationNodeTypeDescriptorDto
      */
@@ -73,31 +73,31 @@ export interface AutomationNodeTypeDescriptorDto {
         [key: string]: any;
     };
     /**
-     * .
+     * Начальная конфигурация конкретного элемента каталога.
      * @type {AutomationNodeConfigDto}
      * @memberof AutomationNodeTypeDescriptorDto
      */
     defaultConfig: AutomationNodeConfigDto;
     /**
-     * ID .
+     * ID приложения для шага приложения.
      * @type {string}
      * @memberof AutomationNodeTypeDescriptorDto
      */
     appId?: string;
     /**
-     * .
+     * Название приложения для группировки каталога.
      * @type {string}
      * @memberof AutomationNodeTypeDescriptorDto
      */
     appName?: string;
     /**
-     * URL .
+     * URL иконки приложения.
      * @type {string}
      * @memberof AutomationNodeTypeDescriptorDto
      */
     appIconUrl?: string | null;
     /**
-     * ID .
+     * ID установки приложения в текущем проекте.
      * @type {string}
      * @memberof AutomationNodeTypeDescriptorDto
      */

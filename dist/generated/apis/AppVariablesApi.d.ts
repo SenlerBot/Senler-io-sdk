@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -31,33 +31,33 @@ export interface UpdateVariablesRequest {
  */
 export declare class AppVariablesApi extends runtime.BaseAPI {
     /**
-     * .
-     *
+     * Удаляет переменную приложения.
+     * Удалить переменную приложения
      */
     deleteVariablesRaw(requestParameters: DeleteVariablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
     /**
-     * .
-     *
+     * Удаляет переменную приложения.
+     * Удалить переменную приложения
      */
     deleteVariables(requestParameters: DeleteVariablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
     /**
-     * .
-     *
+     * Возвращает переменные приложения.
+     * Получить переменные приложения
      */
     getVariablesRaw(requestParameters: GetVariablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AppVariableResponseDto>>>;
     /**
-     * .
-     *
+     * Возвращает переменные приложения.
+     * Получить переменные приложения
      */
     getVariables(requestParameters: GetVariablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AppVariableResponseDto>>;
     /**
-     * .
-     *
+     * Создаёт или обновляет переменную приложения.
+     * Создать или обновить переменную приложения
      */
     updateVariablesRaw(requestParameters: UpdateVariablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppVariableResponseDto>>;
     /**
-     * .
-     *
+     * Создаёт или обновляет переменную приложения.
+     * Создать или обновить переменную приложения
      */
     updateVariables(requestParameters: UpdateVariablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVariableResponseDto>;
 }

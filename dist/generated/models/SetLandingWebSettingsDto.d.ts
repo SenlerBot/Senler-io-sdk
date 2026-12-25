@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -9,19 +9,19 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
-import type { LandingWebSettingsResponseDtoTarget } from './LandingWebSettingsResponseDtoTarget';
+import type { SetLandingWebSettingsDtoTarget } from './SetLandingWebSettingsDtoTarget';
 /**
- * SetLandingWebSettingsDto.
+ * Поле SetLandingWebSettingsDto.
  * @export
  * @interface SetLandingWebSettingsDto
  */
 export interface SetLandingWebSettingsDto {
     /**
      *
-     * @type {LandingWebSettingsResponseDtoTarget}
+     * @type {SetLandingWebSettingsDtoTarget}
      * @memberof SetLandingWebSettingsDto
      */
-    target: LandingWebSettingsResponseDtoTarget;
+    target: SetLandingWebSettingsDtoTarget;
 }
 /**
  * Check if a given object implements the SetLandingWebSettingsDto interface.

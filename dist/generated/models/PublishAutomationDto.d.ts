@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,25 +11,25 @@
  */
 import type { AutomationMigrationMappingDto } from './AutomationMigrationMappingDto';
 /**
- * PublishAutomationDto.
+ * Поле PublishAutomationDto.
  * @export
  * @interface PublishAutomationDto
  */
 export interface PublishAutomationDto {
     /**
-     * .
+     * Ожидаемая ревизия черновика.
      * @type {number}
      * @memberof PublishAutomationDto
      */
     expectedDraftRevision: number;
     /**
-     * . end_branch_node_ids.
+     * Перенос удалённых или несовместимых шагов. Не дублируйте исходный шаг в end_branch_node_ids.
      * @type {Array<AutomationMigrationMappingDto>}
      * @memberof PublishAutomationDto
      */
     migrations?: Array<AutomationMigrationMappingDto>;
     /**
-     * UUID , . , migrations. .
+     * UUID шагов старой версии, ветки которых нужно завершить. Каждый исходный шаг можно указать один раз, здесь или в migrations. Без явного решения публикация запросит выбор.
      * @type {Set<string>}
      * @memberof PublishAutomationDto
      */

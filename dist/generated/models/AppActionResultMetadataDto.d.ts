@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * AppActionResultMetadataDto.
+ * Поле AppActionResultMetadataDto.
  * @export
  * @interface AppActionResultMetadataDto
  */
 export interface AppActionResultMetadataDto {
     /**
-     *
+     * Семантика результата действия
      * @type {string}
      * @memberof AppActionResultMetadataDto
      */
     kind: AppActionResultMetadataDtoKindEnum;
     /**
-     * JSON-
+     * Путь к нормализованной конфигурации в JSON-ответе
      * @type {string}
      * @memberof AppActionResultMetadataDto
      */
     configurationPath?: string;
     /**
-     *
+     * Путь к настроенным веткам шага автоматизации
      * @type {string}
      * @memberof AppActionResultMetadataDto
      */

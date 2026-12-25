@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -140,213 +140,213 @@ export interface UpdateEventsNoteRequest {
  */
 export declare class DialogsApi extends runtime.BaseAPI {
     /**
-     * . ; force_create=true .
-     *
+     * Создаёт новый диалог или возвращает существующий. Для виджета может вернуть список подходящих диалогов; force_create=true всегда создаёт новый.
+     * Создать или найти диалог
      */
     dialogsCreateRaw(requestParameters: DialogsCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateDialogResponseDto>>;
     /**
-     * . ; force_create=true .
-     *
+     * Создаёт новый диалог или возвращает существующий. Для виджета может вернуть список подходящих диалогов; force_create=true всегда создаёт новый.
+     * Создать или найти диалог
      */
     dialogsCreate(requestParameters: DialogsCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateDialogResponseDto>;
     /**
-     * .
-     *
+     * Возвращает диалог с учетом прав доступа пользователя.
+     * Получить диалог
      */
     dialogsGetByIdRaw(requestParameters: DialogsGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogDetailsDto>>;
     /**
-     * .
-     *
+     * Возвращает диалог с учетом прав доступа пользователя.
+     * Получить диалог
      */
     dialogsGetById(requestParameters: DialogsGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogDetailsDto>;
     /**
-     * . before limit; q.
-     *
+     * Возвращает диалоги с фильтрами и поиском. Для обычной прокрутки используйте before и limit; для текстового поиска используйте q.
+     * Список диалогов
      */
     dialogsListRaw(requestParameters: DialogsListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PaginatedDialogsDto>>;
     /**
-     * . before limit; q.
-     *
+     * Возвращает диалоги с фильтрами и поиском. Для обычной прокрутки используйте before и limit; для текстового поиска используйте q.
+     * Список диалогов
      */
     dialogsList(requestParameters: DialogsListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PaginatedDialogsDto>;
     /**
-     * : external_id, . email: SMTP (/ ). 404 ( ).
-     *
+     * Для мессенджеров: находит контакта по external_id, находит или создаёт его диалог и отправляет сообщение. Для email: отправляет письмо напрямую через SMTP канала (контакт/диалог не требуются). 404 если канал не найден или контакт не найден (для мессенджеров).
+     * Отправить личное сообщение
      */
     directMessageRaw(requestParameters: DirectMessageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SendMessageResponseDto>>;
     /**
-     * : external_id, . email: SMTP (/ ). 404 ( ).
-     *
+     * Для мессенджеров: находит контакта по external_id, находит или создаёт его диалог и отправляет сообщение. Для email: отправляет письмо напрямую через SMTP канала (контакт/диалог не требуются). 404 если канал не найден или контакт не найден (для мессенджеров).
+     * Отправить личное сообщение
      */
     directMessage(requestParameters: DirectMessageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SendMessageResponseDto>;
     /**
-     * . Telegram API .
-     * VK-
+     * Обновляет состояние опроса ВКонтакте в сообщении. Для Telegram обновление через API недоступно.
+     * Обновить состояние VK-опроса
      */
     eventsPollSnapshotRefreshRaw(requestParameters: EventsPollSnapshotRefreshRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<EventPollSnapshotRefreshResponseDto>>;
     /**
-     * . Telegram API .
-     * VK-
+     * Обновляет состояние опроса ВКонтакте в сообщении. Для Telegram обновление через API недоступно.
+     * Обновить состояние VK-опроса
      */
     eventsPollSnapshotRefresh(requestParameters: EventsPollSnapshotRefreshRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<EventPollSnapshotRefreshResponseDto>;
     /**
-     * , AI-. event-time , .
-     * AI
+     * Возвращает расходы за всё время диалога по тем же взаимоисключающим категориям, что и статистика AI-ответов. Денежная сумма — технический эквивалент по event-time курсу, а не отдельное списание денег.
+     * Получить расходы AI в диалоге
      */
     getAiCostsRaw(requestParameters: GetAiCostsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CabinetAiCostSummaryDto>>;
     /**
-     * , AI-. event-time , .
-     * AI
+     * Возвращает расходы за всё время диалога по тем же взаимоисключающим категориям, что и статистика AI-ответов. Денежная сумма — технический эквивалент по event-time курсу, а не отдельное списание денег.
+     * Получить расходы AI в диалоге
      */
     getAiCosts(requestParameters: GetAiCostsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CabinetAiCostSummaryDto>;
     /**
-     * . .
-     * AI-
+     * Читает только активные запросы указанного диалога с проверкой доступа. Завершённые запросы не возвращаются.
+     * Получить очередь AI-ответов диалога
      */
     getAiResponseQueueRaw(requestParameters: GetAiResponseQueueRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogAiResponseQueueDto>>;
     /**
-     * . .
-     * AI-
+     * Читает только активные запросы указанного диалога с проверкой доступа. Завершённые запросы не возвращаются.
+     * Получить очередь AI-ответов диалога
      */
     getAiResponseQueue(requestParameters: GetAiResponseQueueRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogAiResponseQueueDto>;
     /**
-     * , ; .
-     *
+     * Считает личные диалоги одного контакта в доступном канале, включая завершённые и архивные; сообщает о готовности общей истории.
+     * Число личных диалогов контакта и готовность общей истории
      */
     getContactConversationRaw(requestParameters: GetContactConversationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactConversationSummaryDto>>;
     /**
-     * , ; .
-     *
+     * Считает личные диалоги одного контакта в доступном канале, включая завершённые и архивные; сообщает о готовности общей истории.
+     * Число личных диалогов контакта и готовность общей истории
      */
     getContactConversation(requestParameters: GetContactConversationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactConversationSummaryDto>;
     /**
-     * before , after . , .
-     *
+     * Курсор before загружает старые события, after — новые. Проект, канал и контакт определяются сервером по открытому диалогу.
+     * Общая история личных диалогов контакта
      */
     getContactConversationEventsRaw(requestParameters: GetContactConversationEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactConversationEventsDto>>;
     /**
-     * before , after . , .
-     *
+     * Курсор before загружает старые события, after — новые. Проект, канал и контакт определяются сервером по открытому диалогу.
+     * Общая история личных диалогов контакта
      */
     getContactConversationEvents(requestParameters: GetContactConversationEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactConversationEventsDto>;
     /**
-     * . before/after limit; inclusive jump around_event_id; q.
-     *
+     * Возвращает историю событий диалога или результаты поиска. Для истории используйте before/after и limit; для inclusive jump используйте around_event_id; для поиска используйте q.
+     * Получить историю диалога и найти сообщения в переписке
      */
     getEventsRaw(requestParameters: GetEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetEvents200Response>>;
     /**
-     * . before/after limit; inclusive jump around_event_id; q.
-     *
+     * Возвращает историю событий диалога или результаты поиска. Для истории используйте before/after и limit; для inclusive jump используйте around_event_id; для поиска используйте q.
+     * Получить историю диалога и найти сообщения в переписке
      */
     getEvents(requestParameters: GetEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetEvents200Response>;
     /**
-     * ID . , text .
-     *
+     * По ID диалога и сообщения возвращает текст заметки оператора к этому сообщению. Если заметки нет, text содержит пустую строку.
+     * Прочитать внутреннюю заметку к сообщению
      */
     getEventsNoteRaw(requestParameters: GetEventsNoteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogMessageNoteDto>>;
     /**
-     * ID . , text .
-     *
+     * По ID диалога и сообщения возвращает текст заметки оператора к этому сообщению. Если заметки нет, text содержит пустую строку.
+     * Прочитать внутреннюю заметку к сообщению
      */
     getEventsNote(requestParameters: GetEventsNoteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogMessageNoteDto>;
     /**
-     * option_id , . , , total. .
-     *
+     * По option_id показывает, кто проголосовал за выбранный вариант ответа. Возвращает страницу списка проголосовавших за конкретный ответ и, если известно, их общее число в total. Для анонимных опросов список недоступен.
+     * Показать участников голосования за вариант опроса
      */
     getEventsPollOptionVotersRaw(requestParameters: GetEventsPollOptionVotersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<EventPollOptionVotersResponseDto>>;
     /**
-     * option_id , . , , total. .
-     *
+     * По option_id показывает, кто проголосовал за выбранный вариант ответа. Возвращает страницу списка проголосовавших за конкретный ответ и, если известно, их общее число в total. Для анонимных опросов список недоступен.
+     * Показать участников голосования за вариант опроса
      */
     getEventsPollOptionVoters(requestParameters: GetEventsPollOptionVotersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<EventPollOptionVotersResponseDto>;
     /**
-     * , . emoji reaction_id. .
-     * ,
+     * Показывает, кто отреагировал на сообщение. Укажите реакцию через emoji или reaction_id. Снятые реакции в список не входят.
+     * Показать, кто поставил реакцию на сообщение
      */
     getEventsReactionUsersRaw(requestParameters: GetEventsReactionUsersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<EventReactionUsersResponseDto>>;
     /**
-     * , . emoji reaction_id. .
-     * ,
+     * Показывает, кто отреагировал на сообщение. Укажите реакцию через emoji или reaction_id. Снятые реакции в список не входят.
+     * Показать, кто поставил реакцию на сообщение
      */
     getEventsReactionUsers(requestParameters: GetEventsReactionUsersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<EventReactionUsersResponseDto>;
     /**
-     * . after , 200 .
-     *
+     * Доступ соответствует правам на диалог. after включает постраничное чтение расшифровки, до 200 фрагментов за запрос.
+     * Получить запись звонка в диалоге
      */
     getLiveVoiceRaw(requestParameters: GetLiveVoiceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LiveVoiceArchiveDto>>;
     /**
-     * . after , 200 .
-     *
+     * Доступ соответствует правам на диалог. after включает постраничное чтение расшифровки, до 200 фрагментов за запрос.
+     * Получить запись звонка в диалоге
      */
     getLiveVoice(requestParameters: GetLiveVoiceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LiveVoiceArchiveDto>;
     /**
-     * . read_before POST /api/dialogs/mark-all-read, .
-     *
+     * Возвращает текущее серверное время без изменения диалогов. Сохраните read_before перед первой порцией POST /api/dialogs/mark-all-read, чтобы повтор после потери ответа не затронул новые сообщения.
+     * Получить границу массового прочтения
      */
     getMarkAllReadBoundaryRaw(requestParameters: GetMarkAllReadBoundaryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MarkAllDialogsReadBoundaryResponseDto>>;
     /**
-     * . read_before POST /api/dialogs/mark-all-read, .
-     *
+     * Возвращает текущее серверное время без изменения диалогов. Сохраните read_before перед первой порцией POST /api/dialogs/mark-all-read, чтобы повтор после потери ответа не затронул новые сообщения.
+     * Получить границу массового прочтения
      */
     getMarkAllReadBoundary(requestParameters: GetMarkAllReadBoundaryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MarkAllDialogsReadBoundaryResponseDto>;
     /**
-     * , , . event_id . event_id .
-     *
+     * Показывает оператору, у каких сообщений диалога есть внутренние заметки, включая архивную историю. Для каждого возвращает event_id и время сообщения. По event_id можно отдельно прочитать текст заметки.
+     * Найти сообщения диалога с заметками
      */
     getMessageNotesRaw(requestParameters: GetMessageNotesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogMessageNoteMarkersDto>>;
     /**
-     * , , . event_id . event_id .
-     *
+     * Показывает оператору, у каких сообщений диалога есть внутренние заметки, включая архивную историю. Для каждого возвращает event_id и время сообщения. По event_id можно отдельно прочитать текст заметки.
+     * Найти сообщения диалога с заметками
      */
     getMessageNotes(requestParameters: GetMessageNotesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogMessageNoteMarkersDto>;
     /**
-     * summary AI-.
-     *
+     * Возвращает компактные иерархические сегменты из готовых summary событий без синхронной AI-генерации.
+     * Смысловая навигация по диалогу
      */
     getNavigationRaw(requestParameters: GetNavigationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogNavigationResponseDto>>;
     /**
-     * summary AI-.
-     *
+     * Возвращает компактные иерархические сегменты из готовых summary событий без синхронной AI-генерации.
+     * Смысловая навигация по диалогу
      */
     getNavigation(requestParameters: GetNavigationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogNavigationResponseDto>;
     /**
-     * , .
-     *
+     * Возвращает последний общий тестовый диалог агента, не создавая новый.
+     * Получить текущий тестовый диалог
      */
     getTestDialogRaw(requestParameters: GetTestDialogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CurrentTestDialogDataDto>>;
     /**
-     * , .
-     *
+     * Возвращает последний общий тестовый диалог агента, не создавая новый.
+     * Получить текущий тестовый диалог
      */
     getTestDialog(requestParameters: GetTestDialogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CurrentTestDialogDataDto>;
     /**
-     * .
-     *
+     * Получить общий операторский счётчик непрочитанных сообщений в диалоге.
+     * Получить количество непрочитанных сообщений
      */
     getUnreadCountRaw(requestParameters: GetUnreadCountRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<UnreadCountResponseDto>>;
     /**
-     * .
-     *
+     * Получить общий операторский счётчик непрочитанных сообщений в диалоге.
+     * Получить количество непрочитанных сообщений
      */
     getUnreadCount(requestParameters: GetUnreadCountRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UnreadCountResponseDto>;
     /**
-     * . .
-     *
+     * Атомарно разрешает общий тестовый черновик и сохраняет первое сообщение. До этого запроса диалог на сервере не создаётся.
+     * Отправить первое сообщение общего тестового диалога
      */
     testDialogMessagesRaw(requestParameters: TestDialogMessagesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SendFirstTestMessageResponseDto>>;
     /**
-     * . .
-     *
+     * Атомарно разрешает общий тестовый черновик и сохраняет первое сообщение. До этого запроса диалог на сервере не создаётся.
+     * Отправить первое сообщение общего тестового диалога
      */
     testDialogMessages(requestParameters: TestDialogMessagesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SendFirstTestMessageResponseDto>;
     /**
-     * . . .
-     *
+     * Сохраняет внутреннюю заметку. Пустой текст удаляет заметку и её метку. Не отправляет сообщения собеседнику.
+     * Сохранить заметку сообщения
      */
     updateEventsNoteRaw(requestParameters: UpdateEventsNoteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogMessageNoteDto>>;
     /**
-     * . . .
-     *
+     * Сохраняет внутреннюю заметку. Пустой текст удаляет заметку и её метку. Не отправляет сообщения собеседнику.
+     * Сохранить заметку сообщения
      */
     updateEventsNote(requestParameters: UpdateEventsNoteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogMessageNoteDto>;
 }

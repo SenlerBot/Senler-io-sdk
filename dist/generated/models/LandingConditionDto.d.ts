@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,37 +10,37 @@
  * Do not edit the class manually.
  */
 /**
- * LandingConditionDto.
+ * Поле LandingConditionDto.
  * @export
  * @interface LandingConditionDto
  */
 export interface LandingConditionDto {
     /**
-     * : contact, project, dialog, traffic, segment, funnel.
+     * Допустимые значения: contact, project, dialog, traffic, segment, funnel.
      * @type {string}
      * @memberof LandingConditionDto
      */
     source: LandingConditionDtoSourceEnum;
     /**
-     * , ID /
+     * Имя переменной, поле источника или ID сегмента/этапа
      * @type {string}
      * @memberof LandingConditionDto
      */
     name: string;
     /**
-     * : string, number, boolean, json, date, array, object, reaction.
+     * Допустимые значения: string, number, boolean, json, date, array, object, reaction.
      * @type {string}
      * @memberof LandingConditionDto
      */
     variableType: LandingConditionDtoVariableTypeEnum;
     /**
-     * : exists, not_exists, equals, not_equals, greater_than, greater_than_or_equal, less_than, less_than_or_equal, before, after, contains.
+     * Допустимые значения: exists, not_exists, equals, not_equals, greater_than, greater_than_or_equal, less_than, less_than_or_equal, before, after, contains.
      * @type {string}
      * @memberof LandingConditionDto
      */
     operator: LandingConditionDtoOperatorEnum;
     /**
-     * ; null (mixed type)
+     * Значение сравнения; null для проверки наличия (mixed type)
      * @type {{ [key: string]: any; }}
      * @memberof LandingConditionDto
      */

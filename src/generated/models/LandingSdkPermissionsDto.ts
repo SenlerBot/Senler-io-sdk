@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,31 +14,31 @@
 
 import { mapValues } from '../runtime';
 /**
- * LandingSdkPermissionsDto.
+ * Поле LandingSdkPermissionsDto.
  * @export
  * @interface LandingSdkPermissionsDto
  */
 export interface LandingSdkPermissionsDto {
     /**
-     * , HTML-
+     * Сегменты этого проекта, на которые разрешена подписка из HTML-блоков
      * @type {Array<string>}
      * @memberof LandingSdkPermissionsDto
      */
     segmentIds: Array<string>;
     /**
-     *
+     * Разрешить посетителю передавать свой телефон
      * @type {boolean}
      * @memberof LandingSdkPermissionsDto
      */
     phoneEnabled: boolean;
     /**
-     * email
+     * Разрешить посетителю передавать свой email
      * @type {boolean}
      * @memberof LandingSdkPermissionsDto
      */
     emailEnabled: boolean;
     /**
-     * , . .
+     * Имена существующих переменных контакта, доступных для заполнения посетителем. Значения не подтверждают оплату или права доступа.
      * @type {Array<string>}
      * @memberof LandingSdkPermissionsDto
      */

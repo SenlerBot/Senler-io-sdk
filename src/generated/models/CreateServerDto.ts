@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,91 +29,91 @@ import {
 } from './CustomMcpServerAuthHeaderDto';
 
 /**
- * CreateServerDto.
+ * Поле CreateServerDto.
  * @export
  * @interface CreateServerDto
  */
 export interface CreateServerDto {
     /**
-     *
+     * Заголовок подписанной авторизации контакта
      * @type {string}
      * @memberof CreateServerDto
      */
     contactAuthHeaderName?: string;
     /**
-     * JWT, Bearer;
+     * Префикс JWT, например Bearer; пустая строка означает отсутствие префикса
      * @type {string}
      * @memberof CreateServerDto
      */
     contactAuthHeaderPrefix?: string;
     /**
-     *
+     * Требовать подтверждённую внешнюю идентичность контакта
      * @type {boolean}
      * @memberof CreateServerDto
      */
     contactAuthRequireVerified?: boolean;
     /**
-     * MCP
+     * Способ авторизации пользовательского MCP сервера
      * @type {string}
      * @memberof CreateServerDto
      */
     customAuthMode?: CreateServerDtoCustomAuthModeEnum;
     /**
-     * MCP . API Authorization: Bearer <token>.
+     * Токен доступа для пользовательского MCP сервера. API передаёт его как Authorization: Bearer <token>.
      * @type {string}
      * @memberof CreateServerDto
      */
     authToken?: string;
     /**
-     * HTTP- MCP
+     * HTTP-заголовки для пользовательского MCP сервера
      * @type {Array<CustomMcpServerAuthHeaderDto>}
      * @memberof CreateServerDto
      */
     authHeaders?: Array<CustomMcpServerAuthHeaderDto>;
     /**
-     * MCP
+     * Отображаемое название подключения к MCP серверу
      * @type {string}
      * @memberof CreateServerDto
      */
     name?: string;
     /**
-     * HTTPS- MCP-
+     * Публичный HTTPS-адрес MCP-сервера
      * @type {string}
      * @memberof CreateServerDto
      */
     url?: string;
     /**
-     * MCP
+     * Описание MCP сервера
      * @type {string}
      * @memberof CreateServerDto
      */
     description?: string;
     /**
-     * MCP
+     * Активен ли MCP сервер
      * @type {boolean}
      * @memberof CreateServerDto
      */
     isActive?: boolean;
     /**
-     * ID MCP
+     * ID шаблона готового MCP сервера
      * @type {string}
      * @memberof CreateServerDto
      */
     mcpServerTemplateId?: string;
     /**
-     * MCP
+     * Параметры запроса для установленного MCP сервера
      * @type {{ [key: string]: any; }}
      * @memberof CreateServerDto
      */
     customQueryParams?: { [key: string]: any; };
     /**
-     * MCP
+     * Режим авторизации установленного MCP сервера
      * @type {string}
      * @memberof CreateServerDto
      */
     authMode?: CreateServerDtoAuthModeEnum;
     /**
-     * UUID . .
+     * UUID проекта. Обязателен для админского метода.
      * @type {string}
      * @memberof CreateServerDto
      */

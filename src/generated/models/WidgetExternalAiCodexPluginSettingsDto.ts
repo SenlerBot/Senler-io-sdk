@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,25 +14,25 @@
 
 import { mapValues } from '../runtime';
 /**
- * WidgetExternalAiCodexPluginSettingsDto.
+ * Поле WidgetExternalAiCodexPluginSettingsDto.
  * @export
  * @interface WidgetExternalAiCodexPluginSettingsDto
  */
 export interface WidgetExternalAiCodexPluginSettingsDto {
     /**
-     * Codex
+     * Показывать ли в виджете инструкцию установки плагина для Codex
      * @type {boolean}
      * @memberof WidgetExternalAiCodexPluginSettingsDto
      */
     enabled: boolean;
     /**
-     * HTTPS URL Git- Codex-
+     * HTTPS URL Git-маркетплейса Codex-плагина
      * @type {string}
      * @memberof WidgetExternalAiCodexPluginSettingsDto
      */
     marketplaceUrl?: string;
     /**
-     * ID Codex plugin@marketplace
+     * ID плагина Codex в формате plugin@marketplace
      * @type {string}
      * @memberof WidgetExternalAiCodexPluginSettingsDto
      */

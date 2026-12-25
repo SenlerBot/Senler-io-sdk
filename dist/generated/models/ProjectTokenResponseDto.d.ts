@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,49 +10,49 @@
  * Do not edit the class manually.
  */
 /**
- * ProjectTokenResponseDto.
+ * Поле ProjectTokenResponseDto.
  * @export
  * @interface ProjectTokenResponseDto
  */
 export interface ProjectTokenResponseDto {
     /**
-     * JWT- OAuth
+     * JWT-токен доступа OAuth
      * @type {string}
      * @memberof ProjectTokenResponseDto
      */
     accessToken: string;
     /**
-     * . Bearer.
+     * Тип токена. Всегда Bearer.
      * @type {string}
      * @memberof ProjectTokenResponseDto
      */
     tokenType: string;
     /**
-     * . .
+     * Срок действия токена доступа в секундах. Пользовательский токен короткоживущий.
      * @type {number}
      * @memberof ProjectTokenResponseDto
      */
     expiresIn: number;
     /**
-     * OAuth
+     * Токен обновления OAuth
      * @type {string}
      * @memberof ProjectTokenResponseDto
      */
     refreshToken: string;
     /**
-     *
+     * Выданные права доступа через пробел
      * @type {string}
      * @memberof ProjectTokenResponseDto
      */
     scope: string;
     /**
-     * OAuth-
+     * Проектный OAuth-доступ
      * @type {string}
      * @memberof ProjectTokenResponseDto
      */
     subject: ProjectTokenResponseDtoSubjectEnum;
     /**
-     * ID OAuth-
+     * ID проекта проектного OAuth-доступа
      * @type {string}
      * @memberof ProjectTokenResponseDto
      */

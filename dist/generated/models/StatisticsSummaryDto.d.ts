@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -13,73 +13,73 @@ import type { StatisticsAiResponseCostsDto } from './StatisticsAiResponseCostsDt
 import type { StatisticsCreditsMetricDeltaDto } from './StatisticsCreditsMetricDeltaDto';
 import type { StatisticsMetricDeltaDto } from './StatisticsMetricDeltaDto';
 /**
- * StatisticsSummaryDto.
+ * Поле StatisticsSummaryDto.
  * @export
  * @interface StatisticsSummaryDto
  */
 export interface StatisticsSummaryDto {
     /**
-     * timestamp . , AI-
+     * Сумма кредитов всех логических событий с timestamp внутри выбранного периода и с учётом фильтров. Это метрика уровня событий всего проекта, а не только завершённых AI-ответов
      * @type {StatisticsCreditsMetricDeltaDto}
      * @memberof StatisticsSummaryDto
      */
     creditsUsed: StatisticsCreditsMetricDeltaDto;
     /**
-     * AI-. 1200000 / 12 = 100000
+     * Экономика полных циклов AI-ответов. В примере 1200000 / 12 = 100000 единиц кредита на один завершённый ответ
      * @type {StatisticsAiResponseCostsDto}
      * @memberof StatisticsSummaryDto
      */
     aiResponseCosts: StatisticsAiResponseCostsDto;
     /**
-     *
+     * Всего сообщений
      * @type {StatisticsMetricDeltaDto}
      * @memberof StatisticsSummaryDto
      */
     messagesTotal: StatisticsMetricDeltaDto;
     /**
-     * , AI-; AI-
+     * Сообщения, созданные AI-ассистентом; это не количество полных циклов AI-ответа
      * @type {StatisticsMetricDeltaDto}
      * @memberof StatisticsSummaryDto
      */
     aiMessages: StatisticsMetricDeltaDto;
     /**
-     *
+     * Сообщения операторов
      * @type {StatisticsMetricDeltaDto}
      * @memberof StatisticsSummaryDto
      */
     operatorMessages: StatisticsMetricDeltaDto;
     /**
-     *
+     * Новые диалоги
      * @type {StatisticsMetricDeltaDto}
      * @memberof StatisticsSummaryDto
      */
     newDialogs: StatisticsMetricDeltaDto;
     /**
-     *
+     * Новые контакты
      * @type {StatisticsMetricDeltaDto}
      * @memberof StatisticsSummaryDto
      */
     newContacts: StatisticsMetricDeltaDto;
     /**
-     * ,
+     * Контакты, подписавшиеся за период
      * @type {StatisticsMetricDeltaDto}
      * @memberof StatisticsSummaryDto
      */
     contactSubscriptions: StatisticsMetricDeltaDto;
     /**
-     * ,
+     * Контакты, отписавшиеся за период
      * @type {StatisticsMetricDeltaDto}
      * @memberof StatisticsSummaryDto
      */
     contactUnsubscriptions: StatisticsMetricDeltaDto;
     /**
-     * :
+     * Чистый прирост контактов: новые контакты минус отписки
      * @type {StatisticsMetricDeltaDto}
      * @memberof StatisticsSummaryDto
      */
     contactNetGrowth: StatisticsMetricDeltaDto;
     /**
-     * ,
+     * Диалоги, где операторская сторона сейчас не ответила
      * @type {StatisticsMetricDeltaDto}
      * @memberof StatisticsSummaryDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,25 +12,25 @@
 import type { LandingVideoBlockPayloadDto } from './LandingVideoBlockPayloadDto';
 import type { LandingCoverBlockResponseDtoAction } from './LandingCoverBlockResponseDtoAction';
 /**
- * LandingVideoBlockResponseDto.
+ * Поле LandingVideoBlockResponseDto.
  * @export
  * @interface LandingVideoBlockResponseDto
  */
 export interface LandingVideoBlockResponseDto {
     /**
-     * ID
+     * Стабильный логический ID блока
      * @type {string}
      * @memberof LandingVideoBlockResponseDto
      */
     id: string;
     /**
-     * ID
+     * ID физического документа текущей версии блока
      * @type {string}
      * @memberof LandingVideoBlockResponseDto
      */
     documentId: string;
     /**
-     *
+     * Ключ позиции для сортировки
      * @type {string}
      * @memberof LandingVideoBlockResponseDto
      */
@@ -42,25 +42,25 @@ export interface LandingVideoBlockResponseDto {
      */
     action: LandingCoverBlockResponseDtoAction | null;
     /**
-     *
+     * Показывать блок на странице
      * @type {boolean}
      * @memberof LandingVideoBlockResponseDto
      */
     isVisible: boolean;
     /**
-     * optimistic locking
+     * Ревизия блока для optimistic locking
      * @type {number}
      * @memberof LandingVideoBlockResponseDto
      */
     revision: number;
     /**
-     *
+     * Тип блока
      * @type {string}
      * @memberof LandingVideoBlockResponseDto
      */
     type: LandingVideoBlockResponseDtoTypeEnum;
     /**
-     *
+     * Содержимое видео
      * @type {LandingVideoBlockPayloadDto}
      * @memberof LandingVideoBlockResponseDto
      */

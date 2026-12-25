@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,25 +22,25 @@ import {
 } from './LandingVkAppResponseDtoTarget';
 
 /**
- * LandingVkAppResponseDto.
+ * Поле LandingVkAppResponseDto.
  * @export
  * @interface LandingVkAppResponseDto
  */
 export interface LandingVkAppResponseDto {
     /**
-     * UUID VK-
+     * UUID VK-канала
      * @type {string}
      * @memberof LandingVkAppResponseDto
      */
     channelId: string;
     /**
-     * VK App .
+     * Статус подтверждения установки текущего VK App в сообщество.
      * @type {string}
      * @memberof LandingVkAppResponseDto
      */
     status: LandingVkAppResponseDtoStatusEnum;
     /**
-     * VK App.
+     * Дата подтверждения установки текущего VK App.
      * @type {Date}
      * @memberof LandingVkAppResponseDto
      */
@@ -52,19 +52,19 @@ export interface LandingVkAppResponseDto {
      */
     target: LandingVkAppResponseDtoTarget;
     /**
-     * list.
+     * Открывать единственный опубликованный лендинг сразу в режиме list.
      * @type {boolean}
      * @memberof LandingVkAppResponseDto
      */
     openSingleLanding?: boolean;
     /**
-     * VK App .
+     * Ссылка для установки VK App в подключенное сообщество.
      * @type {string}
      * @memberof LandingVkAppResponseDto
      */
     setupUrl: string | null;
     /**
-     * VK App .
+     * Штатная ссылка страницы установленного VK App в сообществе.
      * @type {string}
      * @memberof LandingVkAppResponseDto
      */

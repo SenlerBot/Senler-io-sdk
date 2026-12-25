@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -105,193 +105,193 @@ export interface VkAppTargetRequest {
  */
 export declare class LandingPlatformSettingsApi extends runtime.BaseAPI {
     /**
-     * Telegram .
-     * Telegram
+     * Возвращает боту стандартную кнопку меню Telegram и сбрасывает привязку к лендингам.
+     * Отключить кнопку меню Telegram
      */
     deleteTelegramMenuButtonRaw(requestParameters: DeleteTelegramMenuButtonRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingTelegramMenuButtonResponseDto>>;
     /**
-     * Telegram .
-     * Telegram
+     * Возвращает боту стандартную кнопку меню Telegram и сбрасывает привязку к лендингам.
+     * Отключить кнопку меню Telegram
      */
     deleteTelegramMenuButton(requestParameters: DeleteTelegramMenuButtonRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingTelegramMenuButtonResponseDto>;
     /**
-     * MAX Mini App .
-     * MAX Mini App
+     * Возвращает настройки и состояние подтверждения MAX Mini App для каналов проекта.
+     * Состояние MAX Mini App для лендингов
      */
     getMaxMiniAppsRaw(requestParameters: GetMaxMiniAppsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingMaxMiniAppListResponseDto>>;
     /**
-     * MAX Mini App .
-     * MAX Mini App
+     * Возвращает настройки и состояние подтверждения MAX Mini App для каналов проекта.
+     * Состояние MAX Mini App для лендингов
      */
     getMaxMiniApps(requestParameters: GetMaxMiniAppsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingMaxMiniAppListResponseDto>;
     /**
-     * , .
-     * Telegram-
+     * Возвращает для каналов проекта текущую конфигурацию кнопки меню, которая открывает лендинги.
+     * Состояние Telegram-кнопок лендингов
      */
     getTelegramMenuButtonsRaw(requestParameters: GetTelegramMenuButtonsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingTelegramMenuButtonListResponseDto>>;
     /**
-     * , .
-     * Telegram-
+     * Возвращает для каналов проекта текущую конфигурацию кнопки меню, которая открывает лендинги.
+     * Состояние Telegram-кнопок лендингов
      */
     getTelegramMenuButtons(requestParameters: GetTelegramMenuButtonsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingTelegramMenuButtonListResponseDto>;
     /**
-     * Telegram Mini App .
-     * Telegram Mini App
+     * Возвращает настройки и состояние подтверждения Telegram Mini App для каналов проекта.
+     * Состояние Telegram Mini App для лендингов
      */
     getTelegramMiniAppsRaw(requestParameters: GetTelegramMiniAppsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingTelegramMiniAppListResponseDto>>;
     /**
-     * Telegram Mini App .
-     * Telegram Mini App
+     * Возвращает настройки и состояние подтверждения Telegram Mini App для каналов проекта.
+     * Состояние Telegram Mini App для лендингов
      */
     getTelegramMiniApps(requestParameters: GetTelegramMiniAppsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingTelegramMiniAppListResponseDto>;
     /**
-     * VK- .
-     * VK App
+     * Возвращает для VK-каналов проекта текущую цель запуска лендингов и состояние установки приложения.
+     * Настройки лендингов в VK App
      */
     getVkAppsRaw(requestParameters: GetVkAppsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingVkAppListResponseDto>>;
     /**
-     * VK- .
-     * VK App
+     * Возвращает для VK-каналов проекта текущую цель запуска лендингов и состояние установки приложения.
+     * Настройки лендингов в VK App
      */
     getVkApps(requestParameters: GetVkAppsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingVkAppListResponseDto>;
     /**
-     * - .
-     * -
+     * Возвращает содержимое и публичный адрес главной веб-страницы проекта.
+     * Настройки главной веб-страницы лендингов
      */
     getWebRaw(requestParameters: GetWebRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingWebSettingsResponseDto>>;
     /**
-     * - .
-     * -
+     * Возвращает содержимое и публичный адрес главной веб-страницы проекта.
+     * Настройки главной веб-страницы лендингов
      */
     getWeb(requestParameters: GetWebRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingWebSettingsResponseDto>;
     /**
-     * .
-     *
+     * Возвращает идентификаторы и состояние интеграций внешней аналитики проекта.
+     * Счётчики и пиксели лендингов проекта
      */
     landingPlatformSettingsGetAnalyticsRaw(requestParameters: LandingPlatformSettingsGetAnalyticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingAnalyticsSettingsDto>>;
     /**
-     * .
-     *
+     * Возвращает идентификаторы и состояние интеграций внешней аналитики проекта.
+     * Счётчики и пиксели лендингов проекта
      */
     landingPlatformSettingsGetAnalytics(requestParameters: LandingPlatformSettingsGetAnalyticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingAnalyticsSettingsDto>;
     /**
-     * MAX- Mini App : .
-     * MAX Mini App
+     * Сохраняет для MAX-канала Mini App и цель запуска: публичный каталог или один выбранный лендинг.
+     * Настроить лендинг кнопки MAX Mini App
      */
     maxMiniAppTargetRaw(requestParameters: MaxMiniAppTargetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingMaxMiniAppResponseDto>>;
     /**
-     * MAX- Mini App : .
-     * MAX Mini App
+     * Сохраняет для MAX-канала Mini App и цель запуска: публичный каталог или один выбранный лендинг.
+     * Настроить лендинг кнопки MAX Mini App
      */
     maxMiniAppTarget(requestParameters: MaxMiniAppTargetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingMaxMiniAppResponseDto>;
     /**
-     * MAX Mini App .
-     * MAX Mini App
+     * Создает одноразовую проверку владения MAX Mini App и возвращает данные для ее прохождения.
+     * Запустить проверку MAX Mini App лендингов
      */
     maxMiniAppVerificationRaw(requestParameters: MaxMiniAppVerificationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingMaxMiniAppVerificationResponseDto>>;
     /**
-     * MAX Mini App .
-     * MAX Mini App
+     * Создает одноразовую проверку владения MAX Mini App и возвращает данные для ее прохождения.
+     * Запустить проверку MAX Mini App лендингов
      */
     maxMiniAppVerification(requestParameters: MaxMiniAppVerificationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingMaxMiniAppVerificationResponseDto>;
     /**
-     * Telegram , .
-     * Telegram-
+     * Запрашивает у Telegram текущую кнопку меню выбранного бота, сверяет её с настройкой канала и возвращает результат проверки.
+     * Проверить настройку кнопки меню Telegram-бота
      */
     telegramMenuButtonCheckRaw(requestParameters: TelegramMenuButtonCheckRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingTelegramMenuButtonResponseDto>>;
     /**
-     * Telegram , .
-     * Telegram-
+     * Запрашивает у Telegram текущую кнопку меню выбранного бота, сверяет её с настройкой канала и возвращает результат проверки.
+     * Проверить настройку кнопки меню Telegram-бота
      */
     telegramMenuButtonCheck(requestParameters: TelegramMenuButtonCheckRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingTelegramMenuButtonResponseDto>;
     /**
-     * Telegram Mini App .
-     * Telegram Mini App
+     * Создает одноразовую проверку владения Telegram Mini App и возвращает данные для ее прохождения.
+     * Запустить проверку Telegram Mini App лендингов
      */
     telegramMiniAppVerificationRaw(requestParameters: TelegramMiniAppVerificationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingTelegramMiniAppVerificationResponseDto>>;
     /**
-     * Telegram Mini App .
-     * Telegram Mini App
+     * Создает одноразовую проверку владения Telegram Mini App и возвращает данные для ее прохождения.
+     * Запустить проверку Telegram Mini App лендингов
      */
     telegramMiniAppVerification(requestParameters: TelegramMiniAppVerificationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingTelegramMiniAppVerificationResponseDto>;
     /**
-     * . - .
-     *
+     * Заменяет настройки аналитики проекта. Применяется ко всем публичным веб-лендингам и каталогу без повторной публикации.
+     * Сохранить счётчики и пиксели лендингов
      */
     updateAnalyticsRaw(requestParameters: UpdateAnalyticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingAnalyticsSettingsDto>>;
     /**
-     * . - .
-     *
+     * Заменяет настройки аналитики проекта. Применяется ко всем публичным веб-лендингам и каталогу без повторной публикации.
+     * Сохранить счётчики и пиксели лендингов
      */
     updateAnalytics(requestParameters: UpdateAnalyticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingAnalyticsSettingsDto>;
     /**
-     * .
-     * Telegram-
+     * Сохраняет для кнопки меню канала режим плитки баннеров лендингов проекта.
+     * Настроить плитку баннеров лендингов для меню Telegram-бота
      */
     updateTelegramMenuButtonBannerGridRaw(requestParameters: UpdateTelegramMenuButtonBannerGridRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingTelegramMenuButtonResponseDto>>;
     /**
-     * .
-     * Telegram-
+     * Сохраняет для кнопки меню канала режим плитки баннеров лендингов проекта.
+     * Настроить плитку баннеров лендингов для меню Telegram-бота
      */
     updateTelegramMenuButtonBannerGrid(requestParameters: UpdateTelegramMenuButtonBannerGridRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingTelegramMenuButtonResponseDto>;
     /**
-     * .
-     * Telegram-
+     * Сохраняет для кнопки меню канала режим списка лендингов проекта с иконками.
+     * Настроить список лендингов с иконками для меню Telegram-бота
      */
     updateTelegramMenuButtonIconListRaw(requestParameters: UpdateTelegramMenuButtonIconListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingTelegramMenuButtonResponseDto>>;
     /**
-     * .
-     * Telegram-
+     * Сохраняет для кнопки меню канала режим списка лендингов проекта с иконками.
+     * Настроить список лендингов с иконками для меню Telegram-бота
      */
     updateTelegramMenuButtonIconList(requestParameters: UpdateTelegramMenuButtonIconListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingTelegramMenuButtonResponseDto>;
     /**
-     * Telegram-. .
-     * Telegram-
+     * Привязывает выбранный лендинг к кнопке меню бота в указанном Telegram-канале. Посетитель откроет эту страницу нажатием кнопки.
+     * Привязать лендинг проекта к кнопке меню Telegram-бота
      */
     updateTelegramMenuButtonLandingRaw(requestParameters: UpdateTelegramMenuButtonLandingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingTelegramMenuButtonResponseDto>>;
     /**
-     * Telegram-. .
-     * Telegram-
+     * Привязывает выбранный лендинг к кнопке меню бота в указанном Telegram-канале. Посетитель откроет эту страницу нажатием кнопки.
+     * Привязать лендинг проекта к кнопке меню Telegram-бота
      */
     updateTelegramMenuButtonLanding(requestParameters: UpdateTelegramMenuButtonLandingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingTelegramMenuButtonResponseDto>;
     /**
-     * .
-     * Telegram-
+     * Сохраняет для кнопки меню канала режим списка лендингов проекта без изображений.
+     * Настроить список лендингов без изображений для меню Telegram-бота
      */
     updateTelegramMenuButtonListRaw(requestParameters: UpdateTelegramMenuButtonListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingTelegramMenuButtonResponseDto>>;
     /**
-     * .
-     * Telegram-
+     * Сохраняет для кнопки меню канала режим списка лендингов проекта без изображений.
+     * Настроить список лендингов без изображений для меню Telegram-бота
      */
     updateTelegramMenuButtonList(requestParameters: UpdateTelegramMenuButtonListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingTelegramMenuButtonResponseDto>;
     /**
-     * Telegram Mini App .
-     * Telegram Mini App
+     * Сохраняет идентификатор Telegram Mini App и целевой режим открытия лендингов для канала.
+     * Сохранить настройку Telegram Mini App лендингов
      */
     updateTelegramMiniAppRaw(requestParameters: UpdateTelegramMiniAppRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingTelegramMiniAppResponseDto>>;
     /**
-     * Telegram Mini App .
-     * Telegram Mini App
+     * Сохраняет идентификатор Telegram Mini App и целевой режим открытия лендингов для канала.
+     * Сохранить настройку Telegram Mini App лендингов
      */
     updateTelegramMiniApp(requestParameters: UpdateTelegramMiniAppRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingTelegramMiniAppResponseDto>;
     /**
-     * .
-     * -
+     * Сохраняет режим каталога или выбранный лендинг для главной страницы проекта.
+     * Настроить главную веб-страницу лендингов
      */
     updateWebRaw(requestParameters: UpdateWebRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingWebSettingsResponseDto>>;
     /**
-     * .
-     * -
+     * Сохраняет режим каталога или выбранный лендинг для главной страницы проекта.
+     * Настроить главную веб-страницу лендингов
      */
     updateWeb(requestParameters: UpdateWebRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingWebSettingsResponseDto>;
     /**
-     * VK- .
-     * VK App
+     * Сохраняет для VK-канала цель запуска и автоматическое открытие единственного лендинга в обычном списке.
+     * Настроить лендинг страницы сообщества в VK App
      */
     vkAppTargetRaw(requestParameters: VkAppTargetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingVkAppResponseDto>>;
     /**
-     * VK- .
-     * VK App
+     * Сохраняет для VK-канала цель запуска и автоматическое открытие единственного лендинга в обычном списке.
+     * Настроить лендинг страницы сообщества в VK App
      */
     vkAppTarget(requestParameters: VkAppTargetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingVkAppResponseDto>;
 }

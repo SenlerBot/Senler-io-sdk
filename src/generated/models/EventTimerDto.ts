@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,31 +14,31 @@
 
 import { mapValues } from '../runtime';
 /**
- * EventTimerDto.
+ * Поле EventTimerDto.
  * @export
  * @interface EventTimerDto
  */
 export interface EventTimerDto {
     /**
-     *
+     * Когда должен сработать таймер
      * @type {Date}
      * @memberof EventTimerDto
      */
     scheduledAt?: Date;
     /**
-     * ,
+     * Планировщик, который хранит и исполняет таймер
      * @type {string}
      * @memberof EventTimerDto
      */
     scheduler?: EventTimerDtoSchedulerEnum;
     /**
-     *
+     * Нужно ли заглушить диалог до срабатывания таймера
      * @type {boolean}
      * @memberof EventTimerDto
      */
     muteDialog?: boolean;
     /**
-     * AI
+     * Служебная инструкция для AI после срабатывания таймера
      * @type {string}
      * @memberof EventTimerDto
      */

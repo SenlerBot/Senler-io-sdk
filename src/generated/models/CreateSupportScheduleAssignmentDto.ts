@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,55 +14,55 @@
 
 import { mapValues } from '../runtime';
 /**
- * CreateSupportScheduleAssignmentDto.
+ * Поле CreateSupportScheduleAssignmentDto.
  * @export
  * @interface CreateSupportScheduleAssignmentDto
  */
 export interface CreateSupportScheduleAssignmentDto {
     /**
-     * . true is_day_off; . .
+     * Отпуск на полный календарный день. При true также устанавливается is_day_off; смена и группы очищаются. Не учитывается как рабочее время.
      * @type {boolean}
      * @memberof CreateSupportScheduleAssignmentDto
      */
     isVacation?: boolean;
     /**
-     * ( ) . ; .
+     * Нерабочий день (выходной или отпуск) в часовом поясе графика. Не участвует в рабочих часах и автоназначении; смена и группы очищаются.
      * @type {boolean}
      * @memberof CreateSupportScheduleAssignmentDto
      */
     isDayOff?: boolean;
     /**
-     * ; null , []
+     * Группы на эту смену из состава групп оператора; null означает все его группы, [] — без групп
      * @type {Array<string>}
      * @memberof CreateSupportScheduleAssignmentDto
      */
     groupIds?: Array<string> | null;
     /**
-     * , ISO 8601 timezone offset
+     * Начало назначения оператора, ISO 8601 с timezone offset
      * @type {Date}
      * @memberof CreateSupportScheduleAssignmentDto
      */
     startsAt: Date;
     /**
-     * , ISO 8601 timezone offset
+     * Конец назначения оператора, ISO 8601 с timezone offset
      * @type {Date}
      * @memberof CreateSupportScheduleAssignmentDto
      */
     endsAt: Date;
     /**
-     * ID ,
+     * ID участника проекта, отмеченного оператором техподдержки
      * @type {string}
      * @memberof CreateSupportScheduleAssignmentDto
      */
     projectMemberId: string;
     /**
-     * ID . starts_at/ends_at.
+     * ID шаблона смены для отображения. Интервал назначения задают starts_at/ends_at.
      * @type {string}
      * @memberof CreateSupportScheduleAssignmentDto
      */
     shiftId?: string | null;
     /**
-     *
+     * Заметка для календаря
      * @type {string}
      * @memberof CreateSupportScheduleAssignmentDto
      */

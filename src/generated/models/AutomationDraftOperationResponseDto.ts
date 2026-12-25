@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,49 +14,49 @@
 
 import { mapValues } from '../runtime';
 /**
- * AutomationDraftOperationResponseDto.
+ * Поле AutomationDraftOperationResponseDto.
  * @export
  * @interface AutomationDraftOperationResponseDto
  */
 export interface AutomationDraftOperationResponseDto {
     /**
-     * UUID .
+     * Идемпотентный UUID операции.
      * @type {string}
      * @memberof AutomationDraftOperationResponseDto
      */
     operationId: string;
     /**
-     * sequence .
+     * Монотонная sequence внутри черновика.
      * @type {number}
      * @memberof AutomationDraftOperationResponseDto
      */
     sequence: number;
     /**
-     * .
+     * Смысловой тип операции.
      * @type {string}
      * @memberof AutomationDraftOperationResponseDto
      */
     type: string;
     /**
-     * UUID .
+     * UUID затронутого узла.
      * @type {string}
      * @memberof AutomationDraftOperationResponseDto
      */
     nodeId: string | null;
     /**
-     * UUID .
+     * UUID затронутой связи.
      * @type {string}
      * @memberof AutomationDraftOperationResponseDto
      */
     edgeId: string | null;
     /**
-     * replay reconnect.
+     * Нормализованные данные смысловой операции для replay после reconnect.
      * @type {{ [key: string]: any; }}
      * @memberof AutomationDraftOperationResponseDto
      */
     payload: { [key: string]: any; };
     /**
-     * .
+     * Дата применения.
      * @type {Date}
      * @memberof AutomationDraftOperationResponseDto
      */

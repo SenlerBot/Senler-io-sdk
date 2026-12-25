@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,31 +10,31 @@
  * Do not edit the class manually.
  */
 /**
- * CreateAgentAuthoringDraftDto.
+ * Поле CreateAgentAuthoringDraftDto.
  * @export
  * @interface CreateAgentAuthoringDraftDto
  */
 export interface CreateAgentAuthoringDraftDto {
     /**
-     * UUID ,
+     * UUID проекта, в котором создаётся черновик агента
      * @type {string}
      * @memberof CreateAgentAuthoringDraftDto
      */
     projectId: string;
     /**
-     *
+     * Имя агента
      * @type {string}
      * @memberof CreateAgentAuthoringDraftDto
      */
     name: string;
     /**
-     *
+     * Тип агента
      * @type {string}
      * @memberof CreateAgentAuthoringDraftDto
      */
     agentType?: CreateAgentAuthoringDraftDtoAgentTypeEnum;
     /**
-     * . , , , MCP, instruction, , AgentInstructionReferences_resolve patchDraftInstruction.
+     * Начальная инструкция без ссылок на ещё не созданные ресурсы. Если инструкция должна ссылаться на базу данных, переменные, сегменты, плагины или MCP, сначала создайте агента без instruction, подключите ресурсы, получите готовые ссылки методом AgentInstructionReferences_resolve и сохраните итоговый текст через patchDraftInstruction.
      * @type {string}
      * @memberof CreateAgentAuthoringDraftDto
      */

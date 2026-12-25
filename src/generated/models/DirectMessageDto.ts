@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,43 +22,43 @@ import {
 } from './MessageButtonDto';
 
 /**
- * DirectMessageDto.
+ * Поле DirectMessageDto.
  * @export
  * @interface DirectMessageDto
  */
 export interface DirectMessageDto {
     /**
-     * content, . plain_text ; markdown , , , , <u></u> <spoiler> </spoiler>. .
+     * Формат исходного content, независимо от канала. plain_text сохраняет символы буквально; markdown поддерживает списки, таблицы, ссылки, код, <u>подчёркивание</u> и <spoiler>скрытый текст</spoiler>. При редактировании без этого поля сохраняется текущий формат сообщения.
      * @type {string}
      * @memberof DirectMessageDto
      */
     contentFormat?: DirectMessageDtoContentFormatEnum;
     /**
-     * ID ,
+     * ID канала, через который отправить
      * @type {string}
      * @memberof DirectMessageDto
      */
     channelId: string;
     /**
-     * ID (telegram_user_id, vk_user_id) email-
+     * ID пользователя на платформе (telegram_user_id, vk_user_id) или email-адрес
      * @type {string}
      * @memberof DirectMessageDto
      */
     externalId: string;
     /**
-     *
+     * Текст сообщения
      * @type {string}
      * @memberof DirectMessageDto
      */
     content: string;
     /**
-     * ( email-)
+     * Тема письма (обязательно для email-каналов)
      * @type {string}
      * @memberof DirectMessageDto
      */
     subject?: string;
     /**
-     * . platform buttons, email .
+     * Кнопки сообщения. Для мессенджеров отправляются как platform buttons, для email добавляются ссылками в текст письма.
      * @type {Array<MessageButtonDto>}
      * @memberof DirectMessageDto
      */

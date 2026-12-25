@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,25 +14,25 @@
 
 import { mapValues } from '../runtime';
 /**
- * EmailChannelFilterDto.
+ * Поле EmailChannelFilterDto.
  * @export
  * @interface EmailChannelFilterDto
  */
 export interface EmailChannelFilterDto {
     /**
-     * :
+     * Действие фильтра: принять письмо при совпадении или исключить его
      * @type {string}
      * @memberof EmailChannelFilterDto
      */
     action: EmailChannelFilterDtoActionEnum;
     /**
-     * ,
+     * Поле письма, по которому применяется фильтр
      * @type {string}
      * @memberof EmailChannelFilterDto
      */
     field: EmailChannelFilterDtoFieldEnum;
     /**
-     * . recipient/sender email-, subject
+     * Значение фильтра. Для recipient/sender ожидается email-адрес, для subject — подстрока темы
      * @type {string}
      * @memberof EmailChannelFilterDto
      */

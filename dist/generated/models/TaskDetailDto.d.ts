@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,73 +11,73 @@
  */
 import type { TrainingWebsitePageSummaryDto } from './TrainingWebsitePageSummaryDto';
 /**
- * TaskDetailDto.
+ * Поле TaskDetailDto.
  * @export
  * @interface TaskDetailDto
  */
 export interface TaskDetailDto {
     /**
-     * ID
+     * ID задачи
      * @type {string}
      * @memberof TaskDetailDto
      */
     id: string;
     /**
-     *
+     * Тип задачи
      * @type {string}
      * @memberof TaskDetailDto
      */
     type: TaskDetailDtoTypeEnum;
     /**
-     *
+     * Название источника
      * @type {string}
      * @memberof TaskDetailDto
      */
     sourceName: string;
     /**
-     *
+     * Статус
      * @type {string}
      * @memberof TaskDetailDto
      */
     status: TaskDetailDtoStatusEnum;
     /**
-     * (0-100)
+     * Прогресс (0-100)
      * @type {number}
      * @memberof TaskDetailDto
      */
     progress: number;
     /**
-     *
+     * Количество обработанных элементов
      * @type {number}
      * @memberof TaskDetailDto
      */
     itemsProcessed: number;
     /**
-     *
+     * Известное общее количество элементов
      * @type {number}
      * @memberof TaskDetailDto
      */
     itemsTotal?: number;
     /**
-     * ,
+     * Страницы сайта, фактически сохраненные для обучения
      * @type {Array<TrainingWebsitePageSummaryDto>}
      * @memberof TaskDetailDto
      */
     websitePages?: Array<TrainingWebsitePageSummaryDto>;
     /**
-     *
+     * Сообщение об ошибке
      * @type {string}
      * @memberof TaskDetailDto
      */
     error?: string | null;
     /**
-     *
+     * Время создания
      * @type {string}
      * @memberof TaskDetailDto
      */
     createdAt?: string;
     /**
-     *
+     * Время завершения
      * @type {string}
      * @memberof TaskDetailDto
      */

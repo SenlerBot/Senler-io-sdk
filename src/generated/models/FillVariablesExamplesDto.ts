@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -57,43 +57,43 @@ import {
 } from './StepVariableStringExampleDto';
 
 /**
- * FillVariablesExamplesDto.
+ * Поле FillVariablesExamplesDto.
  * @export
  * @interface FillVariablesExamplesDto
  */
 export interface FillVariablesExamplesDto {
     /**
-     * string examples.
+     * Список значений поля string examples.
      * @type {Array<StepVariableStringExampleDto>}
      * @memberof FillVariablesExamplesDto
      */
     stringExamples?: Array<StepVariableStringExampleDto>;
     /**
-     * number examples.
+     * Список значений поля number examples.
      * @type {Array<StepVariableNumberExampleDto>}
      * @memberof FillVariablesExamplesDto
      */
     numberExamples?: Array<StepVariableNumberExampleDto>;
     /**
-     * boolean examples.
+     * Список значений поля boolean examples.
      * @type {Array<StepVariableBooleanExampleDto>}
      * @memberof FillVariablesExamplesDto
      */
     booleanExamples?: Array<StepVariableBooleanExampleDto>;
     /**
-     * array examples.
+     * Список значений поля array examples.
      * @type {Array<StepVariableArrayExampleDto>}
      * @memberof FillVariablesExamplesDto
      */
     arrayExamples?: Array<StepVariableArrayExampleDto>;
     /**
-     * object examples.
+     * Список значений поля object examples.
      * @type {Array<StepVariableObjectExampleDto>}
      * @memberof FillVariablesExamplesDto
      */
     objectExamples?: Array<StepVariableObjectExampleDto>;
     /**
-     * null examples.
+     * Список значений поля null examples.
      * @type {Array<StepVariableExampleIdentityDto>}
      * @memberof FillVariablesExamplesDto
      */

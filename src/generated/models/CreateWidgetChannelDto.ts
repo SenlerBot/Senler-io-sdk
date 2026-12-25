@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,37 +22,37 @@ import {
 } from './WidgetThemeDto';
 
 /**
- * CreateWidgetChannelDto.
+ * Поле CreateWidgetChannelDto.
  * @export
  * @interface CreateWidgetChannelDto
  */
 export interface CreateWidgetChannelDto {
     /**
-     *
+     * Название сайта
      * @type {string}
      * @memberof CreateWidgetChannelDto
      */
     siteName: string;
     /**
-     * URL ( , )
+     * URL сайта (информационное поле, не влияет на работу виджета)
      * @type {string}
      * @memberof CreateWidgetChannelDto
      */
     siteUrl?: string;
     /**
-     * UUID
+     * UUID проекта
      * @type {string}
      * @memberof CreateWidgetChannelDto
      */
     projectId: string;
     /**
-     * CORS
+     * Разрешенные домены для CORS
      * @type {Array<string>}
      * @memberof CreateWidgetChannelDto
      */
     allowedDomains?: Array<string>;
     /**
-     *
+     * Настройки темы виджета
      * @type {WidgetThemeDto}
      * @memberof CreateWidgetChannelDto
      */

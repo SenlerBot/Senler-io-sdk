@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,67 +14,67 @@ import type { MemberChannelDto } from './MemberChannelDto';
 import type { PermissionsDto } from './PermissionsDto';
 import type { ProjectRole } from './ProjectRole';
 /**
- * ProjectMemberDetailDto.
+ * Поле ProjectMemberDetailDto.
  * @export
  * @interface ProjectMemberDetailDto
  */
 export interface ProjectMemberDetailDto {
     /**
-     * ID (UUID)
+     * ID участия (UUID)
      * @type {string}
      * @memberof ProjectMemberDetailDto
      */
     id: string;
     /**
-     * ID (UUID)
+     * ID проекта (UUID)
      * @type {string}
      * @memberof ProjectMemberDetailDto
      */
     projectId: string;
     /**
-     * ID (UUID)
+     * ID пользователя (UUID)
      * @type {string}
      * @memberof ProjectMemberDetailDto
      */
     userId: string;
     /**
-     *
+     * Роль участника
      * @type {ProjectRole}
      * @memberof ProjectMemberDetailDto
      */
     role: ProjectRole;
     /**
-     *
+     * Права доступа участника
      * @type {PermissionsDto}
      * @memberof ProjectMemberDetailDto
      */
     permissions: PermissionsDto;
     /**
-     *
+     * Участник является оператором техподдержки
      * @type {boolean}
      * @memberof ProjectMemberDetailDto
      */
     isSupportOperator: boolean;
     /**
-     *
+     * Группы оператора
      * @type {Array<string>}
      * @memberof ProjectMemberDetailDto
      */
     supportGroupIds: Array<string>;
     /**
-     *
+     * Информация о пользователе
      * @type {UserResponseDto}
      * @memberof ProjectMemberDetailDto
      */
     user: UserResponseDto;
     /**
-     * , ( has_access_to_all_channels)
+     * Каналы, к которым участник имеет доступ (если не has_access_to_all_channels)
      * @type {Array<MemberChannelDto>}
      * @memberof ProjectMemberDetailDto
      */
     channels?: Array<MemberChannelDto>;
     /**
-     *
+     * Дата вступления в проект
      * @type {string}
      * @memberof ProjectMemberDetailDto
      */

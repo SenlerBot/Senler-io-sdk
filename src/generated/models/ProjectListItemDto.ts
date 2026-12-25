@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -36,25 +36,25 @@ import {
 } from './ProjectResponseDto';
 
 /**
- * ProjectListItemDto.
+ * Поле ProjectListItemDto.
  * @export
  * @interface ProjectListItemDto
  */
 export interface ProjectListItemDto {
     /**
-     *
+     * Данные проекта
      * @type {ProjectResponseDto}
      * @memberof ProjectListItemDto
      */
     project: ProjectResponseDto;
     /**
-     * ( )
+     * Роль пользователя в проекте (только для обычных пользователей)
      * @type {ProjectRole}
      * @memberof ProjectListItemDto
      */
     userRole?: ProjectRole;
     /**
-     *
+     * Эффективные права участника в проекте
      * @type {PermissionsDto}
      * @memberof ProjectListItemDto
      */

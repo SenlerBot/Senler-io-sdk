@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,61 +14,61 @@
 
 import { mapValues } from '../runtime';
 /**
- * AgentVariantDto.
+ * Поле AgentVariantDto.
  * @export
  * @interface AgentVariantDto
  */
 export interface AgentVariantDto {
     /**
-     * ID
+     * ID черновика варианта агента
      * @type {string}
      * @memberof AgentVariantDto
      */
     id: string;
     /**
-     *
+     * Имя варианта агента
      * @type {string}
      * @memberof AgentVariantDto
      */
     name: string;
     /**
-     *
+     * Инструкция для агента
      * @type {string}
      * @memberof AgentVariantDto
      */
     instruction: string;
     /**
-     *
+     * Тип агента
      * @type {string}
      * @memberof AgentVariantDto
      */
     agentType?: AgentVariantDtoAgentTypeEnum;
     /**
-     *
+     * Индекс варианта
      * @type {number}
      * @memberof AgentVariantDto
      */
     variantIndex?: number;
     /**
-     * ID
+     * ID выбранной модели
      * @type {string}
      * @memberof AgentVariantDto
      */
     selectedModelId?: string | null;
     /**
-     *
+     * Метаданные варианта
      * @type {object}
      * @memberof AgentVariantDto
      */
     meta?: object;
     /**
-     * AI (0-1)
+     * Уверенность AI в этом варианте (0-1)
      * @type {number}
      * @memberof AgentVariantDto
      */
     aiConfidenceScore?: number;
     /**
-     * AI,
+     * Обоснование AI, почему этот вариант подходит
      * @type {string}
      * @memberof AgentVariantDto
      */

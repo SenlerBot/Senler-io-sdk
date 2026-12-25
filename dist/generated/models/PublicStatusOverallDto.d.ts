@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,37 +11,37 @@
  */
 import type { PublicStatusHistorySegmentDto } from './PublicStatusHistorySegmentDto';
 /**
- * PublicStatusOverallDto.
+ * Поле PublicStatusOverallDto.
  * @export
  * @interface PublicStatusOverallDto
  */
 export interface PublicStatusOverallDto {
     /**
-     * .
+     * Стабильный идентификатор клиентской функции.
      * @type {string}
      * @memberof PublicStatusOverallDto
      */
     id: string;
     /**
-     * .
+     * Название клиентской функции.
      * @type {string}
      * @memberof PublicStatusOverallDto
      */
     name: string;
     /**
-     * .
+     * Текущее состояние по сигналу не старше двух минут.
      * @type {string}
      * @memberof PublicStatusOverallDto
      */
     status: PublicStatusOverallDtoStatusEnum;
     /**
-     * .
+     * История непрерывных состояний за выбранный период.
      * @type {Array<PublicStatusHistorySegmentDto>}
      * @memberof PublicStatusOverallDto
      */
     history: Array<PublicStatusHistorySegmentDto>;
     /**
-     * .
+     * Возраст общего статусного сигнала в секундах.
      * @type {number}
      * @memberof PublicStatusOverallDto
      */

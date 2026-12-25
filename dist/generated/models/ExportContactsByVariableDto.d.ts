@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,37 +12,37 @@
 import type { ExportContactsByVariableDtoUpperValue } from './ExportContactsByVariableDtoUpperValue';
 import type { ExportContactsByVariableDtoValue } from './ExportContactsByVariableDtoValue';
 /**
- * ExportContactsByVariableDto.
+ * Поле ExportContactsByVariableDto.
  * @export
  * @interface ExportContactsByVariableDto
  */
 export interface ExportContactsByVariableDto {
     /**
-     * UUID
+     * UUID проекта
      * @type {string}
      * @memberof ExportContactsByVariableDto
      */
     projectId: string;
     /**
-     * UUID . .
+     * UUID каналов. Без значения используются все доступные каналы.
      * @type {Array<string>}
      * @memberof ExportContactsByVariableDto
      */
     channelIds?: Array<string>;
     /**
-     * ID , 24 . channel_id, .
+     * ID контакта в проекте, 24 шестнадцатеричных символа. Канал указывается отдельно в channel_id, если метод поддерживает выбор канала.
      * @type {string}
      * @memberof ExportContactsByVariableDto
      */
     contactId?: string;
     /**
-     *
+     * Имя переменной контакта
      * @type {string}
      * @memberof ExportContactsByVariableDto
      */
     variableName: string;
     /**
-     * . not_set null. exists , 0, false .
+     * Условие отбора. При not_set у контакта нет записи этой переменной или сохранено null. При exists значение задано, в том числе 0, false или пустая строка.
      * @type {string}
      * @memberof ExportContactsByVariableDto
      */
@@ -60,13 +60,13 @@ export interface ExportContactsByVariableDto {
      */
     upperValue?: ExportContactsByVariableDtoUpperValue | null;
     /**
-     *
+     * Формат экспорта
      * @type {string}
      * @memberof ExportContactsByVariableDto
      */
     format: ExportContactsByVariableDtoFormatEnum;
     /**
-     *
+     * Кодировка экспорта
      * @type {string}
      * @memberof ExportContactsByVariableDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -70,63 +70,63 @@ export interface GetMarketingTrafficSourcesRequest {
  */
 export declare class EventsApi extends runtime.BaseAPI {
     /**
-     * . .
-     *
+     * Возвращает аналитику истории событий по проекту. Доступ определяется правами пользователя на проект.
+     * Получить аналитику истории
      */
     eventsGetAnalyticsRaw(requestParameters: EventsGetAnalyticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScopedAnalyticsResponseDto>>;
     /**
-     * . .
-     *
+     * Возвращает аналитику истории событий по проекту. Доступ определяется правами пользователя на проект.
+     * Получить аналитику истории
      */
     eventsGetAnalytics(requestParameters: EventsGetAnalyticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScopedAnalyticsResponseDto>;
     /**
-     * .
-     * ID
+     * Возвращает событие из доступных пользователю каналов.
+     * Получить событие по ID
      */
     eventsGetByIdRaw(requestParameters: EventsGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CabinetEventDetailDto>>;
     /**
-     * .
-     * ID
+     * Возвращает событие из доступных пользователю каналов.
+     * Получить событие по ID
      */
     eventsGetById(requestParameters: EventsGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CabinetEventDetailDto>;
     /**
-     * ().  .  **:** - , , - -  ** :**  1. 7 : `?period=7d&action_type=message_created&target_type=message`  2. : `?agent_id=UUID&date_from=2024-01-01&date_to=2024-01-31`  . QueryEventsUnifiedDto .
-     *
+     * Для владельцев каналов (интеграций).  Возвращает события из доступных пользователю каналов.  **Возможности:** - Фильтрация по времени, объектам, типу события и важности - Поиск по тексту - Постраничная навигация и сортировка  **Примеры использования:**  1. Все сообщения за 7 дней: `?period=7d&action_type=message_created&target_type=message`  2. Важные события агента за период: `?agent_id=UUID&date_from=2024-01-01&date_to=2024-01-31`  См. QueryEventsUnifiedDto для полного списка параметров.
+     * Универсальный поиск событий с фильтрами
      */
     eventsListRaw(requestParameters: EventsListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CabinetEventsPageDto>>;
     /**
-     * ().  .  **:** - , , - -  ** :**  1. 7 : `?period=7d&action_type=message_created&target_type=message`  2. : `?agent_id=UUID&date_from=2024-01-01&date_to=2024-01-31`  . QueryEventsUnifiedDto .
-     *
+     * Для владельцев каналов (интеграций).  Возвращает события из доступных пользователю каналов.  **Возможности:** - Фильтрация по времени, объектам, типу события и важности - Поиск по тексту - Постраничная навигация и сортировка  **Примеры использования:**  1. Все сообщения за 7 дней: `?period=7d&action_type=message_created&target_type=message`  2. Важные события агента за период: `?agent_id=UUID&date_from=2024-01-01&date_to=2024-01-31`  См. QueryEventsUnifiedDto для полного списка параметров.
+     * Универсальный поиск событий с фильтрами
      */
     eventsList(requestParameters: EventsListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CabinetEventsPageDto>;
     /**
-     * .
-     *
+     * Возвращает быстрые маркетинговые метрики с учетом прав доступа пользователя.
+     * Получить быстрые маркетинговые метрики
      */
     getMarketingQuickMetricsRaw(requestParameters: GetMarketingQuickMetricsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<QuickMetricsResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает быстрые маркетинговые метрики с учетом прав доступа пользователя.
+     * Получить быстрые маркетинговые метрики
      */
     getMarketingQuickMetrics(requestParameters: GetMarketingQuickMetricsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<QuickMetricsResponseDto>;
     /**
-     * .
-     *
+     * Возвращает анализ каналов трафика с учетом прав доступа пользователя.
+     * Получить анализ каналов трафика
      */
     getMarketingTrafficChannelsRaw(requestParameters: GetMarketingTrafficChannelsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TrafficChannelsResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает анализ каналов трафика с учетом прав доступа пользователя.
+     * Получить анализ каналов трафика
      */
     getMarketingTrafficChannels(requestParameters: GetMarketingTrafficChannelsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TrafficChannelsResponseDto>;
     /**
-     * .
-     * (UTM-)
+     * Возвращает анализ источников трафика с учетом прав доступа пользователя.
+     * Получить анализ источников трафика (UTM-кампании)
      */
     getMarketingTrafficSourcesRaw(requestParameters: GetMarketingTrafficSourcesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TrafficSourcesResponseDto>>;
     /**
-     * .
-     * (UTM-)
+     * Возвращает анализ источников трафика с учетом прав доступа пользователя.
+     * Получить анализ источников трафика (UTM-кампании)
      */
     getMarketingTrafficSources(requestParameters: GetMarketingTrafficSourcesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TrafficSourcesResponseDto>;
 }

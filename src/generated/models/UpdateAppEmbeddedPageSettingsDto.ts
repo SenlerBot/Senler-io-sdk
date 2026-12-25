@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,37 +14,37 @@
 
 import { mapValues } from '../runtime';
 /**
- * UpdateAppEmbeddedPageSettingsDto.
+ * Поле UpdateAppEmbeddedPageSettingsDto.
  * @export
  * @interface UpdateAppEmbeddedPageSettingsDto
  */
 export interface UpdateAppEmbeddedPageSettingsDto {
     /**
-     * iframe CSS px. null 1024 px.
+     * Максимальная ширина iframe в CSS px. null — стандартная ширина 1024 px.
      * @type {number}
      * @memberof UpdateAppEmbeddedPageSettingsDto
      */
     maxWidth?: number | null;
     /**
-     * . URL .
+     * Показывать ли отдельную главную встроенную страницу. Не влияет на использование URL для настройки инструментов и шагов автоматизаций.
      * @type {boolean}
      * @memberof UpdateAppEmbeddedPageSettingsDto
      */
     enabled: boolean;
     /**
-     * URL ,
+     * URL страницы, встраиваемой в кабинет
      * @type {string}
      * @memberof UpdateAppEmbeddedPageSettingsDto
      */
     url: string;
     /**
-     * URL
+     * Использовать ли отдельный URL для участников приложения
      * @type {boolean}
      * @memberof UpdateAppEmbeddedPageSettingsDto
      */
     developerModeEnabled: boolean;
     /**
-     * URL
+     * URL страницы для участников приложения
      * @type {string}
      * @memberof UpdateAppEmbeddedPageSettingsDto
      */

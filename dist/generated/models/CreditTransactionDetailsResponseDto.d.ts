@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -13,25 +13,25 @@ import type { CreditTransactionModelStatDto } from './CreditTransactionModelStat
 import type { CreditTransactionAgentStatDto } from './CreditTransactionAgentStatDto';
 import type { CreditTransactionDto } from './CreditTransactionDto';
 /**
- * CreditTransactionDetailsResponseDto.
+ * Поле CreditTransactionDetailsResponseDto.
  * @export
  * @interface CreditTransactionDetailsResponseDto
  */
 export interface CreditTransactionDetailsResponseDto {
     /**
-     *
+     * Кредитная транзакция
      * @type {CreditTransactionDto}
      * @memberof CreditTransactionDetailsResponseDto
      */
     transaction: CreditTransactionDto;
     /**
-     * (group_by=agent)
+     * Статистика по агентам (group_by=agent)
      * @type {Array<CreditTransactionAgentStatDto>}
      * @memberof CreditTransactionDetailsResponseDto
      */
     byAgent?: Array<CreditTransactionAgentStatDto>;
     /**
-     * (group_by=model)
+     * Статистика по моделям (group_by=model)
      * @type {Array<CreditTransactionModelStatDto>}
      * @memberof CreditTransactionDetailsResponseDto
      */

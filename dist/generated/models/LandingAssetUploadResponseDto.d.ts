@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,19 +10,19 @@
  * Do not edit the class manually.
  */
 /**
- * LandingAssetUploadResponseDto.
+ * Поле LandingAssetUploadResponseDto.
  * @export
  * @interface LandingAssetUploadResponseDto
  */
 export interface LandingAssetUploadResponseDto {
     /**
-     * URL S3-. PDF.
+     * Канонический публичный URL подтвержденного S3-ассета. Передавайте именно это значение в поле изображения для картинки или в ссылку для документа PDF.
      * @type {string}
      * @memberof LandingAssetUploadResponseDto
      */
     url: string;
     /**
-     * S3-
+     * S3-ключ загруженного файла лендинга
      * @type {string}
      * @memberof LandingAssetUploadResponseDto
      */

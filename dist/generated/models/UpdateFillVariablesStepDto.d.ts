@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -13,43 +13,43 @@ import type { FillVariablesExamplesDto } from './FillVariablesExamplesDto';
 import type { LocalizedTextDto } from './LocalizedTextDto';
 import type { StepVariableBindingWithoutExampleDto } from './StepVariableBindingWithoutExampleDto';
 /**
- * UpdateFillVariablesStepDto.
+ * Поле UpdateFillVariablesStepDto.
  * @export
  * @interface UpdateFillVariablesStepDto
  */
 export interface UpdateFillVariablesStepDto {
     /**
-     *
+     * Заголовок шага настройки
      * @type {LocalizedTextDto}
      * @memberof UpdateFillVariablesStepDto
      */
     title: LocalizedTextDto;
     /**
-     * . custom_instruction .
+     * Обязательно ли выполнить шаг настройки. Для custom_instruction значение не используется.
      * @type {boolean}
      * @memberof UpdateFillVariablesStepDto
      */
     isRequired?: boolean;
     /**
-     *
+     * Порядок отображения шага
      * @type {number}
      * @memberof UpdateFillVariablesStepDto
      */
     order?: number;
     /**
-     * , , null, . .
+     * Передайте оба перевода, чтобы заменить описание, или null, чтобы удалить его. Без этого поля описание сохранится.
      * @type {LocalizedTextDto}
      * @memberof UpdateFillVariablesStepDto
      */
     description?: LocalizedTextDto | null;
     /**
-     * variables.
+     * Список значений поля variables.
      * @type {Array<StepVariableBindingWithoutExampleDto>}
      * @memberof UpdateFillVariablesStepDto
      */
     variables?: Array<StepVariableBindingWithoutExampleDto>;
     /**
-     * .
+     * Примеры значений для отображения при настройке.
      * @type {FillVariablesExamplesDto}
      * @memberof UpdateFillVariablesStepDto
      */

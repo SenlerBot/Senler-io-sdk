@@ -3,7 +3,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -20,7 +20,7 @@ exports.AgentPreparationStageFromJSONTyped = AgentPreparationStageFromJSONTyped;
 exports.AgentPreparationStageToJSON = AgentPreparationStageToJSON;
 exports.AgentPreparationStageToJSONTyped = AgentPreparationStageToJSONTyped;
 /**
- * . is_active.
+ * Этап подготовки агента в мастере создания и обучения. Доступность агента для назначения и ответов определяет is_active.
  * @export
  */
 exports.AgentPreparationStage = {

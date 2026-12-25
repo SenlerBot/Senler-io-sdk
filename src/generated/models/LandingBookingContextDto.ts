@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,25 +14,25 @@
 
 import { mapValues } from '../runtime';
 /**
- * LandingBookingContextDto.
+ * Поле LandingBookingContextDto.
  * @export
  * @interface LandingBookingContextDto
  */
 export interface LandingBookingContextDto {
     /**
-     * resolve;
+     * Токен показанной публикации из resolve; предпросмотр его не выдаёт
      * @type {string}
      * @memberof LandingBookingContextDto
      */
     bookingToken: string;
     /**
-     *
+     * Встроенный блок или отдельная кнопка
      * @type {string}
      * @memberof LandingBookingContextDto
      */
     targetType: LandingBookingContextDtoTargetTypeEnum;
     /**
-     * ID
+     * ID показанного блока или действия кнопки
      * @type {string}
      * @memberof LandingBookingContextDto
      */

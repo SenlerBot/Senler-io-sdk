@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,49 +14,49 @@
 
 import { mapValues } from '../runtime';
 /**
- * ExportVariableContactsByBooleanDto.
+ * Поле ExportVariableContactsByBooleanDto.
  * @export
  * @interface ExportVariableContactsByBooleanDto
  */
 export interface ExportVariableContactsByBooleanDto {
     /**
-     * UUID
+     * UUID проекта
      * @type {string}
      * @memberof ExportVariableContactsByBooleanDto
      */
     projectId: string;
     /**
-     * UUID . .
+     * UUID каналов. Без значения используются все доступные каналы.
      * @type {Array<string>}
      * @memberof ExportVariableContactsByBooleanDto
      */
     channelIds?: Array<string>;
     /**
-     * ID , 24 . channel_id, .
+     * ID контакта в проекте, 24 шестнадцатеричных символа. Канал указывается отдельно в channel_id, если метод поддерживает выбор канала.
      * @type {string}
      * @memberof ExportVariableContactsByBooleanDto
      */
     contactId?: string;
     /**
-     *
+     * Имя переменной контакта
      * @type {string}
      * @memberof ExportVariableContactsByBooleanDto
      */
     variableName: string;
     /**
-     *
+     * Формат экспорта
      * @type {string}
      * @memberof ExportVariableContactsByBooleanDto
      */
     format: ExportVariableContactsByBooleanDtoFormatEnum;
     /**
-     *
+     * Кодировка экспорта
      * @type {string}
      * @memberof ExportVariableContactsByBooleanDto
      */
     encoding: ExportVariableContactsByBooleanDtoEncodingEnum;
     /**
-     * value.
+     * Поле value.
      * @type {boolean}
      * @memberof ExportVariableContactsByBooleanDto
      */

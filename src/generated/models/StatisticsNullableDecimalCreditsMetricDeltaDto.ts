@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,25 +14,25 @@
 
 import { mapValues } from '../runtime';
 /**
- * StatisticsNullableDecimalCreditsMetricDeltaDto.
+ * Поле StatisticsNullableDecimalCreditsMetricDeltaDto.
  * @export
  * @interface StatisticsNullableDecimalCreditsMetricDeltaDto
  */
 export interface StatisticsNullableDecimalCreditsMetricDeltaDto {
     /**
-     * ; null, , ; 1 = 10000 ; : 12.5 = 125000
+     * Значение за текущий период; null, пока данные проекции не готовы, число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof StatisticsNullableDecimalCreditsMetricDeltaDto
      */
     value: number | null;
     /**
-     * . null, ; 1 = 10000 ; : 12.5 = 125000
+     * Значение за предыдущий такой же период. При отключённом сравнении или неготовой проекции возвращается null, число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof StatisticsNullableDecimalCreditsMetricDeltaDto
      */
     previousValue: number | null;
     /**
-     * , %; null
+     * Изменение относительно предыдущего периода, %; null без готовых данных
      * @type {number}
      * @memberof StatisticsNullableDecimalCreditsMetricDeltaDto
      */

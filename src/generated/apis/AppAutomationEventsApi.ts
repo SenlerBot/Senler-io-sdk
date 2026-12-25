@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -52,8 +53,8 @@ export interface DialogsVariablesAddUniqueItemsRequest {
 export class AppAutomationEventsApi extends runtime.BaseAPI {
 
     /**
-     * , .
-     *
+     * Сначала выбирает диалог с точной связью из переменной диалога проекта, затем последний активный личный диалог найденного контакта и при необходимости создаёт личный диалог.
+     * Передать событие приложения в автоматизации
      */
     async appAutomationEventsCreateRaw(requestParameters: AppAutomationEventsCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<EmitAppAutomationEventResponseDto>> {
         if (requestParameters['emitAppAutomationEventDto'] == null) {
@@ -73,19 +74,7 @@ export class AppAutomationEventsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agent_events"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agent_events"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/app-automation-events`,
             method: 'POST',
@@ -98,8 +87,8 @@ export class AppAutomationEventsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Сначала выбирает диалог с точной связью из переменной диалога проекта, затем последний активный личный диалог найденного контакта и при необходимости создаёт личный диалог.
+     * Передать событие приложения в автоматизации
      */
     async appAutomationEventsCreate(requestParameters: AppAutomationEventsCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<EmitAppAutomationEventResponseDto> {
         const response = await this.appAutomationEventsCreateRaw(requestParameters, initOverrides);
@@ -107,8 +96,8 @@ export class AppAutomationEventsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Атомарно добавляет уникальные идентификаторы внешних сущностей в массив проектной переменной диалога. Приложение использует эти значения для точной маршрутизации последующих событий в исходный диалог.
+     * Запомнить маршруты событий приложения в переменной диалога
      */
     async dialogsVariablesAddUniqueItemsRaw(requestParameters: DialogsVariablesAddUniqueItemsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogVariableArrayMutationResponseDto>> {
         if (requestParameters['dialogId'] == null) {
@@ -142,19 +131,7 @@ export class AppAutomationEventsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agent_events"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agent_events"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/app-automation-events/dialogs/{dialogId}/variables/{name}/add-unique-items`.replace(`{${"dialogId"}}`, encodeURIComponent(String(requestParameters['dialogId']))).replace(`{${"name"}}`, encodeURIComponent(String(requestParameters['name']))),
             method: 'POST',
@@ -167,8 +144,8 @@ export class AppAutomationEventsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Атомарно добавляет уникальные идентификаторы внешних сущностей в массив проектной переменной диалога. Приложение использует эти значения для точной маршрутизации последующих событий в исходный диалог.
+     * Запомнить маршруты событий приложения в переменной диалога
      */
     async dialogsVariablesAddUniqueItems(requestParameters: DialogsVariablesAddUniqueItemsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogVariableArrayMutationResponseDto> {
         const response = await this.dialogsVariablesAddUniqueItemsRaw(requestParameters, initOverrides);

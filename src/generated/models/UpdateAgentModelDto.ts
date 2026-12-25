@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,31 +14,31 @@
 
 import { mapValues } from '../runtime';
 /**
- * UpdateAgentModelDto.
+ * Поле UpdateAgentModelDto.
  * @export
  * @interface UpdateAgentModelDto
  */
 export interface UpdateAgentModelDto {
     /**
-     * ID . route .
+     * ID логической текстовой модели для агента. Провайдер и конкретный route выбираются системой автоматически среди активных привязок модели.
      * @type {string}
      * @memberof UpdateAgentModelDto
      */
     selectedModelId?: string | null;
     /**
-     * . .
+     * Использовать совместимую альтернативную модель при недоступности выбранной. Цена ответа может измениться.
      * @type {boolean}
      * @memberof UpdateAgentModelDto
      */
     enableModelFallback?: boolean;
     /**
-     * .
+     * Ограничить основной и резервные маршруты модели диалога обработкой в России.
      * @type {boolean}
      * @memberof UpdateAgentModelDto
      */
     ruModelsOnly?: boolean;
     /**
-     *
+     * Явное подтверждение перехода с уже выбранной скрытой модели на другую модель
      * @type {boolean}
      * @memberof UpdateAgentModelDto
      */

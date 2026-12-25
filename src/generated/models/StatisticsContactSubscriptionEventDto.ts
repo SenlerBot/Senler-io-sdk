@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,79 +14,79 @@
 
 import { mapValues } from '../runtime';
 /**
- * StatisticsContactSubscriptionEventDto.
+ * Поле StatisticsContactSubscriptionEventDto.
  * @export
  * @interface StatisticsContactSubscriptionEventDto
  */
 export interface StatisticsContactSubscriptionEventDto {
     /**
-     * ID
+     * ID события
      * @type {string}
      * @memberof StatisticsContactSubscriptionEventDto
      */
     id: string;
     /**
-     *
+     * Время события
      * @type {Date}
      * @memberof StatisticsContactSubscriptionEventDto
      */
     timestamp: Date;
     /**
-     * UI-
+     * Тип события для UI-журнала
      * @type {string}
      * @memberof StatisticsContactSubscriptionEventDto
      */
     eventType: StatisticsContactSubscriptionEventDtoEventTypeEnum;
     /**
-     *
+     * Канонический тип события
      * @type {string}
      * @memberof StatisticsContactSubscriptionEventDto
      */
     actionType: StatisticsContactSubscriptionEventDtoActionTypeEnum;
     /**
-     * ID
+     * ID контакта
      * @type {string}
      * @memberof StatisticsContactSubscriptionEventDto
      */
     contactId: string;
     /**
-     * UUID
+     * UUID канала
      * @type {string}
      * @memberof StatisticsContactSubscriptionEventDto
      */
     channelId: string;
     /**
-     *
+     * Тип платформы из события
      * @type {string}
      * @memberof StatisticsContactSubscriptionEventDto
      */
     platformType?: StatisticsContactSubscriptionEventDtoPlatformTypeEnum;
     /**
-     * ID
+     * ID пользователя на платформе
      * @type {string}
      * @memberof StatisticsContactSubscriptionEventDto
      */
     externalUserId?: string | null;
     /**
-     *
+     * Отображаемое имя контакта
      * @type {string}
      * @memberof StatisticsContactSubscriptionEventDto
      */
     contactName?: string | null;
     /**
-     * Username
+     * Username контакта
      * @type {string}
      * @memberof StatisticsContactSubscriptionEventDto
      */
     username?: string | null;
     /**
-     * URL
+     * URL аватара контакта
      * @type {string}
      * @memberof StatisticsContactSubscriptionEventDto
      */
     avatarUrl?: string | null;
     /**
-     *
+     * Источник события подписки
      * @type {string}
      * @memberof StatisticsContactSubscriptionEventDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,49 +14,49 @@
 
 import { mapValues } from '../runtime';
 /**
- * SetupWebhookResultDto.
+ * Поле SetupWebhookResultDto.
  * @export
  * @interface SetupWebhookResultDto
  */
 export interface SetupWebhookResultDto {
     /**
-     *
+     * Успешно установлен
      * @type {boolean}
      * @memberof SetupWebhookResultDto
      */
     success: boolean;
     /**
-     *
+     * Статус вебхука
      * @type {string}
      * @memberof SetupWebhookResultDto
      */
     status?: SetupWebhookResultDtoStatusEnum;
     /**
-     * ID ( VK)
+     * ID сервера (для VK)
      * @type {string}
      * @memberof SetupWebhookResultDto
      */
     serverId?: string;
     /**
-     *
+     * Ошибка установки
      * @type {string}
      * @memberof SetupWebhookResultDto
      */
     error?: string;
     /**
-     * polling ( VK pending)
+     * Требуется ли polling статуса (для VK при статусе pending)
      * @type {boolean}
      * @memberof SetupWebhookResultDto
      */
     shouldPoll?: boolean;
     /**
-     *
+     * Интервал проверки статуса в миллисекундах
      * @type {number}
      * @memberof SetupWebhookResultDto
      */
     pollInterval?: number;
     /**
-     *
+     * Максимальное количество попыток проверки
      * @type {number}
      * @memberof SetupWebhookResultDto
      */

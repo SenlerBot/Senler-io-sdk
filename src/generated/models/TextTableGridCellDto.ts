@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,25 +14,25 @@
 
 import { mapValues } from '../runtime';
 /**
- * TextTableGridCellDto.
+ * Поле TextTableGridCellDto.
  * @export
  * @interface TextTableGridCellDto
  */
 export interface TextTableGridCellDto {
     /**
-     * , 0
+     * Индекс строки внутри переданного блока, начиная с 0
      * @type {number}
      * @memberof TextTableGridCellDto
      */
     rowIndex: number;
     /**
-     * , 0
+     * Индекс колонки внутри переданного блока, начиная с 0
      * @type {number}
      * @memberof TextTableGridCellDto
      */
     columnIndex: number;
     /**
-     *
+     * Текстовое значение ячейки
      * @type {string}
      * @memberof TextTableGridCellDto
      */

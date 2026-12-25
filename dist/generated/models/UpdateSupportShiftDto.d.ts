@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,31 +10,31 @@
  * Do not edit the class manually.
  */
 /**
- * UpdateSupportShiftDto.
+ * Поле UpdateSupportShiftDto.
  * @export
  * @interface UpdateSupportShiftDto
  */
 export interface UpdateSupportShiftDto {
     /**
-     *
+     * Название смены
      * @type {string}
      * @memberof UpdateSupportShiftDto
      */
     name?: string;
     /**
-     * 00:00
+     * Начало шаблона смены в минутах от локального 00:00 на клиенте
      * @type {number}
      * @memberof UpdateSupportShiftDto
      */
     startMinute?: number;
     /**
-     * 00:00 . 1440 24:00
+     * Конец шаблона смены в минутах от локального 00:00 на клиенте. 1440 означает 24:00
      * @type {number}
      * @memberof UpdateSupportShiftDto
      */
     endMinute?: number;
     /**
-     *
+     * Шаблон смены заканчивается на следующий календарный день
      * @type {boolean}
      * @memberof UpdateSupportShiftDto
      */

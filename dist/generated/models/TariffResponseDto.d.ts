@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,109 +10,109 @@
  * Do not edit the class manually.
  */
 /**
- * TariffResponseDto.
+ * Поле TariffResponseDto.
  * @export
  * @interface TariffResponseDto
  */
 export interface TariffResponseDto {
     /**
-     * ID
+     * ID тарифа
      * @type {string}
      * @memberof TariffResponseDto
      */
     id: string;
     /**
-     * (ru)
+     * Название (ru)
      * @type {string}
      * @memberof TariffResponseDto
      */
     nameRu: string;
     /**
-     * (en)
+     * Название (en)
      * @type {string}
      * @memberof TariffResponseDto
      */
     nameEn: string;
     /**
-     * (ru)
+     * Описание (ru)
      * @type {string}
      * @memberof TariffResponseDto
      */
     descriptionRu?: string | null;
     /**
-     * (en)
+     * Описание (en)
      * @type {string}
      * @memberof TariffResponseDto
      */
     descriptionEn?: string | null;
     /**
-     * , ; 1 = 10000 ; : 12.5 = 125000
+     * Кредитов в месяц, целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof TariffResponseDto
      */
     creditsPerMonth: number;
     /**
-     *
+     * Суточный лимит сообщений в рассылках
      * @type {number}
      * @memberof TariffResponseDto
      */
     mailingMessagesPerDay: number;
     /**
-     * API-
+     * Суточный лимит внешних API-запросов
      * @type {number}
      * @memberof TariffResponseDto
      */
     apiRequestsPerDay: number;
     /**
-     *
+     * Максимальная скорость выполнения шагов автоматизаций в секунду
      * @type {number}
      * @memberof TariffResponseDto
      */
     automationStepsPerSecond: number;
     /**
-     *
+     * Лимит файлового хранилища проекта в байтах
      * @type {number}
      * @memberof TariffResponseDto
      */
     storageLimitBytes: number;
     /**
-     * ( )
+     * Пробный тариф (выдаётся автоматически один раз)
      * @type {boolean}
      * @memberof TariffResponseDto
      */
     isFree: boolean;
     /**
-     * OpenAI OpenRouter
+     * Можно ли подключать собственные учётные данные OpenAI и OpenRouter
      * @type {boolean}
      * @memberof TariffResponseDto
      */
     allowsCustomAiCredentials: boolean;
     /**
-     * , (/); : 1.25 = 125
+     * Цена за месяц, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof TariffResponseDto
      */
     priceRubMonthly: number;
     /**
-     * , (/); : 1.25 = 125
+     * Цена за месяц, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof TariffResponseDto
      */
     priceUsdMonthly: number;
     /**
-     * , (/); : 1.25 = 125
+     * Цена за год, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof TariffResponseDto
      */
     priceRubYearly: number;
     /**
-     * , (/); : 1.25 = 125
+     * Цена за год, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof TariffResponseDto
      */
     priceUsdYearly: number;
     /**
-     *
+     * Порядок сортировки
      * @type {number}
      * @memberof TariffResponseDto
      */

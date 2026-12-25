@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -196,8 +197,8 @@ export interface VkAppTargetRequest {
 export class LandingPlatformSettingsApi extends runtime.BaseAPI {
 
     /**
-     * Telegram .
-     * Telegram
+     * Возвращает боту стандартную кнопку меню Telegram и сбрасывает привязку к лендингам.
+     * Отключить кнопку меню Telegram
      */
     async deleteTelegramMenuButtonRaw(requestParameters: DeleteTelegramMenuButtonRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingTelegramMenuButtonResponseDto>> {
         if (requestParameters['channelId'] == null) {
@@ -215,24 +216,7 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_landings"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_landings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_landings"]],["oauth2-user",["can_manage_landings"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/landings/platform/telegram-menu-button/{channelId}`.replace(`{${"channelId"}}`, encodeURIComponent(String(requestParameters['channelId']))),
             method: 'DELETE',
@@ -244,8 +228,8 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Telegram .
-     * Telegram
+     * Возвращает боту стандартную кнопку меню Telegram и сбрасывает привязку к лендингам.
+     * Отключить кнопку меню Telegram
      */
     async deleteTelegramMenuButton(requestParameters: DeleteTelegramMenuButtonRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingTelegramMenuButtonResponseDto> {
         const response = await this.deleteTelegramMenuButtonRaw(requestParameters, initOverrides);
@@ -253,8 +237,8 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * MAX Mini App .
-     * MAX Mini App
+     * Возвращает настройки и состояние подтверждения MAX Mini App для каналов проекта.
+     * Состояние MAX Mini App для лендингов
      */
     async getMaxMiniAppsRaw(requestParameters: GetMaxMiniAppsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingMaxMiniAppListResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -276,24 +260,7 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/landings/platform/max-mini-apps`,
             method: 'GET',
@@ -305,8 +272,8 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * MAX Mini App .
-     * MAX Mini App
+     * Возвращает настройки и состояние подтверждения MAX Mini App для каналов проекта.
+     * Состояние MAX Mini App для лендингов
      */
     async getMaxMiniApps(requestParameters: GetMaxMiniAppsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingMaxMiniAppListResponseDto> {
         const response = await this.getMaxMiniAppsRaw(requestParameters, initOverrides);
@@ -314,8 +281,8 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     * Telegram-
+     * Возвращает для каналов проекта текущую конфигурацию кнопки меню, которая открывает лендинги.
+     * Состояние Telegram-кнопок лендингов
      */
     async getTelegramMenuButtonsRaw(requestParameters: GetTelegramMenuButtonsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingTelegramMenuButtonListResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -337,24 +304,7 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/landings/platform/telegram-menu-buttons`,
             method: 'GET',
@@ -366,8 +316,8 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     * Telegram-
+     * Возвращает для каналов проекта текущую конфигурацию кнопки меню, которая открывает лендинги.
+     * Состояние Telegram-кнопок лендингов
      */
     async getTelegramMenuButtons(requestParameters: GetTelegramMenuButtonsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingTelegramMenuButtonListResponseDto> {
         const response = await this.getTelegramMenuButtonsRaw(requestParameters, initOverrides);
@@ -375,8 +325,8 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Telegram Mini App .
-     * Telegram Mini App
+     * Возвращает настройки и состояние подтверждения Telegram Mini App для каналов проекта.
+     * Состояние Telegram Mini App для лендингов
      */
     async getTelegramMiniAppsRaw(requestParameters: GetTelegramMiniAppsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingTelegramMiniAppListResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -398,24 +348,7 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/landings/platform/telegram-mini-apps`,
             method: 'GET',
@@ -427,8 +360,8 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Telegram Mini App .
-     * Telegram Mini App
+     * Возвращает настройки и состояние подтверждения Telegram Mini App для каналов проекта.
+     * Состояние Telegram Mini App для лендингов
      */
     async getTelegramMiniApps(requestParameters: GetTelegramMiniAppsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingTelegramMiniAppListResponseDto> {
         const response = await this.getTelegramMiniAppsRaw(requestParameters, initOverrides);
@@ -436,8 +369,8 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * VK- .
-     * VK App
+     * Возвращает для VK-каналов проекта текущую цель запуска лендингов и состояние установки приложения.
+     * Настройки лендингов в VK App
      */
     async getVkAppsRaw(requestParameters: GetVkAppsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingVkAppListResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -459,24 +392,7 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/landings/platform/vk-apps`,
             method: 'GET',
@@ -488,8 +404,8 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * VK- .
-     * VK App
+     * Возвращает для VK-каналов проекта текущую цель запуска лендингов и состояние установки приложения.
+     * Настройки лендингов в VK App
      */
     async getVkApps(requestParameters: GetVkAppsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingVkAppListResponseDto> {
         const response = await this.getVkAppsRaw(requestParameters, initOverrides);
@@ -497,8 +413,8 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * - .
-     * -
+     * Возвращает содержимое и публичный адрес главной веб-страницы проекта.
+     * Настройки главной веб-страницы лендингов
      */
     async getWebRaw(requestParameters: GetWebRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingWebSettingsResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -520,24 +436,7 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/landings/platform/web`,
             method: 'GET',
@@ -549,8 +448,8 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * - .
-     * -
+     * Возвращает содержимое и публичный адрес главной веб-страницы проекта.
+     * Настройки главной веб-страницы лендингов
      */
     async getWeb(requestParameters: GetWebRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingWebSettingsResponseDto> {
         const response = await this.getWebRaw(requestParameters, initOverrides);
@@ -558,8 +457,8 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает идентификаторы и состояние интеграций внешней аналитики проекта.
+     * Счётчики и пиксели лендингов проекта
      */
     async landingPlatformSettingsGetAnalyticsRaw(requestParameters: LandingPlatformSettingsGetAnalyticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingAnalyticsSettingsDto>> {
         if (requestParameters['projectId'] == null) {
@@ -581,24 +480,7 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/landings/platform/analytics`,
             method: 'GET',
@@ -610,8 +492,8 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает идентификаторы и состояние интеграций внешней аналитики проекта.
+     * Счётчики и пиксели лендингов проекта
      */
     async landingPlatformSettingsGetAnalytics(requestParameters: LandingPlatformSettingsGetAnalyticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingAnalyticsSettingsDto> {
         const response = await this.landingPlatformSettingsGetAnalyticsRaw(requestParameters, initOverrides);
@@ -619,8 +501,8 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * MAX- Mini App : .
-     * MAX Mini App
+     * Сохраняет для MAX-канала Mini App и цель запуска: публичный каталог или один выбранный лендинг.
+     * Настроить лендинг кнопки MAX Mini App
      */
     async maxMiniAppTargetRaw(requestParameters: MaxMiniAppTargetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingMaxMiniAppResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -651,24 +533,7 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_landings"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_landings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_landings"]],["oauth2-user",["can_manage_landings"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/landings/platform/max-mini-app/target`,
             method: 'POST',
@@ -681,8 +546,8 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * MAX- Mini App : .
-     * MAX Mini App
+     * Сохраняет для MAX-канала Mini App и цель запуска: публичный каталог или один выбранный лендинг.
+     * Настроить лендинг кнопки MAX Mini App
      */
     async maxMiniAppTarget(requestParameters: MaxMiniAppTargetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingMaxMiniAppResponseDto> {
         const response = await this.maxMiniAppTargetRaw(requestParameters, initOverrides);
@@ -690,8 +555,8 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * MAX Mini App .
-     * MAX Mini App
+     * Создает одноразовую проверку владения MAX Mini App и возвращает данные для ее прохождения.
+     * Запустить проверку MAX Mini App лендингов
      */
     async maxMiniAppVerificationRaw(requestParameters: MaxMiniAppVerificationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingMaxMiniAppVerificationResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -722,24 +587,7 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_landings"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_landings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_landings"]],["oauth2-user",["can_manage_landings"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/landings/platform/max-mini-app/verification`,
             method: 'POST',
@@ -752,8 +600,8 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * MAX Mini App .
-     * MAX Mini App
+     * Создает одноразовую проверку владения MAX Mini App и возвращает данные для ее прохождения.
+     * Запустить проверку MAX Mini App лендингов
      */
     async maxMiniAppVerification(requestParameters: MaxMiniAppVerificationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingMaxMiniAppVerificationResponseDto> {
         const response = await this.maxMiniAppVerificationRaw(requestParameters, initOverrides);
@@ -761,8 +609,8 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Telegram , .
-     * Telegram-
+     * Запрашивает у Telegram текущую кнопку меню выбранного бота, сверяет её с настройкой канала и возвращает результат проверки.
+     * Проверить настройку кнопки меню Telegram-бота
      */
     async telegramMenuButtonCheckRaw(requestParameters: TelegramMenuButtonCheckRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingTelegramMenuButtonResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -793,24 +641,7 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_landings"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_landings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_landings"]],["oauth2-user",["can_manage_landings"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/landings/platform/telegram-menu-button/check`,
             method: 'POST',
@@ -823,8 +654,8 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Telegram , .
-     * Telegram-
+     * Запрашивает у Telegram текущую кнопку меню выбранного бота, сверяет её с настройкой канала и возвращает результат проверки.
+     * Проверить настройку кнопки меню Telegram-бота
      */
     async telegramMenuButtonCheck(requestParameters: TelegramMenuButtonCheckRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingTelegramMenuButtonResponseDto> {
         const response = await this.telegramMenuButtonCheckRaw(requestParameters, initOverrides);
@@ -832,8 +663,8 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Telegram Mini App .
-     * Telegram Mini App
+     * Создает одноразовую проверку владения Telegram Mini App и возвращает данные для ее прохождения.
+     * Запустить проверку Telegram Mini App лендингов
      */
     async telegramMiniAppVerificationRaw(requestParameters: TelegramMiniAppVerificationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingTelegramMiniAppVerificationResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -864,24 +695,7 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_landings"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_landings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_landings"]],["oauth2-user",["can_manage_landings"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/landings/platform/telegram-mini-app/verification`,
             method: 'POST',
@@ -894,8 +708,8 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Telegram Mini App .
-     * Telegram Mini App
+     * Создает одноразовую проверку владения Telegram Mini App и возвращает данные для ее прохождения.
+     * Запустить проверку Telegram Mini App лендингов
      */
     async telegramMiniAppVerification(requestParameters: TelegramMiniAppVerificationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingTelegramMiniAppVerificationResponseDto> {
         const response = await this.telegramMiniAppVerificationRaw(requestParameters, initOverrides);
@@ -903,8 +717,8 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . - .
-     *
+     * Заменяет настройки аналитики проекта. Применяется ко всем публичным веб-лендингам и каталогу без повторной публикации.
+     * Сохранить счётчики и пиксели лендингов
      */
     async updateAnalyticsRaw(requestParameters: UpdateAnalyticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingAnalyticsSettingsDto>> {
         if (requestParameters['projectId'] == null) {
@@ -935,24 +749,7 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_landings"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_landings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_landings"]],["oauth2-user",["can_manage_landings"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/landings/platform/analytics`,
             method: 'PATCH',
@@ -965,8 +762,8 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . - .
-     *
+     * Заменяет настройки аналитики проекта. Применяется ко всем публичным веб-лендингам и каталогу без повторной публикации.
+     * Сохранить счётчики и пиксели лендингов
      */
     async updateAnalytics(requestParameters: UpdateAnalyticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingAnalyticsSettingsDto> {
         const response = await this.updateAnalyticsRaw(requestParameters, initOverrides);
@@ -974,8 +771,8 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * Telegram-
+     * Сохраняет для кнопки меню канала режим плитки баннеров лендингов проекта.
+     * Настроить плитку баннеров лендингов для меню Telegram-бота
      */
     async updateTelegramMenuButtonBannerGridRaw(requestParameters: UpdateTelegramMenuButtonBannerGridRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingTelegramMenuButtonResponseDto>> {
         if (requestParameters['channelId'] == null) {
@@ -1002,24 +799,7 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_landings"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_landings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_landings"]],["oauth2-user",["can_manage_landings"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/landings/platform/telegram-menu-button/{channelId}/banner-grid`.replace(`{${"channelId"}}`, encodeURIComponent(String(requestParameters['channelId']))),
             method: 'PUT',
@@ -1032,8 +812,8 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * Telegram-
+     * Сохраняет для кнопки меню канала режим плитки баннеров лендингов проекта.
+     * Настроить плитку баннеров лендингов для меню Telegram-бота
      */
     async updateTelegramMenuButtonBannerGrid(requestParameters: UpdateTelegramMenuButtonBannerGridRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingTelegramMenuButtonResponseDto> {
         const response = await this.updateTelegramMenuButtonBannerGridRaw(requestParameters, initOverrides);
@@ -1041,8 +821,8 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * Telegram-
+     * Сохраняет для кнопки меню канала режим списка лендингов проекта с иконками.
+     * Настроить список лендингов с иконками для меню Telegram-бота
      */
     async updateTelegramMenuButtonIconListRaw(requestParameters: UpdateTelegramMenuButtonIconListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingTelegramMenuButtonResponseDto>> {
         if (requestParameters['channelId'] == null) {
@@ -1069,24 +849,7 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_landings"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_landings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_landings"]],["oauth2-user",["can_manage_landings"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/landings/platform/telegram-menu-button/{channelId}/icon-list`.replace(`{${"channelId"}}`, encodeURIComponent(String(requestParameters['channelId']))),
             method: 'PUT',
@@ -1099,8 +862,8 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * Telegram-
+     * Сохраняет для кнопки меню канала режим списка лендингов проекта с иконками.
+     * Настроить список лендингов с иконками для меню Telegram-бота
      */
     async updateTelegramMenuButtonIconList(requestParameters: UpdateTelegramMenuButtonIconListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingTelegramMenuButtonResponseDto> {
         const response = await this.updateTelegramMenuButtonIconListRaw(requestParameters, initOverrides);
@@ -1108,8 +871,8 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Telegram-. .
-     * Telegram-
+     * Привязывает выбранный лендинг к кнопке меню бота в указанном Telegram-канале. Посетитель откроет эту страницу нажатием кнопки.
+     * Привязать лендинг проекта к кнопке меню Telegram-бота
      */
     async updateTelegramMenuButtonLandingRaw(requestParameters: UpdateTelegramMenuButtonLandingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingTelegramMenuButtonResponseDto>> {
         if (requestParameters['channelId'] == null) {
@@ -1143,24 +906,7 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_landings"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_landings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_landings"]],["oauth2-user",["can_manage_landings"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/landings/platform/telegram-menu-button/{channelId}/landing/{landingId}`.replace(`{${"channelId"}}`, encodeURIComponent(String(requestParameters['channelId']))).replace(`{${"landingId"}}`, encodeURIComponent(String(requestParameters['landingId']))),
             method: 'PUT',
@@ -1173,8 +919,8 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Telegram-. .
-     * Telegram-
+     * Привязывает выбранный лендинг к кнопке меню бота в указанном Telegram-канале. Посетитель откроет эту страницу нажатием кнопки.
+     * Привязать лендинг проекта к кнопке меню Telegram-бота
      */
     async updateTelegramMenuButtonLanding(requestParameters: UpdateTelegramMenuButtonLandingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingTelegramMenuButtonResponseDto> {
         const response = await this.updateTelegramMenuButtonLandingRaw(requestParameters, initOverrides);
@@ -1182,8 +928,8 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * Telegram-
+     * Сохраняет для кнопки меню канала режим списка лендингов проекта без изображений.
+     * Настроить список лендингов без изображений для меню Telegram-бота
      */
     async updateTelegramMenuButtonListRaw(requestParameters: UpdateTelegramMenuButtonListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingTelegramMenuButtonResponseDto>> {
         if (requestParameters['channelId'] == null) {
@@ -1210,24 +956,7 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_landings"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_landings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_landings"]],["oauth2-user",["can_manage_landings"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/landings/platform/telegram-menu-button/{channelId}/list`.replace(`{${"channelId"}}`, encodeURIComponent(String(requestParameters['channelId']))),
             method: 'PUT',
@@ -1240,8 +969,8 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * Telegram-
+     * Сохраняет для кнопки меню канала режим списка лендингов проекта без изображений.
+     * Настроить список лендингов без изображений для меню Telegram-бота
      */
     async updateTelegramMenuButtonList(requestParameters: UpdateTelegramMenuButtonListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingTelegramMenuButtonResponseDto> {
         const response = await this.updateTelegramMenuButtonListRaw(requestParameters, initOverrides);
@@ -1249,8 +978,8 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Telegram Mini App .
-     * Telegram Mini App
+     * Сохраняет идентификатор Telegram Mini App и целевой режим открытия лендингов для канала.
+     * Сохранить настройку Telegram Mini App лендингов
      */
     async updateTelegramMiniAppRaw(requestParameters: UpdateTelegramMiniAppRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingTelegramMiniAppResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1281,24 +1010,7 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_landings"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_landings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_landings"]],["oauth2-user",["can_manage_landings"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/landings/platform/telegram-mini-app`,
             method: 'PATCH',
@@ -1311,8 +1023,8 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Telegram Mini App .
-     * Telegram Mini App
+     * Сохраняет идентификатор Telegram Mini App и целевой режим открытия лендингов для канала.
+     * Сохранить настройку Telegram Mini App лендингов
      */
     async updateTelegramMiniApp(requestParameters: UpdateTelegramMiniAppRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingTelegramMiniAppResponseDto> {
         const response = await this.updateTelegramMiniAppRaw(requestParameters, initOverrides);
@@ -1320,8 +1032,8 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * -
+     * Сохраняет режим каталога или выбранный лендинг для главной страницы проекта.
+     * Настроить главную веб-страницу лендингов
      */
     async updateWebRaw(requestParameters: UpdateWebRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingWebSettingsResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1352,24 +1064,7 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_landings"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_landings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_landings"]],["oauth2-user",["can_manage_landings"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/landings/platform/web`,
             method: 'PATCH',
@@ -1382,8 +1077,8 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * -
+     * Сохраняет режим каталога или выбранный лендинг для главной страницы проекта.
+     * Настроить главную веб-страницу лендингов
      */
     async updateWeb(requestParameters: UpdateWebRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingWebSettingsResponseDto> {
         const response = await this.updateWebRaw(requestParameters, initOverrides);
@@ -1391,8 +1086,8 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * VK- .
-     * VK App
+     * Сохраняет для VK-канала цель запуска и автоматическое открытие единственного лендинга в обычном списке.
+     * Настроить лендинг страницы сообщества в VK App
      */
     async vkAppTargetRaw(requestParameters: VkAppTargetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingVkAppResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1423,24 +1118,7 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_landings"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_landings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_landings"]],["oauth2-user",["can_manage_landings"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/landings/platform/vk-app/target`,
             method: 'POST',
@@ -1453,8 +1131,8 @@ export class LandingPlatformSettingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * VK- .
-     * VK App
+     * Сохраняет для VK-канала цель запуска и автоматическое открытие единственного лендинга в обычном списке.
+     * Настроить лендинг страницы сообщества в VK App
      */
     async vkAppTarget(requestParameters: VkAppTargetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingVkAppResponseDto> {
         const response = await this.vkAppTargetRaw(requestParameters, initOverrides);

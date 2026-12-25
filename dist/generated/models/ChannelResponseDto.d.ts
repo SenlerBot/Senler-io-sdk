@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -26,223 +26,223 @@ import type { ChannelConnectionIssueDto } from './ChannelConnectionIssueDto';
 import type { ChannelMigrationStatusDto } from './ChannelMigrationStatusDto';
 import type { EmailChannelDataDto } from './EmailChannelDataDto';
 /**
- * ChannelResponseDto.
+ * Поле ChannelResponseDto.
  * @export
  * @interface ChannelResponseDto
  */
 export interface ChannelResponseDto {
     /**
-     * ID
+     * ID канала
      * @type {string}
      * @memberof ChannelResponseDto
      */
     id: string;
     /**
-     * .
+     * Предупреждения о подключении по сохранённым результатам проверки доступа.
      * @type {Array<ChannelConnectionIssueDto>}
      * @memberof ChannelResponseDto
      */
     connectionIssues?: Array<ChannelConnectionIssueDto>;
     /**
-     * ID
+     * Короткий публичный ID канала
      * @type {string}
      * @memberof ChannelResponseDto
      */
     publicId: string;
     /**
-     * ID Senler
+     * ID канала Senler
      * @type {number}
      * @memberof ChannelResponseDto
      */
     senlerChannelId?: number | null;
     /**
-     *
+     * Название канала
      * @type {string}
      * @memberof ChannelResponseDto
      */
     name?: string | null;
     /**
-     *
+     * Тип канала
      * @type {string}
      * @memberof ChannelResponseDto
      */
     type?: ChannelResponseDtoTypeEnum | null;
     /**
-     * ID . Discord application_id bind flow.
+     * Внешний ID канала. Для Discord это application_id привязанного бота и он управляется bind flow.
      * @type {string}
      * @memberof ChannelResponseDto
      */
     externalId?: string | null;
     /**
-     * URL . Discord metadata .
+     * URL аватара канала. Для Discord синхронизируется из metadata привязанного бота.
      * @type {string}
      * @memberof ChannelResponseDto
      */
     avatarUrl?: string | null;
     /**
-     * ( )
+     * Временно приостановлен (не принимает и не отправляет сообщения)
      * @type {boolean}
      * @memberof ChannelResponseDto
      */
     isPaused: boolean;
     /**
-     * .
+     * Состояние подключения после длительного отсутствия тарифа.
      * @type {string}
      * @memberof ChannelResponseDto
      */
     billingStatus?: ChannelResponseDtoBillingStatusEnum;
     /**
-     * .
+     * Дата остановки приёма за отсутствие тарифа.
      * @type {Date}
      * @memberof ChannelResponseDto
      */
     billingSuspendedAt?: Date | null;
     /**
-     * , .
+     * Причина, по которой подключение требует внимания.
      * @type {string}
      * @memberof ChannelResponseDto
      */
     billingError?: string | null;
     /**
-     * ID
+     * ID проекта
      * @type {string}
      * @memberof ChannelResponseDto
      */
     projectId?: string | null;
     /**
-     *
+     * Дата создания
      * @type {Date}
      * @memberof ChannelResponseDto
      */
     createdAt: Date;
     /**
-     *
+     * Дата обновления
      * @type {Date}
      * @memberof ChannelResponseDto
      */
     updatedAt: Date;
     /**
-     * spaces
+     * Общее количество spaces внутри канала
      * @type {number}
      * @memberof ChannelResponseDto
      */
     spacesCount?: number;
     /**
-     * Telegram- ( type=tg)
+     * Telegram-специфичные данные (только если type=tg)
      * @type {TelegramChannelDataDto}
      * @memberof ChannelResponseDto
      */
     dataTg?: TelegramChannelDataDto;
     /**
-     * VK- ( type=vk)
+     * VK-специфичные данные (только если type=vk)
      * @type {VKChannelDataDto}
      * @memberof ChannelResponseDto
      */
     dataVk?: VKChannelDataDto;
     /**
-     * MAX- ( type=max)
+     * MAX-специфичные данные (только если type=max)
      * @type {MAXChannelDataDto}
      * @memberof ChannelResponseDto
      */
     dataMax?: MAXChannelDataDto;
     /**
-     * Avito- ( type=avito)
+     * Avito-специфичные данные (только если type=avito)
      * @type {AvitoChannelDataDto}
      * @memberof ChannelResponseDto
      */
     dataAvito?: AvitoChannelDataDto;
     /**
-     * Instagram (type=inst)
+     * Состояние подключения Instagram (type=inst)
      * @type {InstChannelDataDto}
      * @memberof ChannelResponseDto
      */
     dataInst?: InstChannelDataDto;
     /**
-     * Facebook (type=facebook)
+     * Состояние подключения Facebook (type=facebook)
      * @type {FacebookChannelDataDto}
      * @memberof ChannelResponseDto
      */
     dataFacebook?: FacebookChannelDataDto;
     /**
-     * WhatsApp (type=whatsapp)
+     * Состояние подключения WhatsApp (type=whatsapp)
      * @type {WhatsAppChannelDataDto}
      * @memberof ChannelResponseDto
      */
     dataWhatsapp?: WhatsAppChannelDataDto;
     /**
-     * Discord- ( type=discord)
+     * Discord-специфичные данные (только если type=discord)
      * @type {DiscordChannelDataDto}
      * @memberof ChannelResponseDto
      */
     dataDiscord?: DiscordChannelDataDto;
     /**
-     * Widget- ( type=widget)
+     * Widget-специфичные данные (только если type=widget)
      * @type {WidgetChannelDataDto}
      * @memberof ChannelResponseDto
      */
     dataWidget?: WidgetChannelDataDto;
     /**
-     * StreamVi- ( type=streamvi)
+     * StreamVi-специфичные данные (только если type=streamvi)
      * @type {StreamViChannelDataDto}
      * @memberof ChannelResponseDto
      */
     dataStreamvi?: StreamViChannelDataDto;
     /**
-     * Email- ( type=email)
+     * Email-специфичные данные (только если type=email)
      * @type {EmailChannelDataDto}
      * @memberof ChannelResponseDto
      */
     dataEmail?: EmailChannelDataDto;
     /**
-     * Senler
+     * Статус привязки Senler к каналу
      * @type {SenlerStatusDto}
      * @memberof ChannelResponseDto
      */
     senler?: SenlerStatusDto;
     /**
-     * (null )
+     * Статус миграции канала (null если миграции нет)
      * @type {ChannelMigrationStatusDto}
      * @memberof ChannelResponseDto
      */
     migration?: ChannelMigrationStatusDto | null;
     /**
-     *
+     * Доступность отложенной догрузки истории после переноса канала
      * @type {ChannelMigrationBackfillDto}
      * @memberof ChannelResponseDto
      */
     migrationBackfill?: ChannelMigrationBackfillDto | null;
     /**
-     *
+     * Эффективный доступ текущего пользователя к этому каналу
      * @type {ChannelAccessDto}
      * @memberof ChannelResponseDto
      */
     access?: ChannelAccessDto;
     /**
-     * API
+     * История канала может быть просканирована внешним API
      * @type {boolean}
      * @memberof ChannelResponseDto
      */
     historySupported?: boolean;
     /**
-     * scan
+     * Статус scan истории канала
      * @type {string}
      * @memberof ChannelResponseDto
      */
     historyScanStatus?: string;
     /**
-     *
+     * История покрыта с
      * @type {Date}
      * @memberof ChannelResponseDto
      */
     historyCoveredFrom?: Date | null;
     /**
-     *
+     * История покрыта по
      * @type {Date}
      * @memberof ChannelResponseDto
      */
     historyCoveredTo?: Date | null;
     /**
-     * scan
+     * Последняя ошибка scan истории
      * @type {string}
      * @memberof ChannelResponseDto
      */

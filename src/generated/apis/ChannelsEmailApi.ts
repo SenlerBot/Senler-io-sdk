@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -55,8 +56,8 @@ export interface GetProvidersRequest {
 export class ChannelsEmailApi extends runtime.BaseAPI {
 
     /**
-     * email- . IMAP SMTP .
-     * Email
+     * Подключает email-ящик к проекту. Проверяет IMAP и SMTP подключения.
+     * Создать Email канал
      */
     async channelsEmailCreateRaw(requestParameters: ChannelsEmailCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<EmailChannelResponseDto>> {
         if (requestParameters['createEmailChannelDto'] == null) {
@@ -76,24 +77,7 @@ export class ChannelsEmailApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_channels"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_channels"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_channels"]],["oauth2-user",["can_manage_channels"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/channels/email`,
             method: 'POST',
@@ -106,8 +90,8 @@ export class ChannelsEmailApi extends runtime.BaseAPI {
     }
 
     /**
-     * email- . IMAP SMTP .
-     * Email
+     * Подключает email-ящик к проекту. Проверяет IMAP и SMTP подключения.
+     * Создать Email канал
      */
     async channelsEmailCreate(requestParameters: ChannelsEmailCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<EmailChannelResponseDto> {
         const response = await this.channelsEmailCreateRaw(requestParameters, initOverrides);
@@ -115,8 +99,8 @@ export class ChannelsEmailApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , IMAP/SMTP Email . .
-     * Email
+     * Обновляет название, пароль, IMAP/SMTP настройки Email канала. Перепроверяет подключение только при изменении настроек соединения.
+     * Обновить настройки Email канала
      */
     async channelsEmailUpdateRaw(requestParameters: ChannelsEmailUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<EmailChannelResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -143,24 +127,7 @@ export class ChannelsEmailApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_channels"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_channels"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_channels"]],["oauth2-user",["can_manage_channels"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/channels/email/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -173,8 +140,8 @@ export class ChannelsEmailApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , IMAP/SMTP Email . .
-     * Email
+     * Обновляет название, пароль, IMAP/SMTP настройки Email канала. Перепроверяет подключение только при изменении настроек соединения.
+     * Обновить настройки Email канала
      */
     async channelsEmailUpdate(requestParameters: ChannelsEmailUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<EmailChannelResponseDto> {
         const response = await this.channelsEmailUpdateRaw(requestParameters, initOverrides);
@@ -182,8 +149,8 @@ export class ChannelsEmailApi extends runtime.BaseAPI {
     }
 
     /**
-     * email- IMAP/SMTP
-     * email-
+     * Возвращает список поддерживаемых email-провайдеров с преднастроенными IMAP/SMTP параметрами
+     * Список пресетов email-провайдеров
      */
     async getProvidersRaw(requestParameters: GetProvidersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<EmailProviderListResponseDto>> {
         const queryParameters: any = {};
@@ -205,8 +172,8 @@ export class ChannelsEmailApi extends runtime.BaseAPI {
     }
 
     /**
-     * email- IMAP/SMTP
-     * email-
+     * Возвращает список поддерживаемых email-провайдеров с преднастроенными IMAP/SMTP параметрами
+     * Список пресетов email-провайдеров
      */
     async getProviders(requestParameters: GetProvidersRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<EmailProviderListResponseDto> {
         const response = await this.getProvidersRaw(requestParameters, initOverrides);

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,43 +14,43 @@
 
 import { mapValues } from '../runtime';
 /**
- * ExportProcessResultDto.
+ * Поле ExportProcessResultDto.
  * @export
  * @interface ExportProcessResultDto
  */
 export interface ExportProcessResultDto {
     /**
-     *
+     * Размер файла в байтах
      * @type {number}
      * @memberof ExportProcessResultDto
      */
     fileSize: number;
     /**
-     *
+     * Формат файла
      * @type {string}
      * @memberof ExportProcessResultDto
      */
     format?: string;
     /**
-     *
+     * Кодировка файла
      * @type {string}
      * @memberof ExportProcessResultDto
      */
     encoding?: string;
     /**
-     * ,
+     * Количество контактов, записанных в файл
      * @type {number}
      * @memberof ExportProcessResultDto
      */
     exportedItems?: number;
     /**
-     * ,
+     * Количество подготовленных контактов, которые исчезли до записи файла
      * @type {number}
      * @memberof ExportProcessResultDto
      */
     missingItems?: number;
     /**
-     *
+     * Время выполнения в миллисекундах
      * @type {number}
      * @memberof ExportProcessResultDto
      */

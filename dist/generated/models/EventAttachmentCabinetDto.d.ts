@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -16,169 +16,169 @@ import type { EventAttachmentContactDto } from './EventAttachmentContactDto';
 import type { AttachmentRecognitionCabinetDto } from './AttachmentRecognitionCabinetDto';
 import type { EventAttachmentLocationDto } from './EventAttachmentLocationDto';
 /**
- * EventAttachmentCabinetDto.
+ * Поле EventAttachmentCabinetDto.
  * @export
  * @interface EventAttachmentCabinetDto
  */
 export interface EventAttachmentCabinetDto {
     /**
-     * ID
+     * ID вложения
      * @type {string}
      * @memberof EventAttachmentCabinetDto
      */
     id: string;
     /**
-     *
+     * Тип вложения
      * @type {string}
      * @memberof EventAttachmentCabinetDto
      */
     type: EventAttachmentCabinetDtoTypeEnum;
     /**
-     * URL . storage_path source_url.
+     * URL для показа вложения. Вычисляется из storage_path или безопасного source_url.
      * @type {string}
      * @memberof EventAttachmentCabinetDto
      */
     contentUrl?: string;
     /**
-     * URL . content_url.
+     * URL превью для списка сообщений. Может совпадать с content_url.
      * @type {string}
      * @memberof EventAttachmentCabinetDto
      */
     previewUrl?: string;
     /**
-     * . .
+     * Внешняя ссылка для открытия вложения на платформе. Не используется как источник просмотра на сайте.
      * @type {string}
      * @memberof EventAttachmentCabinetDto
      */
     externalUrl?: string;
     /**
-     *
+     * Доступные действия с вложением для интерфейса
      * @type {Array<string>}
      * @memberof EventAttachmentCabinetDto
      */
     actions?: Array<EventAttachmentCabinetDtoActionsEnum>;
     /**
-     * ,
+     * Структурная причина недоступности файла, если вложение нельзя открыть штатно
      * @type {string}
      * @memberof EventAttachmentCabinetDto
      */
     errorCode?: EventAttachmentCabinetDtoErrorCodeEnum;
     /**
-     *
+     * Имя файла
      * @type {string}
      * @memberof EventAttachmentCabinetDto
      */
     fileName?: string;
     /**
-     * ()
+     * Размер файла (байты)
      * @type {number}
      * @memberof EventAttachmentCabinetDto
      */
     fileSize?: number;
     /**
-     * MIME
+     * MIME тип
      * @type {string}
      * @memberof EventAttachmentCabinetDto
      */
     mimeType?: string;
     /**
-     *
+     * Ширина
      * @type {number}
      * @memberof EventAttachmentCabinetDto
      */
     width?: number;
     /**
-     *
+     * Высота
      * @type {number}
      * @memberof EventAttachmentCabinetDto
      */
     height?: number;
     /**
-     * ()
+     * Длительность (миллисекунды)
      * @type {number}
      * @memberof EventAttachmentCabinetDto
      */
     durationSeconds?: number;
     /**
-     *
+     * Флаги вложения
      * @type {AttachmentFlagsDto}
      * @memberof EventAttachmentCabinetDto
      */
     flags?: AttachmentFlagsDto;
     /**
-     *
+     * Время создания
      * @type {Date}
      * @memberof EventAttachmentCabinetDto
      */
     createdAt?: Date;
     /**
-     *
+     * Единый статус подготовки и доступности вложения
      * @type {string}
      * @memberof EventAttachmentCabinetDto
      */
     status?: EventAttachmentCabinetDtoStatusEnum;
     /**
-     *
+     * Статус распознавания вложения
      * @type {string}
      * @memberof EventAttachmentCabinetDto
      */
     recognitionStatus?: EventAttachmentCabinetDtoRecognitionStatusEnum;
     /**
-     * ( , )
+     * Данные распознавания (расшифровка голоса, описание изображения)
      * @type {AttachmentRecognitionCabinetDto}
      * @memberof EventAttachmentCabinetDto
      */
     recognition?: AttachmentRecognitionCabinetDto;
     /**
-     * ,
+     * Данные генерации для файлов, созданных агентом
      * @type {AttachmentGenerationDto}
      * @memberof EventAttachmentCabinetDto
      */
     generation?: AttachmentGenerationDto;
     /**
-     *
+     * Статус доставки вложения на внешнюю платформу
      * @type {string}
      * @memberof EventAttachmentCabinetDto
      */
     deliveryStatus?: EventAttachmentCabinetDtoDeliveryStatusEnum;
     /**
-     *
+     * Текущий этап доставки вложения на платформу
      * @type {string}
      * @memberof EventAttachmentCabinetDto
      */
     deliveryStage?: EventAttachmentCabinetDtoDeliveryStageEnum;
     /**
-     *
+     * Техническая ошибка доставки вложения
      * @type {string}
      * @memberof EventAttachmentCabinetDto
      */
     deliveryError?: string;
     /**
-     *
+     * Тип платформы
      * @type {string}
      * @memberof EventAttachmentCabinetDto
      */
     platformType?: EventAttachmentCabinetDtoPlatformTypeEnum;
     /**
-     * non-file attachment
+     * Структурные данные контакта для non-file attachment
      * @type {EventAttachmentContactDto}
      * @memberof EventAttachmentCabinetDto
      */
     contact?: EventAttachmentContactDto;
     /**
-     * non-file attachment
+     * Структурные данные местоположения для non-file attachment
      * @type {EventAttachmentLocationDto}
      * @memberof EventAttachmentCabinetDto
      */
     location?: EventAttachmentLocationDto;
     /**
-     * non-file attachment
+     * Структурные данные предпросмотра ссылки для non-file attachment
      * @type {EventAttachmentLinkDto}
      * @memberof EventAttachmentCabinetDto
      */
     link?: EventAttachmentLinkDto;
     /**
-     *
+     * Время загрузки
      * @type {Date}
      * @memberof EventAttachmentCabinetDto
      */

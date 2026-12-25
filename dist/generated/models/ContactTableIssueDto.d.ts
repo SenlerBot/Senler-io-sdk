@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * ContactTableIssueDto.
+ * Поле ContactTableIssueDto.
  * @export
  * @interface ContactTableIssueDto
  */
 export interface ContactTableIssueDto {
     /**
-     *
+     * Номер записи исходного файла
      * @type {number}
      * @memberof ContactTableIssueDto
      */
     row: number;
     /**
-     *
+     * Код причины ошибки
      * @type {string}
      * @memberof ContactTableIssueDto
      */
     code: string;
     /**
-     *
+     * Поле или переменная назначения
      * @type {string}
      * @memberof ContactTableIssueDto
      */

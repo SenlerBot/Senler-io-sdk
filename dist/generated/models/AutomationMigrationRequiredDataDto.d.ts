@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,31 +11,31 @@
  */
 import type { AutomationMigrationStepDto } from './AutomationMigrationStepDto';
 /**
- * AutomationMigrationRequiredDataDto.
+ * Поле AutomationMigrationRequiredDataDto.
  * @export
  * @interface AutomationMigrationRequiredDataDto
  */
 export interface AutomationMigrationRequiredDataDto {
     /**
-     * ID , .
+     * ID шагов, для которых нужно подтвердить перенос.
      * @type {Array<string>}
      * @memberof AutomationMigrationRequiredDataDto
      */
     missingNodeIds: Array<string>;
     /**
-     * , . .
+     * Только шаги, требующие выбора. Настройки и связи схемы не возвращаются.
      * @type {Array<AutomationMigrationStepDto>}
      * @memberof AutomationMigrationRequiredDataDto
      */
     steps: Array<AutomationMigrationStepDto>;
     /**
-     * .
+     * Проверенная ревизия черновика.
      * @type {number}
      * @memberof AutomationMigrationRequiredDataDto
      */
     draftRevision: number;
     /**
-     * ID , .
+     * ID опубликованной версии, из которой выполняется перенос.
      * @type {string}
      * @memberof AutomationMigrationRequiredDataDto
      */

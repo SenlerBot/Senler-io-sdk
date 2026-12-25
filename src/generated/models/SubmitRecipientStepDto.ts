@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,31 +14,31 @@
 
 import { mapValues } from '../runtime';
 /**
- * SubmitRecipientStepDto.
+ * Поле SubmitRecipientStepDto.
  * @export
  * @interface SubmitRecipientStepDto
  */
 export interface SubmitRecipientStepDto {
     /**
-     * . .
+     * Повторно применить уже завершённый или пропущенный шаг. Без флага завершённый шаг обрабатывается идемпотентно.
      * @type {boolean}
      * @memberof SubmitRecipientStepDto
      */
     reconfigure?: boolean;
     /**
-     * ID assign_agent_to_dialog
+     * ID диалога для шага assign_agent_to_dialog
      * @type {string}
      * @memberof SubmitRecipientStepDto
      */
     dialogId?: string;
     /**
-     * ID , 24 . channel_id, .
+     * ID контакта в проекте, 24 шестнадцатеричных символа. Канал указывается отдельно в channel_id, если метод поддерживает выбор канала.
      * @type {string}
      * @memberof SubmitRecipientStepDto
      */
     contactId?: string;
     /**
-     *
+     * Канал выбранного контакта для личной переписки
      * @type {string}
      * @memberof SubmitRecipientStepDto
      */

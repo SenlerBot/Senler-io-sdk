@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,19 +14,19 @@
 
 import { mapValues } from '../runtime';
 /**
- * SyncContactActionDto.
+ * Поле SyncContactActionDto.
  * @export
  * @interface SyncContactActionDto
  */
 export interface SyncContactActionDto {
     /**
-     * ( rate limit)
+     * Форсировать обновление даже если недавно синхронизировали (игнорировать rate limit)
      * @type {boolean}
      * @memberof SyncContactActionDto
      */
     force?: boolean;
     /**
-     * , .
+     * Канал, из которого нужно обновить профиль.
      * @type {string}
      * @memberof SyncContactActionDto
      */

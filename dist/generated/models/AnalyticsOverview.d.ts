@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,49 +10,49 @@
  * Do not edit the class manually.
  */
 /**
- * AnalyticsOverview.
+ * Поле AnalyticsOverview.
  * @export
  * @interface AnalyticsOverview
  */
 export interface AnalyticsOverview {
     /**
-     *
+     * Всего событий
      * @type {number}
      * @memberof AnalyticsOverview
      */
     totalEvents: number;
     /**
-     *
+     * Активных диалогов
      * @type {number}
      * @memberof AnalyticsOverview
      */
     activeDialogs: number;
     /**
-     *
+     * Уникальных серверов
      * @type {number}
      * @memberof AnalyticsOverview
      */
     serversUsed: number;
     /**
-     *
+     * Количество ошибок
      * @type {number}
      * @memberof AnalyticsOverview
      */
     errorCount: number;
     /**
-     *
+     * Откаченных событий
      * @type {number}
      * @memberof AnalyticsOverview
      */
     rolledBackEvents: number;
     /**
-     *
+     * Уникальных агентов
      * @type {number}
      * @memberof AnalyticsOverview
      */
     uniqueAgents: number;
     /**
-     *
+     * Уникальных проектов
      * @type {number}
      * @memberof AnalyticsOverview
      */

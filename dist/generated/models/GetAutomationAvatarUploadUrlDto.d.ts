@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * GetAutomationAvatarUploadUrlDto.
+ * Поле GetAutomationAvatarUploadUrlDto.
  * @export
  * @interface GetAutomationAvatarUploadUrlDto
  */
 export interface GetAutomationAvatarUploadUrlDto {
     /**
-     *
+     * Точный размер загружаемого файла в байтах
      * @type {number}
      * @memberof GetAutomationAvatarUploadUrlDto
      */
     fileSize: number;
     /**
-     * MIME- .
+     * MIME-тип изображения.
      * @type {string}
      * @memberof GetAutomationAvatarUploadUrlDto
      */
     fileType: string;
     /**
-     * .
+     * Исходное имя файла.
      * @type {string}
      * @memberof GetAutomationAvatarUploadUrlDto
      */

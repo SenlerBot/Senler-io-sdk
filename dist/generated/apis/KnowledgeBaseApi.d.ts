@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -313,523 +313,523 @@ export interface UpdateTablesRowsVisibilityRequest {
  */
 export declare class KnowledgeBaseApi extends runtime.BaseAPI {
     /**
-     * . ID . Idempotency-Key.
-     * ZIP-
+     * Загружает архив и запускает фоновый импорт. Возвращает ID операции для проверки прогресса. При повторе запроса используйте тот же Idempotency-Key.
+     * Запустить импорт ZIP-архива в базу данных
      */
     archiveImportsRaw(requestParameters: ArchiveImportsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeArchiveImportOperationResponseDto>>;
     /**
-     * . ID . Idempotency-Key.
-     * ZIP-
+     * Загружает архив и запускает фоновый импорт. Возвращает ID операции для проверки прогресса. При повторе запроса используйте тот же Idempotency-Key.
+     * Запустить импорт ZIP-архива в базу данных
      */
     archiveImports(requestParameters: ArchiveImportsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeArchiveImportOperationResponseDto>;
     /**
-     * , . ZIP .
-     * ZIP-
+     * Отменяет только импорт, который ждёт решения по дубликатам. Удаляет сохранённый ZIP и освобождает проект для нового импорта.
+     * Отменить импорт ZIP-архива при дублях
      */
     deleteArchiveImportsRaw(requestParameters: DeleteArchiveImportsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
     /**
-     * , . ZIP .
-     * ZIP-
+     * Отменяет только импорт, который ждёт решения по дубликатам. Удаляет сохранённый ZIP и освобождает проект для нового импорта.
+     * Отменить импорт ZIP-архива при дублях
      */
     deleteArchiveImports(requestParameters: DeleteArchiveImportsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
     /**
-     * .
-     *
+     * Мягко удаляет папку из базы данных проекта.
+     * Удалить папку базы данных
      */
     deleteFoldersRaw(requestParameters: DeleteFoldersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
     /**
-     * .
-     *
+     * Мягко удаляет папку из базы данных проекта.
+     * Удалить папку базы данных
      */
     deleteFolders(requestParameters: DeleteFoldersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
     /**
-     * .
-     *
+     * Мягко удаляет таблицу из базы данных проекта.
+     * Удалить таблицу базы данных
      */
     deleteTablesRaw(requestParameters: DeleteTablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
     /**
-     * .
-     *
+     * Мягко удаляет таблицу из базы данных проекта.
+     * Удалить таблицу базы данных
      */
     deleteTables(requestParameters: DeleteTablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
     /**
-     * .
-     *
+     * Удаляет указанное количество колонок из листа таблицы базы данных.
+     * Удалить колонки таблицы
      */
     deleteTablesColumnsRaw(requestParameters: DeleteTablesColumnsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableMutationResponseDto>>;
     /**
-     * .
-     *
+     * Удаляет указанное количество колонок из листа таблицы базы данных.
+     * Удалить колонки таблицы
      */
     deleteTablesColumns(requestParameters: DeleteTablesColumnsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableMutationResponseDto>;
     /**
-     * sheet changeset. start_row 1-based .
-     *
+     * Удаляет строки листа через sheet changeset. start_row задаётся как 1-based номер строки.
+     * Удалить строки таблицы
      */
     deleteTablesRowsRaw(requestParameters: DeleteTablesRowsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableMutationResponseDto>>;
     /**
-     * sheet changeset. start_row 1-based .
-     *
+     * Удаляет строки листа через sheet changeset. start_row задаётся как 1-based номер строки.
+     * Удалить строки таблицы
      */
     deleteTablesRows(requestParameters: DeleteTablesRowsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableMutationResponseDto>;
     /**
-     * Markdown- .
-     *
+     * Создаёт Markdown- или текстовый файл в базе данных проекта.
+     * Создать текстовый файл базы данных
      */
     filesRaw(requestParameters: FilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeFileResponseDto>>;
     /**
-     * Markdown- .
-     *
+     * Создаёт Markdown- или текстовый файл в базе данных проекта.
+     * Создать текстовый файл базы данных
      */
     files(requestParameters: FilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeFileResponseDto>;
     /**
-     * PNG, JPEG, WebP GIF . 20 40 . image_recognition_mode .
-     * URL attachment_id
+     * Сохраняет оригинал PNG, JPEG, WebP или GIF в указанную папку через обычную загрузку базы данных. Максимум 20 МБ и 40 мегапикселей. Распознавание определяется image_recognition_mode и выполняется существующей очередью.
+     * Загрузить изображение в базу данных по URL или attachment_id
      */
     filesFromUrlRaw(requestParameters: FilesFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeFileResponseDto>>;
     /**
-     * PNG, JPEG, WebP GIF . 20 40 . image_recognition_mode .
-     * URL attachment_id
+     * Сохраняет оригинал PNG, JPEG, WebP или GIF в указанную папку через обычную загрузку базы данных. Максимум 20 МБ и 40 мегапикселей. Распознавание определяется image_recognition_mode и выполняется существующей очередью.
+     * Загрузить изображение в базу данных по URL или attachment_id
      */
     filesFromUrl(requestParameters: FilesFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeFileResponseDto>;
     /**
-     * ZIP .
-     *
+     * Сканирует файл или ZIP без импорта и возвращает варианты стоимости и времени.
+     * Оценить распознавание изображений перед загрузкой
      */
     filesRecognitionEstimateRaw(requestParameters: FilesRecognitionEstimateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeImageRecognitionEstimateResponseDto>>;
     /**
-     * ZIP .
-     *
+     * Сканирует файл или ZIP без импорта и возвращает варианты стоимости и времени.
+     * Оценить распознавание изображений перед загрузкой
      */
     filesRecognitionEstimate(requestParameters: FilesRecognitionEstimateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeImageRecognitionEstimateResponseDto>;
     /**
-     * , .
-     *
+     * Загружает исходный файл, сохраняет оригинал и извлекает поддерживаемый текстовый контент.
+     * Загрузить файл базы данных
      */
     filesUploadRaw(requestParameters: FilesUploadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeFileResponseDto>>;
     /**
-     * , .
-     *
+     * Загружает исходный файл, сохраняет оригинал и извлекает поддерживаемый текстовый контент.
+     * Загрузить файл базы данных
      */
     filesUpload(requestParameters: FilesUploadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeFileResponseDto>;
     /**
-     * .
-     *
+     * Создаёт папку в базе данных проекта.
+     * Создать папку базы данных
      */
     foldersRaw(requestParameters: FoldersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeFolderResponseDto>>;
     /**
-     * .
-     *
+     * Создаёт папку в базе данных проекта.
+     * Создать папку базы данных
      */
     folders(requestParameters: FoldersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeFolderResponseDto>;
     /**
-     * ID , .
-     * ZIP-
+     * Позволяет восстановить ID и состояние операции, если клиент не получил ответ на запрос загрузки.
+     * Найти фоновый импорт ZIP-архива по ключу идемпотентности
      */
     getArchiveImportsRaw(requestParameters: GetArchiveImportsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeArchiveImportOperationResponseDto>>;
     /**
-     * ID , .
-     * ZIP-
+     * Позволяет восстановить ID и состояние операции, если клиент не получил ответ на запрос загрузки.
+     * Найти фоновый импорт ZIP-архива по ключу идемпотентности
      */
     getArchiveImports(requestParameters: GetArchiveImportsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeArchiveImportOperationResponseDto>;
     /**
-     * operationId , . include_result=true.
-     * ZIP-
+     * По operationId возвращает этап, прогресс и последнюю ошибку. Для получения полного результата передайте include_result=true.
+     * Проверить статус импорта ZIP-архива базы данных
      */
     getArchiveImports2Raw(requestParameters: GetArchiveImports2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeArchiveImportOperationResponseDto>>;
     /**
-     * operationId , . include_result=true.
-     * ZIP-
+     * По operationId возвращает этап, прогресс и последнюю ошибку. Для получения полного результата передайте include_result=true.
+     * Проверить статус импорта ZIP-архива базы данных
      */
     getArchiveImports2(requestParameters: GetArchiveImports2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeArchiveImportOperationResponseDto>;
     /**
-     * .
-     *
+     * Используется издателями для проверки актуальности ресурсов отдельно от ключа идемпотентности конкретной передачи.
+     * Найти последний завершённый импорт такого же содержимого
      */
     getArchiveImportsContentRaw(requestParameters: GetArchiveImportsContentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeArchiveImportOperationResponseDto>>;
     /**
-     * .
-     *
+     * Используется издателями для проверки актуальности ресурсов отдельно от ключа идемпотентности конкретной передачи.
+     * Найти последний завершённый импорт такого же содержимого
      */
     getArchiveImportsContent(requestParameters: GetArchiveImportsContentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeArchiveImportOperationResponseDto>;
     /**
-     * NDJSON .
-     *
+     * Возвращает NDJSON с готовыми описаниями изображений для переноса в другой архив базы данных.
+     * Выгрузить переносимые описания изображений папки
      */
     getImageContextsExportRaw(requestParameters: GetImageContextsExportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<string>>;
     /**
-     * NDJSON .
-     *
+     * Возвращает NDJSON с готовыми описаниями изображений для переноса в другой архив базы данных.
+     * Выгрузить переносимые описания изображений папки
      */
     getImageContextsExport(requestParameters: GetImageContextsExportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<string>;
     /**
-     * , AI-.
-     *
+     * Возвращает прогресс запуска, предварительную оценку и фактически учтённые AI-расходы.
+     * Получить состояние распознавания изображений
      */
     getImageRecognitionRunsRaw(requestParameters: GetImageRecognitionRunsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeImageRecognitionRunResponseDto>>;
     /**
-     * , AI-.
-     *
+     * Возвращает прогресс запуска, предварительную оценку и фактически учтённые AI-расходы.
+     * Получить состояние распознавания изображений
      */
     getImageRecognitionRuns(requestParameters: GetImageRecognitionRunsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeImageRecognitionRunResponseDto>;
     /**
-     * , .
-     *
+     * Возвращает папки, файлы и таблицы из выбранной родительской папки.
+     * Получить ресурсы базы данных
      */
     getResourcesRaw(requestParameters: GetResourcesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeResourceListResponseDto>>;
     /**
-     * , .
-     *
+     * Возвращает папки, файлы и таблицы из выбранной родительской папки.
+     * Получить ресурсы базы данных
      */
     getResources(requestParameters: GetResourcesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeResourceListResponseDto>;
     /**
-     * ID. , .
-     * ,
+     * Выберите ресурсы проекта по ID. Возвращает названия, статусы и другие свойства без текста файлов и ячеек таблиц.
+     * Получить сведения о выбранных папках, файлах и таблицах
      */
     getResourcesMetadataRaw(requestParameters: GetResourcesMetadataRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeResourceListResponseDto>>;
     /**
-     * ID. , .
-     * ,
+     * Выберите ресурсы проекта по ID. Возвращает названия, статусы и другие свойства без текста файлов и ячеек таблиц.
+     * Получить сведения о выбранных папках, файлах и таблицах
      */
     getResourcesMetadata(requestParameters: GetResourcesMetadataRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeResourceListResponseDto>;
     /**
-     * , ID .
-     *
+     * Возвращает выбранные папки, файлы и таблицы по их ID внутри одного проекта.
+     * Получить выбранные ресурсы базы данных
      */
     getResourcesResolveRaw(requestParameters: GetResourcesResolveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeResourcesResponseDto>>;
     /**
-     * , ID .
-     *
+     * Возвращает выбранные папки, файлы и таблицы по их ID внутри одного проекта.
+     * Получить выбранные ресурсы базы данных
      */
     getResourcesResolve(requestParameters: GetResourcesResolveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeResourcesResponseDto>;
     /**
-     * , .
-     * ,
+     * Ищет активные папки, файлы и таблицы базы данных по текстовому запросу.
+     * Найти папки, файлы и таблицы базы данных по названию или содержимому
      */
     getSearchRaw(requestParameters: GetSearchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PaginatedKnowledgeBaseSearchResponseDto>>;
     /**
-     * , .
-     * ,
+     * Ищет активные папки, файлы и таблицы базы данных по текстовому запросу.
+     * Найти папки, файлы и таблицы базы данных по названию или содержимому
      */
     getSearch(requestParameters: GetSearchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PaginatedKnowledgeBaseSearchResponseDto>;
     /**
-     * .
-     *
+     * Возвращает идентификаторы и названия доступных таблиц проекта для выбора в интерфейсе.
+     * Найти таблицы проекта без загрузки содержимого
      */
     getTableReferencesRaw(requestParameters: GetTableReferencesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<ProjectReferenceDto>>>;
     /**
-     * .
-     *
+     * Возвращает идентификаторы и названия доступных таблиц проекта для выбора в интерфейсе.
+     * Найти таблицы проекта без загрузки содержимого
      */
     getTableReferences(requestParameters: GetTableReferencesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<ProjectReferenceDto>>;
     /**
-     * .
-     *
+     * Возвращает одну таблицу базы данных в найденном проекте.
+     * Получить таблицу базы данных
      */
     getTablesRaw(requestParameters: GetTablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает одну таблицу базы данных в найденном проекте.
+     * Получить таблицу базы данных
      */
     getTables(requestParameters: GetTablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableResponseDto>;
     /**
-     * A1 notation, A1:D20. .
-     *
+     * Читает диапазон в A1 notation, например A1:D20. Используйте для проверки текущего содержимого перед изменением.
+     * Прочитать диапазон ячеек таблицы
      */
     getTablesRangeRaw(requestParameters: GetTablesRangeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableRangeResponseDto>>;
     /**
-     * A1 notation, A1:D20. .
-     *
+     * Читает диапазон в A1 notation, например A1:D20. Используйте для проверки текущего содержимого перед изменением.
+     * Прочитать диапазон ячеек таблицы
      */
     getTablesRange(requestParameters: GetTablesRangeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableRangeResponseDto>;
     /**
-     * . ID, , , .
-     *
+     * Показывает структуру таблицы базы данных. Для каждого листа возвращает ID, название, число строк и столбцов, а также заголовки колонок из первой строки.
+     * Показать листы и столбцы таблицы базы данных
      */
     getTablesSchemaRaw(requestParameters: GetTablesSchemaRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableSchemaResponseDto>>;
     /**
-     * . ID, , , .
-     *
+     * Показывает структуру таблицы базы данных. Для каждого листа возвращает ID, название, число строк и столбцов, а также заголовки колонок из первой строки.
+     * Показать листы и столбцы таблицы базы данных
      */
     getTablesSchema(requestParameters: GetTablesSchemaRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableSchemaResponseDto>;
     /**
-     * .
-     *
+     * Мягко удаляет файл из базы данных проекта.
+     * Удалить файл базы данных
      */
     knowledgeBaseDeleteFilesRaw(requestParameters: KnowledgeBaseDeleteFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
     /**
-     * .
-     *
+     * Мягко удаляет файл из базы данных проекта.
+     * Удалить файл базы данных
      */
     knowledgeBaseDeleteFiles(requestParameters: KnowledgeBaseDeleteFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
     /**
-     * .
-     *
+     * Возвращает один файл базы данных в найденном проекте.
+     * Получить файл базы данных
      */
     knowledgeBaseGetFilesRaw(requestParameters: KnowledgeBaseGetFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeFileResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает один файл базы данных в найденном проекте.
+     * Получить файл базы данных
      */
     knowledgeBaseGetFiles(requestParameters: KnowledgeBaseGetFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeFileResponseDto>;
     /**
-     * . JSON API MCP ; CSV/XLSX .
-     *
+     * Создаёт пустой табличный ресурс в базе данных проекта. Для заполнения через JSON API или MCP используйте типизированное добавление строк; загрузка CSV/XLSX нужна только при наличии файла.
+     * Создать таблицу базы данных
      */
     tablesRaw(requestParameters: TablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableResponseDto>>;
     /**
-     * . JSON API MCP ; CSV/XLSX .
-     *
+     * Создаёт пустой табличный ресурс в базе данных проекта. Для заполнения через JSON API или MCP используйте типизированное добавление строк; загрузка CSV/XLSX нужна только при наличии файла.
+     * Создать таблицу базы данных
      */
     tables(requestParameters: TablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableResponseDto>;
     /**
-     * .
-     *
+     * Вставляет указанное количество колонок в лист таблицы базы данных.
+     * Вставить колонки таблицы
      */
     tablesColumnsInsertRaw(requestParameters: TablesColumnsInsertRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableMutationResponseDto>>;
     /**
-     * .
-     *
+     * Вставляет указанное количество колонок в лист таблицы базы данных.
+     * Вставить колонки таблицы
      */
     tablesColumnsInsert(requestParameters: TablesColumnsInsertRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableMutationResponseDto>;
     /**
-     * .
-     *
+     * Перемещает диапазон колонок внутри листа таблицы базы данных.
+     * Переместить колонки таблицы
      */
     tablesColumnsMoveRaw(requestParameters: TablesColumnsMoveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableMutationResponseDto>>;
     /**
-     * .
-     *
+     * Перемещает диапазон колонок внутри листа таблицы базы данных.
+     * Переместить колонки таблицы
      */
     tablesColumnsMove(requestParameters: TablesColumnsMoveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableMutationResponseDto>;
     /**
-     * .
-     *
+     * Очищает содержимое и оформление указанного диапазона ячеек таблицы.
+     * Очистить диапазон таблицы
      */
     tablesRangeClearRaw(requestParameters: TablesRangeClearRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableMutationResponseDto>>;
     /**
-     * .
-     *
+     * Очищает содержимое и оформление указанного диапазона ячеек таблицы.
+     * Очистить диапазон таблицы
      */
     tablesRangeClear(requestParameters: TablesRangeClearRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableMutationResponseDto>;
     /**
-     * .
-     *
+     * Копирует диапазон ячеек в указанную стартовую ячейку того же или другого листа.
+     * Скопировать диапазон таблицы
      */
     tablesRangeCopyRaw(requestParameters: TablesRangeCopyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableMutationResponseDto>>;
     /**
-     * .
-     *
+     * Копирует диапазон ячеек в указанную стартовую ячейку того же или другого листа.
+     * Скопировать диапазон таблицы
      */
     tablesRangeCopy(requestParameters: TablesRangeCopyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableMutationResponseDto>;
     /**
-     * .
-     *
+     * Объединяет ячейки указанного диапазона таблицы базы данных.
+     * Объединить ячейки диапазона
      */
     tablesRangeMergeRaw(requestParameters: TablesRangeMergeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableMutationResponseDto>>;
     /**
-     * .
-     *
+     * Объединяет ячейки указанного диапазона таблицы базы данных.
+     * Объединить ячейки диапазона
      */
     tablesRangeMerge(requestParameters: TablesRangeMergeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableMutationResponseDto>;
     /**
-     * .
-     *
+     * Перемещает диапазон ячеек в указанную стартовую ячейку того же или другого листа.
+     * Переместить диапазон таблицы
      */
     tablesRangeMoveRaw(requestParameters: TablesRangeMoveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableMutationResponseDto>>;
     /**
-     * .
-     *
+     * Перемещает диапазон ячеек в указанную стартовую ячейку того же или другого листа.
+     * Переместить диапазон таблицы
      */
     tablesRangeMove(requestParameters: TablesRangeMoveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableMutationResponseDto>;
     /**
-     * .
-     *
+     * Разъединяет объединённые ячейки в указанном диапазоне таблицы базы данных.
+     * Разъединить ячейки диапазона
      */
     tablesRangeUnmergeRaw(requestParameters: TablesRangeUnmergeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableMutationResponseDto>>;
     /**
-     * .
-     *
+     * Разъединяет объединённые ячейки в указанном диапазоне таблицы базы данных.
+     * Разъединить ячейки диапазона
      */
     tablesRangeUnmerge(requestParameters: TablesRangeUnmergeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableMutationResponseDto>;
     /**
-     * . row_index column_index 0 ; . JSON API MCP .
-     *
+     * Добавляет прямоугольный блок после последней используемой строки. row_index и column_index считаются с 0 внутри переданного блока; неуказанные ячейки остаются пустыми. Подходит для заполнения пустой таблицы через JSON API или MCP без загрузки файла.
+     * Добавить строки из явно типизированных ячеек
      */
     tablesRowsRaw(requestParameters: TablesRowsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableMutationResponseDto>>;
     /**
-     * . row_index column_index 0 ; . JSON API MCP .
-     *
+     * Добавляет прямоугольный блок после последней используемой строки. row_index и column_index считаются с 0 внутри переданного блока; неуказанные ячейки остаются пустыми. Подходит для заполнения пустой таблицы через JSON API или MCP без загрузки файла.
+     * Добавить строки из явно типизированных ячеек
      */
     tablesRows(requestParameters: TablesRowsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableMutationResponseDto>;
     /**
-     * .
-     *
+     * Вставляет указанное количество строк в лист таблицы базы данных.
+     * Вставить строки таблицы
      */
     tablesRowsInsertRaw(requestParameters: TablesRowsInsertRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableMutationResponseDto>>;
     /**
-     * .
-     *
+     * Вставляет указанное количество строк в лист таблицы базы данных.
+     * Вставить строки таблицы
      */
     tablesRowsInsert(requestParameters: TablesRowsInsertRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableMutationResponseDto>;
     /**
-     * .
-     *
+     * Перемещает диапазон строк внутри листа таблицы базы данных.
+     * Переместить строки таблицы
      */
     tablesRowsMoveRaw(requestParameters: TablesRowsMoveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableMutationResponseDto>>;
     /**
-     * .
-     *
+     * Перемещает диапазон строк внутри листа таблицы базы данных.
+     * Переместить строки таблицы
      */
     tablesRowsMove(requestParameters: TablesRowsMoveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableMutationResponseDto>;
     /**
-     * , (equals) (contains). . header_range data_range . , . total . group_by rows, groups total_groups.
-     *
+     * Фильтрует строки листа по значению в столбце, целиком (equals) или по части текста (contains). Шапка по умолчанию в первой строке. Задайте header_range для другой шапки и data_range для ограничения поиска. Поддерживает выбор столбцов, сортировку и страницы. total — число всех совпадений. При group_by возвращает пустой rows, группы с их счётчиками в groups и число групп в total_groups.
+     * Найти строки таблицы по значениям в столбцах
      */
     tablesRowsQueryRaw(requestParameters: TablesRowsQueryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableRowsResponseDto>>;
     /**
-     * , (equals) (contains). . header_range data_range . , . total . group_by rows, groups total_groups.
-     *
+     * Фильтрует строки листа по значению в столбце, целиком (equals) или по части текста (contains). Шапка по умолчанию в первой строке. Задайте header_range для другой шапки и data_range для ограничения поиска. Поддерживает выбор столбцов, сортировку и страницы. total — число всех совпадений. При group_by возвращает пустой rows, группы с их счётчиками в groups и число групп в total_groups.
+     * Найти строки таблицы по значениям в столбцах
      */
     tablesRowsQuery(requestParameters: TablesRowsQueryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableRowsResponseDto>;
     /**
-     * .
-     *
+     * Запускает сервис таблиц при необходимости и возвращает сессию совместной работы.
+     * Создать совместную сессию таблицы
      */
     tablesSheetSessionRaw(requestParameters: TablesSheetSessionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableSheetSessionResponseDto>>;
     /**
-     * .
-     *
+     * Запускает сервис таблиц при необходимости и возвращает сессию совместной работы.
+     * Создать совместную сессию таблицы
      */
     tablesSheetSession(requestParameters: TablesSheetSessionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableSheetSessionResponseDto>;
     /**
-     * CSV- XLSX-.
-     *
+     * Создаёт табличный ресурс базы данных из CSV- или XLSX-файла.
+     * Загрузить таблицу базы данных
      */
     tablesUploadRaw(requestParameters: TablesUploadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableResponseDto>>;
     /**
-     * CSV- XLSX-.
-     *
+     * Создаёт табличный ресурс базы данных из CSV- или XLSX-файла.
+     * Загрузить таблицу базы данных
      */
     tablesUpload(requestParameters: TablesUploadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableResponseDto>;
     /**
-     * ZIP, .
-     *
+     * Использует уже сохранённый ZIP, поэтому передавать архив повторно не нужно.
+     * Продолжить импорт после выбора способа обработки дублей
      */
     updateArchiveImportsResolutionRaw(requestParameters: UpdateArchiveImportsResolutionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeArchiveImportOperationResponseDto>>;
     /**
-     * ZIP, .
-     *
+     * Использует уже сохранённый ZIP, поэтому передавать архив повторно не нужно.
+     * Продолжить импорт после выбора способа обработки дублей
      */
     updateArchiveImportsResolution(requestParameters: UpdateArchiveImportsResolutionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeArchiveImportOperationResponseDto>;
     /**
-     * , , . , ID folder_id.
-     *
+     * Меняет название, содержимое, настройки и активность файла. Чтобы переместить файл в другую папку, передайте её ID в folder_id.
+     * Изменить или переместить файл базы данных
      */
     updateFilesRaw(requestParameters: UpdateFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeFileResponseDto>>;
     /**
-     * , , . , ID folder_id.
-     *
+     * Меняет название, содержимое, настройки и активность файла. Чтобы переместить файл в другую папку, передайте её ID в folder_id.
+     * Изменить или переместить файл базы данных
      */
     updateFiles(requestParameters: UpdateFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeFileResponseDto>;
     /**
-     * . , ID parent_folder_id.
-     *
+     * Меняет название и активность папки. Чтобы переместить папку, передайте ID новой родительской папки в parent_folder_id.
+     * Переименовать или переместить папку базы данных
      */
     updateFoldersRaw(requestParameters: UpdateFoldersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeFolderResponseDto>>;
     /**
-     * . , ID parent_folder_id.
-     *
+     * Меняет название и активность папки. Чтобы переместить папку, передайте ID новой родительской папки в parent_folder_id.
+     * Переименовать или переместить папку базы данных
      */
     updateFolders(requestParameters: UpdateFoldersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeFolderResponseDto>;
     /**
-     * , .
-     *
+     * Обновляет метаданные, папку или активность таблицы.
+     * Обновить таблицу базы данных
      */
     updateTablesRaw(requestParameters: UpdateTablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableResponseDto>>;
     /**
-     * , .
-     *
+     * Обновляет метаданные, папку или активность таблицы.
+     * Обновить таблицу базы данных
      */
     updateTables(requestParameters: UpdateTablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableResponseDto>;
     /**
-     * JSON-.
-     * text/number/boolean/formula/empty
+     * Каждая ячейка имеет один явный вариант значения без неоднозначного JSON-типа.
+     * Изменить ячейки с отдельными типами text/number/boolean/formula/empty
      */
     updateTablesCellsRaw(requestParameters: UpdateTablesCellsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableMutationResponseDto>>;
     /**
-     * JSON-.
-     * text/number/boolean/formula/empty
+     * Каждая ячейка имеет один явный вариант значения без неоднозначного JSON-типа.
+     * Изменить ячейки с отдельными типами text/number/boolean/formula/empty
      */
     updateTablesCells(requestParameters: UpdateTablesCellsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableMutationResponseDto>;
     /**
-     * .
-     *
+     * Задаёт ширину для указанного диапазона колонок листа таблицы базы данных.
+     * Изменить ширину колонок таблицы
      */
     updateTablesColumnsResizeRaw(requestParameters: UpdateTablesColumnsResizeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableMutationResponseDto>>;
     /**
-     * .
-     *
+     * Задаёт ширину для указанного диапазона колонок листа таблицы базы данных.
+     * Изменить ширину колонок таблицы
      */
     updateTablesColumnsResize(requestParameters: UpdateTablesColumnsResizeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableMutationResponseDto>;
     /**
-     * .
-     *
+     * Меняет видимость указанного диапазона колонок листа таблицы базы данных.
+     * Скрыть или показать колонки таблицы
      */
     updateTablesColumnsVisibilityRaw(requestParameters: UpdateTablesColumnsVisibilityRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableMutationResponseDto>>;
     /**
-     * .
-     *
+     * Меняет видимость указанного диапазона колонок листа таблицы базы данных.
+     * Скрыть или показать колонки таблицы
      */
     updateTablesColumnsVisibility(requestParameters: UpdateTablesColumnsVisibilityRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableMutationResponseDto>;
     /**
-     * start_cell. row_index column_index 0 ; . , upsert -.
-     *
+     * Записывает прямоугольный блок от start_cell. row_index и column_index считаются с 0 внутри блока; неуказанные ячейки записываются пустыми. Физический адрес подходит для явного редактирования диапазона, но не заменяет поиск или upsert по бизнес-ключу.
+     * Записать диапазон из явно типизированных ячеек
      */
     updateTablesRangeRaw(requestParameters: UpdateTablesRangeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableMutationResponseDto>>;
     /**
-     * start_cell. row_index column_index 0 ; . , upsert -.
-     *
+     * Записывает прямоугольный блок от start_cell. row_index и column_index считаются с 0 внутри блока; неуказанные ячейки записываются пустыми. Физический адрес подходит для явного редактирования диапазона, но не заменяет поиск или upsert по бизнес-ключу.
+     * Записать диапазон из явно типизированных ячеек
      */
     updateTablesRange(requestParameters: UpdateTablesRangeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableMutationResponseDto>;
     /**
-     * . , , , outline, border, borders, spreadsheet grid / . scope=all , outer , inner .
-     *
+     * Применяет или очищает рамки у указанного диапазона ячеек таблицы. Используйте для запросов про рамку, границы, сетку, outline, border, borders, spreadsheet grid и оформление календарей/табличных блоков. scope=all ставит внешние и внутренние линии, outer — только внешнюю рамку, inner — внутреннюю сетку.
+     * Изменить рамки диапазона таблицы
      */
     updateTablesRangeBordersRaw(requestParameters: UpdateTablesRangeBordersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableMutationResponseDto>>;
     /**
-     * . , , , outline, border, borders, spreadsheet grid / . scope=all , outer , inner .
-     *
+     * Применяет или очищает рамки у указанного диапазона ячеек таблицы. Используйте для запросов про рамку, границы, сетку, outline, border, borders, spreadsheet grid и оформление календарей/табличных блоков. scope=all ставит внешние и внутренние линии, outer — только внешнюю рамку, inner — внутреннюю сетку.
+     * Изменить рамки диапазона таблицы
      */
     updateTablesRangeBorders(requestParameters: UpdateTablesRangeBordersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableMutationResponseDto>;
     /**
-     * , , . , wrap text wrap_text.
-     *
+     * Применяет шрифт, цвета, перенос текста и числовой формат к указанному диапазону ячеек. Для запросов про перенос, wrap text и читаемость длинного текста используйте wrap_text.
+     * Оформить диапазон таблицы
      */
     updateTablesRangeFormatRaw(requestParameters: UpdateTablesRangeFormatRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableMutationResponseDto>>;
     /**
-     * , , . , wrap text wrap_text.
-     *
+     * Применяет шрифт, цвета, перенос текста и числовой формат к указанному диапазону ячеек. Для запросов про перенос, wrap text и читаемость длинного текста используйте wrap_text.
+     * Оформить диапазон таблицы
      */
     updateTablesRangeFormat(requestParameters: UpdateTablesRangeFormatRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableMutationResponseDto>;
     /**
-     * .
-     *
+     * Задаёт высоту для указанного диапазона строк листа таблицы базы данных.
+     * Изменить высоту строк таблицы
      */
     updateTablesRowsResizeRaw(requestParameters: UpdateTablesRowsResizeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableMutationResponseDto>>;
     /**
-     * .
-     *
+     * Задаёт высоту для указанного диапазона строк листа таблицы базы данных.
+     * Изменить высоту строк таблицы
      */
     updateTablesRowsResize(requestParameters: UpdateTablesRowsResizeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableMutationResponseDto>;
     /**
-     * .
-     *
+     * Меняет видимость указанного диапазона строк листа таблицы базы данных.
+     * Скрыть или показать строки таблицы
      */
     updateTablesRowsVisibilityRaw(requestParameters: UpdateTablesRowsVisibilityRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableMutationResponseDto>>;
     /**
-     * .
-     *
+     * Меняет видимость указанного диапазона строк листа таблицы базы данных.
+     * Скрыть или показать строки таблицы
      */
     updateTablesRowsVisibility(requestParameters: UpdateTablesRowsVisibilityRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableMutationResponseDto>;
 }

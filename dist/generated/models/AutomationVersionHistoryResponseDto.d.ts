@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,25 +11,25 @@
  */
 import type { AutomationVersionHistoryItemDto } from './AutomationVersionHistoryItemDto';
 /**
- * AutomationVersionHistoryResponseDto.
+ * Поле AutomationVersionHistoryResponseDto.
  * @export
  * @interface AutomationVersionHistoryResponseDto
  */
 export interface AutomationVersionHistoryResponseDto {
     /**
-     * .
+     * Опубликованные версии от новых к старым.
      * @type {Array<AutomationVersionHistoryItemDto>}
      * @memberof AutomationVersionHistoryResponseDto
      */
     items: Array<AutomationVersionHistoryItemDto>;
     /**
-     * .
+     * Есть ли более старые опубликованные версии.
      * @type {boolean}
      * @memberof AutomationVersionHistoryResponseDto
      */
     hasMore: boolean;
     /**
-     * before_version .
+     * Передайте значение как before_version для загрузки следующей страницы.
      * @type {number}
      * @memberof AutomationVersionHistoryResponseDto
      */

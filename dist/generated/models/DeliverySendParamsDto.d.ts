@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * DeliverySendParamsDto.
+ * Поле DeliverySendParamsDto.
  * @export
  * @interface DeliverySendParamsDto
  */
 export interface DeliverySendParamsDto {
     /**
-     * UUID
+     * UUID рассылки
      * @type {string}
      * @memberof DeliverySendParamsDto
      */
     deliveryId: string;
     /**
-     * UUID
+     * UUID запуска рассылки
      * @type {string}
      * @memberof DeliverySendParamsDto
      */
     deliveryRunId: string;
     /**
-     * UUID , . Null API key/admin .
+     * UUID пользователя, запустившего рассылку. Null для API key/admin системных запусков.
      * @type {string}
      * @memberof DeliverySendParamsDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -36,25 +36,25 @@ import {
 } from './ChannelSyncWarningCode';
 
 /**
- * SyncChannelFieldResultDto.
+ * Поле SyncChannelFieldResultDto.
  * @export
  * @interface SyncChannelFieldResultDto
  */
 export interface SyncChannelFieldResultDto {
     /**
-     * ,
+     * Поле канала, проверенное во время синхронизации
      * @type {ChannelSyncField}
      * @memberof SyncChannelFieldResultDto
      */
     field: ChannelSyncField;
     /**
-     *
+     * Фактический результат синхронизации поля
      * @type {ChannelSyncFieldStatus}
      * @memberof SyncChannelFieldResultDto
      */
     status: ChannelSyncFieldStatus;
     /**
-     * failed
+     * Код предупреждения для поля со статусом failed
      * @type {ChannelSyncWarningCode}
      * @memberof SyncChannelFieldResultDto
      */

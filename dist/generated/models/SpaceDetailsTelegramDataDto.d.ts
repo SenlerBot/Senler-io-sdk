@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,79 +10,79 @@
  * Do not edit the class manually.
  */
 /**
- * SpaceDetailsTelegramDataDto.
+ * Поле SpaceDetailsTelegramDataDto.
  * @export
  * @interface SpaceDetailsTelegramDataDto
  */
 export interface SpaceDetailsTelegramDataDto {
     /**
-     * ID Telegram.
+     * ID чата Telegram.
      * @type {string}
      * @memberof SpaceDetailsTelegramDataDto
      */
     chatId?: string;
     /**
-     * ID Telegram.
+     * ID темы Telegram.
      * @type {number}
      * @memberof SpaceDetailsTelegramDataDto
      */
     threadId?: number;
     /**
-     * ID Telegram.
+     * ID связанного чата Telegram.
      * @type {string}
      * @memberof SpaceDetailsTelegramDataDto
      */
     linkedChatId?: string;
     /**
-     * ID Telegram.
+     * ID копии публикации в группе обсуждения Telegram.
      * @type {number}
      * @memberof SpaceDetailsTelegramDataDto
      */
     postMessageId?: number;
     /**
-     * ID Telegram-.
+     * ID оригинальной публикации в Telegram-канале.
      * @type {number}
      * @memberof SpaceDetailsTelegramDataDto
      */
     originalPostMessageId?: number;
     /**
-     * ID Telegram-.
+     * ID чата автора Telegram-поста.
      * @type {string}
      * @memberof SpaceDetailsTelegramDataDto
      */
     postAuthorChatId?: string;
     /**
-     * username Telegram-.
+     * Публичный username автора Telegram-поста.
      * @type {string}
      * @memberof SpaceDetailsTelegramDataDto
      */
     postAuthorUsername?: string;
     /**
-     * Telegram.
+     * Тип чата Telegram.
      * @type {string}
      * @memberof SpaceDetailsTelegramDataDto
      */
     chatType?: string;
     /**
-     * ID Telegram.
+     * ID большой фотографии чата Telegram.
      * @type {string}
      * @memberof SpaceDetailsTelegramDataDto
      */
     chatPhotoBigFileId?: string;
     /**
-     * Telegram.
+     * Цвет иконки темы Telegram.
      * @type {number}
      * @memberof SpaceDetailsTelegramDataDto
      */
     topicIconColor?: number;
     /**
-     * ID Telegram.
+     * ID эмодзи иконки темы Telegram.
      * @type {string}
      * @memberof SpaceDetailsTelegramDataDto
      */
     topicIconEmojiId?: string;
     /**
-     * ID , Telegram.
+     * ID сообщения, которым создана тема Telegram.
      * @type {number}
      * @memberof SpaceDetailsTelegramDataDto
      */

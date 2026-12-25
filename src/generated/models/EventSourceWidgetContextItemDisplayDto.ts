@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,31 +14,31 @@
 
 import { mapValues } from '../runtime';
 /**
- * EventSourceWidgetContextItemDisplayDto.
+ * Поле EventSourceWidgetContextItemDisplayDto.
  * @export
  * @interface EventSourceWidgetContextItemDisplayDto
  */
 export interface EventSourceWidgetContextItemDisplayDto {
     /**
-     *
+     * Короткая подпись тега контекста
      * @type {string}
      * @memberof EventSourceWidgetContextItemDisplayDto
      */
     label: string;
     /**
-     *
+     * Дополнительная подпись тега
      * @type {string}
      * @memberof EventSourceWidgetContextItemDisplayDto
      */
     subtitle?: string;
     /**
-     * UI
+     * Имя иконки для UI
      * @type {string}
      * @memberof EventSourceWidgetContextItemDisplayDto
      */
     icon?: string;
     /**
-     * URL
+     * URL аватарки для тега контекста
      * @type {string}
      * @memberof EventSourceWidgetContextItemDisplayDto
      */

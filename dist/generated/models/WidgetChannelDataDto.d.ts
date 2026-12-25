@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,61 +14,61 @@ import type { WidgetExternalAiSettingsDto } from './WidgetExternalAiSettingsDto'
 import type { WidgetWelcomeSettingsDto } from './WidgetWelcomeSettingsDto';
 import type { WidgetThemeDto } from './WidgetThemeDto';
 /**
- * WidgetChannelDataDto.
+ * Поле WidgetChannelDataDto.
  * @export
  * @interface WidgetChannelDataDto
  */
 export interface WidgetChannelDataDto {
     /**
-     *
+     * Вид приветствия и выбранный шаг автоматизации
      * @type {WidgetWelcomeSettingsDto}
      * @memberof WidgetChannelDataDto
      */
     welcome?: WidgetWelcomeSettingsDto;
     /**
-     *
+     * Предлагать оплату на сайте при исчерпании кредитов
      * @type {boolean}
      * @memberof WidgetChannelDataDto
      */
     offerCreditPurchase?: boolean;
     /**
-     * MCP
+     * Настройка страницы подключения выбранного MCP к своему ИИ
      * @type {WidgetExternalAiSettingsDto}
      * @memberof WidgetChannelDataDto
      */
     externalAi?: WidgetExternalAiSettingsDto;
     /**
-     * CORS
+     * Разрешенные домены для CORS
      * @type {Array<string>}
      * @memberof WidgetChannelDataDto
      */
     allowedDomains?: Array<string>;
     /**
-     *
+     * Настройки темы виджета
      * @type {WidgetThemeDto}
      * @memberof WidgetChannelDataDto
      */
     theme?: WidgetThemeDto;
     /**
-     *
+     * Функциональные настройки виджета
      * @type {WidgetFeaturesDto}
      * @memberof WidgetChannelDataDto
      */
     features?: WidgetFeaturesDto;
     /**
-     * HMAC identity verification
+     * Включена ли HMAC identity verification для генерации кода виджета
      * @type {boolean}
      * @memberof WidgetChannelDataDto
      */
     identityVerification?: boolean;
     /**
-     * : ru, en auto ()
+     * Язык виджета: ru, en или auto (автоопределение)
      * @type {string}
      * @memberof WidgetChannelDataDto
      */
     language?: WidgetChannelDataDtoLanguageEnum;
     /**
-     * :
+     * Режим вставки виджета: всплывающее окно или встроенный блок
      * @type {string}
      * @memberof WidgetChannelDataDto
      */

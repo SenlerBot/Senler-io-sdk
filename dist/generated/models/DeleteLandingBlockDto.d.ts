@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,19 +10,19 @@
  * Do not edit the class manually.
  */
 /**
- * DeleteLandingBlockDto.
+ * Поле DeleteLandingBlockDto.
  * @export
  * @interface DeleteLandingBlockDto
  */
 export interface DeleteLandingBlockDto {
     /**
-     * personalization.blocks,
+     * Ожидаемая ревизия логического блока из personalization.blocks, включая изменения всех его вариантов
      * @type {number}
      * @memberof DeleteLandingBlockDto
      */
     expectedRevision: number;
     /**
-     * order_revision . 409 .
+     * Текущая order_revision из последнего чтения или ответа записи. При конфликте 409 перечитайте порядок перед повтором.
      * @type {number}
      * @memberof DeleteLandingBlockDto
      */

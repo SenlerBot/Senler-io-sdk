@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,31 +14,31 @@
 
 import { mapValues } from '../runtime';
 /**
- * PublicImageGenerationPriceResponseDto.
+ * Поле PublicImageGenerationPriceResponseDto.
  * @export
  * @interface PublicImageGenerationPriceResponseDto
  */
 export interface PublicImageGenerationPriceResponseDto {
     /**
-     * . auto wildcard per_image
+     * Качество изображения. auto используется как wildcard для per_image
      * @type {string}
      * @memberof PublicImageGenerationPriceResponseDto
      */
     generationQuality: PublicImageGenerationPriceResponseDtoGenerationQualityEnum;
     /**
-     * . auto wildcard per_image
+     * Формат изображения. auto используется как wildcard для per_image
      * @type {string}
      * @memberof PublicImageGenerationPriceResponseDto
      */
     aspectRatio: PublicImageGenerationPriceResponseDtoAspectRatioEnum;
     /**
-     * . auto wildcard.
+     * Разрешение результата. auto используется как wildcard.
      * @type {string}
      * @memberof PublicImageGenerationPriceResponseDto
      */
     resolutionTier: PublicImageGenerationPriceResponseDtoResolutionTierEnum;
     /**
-     * , ; 1 = 10000 ; : 12.5 = 125000
+     * Клиентская цена за одно изображение, целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof PublicImageGenerationPriceResponseDto
      */

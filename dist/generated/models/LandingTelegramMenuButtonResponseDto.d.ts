@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,19 +11,19 @@
  */
 import type { LandingTelegramMenuButtonResponseDtoConfiguration } from './LandingTelegramMenuButtonResponseDtoConfiguration';
 /**
- * LandingTelegramMenuButtonResponseDto.
+ * Поле LandingTelegramMenuButtonResponseDto.
  * @export
  * @interface LandingTelegramMenuButtonResponseDto
  */
 export interface LandingTelegramMenuButtonResponseDto {
     /**
-     * UUID Telegram-
+     * UUID Telegram-канала
      * @type {string}
      * @memberof LandingTelegramMenuButtonResponseDto
      */
     channelId: string;
     /**
-     * ID
+     * Короткий публичный ID канала
      * @type {string}
      * @memberof LandingTelegramMenuButtonResponseDto
      */
@@ -35,25 +35,25 @@ export interface LandingTelegramMenuButtonResponseDto {
      */
     _configuration: LandingTelegramMenuButtonResponseDtoConfiguration;
     /**
-     * Telegram.
+     * Статус последней проверки кнопки меню Telegram.
      * @type {string}
      * @memberof LandingTelegramMenuButtonResponseDto
      */
     status: LandingTelegramMenuButtonResponseDtoStatusEnum;
     /**
-     * .
+     * Ожидаемая ссылка в кнопке.
      * @type {string}
      * @memberof LandingTelegramMenuButtonResponseDto
      */
     url: string | null;
     /**
-     * .
+     * Ошибка последней установки или проверки.
      * @type {string}
      * @memberof LandingTelegramMenuButtonResponseDto
      */
     error: string | null;
     /**
-     * .
+     * Дата последней проверки.
      * @type {Date}
      * @memberof LandingTelegramMenuButtonResponseDto
      */

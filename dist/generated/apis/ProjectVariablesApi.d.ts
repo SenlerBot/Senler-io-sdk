@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -251,413 +251,413 @@ export interface UpdateValueStringRequest {
  */
 export declare class ProjectVariablesApi extends runtime.BaseAPI {
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать логическую переменную проекта
      */
     _booleanRaw(requestParameters: BooleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>>;
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать логическую переменную проекта
      */
     _boolean(requestParameters: BooleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto>;
     /**
-     * .
-     * -
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать переменную-массив проекта
      */
     arrayRaw(requestParameters: ArrayRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>>;
     /**
-     * .
-     * -
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать переменную-массив проекта
      */
     array(requestParameters: ArrayRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto>;
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать переменную проекта с датой
      */
     dateRaw(requestParameters: DateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>>;
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать переменную проекта с датой
      */
     date(requestParameters: DateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto>;
     /**
-     * ID
-     * ID
+     * Возвращает существующие переменные проекта для переданных ID
+     * Получить переменные проекта по стабильным ID
      */
     getByIdsRaw(requestParameters: GetByIdsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<ProjectVariableResponseDto>>>;
     /**
-     * ID
-     * ID
+     * Возвращает существующие переменные проекта для переданных ID
+     * Получить переменные проекта по стабильным ID
      */
     getByIds(requestParameters: GetByIdsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<ProjectVariableResponseDto>>;
     /**
-     * json, JSON-.
-     * JSON- -
+     * Тип определения остаётся json, а начальное значение строго является JSON-массивом.
+     * Создать JSON-переменную со значением-массивом
      */
     jsonArrayRaw(requestParameters: JsonArrayRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>>;
     /**
-     * json, JSON-.
-     * JSON- -
+     * Тип определения остаётся json, а начальное значение строго является JSON-массивом.
+     * Создать JSON-переменную со значением-массивом
      */
     jsonArray(requestParameters: JsonArrayRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto>;
     /**
-     * json, boolean.
-     * JSON-
+     * Тип определения остаётся json, а начальное значение строго является boolean.
+     * Создать JSON-переменную с логическим значением
      */
     jsonBooleanRaw(requestParameters: JsonBooleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>>;
     /**
-     * json, boolean.
-     * JSON-
+     * Тип определения остаётся json, а начальное значение строго является boolean.
+     * Создать JSON-переменную с логическим значением
      */
     jsonBoolean(requestParameters: JsonBooleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto>;
     /**
-     * null value.
-     * JSON- null
+     * Начальный null задаётся выбранным маршрутом и не передаётся неоднозначным полем value.
+     * Создать JSON-переменную со значением null
      */
     jsonNullRaw(requestParameters: JsonNullRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>>;
     /**
-     * null value.
-     * JSON- null
+     * Начальный null задаётся выбранным маршрутом и не передаётся неоднозначным полем value.
+     * Создать JSON-переменную со значением null
      */
     jsonNull(requestParameters: JsonNullRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto>;
     /**
-     * json, .
-     * JSON-
+     * Тип определения остаётся json, а начальное значение строго является числом.
+     * Создать JSON-переменную с числовым значением
      */
     jsonNumberRaw(requestParameters: JsonNumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>>;
     /**
-     * json, .
-     * JSON-
+     * Тип определения остаётся json, а начальное значение строго является числом.
+     * Создать JSON-переменную с числовым значением
      */
     jsonNumber(requestParameters: JsonNumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto>;
     /**
-     * json, JSON-.
-     * JSON- -
+     * Тип определения остаётся json, а начальное значение строго является JSON-объектом.
+     * Создать JSON-переменную со значением-объектом
      */
     jsonObjectRaw(requestParameters: JsonObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>>;
     /**
-     * json, JSON-.
-     * JSON- -
+     * Тип определения остаётся json, а начальное значение строго является JSON-объектом.
+     * Создать JSON-переменную со значением-объектом
      */
     jsonObject(requestParameters: JsonObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto>;
     /**
-     * json, .
-     * JSON-
+     * Тип определения остаётся json, а начальное значение строго является строкой.
+     * Создать JSON-переменную со строковым значением
      */
     jsonStringRaw(requestParameters: JsonStringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>>;
     /**
-     * json, .
-     * JSON-
+     * Тип определения остаётся json, а начальное значение строго является строкой.
+     * Создать JSON-переменную со строковым значением
      */
     jsonString(requestParameters: JsonStringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto>;
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать числовую переменную проекта
      */
     numberRaw(requestParameters: NumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>>;
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать числовую переменную проекта
      */
     number(requestParameters: NumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto>;
     /**
-     * .
-     * -
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать переменную-объект проекта
      */
     objectRaw(requestParameters: ObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>>;
     /**
-     * .
-     * -
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать переменную-объект проекта
      */
     object(requestParameters: ObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto>;
     /**
-     * . , API .
-     *
+     * Помечает общую переменную проекта как удалённую. Если на неё есть ссылки, API отклонит удаление.
+     * Удалить переменную проекта по имени
      */
     projectVariablesDeactivateRaw(requestParameters: ProjectVariablesDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariablesDeactivate200Response>>;
     /**
-     * . , API .
-     *
+     * Помечает общую переменную проекта как удалённую. Если на неё есть ссылки, API отклонит удаление.
+     * Удалить переменную проекта по имени
      */
     projectVariablesDeactivate(requestParameters: ProjectVariablesDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariablesDeactivate200Response>;
     /**
-     * , , . app_id.
-     *
+     * По точному имени возвращает общую переменную проекта, её значение, тип и настройки. Для переменной установленного приложения укажите app_id.
+     * Получить значение переменной проекта по имени
      */
     projectVariablesGetByIdRaw(requestParameters: ProjectVariablesGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>>;
     /**
-     * , , . app_id.
-     *
+     * По точному имени возвращает общую переменную проекта, её значение, тип и настройки. Для переменной установленного приложения укажите app_id.
+     * Получить значение переменной проекта по имени
      */
     projectVariablesGetById(requestParameters: ProjectVariablesGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto>;
     /**
-     *
-     *
+     * Возвращает все переменные проекта с пагинацией
+     * Получить список переменных проекта
      */
     projectVariablesListRaw(requestParameters: ProjectVariablesListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableListResponseDto>>;
     /**
-     *
-     *
+     * Возвращает все переменные проекта с пагинацией
+     * Получить список переменных проекта
      */
     projectVariablesList(requestParameters: ProjectVariablesListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableListResponseDto>;
     /**
-     * .
-     *
+     * Создаёт в проекте переменную для хранения реакции на сообщение.
+     * Создать переменную «Реакция» проекта
      */
     reactionRaw(requestParameters: ReactionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>>;
     /**
-     * .
-     *
+     * Создаёт в проекте переменную для хранения реакции на сообщение.
+     * Создать переменную «Реакция» проекта
      */
     reaction(requestParameters: ReactionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto>;
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать строковую переменную проекта
      */
     stringRaw(requestParameters: StringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>>;
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать строковую переменную проекта
      */
     string(requestParameters: StringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto>;
     /**
-     * .
-     * -
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Изменить схему переменной-массива
      */
     updateArraySchemaRaw(requestParameters: UpdateArraySchemaRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>>;
     /**
-     * .
-     * -
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Изменить схему переменной-массива
      */
     updateArraySchema(requestParameters: UpdateArraySchemaRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto>;
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Изменить описание переменной без смены её типа
      */
     updateMetadataRaw(requestParameters: UpdateMetadataRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>>;
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Изменить описание переменной без смены её типа
      */
     updateMetadata(requestParameters: UpdateMetadataRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto>;
     /**
-     * .
-     * -
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Изменить схему переменной-объекта
      */
     updateObjectSchemaRaw(requestParameters: UpdateObjectSchemaRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>>;
     /**
-     * .
-     * -
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Изменить схему переменной-объекта
      */
     updateObjectSchema(requestParameters: UpdateObjectSchemaRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto>;
     /**
-     * array. value .
-     *
+     * Меняет тип переменной проекта на array. Массив из value целиком заменяет прежнее значение.
+     * Сменить тип переменной проекта на массив
      */
     updateTypeArrayRaw(requestParameters: UpdateTypeArrayRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>>;
     /**
-     * array. value .
-     *
+     * Меняет тип переменной проекта на array. Массив из value целиком заменяет прежнее значение.
+     * Сменить тип переменной проекта на массив
      */
     updateTypeArray(requestParameters: UpdateTypeArrayRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto>;
     /**
-     * (boolean). true false value.
-     *
+     * Меняет тип переменной проекта на логический (boolean). Новое значение — true или false из value.
+     * Сменить тип переменной проекта на логический
      */
     updateTypeBooleanRaw(requestParameters: UpdateTypeBooleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>>;
     /**
-     * (boolean). true false value.
-     *
+     * Меняет тип переменной проекта на логический (boolean). Новое значение — true или false из value.
+     * Сменить тип переменной проекта на логический
      */
     updateTypeBoolean(requestParameters: UpdateTypeBooleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto>;
     /**
-     * date. value ISO 8601.
-     *
+     * Меняет тип переменной проекта на date. В value передайте дату или дату со временем в формате ISO 8601.
+     * Сменить тип переменной проекта на дату
      */
     updateTypeDateRaw(requestParameters: UpdateTypeDateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>>;
     /**
-     * date. value ISO 8601.
-     *
+     * Меняет тип переменной проекта на date. В value передайте дату или дату со временем в формате ISO 8601.
+     * Сменить тип переменной проекта на дату
      */
     updateTypeDate(requestParameters: UpdateTypeDateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto>;
     /**
-     * json value .
-     * JSON ()
+     * Меняет тип переменной проекта на json и сохраняет массив из value целиком.
+     * Сменить тип переменной проекта на JSON (массив)
      */
     updateTypeJsonArrayRaw(requestParameters: UpdateTypeJsonArrayRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>>;
     /**
-     * json value .
-     * JSON ()
+     * Меняет тип переменной проекта на json и сохраняет массив из value целиком.
+     * Сменить тип переменной проекта на JSON (массив)
      */
     updateTypeJsonArray(requestParameters: UpdateTypeJsonArrayRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto>;
     /**
-     * json true false value.
-     * JSON ( )
+     * Меняет тип переменной проекта на json и сохраняет true или false из value.
+     * Сменить тип переменной проекта на JSON (логическое значение)
      */
     updateTypeJsonBooleanRaw(requestParameters: UpdateTypeJsonBooleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>>;
     /**
-     * json true false value.
-     * JSON ( )
+     * Меняет тип переменной проекта на json и сохраняет true или false из value.
+     * Сменить тип переменной проекта на JSON (логическое значение)
      */
     updateTypeJsonBoolean(requestParameters: UpdateTypeJsonBooleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto>;
     /**
-     * json null. .
-     * JSON (null)
+     * Меняет тип переменной проекта на json и устанавливает значение null. Можно передать описание и инструкцию для агента.
+     * Сменить тип переменной проекта на JSON (null)
      */
     updateTypeJsonNullRaw(requestParameters: UpdateTypeJsonNullRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>>;
     /**
-     * json null. .
-     * JSON (null)
+     * Меняет тип переменной проекта на json и устанавливает значение null. Можно передать описание и инструкцию для агента.
+     * Сменить тип переменной проекта на JSON (null)
      */
     updateTypeJsonNull(requestParameters: UpdateTypeJsonNullRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto>;
     /**
-     * json value.
-     * JSON ()
+     * Меняет тип переменной проекта на json и сохраняет число из value.
+     * Сменить тип переменной проекта на JSON (число)
      */
     updateTypeJsonNumberRaw(requestParameters: UpdateTypeJsonNumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>>;
     /**
-     * json value.
-     * JSON ()
+     * Меняет тип переменной проекта на json и сохраняет число из value.
+     * Сменить тип переменной проекта на JSON (число)
      */
     updateTypeJsonNumber(requestParameters: UpdateTypeJsonNumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto>;
     /**
-     * json value .
-     * JSON ()
+     * Меняет тип переменной проекта на json и сохраняет объект из value целиком.
+     * Сменить тип переменной проекта на JSON (объект)
      */
     updateTypeJsonObjectRaw(requestParameters: UpdateTypeJsonObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>>;
     /**
-     * json value .
-     * JSON ()
+     * Меняет тип переменной проекта на json и сохраняет объект из value целиком.
+     * Сменить тип переменной проекта на JSON (объект)
      */
     updateTypeJsonObject(requestParameters: UpdateTypeJsonObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto>;
     /**
-     * json value.
-     * JSON ()
+     * Меняет тип переменной проекта на json и сохраняет текст из value.
+     * Сменить тип переменной проекта на JSON (строка)
      */
     updateTypeJsonStringRaw(requestParameters: UpdateTypeJsonStringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>>;
     /**
-     * json value.
-     * JSON ()
+     * Меняет тип переменной проекта на json и сохраняет текст из value.
+     * Сменить тип переменной проекта на JSON (строка)
      */
     updateTypeJsonString(requestParameters: UpdateTypeJsonStringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto>;
     /**
-     * (number). value.
-     *
+     * Меняет тип существующей переменной проекта на числовой (number). Новое значение — число из value.
+     * Сменить тип переменной проекта на число
      */
     updateTypeNumberRaw(requestParameters: UpdateTypeNumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>>;
     /**
-     * (number). value.
-     *
+     * Меняет тип существующей переменной проекта на числовой (number). Новое значение — число из value.
+     * Сменить тип переменной проекта на число
      */
     updateTypeNumber(requestParameters: UpdateTypeNumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto>;
     /**
-     * object. value .
-     *
+     * Меняет тип переменной проекта на object. Объект из value целиком заменяет прежнее значение.
+     * Сменить тип переменной проекта на объект
      */
     updateTypeObjectRaw(requestParameters: UpdateTypeObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>>;
     /**
-     * object. value .
-     *
+     * Меняет тип переменной проекта на object. Объект из value целиком заменяет прежнее значение.
+     * Сменить тип переменной проекта на объект
      */
     updateTypeObject(requestParameters: UpdateTypeObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto>;
     /**
-     * reaction. value null.
-     *
+     * Меняет тип переменной проекта на reaction. В value передайте объект реакции на сообщение или null.
+     * Сменить тип переменной проекта на реакцию
      */
     updateTypeReactionRaw(requestParameters: UpdateTypeReactionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>>;
     /**
-     * reaction. value null.
-     *
+     * Меняет тип переменной проекта на reaction. В value передайте объект реакции на сообщение или null.
+     * Сменить тип переменной проекта на реакцию
      */
     updateTypeReaction(requestParameters: UpdateTypeReactionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto>;
     /**
-     * (string). value.
-     *
+     * Меняет тип существующей переменной проекта на строковый (string). Новое значение — текст из value.
+     * Сменить тип переменной проекта на строку
      */
     updateTypeStringRaw(requestParameters: UpdateTypeStringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>>;
     /**
-     * (string). value.
-     *
+     * Меняет тип существующей переменной проекта на строковый (string). Новое значение — текст из value.
+     * Сменить тип переменной проекта на строку
      */
     updateTypeString(requestParameters: UpdateTypeStringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto>;
     /**
-     * .
-     * -
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Установить значение-массив
      */
     updateValueArrayRaw(requestParameters: UpdateValueArrayRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>>;
     /**
-     * .
-     * -
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Установить значение-массив
      */
     updateValueArray(requestParameters: UpdateValueArrayRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto>;
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Установить логическое значение переменной
      */
     updateValueBooleanRaw(requestParameters: UpdateValueBooleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>>;
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Установить логическое значение переменной
      */
     updateValueBoolean(requestParameters: UpdateValueBooleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto>;
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Установить значение даты
      */
     updateValueDateRaw(requestParameters: UpdateValueDateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>>;
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Установить значение даты
      */
     updateValueDate(requestParameters: UpdateValueDateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto>;
     /**
-     * .
-     * null
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Установить null как значение переменной
      */
     updateValueNullRaw(requestParameters: UpdateValueNullRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>>;
     /**
-     * .
-     * null
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Установить null как значение переменной
      */
     updateValueNull(requestParameters: UpdateValueNullRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto>;
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Установить числовое значение переменной
      */
     updateValueNumberRaw(requestParameters: UpdateValueNumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>>;
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Установить числовое значение переменной
      */
     updateValueNumber(requestParameters: UpdateValueNumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto>;
     /**
-     * .
-     * -
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Установить значение-объект
      */
     updateValueObjectRaw(requestParameters: UpdateValueObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>>;
     /**
-     * .
-     * -
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Установить значение-объект
      */
     updateValueObject(requestParameters: UpdateValueObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto>;
     /**
-     * . null .
-     *
+     * Сохраняет реакцию в переменной проекта. Значение null очищает реакцию.
+     * Установить значение реакции
      */
     updateValueReactionRaw(requestParameters: UpdateValueReactionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>>;
     /**
-     * . null .
-     *
+     * Сохраняет реакцию в переменной проекта. Значение null очищает реакцию.
+     * Установить значение реакции
      */
     updateValueReaction(requestParameters: UpdateValueReactionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto>;
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Установить строковое значение переменной
      */
     updateValueStringRaw(requestParameters: UpdateValueStringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>>;
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Установить строковое значение переменной
      */
     updateValueString(requestParameters: UpdateValueStringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto>;
 }

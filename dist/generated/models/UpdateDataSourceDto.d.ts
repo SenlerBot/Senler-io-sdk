@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,37 +12,37 @@
 import type { DataSourceConfigDto } from './DataSourceConfigDto';
 import type { DataSourceMetaDto } from './DataSourceMetaDto';
 /**
- * UpdateDataSourceDto.
+ * Поле UpdateDataSourceDto.
  * @export
  * @interface UpdateDataSourceDto
  */
 export interface UpdateDataSourceDto {
     /**
-     *
+     * Название источника
      * @type {string}
      * @memberof UpdateDataSourceDto
      */
     name?: string;
     /**
-     *
+     * Конфигурация источника
      * @type {DataSourceConfigDto}
      * @memberof UpdateDataSourceDto
      */
     config?: DataSourceConfigDto;
     /**
-     *
+     * Активен ли источник
      * @type {boolean}
      * @memberof UpdateDataSourceDto
      */
     isActive?: boolean;
     /**
-     *
+     * Включен ли для обучения
      * @type {boolean}
      * @memberof UpdateDataSourceDto
      */
     isEnabledForTraining?: boolean;
     /**
-     *
+     * Метаданные
      * @type {DataSourceMetaDto}
      * @memberof UpdateDataSourceDto
      */

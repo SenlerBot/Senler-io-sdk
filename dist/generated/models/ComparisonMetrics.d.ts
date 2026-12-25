@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,37 +11,37 @@
  */
 import type { PeriodComparison } from './PeriodComparison';
 /**
- * ComparisonMetrics.
+ * Поле ComparisonMetrics.
  * @export
  * @interface ComparisonMetrics
  */
 export interface ComparisonMetrics {
     /**
-     *
+     * События
      * @type {PeriodComparison}
      * @memberof ComparisonMetrics
      */
     totalEvents: PeriodComparison;
     /**
-     *
+     * Диалоги
      * @type {PeriodComparison}
      * @memberof ComparisonMetrics
      */
     activeDialogs: PeriodComparison;
     /**
-     *
+     * Ошибки
      * @type {PeriodComparison}
      * @memberof ComparisonMetrics
      */
     errorCount: PeriodComparison;
     /**
-     * ( USD)
+     * Затраты провайдера (центы USD)
      * @type {PeriodComparison}
      * @memberof ComparisonMetrics
      */
     providerCostUsd?: PeriodComparison;
     /**
-     * ( RUB, USD)
+     * Затраты клиентов ИТОГО (копейки RUB, с конвертацией USD)
      * @type {PeriodComparison}
      * @memberof ComparisonMetrics
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,55 +14,55 @@
 
 import { mapValues } from '../runtime';
 /**
- * MetricsLogMetricDto.
+ * Поле MetricsLogMetricDto.
  * @export
  * @interface MetricsLogMetricDto
  */
 export interface MetricsLogMetricDto {
     /**
-     * ID
+     * ID метрики
      * @type {string}
      * @memberof MetricsLogMetricDto
      */
     id: string;
     /**
-     *
+     * Ключ метрики
      * @type {string}
      * @memberof MetricsLogMetricDto
      */
     key: string;
     /**
-     *
+     * Название метрики
      * @type {string}
      * @memberof MetricsLogMetricDto
      */
     name: string;
     /**
-     *
+     * Тип значения
      * @type {string}
      * @memberof MetricsLogMetricDto
      */
     valueType: MetricsLogMetricDtoValueTypeEnum;
     /**
-     *
+     * Тип метрики
      * @type {string}
      * @memberof MetricsLogMetricDto
      */
     metricType: MetricsLogMetricDtoMetricTypeEnum;
     /**
-     * ( )
+     * Направление (что лучше)
      * @type {string}
      * @memberof MetricsLogMetricDto
      */
     direction?: MetricsLogMetricDtoDirectionEnum | null;
     /**
-     * ( 0-1)
+     * Норма (целевое значение 0-1)
      * @type {number}
      * @memberof MetricsLogMetricDto
      */
     norm?: number | null;
     /**
-     *
+     * Поддаётся числовому анализу
      * @type {boolean}
      * @memberof MetricsLogMetricDto
      */

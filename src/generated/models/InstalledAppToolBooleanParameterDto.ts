@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,31 +14,31 @@
 
 import { mapValues } from '../runtime';
 /**
- * InstalledAppToolBooleanParameterDto.
+ * Поле InstalledAppToolBooleanParameterDto.
  * @export
  * @interface InstalledAppToolBooleanParameterDto
  */
 export interface InstalledAppToolBooleanParameterDto {
     /**
-     * ,
+     * Имя параметра, объявленного разработчиком инструмента
      * @type {string}
      * @memberof InstalledAppToolBooleanParameterDto
      */
     name: string;
     /**
-     *
+     * Описание параметра для агента
      * @type {string}
      * @memberof InstalledAppToolBooleanParameterDto
      */
     description?: string;
     /**
-     *
+     * Обязателен ли параметр при вызове экземпляра
      * @type {boolean}
      * @memberof InstalledAppToolBooleanParameterDto
      */
     required: boolean;
     /**
-     * allowed values.
+     * Список значений поля allowed values.
      * @type {Array<boolean>}
      * @memberof InstalledAppToolBooleanParameterDto
      */

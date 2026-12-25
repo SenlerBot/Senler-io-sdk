@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * EventErrorDto.
+ * Поле EventErrorDto.
  * @export
  * @interface EventErrorDto
  */
 export interface EventErrorDto {
     /**
-     * ()
+     * Код ошибки (категория)
      * @type {string}
      * @memberof EventErrorDto
      */
     code?: EventErrorDtoCodeEnum;
     /**
-     * UI
+     * Тип ошибки для UI и фильтрации
      * @type {string}
      * @memberof EventErrorDto
      */
     errorType?: EventErrorDtoErrorTypeEnum;
     /**
-     * (read-side , Accept-Language header)
+     * Переведённый текст ошибки (read-side поле, заполняется по Accept-Language header)
      * @type {string}
      * @memberof EventErrorDto
      */

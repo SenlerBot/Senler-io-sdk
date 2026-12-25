@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,61 +10,61 @@
  * Do not edit the class manually.
  */
 /**
- * DealStatisticDto.
+ * Поле DealStatisticDto.
  * @export
  * @interface DealStatisticDto
  */
 export interface DealStatisticDto {
     /**
-     *
+     * Разрез отчёта
      * @type {string}
      * @memberof DealStatisticDto
      */
     group: DealStatisticDtoGroupEnum;
     /**
-     *
+     * Ключ поля
      * @type {string}
      * @memberof DealStatisticDto
      */
     key: string;
     /**
-     * ISO 4217
+     * Код валюты ISO 4217
      * @type {string}
      * @memberof DealStatisticDto
      */
     currency: string;
     /**
-     *
+     * Количество сделок
      * @type {number}
      * @memberof DealStatisticDto
      */
     count: number;
     /**
-     *
+     * Уникальные контакты
      * @type {number}
      * @memberof DealStatisticDto
      */
     contacts: number;
     /**
-     * .
+     * Сумма в минимальных единицах валюты. Для исправления оплаты укажите новый итог
      * @type {number}
      * @memberof DealStatisticDto
      */
     amount?: number;
     /**
-     *
+     * Итог поступлений с учётом возвратов в минимальных единицах
      * @type {number}
      * @memberof DealStatisticDto
      */
     paid?: number;
     /**
-     *
+     * Успешные сделки
      * @type {number}
      * @memberof DealStatisticDto
      */
     won: number;
     /**
-     *
+     * Среднее время до закрытия в часах
      * @type {number}
      * @memberof DealStatisticDto
      */

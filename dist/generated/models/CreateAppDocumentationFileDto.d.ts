@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,49 +10,49 @@
  * Do not edit the class manually.
  */
 /**
- * CreateAppDocumentationFileDto.
+ * Поле CreateAppDocumentationFileDto.
  * @export
  * @interface CreateAppDocumentationFileDto
  */
 export interface CreateAppDocumentationFileDto {
     /**
-     * UUID
+     * UUID папки
      * @type {string}
      * @memberof CreateAppDocumentationFileDto
      */
     folderId?: string | null;
     /**
-     *
+     * Название файла
      * @type {string}
      * @memberof CreateAppDocumentationFileDto
      */
     title: string;
     /**
-     *
+     * Тип файла
      * @type {string}
      * @memberof CreateAppDocumentationFileDto
      */
     fileKind?: CreateAppDocumentationFileDtoFileKindEnum;
     /**
-     * Markdown
+     * Markdown или текстовое содержимое
      * @type {string}
      * @memberof CreateAppDocumentationFileDto
      */
     content: string;
     /**
-     * , data-ai-context-id
+     * Ключи контекста для выбора элемента виджета, совпадают с data-ai-context-id
      * @type {Array<string>}
      * @memberof CreateAppDocumentationFileDto
      */
     aiContextIds?: Array<string>;
     /**
-     *
+     * Язык файла документации
      * @type {string}
      * @memberof CreateAppDocumentationFileDto
      */
     locale: CreateAppDocumentationFileDtoLocaleEnum;
     /**
-     * Markdown-
+     * Публичный адрес логической Markdown-страницы приложения
      * @type {string}
      * @memberof CreateAppDocumentationFileDto
      */

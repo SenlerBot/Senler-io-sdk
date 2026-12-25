@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * EventStatusSendingDto.
+ * Поле EventStatusSendingDto.
  * @export
  * @interface EventStatusSendingDto
  */
 export interface EventStatusSendingDto {
     /**
-     *
+     * Текущий статус отправки
      * @type {string}
      * @memberof EventStatusSendingDto
      */
     status?: EventStatusSendingDtoStatusEnum;
     /**
-     *
+     * Безопасная ошибка для пользователя
      * @type {string}
      * @memberof EventStatusSendingDto
      */
     errorUserMessage?: string;
     /**
-     *
+     * Техническая ошибка отправки
      * @type {string}
      * @memberof EventStatusSendingDto
      */

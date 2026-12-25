@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -19,13 +19,13 @@ export interface PlatformsListRequest {
  */
 export declare class PlatformsApi extends runtime.BaseAPI {
     /**
-     *
-     *
+     * Возвращает метаданные поддерживаемых типов каналов
+     * Получить список доступных платформ
      */
     platformsListRaw(requestParameters: PlatformsListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PlatformsResponseDto>>;
     /**
-     *
-     *
+     * Возвращает метаданные поддерживаемых типов каналов
+     * Получить список доступных платформ
      */
     platformsList(requestParameters?: PlatformsListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PlatformsResponseDto>;
 }

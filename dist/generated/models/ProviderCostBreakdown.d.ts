@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,43 +10,43 @@
  * Do not edit the class manually.
  */
 /**
- * ProviderCostBreakdown.
+ * Поле ProviderCostBreakdown.
  * @export
  * @interface ProviderCostBreakdown
  */
 export interface ProviderCostBreakdown {
     /**
-     * RUB, (/); : 1.25 = 125
+     * Сумма в RUB, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof ProviderCostBreakdown
      */
     rub: number;
     /**
-     * USD, (/); : 1.25 = 125
+     * Сумма в USD, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof ProviderCostBreakdown
      */
     usd: number;
     /**
-     * RUB USD , (/); : 1.25 = 125
+     * ИТОГО в RUB — USD сконвертированы по текущему курсу аналитики, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof ProviderCostBreakdown
      */
     totalRub: number;
     /**
-     * : 1 RUB = 100_000_000
+     * Себестоимость в миллионных долях копейки: 1 RUB = 100_000_000 микроединиц
      * @type {number}
      * @memberof ProviderCostBreakdown
      */
     rubMicroCost: number;
     /**
-     * : 1 USD = 100_000_000
+     * Себестоимость в миллионных долях цента: 1 USD = 100_000_000 микроединиц
      * @type {number}
      * @memberof ProviderCostBreakdown
      */
     usdMicroCost: number;
     /**
-     * ; USD ,
+     * Общая себестоимость в миллионных долях копейки; USD конвертированы по текущему курсу аналитики до округления, результат округлён до микроединицы
      * @type {number}
      * @memberof ProviderCostBreakdown
      */

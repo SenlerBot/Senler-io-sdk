@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,163 +22,163 @@ import {
 } from './AppWebhookDeliveryIncidentDto';
 
 /**
- * AppWebhookDeliveryTaskResponseDto.
+ * Поле AppWebhookDeliveryTaskResponseDto.
  * @export
  * @interface AppWebhookDeliveryTaskResponseDto
  */
 export interface AppWebhookDeliveryTaskResponseDto {
     /**
-     * id.
+     * Поле id.
      * @type {string}
      * @memberof AppWebhookDeliveryTaskResponseDto
      */
     id: string;
     /**
-     * task id.
+     * Поле task id.
      * @type {string}
      * @memberof AppWebhookDeliveryTaskResponseDto
      */
     taskId: string;
     /**
-     * event id.
+     * Поле event id.
      * @type {string}
      * @memberof AppWebhookDeliveryTaskResponseDto
      */
     eventId: string;
     /**
-     * app id.
+     * Поле app id.
      * @type {string}
      * @memberof AppWebhookDeliveryTaskResponseDto
      */
     appId: string;
     /**
-     * ID
+     * ID исходящего уведомления
      * @type {string}
      * @memberof AppWebhookDeliveryTaskResponseDto
      */
     webhookId: string;
     /**
-     * : queued, retry, dead, done.
+     * Допустимые значения: queued, retry, dead, done.
      * @type {string}
      * @memberof AppWebhookDeliveryTaskResponseDto
      */
     status: AppWebhookDeliveryTaskResponseDtoStatusEnum;
     /**
-     * : instant, wait_result, background.
+     * Допустимые значения: instant, wait_result, background.
      * @type {string}
      * @memberof AppWebhookDeliveryTaskResponseDto
      */
     executionMode: AppWebhookDeliveryTaskResponseDtoExecutionModeEnum;
     /**
-     * attempts.
+     * Поле attempts.
      * @type {number}
      * @memberof AppWebhookDeliveryTaskResponseDto
      */
     attempts: number;
     /**
-     * max attempts.
+     * Поле max attempts.
      * @type {number}
      * @memberof AppWebhookDeliveryTaskResponseDto
      */
     maxAttempts: number;
     /**
-     * next retry at.
+     * Поле next retry at.
      * @type {Date}
      * @memberof AppWebhookDeliveryTaskResponseDto
      */
     nextRetryAt: Date | null;
     /**
-     * last error.
+     * Поле last error.
      * @type {string}
      * @memberof AppWebhookDeliveryTaskResponseDto
      */
     lastError: string | null;
     /**
-     * last status code.
+     * Поле last status code.
      * @type {number}
      * @memberof AppWebhookDeliveryTaskResponseDto
      */
     lastStatusCode: number | null;
     /**
-     * response body.
+     * Поле response body.
      * @type {string}
      * @memberof AppWebhookDeliveryTaskResponseDto
      */
     responseBody: string | null;
     /**
-     * incident.
+     * Поле incident.
      * @type {AppWebhookDeliveryIncidentDto}
      * @memberof AppWebhookDeliveryTaskResponseDto
      */
     incident: AppWebhookDeliveryIncidentDto | null;
     /**
-     * JSON- ,
+     * JSON-тело запроса, отправленное вебхуку
      * @type {object}
      * @memberof AppWebhookDeliveryTaskResponseDto
      */
     payload: object;
     /**
-     * replay of operation id.
+     * Поле replay of operation id.
      * @type {string}
      * @memberof AppWebhookDeliveryTaskResponseDto
      */
     replayOfOperationId: string | null;
     /**
-     * notify agent.
+     * Поле notify agent.
      * @type {boolean}
      * @memberof AppWebhookDeliveryTaskResponseDto
      */
     notifyAgent: boolean;
     /**
-     * agent operation id.
+     * Поле agent operation id.
      * @type {string}
      * @memberof AppWebhookDeliveryTaskResponseDto
      */
     agentOperationId: string | null;
     /**
-     * : pending, processing, retry, notified, failed.
+     * Допустимые значения: pending, processing, retry, notified, failed.
      * @type {string}
      * @memberof AppWebhookDeliveryTaskResponseDto
      */
     agentNotificationStatus: AppWebhookDeliveryTaskResponseDtoAgentNotificationStatusEnum | null;
     /**
-     * agent notification error.
+     * Поле agent notification error.
      * @type {string}
      * @memberof AppWebhookDeliveryTaskResponseDto
      */
     agentNotificationError: string | null;
     /**
-     * agent notified at.
+     * Поле agent notified at.
      * @type {Date}
      * @memberof AppWebhookDeliveryTaskResponseDto
      */
     agentNotifiedAt: Date | null;
     /**
-     * resolved at.
+     * Поле resolved at.
      * @type {Date}
      * @memberof AppWebhookDeliveryTaskResponseDto
      */
     resolvedAt: Date | null;
     /**
-     * resolved by.
+     * Поле resolved by.
      * @type {string}
      * @memberof AppWebhookDeliveryTaskResponseDto
      */
     resolvedBy: string | null;
     /**
-     * : obsolete, superseded, invalid_payload, accepted_loss, reviewed, fixed, task_completed, diagnostic_completed, replay_cancelled, webhook_deleted.
+     * Допустимые значения: obsolete, superseded, invalid_payload, accepted_loss, reviewed, fixed, task_completed, diagnostic_completed, replay_cancelled, webhook_deleted.
      * @type {string}
      * @memberof AppWebhookDeliveryTaskResponseDto
      */
     resolutionCode: AppWebhookDeliveryTaskResponseDtoResolutionCodeEnum | null;
     /**
-     * resolution comment.
+     * Поле resolution comment.
      * @type {string}
      * @memberof AppWebhookDeliveryTaskResponseDto
      */
     resolutionComment: string | null;
     /**
-     * created at.
+     * Поле created at.
      * @type {Date}
      * @memberof AppWebhookDeliveryTaskResponseDto
      */

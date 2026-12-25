@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,43 +29,43 @@ import {
 } from './CabinetAiCostComponentDto';
 
 /**
- * CabinetAiCostSummaryDto.
+ * Поле CabinetAiCostSummaryDto.
  * @export
  * @interface CabinetAiCostSummaryDto
  */
 export interface CabinetAiCostSummaryDto {
     /**
-     * : partial , legacy-
+     * Готовность данных: partial означает, что legacy-расход сохранён без полной категоризации
      * @type {string}
      * @memberof CabinetAiCostSummaryDto
      */
     dataStatus: CabinetAiCostSummaryDtoDataStatusEnum;
     /**
-     *
+     * Валюта технического денежного эквивалента
      * @type {string}
      * @memberof CabinetAiCostSummaryDto
      */
     projectCurrency: CabinetAiCostSummaryDtoProjectCurrencyEnum;
     /**
-     * AI-; 1 0
+     * Число учтённых завершённых AI-ответов; для одного события равно 1 или 0
      * @type {number}
      * @memberof CabinetAiCostSummaryDto
      */
     aiResponses: number;
     /**
-     *
+     * Суммарный аддитивный объём токенов по всем категориям
      * @type {number}
      * @memberof CabinetAiCostSummaryDto
      */
     totalTokens: number;
     /**
-     *
+     * Общий расход
      * @type {CabinetAiCostAmountDto}
      * @memberof CabinetAiCostSummaryDto
      */
     total: CabinetAiCostAmountDto;
     /**
-     * . , legacy-
+     * Категории расхода. Компоненты завершённых ответов взаимоисключающие, отменённые генерации и legacy-остаток являются отдельными категориями
      * @type {Array<CabinetAiCostComponentDto>}
      * @memberof CabinetAiCostSummaryDto
      */

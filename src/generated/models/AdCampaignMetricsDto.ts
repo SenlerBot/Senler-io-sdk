@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,55 +14,55 @@
 
 import { mapValues } from '../runtime';
 /**
- * AdCampaignMetricsDto.
+ * Поле AdCampaignMetricsDto.
  * @export
  * @interface AdCampaignMetricsDto
  */
 export interface AdCampaignMetricsDto {
     /**
-     *
+     * Кампания
      * @type {string}
      * @memberof AdCampaignMetricsDto
      */
     campaignId: string;
     /**
-     *
+     * Валюта
      * @type {string}
      * @memberof AdCampaignMetricsDto
      */
     currency: string;
     /**
-     *
+     * Показы
      * @type {number}
      * @memberof AdCampaignMetricsDto
      */
     impressions: number;
     /**
-     *
+     * Клики
      * @type {number}
      * @memberof AdCampaignMetricsDto
      */
     clicks: number;
     /**
-     *
+     * Расход
      * @type {number}
      * @memberof AdCampaignMetricsDto
      */
     spendMinor: number;
     /**
-     *
+     * Записи
      * @type {number}
      * @memberof AdCampaignMetricsDto
      */
     bookings: number;
     /**
-     *
+     * Оплаты
      * @type {number}
      * @memberof AdCampaignMetricsDto
      */
     payments: number;
     /**
-     *
+     * Выручка
      * @type {number}
      * @memberof AdCampaignMetricsDto
      */

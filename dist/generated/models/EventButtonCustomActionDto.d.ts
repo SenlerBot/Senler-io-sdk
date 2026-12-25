@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * EventButtonCustomActionDto.
+ * Поле EventButtonCustomActionDto.
  * @export
  * @interface EventButtonCustomActionDto
  */
 export interface EventButtonCustomActionDto {
     /**
-     * custom action .
+     * Тип custom action кнопки.
      * @type {string}
      * @memberof EventButtonCustomActionDto
      */
     type: EventButtonCustomActionDtoTypeEnum;
     /**
-     * custom action , .
+     * Имя custom action для сайта, куда встроен виджет.
      * @type {string}
      * @memberof EventButtonCustomActionDto
      */
     name: string;
     /**
-     * JSON object payload custom action.
+     * JSON object payload для custom action.
      * @type {{ [key: string]: any; }}
      * @memberof EventButtonCustomActionDto
      */

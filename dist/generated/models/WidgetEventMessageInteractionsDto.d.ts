@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -19,67 +19,67 @@ import type { WidgetEventMessageRepliesDto } from './WidgetEventMessageRepliesDt
 import type { WidgetEventMessagePinningDto } from './WidgetEventMessagePinningDto';
 import type { WidgetEventMessageReactionDto } from './WidgetEventMessageReactionDto';
 /**
- * WidgetEventMessageInteractionsDto.
+ * Поле WidgetEventMessageInteractionsDto.
  * @export
  * @interface WidgetEventMessageInteractionsDto
  */
 export interface WidgetEventMessageInteractionsDto {
     /**
-     * HTML- .
+     * Интерактивный HTML-виджет сообщения.
      * @type {WidgetInteractiveMessageDto}
      * @memberof WidgetEventMessageInteractionsDto
      */
     interactiveWidget?: WidgetInteractiveMessageDto;
     /**
-     *
+     * Активные реакции на сообщение
      * @type {Array<WidgetEventMessageReactionDto>}
      * @memberof WidgetEventMessageInteractionsDto
      */
     reactions?: Array<WidgetEventMessageReactionDto>;
     /**
-     *
+     * Данные редактирования сообщения
      * @type {WidgetEventEditingDto}
      * @memberof WidgetEventMessageInteractionsDto
      */
     editing?: WidgetEventEditingDto;
     /**
-     * Reply/thread
+     * Reply/thread информация сообщения
      * @type {WidgetEventMessageRepliesDto}
      * @memberof WidgetEventMessageInteractionsDto
      */
     replies?: WidgetEventMessageRepliesDto;
     /**
-     *
+     * Сведения о пересылке сообщения
      * @type {WidgetEventMessageForwardingDto}
      * @memberof WidgetEventMessageInteractionsDto
      */
     forwarding?: WidgetEventMessageForwardingDto;
     /**
-     *
+     * Счетчики просмотров сообщения
      * @type {WidgetEventMessageViewsDto}
      * @memberof WidgetEventMessageInteractionsDto
      */
     views?: WidgetEventMessageViewsDto;
     /**
-     * pin/unpin
+     * Состояние pin/unpin сообщения
      * @type {WidgetEventMessagePinningDto}
      * @memberof WidgetEventMessageInteractionsDto
      */
     pinning?: WidgetEventMessagePinningDto;
     /**
-     *
+     * Сведения об упоминаниях в сообщении
      * @type {WidgetEventMessageMentionsDto}
      * @memberof WidgetEventMessageInteractionsDto
      */
     mentions?: WidgetEventMessageMentionsDto;
     /**
-     *
+     * Состояние редактирования на внешней платформе
      * @type {WidgetPlatformActionDto}
      * @memberof WidgetEventMessageInteractionsDto
      */
     platformEdit?: WidgetPlatformActionDto;
     /**
-     *
+     * Состояние удаления на внешней платформе
      * @type {WidgetPlatformActionDto}
      * @memberof WidgetEventMessageInteractionsDto
      */

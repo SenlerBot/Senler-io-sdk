@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,25 +11,25 @@
  */
 import type { ButtonColorsDto } from './ButtonColorsDto';
 /**
- * ButtonSettingsDto.
+ * Поле ButtonSettingsDto.
  * @export
  * @interface ButtonSettingsDto
  */
 export interface ButtonSettingsDto {
     /**
-     * . "hidden" , API
+     * Позиция кнопки. "hidden" — кнопка скрыта, виджет открывается только через API
      * @type {string}
      * @memberof ButtonSettingsDto
      */
     position?: ButtonSettingsDtoPositionEnum;
     /**
-     *
+     * Цвета кнопки в светлой теме
      * @type {ButtonColorsDto}
      * @memberof ButtonSettingsDto
      */
     light?: ButtonColorsDto;
     /**
-     *
+     * Цвета кнопки в тёмной теме
      * @type {ButtonColorsDto}
      * @memberof ButtonSettingsDto
      */

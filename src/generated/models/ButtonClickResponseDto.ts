@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,31 +14,31 @@
 
 import { mapValues } from '../runtime';
 /**
- * ButtonClickResponseDto.
+ * Поле ButtonClickResponseDto.
  * @export
  * @interface ButtonClickResponseDto
  */
 export interface ButtonClickResponseDto {
     /**
-     *
+     * Статус обработки события
      * @type {boolean}
      * @memberof ButtonClickResponseDto
      */
     success: boolean;
     /**
-     * ID
+     * ID созданного события в истории
      * @type {string}
      * @memberof ButtonClickResponseDto
      */
     eventId: string;
     /**
-     * ID ,
+     * ID диалога, в котором создано событие
      * @type {string}
      * @memberof ButtonClickResponseDto
      */
     dialogId: string;
     /**
-     *
+     * Сообщение для пользователя
      * @type {string}
      * @memberof ButtonClickResponseDto
      */

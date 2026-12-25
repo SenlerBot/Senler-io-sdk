@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -60,93 +60,93 @@ export interface UpdateDialogSlaSettingsPrioritiesRequest {
  */
 export declare class ProjectsApi extends runtime.BaseAPI {
     /**
-     * is_active = false ( ). .
-     *
+     * Устанавливает is_active = false (мягкое удаление). Доступно только владельцу проекта.
+     * Деактивировать проект
      */
     deactivateRaw(requestParameters: DeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SuccessResponseDto>>;
     /**
-     * is_active = false ( ). .
-     *
+     * Устанавливает is_active = false (мягкое удаление). Доступно только владельцу проекта.
+     * Деактивировать проект
      */
     deactivate(requestParameters: DeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuccessResponseDto>;
     /**
-     * . . .
-     *
+     * Возвращает детали проекта с учетом прав доступа. Пользователи видят только проекты с доступом. Возвращает информацию о правах доступа пользователя.
+     * Получить детали проекта
      */
     getByIdRaw(requestParameters: GetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectDetailsResponseDto>>;
     /**
-     * . . .
-     *
+     * Возвращает детали проекта с учетом прав доступа. Пользователи видят только проекты с доступом. Возвращает информацию о правах доступа пользователя.
+     * Получить детали проекта
      */
     getById(requestParameters: GetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectDetailsResponseDto>;
     /**
-     * SLA . SLA .
-     * SLA-
+     * Возвращает пороги SLA по приоритетам диалогов. Состояние SLA вычисляется динамически и не хранится в диалоге.
+     * Получить SLA-настройки диалогов проекта
      */
     getDialogSlaSettingsRaw(requestParameters: GetDialogSlaSettingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogSlaSettingsDto>>;
     /**
-     * SLA . SLA .
-     * SLA-
+     * Возвращает пороги SLA по приоритетам диалогов. Состояние SLA вычисляется динамически и не хранится в диалоге.
+     * Получить SLA-настройки диалогов проекта
      */
     getDialogSlaSettings(requestParameters: GetDialogSlaSettingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogSlaSettingsDto>;
     /**
-     * , project-scoped : API key OAuth access token.
-     *
+     * Возвращает проект, связанный с project-scoped токеном: API key или OAuth access token.
+     * Получить текущий проект
      */
     getMeRaw(requestParameters: GetMeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectDetailsResponseDto>>;
     /**
-     * , project-scoped : API key OAuth access token.
-     *
+     * Возвращает проект, связанный с project-scoped токеном: API key или OAuth access token.
+     * Получить текущий проект
      */
     getMe(requestParameters?: GetMeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectDetailsResponseDto>;
     /**
-     * . ( owner member)
-     *
+     * Возвращает список проектов с учетом прав доступа пользователя. Пользователи видят только доступные проекты (где они owner или member)
+     * Получить список проектов
      */
     listRaw(requestParameters: ListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetProjectsListDataDto>>;
     /**
-     * . ( owner member)
-     *
+     * Возвращает список проектов с учетом прав доступа пользователя. Пользователи видят только доступные проекты (где они owner или member)
+     * Получить список проектов
      */
     list(requestParameters?: ListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetProjectsListDataDto>;
     /**
-     * .
-     *
+     * Обновляет данные проекта.
+     * Изменить проект
      */
     updateRaw(requestParameters: UpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<UpdateProjectResponseDto>>;
     /**
-     * .
-     *
+     * Обновляет данные проекта.
+     * Изменить проект
      */
     update(requestParameters: UpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UpdateProjectResponseDto>;
     /**
-     * SLA . , .
-     * SLA-
+     * Обновляет включение SLA и пороги по приоритетам. Можно передавать только нужные приоритеты, остальные сохранятся.
+     * Обновить SLA-настройки диалогов проекта
      */
     updateDialogSlaSettingsRaw(requestParameters: UpdateDialogSlaSettingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogSlaSettingsDto>>;
     /**
-     * SLA . , .
-     * SLA-
+     * Обновляет включение SLA и пороги по приоритетам. Можно передавать только нужные приоритеты, остальные сохранятся.
+     * Обновить SLA-настройки диалогов проекта
      */
     updateDialogSlaSettings(requestParameters: UpdateDialogSlaSettingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogSlaSettingsDto>;
     /**
-     * SLA .
-     * SLA
+     * Обновляет только флаг включения SLA для диалогов проекта.
+     * Включить или выключить SLA диалогов
      */
     updateDialogSlaSettingsEnabledRaw(requestParameters: UpdateDialogSlaSettingsEnabledRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogSlaSettingsDto>>;
     /**
-     * SLA .
-     * SLA
+     * Обновляет только флаг включения SLA для диалогов проекта.
+     * Включить или выключить SLA диалогов
      */
     updateDialogSlaSettingsEnabled(requestParameters: UpdateDialogSlaSettingsEnabledRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogSlaSettingsDto>;
     /**
-     * SLA, .
-     * SLA-
+     * Обновляет включение SLA, предупреждающий порог и критический порог для выбранного приоритета диалога.
+     * Обновить SLA-настройку для одного приоритета
      */
     updateDialogSlaSettingsPrioritiesRaw(requestParameters: UpdateDialogSlaSettingsPrioritiesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogSlaSettingsDto>>;
     /**
-     * SLA, .
-     * SLA-
+     * Обновляет включение SLA, предупреждающий порог и критический порог для выбранного приоритета диалога.
+     * Обновить SLA-настройку для одного приоритета
      */
     updateDialogSlaSettingsPriorities(requestParameters: UpdateDialogSlaSettingsPrioritiesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogSlaSettingsDto>;
 }

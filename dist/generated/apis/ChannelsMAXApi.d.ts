@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -42,63 +42,63 @@ export interface TokensMaxWebhookSetupRequest {
  */
 export declare class ChannelsMAXApi extends runtime.BaseAPI {
     /**
-     * MAX access token . MAX API, , . access token , MAX .
-     * MAX
+     * Создает MAX канал по реальному access token бота. Метод проверяет токен через MAX API, создаёт канал, сохраняет токен и настраивает входящие уведомления. Если access token еще нет, сначала получите его в настройках MAX бота.
+     * Создать MAX канал
      */
     maxRaw(requestParameters: MaxRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateMaxChannelResponseDto>>;
     /**
-     * MAX access token . MAX API, , . access token , MAX .
-     * MAX
+     * Создает MAX канал по реальному access token бота. Метод проверяет токен через MAX API, создаёт канал, сохраняет токен и настраивает входящие уведомления. Если access token еще нет, сначала получите его в настройках MAX бота.
+     * Создать MAX канал
      */
     max(requestParameters: MaxRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateMaxChannelResponseDto>;
     /**
-     * MAX MAX . Token bot_id, channel.external_id. MAX identity .
-     * MAX
+     * Привязывает или ротирует токен MAX бота для уже подключенного MAX канала. Token должен принадлежать тому же bot_id, который уже зафиксирован в channel.external_id. Для нового MAX канала identity сохраняется автоматически при первой привязке.
+     * Привязать MAX токен к каналу
      */
     tokensMaxBindRaw(requestParameters: TokensMaxBindRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ChannelTokenResponseDto>>;
     /**
-     * MAX MAX . Token bot_id, channel.external_id. MAX identity .
-     * MAX
+     * Привязывает или ротирует токен MAX бота для уже подключенного MAX канала. Token должен принадлежать тому же bot_id, который уже зафиксирован в channel.external_id. Для нового MAX канала identity сохраняется автоматически при первой привязке.
+     * Привязать MAX токен к каналу
      */
     tokensMaxBind(requestParameters: TokensMaxBindRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ChannelTokenResponseDto>;
     /**
-     * MAX API .
-     * MAX
+     * Проверяет текущий статус входящих уведомлений через MAX API и обновляет канал.
+     * Проверить статус входящих уведомлений MAX
      */
     tokensMaxCheckWebhookStatusRaw(requestParameters: TokensMaxCheckWebhookStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CheckWebhookStatusResultDto>>;
     /**
-     * MAX API .
-     * MAX
+     * Проверяет текущий статус входящих уведомлений через MAX API и обновляет канал.
+     * Проверить статус входящих уведомлений MAX
      */
     tokensMaxCheckWebhookStatus(requestParameters: TokensMaxCheckWebhookStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CheckWebhookStatusResultDto>;
     /**
-     * MAX S3
-     * MAX
+     * Скачивает аватарку бота из MAX и загружает её в S3
+     * Обновить аватарку MAX бота
      */
     tokensMaxRefreshAvatarRaw(requestParameters: TokensMaxRefreshAvatarRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ChannelTokenResponseDto>>;
     /**
-     * MAX S3
-     * MAX
+     * Скачивает аватарку бота из MAX и загружает её в S3
+     * Обновить аватарку MAX бота
      */
     tokensMaxRefreshAvatar(requestParameters: TokensMaxRefreshAvatarRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ChannelTokenResponseDto>;
     /**
-     * MAX access token MAX API (/me)
-     * MAX
+     * Проверяет сохранённый MAX access token через MAX API (/me)
+     * Проверить валидность MAX токена
      */
     tokensMaxValidateRaw(requestParameters: TokensMaxValidateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ValidateMaxTokenResultDto>>;
     /**
-     * MAX access token MAX API (/me)
-     * MAX
+     * Проверяет сохранённый MAX access token через MAX API (/me)
+     * Проверить валидность MAX токена
      */
     tokensMaxValidate(requestParameters: TokensMaxValidateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ValidateMaxTokenResultDto>;
     /**
-     * MAX API (/subscriptions)
-     * MAX
+     * Устанавливает вебхук через MAX API (/subscriptions)
+     * Установить вебхук для MAX бота
      */
     tokensMaxWebhookSetupRaw(requestParameters: TokensMaxWebhookSetupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SetupWebhookResultDto>>;
     /**
-     * MAX API (/subscriptions)
-     * MAX
+     * Устанавливает вебхук через MAX API (/subscriptions)
+     * Установить вебхук для MAX бота
      */
     tokensMaxWebhookSetup(requestParameters: TokensMaxWebhookSetupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SetupWebhookResultDto>;
 }

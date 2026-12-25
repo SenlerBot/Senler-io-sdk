@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * DealFieldDto.
+ * Поле DealFieldDto.
  * @export
  * @interface DealFieldDto
  */
 export interface DealFieldDto {
     /**
-     *
+     * Ключ поля
      * @type {string}
      * @memberof DealFieldDto
      */
     key: string;
     /**
-     *
+     * Название
      * @type {string}
      * @memberof DealFieldDto
      */
     name: string;
     /**
-     *
+     * Тип значения
      * @type {string}
      * @memberof DealFieldDto
      */

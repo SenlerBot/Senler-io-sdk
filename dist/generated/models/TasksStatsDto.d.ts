@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,43 +10,43 @@
  * Do not edit the class manually.
  */
 /**
- * TasksStatsDto.
+ * Поле TasksStatsDto.
  * @export
  * @interface TasksStatsDto
  */
 export interface TasksStatsDto {
     /**
-     *
+     * Всего задач
      * @type {number}
      * @memberof TasksStatsDto
      */
     total: number;
     /**
-     *
+     * Завершено
      * @type {number}
      * @memberof TasksStatsDto
      */
     completed: number;
     /**
-     *
+     * В обработке
      * @type {number}
      * @memberof TasksStatsDto
      */
     processing: number;
     /**
-     *
+     * Ожидает
      * @type {number}
      * @memberof TasksStatsDto
      */
     pending: number;
     /**
-     *
+     * С ошибками
      * @type {number}
      * @memberof TasksStatsDto
      */
     failed: number;
     /**
-     *
+     * Отменено
      * @type {number}
      * @memberof TasksStatsDto
      */

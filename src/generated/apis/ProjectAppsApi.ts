@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -154,8 +155,8 @@ export interface UpdateInstalledVersionRequest {
 export class ProjectAppsApi extends runtime.BaseAPI {
 
     /**
-     * OpenAPI .
-     * MCP-
+     * Вызывает только явно опубликованный в OpenAPI метод установленного приложения.
+     * Выполнить MCP-действие установленного приложения
      */
     async actionsExecuteRaw(requestParameters: ActionsExecuteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppActionExecutionResponseDto>> {
         if (requestParameters['executeAppActionMethodDto'] == null) {
@@ -175,24 +176,7 @@ export class ProjectAppsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_use_project_apps"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_use_project_apps"]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/project-apps/actions/execute`,
             method: 'POST',
@@ -205,8 +189,8 @@ export class ProjectAppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * OpenAPI .
-     * MCP-
+     * Вызывает только явно опубликованный в OpenAPI метод установленного приложения.
+     * Выполнить MCP-действие установленного приложения
      */
     async actionsExecute(requestParameters: ActionsExecuteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppActionExecutionResponseDto> {
         const response = await this.actionsExecuteRaw(requestParameters, initOverrides);
@@ -214,8 +198,8 @@ export class ProjectAppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Устанавливает приложение из каталога в проект.
+     * Установить приложение в проект
      */
     async catalogInstallRaw(requestParameters: CatalogInstallRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CatalogInstallationResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -253,11 +237,7 @@ export class ProjectAppsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_project_apps"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_project_apps"]]]);
         const response = await this.request({
             path: `/api/project-apps/catalog/{appId}/install`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))),
             method: 'POST',
@@ -270,8 +250,8 @@ export class ProjectAppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Устанавливает приложение из каталога в проект.
+     * Установить приложение в проект
      */
     async catalogInstall(requestParameters: CatalogInstallRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CatalogInstallationResponseDto> {
         const response = await this.catalogInstallRaw(requestParameters, initOverrides);
@@ -279,8 +259,8 @@ export class ProjectAppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Отзывает установку приложения и все связанные токены.
+     * Удалить приложение из проекта
      */
     async deleteInstalledRaw(requestParameters: DeleteInstalledRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
         if (requestParameters['installationId'] == null) {
@@ -298,11 +278,7 @@ export class ProjectAppsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_project_apps"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_project_apps"]]]);
         const response = await this.request({
             path: `/api/project-apps/installed/{installationId}`.replace(`{${"installationId"}}`, encodeURIComponent(String(requestParameters['installationId']))),
             method: 'DELETE',
@@ -314,16 +290,16 @@ export class ProjectAppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Отзывает установку приложения и все связанные токены.
+     * Удалить приложение из проекта
      */
     async deleteInstalled(requestParameters: DeleteInstalledRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.deleteInstalledRaw(requestParameters, initOverrides);
     }
 
     /**
-     * OpenAPI .
-     * MCP-
+     * Читает разрешённые действия из OpenAPI серверной части установленных приложений проекта.
+     * Получить MCP-действия установленных приложений
      */
     async getActionsMethodsRaw(requestParameters: GetActionsMethodsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AppActionMethodResponseDto>>> {
         if (requestParameters['projectId'] == null) {
@@ -345,24 +321,7 @@ export class ProjectAppsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_use_project_apps"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_use_project_apps"]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/project-apps/actions/methods`,
             method: 'GET',
@@ -374,8 +333,8 @@ export class ProjectAppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * OpenAPI .
-     * MCP-
+     * Читает разрешённые действия из OpenAPI серверной части установленных приложений проекта.
+     * Получить MCP-действия установленных приложений
      */
     async getActionsMethods(requestParameters: GetActionsMethodsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AppActionMethodResponseDto>> {
         const response = await this.getActionsMethodsRaw(requestParameters, initOverrides);
@@ -383,8 +342,8 @@ export class ProjectAppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает данные приложения каталога с учётом выбранного проекта.
+     * Получить приложение каталога для проекта
      */
     async getCatalog2Raw(requestParameters: GetCatalog2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectAppCatalogItemResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -413,11 +372,7 @@ export class ProjectAppsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/project-apps/catalog/{appId}`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))),
             method: 'GET',
@@ -429,8 +384,8 @@ export class ProjectAppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает данные приложения каталога с учётом выбранного проекта.
+     * Получить приложение каталога для проекта
      */
     async getCatalog2(requestParameters: GetCatalog2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectAppCatalogItemResponseDto> {
         const response = await this.getCatalog2Raw(requestParameters, initOverrides);
@@ -438,8 +393,8 @@ export class ProjectAppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает приложения, установленные в проекте.
+     * Получить установленные приложения проекта
      */
     async getInstalledRaw(requestParameters: GetInstalledRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<CatalogInstallationResponseDto>>> {
         if (requestParameters['projectId'] == null) {
@@ -469,11 +424,7 @@ export class ProjectAppsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/project-apps/installed`,
             method: 'GET',
@@ -485,8 +436,8 @@ export class ProjectAppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает приложения, установленные в проекте.
+     * Получить установленные приложения проекта
      */
     async getInstalled(requestParameters: GetInstalledRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<CatalogInstallationResponseDto>> {
         const response = await this.getInstalledRaw(requestParameters, initOverrides);
@@ -494,8 +445,8 @@ export class ProjectAppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает данные установленного приложения в проекте.
+     * Получить установленное приложение
      */
     async getInstalled2Raw(requestParameters: GetInstalled2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CatalogInstallationResponseDto>> {
         if (requestParameters['installationId'] == null) {
@@ -513,11 +464,7 @@ export class ProjectAppsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/project-apps/installed/{installationId}`.replace(`{${"installationId"}}`, encodeURIComponent(String(requestParameters['installationId']))),
             method: 'GET',
@@ -529,8 +476,8 @@ export class ProjectAppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает данные установленного приложения в проекте.
+     * Получить установленное приложение
      */
     async getInstalled2(requestParameters: GetInstalled2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CatalogInstallationResponseDto> {
         const response = await this.getInstalled2Raw(requestParameters, initOverrides);
@@ -538,8 +485,8 @@ export class ProjectAppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * URL URL , .
-     *
+     * Возвращает основной URL или URL разработки, если текущий пользователь входит в команду приложения.
+     * Получить встроенную страницу установленного приложения
      */
     async getInstalledEmbeddedPageRaw(requestParameters: GetInstalledEmbeddedPageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppEmbeddedPageSettingsResponseDto>> {
         if (requestParameters['installationId'] == null) {
@@ -557,11 +504,7 @@ export class ProjectAppsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/project-apps/installed/{installationId}/embedded-page`.replace(`{${"installationId"}}`, encodeURIComponent(String(requestParameters['installationId']))),
             method: 'GET',
@@ -573,8 +516,8 @@ export class ProjectAppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * URL URL , .
-     *
+     * Возвращает основной URL или URL разработки, если текущий пользователь входит в команду приложения.
+     * Получить встроенную страницу установленного приложения
      */
     async getInstalledEmbeddedPage(requestParameters: GetInstalledEmbeddedPageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppEmbeddedPageSettingsResponseDto> {
         const response = await this.getInstalledEmbeddedPageRaw(requestParameters, initOverrides);
@@ -582,8 +525,8 @@ export class ProjectAppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает шаги настройки установленного приложения и текущий прогресс.
+     * Получить шаги настройки установки
      */
     async getInstalledSetupRaw(requestParameters: GetInstalledSetupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<InstallationSetupResponseDto>> {
         if (requestParameters['installationId'] == null) {
@@ -601,11 +544,7 @@ export class ProjectAppsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/project-apps/installed/{installationId}/setup`.replace(`{${"installationId"}}`, encodeURIComponent(String(requestParameters['installationId']))),
             method: 'GET',
@@ -617,8 +556,8 @@ export class ProjectAppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает шаги настройки установленного приложения и текущий прогресс.
+     * Получить шаги настройки установки
      */
     async getInstalledSetup(requestParameters: GetInstalledSetupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<InstallationSetupResponseDto> {
         const response = await this.getInstalledSetupRaw(requestParameters, initOverrides);
@@ -626,8 +565,8 @@ export class ProjectAppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает текущую и последнюю опубликованную версии готового решения и описание изменений.
+     * Получить информацию об обновлении установленного приложения
      */
     async getInstalledVersionRaw(requestParameters: GetInstalledVersionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppInstallationVersionInfoResponseDto>> {
         if (requestParameters['installationId'] == null) {
@@ -645,11 +584,7 @@ export class ProjectAppsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/project-apps/installed/{installationId}/version`.replace(`{${"installationId"}}`, encodeURIComponent(String(requestParameters['installationId']))),
             method: 'GET',
@@ -661,8 +596,8 @@ export class ProjectAppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает текущую и последнюю опубликованную версии готового решения и описание изменений.
+     * Получить информацию об обновлении установленного приложения
      */
     async getInstalledVersion(requestParameters: GetInstalledVersionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppInstallationVersionInfoResponseDto> {
         const response = await this.getInstalledVersionRaw(requestParameters, initOverrides);
@@ -670,8 +605,8 @@ export class ProjectAppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . landing.frame_url, button_supported=true. installation_id method_name configuration configuration_schema.
-     *
+     * Возвращает компоненты подключённых плагинов. Для блока выберите запись с landing.frame_url, для кнопки выберите запись с button_supported=true. Передайте installation_id и method_name из одной записи и заполните configuration по её configuration_schema.
+     * Получить блоки и действия плагинов для лендинга
      */
     async getLandingActionsRaw(requestParameters: GetLandingActionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingAppCatalogDto>> {
         if (requestParameters['projectId'] == null) {
@@ -693,24 +628,7 @@ export class ProjectAppsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_use_project_apps"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_use_project_apps"]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/project-apps/landing-actions`,
             method: 'GET',
@@ -722,8 +640,8 @@ export class ProjectAppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . landing.frame_url, button_supported=true. installation_id method_name configuration configuration_schema.
-     *
+     * Возвращает компоненты подключённых плагинов. Для блока выберите запись с landing.frame_url, для кнопки выберите запись с button_supported=true. Передайте installation_id и method_name из одной записи и заполните configuration по её configuration_schema.
+     * Получить блоки и действия плагинов для лендинга
      */
     async getLandingActions(requestParameters: GetLandingActionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingAppCatalogDto> {
         const response = await this.getLandingActionsRaw(requestParameters, initOverrides);
@@ -731,8 +649,8 @@ export class ProjectAppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Помечает необязательный шаг настройки как пропущенный.
+     * Пропустить необязательный шаг настройки
      */
     async installedSetupStepsSkipRaw(requestParameters: InstalledSetupStepsSkipRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<InstallationSetupResponseDto>> {
         if (requestParameters['installationId'] == null) {
@@ -757,11 +675,7 @@ export class ProjectAppsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_project_apps"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_project_apps"]]]);
         const response = await this.request({
             path: `/api/project-apps/installed/{installationId}/setup/steps/{stepId}/skip`.replace(`{${"installationId"}}`, encodeURIComponent(String(requestParameters['installationId']))).replace(`{${"stepId"}}`, encodeURIComponent(String(requestParameters['stepId']))),
             method: 'POST',
@@ -773,8 +687,8 @@ export class ProjectAppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Помечает необязательный шаг настройки как пропущенный.
+     * Пропустить необязательный шаг настройки
      */
     async installedSetupStepsSkip(requestParameters: InstalledSetupStepsSkipRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<InstallationSetupResponseDto> {
         const response = await this.installedSetupStepsSkipRaw(requestParameters, initOverrides);
@@ -782,8 +696,8 @@ export class ProjectAppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * needs_attention.
-     *
+     * Повторяет обновление до уже сохранённой целевой версии после перехода операции в needs_attention.
+     * Повторить незавершённое обновление приложения
      */
     async installedVersionRetryRaw(requestParameters: InstalledVersionRetryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CatalogInstallationResponseDto>> {
         if (requestParameters['installationId'] == null) {
@@ -801,11 +715,7 @@ export class ProjectAppsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_project_apps"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_project_apps"]]]);
         const response = await this.request({
             path: `/api/project-apps/installed/{installationId}/version/retry`.replace(`{${"installationId"}}`, encodeURIComponent(String(requestParameters['installationId']))),
             method: 'POST',
@@ -817,8 +727,8 @@ export class ProjectAppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * needs_attention.
-     *
+     * Повторяет обновление до уже сохранённой целевой версии после перехода операции в needs_attention.
+     * Повторить незавершённое обновление приложения
      */
     async installedVersionRetry(requestParameters: InstalledVersionRetryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CatalogInstallationResponseDto> {
         const response = await this.installedVersionRetryRaw(requestParameters, initOverrides);
@@ -826,8 +736,8 @@ export class ProjectAppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает приложения из каталога, доступные для установки в проект.
+     * Получить приложения каталога для проекта
      */
     async projectAppsGetCatalogRaw(requestParameters: ProjectAppsGetCatalogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<ProjectAppCatalogItemResponseDto>>> {
         if (requestParameters['projectId'] == null) {
@@ -857,11 +767,7 @@ export class ProjectAppsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/project-apps/catalog`,
             method: 'GET',
@@ -873,8 +779,8 @@ export class ProjectAppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает приложения из каталога, доступные для установки в проект.
+     * Получить приложения каталога для проекта
      */
     async projectAppsGetCatalog(requestParameters: ProjectAppsGetCatalogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<ProjectAppCatalogItemResponseDto>> {
         const response = await this.projectAppsGetCatalogRaw(requestParameters, initOverrides);
@@ -882,8 +788,8 @@ export class ProjectAppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Разрешает или запрещает разработчику готового решения видеть только связанные с ним диалоги.
+     * Изменить доступ разработчика готового решения к связанным диалогам
      */
     async updateInstalledDeveloperDialogAccessRaw(requestParameters: UpdateInstalledDeveloperDialogAccessRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CatalogInstallationResponseDto>> {
         if (requestParameters['installationId'] == null) {
@@ -910,11 +816,7 @@ export class ProjectAppsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_project_apps"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_project_apps"]]]);
         const response = await this.request({
             path: `/api/project-apps/installed/{installationId}/developer-dialog-access`.replace(`{${"installationId"}}`, encodeURIComponent(String(requestParameters['installationId']))),
             method: 'PATCH',
@@ -927,8 +829,8 @@ export class ProjectAppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Разрешает или запрещает разработчику готового решения видеть только связанные с ним диалоги.
+     * Изменить доступ разработчика готового решения к связанным диалогам
      */
     async updateInstalledDeveloperDialogAccess(requestParameters: UpdateInstalledDeveloperDialogAccessRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CatalogInstallationResponseDto> {
         const response = await this.updateInstalledDeveloperDialogAccessRaw(requestParameters, initOverrides);
@@ -936,8 +838,8 @@ export class ProjectAppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Обновляет готовое решение до указанной последней опубликованной версии.
+     * Обновить установленное приложение
      */
     async updateInstalledVersionRaw(requestParameters: UpdateInstalledVersionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CatalogInstallationResponseDto>> {
         if (requestParameters['installationId'] == null) {
@@ -964,11 +866,7 @@ export class ProjectAppsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_project_apps"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_project_apps"]]]);
         const response = await this.request({
             path: `/api/project-apps/installed/{installationId}/version`.replace(`{${"installationId"}}`, encodeURIComponent(String(requestParameters['installationId']))),
             method: 'PATCH',
@@ -981,8 +879,8 @@ export class ProjectAppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Обновляет готовое решение до указанной последней опубликованной версии.
+     * Обновить установленное приложение
      */
     async updateInstalledVersion(requestParameters: UpdateInstalledVersionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CatalogInstallationResponseDto> {
         const response = await this.updateInstalledVersionRaw(requestParameters, initOverrides);

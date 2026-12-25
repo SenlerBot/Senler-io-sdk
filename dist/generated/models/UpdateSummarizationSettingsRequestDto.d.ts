@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,37 +10,37 @@
  * Do not edit the class manually.
  */
 /**
- * UpdateSummarizationSettingsRequestDto.
+ * Поле UpdateSummarizationSettingsRequestDto.
  * @export
  * @interface UpdateSummarizationSettingsRequestDto
  */
 export interface UpdateSummarizationSettingsRequestDto {
     /**
-     * ID (UUID)
+     * ID проекта (UUID)
      * @type {string}
      * @memberof UpdateSummarizationSettingsRequestDto
      */
     projectId: string;
     /**
-     *
+     * Включить автоматическую суммаризацию
      * @type {boolean}
      * @memberof UpdateSummarizationSettingsRequestDto
      */
     autoSummarizationEnabled?: boolean;
     /**
-     *
+     * Период для автоматической суммаризации
      * @type {string}
      * @memberof UpdateSummarizationSettingsRequestDto
      */
     autoSummarizationPeriod?: UpdateSummarizationSettingsRequestDtoAutoSummarizationPeriodEnum;
     /**
-     * Cron
+     * Cron расписание
      * @type {string}
      * @memberof UpdateSummarizationSettingsRequestDto
      */
     autoSummarizationCron?: string;
     /**
-     * ID . null = .
+     * ID логической предпочитаемой модели для суммаризации. null = нет предпочтения и будет выбрана первая доступная модель.
      * @type {string}
      * @memberof UpdateSummarizationSettingsRequestDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,25 +14,25 @@
 
 import { mapValues } from '../runtime';
 /**
- * StepVariableStringExampleDto.
+ * Поле StepVariableStringExampleDto.
  * @export
  * @interface StepVariableStringExampleDto
  */
 export interface StepVariableStringExampleDto {
     /**
-     *
+     * Куда будет подставлено значение переменной при настройке
      * @type {string}
      * @memberof StepVariableStringExampleDto
      */
     target: StepVariableStringExampleDtoTargetEnum;
     /**
-     *
+     * Название переменной приложения в исходном проекте
      * @type {string}
      * @memberof StepVariableStringExampleDto
      */
     variableName: string;
     /**
-     * example value.
+     * Поле example value.
      * @type {string}
      * @memberof StepVariableStringExampleDto
      */

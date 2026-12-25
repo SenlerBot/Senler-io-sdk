@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,19 +10,19 @@
  * Do not edit the class manually.
  */
 /**
- * UpdateAutomationHttpResponseSampleDto.
+ * Поле UpdateAutomationHttpResponseSampleDto.
  * @export
  * @interface UpdateAutomationHttpResponseSampleDto
  */
 export interface UpdateAutomationHttpResponseSampleDto {
     /**
-     * JSON . null .
+     * Корректный JSON в исходном текстовом виде. Значение null удаляет сохранённый пример.
      * @type {string}
      * @memberof UpdateAutomationHttpResponseSampleDto
      */
     body: string | null;
     /**
-     * . .
+     * Последняя известная версия примера. При устаревшей версии возвращается конфликт.
      * @type {number}
      * @memberof UpdateAutomationHttpResponseSampleDto
      */

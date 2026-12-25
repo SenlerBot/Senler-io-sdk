@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,19 +10,19 @@
  * Do not edit the class manually.
  */
 /**
- * DealNoteDto.
+ * Поле DealNoteDto.
  * @export
  * @interface DealNoteDto
  */
 export interface DealNoteDto {
     /**
-     *
+     * Идентификатор записи
      * @type {string}
      * @memberof DealNoteDto
      */
     id: string;
     /**
-     *
+     * Текст заметки
      * @type {string}
      * @memberof DealNoteDto
      */
@@ -34,7 +34,7 @@ export interface DealNoteDto {
      */
     authorId: string;
     /**
-     *
+     * Время создания
      * @type {Date}
      * @memberof DealNoteDto
      */

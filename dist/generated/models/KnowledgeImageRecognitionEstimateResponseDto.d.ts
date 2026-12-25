@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,37 +11,37 @@
  */
 import type { KnowledgeImageRecognitionModeEstimateDto } from './KnowledgeImageRecognitionModeEstimateDto';
 /**
- * KnowledgeImageRecognitionEstimateResponseDto.
+ * Поле KnowledgeImageRecognitionEstimateResponseDto.
  * @export
  * @interface KnowledgeImageRecognitionEstimateResponseDto
  */
 export interface KnowledgeImageRecognitionEstimateResponseDto {
     /**
-     * -
+     * Всего вариантов изображение-язык в выбранных файлах
      * @type {number}
      * @memberof KnowledgeImageRecognitionEstimateResponseDto
      */
     totalImages: number;
     /**
-     * Markdown
+     * Изображения с описанием или текстовым контекстом в Markdown
      * @type {number}
      * @memberof KnowledgeImageRecognitionEstimateResponseDto
      */
     imagesWithMarkdownDescription: number;
     /**
-     * AI-
+     * Изображения с готовым актуальным AI-описанием
      * @type {number}
      * @memberof KnowledgeImageRecognitionEstimateResponseDto
      */
     alreadyRecognizedImages: number;
     /**
-     * ,
+     * Изображения, уже поставленные в очередь или обрабатываемые
      * @type {number}
      * @memberof KnowledgeImageRecognitionEstimateResponseDto
      */
     alreadyQueuedImages: number;
     /**
-     * modes.
+     * Список значений поля modes.
      * @type {Array<KnowledgeImageRecognitionModeEstimateDto>}
      * @memberof KnowledgeImageRecognitionEstimateResponseDto
      */

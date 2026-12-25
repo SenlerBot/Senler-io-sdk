@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,37 +14,37 @@
 
 import { mapValues } from '../runtime';
 /**
- * AutomationVersionInfoDto.
+ * Поле AutomationVersionInfoDto.
  * @export
  * @interface AutomationVersionInfoDto
  */
 export interface AutomationVersionInfoDto {
     /**
-     * Mongo ID .
+     * Mongo ID версии.
      * @type {string}
      * @memberof AutomationVersionInfoDto
      */
     id: string;
     /**
-     * .
+     * Последовательный номер версии.
      * @type {number}
      * @memberof AutomationVersionInfoDto
      */
     version: number;
     /**
-     * .
+     * Номер поколения ленивой миграции процессов.
      * @type {number}
      * @memberof AutomationVersionInfoDto
      */
     migrationEpoch: number;
     /**
-     * SHA-256 hash .
+     * SHA-256 hash скомпилированного графа.
      * @type {string}
      * @memberof AutomationVersionInfoDto
      */
     graphHash: string;
     /**
-     * .
+     * Дата публикации.
      * @type {Date}
      * @memberof AutomationVersionInfoDto
      */

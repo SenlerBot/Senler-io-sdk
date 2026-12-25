@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -97,8 +98,8 @@ export interface UpdateMembersRequest {
 export class AppsMembersApi extends runtime.BaseAPI {
 
     /**
-     * .
-     *
+     * Отменяет ожидающее приглашение в приложение.
+     * Отменить приглашение в приложение
      */
     async deleteInvitationsRaw(requestParameters: DeleteInvitationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SuccessResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -123,11 +124,7 @@ export class AppsMembersApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_members"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_members"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/invitations/{invitationId}`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"invitationId"}}`, encodeURIComponent(String(requestParameters['invitationId']))),
             method: 'DELETE',
@@ -139,8 +136,8 @@ export class AppsMembersApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Отменяет ожидающее приглашение в приложение.
+     * Отменить приглашение в приложение
      */
     async deleteInvitations(requestParameters: DeleteInvitationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuccessResponseDto> {
         const response = await this.deleteInvitationsRaw(requestParameters, initOverrides);
@@ -148,8 +145,8 @@ export class AppsMembersApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Отключает доступ участника к приложению.
+     * Удалить участника приложения
      */
     async deleteMembersRaw(requestParameters: DeleteMembersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SuccessResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -174,11 +171,7 @@ export class AppsMembersApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_members"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_members"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/members/{memberId}`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"memberId"}}`, encodeURIComponent(String(requestParameters['memberId']))),
             method: 'DELETE',
@@ -190,8 +183,8 @@ export class AppsMembersApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Отключает доступ участника к приложению.
+     * Удалить участника приложения
      */
     async deleteMembers(requestParameters: DeleteMembersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuccessResponseDto> {
         const response = await this.deleteMembersRaw(requestParameters, initOverrides);
@@ -199,8 +192,8 @@ export class AppsMembersApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает приглашения в приложение с фильтром по статусу.
+     * Получить приглашения в приложение
      */
     async getInvitationsRaw(requestParameters: GetInvitationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AppInvitationListItemDto>>> {
         if (requestParameters['appId'] == null) {
@@ -222,11 +215,7 @@ export class AppsMembersApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/invitations`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))),
             method: 'GET',
@@ -238,8 +227,8 @@ export class AppsMembersApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает приглашения в приложение с фильтром по статусу.
+     * Получить приглашения в приложение
      */
     async getInvitations(requestParameters: GetInvitationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AppInvitationListItemDto>> {
         const response = await this.getInvitationsRaw(requestParameters, initOverrides);
@@ -247,8 +236,8 @@ export class AppsMembersApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает участников приложения, их роли и данные пользователей.
+     * Получить участников приложения
      */
     async getMembersRaw(requestParameters: GetMembersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AppMemberListItemDto>>> {
         if (requestParameters['appId'] == null) {
@@ -266,11 +255,7 @@ export class AppsMembersApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/members`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))),
             method: 'GET',
@@ -282,8 +267,8 @@ export class AppsMembersApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает участников приложения, их роли и данные пользователей.
+     * Получить участников приложения
      */
     async getMembers(requestParameters: GetMembersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AppMemberListItemDto>> {
         const response = await this.getMembersRaw(requestParameters, initOverrides);
@@ -291,8 +276,8 @@ export class AppsMembersApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает данные участника приложения и его права доступа.
+     * Получить участника приложения
      */
     async getMembers2Raw(requestParameters: GetMembers2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetAppMemberResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -317,11 +302,7 @@ export class AppsMembersApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/members/{memberId}`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"memberId"}}`, encodeURIComponent(String(requestParameters['memberId']))),
             method: 'GET',
@@ -333,8 +314,8 @@ export class AppsMembersApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает данные участника приложения и его права доступа.
+     * Получить участника приложения
      */
     async getMembers2(requestParameters: GetMembers2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetAppMemberResponseDto> {
         const response = await this.getMembers2Raw(requestParameters, initOverrides);
@@ -342,8 +323,8 @@ export class AppsMembersApi extends runtime.BaseAPI {
     }
 
     /**
-     * ID email .
-     *
+     * Создаёт приглашение по ID пользователя или email и возвращает ссылку.
+     * Создать приглашение в приложение
      */
     async invitationsRaw(requestParameters: InvitationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppInvitationCreatedResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -370,11 +351,7 @@ export class AppsMembersApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_members"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_members"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/invitations`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))),
             method: 'POST',
@@ -387,8 +364,8 @@ export class AppsMembersApi extends runtime.BaseAPI {
     }
 
     /**
-     * ID email .
-     *
+     * Создаёт приглашение по ID пользователя или email и возвращает ссылку.
+     * Создать приглашение в приложение
      */
     async invitations(requestParameters: InvitationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppInvitationCreatedResponseDto> {
         const response = await this.invitationsRaw(requestParameters, initOverrides);
@@ -396,8 +373,8 @@ export class AppsMembersApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Обновляет роль участника приложения и связанные права доступа.
+     * Обновить участника приложения
      */
     async updateMembersRaw(requestParameters: UpdateMembersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<UpdateAppMemberResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -431,11 +408,7 @@ export class AppsMembersApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_members"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_members"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/members/{memberId}`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"memberId"}}`, encodeURIComponent(String(requestParameters['memberId']))),
             method: 'PATCH',
@@ -448,8 +421,8 @@ export class AppsMembersApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Обновляет роль участника приложения и связанные права доступа.
+     * Обновить участника приложения
      */
     async updateMembers(requestParameters: UpdateMembersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UpdateAppMemberResponseDto> {
         const response = await this.updateMembersRaw(requestParameters, initOverrides);

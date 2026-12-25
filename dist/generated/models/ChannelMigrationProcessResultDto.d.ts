@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,37 +10,37 @@
  * Do not edit the class manually.
  */
 /**
- * ChannelMigrationProcessResultDto.
+ * Поле ChannelMigrationProcessResultDto.
  * @export
  * @interface ChannelMigrationProcessResultDto
  */
 export interface ChannelMigrationProcessResultDto {
     /**
-     * ,
+     * Количество перенесённых профилей канала, включая добавленные в существующие карточки целевого проекта
      * @type {number}
      * @memberof ChannelMigrationProcessResultDto
      */
     contactsCopied: number;
     /**
-     *
+     * Количество скопированных диалогов
      * @type {number}
      * @memberof ChannelMigrationProcessResultDto
      */
     dialogsCopied: number;
     /**
-     *
+     * Количество скопированных событий
      * @type {number}
      * @memberof ChannelMigrationProcessResultDto
      */
     eventsCopied: number;
     /**
-     *
+     * История была отложена для последующей догрузки
      * @type {boolean}
      * @memberof ChannelMigrationProcessResultDto
      */
     historyDeferred?: boolean;
     /**
-     *
+     * Время выполнения в миллисекундах
      * @type {number}
      * @memberof ChannelMigrationProcessResultDto
      */

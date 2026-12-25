@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,79 +10,79 @@
  * Do not edit the class manually.
  */
 /**
- * OrderItemResponseDto.
+ * Поле OrderItemResponseDto.
  * @export
  * @interface OrderItemResponseDto
  */
 export interface OrderItemResponseDto {
     /**
-     * ID
+     * ID элемента заказа
      * @type {string}
      * @memberof OrderItemResponseDto
      */
     id: string;
     /**
-     * ID
+     * ID проекта
      * @type {string}
      * @memberof OrderItemResponseDto
      */
     projectId: string | null;
     /**
-     *
+     * Тип элемента
      * @type {string}
      * @memberof OrderItemResponseDto
      */
     type: OrderItemResponseDtoTypeEnum;
     /**
-     * , (/); : 1.25 = 125
+     * Сумма, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof OrderItemResponseDto
      */
     amount: number;
     /**
-     * , (/); : 1.25 = 125
+     * Сумма возвратов, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof OrderItemResponseDto
      */
     refundedAmount: number;
     /**
-     * (ISO 4217)
+     * Валюта (ISO 4217)
      * @type {string}
      * @memberof OrderItemResponseDto
      */
     currency: OrderItemResponseDtoCurrencyEnum;
     /**
-     *
+     * Статус элемента
      * @type {string}
      * @memberof OrderItemResponseDto
      */
     status: OrderItemResponseDtoStatusEnum;
     /**
-     *
+     * Статус активации услуги
      * @type {string}
      * @memberof OrderItemResponseDto
      */
     activationStatus: OrderItemResponseDtoActivationStatusEnum;
     /**
-     *
+     * Ошибка активации услуги
      * @type {string}
      * @memberof OrderItemResponseDto
      */
     activationError?: string | null;
     /**
-     * item
+     * Когда item был взят в обработку платежа
      * @type {Date}
      * @memberof OrderItemResponseDto
      */
     processingStartedAt?: Date | null;
     /**
-     * ID
+     * ID единого счёта подписки или разового дополнения
      * @type {string}
      * @memberof OrderItemResponseDto
      */
     billingInvoiceId?: string | null;
     /**
-     *
+     * Дата создания
      * @type {Date}
      * @memberof OrderItemResponseDto
      */

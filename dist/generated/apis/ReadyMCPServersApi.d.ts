@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -48,53 +48,53 @@ export interface ReadyMcpServersListRequest {
  */
 export declare class ReadyMCPServersApi extends runtime.BaseAPI {
     /**
-     * MCP .
-     * MCP
+     * Возвращает все категории готовых MCP серверов.
+     * Получить все категории готовых MCP серверов
      */
     getCategoriesRaw(requestParameters: GetCategoriesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<ServerTemplateCategoryDto>>>;
     /**
-     * MCP .
-     * MCP
+     * Возвращает все категории готовых MCP серверов.
+     * Получить все категории готовых MCP серверов
      */
     getCategories(requestParameters?: GetCategoriesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<ServerTemplateCategoryDto>>;
     /**
-     * , MCP .
-     * MCP
+     * Возвращает элементы базы данных, привязанные к готовому MCP серверу.
+     * Получить базу данных готового MCP сервера
      */
     getKnowledgeBaseRaw(requestParameters: GetKnowledgeBaseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<ServerTemplateKnowledgeSourceDto>>>;
     /**
-     * , MCP .
-     * MCP
+     * Возвращает элементы базы данных, привязанные к готовому MCP серверу.
+     * Получить базу данных готового MCP сервера
      */
     getKnowledgeBase(requestParameters: GetKnowledgeBaseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<ServerTemplateKnowledgeSourceDto>>;
     /**
-     * MCP , .
-     * MCP
+     * Возвращает публичные готовые MCP серверы и приватные серверы, доступные указанному проекту.
+     * Получить доступные проекту готовые MCP серверы
      */
     getProjectCatalogRaw(requestParameters: GetProjectCatalogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ServerTemplateListResponseDto>>;
     /**
-     * MCP , .
-     * MCP
+     * Возвращает публичные готовые MCP серверы и приватные серверы, доступные указанному проекту.
+     * Получить доступные проекту готовые MCP серверы
      */
     getProjectCatalog(requestParameters: GetProjectCatalogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ServerTemplateListResponseDto>;
     /**
-     * MCP .
-     * MCP
+     * Возвращает детали готового MCP сервера.
+     * Получить детали готового MCP сервера
      */
     readyMcpServersGetByIdRaw(requestParameters: ReadyMcpServersGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ServerTemplateResponseDto>>;
     /**
-     * MCP .
-     * MCP
+     * Возвращает детали готового MCP сервера.
+     * Получить детали готового MCP сервера
      */
     readyMcpServersGetById(requestParameters: ReadyMcpServersGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ServerTemplateResponseDto>;
     /**
-     * MCP .
-     * MCP
+     * Возвращает список публичных готовых MCP серверов.
+     * Получить список публичных готовых MCP серверов
      */
     readyMcpServersListRaw(requestParameters: ReadyMcpServersListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ServerTemplateListResponseDto>>;
     /**
-     * MCP .
-     * MCP
+     * Возвращает список публичных готовых MCP серверов.
+     * Получить список публичных готовых MCP серверов
      */
     readyMcpServersList(requestParameters?: ReadyMcpServersListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ServerTemplateListResponseDto>;
 }

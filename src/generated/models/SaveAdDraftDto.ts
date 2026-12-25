@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,43 +22,43 @@ import {
 } from './AdPlacementDto';
 
 /**
- * SaveAdDraftDto.
+ * Поле SaveAdDraftDto.
  * @export
  * @interface SaveAdDraftDto
  */
 export interface SaveAdDraftDto {
     /**
-     * . .
+     * Общий бюджет всех кабинетов в минимальных единицах валюты. Только при создании.
      * @type {number}
      * @memberof SaveAdDraftDto
      */
     plannedBudgetMinor?: number;
     /**
-     * . .
+     * Валюта общего бюджета. Только при создании.
      * @type {string}
      * @memberof SaveAdDraftDto
      */
     plannedCurrency?: string;
     /**
-     *
+     * Текущий черновик
      * @type {string}
      * @memberof SaveAdDraftDto
      */
     id?: string;
     /**
-     *
+     * Редактируемая версия
      * @type {number}
      * @memberof SaveAdDraftDto
      */
     revision?: number;
     /**
-     *
+     * Название
      * @type {string}
      * @memberof SaveAdDraftDto
      */
     title: string;
     /**
-     * . .
+     * Размещения в кабинетах. Новый черновик можно сохранить без размещений.
      * @type {Array<AdPlacementDto>}
      * @memberof SaveAdDraftDto
      */

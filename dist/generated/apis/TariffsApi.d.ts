@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,13 +22,13 @@ export interface TariffsListRequest {
  */
 export declare class TariffsApi extends runtime.BaseAPI {
     /**
-     * . kind=credits purchase_type=one_time, tariff_id. price_rub , price_usd . quantity kind.
-     *
+     * Без фильтров возвращает весь каталог. Для разовых пакетов кредитов укажите kind=credits и purchase_type=one_time, для одного тарифа добавьте tariff_id. price_rub содержит копейки, price_usd — центы США. Единица quantity указана в описании поля и зависит от kind.
+     * Получить тарифы и единый каталог дополнений
      */
     tariffsListRaw(requestParameters: TariffsListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PublicBillingCatalogResponseDto>>;
     /**
-     * . kind=credits purchase_type=one_time, tariff_id. price_rub , price_usd . quantity kind.
-     *
+     * Без фильтров возвращает весь каталог. Для разовых пакетов кредитов укажите kind=credits и purchase_type=one_time, для одного тарифа добавьте tariff_id. price_rub содержит копейки, price_usd — центы США. Единица quantity указана в описании поля и зависит от kind.
+     * Получить тарифы и единый каталог дополнений
      */
     tariffsList(requestParameters?: TariffsListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PublicBillingCatalogResponseDto>;
 }

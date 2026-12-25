@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -89,163 +89,163 @@ export interface UpdateStringRequest {
  */
 export declare class MetricsDefinitionsApi extends runtime.BaseAPI {
     /**
-     * .
-     *
+     * Встроенные метрики недоступны для активации через кабинет.
+     * Активировать кастомную метрику
      */
     activateRaw(requestParameters: ActivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MetricDefinitionDto>>;
     /**
-     * .
-     *
+     * Встроенные метрики недоступны для активации через кабинет.
+     * Активировать кастомную метрику
      */
     activate(requestParameters: ActivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MetricDefinitionDto>;
     /**
-     * .
-     *
+     * Встроенные метрики недоступны для деактивации через кабинет.
+     * Деактивировать кастомную метрику
      */
     deactivate2Raw(requestParameters: Deactivate2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MetricDefinitionDto>>;
     /**
-     * .
-     *
+     * Встроенные метрики недоступны для деактивации через кабинет.
+     * Деактивировать кастомную метрику
      */
     deactivate2(requestParameters: Deactivate2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MetricDefinitionDto>;
     /**
-     * .
-     * -
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать метрику-массив
      */
     metricsDefinitionsArrayRaw(requestParameters: MetricsDefinitionsArrayRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MetricDefinitionDto>>;
     /**
-     * .
-     * -
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать метрику-массив
      */
     metricsDefinitionsArray(requestParameters: MetricsDefinitionsArrayRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MetricDefinitionDto>;
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать логическую метрику
      */
     metricsDefinitionsBooleanRaw(requestParameters: MetricsDefinitionsBooleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MetricDefinitionDto>>;
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать логическую метрику
      */
     metricsDefinitionsBoolean(requestParameters: MetricsDefinitionsBooleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MetricDefinitionDto>;
     /**
-     * . .
-     *
+     * Удаляет кастомную метрику проекта. Встроенные метрики недоступны для удаления.
+     * Удалить кастомную метрику
      */
     metricsDefinitionsDeactivateRaw(requestParameters: MetricsDefinitionsDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
     /**
-     * . .
-     *
+     * Удаляет кастомную метрику проекта. Встроенные метрики недоступны для удаления.
+     * Удалить кастомную метрику
      */
     metricsDefinitionsDeactivate(requestParameters: MetricsDefinitionsDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
     /**
-     * project_id. ; .
-     * ID
+     * Возвращает встроенную или пользовательскую метрику в контексте project_id. Требуется право чтения метрик проекта; пользовательская метрика должна принадлежать этому проекту.
+     * Получить определение метрики по ID
      */
     metricsDefinitionsGetByIdRaw(requestParameters: MetricsDefinitionsGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MetricDefinitionDto>>;
     /**
-     * project_id. ; .
-     * ID
+     * Возвращает встроенную или пользовательскую метрику в контексте project_id. Требуется право чтения метрик проекта; пользовательская метрика должна принадлежать этому проекту.
+     * Получить определение метрики по ID
      */
     metricsDefinitionsGetById(requestParameters: MetricsDefinitionsGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MetricDefinitionDto>;
     /**
-     * built-in () + . project_id .
-     *
+     * Возвращает built-in (глобальные) + кастомные метрики проекта. project_id обязателен.
+     * Получить определения метрик
      */
     metricsDefinitionsListRaw(requestParameters: MetricsDefinitionsListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<MetricDefinitionDto>>>;
     /**
-     * built-in () + . project_id .
-     *
+     * Возвращает built-in (глобальные) + кастомные метрики проекта. project_id обязателен.
+     * Получить определения метрик
      */
     metricsDefinitionsList(requestParameters: MetricsDefinitionsListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<MetricDefinitionDto>>;
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать числовую метрику
      */
     metricsDefinitionsNumberRaw(requestParameters: MetricsDefinitionsNumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MetricDefinitionDto>>;
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать числовую метрику
      */
     metricsDefinitionsNumber(requestParameters: MetricsDefinitionsNumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MetricDefinitionDto>;
     /**
-     * .
-     * -
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать метрику-объект
      */
     metricsDefinitionsObjectRaw(requestParameters: MetricsDefinitionsObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MetricDefinitionDto>>;
     /**
-     * .
-     * -
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать метрику-объект
      */
     metricsDefinitionsObject(requestParameters: MetricsDefinitionsObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MetricDefinitionDto>;
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать строковую метрику
      */
     metricsDefinitionsStringRaw(requestParameters: MetricsDefinitionsStringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MetricDefinitionDto>>;
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать строковую метрику
      */
     metricsDefinitionsString(requestParameters: MetricsDefinitionsStringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MetricDefinitionDto>;
     /**
-     * .
-     *
+     * Восстанавливает ранее удалённую кастомную метрику проекта.
+     * Восстановить кастомную метрику
      */
     metricsDefinitionsUpdateRestoreRaw(requestParameters: MetricsDefinitionsUpdateRestoreRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MetricDefinitionDto>>;
     /**
-     * .
-     *
+     * Восстанавливает ранее удалённую кастомную метрику проекта.
+     * Восстановить кастомную метрику
      */
     metricsDefinitionsUpdateRestore(requestParameters: MetricsDefinitionsUpdateRestoreRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MetricDefinitionDto>;
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Изменить метрику и установить тип массива
      */
     updateArrayRaw(requestParameters: UpdateArrayRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MetricDefinitionDto>>;
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Изменить метрику и установить тип массива
      */
     updateArray(requestParameters: UpdateArrayRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MetricDefinitionDto>;
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Изменить метрику и установить логический тип
      */
     updateBooleanRaw(requestParameters: UpdateBooleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MetricDefinitionDto>>;
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Изменить метрику и установить логический тип
      */
     updateBoolean(requestParameters: UpdateBooleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MetricDefinitionDto>;
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Изменить метрику и установить числовой тип
      */
     updateNumberRaw(requestParameters: UpdateNumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MetricDefinitionDto>>;
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Изменить метрику и установить числовой тип
      */
     updateNumber(requestParameters: UpdateNumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MetricDefinitionDto>;
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Изменить метрику и установить тип объекта
      */
     updateObjectRaw(requestParameters: UpdateObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MetricDefinitionDto>>;
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Изменить метрику и установить тип объекта
      */
     updateObject(requestParameters: UpdateObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MetricDefinitionDto>;
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Изменить метрику и установить строковый тип
      */
     updateStringRaw(requestParameters: UpdateStringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MetricDefinitionDto>>;
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Изменить метрику и установить строковый тип
      */
     updateString(requestParameters: UpdateStringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MetricDefinitionDto>;
 }

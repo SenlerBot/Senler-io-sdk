@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,61 +11,61 @@
  */
 import type { EventChecklistTaskSnapshotDto } from './EventChecklistTaskSnapshotDto';
 /**
- * EventChecklistSnapshotDto.
+ * Поле EventChecklistSnapshotDto.
  * @export
  * @interface EventChecklistSnapshotDto
  */
 export interface EventChecklistSnapshotDto {
     /**
-     * checklist
+     * Платформа checklist
      * @type {string}
      * @memberof EventChecklistSnapshotDto
      */
     platformType?: EventChecklistSnapshotDtoPlatformTypeEnum;
     /**
-     * ID Telegram, checklist
+     * ID чата Telegram, где находится checklist
      * @type {string}
      * @memberof EventChecklistSnapshotDto
      */
     ownerId: string;
     /**
-     * ID Telegram checklist
+     * ID сообщения Telegram с checklist
      * @type {string}
      * @memberof EventChecklistSnapshotDto
      */
     messageId: string;
     /**
-     * checklist
+     * Заголовок checklist
      * @type {string}
      * @memberof EventChecklistSnapshotDto
      */
     title: string;
     /**
-     * checklist
+     * Задачи checklist
      * @type {Array<EventChecklistTaskSnapshotDto>}
      * @memberof EventChecklistSnapshotDto
      */
     tasks: Array<EventChecklistTaskSnapshotDto>;
     /**
-     *
+     * Другие пользователи могут добавлять задачи
      * @type {boolean}
      * @memberof EventChecklistSnapshotDto
      */
     othersCanAddTasks?: boolean;
     /**
-     *
+     * Другие пользователи могут отмечать задачи выполненными
      * @type {boolean}
      * @memberof EventChecklistSnapshotDto
      */
     othersCanMarkTasksAsDone?: boolean;
     /**
-     * checklist
+     * Дата создания checklist на платформе
      * @type {Date}
      * @memberof EventChecklistSnapshotDto
      */
     createdAtPlatform?: Date;
     /**
-     * snapshot checklist
+     * Когда snapshot checklist обновлён
      * @type {Date}
      * @memberof EventChecklistSnapshotDto
      */

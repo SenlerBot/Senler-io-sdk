@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,25 +11,25 @@
  */
 import type { LandingImageBlockPayloadDto } from './LandingImageBlockPayloadDto';
 /**
- * UpdateImageLandingBlockDto.
+ * Поле UpdateImageLandingBlockDto.
  * @export
  * @interface UpdateImageLandingBlockDto
  */
 export interface UpdateImageLandingBlockDto {
     /**
-     * revision . 409 .
+     * Текущая revision блока из последнего чтения или ответа записи. При конфликте 409 перечитайте блок перед повтором.
      * @type {number}
      * @memberof UpdateImageLandingBlockDto
      */
     expectedRevision: number;
     /**
-     *
+     * Показывать блок на странице
      * @type {boolean}
      * @memberof UpdateImageLandingBlockDto
      */
     isVisible: boolean;
     /**
-     * .
+     * Содержимое блока с изображением.
      * @type {LandingImageBlockPayloadDto}
      * @memberof UpdateImageLandingBlockDto
      */

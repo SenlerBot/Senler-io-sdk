@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,58 +14,58 @@
 
 import { mapValues } from '../runtime';
 /**
- * ArrayValidationDto.
+ * Поле ArrayValidationDto.
  * @export
  * @interface ArrayValidationDto
  */
 export interface ArrayValidationDto {
     /**
-     * (tags). score: = 0, = 1.
+     * Список разрешенных значений элементов (tags). Порядок определяет score: первый = 0, последний = 1.
      * @type {Array<string>}
      * @memberof ArrayValidationDto
      */
     itemEnum?: Array<string>;
     /**
-     *
+     * Понятные подписи разрешённых элементов массива
      * @type {{ [key: string]: string; }}
      * @memberof ArrayValidationDto
      */
     itemEnumLabels?: { [key: string]: string; };
     /**
-     * 0 1. scoring_mode=weights.
+     * Явные веса каждого элемента от 0 до 1. Обязательны для scoring_mode=weights.
      * @type {{ [key: string]: number; }}
      * @memberof ArrayValidationDto
      */
     itemScores?: { [key: string]: number; };
     /**
-     *
+     * Максимальное количество элементов в массиве
      * @type {number}
      * @memberof ArrayValidationDto
      */
     maxItems?: number;
     /**
-     * :
-     * - count: ;
-     * - order: itemEnum;
-     * - weights: , item_scores.
+     * Как получить число из массива для аналитики:
+     * - count: количество элементов;
+     * - order: средняя нормализованная позиция элементов в itemEnum;
+     * - weights: сумма весов выбранных элементов, нормализованная на сумму всех item_scores.
      *
-     * array-.
+     * Обязательно для анализируемой array-метрики.
      * @type {string}
      * @memberof ArrayValidationDto
      */
     scoringMode?: ArrayValidationDtoScoringModeEnum;
     /**
-     * : . array-.
+     * Какое рассчитанное число считается хорошим: большее или меньшее. Обязательно для анализируемой array-метрики.
      * @type {string}
      * @memberof ArrayValidationDto
      */
     direction?: ArrayValidationDtoDirectionEnum;
     /**
-     * :
-     * - union: ;
-     * - latest: .
+     * Как обновлять массив внутри темы обсуждения:
+     * - union: добавлять новые значения к уже найденным;
+     * - latest: хранить только актуальный набор.
      *
-     * array- discussion.
+     * Используется и обязателен только для array-метрик уровня discussion.
      * @type {string}
      * @memberof ArrayValidationDto
      */

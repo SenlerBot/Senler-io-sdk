@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -50,127 +50,127 @@ import {
 } from './AppVersionStepVariableResponseDto';
 
 /**
- * AppVersionStepResponseDto.
+ * Поле AppVersionStepResponseDto.
  * @export
  * @interface AppVersionStepResponseDto
  */
 export interface AppVersionStepResponseDto {
     /**
-     *
+     * Выбранные автором ресурсы шаблона
      * @type {Array<AppTemplateResourceResponseDto>}
      * @memberof AppVersionStepResponseDto
      */
     templateResources?: Array<AppTemplateResourceResponseDto>;
     /**
-     * ID
+     * ID шага настройки версии приложения
      * @type {string}
      * @memberof AppVersionStepResponseDto
      */
     id: string;
     /**
-     * ID
+     * ID приложения
      * @type {string}
      * @memberof AppVersionStepResponseDto
      */
     appId: string;
     /**
-     * ID
+     * ID версии приложения
      * @type {string}
      * @memberof AppVersionStepResponseDto
      */
     appVersionId: string;
     /**
-     * ID
+     * Стабильный ID шага между версиями приложения
      * @type {string}
      * @memberof AppVersionStepResponseDto
      */
     stepKey: string;
     /**
-     * ,
+     * Сценарий, в котором показывается шаг
      * @type {string}
      * @memberof AppVersionStepResponseDto
      */
     phase: AppVersionStepResponseDtoPhaseEnum;
     /**
-     *
+     * Тип шага настройки
      * @type {string}
      * @memberof AppVersionStepResponseDto
      */
     type: AppVersionStepResponseDtoTypeEnum;
     /**
-     *
+     * Заголовок шага настройки
      * @type {LocalizedTextDto}
      * @memberof AppVersionStepResponseDto
      */
     title: LocalizedTextDto;
     /**
-     *
+     * Описание шага настройки
      * @type {LocalizedTextDto}
      * @memberof AppVersionStepResponseDto
      */
     description?: LocalizedTextDto;
     /**
-     *
+     * Обязателен ли шаг настройки
      * @type {boolean}
      * @memberof AppVersionStepResponseDto
      */
     isRequired: boolean;
     /**
-     * ID ,
+     * ID агента, связанного с шагом
      * @type {string}
      * @memberof AppVersionStepResponseDto
      */
     agentResourceId?: string | null;
     /**
-     * ID
+     * Стабильный ID сегмента в ресурсах решения
      * @type {string}
      * @memberof AppVersionStepResponseDto
      */
     segmentResourceId?: string | null;
     /**
-     * .
+     * Переносить ли выбранного получателя при обновлении этой версии.
      * @type {boolean}
      * @memberof AppVersionStepResponseDto
      */
     transferPreviousRecipient?: boolean;
     /**
-     * ,
+     * Роль агента, назначаемая шагом
      * @type {string}
      * @memberof AppVersionStepResponseDto
      */
     role?: AppVersionStepResponseDtoRoleEnum | null;
     /**
-     * ,
+     * Переменные, которые заполняет шаг
      * @type {Array<AppVersionStepVariableResponseDto>}
      * @memberof AppVersionStepResponseDto
      */
     variables: Array<AppVersionStepVariableResponseDto>;
     /**
-     *
+     * Автоматическое назначение агента по умолчанию
      * @type {DefaultAssignmentResponseDto}
      * @memberof AppVersionStepResponseDto
      */
     defaultAssignment?: DefaultAssignmentResponseDto;
     /**
-     *
+     * Настроенные ссылки для подписки
      * @type {Array<AppVersionSubscriptionLinkDto>}
      * @memberof AppVersionStepResponseDto
      */
     subscriptionLinks: Array<AppVersionSubscriptionLinkDto>;
     /**
-     *
+     * Порядок шага в настройке
      * @type {number}
      * @memberof AppVersionStepResponseDto
      */
     order: number;
     /**
-     *
+     * Дата создания шага
      * @type {Date}
      * @memberof AppVersionStepResponseDto
      */
     createdAt: Date;
     /**
-     *
+     * Дата последнего обновления шага
      * @type {Date}
      * @memberof AppVersionStepResponseDto
      */

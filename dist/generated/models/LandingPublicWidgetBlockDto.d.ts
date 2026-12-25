@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,13 +12,13 @@
 import type { LandingPublicHtmlBlockDtoAction } from './LandingPublicHtmlBlockDtoAction';
 import type { LandingWidgetBlockPayloadDto } from './LandingWidgetBlockPayloadDto';
 /**
- * LandingPublicWidgetBlockDto.
+ * Поле LandingPublicWidgetBlockDto.
  * @export
  * @interface LandingPublicWidgetBlockDto
  */
 export interface LandingPublicWidgetBlockDto {
     /**
-     * ID
+     * Стабильный ID блока
      * @type {string}
      * @memberof LandingPublicWidgetBlockDto
      */
@@ -30,13 +30,13 @@ export interface LandingPublicWidgetBlockDto {
      */
     action: LandingPublicHtmlBlockDtoAction | null;
     /**
-     * : widget.
+     * Допустимые значения: widget.
      * @type {string}
      * @memberof LandingPublicWidgetBlockDto
      */
     type: LandingPublicWidgetBlockDtoTypeEnum;
     /**
-     *
+     * Данные блока виджета опубликованного лендинга
      * @type {LandingWidgetBlockPayloadDto}
      * @memberof LandingPublicWidgetBlockDto
      */

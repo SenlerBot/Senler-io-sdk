@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,109 +14,109 @@
 
 import { mapValues } from '../runtime';
 /**
- * AutomationTriggerTestConditionResponseDto.
+ * Поле AutomationTriggerTestConditionResponseDto.
  * @export
  * @interface AutomationTriggerTestConditionResponseDto
  */
 export interface AutomationTriggerTestConditionResponseDto {
     /**
-     * : bot_started, chat_member_added, chat_member_removed, message_created, reaction_added, reaction_removed, like_added, like_removed, contact_blacklisted, vk_message_allow, landing_form_submitted, dialog_closed, dialog_operator_assigned, dialog_operator_unassigned, dialog_snoozed, segment_subscribed, app_event_received, booking_changed, deal_created, deal_stage_changed, deal_payment_received, deal_closed, payment_received, telegram_post_stars.
+     * Допустимые значения: bot_started, chat_member_added, chat_member_removed, message_created, reaction_added, reaction_removed, like_added, like_removed, contact_blacklisted, vk_message_allow, landing_form_submitted, dialog_closed, dialog_operator_assigned, dialog_operator_unassigned, dialog_snoozed, segment_subscribed, app_event_received, booking_changed, deal_created, deal_stage_changed, deal_payment_received, deal_closed, payment_received, telegram_post_stars.
      * @type {string}
      * @memberof AutomationTriggerTestConditionResponseDto
      */
     eventType: AutomationTriggerTestConditionResponseDtoEventTypeEnum;
     /**
-     * : contact_or_operator, any, contact, operator, agent.
+     * Допустимые значения: contact_or_operator, any, contact, operator, agent.
      * @type {string}
      * @memberof AutomationTriggerTestConditionResponseDto
      */
     messageSender: AutomationTriggerTestConditionResponseDtoMessageSenderEnum | null;
     /**
-     * : any, contains_any, exact, start_payload_prefix, empty, equals, starts_with, contains.
+     * Допустимые значения: any, contains_any, exact, start_payload_prefix, empty, equals, starts_with, contains.
      * @type {string}
      * @memberof AutomationTriggerTestConditionResponseDto
      */
     messageMatchMode: AutomationTriggerTestConditionResponseDtoMessageMatchModeEnum | null;
     /**
-     * .
+     * Учитывать регистр при сравнении значений.
      * @type {boolean}
      * @memberof AutomationTriggerTestConditionResponseDto
      */
     caseSensitive: boolean;
     /**
-     * phrases.
+     * Список значений поля phrases.
      * @type {Array<string>}
      * @memberof AutomationTriggerTestConditionResponseDto
      */
     phrases: Array<string>;
     /**
-     * channel ids.
+     * Список значений поля channel ids.
      * @type {Array<string>}
      * @memberof AutomationTriggerTestConditionResponseDto
      */
     channelIds: Array<string> | null;
     /**
-     * dialog ids.
+     * Список значений поля dialog ids.
      * @type {Array<string>}
      * @memberof AutomationTriggerTestConditionResponseDto
      */
     dialogIds: Array<string> | null;
     /**
-     * : all, private, group.
+     * Допустимые значения: all, private, group.
      * @type {string}
      * @memberof AutomationTriggerTestConditionResponseDto
      */
     dialogScope: AutomationTriggerTestConditionResponseDtoDialogScopeEnum;
     /**
-     * ID .
+     * ID сегмента.
      * @type {string}
      * @memberof AutomationTriggerTestConditionResponseDto
      */
     segmentId: string | null;
     /**
-     * reaction values.
+     * Список значений поля reaction values.
      * @type {Array<string>}
      * @memberof AutomationTriggerTestConditionResponseDto
      */
     reactionValues: Array<string>;
     /**
-     * : ignore_active, replace_active, parallel.
+     * Допустимые значения: ignore_active, replace_active, parallel.
      * @type {string}
      * @memberof AutomationTriggerTestConditionResponseDto
      */
     runReentryMode: AutomationTriggerTestConditionResponseDtoRunReentryModeEnum;
     /**
-     * start parameter variable name.
+     * Поле start parameter variable name.
      * @type {string}
      * @memberof AutomationTriggerTestConditionResponseDto
      */
     startParameterVariableName: string | null;
     /**
-     * : run, contact, dialog, project.
+     * Допустимые значения: run, contact, dialog, project.
      * @type {string}
      * @memberof AutomationTriggerTestConditionResponseDto
      */
     startParameterVariableScope: AutomationTriggerTestConditionResponseDtoStartParameterVariableScopeEnum | null;
     /**
-     * incoming message variable name.
+     * Поле incoming message variable name.
      * @type {string}
      * @memberof AutomationTriggerTestConditionResponseDto
      */
     incomingMessageVariableName: string | null;
     /**
-     * : run, contact, dialog, project.
+     * Допустимые значения: run, contact, dialog, project.
      * @type {string}
      * @memberof AutomationTriggerTestConditionResponseDto
      */
     incomingMessageVariableScope: AutomationTriggerTestConditionResponseDtoIncomingMessageVariableScopeEnum | null;
     /**
-     * incoming attachments variable name.
+     * Поле incoming attachments variable name.
      * @type {string}
      * @memberof AutomationTriggerTestConditionResponseDto
      */
     incomingAttachmentsVariableName: string | null;
     /**
-     * : run, contact, dialog, project.
+     * Допустимые значения: run, contact, dialog, project.
      * @type {string}
      * @memberof AutomationTriggerTestConditionResponseDto
      */

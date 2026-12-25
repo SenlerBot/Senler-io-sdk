@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,31 +22,31 @@ import {
 } from './ContactsFilterDto';
 
 /**
- * CreateExportProcessDto.
+ * Поле CreateExportProcessDto.
  * @export
  * @interface CreateExportProcessDto
  */
 export interface CreateExportProcessDto {
     /**
-     * UUID
+     * UUID проекта
      * @type {string}
      * @memberof CreateExportProcessDto
      */
     projectId: string;
     /**
-     *
+     * Фильтры контактов
      * @type {ContactsFilterDto}
      * @memberof CreateExportProcessDto
      */
     filters?: ContactsFilterDto;
     /**
-     * (txt - ID, csv - )
+     * Формат файла (txt - только ID, csv - полные данные)
      * @type {string}
      * @memberof CreateExportProcessDto
      */
     format: CreateExportProcessDtoFormatEnum;
     /**
-     *
+     * Кодировка файла
      * @type {string}
      * @memberof CreateExportProcessDto
      */

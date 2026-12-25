@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -108,8 +109,8 @@ export interface SetupStepsSubscriptionLinksRequest {
 export class AppInstallationSetupApi extends runtime.BaseAPI {
 
     /**
-     * assign_agent_to_dialog . ; . . installation_id steps[].id assign_agent_to_dialog .
-     *
+     * Выполняет шаг assign_agent_to_dialog существующей установки приложения в проекте. Агент и его роль определены этим шагом; запрос выбирает существующий диалог проекта. Сначала получите установку из списка установленных приложений и её шаги настройки. Используйте installation_id и steps[].id шага типа assign_agent_to_dialog из ответа настройки этой установки.
+     * Назначить агента приложения диалогу на шаге установки
      */
     async setupStepsAssignAgentToDialogRaw(requestParameters: SetupStepsAssignAgentToDialogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<InstallationSetupResponseDto>> {
         if (requestParameters['installationId'] == null) {
@@ -143,11 +144,7 @@ export class AppInstallationSetupApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_project_apps"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_project_apps"]]]);
         const response = await this.request({
             path: `/api/project-apps/installed/{installationId}/setup/steps/{stepId}/assign-agent-to-dialog`.replace(`{${"installationId"}}`, encodeURIComponent(String(requestParameters['installationId']))).replace(`{${"stepId"}}`, encodeURIComponent(String(requestParameters['stepId']))),
             method: 'POST',
@@ -160,8 +157,8 @@ export class AppInstallationSetupApi extends runtime.BaseAPI {
     }
 
     /**
-     * assign_agent_to_dialog . ; . . installation_id steps[].id assign_agent_to_dialog .
-     *
+     * Выполняет шаг assign_agent_to_dialog существующей установки приложения в проекте. Агент и его роль определены этим шагом; запрос выбирает существующий диалог проекта. Сначала получите установку из списка установленных приложений и её шаги настройки. Используйте installation_id и steps[].id шага типа assign_agent_to_dialog из ответа настройки этой установки.
+     * Назначить агента приложения диалогу на шаге установки
      */
     async setupStepsAssignAgentToDialog(requestParameters: SetupStepsAssignAgentToDialogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<InstallationSetupResponseDto> {
         const response = await this.setupStepsAssignAgentToDialogRaw(requestParameters, initOverrides);
@@ -169,8 +166,8 @@ export class AppInstallationSetupApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . API .
-     *
+     * Подключает выбранные документы проекта к сегменту, указанному автором шага. Создание документов выполняется существующим API согласий.
+     * Настроить согласия установленного решения
      */
     async setupStepsConfigureConsentsRaw(requestParameters: SetupStepsConfigureConsentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<InstallationSetupResponseDto>> {
         if (requestParameters['installationId'] == null) {
@@ -204,11 +201,7 @@ export class AppInstallationSetupApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_project_apps"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_project_apps"]]]);
         const response = await this.request({
             path: `/api/project-apps/installed/{installationId}/setup/steps/{stepId}/configure-consents`.replace(`{${"installationId"}}`, encodeURIComponent(String(requestParameters['installationId']))).replace(`{${"stepId"}}`, encodeURIComponent(String(requestParameters['stepId']))),
             method: 'POST',
@@ -221,8 +214,8 @@ export class AppInstallationSetupApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . API .
-     *
+     * Подключает выбранные документы проекта к сегменту, указанному автором шага. Создание документов выполняется существующим API согласий.
+     * Настроить согласия установленного решения
      */
     async setupStepsConfigureConsents(requestParameters: SetupStepsConfigureConsentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<InstallationSetupResponseDto> {
         const response = await this.setupStepsConfigureConsentsRaw(requestParameters, initOverrides);
@@ -230,8 +223,8 @@ export class AppInstallationSetupApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Запускает фоновое копирование или подтверждает завершённый импорт. Повторный запрос использует тот же результат.
+     * Создать ресурсы из шаблона решения
      */
     async setupStepsCreateFromTemplateRaw(requestParameters: SetupStepsCreateFromTemplateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<InstallationSetupResponseDto>> {
         if (requestParameters['installationId'] == null) {
@@ -265,11 +258,7 @@ export class AppInstallationSetupApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_project_apps"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_project_apps"]]]);
         const response = await this.request({
             path: `/api/project-apps/installed/{installationId}/setup/steps/{stepId}/create-from-template`.replace(`{${"installationId"}}`, encodeURIComponent(String(requestParameters['installationId']))).replace(`{${"stepId"}}`, encodeURIComponent(String(requestParameters['stepId']))),
             method: 'POST',
@@ -282,8 +271,8 @@ export class AppInstallationSetupApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Запускает фоновое копирование или подтверждает завершённый импорт. Повторный запрос использует тот же результат.
+     * Создать ресурсы из шаблона решения
      */
     async setupStepsCreateFromTemplate(requestParameters: SetupStepsCreateFromTemplateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<InstallationSetupResponseDto> {
         const response = await this.setupStepsCreateFromTemplateRaw(requestParameters, initOverrides);
@@ -291,8 +280,8 @@ export class AppInstallationSetupApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Отмечает ручной шаг установки выполненным. Текст инструкции задаёт автор при подготовке версии решения.
+     * Подтвердить выполнение инструкции автора при настройке решения
      */
     async setupStepsCustomInstructionRaw(requestParameters: SetupStepsCustomInstructionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<InstallationSetupResponseDto>> {
         if (requestParameters['installationId'] == null) {
@@ -326,11 +315,7 @@ export class AppInstallationSetupApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_project_apps"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_project_apps"]]]);
         const response = await this.request({
             path: `/api/project-apps/installed/{installationId}/setup/steps/{stepId}/custom-instruction`.replace(`{${"installationId"}}`, encodeURIComponent(String(requestParameters['installationId']))).replace(`{${"stepId"}}`, encodeURIComponent(String(requestParameters['stepId']))),
             method: 'POST',
@@ -343,8 +328,8 @@ export class AppInstallationSetupApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Отмечает ручной шаг установки выполненным. Текст инструкции задаёт автор при подготовке версии решения.
+     * Подтвердить выполнение инструкции автора при настройке решения
      */
     async setupStepsCustomInstruction(requestParameters: SetupStepsCustomInstructionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<InstallationSetupResponseDto> {
         const response = await this.setupStepsCustomInstructionRaw(requestParameters, initOverrides);
@@ -352,8 +337,8 @@ export class AppInstallationSetupApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Сохраняет переданные значения переменных шага в проекте установки и возвращает состояние настройки решения.
+     * Заполнить переменные при настройке установленного решения
      */
     async setupStepsFillVariablesRaw(requestParameters: SetupStepsFillVariablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<InstallationSetupResponseDto>> {
         if (requestParameters['installationId'] == null) {
@@ -387,11 +372,7 @@ export class AppInstallationSetupApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_project_apps"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_project_apps"]]]);
         const response = await this.request({
             path: `/api/project-apps/installed/{installationId}/setup/steps/{stepId}/fill-variables`.replace(`{${"installationId"}}`, encodeURIComponent(String(requestParameters['installationId']))).replace(`{${"stepId"}}`, encodeURIComponent(String(requestParameters['stepId']))),
             method: 'POST',
@@ -404,8 +385,8 @@ export class AppInstallationSetupApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Сохраняет переданные значения переменных шага в проекте установки и возвращает состояние настройки решения.
+     * Заполнить переменные при настройке установленного решения
      */
     async setupStepsFillVariables(requestParameters: SetupStepsFillVariablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<InstallationSetupResponseDto> {
         const response = await this.setupStepsFillVariablesRaw(requestParameters, initOverrides);
@@ -413,8 +394,8 @@ export class AppInstallationSetupApi extends runtime.BaseAPI {
     }
 
     /**
-     * dialog_id contact_id. UUID channel_id. ID .
-     *
+     * Принимает dialog_id или contact_id. С контактом можно передать UUID исходного канала в channel_id. Для доступного контакта находит или создаёт личный диалог и сохраняет ID диалога в переменную решения.
+     * Выбрать получателя на шаге установки
      */
     async setupStepsSelectRecipientRaw(requestParameters: SetupStepsSelectRecipientRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<InstallationSetupResponseDto>> {
         if (requestParameters['installationId'] == null) {
@@ -448,11 +429,7 @@ export class AppInstallationSetupApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_project_apps"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_project_apps"]]]);
         const response = await this.request({
             path: `/api/project-apps/installed/{installationId}/setup/steps/{stepId}/select-recipient`.replace(`{${"installationId"}}`, encodeURIComponent(String(requestParameters['installationId']))).replace(`{${"stepId"}}`, encodeURIComponent(String(requestParameters['stepId']))),
             method: 'POST',
@@ -465,8 +442,8 @@ export class AppInstallationSetupApi extends runtime.BaseAPI {
     }
 
     /**
-     * dialog_id contact_id. UUID channel_id. ID .
-     *
+     * Принимает dialog_id или contact_id. С контактом можно передать UUID исходного канала в channel_id. Для доступного контакта находит или создаёт личный диалог и сохраняет ID диалога в переменную решения.
+     * Выбрать получателя на шаге установки
      */
     async setupStepsSelectRecipient(requestParameters: SetupStepsSelectRecipientRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<InstallationSetupResponseDto> {
         const response = await this.setupStepsSelectRecipientRaw(requestParameters, initOverrides);
@@ -474,8 +451,8 @@ export class AppInstallationSetupApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * set_default_agent
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Отправить только правило шага set_default_agent
      */
     async setupStepsSetDefaultAgentRaw(requestParameters: SetupStepsSetDefaultAgentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<InstallationSetupResponseDto>> {
         if (requestParameters['installationId'] == null) {
@@ -509,11 +486,7 @@ export class AppInstallationSetupApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_project_apps"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_project_apps"]]]);
         const response = await this.request({
             path: `/api/project-apps/installed/{installationId}/setup/steps/{stepId}/set-default-agent`.replace(`{${"installationId"}}`, encodeURIComponent(String(requestParameters['installationId']))).replace(`{${"stepId"}}`, encodeURIComponent(String(requestParameters['stepId']))),
             method: 'POST',
@@ -526,8 +499,8 @@ export class AppInstallationSetupApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * set_default_agent
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Отправить только правило шага set_default_agent
      */
     async setupStepsSetDefaultAgent(requestParameters: SetupStepsSetDefaultAgentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<InstallationSetupResponseDto> {
         const response = await this.setupStepsSetDefaultAgentRaw(requestParameters, initOverrides);
@@ -535,8 +508,8 @@ export class AppInstallationSetupApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * subscription_links
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Отправить только выбор ссылок шага subscription_links
      */
     async setupStepsSubscriptionLinksRaw(requestParameters: SetupStepsSubscriptionLinksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<InstallationSetupResponseDto>> {
         if (requestParameters['installationId'] == null) {
@@ -570,11 +543,7 @@ export class AppInstallationSetupApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_project_apps"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_project_apps"]]]);
         const response = await this.request({
             path: `/api/project-apps/installed/{installationId}/setup/steps/{stepId}/subscription-links`.replace(`{${"installationId"}}`, encodeURIComponent(String(requestParameters['installationId']))).replace(`{${"stepId"}}`, encodeURIComponent(String(requestParameters['stepId']))),
             method: 'POST',
@@ -587,8 +556,8 @@ export class AppInstallationSetupApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * subscription_links
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Отправить только выбор ссылок шага subscription_links
      */
     async setupStepsSubscriptionLinks(requestParameters: SetupStepsSubscriptionLinksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<InstallationSetupResponseDto> {
         const response = await this.setupStepsSubscriptionLinksRaw(requestParameters, initOverrides);

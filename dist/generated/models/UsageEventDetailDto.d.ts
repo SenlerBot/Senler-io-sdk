@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,85 +10,85 @@
  * Do not edit the class manually.
  */
 /**
- * UsageEventDetailDto.
+ * Поле UsageEventDetailDto.
  * @export
  * @interface UsageEventDetailDto
  */
 export interface UsageEventDetailDto {
     /**
-     * ID
+     * ID события
      * @type {string}
      * @memberof UsageEventDetailDto
      */
     eventId: string;
     /**
-     * ID
+     * ID диалога
      * @type {string}
      * @memberof UsageEventDetailDto
      */
     dialogId: string;
     /**
-     * ID
+     * ID агента
      * @type {string}
      * @memberof UsageEventDetailDto
      */
     agentId: string;
     /**
-     *
+     * Тип агента
      * @type {string}
      * @memberof UsageEventDetailDto
      */
     agentType: string;
     /**
-     *
+     * Название агента
      * @type {string}
      * @memberof UsageEventDetailDto
      */
     agentName: string;
     /**
-     *
+     * Название модели
      * @type {string}
      * @memberof UsageEventDetailDto
      */
     modelName: string;
     /**
-     * , (/); : 1.25 = 125
+     * Стоимость, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof UsageEventDetailDto
      */
     cost: number;
     /**
-     *
+     * Общее количество токенов
      * @type {number}
      * @memberof UsageEventDetailDto
      */
     totalTokens: number;
     /**
-     * Prompt
+     * Prompt токены
      * @type {number}
      * @memberof UsageEventDetailDto
      */
     promptTokens: number;
     /**
-     * Completion
+     * Completion токены
      * @type {number}
      * @memberof UsageEventDetailDto
      */
     completionTokens: number;
     /**
-     *
+     * Кэшированные токены
      * @type {number}
      * @memberof UsageEventDetailDto
      */
     cachedTokens: number;
     /**
-     *
+     * Процент кэшированных токенов
      * @type {number}
      * @memberof UsageEventDetailDto
      */
     cachedPercentage: number;
     /**
-     *
+     * Дата создания
      * @type {Date}
      * @memberof UsageEventDetailDto
      */

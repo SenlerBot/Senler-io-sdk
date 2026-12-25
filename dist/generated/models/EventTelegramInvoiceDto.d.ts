@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * EventTelegramInvoiceDto.
+ * Поле EventTelegramInvoiceDto.
  * @export
  * @interface EventTelegramInvoiceDto
  */
 export interface EventTelegramInvoiceDto {
     /**
-     * .
+     * Идентификатор выставленного счёта.
      * @type {string}
      * @memberof EventTelegramInvoiceDto
      */
     invoiceId: string;
     /**
-     * Telegram.
+     * Сумма счёта в целых звёздах Telegram.
      * @type {number}
      * @memberof EventTelegramInvoiceDto
      */
     amount: number;
     /**
-     * Telegram Stars.
+     * Счёт на подписку Telegram Stars.
      * @type {boolean}
      * @memberof EventTelegramInvoiceDto
      */

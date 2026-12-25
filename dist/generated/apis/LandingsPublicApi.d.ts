@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -130,223 +130,223 @@ export interface LandingsVariantEventsRequest {
  */
 export declare class LandingsPublicApi extends runtime.BaseAPI {
     /**
-     * , .
-     *
+     * Возвращает активную публикацию, блоки и публичные цели действий для рендеринга.
+     * Получить опубликованный лендинг и действия его блоков
      */
     getLandingsRaw(requestParameters: GetLandingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingPublicResponseDto>>;
     /**
-     * , .
-     *
+     * Возвращает активную публикацию, блоки и публичные цели действий для рендеринга.
+     * Получить опубликованный лендинг и действия его блоков
      */
     getLandings(requestParameters: GetLandingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingPublicResponseDto>;
     /**
-     * HTTPS-. 200 TXT- DNS-.
-     *
+     * Проверка разрешения на выпуск сертификата домена для входящего HTTPS-трафика. Возвращает 200 только для подключённого домена с действующим TXT-подтверждением и DNS-маршрутизацией.
+     * Разрешение выпуска сертификата домена
      */
     getLandingsDomainsCertificateRaw(requestParameters: GetLandingsDomainsCertificateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingDomainMutationResultDto>>;
     /**
-     * HTTPS-. 200 TXT- DNS-.
-     *
+     * Проверка разрешения на выпуск сертификата домена для входящего HTTPS-трафика. Возвращает 200 только для подключённого домена с действующим TXT-подтверждением и DNS-маршрутизацией.
+     * Разрешение выпуска сертификата домена
      */
     getLandingsDomainsCertificate(requestParameters: GetLandingsDomainsCertificateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingDomainMutationResultDto>;
     /**
-     * .
-     *
+     * Разрешает путь только на подтверждённом домене и только для опубликованного включённого лендинга его проекта.
+     * Открыть короткий адрес
      */
     getLandingsDomainsResolveRaw(requestParameters: GetLandingsDomainsResolveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingDomainResolutionDto>>;
     /**
-     * .
-     *
+     * Разрешает путь только на подтверждённом домене и только для опубликованного включённого лендинга его проекта.
+     * Открыть короткий адрес
      */
     getLandingsDomainsResolve(requestParameters: GetLandingsDomainsResolveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingDomainResolutionDto>;
     /**
-     * .
-     *
+     * Принимает подписанный токен или короткий серверный контекст и возвращает действие только для текущей активной публикации.
+     * Разрешить контекст запуска лендинга
      */
     getLandingsLaunchRaw(requestParameters: GetLandingsLaunchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingLaunchContextResponseDto>>;
     /**
-     * .
-     *
+     * Принимает подписанный токен или короткий серверный контекст и возвращает действие только для текущей активной публикации.
+     * Разрешить контекст запуска лендинга
      */
     getLandingsLaunch(requestParameters: GetLandingsLaunchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingLaunchContextResponseDto>;
     /**
-     * ID .
-     * SDK
+     * Возвращает публичный ID только активного опубликованного лендинга того же проекта.
+     * Разрешить переход SDK на лендинг проекта
      */
     getLandingsSdkLandingRaw(requestParameters: GetLandingsSdkLandingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingSdkNavigationResponseDto>>;
     /**
-     * ID .
-     * SDK
+     * Возвращает публичный ID только активного опубликованного лендинга того же проекта.
+     * Разрешить переход SDK на лендинг проекта
      */
     getLandingsSdkLanding(requestParameters: GetLandingsSdkLandingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingSdkNavigationResponseDto>;
     /**
-     * channel_public_id . channel_public_id .
-     *
+     * Без channel_public_id возвращает содержимое публичной страницы проекта. С channel_public_id применяет настройку указанного канала.
+     * Содержимое публичной страницы проекта или каталога канала
      */
     getProjectsLandingsRaw(requestParameters: GetProjectsLandingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingPublicCatalogResponseDto>>;
     /**
-     * channel_public_id . channel_public_id .
-     *
+     * Без channel_public_id возвращает содержимое публичной страницы проекта. С channel_public_id применяет настройку указанного канала.
+     * Содержимое публичной страницы проекта или каталога канала
      */
     getProjectsLandings(requestParameters: GetProjectsLandingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingPublicCatalogResponseDto>;
     /**
-     * - .
-     *
+     * Возвращает только включённые идентификаторы аналитики для публичных веб-лендингов и каталога проекта.
+     * Активные счётчики публичных лендингов
      */
     getProjectsLandingsAnalyticsRaw(requestParameters: GetProjectsLandingsAnalyticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingPublicAnalyticsDto>>;
     /**
-     * - .
-     *
+     * Возвращает только включённые идентификаторы аналитики для публичных веб-лендингов и каталога проекта.
+     * Активные счётчики публичных лендингов
      */
     getProjectsLandingsAnalytics(requestParameters: GetProjectsLandingsAnalyticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingPublicAnalyticsDto>;
     /**
-     * , . 60 .
-     * iframe-
+     * Проверяет активное подключение, опубликованный блок и его настройки. Подтверждение действует 60 секунд и предназначено только серверу указанного плагина.
+     * Выдать подтверждение посетителя для iframe-блока плагина
      */
     landingsAppsAuthorizeRaw(requestParameters: LandingsAppsAuthorizeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingAppAuthorizationDto>>;
     /**
-     * , . 60 .
-     * iframe-
+     * Проверяет активное подключение, опубликованный блок и его настройки. Подтверждение действует 60 секунд и предназначено только серверу указанного плагина.
+     * Выдать подтверждение посетителя для iframe-блока плагина
      */
     landingsAppsAuthorize(requestParameters: LandingsAppsAuthorizeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingAppAuthorizationDto>;
     /**
-     * . operation_id. Idempotency-Key; 15 .
-     * visitor-
+     * Настройки и проверенная личность восстанавливаются из серверного контекста. Повтор операции использует прежний operation_id. Приложение обязано дедуплицировать запросы по Idempotency-Key; ожидание ограничено 15 секундами.
+     * Выполнить visitor-действие опубликованной кнопки
      */
     landingsAppsExecuteRaw(requestParameters: LandingsAppsExecuteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingAppResultDto>>;
     /**
-     * . operation_id. Idempotency-Key; 15 .
-     * visitor-
+     * Настройки и проверенная личность восстанавливаются из серверного контекста. Повтор операции использует прежний operation_id. Приложение обязано дедуплицировать запросы по Idempotency-Key; ожидание ограничено 15 секундами.
+     * Выполнить visitor-действие опубликованной кнопки
      */
     landingsAppsExecute(requestParameters: LandingsAppsExecuteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingAppResultDto>;
     /**
-     * , . .
-     * iframe
+     * Проверяет публикацию, выбор варианта и активное подключение. Не выполняет действие плагина и не создаёт сессию кабинета.
+     * Получить iframe плагина для выбранного опубликованного блока
      */
     landingsAppsFrameRaw(requestParameters: LandingsAppsFrameRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingAppFrameDto>>;
     /**
-     * , . .
-     * iframe
+     * Проверяет публикацию, выбор варианта и активное подключение. Не выполняет действие плагина и не создаёт сессию кабинета.
+     * Получить iframe плагина для выбранного опубликованного блока
      */
     landingsAppsFrame(requestParameters: LandingsAppsFrameRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingAppFrameDto>;
     /**
-     * , .
-     *
+     * Обновляет доступ к странице, которую посетитель получил при исходном переходе.
+     * Возобновить доступ исходного посещения без повторного выбора страницы
      */
     landingsContextRenewRaw(requestParameters: LandingsContextRenewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingRuntimeTokensDto>>;
     /**
-     * , .
-     *
+     * Обновляет доступ к странице, которую посетитель получил при исходном переходе.
+     * Возобновить доступ исходного посещения без повторного выбора страницы
      */
     landingsContextRenew(requestParameters: LandingsContextRenewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingRuntimeTokensDto>;
     /**
-     * -. operation_id.
-     *
+     * Принимает ответы по показанному блоку от подтверждённого посетителя мини-приложения. Для повторной отправки того же запроса сохраните operation_id.
+     * Отправить заявку с лендинга
      */
     landingsFormsRaw(requestParameters: LandingsFormsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingFormReceiptDto>>;
     /**
-     * -. operation_id.
-     *
+     * Принимает ответы по показанному блоку от подтверждённого посетителя мини-приложения. Для повторной отправки того же запроса сохраните operation_id.
+     * Отправить заявку с лендинга
      */
     landingsForms(requestParameters: LandingsFormsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingFormReceiptDto>;
     /**
-     * UTM , start ID.
-     * Telegram- MAX-
+     * Сохраняет контекст действия и UTM на сервере, а в start передаёт только короткий непрозрачный ID.
+     * Получить прямую ссылку подписки через Telegram- или MAX-бота
      */
     landingsLaunchBotSubscriptionLinkRaw(requestParameters: LandingsLaunchBotSubscriptionLinkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBotSubscriptionLinkResponseDto>>;
     /**
-     * UTM , start ID.
-     * Telegram- MAX-
+     * Сохраняет контекст действия и UTM на сервере, а в start передаёт только короткий непрозрачный ID.
+     * Получить прямую ссылку подписки через Telegram- или MAX-бота
      */
     landingsLaunchBotSubscriptionLink(requestParameters: LandingsLaunchBotSubscriptionLinkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBotSubscriptionLinkResponseDto>;
     /**
-     * . Telegram MAX , VK UTM.
-     * UTM-
+     * Разрешает сохранённую метку на сервере. Для Telegram и MAX возвращает короткий контекст, для VK — обычные UTM.
+     * Создать запуск приложения с проверенной UTM-атрибуцией
      */
     landingsLaunchMiniAppLaunchRaw(requestParameters: LandingsLaunchMiniAppLaunchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingMiniAppLaunchResponseDto>>;
     /**
-     * . Telegram MAX , VK UTM.
-     * UTM-
+     * Разрешает сохранённую метку на сервере. Для Telegram и MAX возвращает короткий контекст, для VK — обычные UTM.
+     * Создать запуск приложения с проверенной UTM-атрибуцией
      */
     landingsLaunchMiniAppLaunch(requestParameters: LandingsLaunchMiniAppLaunchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingMiniAppLaunchResponseDto>;
     /**
-     * .
-     *
+     * Целевой сегмент и действие определяются только по подписанному токену текущей публикации.
+     * Подписаться через действие лендинга
      */
     landingsLaunchSubscribeRaw(requestParameters: LandingsLaunchSubscribeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingSubscriptionResponseDto>>;
     /**
-     * .
-     *
+     * Целевой сегмент и действие определяются только по подписанному токену текущей публикации.
+     * Подписаться через действие лендинга
      */
     landingsLaunchSubscribe(requestParameters: LandingsLaunchSubscribeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingSubscriptionResponseDto>;
     /**
-     * .
-     *
+     * Проверяет платформенную подпись и возвращает членство контакта в сегменте действия.
+     * Получить текущее состояние подписки проверенного контакта
      */
     landingsLaunchSubscriptionStatusRaw(requestParameters: LandingsLaunchSubscriptionStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingSubscriptionStatusResponseDto>>;
     /**
-     * .
-     *
+     * Проверяет платформенную подпись и возвращает членство контакта в сегменте действия.
+     * Получить текущее состояние подписки проверенного контакта
      */
     landingsLaunchSubscriptionStatus(requestParameters: LandingsLaunchSubscriptionStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingSubscriptionStatusResponseDto>;
     /**
-     * .
-     *
+     * Целевой сегмент и действие определяются только по подписанному токену текущей публикации.
+     * Отписаться через действие лендинга
      */
     landingsLaunchUnsubscribeRaw(requestParameters: LandingsLaunchUnsubscribeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingSubscriptionResponseDto>>;
     /**
-     * .
-     *
+     * Целевой сегмент и действие определяются только по подписанному токену текущей публикации.
+     * Отписаться через действие лендинга
      */
     landingsLaunchUnsubscribe(requestParameters: LandingsLaunchUnsubscribeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingSubscriptionResponseDto>;
     /**
-     * .
-     *
+     * Разрешает переменные контакта только через подписанный токен текущей публикации и проверенный контекст приложения.
+     * Получить переменные текущего запуска лендинга
      */
     landingsLaunchVariablesRaw(requestParameters: LandingsLaunchVariablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingVariablesDto>>;
     /**
-     * .
-     *
+     * Разрешает переменные контакта только через подписанный токен текущей публикации и проверенный контекст приложения.
+     * Получить переменные текущего запуска лендинга
      */
     landingsLaunchVariables(requestParameters: LandingsLaunchVariablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingVariablesDto>;
     /**
-     * VK . ref ref_source; .
-     * VK
+     * Проверяет подпись VK и данные формы. Возвращает ссылку с ref сегмента и коротким ref_source; подписка завершается после личного сообщения этого пользователя.
+     * Подготовить подписку через сообщение сообществу VK
      */
     landingsLaunchVkMessageSubscriptionLinkRaw(requestParameters: LandingsLaunchVkMessageSubscriptionLinkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBotSubscriptionLinkResponseDto>>;
     /**
-     * VK . ref ref_source; .
-     * VK
+     * Проверяет подпись VK и данные формы. Возвращает ссылку с ref сегмента и коротким ref_source; подписка завершается после личного сообщения этого пользователя.
+     * Подготовить подписку через сообщение сообществу VK
      */
     landingsLaunchVkMessageSubscriptionLink(requestParameters: LandingsLaunchVkMessageSubscriptionLinkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBotSubscriptionLinkResponseDto>;
     /**
-     * VK, Telegram MAX , . . ; - 3 .
-     *
+     * Проверяет подписи VK, Telegram или MAX и выбирает страницу, затем блоки. Конфигурация правил остаётся на сервере. Результат закрепляется за посещением; общий бюджет ИИ-условий — 3 секунды.
+     * Выбрать страницу и содержимое блоков для посещения
      */
     landingsResolveRaw(requestParameters: LandingsResolveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingResolvedResponseDto>>;
     /**
-     * VK, Telegram MAX , . . ; - 3 .
-     *
+     * Проверяет подписи VK, Telegram или MAX и выбирает страницу, затем блоки. Конфигурация правил остаётся на сервере. Результат закрепляется за посещением; общий бюджет ИИ-условий — 3 секунды.
+     * Выбрать страницу и содержимое блоков для посещения
      */
     landingsResolve(requestParameters: LandingsResolveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingResolvedResponseDto>;
     /**
-     * . ; . .
-     * SDK ID
+     * Проверяет разрешённые группы и поля опубликованного лендинга. Данные формы сохраняются на сервере на один час; подписанный контекст переносит их при переходе в приложение платформы. Запрос не подписывает контакта до проверки его личности и согласий.
+     * Подготовить публичную подписку SDK по ID сегмента
      */
     landingsSdkSubscriptionRaw(requestParameters: LandingsSdkSubscriptionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingSdkSubscriptionResponseDto>>;
     /**
-     * . ; . .
-     * SDK ID
+     * Проверяет разрешённые группы и поля опубликованного лендинга. Данные формы сохраняются на сервере на один час; подписанный контекст переносит их при переходе в приложение платформы. Запрос не подписывает контакта до проверки его личности и согласий.
+     * Подготовить публичную подписку SDK по ID сегмента
      */
     landingsSdkSubscription(requestParameters: LandingsSdkSubscriptionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingSdkSubscriptionResponseDto>;
     /**
-     * . ; .
-     *
+     * Принимает событие с непрозрачным токеном выбранной публикации. Привязки экспериментов восстанавливаются на сервере; повторная доставка не увеличивает число уникальных участников и конверсий.
+     * Учесть появление тестируемого содержимого на экране или клик по кнопке
      */
     landingsVariantEventsRaw(requestParameters: LandingsVariantEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
     /**
-     * . ; .
-     *
+     * Принимает событие с непрозрачным токеном выбранной публикации. Привязки экспериментов восстанавливаются на сервере; повторная доставка не увеличивает число уникальных участников и конверсий.
+     * Учесть появление тестируемого содержимого на экране или клик по кнопке
      */
     landingsVariantEvents(requestParameters: LandingsVariantEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
 }

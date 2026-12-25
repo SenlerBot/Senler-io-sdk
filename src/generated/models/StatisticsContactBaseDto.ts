@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,31 +14,31 @@
 
 import { mapValues } from '../runtime';
 /**
- * StatisticsContactBaseDto.
+ * Поле StatisticsContactBaseDto.
  * @export
  * @interface StatisticsContactBaseDto
  */
 export interface StatisticsContactBaseDto {
     /**
-     *
+     * Всего контактов в текущей базе
      * @type {number}
      * @memberof StatisticsContactBaseDto
      */
     totalContacts: number;
     /**
-     * ,
+     * Контакты, которым сейчас можно отправлять сообщения
      * @type {number}
      * @memberof StatisticsContactBaseDto
      */
     subscribedContacts: number;
     /**
-     * ,
+     * Контакты, которым сейчас нельзя отправлять сообщения
      * @type {number}
      * @memberof StatisticsContactBaseDto
      */
     unavailableContacts: number;
     /**
-     * , %
+     * Доля доступной базы, %
      * @type {number}
      * @memberof StatisticsContactBaseDto
      */

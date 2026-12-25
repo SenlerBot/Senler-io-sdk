@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,49 +14,49 @@
 
 import { mapValues } from '../runtime';
 /**
- * AutomationPerformancePointDto.
+ * Поле AutomationPerformancePointDto.
  * @export
  * @interface AutomationPerformancePointDto
  */
 export interface AutomationPerformancePointDto {
     /**
-     * timestamp.
+     * Поле timestamp.
      * @type {Date}
      * @memberof AutomationPerformancePointDto
      */
     timestamp: Date;
     /**
-     * .
+     * Среднее число завершённых шагов в секунду внутри бакета графика.
      * @type {number}
      * @memberof AutomationPerformancePointDto
      */
     stepsPerSecond: number;
     /**
-     * started steps.
+     * Поле started steps.
      * @type {number}
      * @memberof AutomationPerformancePointDto
      */
     startedSteps: number;
     /**
-     * completed steps.
+     * Поле completed steps.
      * @type {number}
      * @memberof AutomationPerformancePointDto
      */
     completedSteps: number;
     /**
-     * delayed steps.
+     * Поле delayed steps.
      * @type {number}
      * @memberof AutomationPerformancePointDto
      */
     delayedSteps: number;
     /**
-     * .
+     * Средняя тарифная задержка среди задержанных шагов внутри бакета графика.
      * @type {number}
      * @memberof AutomationPerformancePointDto
      */
     averageTariffQueueDelayMs: number | null;
     /**
-     * .
+     * Максимальная тарифная задержка отдельного шага внутри бакета графика.
      * @type {number}
      * @memberof AutomationPerformancePointDto
      */

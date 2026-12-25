@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -132,8 +133,8 @@ export interface UpdateProjectOperatorRequest {
 export class SpacesApi extends runtime.BaseAPI {
 
     /**
-     * , . . ID .
-     *
+     * Запрашивает у платформы актуальные сведения об уже известных пространствах выбранного канала, например о чатах и темах. Неподдерживаемые пространства пропускает. Сразу возвращает ID фонового процесса для просмотра прогресса.
+     * Обновить сведения о пространствах канала
      */
     async channelRefreshRaw(requestParameters: ChannelRefreshRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>> {
         if (requestParameters['createChannelSpacesRefreshProcessDto'] == null) {
@@ -153,24 +154,7 @@ export class SpacesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_spaces"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_spaces"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_spaces"]],["oauth2-user",["can_manage_spaces"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/spaces/channel/refresh`,
             method: 'POST',
@@ -183,8 +167,8 @@ export class SpacesApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . . ID .
-     *
+     * Запрашивает у платформы актуальные сведения об уже известных пространствах выбранного канала, например о чатах и темах. Неподдерживаемые пространства пропускает. Сразу возвращает ID фонового процесса для просмотра прогресса.
+     * Обновить сведения о пространствах канала
      */
     async channelRefresh(requestParameters: ChannelRefreshRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto> {
         const response = await this.channelRefreshRaw(requestParameters, initOverrides);
@@ -192,8 +176,8 @@ export class SpacesApi extends runtime.BaseAPI {
     }
 
     /**
-     * channel_id channel_type . , (count).
-     *
+     * По channel_id и channel_type возвращает разделы канала. Для каждого раздела указаны виды пространств, вид по умолчанию и количество пространств (count).
+     * Показать разделы пространств канала
      */
     async getSectionsRaw(requestParameters: GetSectionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ChannelSpaceSectionsResponseDto>> {
         if (requestParameters['channelId'] == null) {
@@ -226,24 +210,7 @@ export class SpacesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/spaces/sections`,
             method: 'GET',
@@ -255,8 +222,8 @@ export class SpacesApi extends runtime.BaseAPI {
     }
 
     /**
-     * channel_id channel_type . , (count).
-     *
+     * По channel_id и channel_type возвращает разделы канала. Для каждого раздела указаны виды пространств, вид по умолчанию и количество пространств (count).
+     * Показать разделы пространств канала
      */
     async getSections(requestParameters: GetSectionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ChannelSpaceSectionsResponseDto> {
         const response = await this.getSectionsRaw(requestParameters, initOverrides);
@@ -264,8 +231,8 @@ export class SpacesApi extends runtime.BaseAPI {
     }
 
     /**
-     * Telegram- .
-     * Telegram-
+     * Определяет соответствие ссылки на публикацию доступному Telegram-каналу проекта.
+     * Проверить канал публичной ссылки на Telegram-публикацию
      */
     async getTelegramPostLinkChannelRaw(requestParameters: GetTelegramPostLinkChannelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CheckTelegramPostChannelResponseDto>> {
         if (requestParameters['channelId'] == null) {
@@ -309,24 +276,7 @@ export class SpacesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/spaces/telegram/post-link-channel`,
             method: 'GET',
@@ -338,8 +288,8 @@ export class SpacesApi extends runtime.BaseAPI {
     }
 
     /**
-     * Telegram- .
-     * Telegram-
+     * Определяет соответствие ссылки на публикацию доступному Telegram-каналу проекта.
+     * Проверить канал публичной ссылки на Telegram-публикацию
      */
     async getTelegramPostLinkChannel(requestParameters: GetTelegramPostLinkChannelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CheckTelegramPostChannelResponseDto> {
         const response = await this.getTelegramPostLinkChannelRaw(requestParameters, initOverrides);
@@ -347,8 +297,8 @@ export class SpacesApi extends runtime.BaseAPI {
     }
 
     /**
-     * . channel_id . , parent_space_id. q, next_cursor cursor.
-     *
+     * Возвращает один уровень дерева пространств. По channel_id показывает чаты и другие пространства канала. Чтобы получить список тем чата или другие дочерние пространства, укажите parent_space_id. Для поиска по названию используйте q, для следующей страницы передайте next_cursor в cursor.
+     * Получить список пространств канала по уровням
      */
     async getTreeNodesRaw(requestParameters: GetTreeNodesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SpacesTreeNodesResponseDto>> {
         if (requestParameters['channelId'] == null) {
@@ -422,24 +372,7 @@ export class SpacesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/spaces/tree/nodes`,
             method: 'GET',
@@ -451,8 +384,8 @@ export class SpacesApi extends runtime.BaseAPI {
     }
 
     /**
-     * . channel_id . , parent_space_id. q, next_cursor cursor.
-     *
+     * Возвращает один уровень дерева пространств. По channel_id показывает чаты и другие пространства канала. Чтобы получить список тем чата или другие дочерние пространства, укажите parent_space_id. Для поиска по названию используйте q, для следующей страницы передайте next_cursor в cursor.
+     * Получить список пространств канала по уровням
      */
     async getTreeNodes(requestParameters: GetTreeNodesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SpacesTreeNodesResponseDto> {
         const response = await this.getTreeNodesRaw(requestParameters, initOverrides);
@@ -460,8 +393,8 @@ export class SpacesApi extends runtime.BaseAPI {
     }
 
     /**
-     * . items[].spaces_count , q . next_cursor cursor.
-     *
+     * Возвращает страницу каналов проекта. По items[].spaces_count видно, есть ли в каждом канале пространства и сколько их с учётом поиска q и фильтров. Для следующей страницы передайте next_cursor в cursor.
+     * Показать каналы и количество пространств в дереве
      */
     async getTreeRootRaw(requestParameters: GetTreeRootRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SpacesTreeRootResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -531,24 +464,7 @@ export class SpacesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/spaces/tree/root`,
             method: 'GET',
@@ -560,8 +476,8 @@ export class SpacesApi extends runtime.BaseAPI {
     }
 
     /**
-     * . items[].spaces_count , q . next_cursor cursor.
-     *
+     * Возвращает страницу каналов проекта. По items[].spaces_count видно, есть ли в каждом канале пространства и сколько их с учётом поиска q и фильтров. Для следующей страницы передайте next_cursor в cursor.
+     * Показать каналы и количество пространств в дереве
      */
     async getTreeRoot(requestParameters: GetTreeRootRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SpacesTreeRootResponseDto> {
         const response = await this.getTreeRootRaw(requestParameters, initOverrides);
@@ -569,8 +485,8 @@ export class SpacesApi extends runtime.BaseAPI {
     }
 
     /**
-     * ID. . channel , , ancestors .
-     * ID
+     * Показывает детали пространства по внутреннему ID. Возвращает сохранённую карточку с информацией о конкретном пространстве. В channel видно, какой канал связан с пространством, а в ancestors — цепочка родительских пространств.
+     * Получить сведения о пространстве по ID
      */
     async spacesGetByIdRaw(requestParameters: SpacesGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SpaceDetailsResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -588,24 +504,7 @@ export class SpacesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/spaces/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -617,8 +516,8 @@ export class SpacesApi extends runtime.BaseAPI {
     }
 
     /**
-     * ID. . channel , , ancestors .
-     * ID
+     * Показывает детали пространства по внутреннему ID. Возвращает сохранённую карточку с информацией о конкретном пространстве. В channel видно, какой канал связан с пространством, а в ancestors — цепочка родительских пространств.
+     * Получить сведения о пространстве по ID
      */
     async spacesGetById(requestParameters: SpacesGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SpaceDetailsResponseDto> {
         const response = await this.spacesGetByIdRaw(requestParameters, initOverrides);
@@ -626,8 +525,8 @@ export class SpacesApi extends runtime.BaseAPI {
     }
 
     /**
-     * , VK, space. refreshed , . skipped reason.
-     *
+     * Запрашивает у платформы актуальные сведения о пространстве, например название беседы VK, и сразу возвращает карточку space. Статус refreshed означает, что сведения обновлены. При skipped возвращает сохранённую карточку и причину пропуска в reason.
+     * Обновить сведения о пространстве
      */
     async spacesRefreshRaw(requestParameters: SpacesRefreshRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RefreshSpaceResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -645,24 +544,7 @@ export class SpacesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_spaces"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_spaces"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_spaces"]],["oauth2-user",["can_manage_spaces"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/spaces/{id}/refresh`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -674,8 +556,8 @@ export class SpacesApi extends runtime.BaseAPI {
     }
 
     /**
-     * , VK, space. refreshed , . skipped reason.
-     *
+     * Запрашивает у платформы актуальные сведения о пространстве, например название беседы VK, и сразу возвращает карточку space. Статус refreshed означает, что сведения обновлены. При skipped возвращает сохранённую карточку и причину пропуска в reason.
+     * Обновить сведения о пространстве
      */
     async spacesRefresh(requestParameters: SpacesRefreshRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<RefreshSpaceResponseDto> {
         const response = await this.spacesRefreshRaw(requestParameters, initOverrides);
@@ -683,8 +565,8 @@ export class SpacesApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . , . ID .
-     *
+     * Синхронизирует с платформой названия, аватары и другие доступные сведения каналов на одной странице списка. Эту страницу задают фильтры, курсор и размер страницы. Возвращает ID фонового процесса.
+     * Обновить данные каналов на текущей странице
      */
     async treeRefreshRaw(requestParameters: TreeRefreshRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>> {
         if (requestParameters['createChannelsTreeRefreshProcessDto'] == null) {
@@ -704,24 +586,7 @@ export class SpacesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_spaces"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_spaces"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_spaces"]],["oauth2-user",["can_manage_spaces"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/spaces/tree/refresh`,
             method: 'POST',
@@ -734,8 +599,8 @@ export class SpacesApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . , . ID .
-     *
+     * Синхронизирует с платформой названия, аватары и другие доступные сведения каналов на одной странице списка. Эту страницу задают фильтры, курсор и размер страницы. Возвращает ID фонового процесса.
+     * Обновить данные каналов на текущей странице
      */
     async treeRefresh(requestParameters: TreeRefreshRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto> {
         const response = await this.treeRefreshRaw(requestParameters, initOverrides);
@@ -743,8 +608,8 @@ export class SpacesApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Агент не отвечает на сообщения, отправленные от имени этого чата или канала.
+     * Изменить признак «Оператор проекта» у чата или канала
      */
     async updateProjectOperatorRaw(requestParameters: UpdateProjectOperatorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SpaceDetailsResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -771,24 +636,7 @@ export class SpacesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_spaces"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_spaces"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_spaces"]],["oauth2-user",["can_manage_spaces"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/spaces/{id}/project-operator`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -801,8 +649,8 @@ export class SpacesApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Агент не отвечает на сообщения, отправленные от имени этого чата или канала.
+     * Изменить признак «Оператор проекта» у чата или канала
      */
     async updateProjectOperator(requestParameters: UpdateProjectOperatorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SpaceDetailsResponseDto> {
         const response = await this.updateProjectOperatorRaw(requestParameters, initOverrides);

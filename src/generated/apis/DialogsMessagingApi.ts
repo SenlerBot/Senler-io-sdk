@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -79,8 +80,8 @@ export interface SendRequest {
 export class DialogsMessagingApi extends runtime.BaseAPI {
 
     /**
-     * , AI-.
-     *
+     * Разрешает экземпляр кнопки на сервере, регистрирует нажатие и передаёт его AI-агенту.
+     * Обработать нажатие на кнопку в диалоге
      */
     async buttonClickRaw(requestParameters: ButtonClickRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ButtonClickResponseDto>> {
         if (requestParameters['dialogId'] == null) {
@@ -107,24 +108,7 @@ export class DialogsMessagingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialogs"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialogs"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialogs"]],["oauth2-user",["can_manage_dialogs"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialogs/{dialogId}/button-click`.replace(`{${"dialogId"}}`, encodeURIComponent(String(requestParameters['dialogId']))),
             method: 'POST',
@@ -137,8 +121,8 @@ export class DialogsMessagingApi extends runtime.BaseAPI {
     }
 
     /**
-     * , AI-.
-     *
+     * Разрешает экземпляр кнопки на сервере, регистрирует нажатие и передаёт его AI-агенту.
+     * Обработать нажатие на кнопку в диалоге
      */
     async buttonClick(requestParameters: ButtonClickRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ButtonClickResponseDto> {
         const response = await this.buttonClickRaw(requestParameters, initOverrides);
@@ -146,8 +130,8 @@ export class DialogsMessagingApi extends runtime.BaseAPI {
     }
 
     /**
-     * content. . user_id .
-     *
+     * Добавляет в историю диалога сообщение с текстом из content. Автор определяется по данным авторизации. Поле user_id обязательно в запросе.
+     * Вмешаться в диалог текстовым сообщением
      */
     async interveneRaw(requestParameters: InterveneRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogChatEventDto>> {
         if (requestParameters['dialogId'] == null) {
@@ -174,24 +158,7 @@ export class DialogsMessagingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialogs"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialogs"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialogs"]],["oauth2-user",["can_manage_dialogs"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialogs/{dialogId}/intervene`.replace(`{${"dialogId"}}`, encodeURIComponent(String(requestParameters['dialogId']))),
             method: 'POST',
@@ -204,8 +171,8 @@ export class DialogsMessagingApi extends runtime.BaseAPI {
     }
 
     /**
-     * content. . user_id .
-     *
+     * Добавляет в историю диалога сообщение с текстом из content. Автор определяется по данным авторизации. Поле user_id обязательно в запросе.
+     * Вмешаться в диалог текстовым сообщением
      */
     async intervene(requestParameters: InterveneRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogChatEventDto> {
         const response = await this.interveneRaw(requestParameters, initOverrides);
@@ -213,8 +180,8 @@ export class DialogsMessagingApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Возвращает текст черновика по истории диалога и текущему агенту. Сообщение не отправляется клиенту и не добавляется в историю.
+     * Подготовить черновик ответа клиенту от имени оператора без отправки
      */
     async operatorReplyDraftRaw(requestParameters: OperatorReplyDraftRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OperatorReplyDraftResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -241,24 +208,7 @@ export class DialogsMessagingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialogs"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialogs"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialogs"]],["oauth2-user",["can_manage_dialogs"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialogs/{id}/operator-reply-draft`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -271,8 +221,8 @@ export class DialogsMessagingApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Возвращает текст черновика по истории диалога и текущему агенту. Сообщение не отправляется клиенту и не добавляется в историю.
+     * Подготовить черновик ответа клиенту от имени оператора без отправки
      */
     async operatorReplyDraft(requestParameters: OperatorReplyDraftRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OperatorReplyDraftResponseDto> {
         const response = await this.operatorReplyDraftRaw(requestParameters, initOverrides);
@@ -280,8 +230,8 @@ export class DialogsMessagingApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Отправляет сообщение оператора в диалог. Для обычных диалогов сообщение всегда адресовано контакту.
+     * Отправить сообщение в диалог
      */
     async sendRaw(requestParameters: SendRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SendMessageResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -308,24 +258,7 @@ export class DialogsMessagingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialogs"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialogs"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialogs"]],["oauth2-user",["can_manage_dialogs"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialogs/{id}/send`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -338,8 +271,8 @@ export class DialogsMessagingApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Отправляет сообщение оператора в диалог. Для обычных диалогов сообщение всегда адресовано контакту.
+     * Отправить сообщение в диалог
      */
     async send(requestParameters: SendRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SendMessageResponseDto> {
         const response = await this.sendRaw(requestParameters, initOverrides);

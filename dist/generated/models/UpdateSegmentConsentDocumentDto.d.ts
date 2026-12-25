@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,31 +10,31 @@
  * Do not edit the class manually.
  */
 /**
- * UpdateSegmentConsentDocumentDto.
+ * Поле UpdateSegmentConsentDocumentDto.
  * @export
  * @interface UpdateSegmentConsentDocumentDto
  */
 export interface UpdateSegmentConsentDocumentDto {
     /**
-     * .
+     * Название документа согласия.
      * @type {string}
      * @memberof UpdateSegmentConsentDocumentDto
      */
     name?: string;
     /**
-     * .
+     * Описание документа.
      * @type {string}
      * @memberof UpdateSegmentConsentDocumentDto
      */
     description?: string | null;
     /**
-     * .
+     * Ссылка на файл документа.
      * @type {string}
      * @memberof UpdateSegmentConsentDocumentDto
      */
     fileUrl?: string | null;
     /**
-     * , .
+     * Текст документа, если файл не используется.
      * @type {string}
      * @memberof UpdateSegmentConsentDocumentDto
      */

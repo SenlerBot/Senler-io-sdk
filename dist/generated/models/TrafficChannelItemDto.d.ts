@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * TrafficChannelItemDto.
+ * Поле TrafficChannelItemDto.
  * @export
  * @interface TrafficChannelItemDto
  */
 export interface TrafficChannelItemDto {
     /**
-     * (, tg Telegram)
+     * Платформа события (например, tg для Telegram)
      * @type {string}
      * @memberof TrafficChannelItemDto
      */
     channel: string;
     /**
-     *
+     * Количество уникальных диалогов
      * @type {number}
      * @memberof TrafficChannelItemDto
      */
     dialogsCount: number;
     /**
-     *
+     * Количество событий
      * @type {number}
      * @memberof TrafficChannelItemDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,25 +11,25 @@
  */
 import type { LandingAbAllocationDto } from './LandingAbAllocationDto';
 /**
- * LandingAbRuleConfigDto.
+ * Поле LandingAbRuleConfigDto.
  * @export
  * @interface LandingAbRuleConfigDto
  */
 export interface LandingAbRuleConfigDto {
     /**
-     * : ab.
+     * Допустимые значения: ab.
      * @type {string}
      * @memberof LandingAbRuleConfigDto
      */
     kind: LandingAbRuleConfigDtoKindEnum;
     /**
-     * ID .
+     * ID итерации. При изменении теста сервер заменяет его при публикации
      * @type {string}
      * @memberof LandingAbRuleConfigDto
      */
     experimentId: string;
     /**
-     * allocations.
+     * Список значений поля allocations.
      * @type {Array<LandingAbAllocationDto>}
      * @memberof LandingAbRuleConfigDto
      */

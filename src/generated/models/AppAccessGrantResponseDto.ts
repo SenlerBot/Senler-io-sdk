@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,43 +14,43 @@
 
 import { mapValues } from '../runtime';
 /**
- * AppAccessGrantResponseDto.
+ * Поле AppAccessGrantResponseDto.
  * @export
  * @interface AppAccessGrantResponseDto
  */
 export interface AppAccessGrantResponseDto {
     /**
-     * ID
+     * ID доступа приложения
      * @type {string}
      * @memberof AppAccessGrantResponseDto
      */
     id: string;
     /**
-     * ID
+     * ID приложения
      * @type {string}
      * @memberof AppAccessGrantResponseDto
      */
     appId: string;
     /**
-     * ID
+     * ID проекта
      * @type {string}
      * @memberof AppAccessGrantResponseDto
      */
     projectId: string;
     /**
-     * ID ,
+     * ID пользователя, который открыл доступ
      * @type {string}
      * @memberof AppAccessGrantResponseDto
      */
     grantedByUserId: string;
     /**
-     *
+     * Дата и время открытия доступа
      * @type {Date}
      * @memberof AppAccessGrantResponseDto
      */
     createdAt: Date;
     /**
-     *
+     * Дата и время последнего обновления доступа
      * @type {Date}
      * @memberof AppAccessGrantResponseDto
      */

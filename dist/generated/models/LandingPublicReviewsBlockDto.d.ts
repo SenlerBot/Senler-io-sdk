@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,13 +12,13 @@
 import type { LandingPublicHtmlBlockDtoAction } from './LandingPublicHtmlBlockDtoAction';
 import type { LandingReviewsBlockPayloadDto } from './LandingReviewsBlockPayloadDto';
 /**
- * LandingPublicReviewsBlockDto.
+ * Поле LandingPublicReviewsBlockDto.
  * @export
  * @interface LandingPublicReviewsBlockDto
  */
 export interface LandingPublicReviewsBlockDto {
     /**
-     * ID
+     * Стабильный ID блока
      * @type {string}
      * @memberof LandingPublicReviewsBlockDto
      */
@@ -30,13 +30,13 @@ export interface LandingPublicReviewsBlockDto {
      */
     action: LandingPublicHtmlBlockDtoAction | null;
     /**
-     * : reviews.
+     * Допустимые значения: reviews.
      * @type {string}
      * @memberof LandingPublicReviewsBlockDto
      */
     type: LandingPublicReviewsBlockDtoTypeEnum;
     /**
-     *
+     * Данные блока с отзывами опубликованного лендинга
      * @type {LandingReviewsBlockPayloadDto}
      * @memberof LandingPublicReviewsBlockDto
      */

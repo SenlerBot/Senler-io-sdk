@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,19 +10,19 @@
  * Do not edit the class manually.
  */
 /**
- * GetAppCoverUploadUrlDto.
+ * Поле GetAppCoverUploadUrlDto.
  * @export
  * @interface GetAppCoverUploadUrlDto
  */
 export interface GetAppCoverUploadUrlDto {
     /**
-     *
+     * Точный размер загружаемого файла в байтах
      * @type {number}
      * @memberof GetAppCoverUploadUrlDto
      */
     fileSize: number;
     /**
-     * MIME- . : image/png, image/jpeg, image/webp.
+     * MIME-тип файла обложки. Допустимые значения: image/png, image/jpeg, image/webp.
      * @type {string}
      * @memberof GetAppCoverUploadUrlDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,121 +10,121 @@
  * Do not edit the class manually.
  */
 /**
- * SpaceDetailsAvitoDataDto.
+ * Поле SpaceDetailsAvitoDataDto.
  * @export
  * @interface SpaceDetailsAvitoDataDto
  */
 export interface SpaceDetailsAvitoDataDto {
     /**
-     * ID Avito.
+     * ID объявления Avito.
      * @type {string}
      * @memberof SpaceDetailsAvitoDataDto
      */
     itemId?: string;
     /**
-     * ID Avito.
+     * ID пользователя Avito.
      * @type {string}
      * @memberof SpaceDetailsAvitoDataDto
      */
     accountUserId?: string;
     /**
-     * ID Avito.
+     * ID владельца объявления Avito.
      * @type {string}
      * @memberof SpaceDetailsAvitoDataDto
      */
     itemOwnerUserId?: string | null;
     /**
-     * Avito.
+     * Цена объявления как она отображается на Avito.
      * @type {string}
      * @memberof SpaceDetailsAvitoDataDto
      */
     priceString?: string | null;
     /**
-     * , (/); : 1.25 = 125
+     * Цена объявления, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof SpaceDetailsAvitoDataDto
      */
     priceKopecks?: number | null;
     /**
-     * .
+     * Валюта цены объявления.
      * @type {string}
      * @memberof SpaceDetailsAvitoDataDto
      */
     currency?: SpaceDetailsAvitoDataDtoCurrencyEnum | null;
     /**
-     * ID Avito.
+     * ID статуса объявления Avito.
      * @type {number}
      * @memberof SpaceDetailsAvitoDataDto
      */
     statusId?: number | null;
     /**
-     * Avito.
+     * Текстовый статус объявления Avito.
      * @type {string}
      * @memberof SpaceDetailsAvitoDataDto
      */
     status?: string | null;
     /**
-     * Avito.
+     * Город или регион объявления Avito.
      * @type {string}
      * @memberof SpaceDetailsAvitoDataDto
      */
     locationTitle?: string | null;
     /**
-     * Avito.
+     * Адрес объявления Avito.
      * @type {string}
      * @memberof SpaceDetailsAvitoDataDto
      */
     address?: string | null;
     /**
-     * ID Avito.
+     * ID категории Avito.
      * @type {number}
      * @memberof SpaceDetailsAvitoDataDto
      */
     categoryId?: number | null;
     /**
-     * Avito.
+     * Название категории Avito.
      * @type {string}
      * @memberof SpaceDetailsAvitoDataDto
      */
     categoryName?: string | null;
     /**
-     * .
+     * Общее количество изображений объявления.
      * @type {number}
      * @memberof SpaceDetailsAvitoDataDto
      */
     imageCount?: number | null;
     /**
-     * ID Avito.
+     * ID объявления из файла автозагрузки Avito.
      * @type {string}
      * @memberof SpaceDetailsAvitoDataDto
      */
     autoloadItemId?: string | null;
     /**
-     * .
+     * Дата начала публикации объявления.
      * @type {Date}
      * @memberof SpaceDetailsAvitoDataDto
      */
     publicationStartedAt?: Date | null;
     /**
-     * .
+     * Дата завершения публикации объявления.
      * @type {Date}
      * @memberof SpaceDetailsAvitoDataDto
      */
     publicationFinishedAt?: Date | null;
     /**
-     * Avito-.
+     * Версия структуры Avito-данных.
      * @type {number}
      * @memberof SpaceDetailsAvitoDataDto
      */
     schemaVersion?: number;
     /**
-     * , .
+     * Источники, из которых собран снимок объявления.
      * @type {Array<string>}
      * @memberof SpaceDetailsAvitoDataDto
      */
     sources?: Array<SpaceDetailsAvitoDataDtoSourcesEnum>;
     /**
-     * .
+     * Уровень полноты снимка объявления.
      * @type {string}
      * @memberof SpaceDetailsAvitoDataDto
      */

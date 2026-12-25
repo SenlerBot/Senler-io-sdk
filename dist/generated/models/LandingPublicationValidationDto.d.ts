@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -13,31 +13,31 @@ import type { LandingPublicationErrorDto } from './LandingPublicationErrorDto';
 import type { LandingPublicationWarningDto } from './LandingPublicationWarningDto';
 import type { LandingPublicationSnapshotDto } from './LandingPublicationSnapshotDto';
 /**
- * LandingPublicationValidationDto.
+ * Поле LandingPublicationValidationDto.
  * @export
  * @interface LandingPublicationValidationDto
  */
 export interface LandingPublicationValidationDto {
     /**
-     * , ;
+     * Сохранённые ревизии черновика, к которым относится проверка; после правок нужна новая проверка
      * @type {LandingPublicationSnapshotDto}
      * @memberof LandingPublicationValidationDto
      */
     snapshot: LandingPublicationSnapshotDto;
     /**
-     * . , JavaScript
+     * Пройдены ли серверные проверки публикации сохранённого черновика. Не подтверждает внешний вид, адаптивность или выполнение JavaScript
      * @type {boolean}
      * @memberof LandingPublicationValidationDto
      */
     valid: boolean;
     /**
-     * ,
+     * Все найденные ошибки, препятствующие публикации
      * @type {Array<LandingPublicationErrorDto>}
      * @memberof LandingPublicationValidationDto
      */
     errors: Array<LandingPublicationErrorDto>;
     /**
-     * ,
+     * Блоки и элементы, которые будут пропущены при отображении
      * @type {Array<LandingPublicationWarningDto>}
      * @memberof LandingPublicationValidationDto
      */

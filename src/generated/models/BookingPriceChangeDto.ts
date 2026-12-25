@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,31 +22,31 @@ import {
 } from './BookingPriceRuleDto';
 
 /**
- * BookingPriceChangeDto.
+ * Поле BookingPriceChangeDto.
  * @export
  * @interface BookingPriceChangeDto
  */
 export interface BookingPriceChangeDto {
     /**
-     *
+     * Текущая версия набора правил
      * @type {number}
      * @memberof BookingPriceChangeDto
      */
     expectedRevision: number;
     /**
-     * , ,
+     * Сохранить, удалить, изменить приоритет или переключить активность
      * @type {string}
      * @memberof BookingPriceChangeDto
      */
     operation: BookingPriceChangeDtoOperationEnum;
     /**
-     *
+     * Идентификатор существующего правила
      * @type {string}
      * @memberof BookingPriceChangeDto
      */
     id?: string;
     /**
-     *
+     * Параметры при сохранении
      * @type {BookingPriceRuleDto}
      * @memberof BookingPriceChangeDto
      */

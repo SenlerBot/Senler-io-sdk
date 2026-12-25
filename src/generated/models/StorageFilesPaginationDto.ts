@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,25 +14,25 @@
 
 import { mapValues } from '../runtime';
 /**
- * StorageFilesPaginationDto.
+ * Поле StorageFilesPaginationDto.
  * @export
  * @interface StorageFilesPaginationDto
  */
 export interface StorageFilesPaginationDto {
     /**
-     *
+     * Лимит страницы
      * @type {number}
      * @memberof StorageFilesPaginationDto
      */
     limit: number;
     /**
-     *
+     * Смещение страницы
      * @type {number}
      * @memberof StorageFilesPaginationDto
      */
     skip: number;
     /**
-     *
+     * Есть следующая страница
      * @type {boolean}
      * @memberof StorageFilesPaginationDto
      */

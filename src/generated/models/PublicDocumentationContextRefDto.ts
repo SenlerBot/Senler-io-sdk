@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,19 +14,19 @@
 
 import { mapValues } from '../runtime';
 /**
- * PublicDocumentationContextRefDto.
+ * Поле PublicDocumentationContextRefDto.
  * @export
  * @interface PublicDocumentationContextRefDto
  */
 export interface PublicDocumentationContextRefDto {
     /**
-     * data-ai-context-id
+     * Точный ключ элемента из data-ai-context-id
      * @type {string}
      * @memberof PublicDocumentationContextRefDto
      */
     contextId: string;
     /**
-     *
+     * Видимое название элемента из текста страницы
      * @type {string}
      * @memberof PublicDocumentationContextRefDto
      */

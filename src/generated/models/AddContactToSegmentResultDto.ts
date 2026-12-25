@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -64,241 +64,241 @@ import {
 } from './SegmentMembershipResponseDto';
 
 /**
- * AddContactToSegmentResultDto.
+ * Поле AddContactToSegmentResultDto.
  * @export
  * @interface AddContactToSegmentResultDto
  */
 export interface AddContactToSegmentResultDto {
     /**
-     * ID , .
+     * ID контакта, которому принадлежит адрес этого канала.
      * @type {string}
      * @memberof AddContactToSegmentResultDto
      */
     contactId?: string;
     /**
-     * . .
+     * Известные идентификаторы аналитики по сайтам и счётчикам. Данные конкретного визита хранятся в исходном событии.
      * @type {Array<ContactAnalyticsIdentifierDto>}
      * @memberof AddContactToSegmentResultDto
      */
     readonly analyticsIdentifiers: Array<ContactAnalyticsIdentifierDto>;
     /**
-     * . , .
+     * Используемая дата рождения. Если год неизвестен, он остаётся незаполненным.
      * @type {ContactBirthdayDateDto}
      * @memberof AddContactToSegmentResultDto
      */
     birthday: ContactBirthdayDateDto | null;
     /**
-     * : channel, manual.
+     * Допустимые значения: channel, manual.
      * @type {string}
      * @memberof AddContactToSegmentResultDto
      */
     birthdayMode: AddContactToSegmentResultDtoBirthdayModeEnum;
     /**
-     * ; import
+     * Источник используемой даты рождения; import означает запасное значение из файла
      * @type {string}
      * @memberof AddContactToSegmentResultDto
      */
     birthdaySource?: AddContactToSegmentResultDtoBirthdaySourceEnum | null;
     /**
-     *
+     * Город контакта
      * @type {string}
      * @memberof AddContactToSegmentResultDto
      */
     city?: string | null;
     /**
-     *
+     * Страна контакта
      * @type {string}
      * @memberof AddContactToSegmentResultDto
      */
     country?: string | null;
     /**
-     * , .
+     * Последняя доступная дата рождения из канала, независимо от ручного изменения.
      * @type {ContactBirthdayDateDto}
      * @memberof AddContactToSegmentResultDto
      */
     birthdayChannel: ContactBirthdayDateDto | null;
     /**
-     *
+     * Время обновления используемого источника даты рождения
      * @type {Date}
      * @memberof AddContactToSegmentResultDto
      */
     birthdayUpdatedAt?: Date | null;
     /**
-     *
+     * Время последней успешной проверки даты рождения в канале
      * @type {Date}
      * @memberof AddContactToSegmentResultDto
      */
     birthdayChannelUpdatedAt?: Date | null;
     /**
-     *
+     * Текущие этапы неудалённых воронок контакта
      * @type {Array<ContactFunnelDto>}
      * @memberof AddContactToSegmentResultDto
      */
     funnels: Array<ContactFunnelDto>;
     /**
-     * ID
+     * ID контакта
      * @type {string}
      * @memberof AddContactToSegmentResultDto
      */
     id: string;
     /**
-     * UUID
+     * UUID канала
      * @type {string}
      * @memberof AddContactToSegmentResultDto
      */
     channelId: string;
     /**
-     *
+     * Тип канала
      * @type {string}
      * @memberof AddContactToSegmentResultDto
      */
     channelType: AddContactToSegmentResultDtoChannelTypeEnum;
     /**
-     * ID
+     * ID пользователя на платформе
      * @type {string}
      * @memberof AddContactToSegmentResultDto
      */
     externalUserId: string;
     /**
-     *
+     * Имя
      * @type {string}
      * @memberof AddContactToSegmentResultDto
      */
     firstName?: string | null;
     /**
-     *
+     * Фамилия
      * @type {string}
      * @memberof AddContactToSegmentResultDto
      */
     lastName?: string | null;
     /**
-     *
+     * Имя пользователя
      * @type {string}
      * @memberof AddContactToSegmentResultDto
      */
     username?: string | null;
     /**
-     * URL
+     * URL аватара
      * @type {string}
      * @memberof AddContactToSegmentResultDto
      */
     avatarUrl?: string | null;
     /**
-     * Email
+     * Email контакта
      * @type {string}
      * @memberof AddContactToSegmentResultDto
      */
     email?: string | null;
     /**
-     *
+     * Телефон контакта
      * @type {string}
      * @memberof AddContactToSegmentResultDto
      */
     phone?: string | null;
     /**
-     *
+     * Заметка оператора по контакту
      * @type {string}
      * @memberof AddContactToSegmentResultDto
      */
     operatorNotes?: string | null;
     /**
-     * ; null
+     * Подтвердила ли платформа возможность отправлять контакту сообщения; null — статус не проверен
      * @type {boolean}
      * @memberof AddContactToSegmentResultDto
      */
     isSubscribed: boolean | null;
     /**
-     * . false.
+     * Заблокирован в сообществе ВКонтакте. Для остальных каналов всегда false.
      * @type {boolean}
      * @memberof AddContactToSegmentResultDto
      */
     isBlocked: boolean;
     /**
-     * (-)
+     * В черном списке (бизнес-логика)
      * @type {boolean}
      * @memberof AddContactToSegmentResultDto
      */
     isBlacklisted: boolean;
     /**
-     * : .
+     * Оператор проекта: агент не отвечает на сообщения этого пользователя.
      * @type {boolean}
      * @memberof AddContactToSegmentResultDto
      */
     isProjectOperator: boolean;
     /**
-     *
+     * Контакт является идентичностью участника проекта для служебных отправок
      * @type {boolean}
      * @memberof AddContactToSegmentResultDto
      */
     isProjectMemberIdentity: boolean;
     /**
-     *
+     * Дата добавления в ЧС
      * @type {Date}
      * @memberof AddContactToSegmentResultDto
      */
     blacklistedAt?: Date | null;
     /**
-     *
+     * Причина добавления в ЧС
      * @type {string}
      * @memberof AddContactToSegmentResultDto
      */
     blacklistReason?: string | null;
     /**
-     * , . .
+     * Событие, при обработке которого контакт впервые создан в канале. Фиксируется при создании и не меняется при последующих событиях.
      * @type {string}
      * @memberof AddContactToSegmentResultDto
      */
     contactSource: AddContactToSegmentResultDtoContactSourceEnum;
     /**
-     * : user = , group_chat = , channel = /
+     * Тип контакта: user = человек, group_chat = групповой чат, channel = внешний канал/сообщество
      * @type {string}
      * @memberof AddContactToSegmentResultDto
      */
     contactType: AddContactToSegmentResultDtoContactTypeEnum;
     /**
-     *
+     * Язык
      * @type {string}
      * @memberof AddContactToSegmentResultDto
      */
     languageCode?: string | null;
     /**
-     *
+     * Дата создания
      * @type {Date}
      * @memberof AddContactToSegmentResultDto
      */
     createdAt: Date;
     /**
-     *
+     * Дата обновления
      * @type {Date}
      * @memberof AddContactToSegmentResultDto
      */
     updatedAt: Date;
     /**
-     *
+     * Дата отписки
      * @type {Date}
      * @memberof AddContactToSegmentResultDto
      */
     unsubscribedAt?: Date | null;
     /**
-     *
+     * Дата последней синхронизации профиля
      * @type {Date}
      * @memberof AddContactToSegmentResultDto
      */
     lastProfileSyncAt?: Date | null;
     /**
-     * spaces
+     * Связи контакта со spaces
      * @type {Array<ContactSpaceLinkResponseDto>}
      * @memberof AddContactToSegmentResultDto
      */
     spaces: Array<ContactSpaceLinkResponseDto>;
     /**
-     *
+     * Текущее членство контакта только в существующих неудалённых сегментах
      * @type {Array<SegmentMembershipResponseDto>}
      * @memberof AddContactToSegmentResultDto
      */
     segments: Array<SegmentMembershipResponseDto>;
     /**
-     * ,
+     * Сегменты, для вступления в которые ожидается принятие соглашений
      * @type {Array<PendingSegmentResponseDto>}
      * @memberof AddContactToSegmentResultDto
      */

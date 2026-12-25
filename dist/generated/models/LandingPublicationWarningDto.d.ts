@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,49 +11,49 @@
  */
 import type { LandingPublicationWarningCode } from './LandingPublicationWarningCode';
 /**
- * LandingPublicationWarningDto.
+ * Поле LandingPublicationWarningDto.
  * @export
  * @interface LandingPublicationWarningDto
  */
 export interface LandingPublicationWarningDto {
     /**
-     * ,
+     * Вариант страницы, содержащий предупреждение
      * @type {string}
      * @memberof LandingPublicationWarningDto
      */
     pageVariantId?: string;
     /**
-     * ,
+     * Вариант блока, содержащий предупреждение
      * @type {string}
      * @memberof LandingPublicationWarningDto
      */
     blockVariantId?: string;
     /**
-     * ID ,
+     * ID блока, к которому относится предупреждение
      * @type {string}
      * @memberof LandingPublicationWarningDto
      */
     blockId: string;
     /**
-     * . .
+     * Причина пропуска незаполненного блока или элемента. Предупреждение не блокирует публикацию непустой страницы.
      * @type {LandingPublicationWarningCode}
      * @memberof LandingPublicationWarningDto
      */
     code: LandingPublicationWarningCode;
     /**
-     *
+     * Пояснение предупреждения на языке запроса
      * @type {string}
      * @memberof LandingPublicationWarningDto
      */
     message: string;
     /**
-     * ID ,
+     * ID пустого элемента списка, если предупреждение относится к элементу
      * @type {string}
      * @memberof LandingPublicationWarningDto
      */
     itemId: string | null;
     /**
-     *
+     * Поле блока или элемента для перехода в редакторе
      * @type {string}
      * @memberof LandingPublicationWarningDto
      */

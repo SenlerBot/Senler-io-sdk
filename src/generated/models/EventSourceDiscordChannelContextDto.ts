@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -36,37 +36,37 @@ import {
 } from './AnalyticsSnapshotDto';
 
 /**
- * EventSourceDiscordChannelContextDto.
+ * Поле EventSourceDiscordChannelContextDto.
  * @export
  * @interface EventSourceDiscordChannelContextDto
  */
 export interface EventSourceDiscordChannelContextDto {
     /**
-     * . AI.
+     * Снимок аналитики текущего визита. Не передаётся в инструкцию AI.
      * @type {Array<AnalyticsSnapshotDto>}
      * @memberof EventSourceDiscordChannelContextDto
      */
     analytics?: Array<AnalyticsSnapshotDto>;
     /**
-     *
+     * Направление события
      * @type {string}
      * @memberof EventSourceDiscordChannelContextDto
      */
     direction: EventSourceDiscordChannelContextDtoDirectionEnum;
     /**
-     * UTM-
+     * UTM-метки источника
      * @type {EventAttributionDto}
      * @memberof EventSourceDiscordChannelContextDto
      */
     attribution?: EventAttributionDto;
     /**
-     *
+     * Тип источника события
      * @type {string}
      * @memberof EventSourceDiscordChannelContextDto
      */
     kind: EventSourceDiscordChannelContextDtoKindEnum;
     /**
-     * Discord
+     * Данные источника Discord
      * @type {EventSourceDiscordChannelDataDto}
      * @memberof EventSourceDiscordChannelContextDto
      */

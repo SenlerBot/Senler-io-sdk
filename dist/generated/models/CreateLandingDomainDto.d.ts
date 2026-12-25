@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,13 +10,13 @@
  * Do not edit the class manually.
  */
 /**
- * CreateLandingDomainDto.
+ * Поле CreateLandingDomainDto.
  * @export
  * @interface CreateLandingDomainDto
  */
 export interface CreateLandingDomainDto {
     /**
-     * , . , , ; 253 .
+     * Домен, поддомен или ссылка. Протокол, порт, путь и параметры ссылки удаляются; имя домена не длиннее 253 символов.
      * @type {string}
      * @memberof CreateLandingDomainDto
      */

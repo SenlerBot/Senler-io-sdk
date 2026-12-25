@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -56,73 +56,73 @@ export interface UpdateContactsCreditLimitsRequest {
  */
 export declare class ProjectsContactCreditLimitsApi extends runtime.BaseAPI {
     /**
-     * , .
-     *
+     * Обнуляет расход выбранных периодов, не изменяя приобретённый баланс.
+     * Сбросить текущие периодические лимиты контакта
      */
     contactsCreditLimitsResetRaw(requestParameters: ContactsCreditLimitsResetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactCreditStateDto>>;
     /**
-     * , .
-     *
+     * Обнуляет расход выбранных периодов, не изменяя приобретённый баланс.
+     * Сбросить текущие периодические лимиты контакта
      */
     contactsCreditLimitsReset(requestParameters: ContactsCreditLimitsResetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactCreditStateDto>;
     /**
-     * . type=purchase channel_id UUID . . can_manage_contacts. idempotency_key.
-     *
+     * Пополняет общий баланс контакта и возвращает обновлённое состояние. Для type=purchase передайте в channel_id UUID канала покупки. При нескольких каналах он обязателен. Для указанного канала требуется can_manage_contacts. При повторе платежа сохраните тот же канал и idempotency_key.
+     * Начислить купленные или ручные кредиты контакту
      */
     contactsCreditsRaw(requestParameters: ContactsCreditsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactCreditStateDto>>;
     /**
-     * . type=purchase channel_id UUID . . can_manage_contacts. idempotency_key.
-     *
+     * Пополняет общий баланс контакта и возвращает обновлённое состояние. Для type=purchase передайте в channel_id UUID канала покупки. При нескольких каналах он обязателен. Для указанного канала требуется can_manage_contacts. При повторе платежа сохраните тот же канал и idempotency_key.
+     * Начислить купленные или ручные кредиты контакту
      */
     contactsCredits(requestParameters: ContactsCreditsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactCreditStateDto>;
     /**
-     * , .
-     *
+     * Возвращает проектные периоды, автоматизацию исчерпания и исключения каналов.
+     * Получить лимиты кредитов для контактов проекта
      */
     getContactCreditLimitsRaw(requestParameters: GetContactCreditLimitsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectContactCreditLimitsDto>>;
     /**
-     * , .
-     *
+     * Возвращает проектные периоды, автоматизацию исчерпания и исключения каналов.
+     * Получить лимиты кредитов для контактов проекта
      */
     getContactCreditLimits(requestParameters: GetContactCreditLimitsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectContactCreditLimitsDto>;
     /**
-     * , .
-     *
+     * Возвращает страницу списаний, начислений и сбросов в обратном порядке.
+     * Получить историю операций по кредитам контакта
      */
     getContactsCreditOperationsRaw(requestParameters: GetContactsCreditOperationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactCreditOperationsDto>>;
     /**
-     * , .
-     *
+     * Возвращает страницу списаний, начислений и сбросов в обратном порядке.
+     * Получить историю операций по кредитам контакта
      */
     getContactsCreditOperations(requestParameters: GetContactsCreditOperationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactCreditOperationsDto>;
     /**
-     * . . , . .
-     * ,
+     * Возвращает общий для всех каналов контакта остаток кредитов и источник лимита. Личные настройки имеют приоритет. Если при создании счёта исключения каналов различаются, применяются правила проекта. Добавление ещё одного канала к действующему счёту само по себе источник лимита не меняет.
+     * Получить баланс, периоды и остаток кредитов контакта
      */
     getContactsCreditStateRaw(requestParameters: GetContactsCreditStateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactCreditDetailDto>>;
     /**
-     * . . , . .
-     * ,
+     * Возвращает общий для всех каналов контакта остаток кредитов и источник лимита. Личные настройки имеют приоритет. Если при создании счёта исключения каналов различаются, применяются правила проекта. Добавление ещё одного канала к действующему счёту само по себе источник лимита не меняет.
+     * Получить баланс, периоды и остаток кредитов контакта
      */
     getContactsCreditState(requestParameters: GetContactsCreditStateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactCreditDetailDto>;
     /**
-     * , .
-     *
+     * Заменяет общие периоды, канальные исключения и автоматизацию исчерпания.
+     * Настроить лимиты и канальные исключения проекта
      */
     updateContactCreditLimitsRaw(requestParameters: UpdateContactCreditLimitsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectContactCreditLimitsDto>>;
     /**
-     * , .
-     *
+     * Заменяет общие периоды, канальные исключения и автоматизацию исчерпания.
+     * Настроить лимиты и канальные исключения проекта
      */
     updateContactCreditLimits(requestParameters: UpdateContactCreditLimitsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectContactCreditLimitsDto>;
     /**
-     * .
-     *
+     * Применяет выбранный режим к одному контакту и возвращает действующие периоды и остаток.
+     * Настроить индивидуальные лимиты кредитов контакта
      */
     updateContactsCreditLimitsRaw(requestParameters: UpdateContactsCreditLimitsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactCreditDetailDto>>;
     /**
-     * .
-     *
+     * Применяет выбранный режим к одному контакту и возвращает действующие периоды и остаток.
+     * Настроить индивидуальные лимиты кредитов контакта
      */
     updateContactsCreditLimits(requestParameters: UpdateContactsCreditLimitsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactCreditDetailDto>;
 }

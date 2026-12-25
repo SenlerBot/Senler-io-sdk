@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -30,23 +30,23 @@ export interface GetInstructionRequest {
  */
 export declare class AuditApi extends runtime.BaseAPI {
     /**
-     * - cursor-.  **:** - `entity_type` (project, agent, channel, member, mcp_server, ...) - `entity_id` - `actor_id`  **:** - `before` Mongo ID next_cursor - `limit` - (1-100, default 50)
-     *
+     * Возвращает ленту аудит-логов проекта с cursor-пагинацией.  **Фильтры:** - `entity_type` — тип сущности (project, agent, channel, member, mcp_server, ...) - `entity_id` — конкретная сущность - `actor_id` — кто менял  **Пагинация:** - `before` — Mongo ID из next_cursor предыдущей страницы - `limit` — кол-во записей (1-100, default 50)
+     * Журнал изменений проекта
      */
     auditListRaw(requestParameters: AuditListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AuditLogListResponseDto>>;
     /**
-     * - cursor-.  **:** - `entity_type` (project, agent, channel, member, mcp_server, ...) - `entity_id` - `actor_id`  **:** - `before` Mongo ID next_cursor - `limit` - (1-100, default 50)
-     *
+     * Возвращает ленту аудит-логов проекта с cursor-пагинацией.  **Фильтры:** - `entity_type` — тип сущности (project, agent, channel, member, mcp_server, ...) - `entity_id` — конкретная сущность - `actor_id` — кто менял  **Пагинация:** - `before` — Mongo ID из next_cursor предыдущей страницы - `limit` — кол-во записей (1-100, default 50)
+     * Журнал изменений проекта
      */
     auditList(requestParameters: AuditListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AuditLogListResponseDto>;
     /**
-     * . , expected_updated_at . . 404.
-     *
+     * Возвращает сохранённые тексты до и после изменения. Для восстановления замените только текст инструкции черновика агента, передав expected_updated_at текущего черновика. Публикация выполняется отдельно. Старые записи без сохранённого текста возвращают 404.
+     * Текст изменения инструкции агента
      */
     getInstructionRaw(requestParameters: GetInstructionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AuditInstructionHistoryDto>>;
     /**
-     * . , expected_updated_at . . 404.
-     *
+     * Возвращает сохранённые тексты до и после изменения. Для восстановления замените только текст инструкции черновика агента, передав expected_updated_at текущего черновика. Публикация выполняется отдельно. Старые записи без сохранённого текста возвращают 404.
+     * Текст изменения инструкции агента
      */
     getInstruction(requestParameters: GetInstructionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AuditInstructionHistoryDto>;
 }

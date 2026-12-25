@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,31 +10,31 @@
  * Do not edit the class manually.
  */
 /**
- * ImportAttachmentDto.
+ * Поле ImportAttachmentDto.
  * @export
  * @interface ImportAttachmentDto
  */
 export interface ImportAttachmentDto {
     /**
-     * HTTP(S) , PDF, , , . 20 . Content-Type, HTML- . url attachment_id; PUT .
+     * Прямая публичная HTTP(S) ссылка на изображение, PDF, документ, аудио, видео или архив разрешённого для загрузки типа. Сервер скачивает и подтверждает файл с учётом квоты проекта и лимита до 20 МБ. Ссылка должна возвращать сам файл с корректным Content-Type, а не HTML-страницу просмотра или авторизации. Укажите ровно одно из url или attachment_id; PUT и браузер не нужны.
      * @type {string}
      * @memberof ImportAttachmentDto
      */
     url?: string;
     /**
-     * ID -: , PDF . 20 . . fileId .
+     * ID готового медиа-вложения: изображение, PDF или другой разрешённый для загрузки тип файла. Копируется в целевой проект с учётом квоты и лимита до 20 МБ. Требуются права на исходный диалог либо подтверждённое собственное вложение из текущего разговора с помощником кабинета. Это не fileId из подтверждения загрузки.
      * @type {string}
      * @memberof ImportAttachmentDto
      */
     attachmentId?: string;
     /**
-     * . attachment_id MIME-. URL , MIME- Content-Type ; . .
+     * Имя файла. Для attachment_id по умолчанию сохраняются исходное имя и MIME-тип. Для URL имя берётся из ссылки, MIME-тип — из Content-Type ответа; изображения дополнительно проверяются по содержимому. Размер определяется по загруженным байтам.
      * @type {string}
      * @memberof ImportAttachmentDto
      */
     fileName?: string;
     /**
-     * . 24 . . : API 409 24 ; .
+     * Ключ повтора операции в пределах пользователя и целевого ресурса. Успешный результат хранится 24 часа. Повтор с другими параметрами отклоняется. При сбое после начала применения результат может быть неизвестен: API возвращает 409 и блокирует повторное применение на 24 часа; сначала проверьте целевой ресурс.
      * @type {string}
      * @memberof ImportAttachmentDto
      */

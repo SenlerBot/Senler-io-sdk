@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -35,8 +35,8 @@ export interface MobileAppReleasesListRequest {
 export class MobileAppReleasesApi extends runtime.BaseAPI {
 
     /**
-     * iOS-, TestFlight-.
-     * TestFlight- iOS-
+     * Возвращает последнюю неистёкшую iOS-сборку, которая фактически доступна внешним TestFlight-тестировщикам.
+     * Получить актуальную внешнюю TestFlight-сборку iOS-приложения
      */
     async mobileAppReleasesListRaw(requestParameters: MobileAppReleasesListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MobileAppReleaseResponseDto>> {
         const queryParameters: any = {};
@@ -58,8 +58,8 @@ export class MobileAppReleasesApi extends runtime.BaseAPI {
     }
 
     /**
-     * iOS-, TestFlight-.
-     * TestFlight- iOS-
+     * Возвращает последнюю неистёкшую iOS-сборку, которая фактически доступна внешним TestFlight-тестировщикам.
+     * Получить актуальную внешнюю TestFlight-сборку iOS-приложения
      */
     async mobileAppReleasesList(requestParameters: MobileAppReleasesListRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MobileAppReleaseResponseDto> {
         const response = await this.mobileAppReleasesListRaw(requestParameters, initOverrides);

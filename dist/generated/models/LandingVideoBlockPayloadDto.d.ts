@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,19 +12,19 @@
 import type { LandingTextContentDto } from './LandingTextContentDto';
 import type { LandingVideoContentDto } from './LandingVideoContentDto';
 /**
- * LandingVideoBlockPayloadDto.
+ * Поле LandingVideoBlockPayloadDto.
  * @export
  * @interface LandingVideoBlockPayloadDto
  */
 export interface LandingVideoBlockPayloadDto {
     /**
-     *
+     * Заголовок и описание видео
      * @type {LandingTextContentDto}
      * @memberof LandingVideoBlockPayloadDto
      */
     content: LandingTextContentDto;
     /**
-     *
+     * Источник видео для воспроизведения на лендинге
      * @type {LandingVideoContentDto}
      * @memberof LandingVideoBlockPayloadDto
      */

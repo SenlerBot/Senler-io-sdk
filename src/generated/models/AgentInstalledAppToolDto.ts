@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -36,67 +36,67 @@ import {
 } from './AppToolParameterDto';
 
 /**
- * AgentInstalledAppToolDto.
+ * Поле AgentInstalledAppToolDto.
  * @export
  * @interface AgentInstalledAppToolDto
  */
 export interface AgentInstalledAppToolDto {
     /**
-     * id.
+     * Поле id.
      * @type {string}
      * @memberof AgentInstalledAppToolDto
      */
     id: string;
     /**
-     * name.
+     * Поле name.
      * @type {string}
      * @memberof AgentInstalledAppToolDto
      */
     name: string;
     /**
-     * ,
+     * Название инструмента, показываемое пользователю
      * @type {LocalizedTextDto}
      * @memberof AgentInstalledAppToolDto
      */
     displayName: LocalizedTextDto;
     /**
-     * ,
+     * Краткое описание инструмента, показываемое пользователю
      * @type {LocalizedTextDto}
      * @memberof AgentInstalledAppToolDto
      */
     displayDescription: LocalizedTextDto;
     /**
-     *
+     * Описание результата инструмента для пользователя
      * @type {LocalizedTextDto}
      * @memberof AgentInstalledAppToolDto
      */
     responseDescription: LocalizedTextDto | null;
     /**
-     *
+     * Техническое описание инструмента для модели
      * @type {string}
      * @memberof AgentInstalledAppToolDto
      */
     description: string;
     /**
-     * ,
+     * Параметры, которые агент передаёт при вызове инструмента
      * @type {Array<AppToolParameterDto>}
      * @memberof AgentInstalledAppToolDto
      */
     parameters: Array<AppToolParameterDto>;
     /**
-     *
+     * Настраивается ли инструмент во встроенной странице
      * @type {boolean}
      * @memberof AgentInstalledAppToolDto
      */
     configurable: boolean;
     /**
-     *
+     * Разрешены ли несколько настроенных экземпляров
      * @type {boolean}
      * @memberof AgentInstalledAppToolDto
      */
     allowMultipleBindings: boolean;
     /**
-     * instances.
+     * Список значений поля instances.
      * @type {Array<AgentInstalledAppToolInstanceDto>}
      * @memberof AgentInstalledAppToolDto
      */

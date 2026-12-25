@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,37 +14,37 @@
 
 import { mapValues } from '../runtime';
 /**
- * DiagnosticCitationDto.
+ * Поле DiagnosticCitationDto.
  * @export
  * @interface DiagnosticCitationDto
  */
 export interface DiagnosticCitationDto {
     /**
-     * , AI.
+     * Идентификатор исходного ответа, прочитанного AI.
      * @type {string}
      * @memberof DiagnosticCitationDto
      */
     sourceId: string;
     /**
-     * .
+     * Версия исходного ответа на момент проверки.
      * @type {string}
      * @memberof DiagnosticCitationDto
      */
     sourceVersion: string;
     /**
-     * , .
+     * Понятное название источника, сформированное сервером.
      * @type {string}
      * @memberof DiagnosticCitationDto
      */
     sourceLabel: string;
     /**
-     * , .
+     * Номер проверенной части исходного ответа, начиная с нуля.
      * @type {number}
      * @memberof DiagnosticCitationDto
      */
     page: number;
     /**
-     * , .
+     * Дословная цитата, наличие которой проверено в источнике.
      * @type {string}
      * @memberof DiagnosticCitationDto
      */

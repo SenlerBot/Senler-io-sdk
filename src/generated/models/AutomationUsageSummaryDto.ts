@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,49 +14,49 @@
 
 import { mapValues } from '../runtime';
 /**
- * AutomationUsageSummaryDto.
+ * Поле AutomationUsageSummaryDto.
  * @export
  * @interface AutomationUsageSummaryDto
  */
 export interface AutomationUsageSummaryDto {
     /**
-     * started steps.
+     * Поле started steps.
      * @type {number}
      * @memberof AutomationUsageSummaryDto
      */
     startedSteps: number;
     /**
-     * completed steps.
+     * Поле completed steps.
      * @type {number}
      * @memberof AutomationUsageSummaryDto
      */
     completedSteps: number;
     /**
-     * peak steps per second.
+     * Поле peak steps per second.
      * @type {number}
      * @memberof AutomationUsageSummaryDto
      */
     peakStepsPerSecond: number;
     /**
-     * delayed steps.
+     * Поле delayed steps.
      * @type {number}
      * @memberof AutomationUsageSummaryDto
      */
     delayedSteps: number;
     /**
-     * average tariff queue delay ms.
+     * Поле average tariff queue delay ms.
      * @type {number}
      * @memberof AutomationUsageSummaryDto
      */
     averageTariffQueueDelayMs: number | null;
     /**
-     * max tariff queue delay ms.
+     * Поле max tariff queue delay ms.
      * @type {number}
      * @memberof AutomationUsageSummaryDto
      */
     maxTariffQueueDelayMs: number | null;
     /**
-     * .
+     * Доля стартовавших шагов автоматизации от всех шагов проекта за период.
      * @type {number}
      * @memberof AutomationUsageSummaryDto
      */

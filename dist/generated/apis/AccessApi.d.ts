@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -66,103 +66,103 @@ export interface UpdateSupportScheduleOperatorsRequest {
  */
 export declare class AccessApi extends runtime.BaseAPI {
     /**
-     * (is_active = false). owner\' .
-     *
+     * Удаляет участника из проекта (is_active = false). Нельзя удалить owner\'а и самого себя.
+     * Удалить участника из проекта
      */
     accessDeleteMembersRaw(requestParameters: AccessDeleteMembersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SuccessResponseDto>>;
     /**
-     * (is_active = false). owner\' .
-     *
+     * Удаляет участника из проекта (is_active = false). Нельзя удалить owner\'а и самого себя.
+     * Удалить участника из проекта
      */
     accessDeleteMembers(requestParameters: AccessDeleteMembersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuccessResponseDto>;
     /**
-     *
-     *
+     * Возвращает список всех участников проекта с информацией о доступах
+     * Получить участников проекта
      */
     accessGetMembersRaw(requestParameters: AccessGetMembersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<ProjectMemberListItemDto>>>;
     /**
-     *
-     *
+     * Возвращает список всех участников проекта с информацией о доступах
+     * Получить участников проекта
      */
     accessGetMembers(requestParameters: AccessGetMembersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<ProjectMemberListItemDto>>;
     /**
-     * , memberId.
-     *
+     * Позволяет посмотреть права, роль и доступ к каналам у конкретного участника проекта по memberId.
+     * Получить детали и права участника проекта
      */
     accessGetMembers2Raw(requestParameters: AccessGetMembers2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetProjectMemberResponseDto>>;
     /**
-     * , memberId.
-     *
+     * Позволяет посмотреть права, роль и доступ к каналам у конкретного участника проекта по memberId.
+     * Получить детали и права участника проекта
      */
     accessGetMembers2(requestParameters: AccessGetMembers2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetProjectMemberResponseDto>;
     /**
-     * . owner , .
-     *
+     * Изменяет роль и права участника проекта. Нельзя изменить owner и свои собственные права, кроме статуса оператора техподдержки.
+     * Обновить права участника
      */
     accessUpdateMembersRaw(requestParameters: AccessUpdateMembersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<UpdateProjectMemberResponseDto>>;
     /**
-     * . owner , .
-     *
+     * Изменяет роль и права участника проекта. Нельзя изменить owner и свои собственные права, кроме статуса оператора техподдержки.
+     * Обновить права участника
      */
     accessUpdateMembers(requestParameters: AccessUpdateMembersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UpdateProjectMemberResponseDto>;
     /**
-     * , .  USE CASE: .  (owner, admin member).
-     *
+     * Возвращает список каналов, к которым участник имеет доступ в рамках проекта.  USE CASE: Админ редактирует права участника и видит к каким каналам участник имеет доступ.  Требуется доступ к проекту (owner, admin или member).
+     * Получить каналы участника проекта
      */
     getMembersChannelsRaw(requestParameters: GetMembersChannelsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetMemberChannelsResponseDto>>;
     /**
-     * , .  USE CASE: .  (owner, admin member).
-     *
+     * Возвращает список каналов, к которым участник имеет доступ в рамках проекта.  USE CASE: Админ редактирует права участника и видит к каким каналам участник имеет доступ.  Требуется доступ к проекту (owner, admin или member).
+     * Получить каналы участника проекта
      */
     getMembersChannels(requestParameters: GetMembersChannelsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetMemberChannelsResponseDto>;
     /**
-     *
-     *
+     * Возвращает описание всех ролей и их прав по умолчанию
+     * Получить пресеты ролей
      */
     getRolePresetsRaw(requestParameters: GetRolePresetsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RolePresetsResponseDto>>;
     /**
-     *
-     *
+     * Возвращает описание всех ролей и их прав по умолчанию
+     * Получить пресеты ролей
      */
     getRolePresets(requestParameters?: GetRolePresetsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<RolePresetsResponseDto>;
     /**
-     * , , , email.
-     *
+     * Возвращает страницу активных участников проекта, которые ещё не являются операторами, с поиском по имени, фамилии и email.
+     * Выбрать участника для добавления в операторы
      */
     getSupportScheduleOperatorCandidatesRaw(requestParameters: GetSupportScheduleOperatorCandidatesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SupportScheduleCandidatesResponseDto>>;
     /**
-     * , , , email.
-     *
+     * Возвращает страницу активных участников проекта, которые ещё не являются операторами, с поиском по имени, фамилии и email.
+     * Выбрать участника для добавления в операторы
      */
     getSupportScheduleOperatorCandidates(requestParameters: GetSupportScheduleOperatorCandidatesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SupportScheduleCandidatesResponseDto>;
     /**
-     * . .
-     *
+     * Передает права владельца проекта другому участнику. Доступно только владельцу проекта.
+     * Передать владение проектом
      */
     ownershipTransferRaw(requestParameters: OwnershipTransferRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TransferOwnershipResponseDto>>;
     /**
-     * . .
-     *
+     * Передает права владельца проекта другому участнику. Доступно только владельцу проекта.
+     * Передать владение проектом
      */
     ownershipTransfer(requestParameters: OwnershipTransferRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TransferOwnershipResponseDto>;
     /**
-     * .
-     *
+     * Отмечает активного участника проекта оператором техподдержки и назначает ему выбранную группу.
+     * Добавить оператора в выбранную группу
      */
     supportScheduleOperatorsRaw(requestParameters: SupportScheduleOperatorsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<UpdateProjectMemberResponseDto>>;
     /**
-     * .
-     *
+     * Отмечает активного участника проекта оператором техподдержки и назначает ему выбранную группу.
+     * Добавить оператора в выбранную группу
      */
     supportScheduleOperators(requestParameters: SupportScheduleOperatorsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UpdateProjectMemberResponseDto>;
     /**
-     * . .
-     *
+     * Атомарно сохраняет порядок и отмечает выбранных активных участников проекта операторами. Не исключает действующих операторов и не меняет права или группы.
+     * Сохранить порядок операторов графика
      */
     updateSupportScheduleOperatorsRaw(requestParameters: UpdateSupportScheduleOperatorsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SuccessResponseDto>>;
     /**
-     * . .
-     *
+     * Атомарно сохраняет порядок и отмечает выбранных активных участников проекта операторами. Не исключает действующих операторов и не меняет права или группы.
+     * Сохранить порядок операторов графика
      */
     updateSupportScheduleOperators(requestParameters: UpdateSupportScheduleOperatorsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuccessResponseDto>;
 }

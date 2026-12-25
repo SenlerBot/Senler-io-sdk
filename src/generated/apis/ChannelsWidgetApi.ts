@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -106,8 +107,8 @@ export interface WidgetWelcomeIconUploadUrlRequest {
 export class ChannelsWidgetApi extends runtime.BaseAPI {
 
     /**
-     * . . .
-     *
+     * Возвращает только выбранное опубликованное сообщение с проверками настоящего виджета. Не создаёт сессию или диалог. Другой несохранённый выбор требует права просмотра автоматизаций.
+     * Получить приветствие для редактора оформления
      */
     async getWidgetWelcomePreviewRaw(requestParameters: GetWidgetWelcomePreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<WidgetWelcomeAppearanceDto>> {
         if (requestParameters['id'] == null) {
@@ -133,24 +134,7 @@ export class ChannelsWidgetApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/channels/widget/{id}/welcome-preview`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -162,8 +146,8 @@ export class ChannelsWidgetApi extends runtime.BaseAPI {
     }
 
     /**
-     * . . .
-     *
+     * Возвращает только выбранное опубликованное сообщение с проверками настоящего виджета. Не создаёт сессию или диалог. Другой несохранённый выбор требует права просмотра автоматизаций.
+     * Получить приветствие для редактора оформления
      */
     async getWidgetWelcomePreview(requestParameters: GetWidgetWelcomePreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<WidgetWelcomeAppearanceDto> {
         const response = await this.getWidgetWelcomePreviewRaw(requestParameters, initOverrides);
@@ -171,8 +155,8 @@ export class ChannelsWidgetApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , .
-     *
+     * Возвращает шаги выбранной автоматизации, доступные для приветствия виджета, и причины ограничений.
+     * Получить опубликованные шаги сообщений для приветствия
      */
     async getWidgetWelcomeStepsRaw(requestParameters: GetWidgetWelcomeStepsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<WidgetWelcomeStepsDto>> {
         if (requestParameters['id'] == null) {
@@ -201,24 +185,7 @@ export class ChannelsWidgetApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/channels/widget/{id}/welcome-steps`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -230,8 +197,8 @@ export class ChannelsWidgetApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , .
-     *
+     * Возвращает шаги выбранной автоматизации, доступные для приветствия виджета, и причины ограничений.
+     * Получить опубликованные шаги сообщений для приветствия
      */
     async getWidgetWelcomeSteps(requestParameters: GetWidgetWelcomeStepsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<WidgetWelcomeStepsDto> {
         const response = await this.getWidgetWelcomeStepsRaw(requestParameters, initOverrides);
@@ -239,8 +206,8 @@ export class ChannelsWidgetApi extends runtime.BaseAPI {
     }
 
     /**
-     * , -. , .
-     * Widget
+     * Обновляет визуальные, функциональные и защитные настройки веб-виджета. Передавайте только поля, которые нужно изменить.
+     * Обновить настройки Widget канала
      */
     async updateWidgetSettingsRaw(requestParameters: UpdateWidgetSettingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<UpdateWidgetSettingsResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -267,24 +234,7 @@ export class ChannelsWidgetApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_channels"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_channels"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_channels"]],["oauth2-user",["can_manage_channels"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/channels/widget/{id}/settings`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -297,8 +247,8 @@ export class ChannelsWidgetApi extends runtime.BaseAPI {
     }
 
     /**
-     * , -. , .
-     * Widget
+     * Обновляет визуальные, функциональные и защитные настройки веб-виджета. Передавайте только поля, которые нужно изменить.
+     * Обновить настройки Widget канала
      */
     async updateWidgetSettings(requestParameters: UpdateWidgetSettingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UpdateWidgetSettingsResponseDto> {
         const response = await this.updateWidgetSettingsRaw(requestParameters, initOverrides);
@@ -306,8 +256,8 @@ export class ChannelsWidgetApi extends runtime.BaseAPI {
     }
 
     /**
-     * - , .
-     * Widget
+     * Создаёт веб-виджет для сайта с настройками доменов, темы и защиты пользователя.
+     * Создать Widget канал
      */
     async widgetRaw(requestParameters: WidgetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateWidgetChannelResponseDto>> {
         if (requestParameters['createWidgetChannelDto'] == null) {
@@ -327,24 +277,7 @@ export class ChannelsWidgetApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_channels"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_channels"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_channels"]],["oauth2-user",["can_manage_channels"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/channels/widget`,
             method: 'POST',
@@ -357,8 +290,8 @@ export class ChannelsWidgetApi extends runtime.BaseAPI {
     }
 
     /**
-     * - , .
-     * Widget
+     * Создаёт веб-виджет для сайта с настройками доменов, темы и защиты пользователя.
+     * Создать Widget канал
      */
     async widget(requestParameters: WidgetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateWidgetChannelResponseDto> {
         const response = await this.widgetRaw(requestParameters, initOverrides);
@@ -366,8 +299,8 @@ export class ChannelsWidgetApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Генерирует код виджета по переданным настройкам без сохранения изменений.
+     * Предпросмотр кода виджета
      */
     async widgetCodePreviewRaw(requestParameters: WidgetCodePreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PreviewWidgetCodeResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -394,24 +327,7 @@ export class ChannelsWidgetApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_channels"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_channels"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_channels"]],["oauth2-user",["can_manage_channels"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/channels/{id}/widget-code/preview`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -424,8 +340,8 @@ export class ChannelsWidgetApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Генерирует код виджета по переданным настройкам без сохранения изменений.
+     * Предпросмотр кода виджета
      */
     async widgetCodePreview(requestParameters: WidgetCodePreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PreviewWidgetCodeResponseDto> {
         const response = await this.widgetCodePreviewRaw(requestParameters, initOverrides);
@@ -433,8 +349,8 @@ export class ChannelsWidgetApi extends runtime.BaseAPI {
     }
 
     /**
-     * URL theme.welcome_icon_url. .
-     *
+     * Возвращает URL для theme.welcome_icon_url. Настройки канала сохраняются отдельно.
+     * Подтвердить загрузку иконки приветствия виджета
      */
     async widgetWelcomeIconConfirmRaw(requestParameters: WidgetWelcomeIconConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<WidgetWelcomeIconResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -461,24 +377,7 @@ export class ChannelsWidgetApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_channels"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_channels"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_channels"]],["oauth2-user",["can_manage_channels"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/channels/widget/{id}/welcome-icon/confirm`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -491,8 +390,8 @@ export class ChannelsWidgetApi extends runtime.BaseAPI {
     }
 
     /**
-     * URL theme.welcome_icon_url. .
-     *
+     * Возвращает URL для theme.welcome_icon_url. Настройки канала сохраняются отдельно.
+     * Подтвердить загрузку иконки приветствия виджета
      */
     async widgetWelcomeIconConfirm(requestParameters: WidgetWelcomeIconConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<WidgetWelcomeIconResponseDto> {
         const response = await this.widgetWelcomeIconConfirmRaw(requestParameters, initOverrides);
@@ -500,8 +399,8 @@ export class ChannelsWidgetApi extends runtime.BaseAPI {
     }
 
     /**
-     * URL . .
-     *
+     * Выдаёт подписанный URL для загрузки файла иконки. Подтверждение загрузки и сохранение настроек выполняются отдельными запросами.
+     * Получить ссылку для загрузки иконки приветствия виджета
      */
     async widgetWelcomeIconUploadUrlRaw(requestParameters: WidgetWelcomeIconUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<S3UploadUrlResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -528,24 +427,7 @@ export class ChannelsWidgetApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_channels"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_channels"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_channels"]],["oauth2-user",["can_manage_channels"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/channels/widget/{id}/welcome-icon/upload-url`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -558,8 +440,8 @@ export class ChannelsWidgetApi extends runtime.BaseAPI {
     }
 
     /**
-     * URL . .
-     *
+     * Выдаёт подписанный URL для загрузки файла иконки. Подтверждение загрузки и сохранение настроек выполняются отдельными запросами.
+     * Получить ссылку для загрузки иконки приветствия виджета
      */
     async widgetWelcomeIconUploadUrl(requestParameters: WidgetWelcomeIconUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<S3UploadUrlResponseDto> {
         const response = await this.widgetWelcomeIconUploadUrlRaw(requestParameters, initOverrides);

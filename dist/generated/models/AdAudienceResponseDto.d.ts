@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,61 +10,61 @@
  * Do not edit the class manually.
  */
 /**
- * AdAudienceResponseDto.
+ * Поле AdAudienceResponseDto.
  * @export
  * @interface AdAudienceResponseDto
  */
 export interface AdAudienceResponseDto {
     /**
-     *
+     * Идентификатор связи
      * @type {string}
      * @memberof AdAudienceResponseDto
      */
     id: string;
     /**
-     * Senler
+     * Сегмент Senler
      * @type {string}
      * @memberof AdAudienceResponseDto
      */
     segmentId: string;
     /**
-     *
+     * Кабинет
      * @type {string}
      * @memberof AdAudienceResponseDto
      */
     accountId: string;
     /**
-     *
+     * Рекламная площадка
      * @type {string}
      * @memberof AdAudienceResponseDto
      */
     platform: AdAudienceResponseDtoPlatformEnum;
     /**
-     *
+     * Название
      * @type {string}
      * @memberof AdAudienceResponseDto
      */
     name: string;
     /**
-     *
+     * Состояние синхронизации
      * @type {string}
      * @memberof AdAudienceResponseDto
      */
     status: string;
     /**
-     *
+     * Способ синхронизации
      * @type {string}
      * @memberof AdAudienceResponseDto
      */
     syncMode: string;
     /**
-     *
+     * Список на площадке
      * @type {string}
      * @memberof AdAudienceResponseDto
      */
     externalListId?: string;
     /**
-     *
+     * Охват по данным площадки
      * @type {number}
      * @memberof AdAudienceResponseDto
      */

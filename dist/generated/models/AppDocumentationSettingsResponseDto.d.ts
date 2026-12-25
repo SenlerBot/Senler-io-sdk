@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,43 +11,43 @@
  */
 import type { AppDocumentationPublicUrlsDto } from './AppDocumentationPublicUrlsDto';
 /**
- * AppDocumentationSettingsResponseDto.
+ * Поле AppDocumentationSettingsResponseDto.
  * @export
  * @interface AppDocumentationSettingsResponseDto
  */
 export interface AppDocumentationSettingsResponseDto {
     /**
-     * ID
+     * ID приложения
      * @type {string}
      * @memberof AppDocumentationSettingsResponseDto
      */
     appId: string;
     /**
-     * slug
+     * Текущий настроенный slug документации
      * @type {string}
      * @memberof AppDocumentationSettingsResponseDto
      */
     slug: string;
     /**
-     * URL
+     * Публичные URL документации по языкам
      * @type {AppDocumentationPublicUrlsDto}
      * @memberof AppDocumentationSettingsResponseDto
      */
     publicUrls: AppDocumentationPublicUrlsDto;
     /**
-     * , Markdown-
+     * Языки, в которых есть активные Markdown-страницы
      * @type {Array<string>}
      * @memberof AppDocumentationSettingsResponseDto
      */
     locales: Array<string>;
     /**
-     * Markdown-
+     * Есть ли активные Markdown-страницы
      * @type {boolean}
      * @memberof AppDocumentationSettingsResponseDto
      */
     hasMarkdown: boolean;
     /**
-     *
+     * Доступна ли документация публично сейчас
      * @type {boolean}
      * @memberof AppDocumentationSettingsResponseDto
      */

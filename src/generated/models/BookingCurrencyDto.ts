@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,37 +14,37 @@
 
 import { mapValues } from '../runtime';
 /**
- * BookingCurrencyDto.
+ * Поле BookingCurrencyDto.
  * @export
  * @interface BookingCurrencyDto
  */
 export interface BookingCurrencyDto {
     /**
-     *
+     * Код валюты
      * @type {string}
      * @memberof BookingCurrencyDto
      */
     code: string;
     /**
-     *
+     * Название на русском
      * @type {string}
      * @memberof BookingCurrencyDto
      */
     nameRu: string;
     /**
-     *
+     * Название на английском
      * @type {string}
      * @memberof BookingCurrencyDto
      */
     nameEn: string;
     /**
-     *
+     * Символ валюты
      * @type {string}
      * @memberof BookingCurrencyDto
      */
     symbol: string;
     /**
-     *
+     * Количество десятичных разрядов минимальной единицы
      * @type {number}
      * @memberof BookingCurrencyDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,121 +22,121 @@ import {
 } from './TariffSubscriptionDto';
 
 /**
- * ProjectBalanceInfoDto.
+ * Поле ProjectBalanceInfoDto.
  * @export
  * @interface ProjectBalanceInfoDto
  */
 export interface ProjectBalanceInfoDto {
     /**
-     * , : , , . Null, . .
+     * Актуальная причина, требующая внимания: тариф не подключён, закончился, продление не оплачено после неудачной попытки или исчерпаны кредиты. Null, если проблем нет. Остановка функций имеет приоритет над предупреждением о будущем продлении.
      * @type {string}
      * @memberof ProjectBalanceInfoDto
      */
     billingAttention: ProjectBalanceInfoDtoBillingAttentionEnum | null;
     /**
-     * (RUB=, USD=)
+     * Валюта баланса (RUB=копейки, USD=центы)
      * @type {string}
      * @memberof ProjectBalanceInfoDto
      */
     currency: ProjectBalanceInfoDtoCurrencyEnum;
     /**
-     * , (/); : 1.25 = 125
+     * Баланс пополнений, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof ProjectBalanceInfoDto
      */
     depositBalance: number;
     /**
-     * , (/); : 1.25 = 125
+     * Бонусный баланс, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof ProjectBalanceInfoDto
      */
     bonusBalance: number;
     /**
-     * , (/); : 1.25 = 125
+     * Баланс прибыли, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof ProjectBalanceInfoDto
      */
     profitBalance: number;
     /**
-     * (deposit + bonus + profit), (/); : 1.25 = 125
+     * Суммарный денежный баланс (deposit + bonus + profit), целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof ProjectBalanceInfoDto
      */
     totalBalance: number;
     /**
-     * Europe/Moscow
+     * Дата суточной квоты рассылок в часовом поясе Europe/Moscow
      * @type {Date}
      * @memberof ProjectBalanceInfoDto
      */
     mailingMessagesQuotaDate: Date;
     /**
-     *
+     * Количество фактически отправленных сообщений рассылок за текущие сутки
      * @type {number}
      * @memberof ProjectBalanceInfoDto
      */
     mailingMessagesSentToday: number;
     /**
-     * ,
+     * Количество сообщений, зарезервированных активными рассылками на текущие сутки
      * @type {number}
      * @memberof ProjectBalanceInfoDto
      */
     mailingMessagesReservedToday: number;
     /**
-     * :
+     * Использованная суточная квота рассылок: отправленные и зарезервированные сообщения
      * @type {number}
      * @memberof ProjectBalanceInfoDto
      */
     mailingMessagesUsedToday: number;
     /**
-     *
+     * Оставшаяся суточная квота сообщений рассылок
      * @type {number}
      * @memberof ProjectBalanceInfoDto
      */
     mailingMessagesRemainingToday: number;
     /**
-     * (null )
+     * Активная подписка на тариф (null если нет активного тарифа)
      * @type {TariffSubscriptionDto}
      * @memberof ProjectBalanceInfoDto
      */
     tariff?: TariffSubscriptionDto | null;
     /**
-     * (0 ), ; 1 = 10000 ; : 12.5 = 125000
+     * Всего кредитов по тарифу на период (0 если нет тарифа), целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof ProjectBalanceInfoDto
      */
     tariffCreditsTotal: number;
     /**
-     * , ; 1 = 10000 ; : 12.5 = 125000
+     * Использовано кредитов тарифа, целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof ProjectBalanceInfoDto
      */
     tariffCreditsUsed: number;
     /**
-     * , ; 1 = 10000 ; : 12.5 = 125000
+     * Осталось кредитов тарифа, целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof ProjectBalanceInfoDto
      */
     tariffCreditsRemaining: number;
     /**
-     * (, ; ), ; 1 = 10000 ; : 12.5 = 125000
+     * Осталось купленных кредитов (накапливаются, не сбрасываются; может быть отрицательным), целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof ProjectBalanceInfoDto
      */
     purchasedCreditsRemaining: number;
     /**
-     * , , , ; 1 = 10000 ; : 12.5 = 125000
+     * Кредиты, накопленные текущими операциями, но ещё не списанные с баланса, целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof ProjectBalanceInfoDto
      */
     pendingCredits: number;
     /**
-     * ( + ) ; , ; 1 = 10000 ; : 12.5 = 125000
+     * Суммарный остаток кредитов (тариф + купленные) до вычета ещё не списанных кредитов; может быть отрицательным, целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof ProjectBalanceInfoDto
      */
     totalCreditsRemaining: number;
     /**
-     * , ; 1 = 10000 ; : 12.5 = 125000
+     * Фактически доступные кредиты с учётом уже накопленного расхода, целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof ProjectBalanceInfoDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,19 +10,19 @@
  * Do not edit the class manually.
  */
 /**
- * UpdateResourcePackageLinkDto.
+ * Поле UpdateResourcePackageLinkDto.
  * @export
  * @interface UpdateResourcePackageLinkDto
  */
 export interface UpdateResourcePackageLinkDto {
     /**
-     *
+     * Название пакета ресурсов
      * @type {string}
      * @memberof UpdateResourcePackageLinkDto
      */
     name?: string;
     /**
-     * . never .
+     * Новый срок действия ссылки с момента обновления. Значение never делает ссылку бессрочной.
      * @type {string}
      * @memberof UpdateResourcePackageLinkDto
      */

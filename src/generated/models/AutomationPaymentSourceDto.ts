@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -36,55 +36,55 @@ import {
 } from './AutomationPaymentKind';
 
 /**
- * AutomationPaymentSourceDto.
+ * Поле AutomationPaymentSourceDto.
  * @export
  * @interface AutomationPaymentSourceDto
  */
 export interface AutomationPaymentSourceDto {
     /**
-     * channel id.
+     * Поле channel id.
      * @type {string}
      * @memberof AutomationPaymentSourceDto
      */
     channelId: string;
     /**
-     * kinds.
+     * Список значений поля kinds.
      * @type {Array<AutomationPaymentKind>}
      * @memberof AutomationPaymentSourceDto
      */
     kinds: Array<AutomationPaymentKind>;
     /**
-     * : Telegram (XTR) VK Donut (RUB).
+     * Минимальная сумма события канала: целые звёзды Telegram (XTR) или рубли VK Donut (RUB).
      * @type {number}
      * @memberof AutomationPaymentSourceDto
      */
     minAmount?: number;
     /**
-     * collection.
+     * Поле collection.
      * @type {AutomationPaymentCollection}
      * @memberof AutomationPaymentSourceDto
      */
     collection?: AutomationPaymentCollection;
     /**
-     * issuing node id.
+     * Поле issuing node id.
      * @type {string}
      * @memberof AutomationPaymentSourceDto
      */
     issuingNodeId?: string;
     /**
-     * order filter.
+     * Поле order filter.
      * @type {AutomationPaymentOrderFilter}
      * @memberof AutomationPaymentSourceDto
      */
     orderFilter?: AutomationPaymentOrderFilter;
     /**
-     * order id.
+     * Поле order id.
      * @type {string}
      * @memberof AutomationPaymentSourceDto
      */
     orderId?: string;
     /**
-     * payload prefix.
+     * Поле payload prefix.
      * @type {string}
      * @memberof AutomationPaymentSourceDto
      */

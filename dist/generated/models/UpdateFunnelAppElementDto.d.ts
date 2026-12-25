@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,31 +10,31 @@
  * Do not edit the class manually.
  */
 /**
- * UpdateFunnelAppElementDto.
+ * Поле UpdateFunnelAppElementDto.
  * @export
  * @interface UpdateFunnelAppElementDto
  */
 export interface UpdateFunnelAppElementDto {
     /**
-     *
+     * Название источника в воронке
      * @type {string}
      * @memberof UpdateFunnelAppElementDto
      */
     title: string;
     /**
-     * . null .
+     * Показывать перед этим этапом. null — после всех этапов.
      * @type {string}
      * @memberof UpdateFunnelAppElementDto
      */
     beforeStageId: string | null;
     /**
-     *
+     * Порядок среди источников перед тем же этапом
      * @type {number}
      * @memberof UpdateFunnelAppElementDto
      */
     position: number;
     /**
-     *
+     * Текущая ревизия для защиты от одновременного редактирования
      * @type {number}
      * @memberof UpdateFunnelAppElementDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,37 +11,37 @@
  */
 import type { BookingIntervalDto } from './BookingIntervalDto';
 /**
- * BookingExceptionDto.
+ * Поле BookingExceptionDto.
  * @export
  * @interface BookingExceptionDto
  */
 export interface BookingExceptionDto {
     /**
-     * ID
+     * ID сущности
      * @type {string}
      * @memberof BookingExceptionDto
      */
     id: string;
     /**
-     *
+     * Версия для защиты от перезаписи чужих изменений
      * @type {number}
      * @memberof BookingExceptionDto
      */
     revision: number;
     /**
-     * ID
+     * ID специалиста
      * @type {string}
      * @memberof BookingExceptionDto
      */
     specialistId: string;
     /**
-     * ;
+     * Рабочие интервалы без перерывов; пустой список означает выходной
      * @type {Array<BookingIntervalDto>}
      * @memberof BookingExceptionDto
      */
     intervals: Array<BookingIntervalDto>;
     /**
-     *
+     * Локальная дата исключения
      * @type {string}
      * @memberof BookingExceptionDto
      */

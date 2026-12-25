@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,25 +22,25 @@ import {
 } from './LandingCoverBlockResponseDtoAction';
 
 /**
- * LandingOtherBlockResponseDto.
+ * Поле LandingOtherBlockResponseDto.
  * @export
  * @interface LandingOtherBlockResponseDto
  */
 export interface LandingOtherBlockResponseDto {
     /**
-     * ID
+     * Стабильный логический ID блока
      * @type {string}
      * @memberof LandingOtherBlockResponseDto
      */
     id: string;
     /**
-     * ID
+     * ID физического документа текущей версии блока
      * @type {string}
      * @memberof LandingOtherBlockResponseDto
      */
     documentId: string;
     /**
-     *
+     * Ключ позиции для сортировки
      * @type {string}
      * @memberof LandingOtherBlockResponseDto
      */
@@ -52,25 +52,25 @@ export interface LandingOtherBlockResponseDto {
      */
     action: LandingCoverBlockResponseDtoAction | null;
     /**
-     *
+     * Показывать блок на странице
      * @type {boolean}
      * @memberof LandingOtherBlockResponseDto
      */
     isVisible: boolean;
     /**
-     * optimistic locking
+     * Ревизия блока для optimistic locking
      * @type {number}
      * @memberof LandingOtherBlockResponseDto
      */
     revision: number;
     /**
-     *
+     * Тип блока
      * @type {string}
      * @memberof LandingOtherBlockResponseDto
      */
     type: LandingOtherBlockResponseDtoTypeEnum;
     /**
-     * . {}; .
+     * Разделитель. Содержимое — пустой объект {}; дополнительные поля не допускаются.
      * @type {object}
      * @memberof LandingOtherBlockResponseDto
      */

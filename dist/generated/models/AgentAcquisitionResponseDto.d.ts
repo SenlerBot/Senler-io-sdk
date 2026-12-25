@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,49 +10,49 @@
  * Do not edit the class manually.
  */
 /**
- * AgentAcquisitionResponseDto.
+ * Поле AgentAcquisitionResponseDto.
  * @export
  * @interface AgentAcquisitionResponseDto
  */
 export interface AgentAcquisitionResponseDto {
     /**
-     * ID
+     * ID проекта
      * @type {string}
      * @memberof AgentAcquisitionResponseDto
      */
     projectId: string;
     /**
-     * ID
+     * ID агента
      * @type {string}
      * @memberof AgentAcquisitionResponseDto
      */
     agentId: string;
     /**
-     * read-only
+     * Автоматический read-only сегмент агента
      * @type {string}
      * @memberof AgentAcquisitionResponseDto
      */
     segmentId: string;
     /**
-     *
+     * Редактируемый лендинг агента
      * @type {string}
      * @memberof AgentAcquisitionResponseDto
      */
     landingId: string;
     /**
-     * ID ;
+     * ID уже существующего автоматического триггера; подготовка лендинга не создает и не включает триггеры
      * @type {string}
      * @memberof AgentAcquisitionResponseDto
      */
     triggerId: string | null;
     /**
-     * URL .
+     * Публичный URL лендинга агента.
      * @type {string}
      * @memberof AgentAcquisitionResponseDto
      */
     publicUrl: string | null;
     /**
-     * URL
+     * Доступна ли по URL опубликованная версия лендинга
      * @type {boolean}
      * @memberof AgentAcquisitionResponseDto
      */

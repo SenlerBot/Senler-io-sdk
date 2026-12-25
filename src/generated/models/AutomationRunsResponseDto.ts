@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,25 +22,25 @@ import {
 } from './AutomationRunResponseDto';
 
 /**
- * AutomationRunsResponseDto.
+ * Поле AutomationRunsResponseDto.
  * @export
  * @interface AutomationRunsResponseDto
  */
 export interface AutomationRunsResponseDto {
     /**
-     * .
+     * Список элементов ответа.
      * @type {Array<AutomationRunResponseDto>}
      * @memberof AutomationRunsResponseDto
      */
     items: Array<AutomationRunResponseDto>;
     /**
-     * .
+     * Общее число процессов автоматизации.
      * @type {number}
      * @memberof AutomationRunsResponseDto
      */
     total: number;
     /**
-     * .
+     * Курсор следующей страницы.
      * @type {string}
      * @memberof AutomationRunsResponseDto
      */

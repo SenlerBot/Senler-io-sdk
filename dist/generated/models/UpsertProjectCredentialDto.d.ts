@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * UpsertProjectCredentialDto.
+ * Поле UpsertProjectCredentialDto.
  * @export
  * @interface UpsertProjectCredentialDto
  */
 export interface UpsertProjectCredentialDto {
     /**
-     * MCP
+     * Тип учётных данных проекта для MCP
      * @type {string}
      * @memberof UpsertProjectCredentialDto
      */
     credentialType: UpsertProjectCredentialDtoCredentialTypeEnum;
     /**
-     * MCP . OAuth access_token. .
+     * Секретные данные для установленного MCP сервера. Для обычного OAuth или ручного токена используйте access_token. Для заголовков из шаблона используйте название заголовка как ключ.
      * @type {object}
      * @memberof UpsertProjectCredentialDto
      */
     secretPayload: object;
     /**
-     *
+     * Дата и время истечения учётных данных
      * @type {string}
      * @memberof UpsertProjectCredentialDto
      */

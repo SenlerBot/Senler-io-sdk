@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,31 +12,31 @@
 import type { PublicDocumentationPageTreeItemDto } from './PublicDocumentationPageTreeItemDto';
 import type { PublicDocumentationFolderTreeItemDto } from './PublicDocumentationFolderTreeItemDto';
 /**
- * PublicDocumentationTreeDto.
+ * Поле PublicDocumentationTreeDto.
  * @export
  * @interface PublicDocumentationTreeDto
  */
 export interface PublicDocumentationTreeDto {
     /**
-     * Markdown-
+     * Markdown-страницы в корне
      * @type {Array<PublicDocumentationPageTreeItemDto>}
      * @memberof PublicDocumentationTreeDto
      */
     pages: Array<PublicDocumentationPageTreeItemDto>;
     /**
-     * Markdown-
+     * Папки с Markdown-страницами
      * @type {Array<PublicDocumentationFolderTreeItemDto>}
      * @memberof PublicDocumentationTreeDto
      */
     folders: Array<PublicDocumentationFolderTreeItemDto>;
     /**
-     * UUID
+     * UUID первой страницы
      * @type {string}
      * @memberof PublicDocumentationTreeDto
      */
     firstFileId: string | null;
     /**
-     *
+     * Ключ первой страницы в публичном маршруте
      * @type {string}
      * @memberof PublicDocumentationTreeDto
      */

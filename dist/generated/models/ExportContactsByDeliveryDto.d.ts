@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,55 +10,55 @@
  * Do not edit the class manually.
  */
 /**
- * ExportContactsByDeliveryDto.
+ * Поле ExportContactsByDeliveryDto.
  * @export
  * @interface ExportContactsByDeliveryDto
  */
 export interface ExportContactsByDeliveryDto {
     /**
-     * UUID
+     * UUID проекта
      * @type {string}
      * @memberof ExportContactsByDeliveryDto
      */
     projectId: string;
     /**
-     * UUID
+     * UUID рассылки
      * @type {string}
      * @memberof ExportContactsByDeliveryDto
      */
     deliveryId: string;
     /**
-     * UUID
+     * UUID запуска рассылки
      * @type {string}
      * @memberof ExportContactsByDeliveryDto
      */
     runId: string;
     /**
-     * UUID . .
+     * UUID каналов. Без значения используются все доступные каналы.
      * @type {Array<string>}
      * @memberof ExportContactsByDeliveryDto
      */
     channelIds?: Array<string>;
     /**
-     * ID , 24 . channel_id, . UUID channel_ids.
+     * ID контакта в проекте, 24 шестнадцатеричных символа. Канал указывается отдельно в channel_id, если метод поддерживает выбор канала. Для отбора отправок по каналам передайте их UUID в массиве channel_ids.
      * @type {string}
      * @memberof ExportContactsByDeliveryDto
      */
     contactId?: string;
     /**
-     * . .
+     * Результат отправки. Без значения возвращаются все получатели запуска.
      * @type {string}
      * @memberof ExportContactsByDeliveryDto
      */
     result?: ExportContactsByDeliveryDtoResultEnum;
     /**
-     *
+     * Формат экспорта
      * @type {string}
      * @memberof ExportContactsByDeliveryDto
      */
     format: ExportContactsByDeliveryDtoFormatEnum;
     /**
-     *
+     * Кодировка экспорта
      * @type {string}
      * @memberof ExportContactsByDeliveryDto
      */

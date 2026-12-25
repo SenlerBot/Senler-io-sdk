@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -36,91 +36,91 @@ import {
 } from './AppEmbeddedPageSettingsResponseDto';
 
 /**
- * AppCatalogResponseDto.
+ * Поле AppCatalogResponseDto.
  * @export
  * @interface AppCatalogResponseDto
  */
 export interface AppCatalogResponseDto {
     /**
-     * ID
+     * ID приложения
      * @type {string}
      * @memberof AppCatalogResponseDto
      */
     id: string;
     /**
-     *
+     * Название приложения
      * @type {string}
      * @memberof AppCatalogResponseDto
      */
     name: string;
     /**
-     *
+     * Описание приложения на русском и английском языках
      * @type {AppDescriptionDto}
      * @memberof AppCatalogResponseDto
      */
     description: AppDescriptionDto;
     /**
-     * URL
+     * URL иконки приложения
      * @type {string}
      * @memberof AppCatalogResponseDto
      */
     iconUrl: string | null;
     /**
-     * URL 706x398.
+     * URL обложки приложения 706x398.
      * @type {string}
      * @memberof AppCatalogResponseDto
      */
     coverUrl: string | null;
     /**
-     * URL
+     * URL сайта приложения
      * @type {string}
      * @memberof AppCatalogResponseDto
      */
     websiteUrl: string | null;
     /**
-     * URL Markdown-
+     * URL публичной Markdown-документации приложения по языкам
      * @type {AppDocumentationPublicUrlsDto}
      * @memberof AppCatalogResponseDto
      */
     documentationUrls: AppDocumentationPublicUrlsDto | null;
     /**
-     * : oauth , sales_funnel , plugin
+     * Тип приложения: oauth — интеграция на сайте, sales_funnel — готовое решение, plugin — плагин
      * @type {string}
      * @memberof AppCatalogResponseDto
      */
     type: AppCatalogResponseDtoTypeEnum;
     /**
-     *
+     * Предоставляет ли приложение инструменты агента
      * @type {boolean}
      * @memberof AppCatalogResponseDto
      */
     hasTools: boolean;
     /**
-     * ,
+     * Типы автоматизаций, поддерживаемые опубликованными шагами приложения
      * @type {Array<string>}
      * @memberof AppCatalogResponseDto
      */
     automationTypes: Array<AppCatalogResponseDtoAutomationTypesEnum>;
     /**
-     *
+     * Настройки встроенной страницы приложения
      * @type {AppEmbeddedPageSettingsResponseDto}
      * @memberof AppCatalogResponseDto
      */
     embeddedPage: AppEmbeddedPageSettingsResponseDto | null;
     /**
-     * ,
+     * Права доступа, которые приложение может запросить
      * @type {Array<string>}
      * @memberof AppCatalogResponseDto
      */
     allowedPermissions: Array<string>;
     /**
-     *
+     * Показывать ли настройки агентов готового решения в проектах установки
      * @type {boolean}
      * @memberof AppCatalogResponseDto
      */
     allowInstalledAgentSettingsView: boolean;
     /**
-     *
+     * Дата и время создания приложения
      * @type {Date}
      * @memberof AppCatalogResponseDto
      */

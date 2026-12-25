@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,31 +10,31 @@
  * Do not edit the class manually.
  */
 /**
- * DialogTestFindingDto.
+ * Поле DialogTestFindingDto.
  * @export
  * @interface DialogTestFindingDto
  */
 export interface DialogTestFindingDto {
     /**
-     * .
+     * Краткое описание подтверждённой проблемы.
      * @type {string}
      * @memberof DialogTestFindingDto
      */
     title: string;
     /**
-     * .
+     * Что произошло в тестовом диалоге.
      * @type {string}
      * @memberof DialogTestFindingDto
      */
     description: string;
     /**
-     * .
+     * Предлагаемое исправление.
      * @type {string}
      * @memberof DialogTestFindingDto
      */
     recommendation: string;
     /**
-     * , .
+     * Сообщения, подтверждающие вывод.
      * @type {Array<string>}
      * @memberof DialogTestFindingDto
      */

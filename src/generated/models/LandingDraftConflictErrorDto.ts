@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,25 +29,25 @@ import {
 } from './LandingDraftConflictCode';
 
 /**
- * LandingDraftConflictErrorDto.
+ * Поле LandingDraftConflictErrorDto.
  * @export
  * @interface LandingDraftConflictErrorDto
  */
 export interface LandingDraftConflictErrorDto {
     /**
-     *
+     * Стабильный код конфликта
      * @type {LandingDraftConflictCode}
      * @memberof LandingDraftConflictErrorDto
      */
     name: LandingDraftConflictCode;
     /**
-     *
+     * Понятное пользователю описание конфликта черновика
      * @type {string}
      * @memberof LandingDraftConflictErrorDto
      */
     msg: string;
     /**
-     *
+     * Машиночитаемые детали конфликта
      * @type {LandingDraftConflictDataDto}
      * @memberof LandingDraftConflictErrorDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,37 +10,37 @@
  * Do not edit the class manually.
  */
 /**
- * DialogVariableResponseDto.
+ * Поле DialogVariableResponseDto.
  * @export
  * @interface DialogVariableResponseDto
  */
 export interface DialogVariableResponseDto {
     /**
-     * ID
+     * ID диалога
      * @type {string}
      * @memberof DialogVariableResponseDto
      */
     dialogId: string;
     /**
-     * ID
+     * ID проекта
      * @type {string}
      * @memberof DialogVariableResponseDto
      */
     projectId: string;
     /**
-     * ID null
+     * ID приложения или null
      * @type {string}
      * @memberof DialogVariableResponseDto
      */
     appId: string | null;
     /**
-     *
+     * Имя переменной
      * @type {string}
      * @memberof DialogVariableResponseDto
      */
     name: string;
     /**
-     *  (mixed type)
+     * Значение переменной (mixed type)
      * @type {{ [key: string]: any; }}
      * @memberof DialogVariableResponseDto
      */
@@ -48,13 +48,13 @@ export interface DialogVariableResponseDto {
         [key: string]: any;
     } | null;
     /**
-     *
+     * Дата создания
      * @type {Date}
      * @memberof DialogVariableResponseDto
      */
     createdAt: Date;
     /**
-     *
+     * Дата обновления
      * @type {Date}
      * @memberof DialogVariableResponseDto
      */

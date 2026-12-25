@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,31 +11,31 @@
  */
 import type { ContactTableChangePreviewDto } from './ContactTableChangePreviewDto';
 /**
- * ContactTableRowPreviewDto.
+ * Поле ContactTableRowPreviewDto.
  * @export
  * @interface ContactTableRowPreviewDto
  */
 export interface ContactTableRowPreviewDto {
     /**
-     *
+     * Номер записи исходного файла
      * @type {number}
      * @memberof ContactTableRowPreviewDto
      */
     row: number;
     /**
-     * ID
+     * ID пользователя на выбранной платформе
      * @type {string}
      * @memberof ContactTableRowPreviewDto
      */
     externalUserId: string;
     /**
-     * : create, update.
+     * Допустимые значения: create, update.
      * @type {string}
      * @memberof ContactTableRowPreviewDto
      */
     action: ContactTableRowPreviewDtoActionEnum;
     /**
-     * .
+     * Список изменений.
      * @type {Array<ContactTableChangePreviewDto>}
      * @memberof ContactTableRowPreviewDto
      */

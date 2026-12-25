@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -61,8 +62,8 @@ export interface DraftAvatarFromUrlRequest {
 export class AgentsAvatarApi extends runtime.BaseAPI {
 
     /**
-     * S3- .
-     * S3-
+     * Возвращает временную S3-ссылку для прямой загрузки аватара агента.
+     * Получить временную S3-ссылку для аватара агента
      */
     async agentsAvatarAvatarUploadUrlRaw(requestParameters: AgentsAvatarAvatarUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<S3UploadUrlResponseDto>> {
         if (requestParameters['agentId'] == null) {
@@ -89,24 +90,7 @@ export class AgentsAvatarApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{agentId}/avatar/upload-url`.replace(`{${"agentId"}}`, encodeURIComponent(String(requestParameters['agentId']))),
             method: 'POST',
@@ -119,8 +103,8 @@ export class AgentsAvatarApi extends runtime.BaseAPI {
     }
 
     /**
-     * S3- .
-     * S3-
+     * Возвращает временную S3-ссылку для прямой загрузки аватара агента.
+     * Получить временную S3-ссылку для аватара агента
      */
     async agentsAvatarAvatarUploadUrl(requestParameters: AgentsAvatarAvatarUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<S3UploadUrlResponseDto> {
         const response = await this.agentsAvatarAvatarUploadUrlRaw(requestParameters, initOverrides);
@@ -128,8 +112,8 @@ export class AgentsAvatarApi extends runtime.BaseAPI {
     }
 
     /**
-     * avatar_url . .
-     *
+     * Сохраняет avatar_url в черновик после проверки загруженного файла. Для применения опубликуйте агента.
+     * Сохранить загруженный аватар в черновик агента
      */
     async draftAvatarConfirmRaw(requestParameters: DraftAvatarConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentDraftSettingsResponseDto>> {
         if (requestParameters['agentId'] == null) {
@@ -156,24 +140,7 @@ export class AgentsAvatarApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{agentId}/draft/avatar/confirm`.replace(`{${"agentId"}}`, encodeURIComponent(String(requestParameters['agentId']))),
             method: 'POST',
@@ -186,8 +153,8 @@ export class AgentsAvatarApi extends runtime.BaseAPI {
     }
 
     /**
-     * avatar_url . .
-     *
+     * Сохраняет avatar_url в черновик после проверки загруженного файла. Для применения опубликуйте агента.
+     * Сохранить загруженный аватар в черновик агента
      */
     async draftAvatarConfirm(requestParameters: DraftAvatarConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDraftSettingsResponseDto> {
         const response = await this.draftAvatarConfirmRaw(requestParameters, initOverrides);
@@ -195,8 +162,8 @@ export class AgentsAvatarApi extends runtime.BaseAPI {
     }
 
     /**
-     * PNG, JPEG WebP avatar_url . . 20 40 .
-     * URL attachment_id
+     * Сохраняет PNG, JPEG или WebP в хранилище и меняет только avatar_url черновика. Требуется отдельная публикация агента. Максимум 20 МБ и 40 мегапикселей.
+     * Установить аватар черновика агента по URL или attachment_id
      */
     async draftAvatarFromUrlRaw(requestParameters: DraftAvatarFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentDraftSettingsResponseDto>> {
         if (requestParameters['agentId'] == null) {
@@ -223,24 +190,7 @@ export class AgentsAvatarApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{agentId}/draft/avatar/from-url`.replace(`{${"agentId"}}`, encodeURIComponent(String(requestParameters['agentId']))),
             method: 'POST',
@@ -253,8 +203,8 @@ export class AgentsAvatarApi extends runtime.BaseAPI {
     }
 
     /**
-     * PNG, JPEG WebP avatar_url . . 20 40 .
-     * URL attachment_id
+     * Сохраняет PNG, JPEG или WebP в хранилище и меняет только avatar_url черновика. Требуется отдельная публикация агента. Максимум 20 МБ и 40 мегапикселей.
+     * Установить аватар черновика агента по URL или attachment_id
      */
     async draftAvatarFromUrl(requestParameters: DraftAvatarFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDraftSettingsResponseDto> {
         const response = await this.draftAvatarFromUrlRaw(requestParameters, initOverrides);

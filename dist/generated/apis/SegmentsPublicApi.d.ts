@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,13 +22,13 @@ export interface GetSegmentsConsentsRequest {
  */
 export declare class SegmentsPublicApi extends runtime.BaseAPI {
     /**
-     * .
-     *
+     * Возвращает неизменяемый снимок соглашения для публичной страницы проекта.
+     * Получить закреплённое соглашение сегмента
      */
     getSegmentsConsentsRaw(requestParameters: GetSegmentsConsentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PublicSegmentConsentDocumentResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает неизменяемый снимок соглашения для публичной страницы проекта.
+     * Получить закреплённое соглашение сегмента
      */
     getSegmentsConsents(requestParameters: GetSegmentsConsentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PublicSegmentConsentDocumentResponseDto>;
 }

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,19 +29,19 @@ import {
 } from './EventGenerationSummaryDto';
 
 /**
- * EventGenerationDto.
+ * Поле EventGenerationDto.
  * @export
  * @interface EventGenerationDto
  */
 export interface EventGenerationDto {
     /**
-     * summary
+     * Блок summary
      * @type {EventGenerationSummaryDto}
      * @memberof EventGenerationDto
      */
     summary?: EventGenerationSummaryDto;
     /**
-     * metrics
+     * Блок metrics
      * @type {EventGenerationMetricsDto}
      * @memberof EventGenerationDto
      */

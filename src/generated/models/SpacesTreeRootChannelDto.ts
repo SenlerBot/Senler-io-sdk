@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,67 +14,67 @@
 
 import { mapValues } from '../runtime';
 /**
- * SpacesTreeRootChannelDto.
+ * Поле SpacesTreeRootChannelDto.
  * @export
  * @interface SpacesTreeRootChannelDto
  */
 export interface SpacesTreeRootChannelDto {
     /**
-     *
+     * Тип узла
      * @type {string}
      * @memberof SpacesTreeRootChannelDto
      */
     nodeType: string;
     /**
-     * UUID
+     * UUID канала
      * @type {string}
      * @memberof SpacesTreeRootChannelDto
      */
     id: string;
     /**
-     *
+     * Отображаемый заголовок канала
      * @type {string}
      * @memberof SpacesTreeRootChannelDto
      */
     title: string;
     /**
-     *
+     * Оригинальное имя канала
      * @type {string}
      * @memberof SpacesTreeRootChannelDto
      */
     name?: string | null;
     /**
-     *
+     * Тип канала
      * @type {string}
      * @memberof SpacesTreeRootChannelDto
      */
     channelType?: SpacesTreeRootChannelDtoChannelTypeEnum | null;
     /**
-     * Platform external ID
+     * Platform external ID канала
      * @type {string}
      * @memberof SpacesTreeRootChannelDto
      */
     externalId?: string | null;
     /**
-     * URL
+     * URL аватара канала
      * @type {string}
      * @memberof SpacesTreeRootChannelDto
      */
     avatarUrl?: string | null;
     /**
-     *
+     * Канал приостановлен
      * @type {boolean}
      * @memberof SpacesTreeRootChannelDto
      */
     isPaused: boolean;
     /**
-     * spaces
+     * Есть ли у канала видимые дочерние spaces первого уровня в текущем срезе дерева
      * @type {boolean}
      * @memberof SpacesTreeRootChannelDto
      */
     hasChildren: boolean;
     /**
-     * spaces q
+     * Количество видимых spaces канала в текущем срезе дерева с учетом q и остальных фильтров
      * @type {number}
      * @memberof SpacesTreeRootChannelDto
      */

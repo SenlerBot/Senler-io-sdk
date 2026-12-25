@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,73 +10,73 @@
  * Do not edit the class manually.
  */
 /**
- * AdObjectResponseDto.
+ * Поле AdObjectResponseDto.
  * @export
  * @interface AdObjectResponseDto
  */
 export interface AdObjectResponseDto {
     /**
-     *
+     * Идентификатор объекта
      * @type {string}
      * @memberof AdObjectResponseDto
      */
     id: string;
     /**
-     *
+     * Кабинет
      * @type {string}
      * @memberof AdObjectResponseDto
      */
     accountId: string;
     /**
-     *
+     * Идентификатор на площадке
      * @type {string}
      * @memberof AdObjectResponseDto
      */
     externalId: string;
     /**
-     *
+     * Название
      * @type {string}
      * @memberof AdObjectResponseDto
      */
     name: string;
     /**
-     *
+     * Статус
      * @type {string}
      * @memberof AdObjectResponseDto
      */
     status: string;
     /**
-     *
+     * Уровень
      * @type {string}
      * @memberof AdObjectResponseDto
      */
     kind: string;
     /**
-     *
+     * Формат
      * @type {string}
      * @memberof AdObjectResponseDto
      */
     typeKey: string;
     /**
-     *
+     * Тип площадки
      * @type {string}
      * @memberof AdObjectResponseDto
      */
     nativeType: string;
     /**
-     *
+     * Родитель
      * @type {string}
      * @memberof AdObjectResponseDto
      */
     parentId?: string;
     /**
-     *
+     * Версия на площадке
      * @type {string}
      * @memberof AdObjectResponseDto
      */
     remoteHash: string;
     /**
-     * ,
+     * Настройки, прочитанные на площадке
      * @type {{ [key: string]: any; }}
      * @memberof AdObjectResponseDto
      */

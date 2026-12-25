@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,73 +11,73 @@
  */
 import type { VKRuntimeStatusDto } from './VKRuntimeStatusDto';
 /**
- * VKChannelDataDto.
+ * Поле VKChannelDataDto.
  * @export
  * @interface VKChannelDataDto
  */
 export interface VKChannelDataDto {
     /**
-     * ID
+     * ID группы ВКонтакте
      * @type {number}
      * @memberof VKChannelDataDto
      */
     groupId?: number;
     /**
-     * Screen name ( ) VK
+     * Screen name (короткий адрес) VK группы
      * @type {string}
      * @memberof VKChannelDataDto
      */
     screenName?: string;
     /**
-     * ID VK
+     * ID сервера подтверждения VK
      * @type {string}
      * @memberof VKChannelDataDto
      */
     callbackServerId?: string;
     /**
-     * .
+     * Код подтверждения сервера событий ВКонтакте.
      * @type {string}
      * @memberof VKChannelDataDto
      */
     confirmationToken?: string;
     /**
-     * URL VK
+     * URL аватара VK группы
      * @type {string}
      * @memberof VKChannelDataDto
      */
     groupAvatarUrl?: string;
     /**
-     *
+     * Включен ли вебхук
      * @type {boolean}
      * @memberof VKChannelDataDto
      */
     webhookEnabled?: boolean;
     /**
-     *
+     * Статус вебхука
      * @type {string}
      * @memberof VKChannelDataDto
      */
     webhookStatus?: VKChannelDataDtoWebhookStatusEnum;
     /**
-     * ( )
+     * Ошибка вебхука (если есть)
      * @type {string}
      * @memberof VKChannelDataDto
      */
     webhookError?: string;
     /**
-     * ( )
+     * Предупреждение вебхука (если есть)
      * @type {string}
      * @memberof VKChannelDataDto
      */
     webhookWarning?: string;
     /**
-     *
+     * Время последней фактической проверки вебхука на стороне платформы
      * @type {string}
      * @memberof VKChannelDataDto
      */
     webhookLastCheckedAt?: string;
     /**
-     * VK-.
+     * Сводка текущего состояния доступов VK-канала.
      * @type {VKRuntimeStatusDto}
      * @memberof VKChannelDataDto
      */

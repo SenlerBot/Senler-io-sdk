@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,25 +14,25 @@
 
 import { mapValues } from '../runtime';
 /**
- * details by model.*.
+ * Поле details by model.*.
  * @export
  * @interface CreditTransactionDtoDetailsByModelValue
  */
 export interface CreditTransactionDtoDetailsByModelValue {
     /**
-     * usage events.
+     * Поле usage events.
      * @type {number}
      * @memberof CreditTransactionDtoDetailsByModelValue
      */
     usageEvents?: number;
     /**
-     * , ; 1 = 10000 ; : 12.5 = 125000
+     * Кредиты, целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof CreditTransactionDtoDetailsByModelValue
      */
     credits?: number;
     /**
-     * tokens.
+     * Поле tokens.
      * @type {number}
      * @memberof CreditTransactionDtoDetailsByModelValue
      */

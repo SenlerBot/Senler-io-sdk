@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -30,33 +30,33 @@ export interface DeleteAccessRequest {
  */
 export declare class AppAccessGrantsApi extends runtime.BaseAPI {
     /**
-     * .
-     *
+     * Открывает проекту доступ к непубличному приложению.
+     * Открыть доступ проекту
      */
     accessRaw(requestParameters: AccessRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppAccessGrantResponseDto>>;
     /**
-     * .
-     *
+     * Открывает проекту доступ к непубличному приложению.
+     * Открыть доступ проекту
      */
     access(requestParameters: AccessRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppAccessGrantResponseDto>;
     /**
-     * , .
-     *
+     * Возвращает проекты, которым открыт доступ к непубличному приложению.
+     * Получить доступы непубличного приложения
      */
     appAccessGrantsGetAccessRaw(requestParameters: AppAccessGrantsGetAccessRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AppAccessGrantResponseDto>>>;
     /**
-     * , .
-     *
+     * Возвращает проекты, которым открыт доступ к непубличному приложению.
+     * Получить доступы непубличного приложения
      */
     appAccessGrantsGetAccess(requestParameters: AppAccessGrantsGetAccessRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AppAccessGrantResponseDto>>;
     /**
-     * .
-     *
+     * Закрывает проекту доступ к непубличному приложению.
+     * Отозвать доступ проекта
      */
     deleteAccessRaw(requestParameters: DeleteAccessRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
     /**
-     * .
-     *
+     * Закрывает проекту доступ к непубличному приложению.
+     * Отозвать доступ проекта
      */
     deleteAccess(requestParameters: DeleteAccessRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
 }

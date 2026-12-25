@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,25 +11,25 @@
  */
 import type { AgentBookingAction } from './AgentBookingAction';
 /**
- * AgentBookingPolicyDto.
+ * Поле AgentBookingPolicyDto.
  * @export
  * @interface AgentBookingPolicyDto
  */
 export interface AgentBookingPolicyDto {
     /**
-     * -
+     * Доступ агента к услугам онлайн-записи
      * @type {string}
      * @memberof AgentBookingPolicyDto
      */
     selection: AgentBookingPolicyDtoSelectionEnum;
     /**
-     * selection=selected;
+     * Услуги того же проекта для selection=selected; иначе пустой массив
      * @type {Array<string>}
      * @memberof AgentBookingPolicyDto
      */
     serviceIds: Array<string>;
     /**
-     *
+     * Разрешённые действия с записями текущего контакта
      * @type {Array<AgentBookingAction>}
      * @memberof AgentBookingPolicyDto
      */

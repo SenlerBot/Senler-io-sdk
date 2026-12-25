@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,43 +14,43 @@
 
 import { mapValues } from '../runtime';
 /**
- * AgentContextDto.
+ * Поле AgentContextDto.
  * @export
  * @interface AgentContextDto
  */
 export interface AgentContextDto {
     /**
-     * ID (UUID)
+     * ID агента (UUID)
      * @type {string}
      * @memberof AgentContextDto
      */
     agentId: string;
     /**
-     *
+     * Название агента
      * @type {string}
      * @memberof AgentContextDto
      */
     agentName: string;
     /**
-     * URL
+     * URL аватарки
      * @type {string}
      * @memberof AgentContextDto
      */
     avatarUrl?: string;
     /**
-     *
+     * Тип агента
      * @type {string}
      * @memberof AgentContextDto
      */
     agentType: string;
     /**
-     * ID (UUID)
+     * ID проекта (UUID)
      * @type {string}
      * @memberof AgentContextDto
      */
     projectId: string;
     /**
-     * score
+     * Агрегированный score по всем метрикам
      * @type {number}
      * @memberof AgentContextDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,49 +14,49 @@
 
 import { mapValues } from '../runtime';
 /**
- * AutomationIncidentResolutionDto.
+ * Поле AutomationIncidentResolutionDto.
  * @export
  * @interface AutomationIncidentResolutionDto
  */
 export interface AutomationIncidentResolutionDto {
     /**
-     * .
+     * Идентификатор операции.
      * @type {string}
      * @memberof AutomationIncidentResolutionDto
      */
     operationId: string;
     /**
-     * .
+     * Этап подбора и обработки ошибок.
      * @type {string}
      * @memberof AutomationIncidentResolutionDto
      */
     state: AutomationIncidentResolutionDtoStateEnum;
     /**
-     * .
+     * Сколько незакрытых ошибок проверено по фильтрам.
      * @type {number}
      * @memberof AutomationIncidentResolutionDto
      */
     examined: number;
     /**
-     * , . .
+     * Число подходящих ошибок, найденных к текущему моменту. До подтверждения равно нулю.
      * @type {number}
      * @memberof AutomationIncidentResolutionDto
      */
     selected: number;
     /**
-     * .
+     * Число разных процессов среди найденных ошибок.
      * @type {number}
      * @memberof AutomationIncidentResolutionDto
      */
     runs: number;
     /**
-     * , .
+     * Количество ошибок, закрытых этой операцией.
      * @type {number}
      * @memberof AutomationIncidentResolutionDto
      */
     resolved: number;
     /**
-     * , .
+     * Количество ошибок, пропущенных после изменения состояния.
      * @type {number}
      * @memberof AutomationIncidentResolutionDto
      */

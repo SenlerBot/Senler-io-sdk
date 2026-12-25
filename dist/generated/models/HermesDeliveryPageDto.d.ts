@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,19 +11,19 @@
  */
 import type { HermesDeliveryResponseDto } from './HermesDeliveryResponseDto';
 /**
- * HermesDeliveryPageDto.
+ * Поле HermesDeliveryPageDto.
  * @export
  * @interface HermesDeliveryPageDto
  */
 export interface HermesDeliveryPageDto {
     /**
-     * 50
+     * До 50 последних событий и результатов обработки
      * @type {Array<HermesDeliveryResponseDto>}
      * @memberof HermesDeliveryPageDto
      */
     items: Array<HermesDeliveryResponseDto>;
     /**
-     * ; null
+     * Курсор следующей страницы; null в конце
      * @type {string}
      * @memberof HermesDeliveryPageDto
      */

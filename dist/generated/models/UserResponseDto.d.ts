@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,91 +11,91 @@
  */
 import type { UserMetaDto } from './UserMetaDto';
 /**
- * UserResponseDto.
+ * Поле UserResponseDto.
  * @export
  * @interface UserResponseDto
  */
 export interface UserResponseDto {
     /**
-     * ID
+     * ID пользователя
      * @type {string}
      * @memberof UserResponseDto
      */
     id: string;
     /**
-     * Email
+     * Email пользователя
      * @type {string}
      * @memberof UserResponseDto
      */
     email?: string | null;
     /**
-     *
+     * Телефон
      * @type {string}
      * @memberof UserResponseDto
      */
     phone?: string | null;
     /**
-     * URL
+     * URL аватара
      * @type {string}
      * @memberof UserResponseDto
      */
     avatarUrl?: string | null;
     /**
-     *
+     * Имя
      * @type {string}
      * @memberof UserResponseDto
      */
     firstName?: string | null;
     /**
-     *
+     * Фамилия
      * @type {string}
      * @memberof UserResponseDto
      */
     lastName?: string | null;
     /**
-     *
+     * Язык
      * @type {string}
      * @memberof UserResponseDto
      */
     language?: string | null;
     /**
-     * (ISO 3166-1 alpha-2)
+     * Страна (ISO 3166-1 alpha-2)
      * @type {string}
      * @memberof UserResponseDto
      */
     country?: string | null;
     /**
-     * UTC
+     * Смещение часового пояса в минутах от UTC
      * @type {number}
      * @memberof UserResponseDto
      */
     timezoneOffsetMinutes?: number | null;
     /**
-     *
+     * Активен ли пользователь
      * @type {boolean}
      * @memberof UserResponseDto
      */
     isActive: boolean;
     /**
-     *
+     * Является ли пользователь администратором
      * @type {boolean}
      * @memberof UserResponseDto
      */
     isAdmin: boolean;
     /**
-     *
+     * Метаданные
      * @type {UserMetaDto}
      * @memberof UserResponseDto
      */
     meta?: UserMetaDto;
     /**
-     *
+     * Дата создания
      * @type {Date}
      * @memberof UserResponseDto
      */
     createdAt: Date;
     /**
-     *
+     * Дата обновления
      * @type {Date}
      * @memberof UserResponseDto
      */

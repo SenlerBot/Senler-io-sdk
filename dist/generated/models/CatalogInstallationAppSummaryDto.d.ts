@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -13,103 +13,103 @@ import type { AppDescriptionDto } from './AppDescriptionDto';
 import type { AppDocumentationPublicUrlsDto } from './AppDocumentationPublicUrlsDto';
 import type { AppEmbeddedPageSettingsResponseDto } from './AppEmbeddedPageSettingsResponseDto';
 /**
- * CatalogInstallationAppSummaryDto.
+ * Поле CatalogInstallationAppSummaryDto.
  * @export
  * @interface CatalogInstallationAppSummaryDto
  */
 export interface CatalogInstallationAppSummaryDto {
     /**
-     * ID
+     * ID приложения
      * @type {string}
      * @memberof CatalogInstallationAppSummaryDto
      */
     id: string;
     /**
-     *
+     * Название приложения
      * @type {string}
      * @memberof CatalogInstallationAppSummaryDto
      */
     name: string;
     /**
-     *
+     * Описание приложения на русском и английском языках
      * @type {AppDescriptionDto}
      * @memberof CatalogInstallationAppSummaryDto
      */
     description: AppDescriptionDto;
     /**
-     *
+     * Количество активных установок приложения
      * @type {number}
      * @memberof CatalogInstallationAppSummaryDto
      */
     installCount: number;
     /**
-     * URL
+     * URL иконки приложения
      * @type {string}
      * @memberof CatalogInstallationAppSummaryDto
      */
     iconUrl: string | null;
     /**
-     * URL 706x398.
+     * URL обложки приложения 706x398.
      * @type {string}
      * @memberof CatalogInstallationAppSummaryDto
      */
     coverUrl: string | null;
     /**
-     * URL
+     * URL сайта приложения
      * @type {string}
      * @memberof CatalogInstallationAppSummaryDto
      */
     websiteUrl: string | null;
     /**
-     * URL Markdown-
+     * URL публичной Markdown-документации приложения по языкам
      * @type {AppDocumentationPublicUrlsDto}
      * @memberof CatalogInstallationAppSummaryDto
      */
     documentationUrls: AppDocumentationPublicUrlsDto | null;
     /**
-     * : oauth , sales_funnel , plugin
+     * Тип приложения: oauth — интеграция на сайте, sales_funnel — готовое решение, plugin — плагин
      * @type {string}
      * @memberof CatalogInstallationAppSummaryDto
      */
     type: CatalogInstallationAppSummaryDtoTypeEnum;
     /**
-     *
+     * Предоставляет ли приложение инструменты агента
      * @type {boolean}
      * @memberof CatalogInstallationAppSummaryDto
      */
     hasTools: boolean;
     /**
-     * ,
+     * Типы автоматизаций, поддерживаемые опубликованными шагами приложения
      * @type {Array<string>}
      * @memberof CatalogInstallationAppSummaryDto
      */
     automationTypes: Array<CatalogInstallationAppSummaryDtoAutomationTypesEnum>;
     /**
-     *
+     * Настройки встроенной страницы приложения
      * @type {AppEmbeddedPageSettingsResponseDto}
      * @memberof CatalogInstallationAppSummaryDto
      */
     embeddedPage: AppEmbeddedPageSettingsResponseDto | null;
     /**
-     *
+     * Статус публикации приложения
      * @type {string}
      * @memberof CatalogInstallationAppSummaryDto
      */
     publicationStatus: CatalogInstallationAppSummaryDtoPublicationStatusEnum;
     /**
-     *
+     * Отображается ли приложение в каталоге
      * @type {boolean}
      * @memberof CatalogInstallationAppSummaryDto
      */
     isCatalogVisible: boolean;
     /**
-     * ,
+     * Права доступа, которые приложение может запросить
      * @type {Array<string>}
      * @memberof CatalogInstallationAppSummaryDto
      */
     allowedPermissions: Array<string>;
     /**
-     *
+     * Показывать ли настройки агентов готового решения в проектах установки
      * @type {boolean}
      * @memberof CatalogInstallationAppSummaryDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,67 +10,67 @@
  * Do not edit the class manually.
  */
 /**
- * ContactCreditOperationDto.
+ * Поле ContactCreditOperationDto.
  * @export
  * @interface ContactCreditOperationDto
  */
 export interface ContactCreditOperationDto {
     /**
-     * ID .
+     * ID операции кредитного счёта.
      * @type {string}
      * @memberof ContactCreditOperationDto
      */
     id: string;
     /**
-     * , .
+     * Тип списания, начисления или сброса.
      * @type {string}
      * @memberof ContactCreditOperationDto
      */
     type: ContactCreditOperationDtoTypeEnum;
     /**
-     * ., ; 1 = 10000 ; : 12.5 = 125000
+     * Общее изменение доступных кредитов., целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof ContactCreditOperationDto
      */
     creditsAmount: number;
     /**
-     * , ., ; 1 = 10000 ; : 12.5 = 125000
+     * Часть изменения, отнесённая к периодическим кредитам., целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof ContactCreditOperationDto
      */
     periodCreditsAmount: number;
     /**
-     * , ., ; 1 = 10000 ; : 12.5 = 125000
+     * Часть изменения, отнесённая к приобретённым кредитам., целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof ContactCreditOperationDto
      */
     purchasedCreditsAmount: number;
     /**
-     * ., ; 1 = 10000 ; : 12.5 = 125000
+     * Баланс приобретённых кредитов после операции., целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof ContactCreditOperationDto
      */
     purchasedBalanceAfter: number;
     /**
-     * , .
+     * Диалог, в котором возникла операция.
      * @type {string}
      * @memberof ContactCreditOperationDto
      */
     dialogId: string | null;
     /**
-     * .
+     * Текущее название диалога.
      * @type {string}
      * @memberof ContactCreditOperationDto
      */
     dialogName: string | null;
     /**
-     * .
+     * Комментарий к операции.
      * @type {string}
      * @memberof ContactCreditOperationDto
      */
     reason: string | null;
     /**
-     * .
+     * Дата регистрации операции.
      * @type {Date}
      * @memberof ContactCreditOperationDto
      */

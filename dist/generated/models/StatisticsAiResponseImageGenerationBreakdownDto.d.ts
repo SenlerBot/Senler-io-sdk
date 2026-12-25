@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,49 +12,49 @@
 import type { StatisticsNullableMetricDeltaDto } from './StatisticsNullableMetricDeltaDto';
 import type { StatisticsAiResponseCostComponentDto } from './StatisticsAiResponseCostComponentDto';
 /**
- * StatisticsAiResponseImageGenerationBreakdownDto.
+ * Поле StatisticsAiResponseImageGenerationBreakdownDto.
  * @export
  * @interface StatisticsAiResponseImageGenerationBreakdownDto
  */
 export interface StatisticsAiResponseImageGenerationBreakdownDto {
     /**
-     *
+     * Стоимость создания изображений
      * @type {StatisticsAiResponseCostComponentDto}
      * @memberof StatisticsAiResponseImageGenerationBreakdownDto
      */
     cost: StatisticsAiResponseCostComponentDto;
     /**
-     *
+     * Количество операций генерации изображений
      * @type {StatisticsNullableMetricDeltaDto}
      * @memberof StatisticsAiResponseImageGenerationBreakdownDto
      */
     operations: StatisticsNullableMetricDeltaDto;
     /**
-     *
+     * Количество созданных изображений
      * @type {StatisticsNullableMetricDeltaDto}
      * @memberof StatisticsAiResponseImageGenerationBreakdownDto
      */
     images: StatisticsNullableMetricDeltaDto;
     /**
-     *
+     * Текстовые входные токены генератора изображений
      * @type {StatisticsNullableMetricDeltaDto}
      * @memberof StatisticsAiResponseImageGenerationBreakdownDto
      */
     textInputTokens: StatisticsNullableMetricDeltaDto;
     /**
-     *
+     * Входные токены изображений
      * @type {StatisticsNullableMetricDeltaDto}
      * @memberof StatisticsAiResponseImageGenerationBreakdownDto
      */
     imageInputTokens: StatisticsNullableMetricDeltaDto;
     /**
-     *
+     * Выходные токены изображений
      * @type {StatisticsNullableMetricDeltaDto}
      * @memberof StatisticsAiResponseImageGenerationBreakdownDto
      */
     imageOutputTokens: StatisticsNullableMetricDeltaDto;
     /**
-     *
+     * Кэшированные входные токены генератора изображений
      * @type {StatisticsNullableMetricDeltaDto}
      * @memberof StatisticsAiResponseImageGenerationBreakdownDto
      */

@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -226,8 +227,8 @@ export interface UpdateAgentsWizardProgressRequest {
 export class AgentsApi extends runtime.BaseAPI {
 
     /**
-     * . . . MCP ; . prepareSubscription getSubscriptionLinks. .
-     *
+     * Создает отсутствующий черновик лендинга и служебную подписку. Повторный вызов сохраняет существующие блоки и правки. Не публикует страницу и не включает триггеры. Используйте перед редактированием лендинга через MCP или кабинет; затем опубликуйте агента. Для прямой ссылки без лендинга используйте prepareSubscription и getSubscriptionLinks. Простой запрос существующей ссылки не требует этого вызова.
+     * Подготовить черновик лендинга агента
      */
     async agentsAcquisitionRaw(requestParameters: AgentsAcquisitionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentAcquisitionResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -245,24 +246,7 @@ export class AgentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{id}/acquisition`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -274,8 +258,8 @@ export class AgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . . . MCP ; . prepareSubscription getSubscriptionLinks. .
-     *
+     * Создает отсутствующий черновик лендинга и служебную подписку. Повторный вызов сохраняет существующие блоки и правки. Не публикует страницу и не включает триггеры. Используйте перед редактированием лендинга через MCP или кабинет; затем опубликуйте агента. Для прямой ссылки без лендинга используйте prepareSubscription и getSubscriptionLinks. Простой запрос существующей ссылки не требует этого вызова.
+     * Подготовить черновик лендинга агента
      */
     async agentsAcquisition(requestParameters: AgentsAcquisitionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentAcquisitionResponseDto> {
         const response = await this.agentsAcquisitionRaw(requestParameters, initOverrides);
@@ -283,8 +267,8 @@ export class AgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * is_active = true . .
-     *
+     * Устанавливает is_active = true для опубликованной версии агента. Черновики не затрагиваются.
+     * Активировать агента
      */
     async agentsActivateRaw(requestParameters: AgentsActivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentSettingsResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -302,24 +286,7 @@ export class AgentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{id}/activate`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -331,8 +298,8 @@ export class AgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * is_active = true . .
-     *
+     * Устанавливает is_active = true для опубликованной версии агента. Черновики не затрагиваются.
+     * Активировать агента
      */
     async agentsActivate(requestParameters: AgentsActivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentSettingsResponseDto> {
         const response = await this.agentsActivateRaw(requestParameters, initOverrides);
@@ -340,8 +307,8 @@ export class AgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * is_active = false . .
-     *
+     * Устанавливает is_active = false для опубликованной версии агента. Черновики не затрагиваются.
+     * Деактивировать агента
      */
     async agentsDeactivateRaw(requestParameters: AgentsDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentSettingsResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -359,24 +326,7 @@ export class AgentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{id}/deactivate`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -388,8 +338,8 @@ export class AgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * is_active = false . .
-     *
+     * Устанавливает is_active = false для опубликованной версии агента. Черновики не затрагиваются.
+     * Деактивировать агента
      */
     async agentsDeactivate(requestParameters: AgentsDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentSettingsResponseDto> {
         const response = await this.agentsDeactivateRaw(requestParameters, initOverrides);
@@ -397,8 +347,8 @@ export class AgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Перезаписывает черновик данными из опубликованной версии агента.
+     * Откатить черновик к опубликованной версии
      */
     async agentsRevertRaw(requestParameters: AgentsRevertRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentDraftSettingsResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -416,24 +366,7 @@ export class AgentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{id}/revert`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -445,8 +378,8 @@ export class AgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Перезаписывает черновик данными из опубликованной версии агента.
+     * Откатить черновик к опубликованной версии
      */
     async agentsRevert(requestParameters: AgentsRevertRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDraftSettingsResponseDto> {
         const response = await this.agentsRevertRaw(requestParameters, initOverrides);
@@ -454,8 +387,8 @@ export class AgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , . . state next_action; . , getSubscriptionLinks.
-     *
+     * Идемпотентно подготавливает служебный сегмент и настройки подписки. Не создает лендинг, не публикует изменения и не меняет работающие триггеры. Существующая опубликованная подписка сохраняется. Ответ содержит state и next_action; для нового черновика требуется публикация агента. Используйте только при запросе настройки подписки, а для чтения ссылок — getSubscriptionLinks.
+     * Подготовить подписку на агента без лендинга
      */
     async agentsSubscriptionDraftRaw(requestParameters: AgentsSubscriptionDraftRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentSubscriptionLinksResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -473,24 +406,7 @@ export class AgentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{id}/subscription/draft`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -502,8 +418,8 @@ export class AgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , . . state next_action; . , getSubscriptionLinks.
-     *
+     * Идемпотентно подготавливает служебный сегмент и настройки подписки. Не создает лендинг, не публикует изменения и не меняет работающие триггеры. Существующая опубликованная подписка сохраняется. Ответ содержит state и next_action; для нового черновика требуется публикация агента. Используйте только при запросе настройки подписки, а для чтения ссылок — getSubscriptionLinks.
+     * Подготовить подписку на агента без лендинга
      */
     async agentsSubscriptionDraft(requestParameters: AgentsSubscriptionDraftRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentSubscriptionLinksResponseDto> {
         const response = await this.agentsSubscriptionDraftRaw(requestParameters, initOverrides);
@@ -511,8 +427,8 @@ export class AgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . can_manage_agents.
-     *
+     * Удаляет агента. Требуется право can_manage_agents.
+     * Удалить агента
      */
     async deleteAgentsRaw(requestParameters: DeleteAgentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
         if (requestParameters['id'] == null) {
@@ -530,24 +446,7 @@ export class AgentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'DELETE',
@@ -559,16 +458,16 @@ export class AgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . can_manage_agents.
-     *
+     * Удаляет агента. Требуется право can_manage_agents.
+     * Удалить агента
      */
     async deleteAgents(requestParameters: DeleteAgentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.deleteAgentsRaw(requestParameters, initOverrides);
     }
 
     /**
-     * , .
-     *
+     * Отменяет неопубликованные изменения настроек агента, его подписной страницы и настроек сегмента подписчиков.
+     * Удалить черновик агента
      */
     async deleteAgentsDraftRaw(requestParameters: DeleteAgentsDraftRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
         if (requestParameters['id'] == null) {
@@ -586,24 +485,7 @@ export class AgentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{id}/draft`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'DELETE',
@@ -615,16 +497,16 @@ export class AgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Отменяет неопубликованные изменения настроек агента, его подписной страницы и настроек сегмента подписчиков.
+     * Удалить черновик агента
      */
     async deleteAgentsDraft(requestParameters: DeleteAgentsDraftRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.deleteAgentsDraftRaw(requestParameters, initOverrides);
     }
 
     /**
-     * . .
-     *
+     * Возвращает агентов из указанного проекта. Требуется наличие прав доступа.
+     * Получить список агентов
      */
     async getAgentsRaw(requestParameters: GetAgentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentSettingsListResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -666,24 +548,7 @@ export class AgentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents`,
             method: 'GET',
@@ -695,8 +560,8 @@ export class AgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Возвращает агентов из указанного проекта. Требуется наличие прав доступа.
+     * Получить список агентов
      */
     async getAgents(requestParameters: GetAgentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentSettingsListResponseDto> {
         const response = await this.getAgentsRaw(requestParameters, initOverrides);
@@ -704,8 +569,8 @@ export class AgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * ID
+     * Возвращает агента если у вас есть доступ к его проекту.
+     * Получить агента по ID
      */
     async getAgents2Raw(requestParameters: GetAgents2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentSettingsResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -723,24 +588,7 @@ export class AgentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -752,8 +600,8 @@ export class AgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * ID
+     * Возвращает агента если у вас есть доступ к его проекту.
+     * Получить агента по ID
      */
     async getAgents2(requestParameters: GetAgents2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentSettingsResponseDto> {
         const response = await this.getAgents2Raw(requestParameters, initOverrides);
@@ -761,8 +609,8 @@ export class AgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * /, .
-     *
+     * Возвращает опубликованные правила проекта/каналов, которые будут перезаписаны выбранной настройкой автоназначения.
+     * Проверить конфликты автоназначения агента
      */
     async getAgentsAutoAssignmentPreviewRaw(requestParameters: GetAgentsAutoAssignmentPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentAutoAssignmentPreviewResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -803,24 +651,7 @@ export class AgentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{id}/auto-assignment/preview`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -832,8 +663,8 @@ export class AgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * /, .
-     *
+     * Возвращает опубликованные правила проекта/каналов, которые будут перезаписаны выбранной настройкой автоназначения.
+     * Проверить конфликты автоназначения агента
      */
     async getAgentsAutoAssignmentPreview(requestParameters: GetAgentsAutoAssignmentPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentAutoAssignmentPreviewResponseDto> {
         const response = await this.getAgentsAutoAssignmentPreviewRaw(requestParameters, initOverrides);
@@ -841,8 +672,8 @@ export class AgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * ID MCP
+     * Возвращает агентов из указанного списка если у вас есть доступ.
+     * Получить агентов по ID списка MCP серверов
      */
     async getAgentsByListRaw(requestParameters: GetAgentsByListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentsByListResponseDto>> {
         if (requestParameters['listId'] == null) {
@@ -860,24 +691,7 @@ export class AgentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/by-list/{listId}`.replace(`{${"listId"}}`, encodeURIComponent(String(requestParameters['listId']))),
             method: 'GET',
@@ -889,8 +703,8 @@ export class AgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * ID MCP
+     * Возвращает агентов из указанного списка если у вас есть доступ.
+     * Получить агентов по ID списка MCP серверов
      */
     async getAgentsByList(requestParameters: GetAgentsByListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentsByListResponseDto> {
         const response = await this.getAgentsByListRaw(requestParameters, initOverrides);
@@ -898,8 +712,8 @@ export class AgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает черновик агента, если он существует.
+     * Получить черновик агента
      */
     async getAgentsDraftRaw(requestParameters: GetAgentsDraftRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentDraftSettingsStateResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -917,24 +731,7 @@ export class AgentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{id}/draft`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -946,8 +743,8 @@ export class AgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает черновик агента, если он существует.
+     * Получить черновик агента
      */
     async getAgentsDraft(requestParameters: GetAgentsDraftRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentDraftSettingsStateResponseDto> {
         const response = await this.getAgentsDraftRaw(requestParameters, initOverrides);
@@ -955,8 +752,8 @@ export class AgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , null: AgentAuthoring_createDraftSnapshot . .
-     *
+     * Возвращает полный текст инструкции черновика отдельно от остальных настроек. Если черновика нет, возвращает null: создайте его методом AgentAuthoring_createDraftSnapshot и повторите чтение. Для правки черновика отдельно читать опубликованную инструкцию не нужно.
+     * Получить инструкцию черновика агента
      */
     async getAgentsDraftInstructionRaw(requestParameters: GetAgentsDraftInstructionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentInstructionResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -974,24 +771,7 @@ export class AgentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{id}/draft/instruction`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -1003,8 +783,8 @@ export class AgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , null: AgentAuthoring_createDraftSnapshot . .
-     *
+     * Возвращает полный текст инструкции черновика отдельно от остальных настроек. Если черновика нет, возвращает null: создайте его методом AgentAuthoring_createDraftSnapshot и повторите чтение. Для правки черновика отдельно читать опубликованную инструкцию не нужно.
+     * Получить инструкцию черновика агента
      */
     async getAgentsDraftInstruction(requestParameters: GetAgentsDraftInstructionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentInstructionResponseDto> {
         const response = await this.getAgentsDraftInstructionRaw(requestParameters, initOverrides);
@@ -1012,8 +792,8 @@ export class AgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * ,
+     * Возвращает события активных установок приложений и текущий выбор событий для агента.
+     * Получить события приложений, доступные агенту
      */
     async getAgentsInstalledAppEventsRaw(requestParameters: GetAgentsInstalledAppEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AgentInstalledAppEventsGroupDto>>> {
         if (requestParameters['id'] == null) {
@@ -1031,24 +811,7 @@ export class AgentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{id}/installed-app-events`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -1060,8 +823,8 @@ export class AgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * ,
+     * Возвращает события активных установок приложений и текущий выбор событий для агента.
+     * Получить события приложений, доступные агенту
      */
     async getAgentsInstalledAppEvents(requestParameters: GetAgentsInstalledAppEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AgentInstalledAppEventsGroupDto>> {
         const response = await this.getAgentsInstalledAppEventsRaw(requestParameters, initOverrides);
@@ -1069,8 +832,8 @@ export class AgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает инструменты приложений проекта и признак доступности каждого инструмента выбранному агенту.
+     * Получить инструменты установленных приложений
      */
     async getAgentsInstalledAppToolsRaw(requestParameters: GetAgentsInstalledAppToolsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AgentInstalledAppToolsGroupDto>>> {
         if (requestParameters['id'] == null) {
@@ -1088,24 +851,7 @@ export class AgentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{id}/installed-app-tools`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -1117,8 +863,8 @@ export class AgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает инструменты приложений проекта и признак доступности каждого инструмента выбранному агенту.
+     * Получить инструменты установленных приложений
      */
     async getAgentsInstalledAppTools(requestParameters: GetAgentsInstalledAppToolsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AgentInstalledAppToolsGroupDto>> {
         const response = await this.getAgentsInstalledAppToolsRaw(requestParameters, initOverrides);
@@ -1126,8 +872,8 @@ export class AgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает полный текст опубликованной инструкции отдельно от остальных настроек агента.
+     * Получить опубликованную инструкцию агента
      */
     async getAgentsInstructionRaw(requestParameters: GetAgentsInstructionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentInstructionResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -1145,24 +891,7 @@ export class AgentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{id}/instruction`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -1174,8 +903,8 @@ export class AgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает полный текст опубликованной инструкции отдельно от остальных настроек агента.
+     * Получить опубликованную инструкцию агента
      */
     async getAgentsInstruction(requestParameters: GetAgentsInstructionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentInstructionResponseDto> {
         const response = await this.getAgentsInstructionRaw(requestParameters, initOverrides);
@@ -1183,8 +912,8 @@ export class AgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * ID, . .
-     *
+     * Возвращает ID, названия и доступность групп указанного проекта без состава групп и данных сотрудников. Для выбора при передаче доступны только активные группы.
+     * Получить группы операторов для настройки агента
      */
     async getAgentsOperatorHandoffGroupsRaw(requestParameters: GetAgentsOperatorHandoffGroupsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<OperatorHandoffGroupDto>>> {
         if (requestParameters['projectId'] == null) {
@@ -1206,24 +935,7 @@ export class AgentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/operator-handoff-groups`,
             method: 'GET',
@@ -1235,8 +947,8 @@ export class AgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * ID, . .
-     *
+     * Возвращает ID, названия и доступность групп указанного проекта без состава групп и данных сотрудников. Для выбора при передаче доступны только активные группы.
+     * Получить группы операторов для настройки агента
      */
     async getAgentsOperatorHandoffGroups(requestParameters: GetAgentsOperatorHandoffGroupsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<OperatorHandoffGroupDto>> {
         const response = await this.getAgentsOperatorHandoffGroupsRaw(requestParameters, initOverrides);
@@ -1244,8 +956,8 @@ export class AgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . ID . .
-     *
+     * Активные участники проекта с ролью оператора. Возвращает только ID пользователя и имя. Доступ к конкретному диалогу дополнительно проверяется при передаче.
+     * Получить операторов для настройки агента
      */
     async getAgentsOperatorHandoffOperatorsRaw(requestParameters: GetAgentsOperatorHandoffOperatorsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<OperatorHandoffOperatorDto>>> {
         if (requestParameters['projectId'] == null) {
@@ -1267,24 +979,7 @@ export class AgentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/operator-handoff-operators`,
             method: 'GET',
@@ -1296,8 +991,8 @@ export class AgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . ID . .
-     *
+     * Активные участники проекта с ролью оператора. Возвращает только ID пользователя и имя. Доступ к конкретному диалогу дополнительно проверяется при передаче.
+     * Получить операторов для настройки агента
      */
     async getAgentsOperatorHandoffOperators(requestParameters: GetAgentsOperatorHandoffOperatorsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<OperatorHandoffOperatorDto>> {
         const response = await this.getAgentsOperatorHandoffOperatorsRaw(requestParameters, initOverrides);
@@ -1305,8 +1000,8 @@ export class AgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * : . , . state=not_prepared prepareSubscription; state=draft . . ; .
-     *
+     * Только чтение: ничего не создает и не публикует. Возвращает ссылки для опубликованной подписки, даже если лендинга нет. state=not_prepared требует prepareSubscription; state=draft требует публикации агента. У каждого канала указана доступность ссылки и причина ограничения. Эта ссылка подписывает на конкретного агента; она отличается от обычного адреса бота и от ссылки на лендинг.
+     * Получить прямые ссылки подписки на агента без лендинга
      */
     async getAgentsSubscriptionLinksRaw(requestParameters: GetAgentsSubscriptionLinksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentSubscriptionLinksResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -1324,24 +1019,7 @@ export class AgentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{id}/subscription/links`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -1353,8 +1031,8 @@ export class AgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * : . , . state=not_prepared prepareSubscription; state=draft . . ; .
-     *
+     * Только чтение: ничего не создает и не публикует. Возвращает ссылки для опубликованной подписки, даже если лендинга нет. state=not_prepared требует prepareSubscription; state=draft требует публикации агента. У каждого канала указана доступность ссылки и причина ограничения. Эта ссылка подписывает на конкретного агента; она отличается от обычного адреса бота и от ссылки на лендинг.
+     * Получить прямые ссылки подписки на агента без лендинга
      */
     async getAgentsSubscriptionLinks(requestParameters: GetAgentsSubscriptionLinksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentSubscriptionLinksResponseDto> {
         const response = await this.getAgentsSubscriptionLinksRaw(requestParameters, initOverrides);
@@ -1362,8 +1040,8 @@ export class AgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , .
-     *
+     * Учитывает черновик настроек агента, лендинга, соглашений сегмента и незавершённую пакетную операцию.
+     * Получить состояние неопубликованных изменений агента
      */
     async getAgentsUnpublishedStateRaw(requestParameters: GetAgentsUnpublishedStateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentUnpublishedStateResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -1381,24 +1059,7 @@ export class AgentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{id}/unpublished-state`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -1410,8 +1071,8 @@ export class AgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , .
-     *
+     * Учитывает черновик настроек агента, лендинга, соглашений сегмента и незавершённую пакетную операцию.
+     * Получить состояние неопубликованных изменений агента
      */
     async getAgentsUnpublishedState(requestParameters: GetAgentsUnpublishedStateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentUnpublishedStateResponseDto> {
         const response = await this.getAgentsUnpublishedStateRaw(requestParameters, initOverrides);
@@ -1419,8 +1080,8 @@ export class AgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     * MCP-
+     * Читает каталог активного сервера этого проекта. Не вызывает инструменты и не использует авторизацию контакта.
+     * Получить инструменты MCP-сервера для инструкции агента
      */
     async getProjectsInstructionMcpToolsRaw(requestParameters: GetProjectsInstructionMcpToolsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<InstructionMcpToolDto>>> {
         if (requestParameters['projectId'] == null) {
@@ -1445,24 +1106,7 @@ export class AgentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/projects/{projectId}/instruction-mcp-tools/{serverId}`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))).replace(`{${"serverId"}}`, encodeURIComponent(String(requestParameters['serverId']))),
             method: 'GET',
@@ -1474,8 +1118,8 @@ export class AgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     * MCP-
+     * Читает каталог активного сервера этого проекта. Не вызывает инструменты и не использует авторизацию контакта.
+     * Получить инструменты MCP-сервера для инструкции агента
      */
     async getProjectsInstructionMcpTools(requestParameters: GetProjectsInstructionMcpToolsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<InstructionMcpToolDto>> {
         const response = await this.getProjectsInstructionMcpToolsRaw(requestParameters, initOverrides);
@@ -1483,8 +1127,8 @@ export class AgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * ; . AgentsUser_getDraftInstruction; , . . expected_updated_at : ; , updated_at , 409 . append_if_missing replace_exact; replace_all . : , , markdown AgentInstructionReferences_resolve . ID {{contact_data.id}}, ID {{contact_data.channel_id}}, ID {{contact_data.external_user_id}}. replace_exact; . append_if_missing . replace_all . , ; . . , . : , . . ; .
-     * : ,
+     * Изменяет только существующий черновик; для применения нужна публикация. Для чтения текста используйте AgentsUser_getDraftInstruction; этот метод описывает порядок действий, если черновика ещё нет. Переданные источники базы данных сохраняются с инструкцией в одной транзакции. expected_updated_at необязателен: без него операция применяется к текущей инструкции черновика; если он передан, это должен быть updated_at именно черновика, иначе возвращается 409 без записи. Для точечных правок используйте append_if_missing или replace_exact; replace_all заменяет текущий текст целиком. Полный цикл для ссылок: создайте ресурс, подключите его к черновику с нужными правами, получите готовый markdown методом AgentInstructionReferences_resolve и вставьте его без изменений. Для подстановки ID контакта в проекте используйте {{contact_data.id}}, ID текущего канала — {{contact_data.channel_id}}, ID пользователя на платформе — {{contact_data.external_user_id}}. Для изменения существующего правила используйте актуальную инструкцию из контекста или прочитайте её и замените соответствующий фрагмент через replace_exact; не дописывайте противоположное правило рядом со старым. append_if_missing добавляет действительно новое правило и проверяет только буквальное совпадение. replace_all используйте для намеренной полной переработки или явного выбора текста при конфликте. Если фрагмент не найден или неоднозначен, перечитайте текст и уточните фрагмент; не обходите ошибку полной заменой. Передавайте только нужные источники и права. После завершения всех согласованных правок один раз перечитайте итоговую инструкцию, проверьте отсутствие заменённых старых правил и нужные связи. Сохранение текста само по себе не доказывает работоспособность: перед таким выводом проверьте инструменты, права и режим выполнения. Уже согласованная точная правка не требует повторного подтверждения. Рабочая версия и черновик выбираются по запросу пользователя; сохранение черновика не является публикацией.
+     * Изменить текст инструкции черновика: добавить, заменить или удалить правило
      */
     async updateAgentsDraftInstructionRaw(requestParameters: UpdateAgentsDraftInstructionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PatchAgentInstructionResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -1511,24 +1155,7 @@ export class AgentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{id}/draft/instruction`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -1541,8 +1168,8 @@ export class AgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * ; . AgentsUser_getDraftInstruction; , . . expected_updated_at : ; , updated_at , 409 . append_if_missing replace_exact; replace_all . : , , markdown AgentInstructionReferences_resolve . ID {{contact_data.id}}, ID {{contact_data.channel_id}}, ID {{contact_data.external_user_id}}. replace_exact; . append_if_missing . replace_all . , ; . . , . : , . . ; .
-     * : ,
+     * Изменяет только существующий черновик; для применения нужна публикация. Для чтения текста используйте AgentsUser_getDraftInstruction; этот метод описывает порядок действий, если черновика ещё нет. Переданные источники базы данных сохраняются с инструкцией в одной транзакции. expected_updated_at необязателен: без него операция применяется к текущей инструкции черновика; если он передан, это должен быть updated_at именно черновика, иначе возвращается 409 без записи. Для точечных правок используйте append_if_missing или replace_exact; replace_all заменяет текущий текст целиком. Полный цикл для ссылок: создайте ресурс, подключите его к черновику с нужными правами, получите готовый markdown методом AgentInstructionReferences_resolve и вставьте его без изменений. Для подстановки ID контакта в проекте используйте {{contact_data.id}}, ID текущего канала — {{contact_data.channel_id}}, ID пользователя на платформе — {{contact_data.external_user_id}}. Для изменения существующего правила используйте актуальную инструкцию из контекста или прочитайте её и замените соответствующий фрагмент через replace_exact; не дописывайте противоположное правило рядом со старым. append_if_missing добавляет действительно новое правило и проверяет только буквальное совпадение. replace_all используйте для намеренной полной переработки или явного выбора текста при конфликте. Если фрагмент не найден или неоднозначен, перечитайте текст и уточните фрагмент; не обходите ошибку полной заменой. Передавайте только нужные источники и права. После завершения всех согласованных правок один раз перечитайте итоговую инструкцию, проверьте отсутствие заменённых старых правил и нужные связи. Сохранение текста само по себе не доказывает работоспособность: перед таким выводом проверьте инструменты, права и режим выполнения. Уже согласованная точная правка не требует повторного подтверждения. Рабочая версия и черновик выбираются по запросу пользователя; сохранение черновика не является публикацией.
+     * Изменить текст инструкции черновика: добавить, заменить или удалить правило
      */
     async updateAgentsDraftInstruction(requestParameters: UpdateAgentsDraftInstructionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PatchAgentInstructionResponseDto> {
         const response = await this.updateAgentsDraftInstructionRaw(requestParameters, initOverrides);
@@ -1550,8 +1177,8 @@ export class AgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     * ,
+     * Полностью заменяет набор событий установленных приложений, которые могут запускать агента.
+     * Выбрать события приложений, на которые реагирует агент
      */
     async updateAgentsInstalledAppEventsRaw(requestParameters: UpdateAgentsInstalledAppEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AgentInstalledAppEventsGroupDto>>> {
         if (requestParameters['id'] == null) {
@@ -1578,24 +1205,7 @@ export class AgentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{id}/installed-app-events`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PUT',
@@ -1608,8 +1218,8 @@ export class AgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     * ,
+     * Полностью заменяет набор событий установленных приложений, которые могут запускать агента.
+     * Выбрать события приложений, на которые реагирует агент
      */
     async updateAgentsInstalledAppEvents(requestParameters: UpdateAgentsInstalledAppEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AgentInstalledAppEventsGroupDto>> {
         const response = await this.updateAgentsInstalledAppEventsRaw(requestParameters, initOverrides);
@@ -1617,8 +1227,8 @@ export class AgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . can_manage_agents.
-     *
+     * Восстанавливает ранее удалённого агента. Требуется право can_manage_agents.
+     * Восстановить удалённого агента
      */
     async updateAgentsRestoreRaw(requestParameters: UpdateAgentsRestoreRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentSettingsResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -1636,24 +1246,7 @@ export class AgentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{id}/restore`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -1665,8 +1258,8 @@ export class AgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . can_manage_agents.
-     *
+     * Восстанавливает ранее удалённого агента. Требуется право can_manage_agents.
+     * Восстановить удалённого агента
      */
     async updateAgentsRestore(requestParameters: UpdateAgentsRestoreRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentSettingsResponseDto> {
         const response = await this.updateAgentsRestoreRaw(requestParameters, initOverrides);
@@ -1674,8 +1267,8 @@ export class AgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Сохраняет текущий шаг и данные мастера создания агента.
+     * Сохранить прогресс мастера создания агента
      */
     async updateAgentsWizardProgressRaw(requestParameters: UpdateAgentsWizardProgressRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SuccessResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -1702,24 +1295,7 @@ export class AgentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{id}/wizard-progress`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -1732,8 +1308,8 @@ export class AgentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Сохраняет текущий шаг и данные мастера создания агента.
+     * Сохранить прогресс мастера создания агента
      */
     async updateAgentsWizardProgress(requestParameters: UpdateAgentsWizardProgressRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuccessResponseDto> {
         const response = await this.updateAgentsWizardProgressRaw(requestParameters, initOverrides);

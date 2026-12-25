@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,19 +11,19 @@
  */
 import type { ContactBirthdayDateDto } from './ContactBirthdayDateDto';
 /**
- * UpdateContactBirthdayDto.
+ * Поле UpdateContactBirthdayDto.
  * @export
  * @interface UpdateContactBirthdayDto
  */
 export interface UpdateContactBirthdayDto {
     /**
-     * .
+     * Ручной режим защищает указанную дату и намеренно пустое значение от обновлений из канала.
      * @type {string}
      * @memberof UpdateContactBirthdayDto
      */
     mode: UpdateContactBirthdayDtoModeEnum;
     /**
-     * . null . .
+     * Обязательно в ручном режиме. Значение null очищает дату рождения. В режиме канала не передавайте.
      * @type {ContactBirthdayDateDto}
      * @memberof UpdateContactBirthdayDto
      */

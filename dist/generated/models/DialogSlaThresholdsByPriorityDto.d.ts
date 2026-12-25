@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,37 +11,37 @@
  */
 import type { DialogSlaPriorityThresholdDto } from './DialogSlaPriorityThresholdDto';
 /**
- * DialogSlaThresholdsByPriorityDto.
+ * Поле DialogSlaThresholdsByPriorityDto.
  * @export
  * @interface DialogSlaThresholdsByPriorityDto
  */
 export interface DialogSlaThresholdsByPriorityDto {
     /**
-     * SLA
+     * Порог SLA для диалогов без приоритета
      * @type {DialogSlaPriorityThresholdDto}
      * @memberof DialogSlaThresholdsByPriorityDto
      */
     noPriority?: DialogSlaPriorityThresholdDto;
     /**
-     * SLA
+     * Порог SLA для низкого приоритета
      * @type {DialogSlaPriorityThresholdDto}
      * @memberof DialogSlaThresholdsByPriorityDto
      */
     low?: DialogSlaPriorityThresholdDto;
     /**
-     * SLA
+     * Порог SLA для среднего приоритета
      * @type {DialogSlaPriorityThresholdDto}
      * @memberof DialogSlaThresholdsByPriorityDto
      */
     medium?: DialogSlaPriorityThresholdDto;
     /**
-     * SLA
+     * Порог SLA для высокого приоритета
      * @type {DialogSlaPriorityThresholdDto}
      * @memberof DialogSlaThresholdsByPriorityDto
      */
     high?: DialogSlaPriorityThresholdDto;
     /**
-     * SLA
+     * Порог SLA для срочного приоритета
      * @type {DialogSlaPriorityThresholdDto}
      * @memberof DialogSlaThresholdsByPriorityDto
      */

@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -833,8 +834,8 @@ export interface VerifySubscriptionRequest {
 export class ContactsApi extends runtime.BaseAPI {
 
     /**
-     * (TXT/CSV). .
-     *
+     * Создать фоновую задачу для экспорта контактов в файл (TXT/CSV). Процесс выполняется асинхронно.
+     * Экспортировать контактов
      */
     async _exportRaw(requestParameters: ExportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>> {
         if (requestParameters['createExportProcessDto'] == null) {
@@ -854,24 +855,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/export`,
             method: 'POST',
@@ -884,8 +868,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * (TXT/CSV). .
-     *
+     * Создать фоновую задачу для экспорта контактов в файл (TXT/CSV). Процесс выполняется асинхронно.
+     * Экспортировать контактов
      */
     async _export(requestParameters: ExportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto> {
         const response = await this._exportRaw(requestParameters, initOverrides);
@@ -893,8 +877,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , . . , apply_segment_actions=false. channelId. , request_id action_result.
-     *
+     * Участие общее для всех каналов контакта. Можно добавить контакт без выбора канала, если есть право управления контактами хотя бы в одном действующем канале. По умолчанию вступление может запустить автоматизацию. Чтобы изменить только участие без запуска автоматизаций, передайте apply_segment_actions=false. Для назначения агента или ответа на подписку используйте метод с channelId. Возвращает карточку контакта, а при переданном request_id также action_result.
+     * Добавить контакта в сегмент
      */
     async actionsAddToSegmentRaw(requestParameters: ActionsAddToSegmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AddContactToSegmentResultDto>> {
         if (requestParameters['contactId'] == null) {
@@ -921,24 +905,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/{contact_id}/actions/add-to-segment`.replace(`{${"contact_id"}}`, encodeURIComponent(String(requestParameters['contactId']))),
             method: 'POST',
@@ -951,8 +918,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , . . , apply_segment_actions=false. channelId. , request_id action_result.
-     *
+     * Участие общее для всех каналов контакта. Можно добавить контакт без выбора канала, если есть право управления контактами хотя бы в одном действующем канале. По умолчанию вступление может запустить автоматизацию. Чтобы изменить только участие без запуска автоматизаций, передайте apply_segment_actions=false. Для назначения агента или ответа на подписку используйте метод с channelId. Возвращает карточку контакта, а при переданном request_id также action_result.
+     * Добавить контакта в сегмент
      */
     async actionsAddToSegment(requestParameters: ActionsAddToSegmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AddContactToSegmentResultDto> {
         const response = await this.actionsAddToSegmentRaw(requestParameters, initOverrides);
@@ -960,8 +927,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , .
-     *
+     * Назначает активного агента в его свободную роль. Возвращает конфликт, если назначение невозможно.
+     * Назначить агента в личный диалог контакта
      */
     async actionsAssignDialogAgentRaw(requestParameters: ActionsAssignDialogAgentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactAgentReceiptDto>> {
         if (requestParameters['contactId'] == null) {
@@ -988,24 +955,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/{contact_id}/actions/assign-dialog-agent`.replace(`{${"contact_id"}}`, encodeURIComponent(String(requestParameters['contactId']))),
             method: 'POST',
@@ -1018,8 +968,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , .
-     *
+     * Назначает активного агента в его свободную роль. Возвращает конфликт, если назначение невозможно.
+     * Назначить агента в личный диалог контакта
      */
     async actionsAssignDialogAgent(requestParameters: ActionsAssignDialogAgentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactAgentReceiptDto> {
         const response = await this.actionsAssignDialogAgentRaw(requestParameters, initOverrides);
@@ -1027,8 +977,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , contact_id segment_id . . . .
-     *
+     * Чтобы удалить контакт из состава сегмента, передайте contact_id в пути и segment_id в теле запроса. Контакт остаётся в проекте. Достаточно права управления контактами в одном действующем канале контакта. Сегмент должен разрешать ручное изменение состава.
+     * Убрать контакта из сегмента
      */
     async actionsRemoveFromSegmentRaw(requestParameters: ActionsRemoveFromSegmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactResponseDto>> {
         if (requestParameters['contactId'] == null) {
@@ -1055,24 +1005,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/{contact_id}/actions/remove-from-segment`.replace(`{${"contact_id"}}`, encodeURIComponent(String(requestParameters['contactId']))),
             method: 'POST',
@@ -1085,8 +1018,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , contact_id segment_id . . . .
-     *
+     * Чтобы удалить контакт из состава сегмента, передайте contact_id в пути и segment_id в теле запроса. Контакт остаётся в проекте. Достаточно права управления контактами в одном действующем канале контакта. Сегмент должен разрешать ручное изменение состава.
+     * Убрать контакта из сегмента
      */
     async actionsRemoveFromSegment(requestParameters: ActionsRemoveFromSegmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactResponseDto> {
         const response = await this.actionsRemoveFromSegmentRaw(requestParameters, initOverrides);
@@ -1094,8 +1027,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * request_id .
-     *
+     * Повтор с тем же request_id для этого контакта и автоматизации возвращает состояние исходного запуска.
+     * Запустить автоматизацию для контакта
      */
     async actionsStartAutomationRaw(requestParameters: ActionsStartAutomationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactAutomationReceiptDto>> {
         if (requestParameters['contactId'] == null) {
@@ -1122,24 +1055,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/{contact_id}/actions/start-automation`.replace(`{${"contact_id"}}`, encodeURIComponent(String(requestParameters['contactId']))),
             method: 'POST',
@@ -1152,8 +1068,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * request_id .
-     *
+     * Повтор с тем же request_id для этого контакта и автоматизации возвращает состояние исходного запуска.
+     * Запустить автоматизацию для контакта
      */
     async actionsStartAutomation(requestParameters: ActionsStartAutomationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactAutomationReceiptDto> {
         const response = await this.actionsStartAutomationRaw(requestParameters, initOverrides);
@@ -1161,8 +1077,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * UUID channel_id. , ID . (updated_fields). .
-     *
+     * Для выбора источника передайте UUID канала в channel_id. Если связь одна, достаточно ID контакта. Возвращает профиль контакта и список изменённых полей (updated_fields). По умолчанию доступно раз в час.
+     * Обновить профиль и аватар контакта из канала
      */
     async actionsSyncProfileRaw(requestParameters: ActionsSyncProfileRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SyncContactProfileResponseDto>> {
         if (requestParameters['contactId'] == null) {
@@ -1189,24 +1105,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/{contact_id}/actions/sync-profile`.replace(`{${"contact_id"}}`, encodeURIComponent(String(requestParameters['contactId']))),
             method: 'POST',
@@ -1219,8 +1118,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * UUID channel_id. , ID . (updated_fields). .
-     *
+     * Для выбора источника передайте UUID канала в channel_id. Если связь одна, достаточно ID контакта. Возвращает профиль контакта и список изменённых полей (updated_fields). По умолчанию доступно раз в час.
+     * Обновить профиль и аватар контакта из канала
      */
     async actionsSyncProfile(requestParameters: ActionsSyncProfileRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SyncContactProfileResponseDto> {
         const response = await this.actionsSyncProfileRaw(requestParameters, initOverrides);
@@ -1228,8 +1127,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * prepare_id. .
-     *
+     * Требуется личное подтверждение и prepare_id. Повтор возвращает исходный процесс.
+     * Подтвердить подготовленное действие в кабинете
      */
     async agentOperationRaw(requestParameters: AgentOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>> {
         if (requestParameters['confirmBulkOperationDto'] == null) {
@@ -1249,24 +1148,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/agent-operation`,
             method: 'POST',
@@ -1279,8 +1161,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * prepare_id. .
-     *
+     * Требуется личное подтверждение и prepare_id. Повтор возвращает исходный процесс.
+     * Подтвердить подготовленное действие в кабинете
      */
     async agentOperation(requestParameters: AgentOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto> {
         const response = await this.agentOperationRaw(requestParameters, initOverrides);
@@ -1288,8 +1170,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * prepare_id. .
-     *
+     * Требуется личное подтверждение и prepare_id. Повтор возвращает исходный процесс.
+     * Подтвердить подготовленное действие в кабинете
      */
     async automationOperationRaw(requestParameters: AutomationOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>> {
         if (requestParameters['confirmBulkOperationDto'] == null) {
@@ -1309,24 +1191,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/automation-operation`,
             method: 'POST',
@@ -1339,8 +1204,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * prepare_id. .
-     *
+     * Требуется личное подтверждение и prepare_id. Повтор возвращает исходный процесс.
+     * Подтвердить подготовленное действие в кабинете
      */
     async automationOperation(requestParameters: AutomationOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto> {
         const response = await this.automationOperationRaw(requestParameters, initOverrides);
@@ -1348,8 +1213,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * prepare_id. .
-     *
+     * Требуется личное подтверждение и prepare_id. Повтор возвращает исходный процесс.
+     * Подтвердить подготовленное действие в кабинете
      */
     async bulkConfirmRaw(requestParameters: BulkConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>> {
         if (requestParameters['confirmBulkOperationDto'] == null) {
@@ -1369,24 +1234,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/bulk/confirm`,
             method: 'POST',
@@ -1399,8 +1247,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * prepare_id. .
-     *
+     * Требуется личное подтверждение и prepare_id. Повтор возвращает исходный процесс.
+     * Подтвердить подготовленное действие в кабинете
      */
     async bulkConfirm(requestParameters: BulkConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto> {
         const response = await this.bulkConfirmRaw(requestParameters, initOverrides);
@@ -1408,8 +1256,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Повторяет обработку адресатов, для которых предыдущая операция не завершилась.
+     * Повторить только незавершённых адресатов прежнего процесса
      */
     async bulkRetryRaw(requestParameters: BulkRetryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>> {
         if (requestParameters['retryContactOperationDto'] == null) {
@@ -1429,24 +1277,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/bulk/retry`,
             method: 'POST',
@@ -1459,8 +1290,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Повторяет обработку адресатов, для которых предыдущая операция не завершилась.
+     * Повторить только незавершённых адресатов прежнего процесса
      */
     async bulkRetry(requestParameters: BulkRetryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto> {
         const response = await this.bulkRetryRaw(requestParameters, initOverrides);
@@ -1468,8 +1299,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * JSON- .
-     * ,
+     * Сравнивает один JSON-элемент с учётом типа и возвращает только количество контактов.
+     * Посчитать контактов, чей массив содержит элемент
      */
     async byVariableCountArrayContainsRaw(requestParameters: ByVariableCountArrayContainsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CountContactsByVariableResponseDto>> {
         if (requestParameters['countVariableContactsByArrayItemDto'] == null) {
@@ -1489,24 +1320,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/by-variable/count/array/contains`,
             method: 'POST',
@@ -1519,8 +1333,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * JSON- .
-     * ,
+     * Сравнивает один JSON-элемент с учётом типа и возвращает только количество контактов.
+     * Посчитать контактов, чей массив содержит элемент
      */
     async byVariableCountArrayContains(requestParameters: ByVariableCountArrayContainsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CountContactsByVariableResponseDto> {
         const response = await this.byVariableCountArrayContainsRaw(requestParameters, initOverrides);
@@ -1528,8 +1342,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , JSON-.
-     * ,
+     * Возвращает количество контактов, массив которых содержит каждый переданный JSON-элемент.
+     * Посчитать контактов, чей массив содержит все переданные элементы
      */
     async byVariableCountArrayContainsAllRaw(requestParameters: ByVariableCountArrayContainsAllRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CountContactsByVariableResponseDto>> {
         if (requestParameters['countVariableContactsByArrayItemsDto'] == null) {
@@ -1549,24 +1363,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/by-variable/count/array/contains-all`,
             method: 'POST',
@@ -1579,8 +1376,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , JSON-.
-     * ,
+     * Возвращает количество контактов, массив которых содержит каждый переданный JSON-элемент.
+     * Посчитать контактов, чей массив содержит все переданные элементы
      */
     async byVariableCountArrayContainsAll(requestParameters: ByVariableCountArrayContainsAllRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CountContactsByVariableResponseDto> {
         const response = await this.byVariableCountArrayContainsAllRaw(requestParameters, initOverrides);
@@ -1588,8 +1385,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , JSON-.
-     * ,
+     * Возвращает количество контактов, у которых найдено хотя бы одно JSON-совпадение.
+     * Посчитать контактов, чей массив содержит любой переданный элемент
      */
     async byVariableCountArrayContainsAnyRaw(requestParameters: ByVariableCountArrayContainsAnyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CountContactsByVariableResponseDto>> {
         if (requestParameters['countVariableContactsByArrayItemsDto'] == null) {
@@ -1609,24 +1406,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/by-variable/count/array/contains-any`,
             method: 'POST',
@@ -1639,8 +1419,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , JSON-.
-     * ,
+     * Возвращает количество контактов, у которых найдено хотя бы одно JSON-совпадение.
+     * Посчитать контактов, чей массив содержит любой переданный элемент
      */
     async byVariableCountArrayContainsAny(requestParameters: ByVariableCountArrayContainsAnyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CountContactsByVariableResponseDto> {
         const response = await this.byVariableCountArrayContainsAnyRaw(requestParameters, initOverrides);
@@ -1648,8 +1428,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * JSON-. .
-     * ,
+     * Проверяет элемент с учётом его JSON-типа. Для объектов используется полное глубокое совпадение.
+     * Экспортировать контактов, чей массив содержит элемент
      */
     async byVariableExportArrayContainsRaw(requestParameters: ByVariableExportArrayContainsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>> {
         if (requestParameters['exportVariableContactsByArrayItemDto'] == null) {
@@ -1669,24 +1449,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/by-variable/export/array/contains`,
             method: 'POST',
@@ -1699,8 +1462,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * JSON-. .
-     * ,
+     * Проверяет элемент с учётом его JSON-типа. Для объектов используется полное глубокое совпадение.
+     * Экспортировать контактов, чей массив содержит элемент
      */
     async byVariableExportArrayContains(requestParameters: ByVariableExportArrayContainsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto> {
         const response = await this.byVariableExportArrayContainsRaw(requestParameters, initOverrides);
@@ -1708,8 +1471,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     * ,
+     * Создаёт фоновый экспорт контактов, массив которых содержит все переданные элементы.
+     * Экспортировать контактов, чей массив содержит все переданные элементы
      */
     async byVariableExportArrayContainsAllRaw(requestParameters: ByVariableExportArrayContainsAllRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>> {
         if (requestParameters['exportVariableContactsByArrayItemsDto'] == null) {
@@ -1729,24 +1492,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/by-variable/export/array/contains-all`,
             method: 'POST',
@@ -1759,8 +1505,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     * ,
+     * Создаёт фоновый экспорт контактов, массив которых содержит все переданные элементы.
+     * Экспортировать контактов, чей массив содержит все переданные элементы
      */
     async byVariableExportArrayContainsAll(requestParameters: ByVariableExportArrayContainsAllRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto> {
         const response = await this.byVariableExportArrayContainsAllRaw(requestParameters, initOverrides);
@@ -1768,8 +1514,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * JSON-.
-     * ,
+     * Создаёт фоновый экспорт контактов с хотя бы одним совпавшим JSON-элементом.
+     * Экспортировать контактов, чей массив содержит любой переданный элемент
      */
     async byVariableExportArrayContainsAnyRaw(requestParameters: ByVariableExportArrayContainsAnyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>> {
         if (requestParameters['exportVariableContactsByArrayItemsDto'] == null) {
@@ -1789,24 +1535,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/by-variable/export/array/contains-any`,
             method: 'POST',
@@ -1819,8 +1548,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * JSON-.
-     * ,
+     * Создаёт фоновый экспорт контактов с хотя бы одним совпавшим JSON-элементом.
+     * Экспортировать контактов, чей массив содержит любой переданный элемент
      */
     async byVariableExportArrayContainsAny(requestParameters: ByVariableExportArrayContainsAnyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto> {
         const response = await this.byVariableExportArrayContainsAnyRaw(requestParameters, initOverrides);
@@ -1828,8 +1557,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Создаёт фоновый экспорт контактов с существующим пустым массивом.
+     * Экспортировать контактов с пустым массивом
      */
     async byVariableExportArrayEmptyRaw(requestParameters: ByVariableExportArrayEmptyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>> {
         if (requestParameters['exportVariableContactsDto'] == null) {
@@ -1849,24 +1578,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/by-variable/export/array/empty`,
             method: 'POST',
@@ -1879,8 +1591,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Создаёт фоновый экспорт контактов с существующим пустым массивом.
+     * Экспортировать контактов с пустым массивом
      */
     async byVariableExportArrayEmpty(requestParameters: ByVariableExportArrayEmptyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto> {
         const response = await this.byVariableExportArrayEmptyRaw(requestParameters, initOverrides);
@@ -1888,8 +1600,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * ,
+     * Создаёт фоновый экспорт контактов с длиной массива не меньше заданной.
+     * Экспортировать контактов, чьи массивы не короче заданной длины
      */
     async byVariableExportArrayLengthAtLeastRaw(requestParameters: ByVariableExportArrayLengthAtLeastRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>> {
         if (requestParameters['exportVariableContactsByArrayLengthDto'] == null) {
@@ -1909,24 +1621,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/by-variable/export/array/length-at-least`,
             method: 'POST',
@@ -1939,8 +1634,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * ,
+     * Создаёт фоновый экспорт контактов с длиной массива не меньше заданной.
+     * Экспортировать контактов, чьи массивы не короче заданной длины
      */
     async byVariableExportArrayLengthAtLeast(requestParameters: ByVariableExportArrayLengthAtLeastRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto> {
         const response = await this.byVariableExportArrayLengthAtLeastRaw(requestParameters, initOverrides);
@@ -1948,8 +1643,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * ,
+     * Создаёт фоновый экспорт контактов с длиной массива не больше заданной.
+     * Экспортировать контактов, чьи массивы не длиннее заданного значения
      */
     async byVariableExportArrayLengthAtMostRaw(requestParameters: ByVariableExportArrayLengthAtMostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>> {
         if (requestParameters['exportVariableContactsByArrayLengthDto'] == null) {
@@ -1969,24 +1664,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/by-variable/export/array/length-at-most`,
             method: 'POST',
@@ -1999,8 +1677,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * ,
+     * Создаёт фоновый экспорт контактов с длиной массива не больше заданной.
+     * Экспортировать контактов, чьи массивы не длиннее заданного значения
      */
     async byVariableExportArrayLengthAtMost(requestParameters: ByVariableExportArrayLengthAtMostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto> {
         const response = await this.byVariableExportArrayLengthAtMostRaw(requestParameters, initOverrides);
@@ -2008,8 +1686,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Создаёт фоновый экспорт контактов с точным количеством элементов массива.
+     * Экспортировать контактов с массивом заданной длины
      */
     async byVariableExportArrayLengthEqualsRaw(requestParameters: ByVariableExportArrayLengthEqualsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>> {
         if (requestParameters['exportVariableContactsByArrayLengthDto'] == null) {
@@ -2029,24 +1707,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/by-variable/export/array/length-equals`,
             method: 'POST',
@@ -2059,8 +1720,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Создаёт фоновый экспорт контактов с точным количеством элементов массива.
+     * Экспортировать контактов с массивом заданной длины
      */
     async byVariableExportArrayLengthEquals(requestParameters: ByVariableExportArrayLengthEqualsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto> {
         const response = await this.byVariableExportArrayLengthEqualsRaw(requestParameters, initOverrides);
@@ -2068,8 +1729,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Создаёт фоновый экспорт контактов, у которых массив содержит элементы.
+     * Экспортировать контактов с непустым массивом
      */
     async byVariableExportArrayNotEmptyRaw(requestParameters: ByVariableExportArrayNotEmptyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>> {
         if (requestParameters['exportVariableContactsDto'] == null) {
@@ -2089,24 +1750,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/by-variable/export/array/not-empty`,
             method: 'POST',
@@ -2119,8 +1763,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Создаёт фоновый экспорт контактов, у которых массив содержит элементы.
+     * Экспортировать контактов с непустым массивом
      */
     async byVariableExportArrayNotEmpty(requestParameters: ByVariableExportArrayNotEmptyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto> {
         const response = await this.byVariableExportArrayNotEmptyRaw(requestParameters, initOverrides);
@@ -2128,8 +1772,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * true false. ID . ID .
-     *
+     * Запускает фоновый экспорт контактов по значению переменной true или false. Возвращает ID процесса. После завершения по этому ID можно получить ссылку на файл экспорта.
+     * Экспортировать контактов по логическому значению переменной
      */
     async byVariableExportEqualsBooleanRaw(requestParameters: ByVariableExportEqualsBooleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>> {
         if (requestParameters['exportVariableContactsByBooleanDto'] == null) {
@@ -2149,24 +1793,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/by-variable/export/equals/boolean`,
             method: 'POST',
@@ -2179,8 +1806,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * true false. ID . ID .
-     *
+     * Запускает фоновый экспорт контактов по значению переменной true или false. Возвращает ID процесса. После завершения по этому ID можно получить ссылку на файл экспорта.
+     * Экспортировать контактов по логическому значению переменной
      */
     async byVariableExportEqualsBoolean(requestParameters: ByVariableExportEqualsBooleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto> {
         const response = await this.byVariableExportEqualsBooleanRaw(requestParameters, initOverrides);
@@ -2188,8 +1815,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , null. ID . ID .
-     * null
+     * Запускает фоновый экспорт контактов, у которых в переменной явно сохранено null. Возвращает ID процесса. После завершения по этому ID можно получить ссылку на файл экспорта.
+     * Экспортировать контактов со значением переменной null
      */
     async byVariableExportEqualsNullRaw(requestParameters: ByVariableExportEqualsNullRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>> {
         if (requestParameters['exportVariableContactsDto'] == null) {
@@ -2209,24 +1836,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/by-variable/export/equals/null`,
             method: 'POST',
@@ -2239,8 +1849,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , null. ID . ID .
-     * null
+     * Запускает фоновый экспорт контактов, у которых в переменной явно сохранено null. Возвращает ID процесса. После завершения по этому ID можно получить ссылку на файл экспорта.
+     * Экспортировать контактов со значением переменной null
      */
     async byVariableExportEqualsNull(requestParameters: ByVariableExportEqualsNullRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto> {
         const response = await this.byVariableExportEqualsNullRaw(requestParameters, initOverrides);
@@ -2248,8 +1858,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . ID . ID .
-     *
+     * Запускает фоновый экспорт контактов, у которых переменная равна указанному числу. Возвращает ID процесса. После завершения по этому ID можно получить ссылку на файл экспорта.
+     * Экспортировать контактов по числовому значению переменной
      */
     async byVariableExportEqualsNumberRaw(requestParameters: ByVariableExportEqualsNumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>> {
         if (requestParameters['exportVariableContactsByNumberDto'] == null) {
@@ -2269,24 +1879,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/by-variable/export/equals/number`,
             method: 'POST',
@@ -2299,8 +1892,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . ID . ID .
-     *
+     * Запускает фоновый экспорт контактов, у которых переменная равна указанному числу. Возвращает ID процесса. После завершения по этому ID можно получить ссылку на файл экспорта.
+     * Экспортировать контактов по числовому значению переменной
      */
     async byVariableExportEqualsNumber(requestParameters: ByVariableExportEqualsNumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto> {
         const response = await this.byVariableExportEqualsNumberRaw(requestParameters, initOverrides);
@@ -2308,8 +1901,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . ID . ID .
-     *
+     * Запускает фоновый экспорт контактов, у которых переменная равна указанной строке. Возвращает ID процесса. После завершения по этому ID можно получить ссылку на файл экспорта.
+     * Экспортировать контактов по строковому значению переменной
      */
     async byVariableExportEqualsStringRaw(requestParameters: ByVariableExportEqualsStringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>> {
         if (requestParameters['exportVariableContactsByStringDto'] == null) {
@@ -2329,24 +1922,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/by-variable/export/equals/string`,
             method: 'POST',
@@ -2359,8 +1935,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . ID . ID .
-     *
+     * Запускает фоновый экспорт контактов, у которых переменная равна указанной строке. Возвращает ID процесса. После завершения по этому ID можно получить ссылку на файл экспорта.
+     * Экспортировать контактов по строковому значению переменной
      */
     async byVariableExportEqualsString(requestParameters: ByVariableExportEqualsStringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto> {
         const response = await this.byVariableExportEqualsStringRaw(requestParameters, initOverrides);
@@ -2368,8 +1944,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . ID . ID .
-     * ,
+     * Запускает фоновый экспорт контактов с заполненным значением переменной. Возвращает ID процесса. После завершения по этому ID можно получить ссылку на файл экспорта.
+     * Экспортировать контактов, у которых существует переменная
      */
     async byVariableExportExistsRaw(requestParameters: ByVariableExportExistsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>> {
         if (requestParameters['exportVariableContactsDto'] == null) {
@@ -2389,24 +1965,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/by-variable/export/exists`,
             method: 'POST',
@@ -2419,8 +1978,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . ID . ID .
-     * ,
+     * Запускает фоновый экспорт контактов с заполненным значением переменной. Возвращает ID процесса. После завершения по этому ID можно получить ссылку на файл экспорта.
+     * Экспортировать контактов, у которых существует переменная
      */
     async byVariableExportExists(requestParameters: ByVariableExportExistsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto> {
         const response = await this.byVariableExportExistsRaw(requestParameters, initOverrides);
@@ -2428,8 +1987,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * JSON- .
-     * ,
+     * Возвращает страницу контактов с одним точным JSON-элементом в массиве.
+     * Найти контактов, чей массив содержит элемент
      */
     async byVariableSearchArrayContainsRaw(requestParameters: ByVariableSearchArrayContainsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SearchContactsByVariableResponseDto>> {
         if (requestParameters['searchVariableContactsByArrayItemDto'] == null) {
@@ -2449,24 +2008,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/by-variable/search/array/contains`,
             method: 'POST',
@@ -2479,8 +2021,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * JSON- .
-     * ,
+     * Возвращает страницу контактов с одним точным JSON-элементом в массиве.
+     * Найти контактов, чей массив содержит элемент
      */
     async byVariableSearchArrayContains(requestParameters: ByVariableSearchArrayContainsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SearchContactsByVariableResponseDto> {
         const response = await this.byVariableSearchArrayContainsRaw(requestParameters, initOverrides);
@@ -2488,8 +2030,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , JSON-.
-     * ,
+     * Возвращает страницу контактов, массив которых содержит каждый переданный JSON-элемент.
+     * Найти контактов, чей массив содержит все переданные элементы
      */
     async byVariableSearchArrayContainsAllRaw(requestParameters: ByVariableSearchArrayContainsAllRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SearchContactsByVariableResponseDto>> {
         if (requestParameters['searchVariableContactsByArrayItemsDto'] == null) {
@@ -2509,24 +2051,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/by-variable/search/array/contains-all`,
             method: 'POST',
@@ -2539,8 +2064,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , JSON-.
-     * ,
+     * Возвращает страницу контактов, массив которых содержит каждый переданный JSON-элемент.
+     * Найти контактов, чей массив содержит все переданные элементы
      */
     async byVariableSearchArrayContainsAll(requestParameters: ByVariableSearchArrayContainsAllRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SearchContactsByVariableResponseDto> {
         const response = await this.byVariableSearchArrayContainsAllRaw(requestParameters, initOverrides);
@@ -2548,8 +2073,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , JSON-.
-     * ,
+     * Возвращает страницу контактов, у которых совпал хотя бы один переданный JSON-элемент.
+     * Найти контактов, чей массив содержит любой переданный элемент
      */
     async byVariableSearchArrayContainsAnyRaw(requestParameters: ByVariableSearchArrayContainsAnyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SearchContactsByVariableResponseDto>> {
         if (requestParameters['searchVariableContactsByArrayItemsDto'] == null) {
@@ -2569,24 +2094,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/by-variable/search/array/contains-any`,
             method: 'POST',
@@ -2599,8 +2107,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , JSON-.
-     * ,
+     * Возвращает страницу контактов, у которых совпал хотя бы один переданный JSON-элемент.
+     * Найти контактов, чей массив содержит любой переданный элемент
      */
     async byVariableSearchArrayContainsAny(requestParameters: ByVariableSearchArrayContainsAnyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SearchContactsByVariableResponseDto> {
         const response = await this.byVariableSearchArrayContainsAnyRaw(requestParameters, initOverrides);
@@ -2608,8 +2116,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Найти контактов по точному логическому значению переменной
      */
     async byVariableSearchEqualsBooleanRaw(requestParameters: ByVariableSearchEqualsBooleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SearchContactsByVariableResponseDto>> {
         if (requestParameters['searchVariableContactsByBooleanDto'] == null) {
@@ -2629,24 +2137,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/by-variable/search/equals/boolean`,
             method: 'POST',
@@ -2659,8 +2150,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Найти контактов по точному логическому значению переменной
      */
     async byVariableSearchEqualsBoolean(requestParameters: ByVariableSearchEqualsBooleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SearchContactsByVariableResponseDto> {
         const response = await this.byVariableSearchEqualsBooleanRaw(requestParameters, initOverrides);
@@ -2668,8 +2159,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , null.
-     * , null
+     * Возвращает контактов с существующей записью переменной, в которой явно сохранено null.
+     * Найти контактов, у которых явно сохранено null
      */
     async byVariableSearchEqualsNullRaw(requestParameters: ByVariableSearchEqualsNullRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SearchContactsByVariableResponseDto>> {
         if (requestParameters['searchVariableContactsDto'] == null) {
@@ -2689,24 +2180,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/by-variable/search/equals/null`,
             method: 'POST',
@@ -2719,8 +2193,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , null.
-     * , null
+     * Возвращает контактов с существующей записью переменной, в которой явно сохранено null.
+     * Найти контактов, у которых явно сохранено null
      */
     async byVariableSearchEqualsNull(requestParameters: ByVariableSearchEqualsNullRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SearchContactsByVariableResponseDto> {
         const response = await this.byVariableSearchEqualsNullRaw(requestParameters, initOverrides);
@@ -2728,8 +2202,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Найти контактов по точному числовому значению переменной
      */
     async byVariableSearchEqualsNumberRaw(requestParameters: ByVariableSearchEqualsNumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SearchContactsByVariableResponseDto>> {
         if (requestParameters['searchVariableContactsByNumberDto'] == null) {
@@ -2749,24 +2223,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/by-variable/search/equals/number`,
             method: 'POST',
@@ -2779,8 +2236,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Найти контактов по точному числовому значению переменной
      */
     async byVariableSearchEqualsNumber(requestParameters: ByVariableSearchEqualsNumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SearchContactsByVariableResponseDto> {
         const response = await this.byVariableSearchEqualsNumberRaw(requestParameters, initOverrides);
@@ -2788,8 +2245,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Найти контактов по точному строковому значению переменной
      */
     async byVariableSearchEqualsStringRaw(requestParameters: ByVariableSearchEqualsStringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SearchContactsByVariableResponseDto>> {
         if (requestParameters['searchVariableContactsByStringDto'] == null) {
@@ -2809,24 +2266,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/by-variable/search/equals/string`,
             method: 'POST',
@@ -2839,8 +2279,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Найти контактов по точному строковому значению переменной
      */
     async byVariableSearchEqualsString(requestParameters: ByVariableSearchEqualsStringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SearchContactsByVariableResponseDto> {
         const response = await this.byVariableSearchEqualsStringRaw(requestParameters, initOverrides);
@@ -2848,8 +2288,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . 0, false .
-     * ,
+     * Возвращает контактов с заполненным значением переменной. Значения 0, false и пустая строка тоже считаются заданными.
+     * Найти контактов, у которых задано значение переменной
      */
     async byVariableSearchExistsRaw(requestParameters: ByVariableSearchExistsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SearchContactsByVariableResponseDto>> {
         if (requestParameters['searchVariableContactsDto'] == null) {
@@ -2869,24 +2309,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/by-variable/search/exists`,
             method: 'POST',
@@ -2899,8 +2322,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . 0, false .
-     * ,
+     * Возвращает контактов с заполненным значением переменной. Значения 0, false и пустая строка тоже считаются заданными.
+     * Найти контактов, у которых задано значение переменной
      */
     async byVariableSearchExists(requestParameters: ByVariableSearchExistsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SearchContactsByVariableResponseDto> {
         const response = await this.byVariableSearchExistsRaw(requestParameters, initOverrides);
@@ -2908,8 +2331,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , .
-     *
+     * Считает контакты, подходящие под заданное условие, с учётом доступных каналов.
+     * Количество контактов по условию переменной
      */
     async byVariableSelectionCountRaw(requestParameters: ByVariableSelectionCountRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CountContactsByVariableResponseDto>> {
         if (requestParameters['contactVariableContactsSelectionDto'] == null) {
@@ -2929,24 +2352,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/by-variable/selection/count`,
             method: 'POST',
@@ -2959,8 +2365,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , .
-     *
+     * Считает контакты, подходящие под заданное условие, с учётом доступных каналов.
+     * Количество контактов по условию переменной
      */
     async byVariableSelectionCount(requestParameters: ByVariableSelectionCountRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CountContactsByVariableResponseDto> {
         const response = await this.byVariableSelectionCountRaw(requestParameters, initOverrides);
@@ -2968,8 +2374,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , .
-     *
+     * Использует те же границы, оператор и доступные каналы, что поиск и подсчёт.
+     * Экспортировать выборку по условию переменной
      */
     async byVariableSelectionExportRaw(requestParameters: ByVariableSelectionExportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>> {
         if (requestParameters['exportContactsByVariableDto'] == null) {
@@ -2989,24 +2395,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/by-variable/selection/export`,
             method: 'POST',
@@ -3019,8 +2408,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , .
-     *
+     * Использует те же границы, оператор и доступные каналы, что поиск и подсчёт.
+     * Экспортировать выборку по условию переменной
      */
     async byVariableSelectionExport(requestParameters: ByVariableSelectionExportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto> {
         const response = await this.byVariableSelectionExportRaw(requestParameters, initOverrides);
@@ -3028,8 +2417,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . operator=not_set null.
-     * ,
+     * Можно проверить условие для значения или найти контактов без значения переменной. Для operator=not_set подходят контакты без записи и с сохранённым null.
+     * Найти контактов, у которых значение переменной не задано или соответствует условию
      */
     async byVariableSelectionSearchRaw(requestParameters: ByVariableSelectionSearchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SearchContactsByVariableResponseDto>> {
         if (requestParameters['searchContactsByVariableDto'] == null) {
@@ -3049,24 +2438,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/by-variable/selection/search`,
             method: 'POST',
@@ -3079,8 +2451,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . operator=not_set null.
-     * ,
+     * Можно проверить условие для значения или найти контактов без значения переменной. Для operator=not_set подходят контакты без записи и с сохранённым null.
+     * Найти контактов, у которых значение переменной не задано или соответствует условию
      */
     async byVariableSelectionSearch(requestParameters: ByVariableSelectionSearchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SearchContactsByVariableResponseDto> {
         const response = await this.byVariableSelectionSearchRaw(requestParameters, initOverrides);
@@ -3088,8 +2460,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . contactId channelId . , . apply_segment_actions=false . contact_id channel_id, request_id action_result.
-     *
+     * Участие общее для всех каналов контакта. Передайте contactId и channelId раздельно. Канал нужен, чтобы назначить агента или отправить ответ на подписку. При apply_segment_actions=false меняется только участие. Возвращает contact_id и channel_id, при наличии request_id также action_result.
+     * Добавить в сегмент с выбором канала для агента и ответа на подписку
      */
     async channelsActionsAddToSegmentRaw(requestParameters: ChannelsActionsAddToSegmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactSegmentReceiptDto>> {
         if (requestParameters['contactId'] == null) {
@@ -3123,24 +2495,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/{contactId}/channels/{channelId}/actions/add-to-segment`.replace(`{${"contactId"}}`, encodeURIComponent(String(requestParameters['contactId']))).replace(`{${"channelId"}}`, encodeURIComponent(String(requestParameters['channelId']))),
             method: 'POST',
@@ -3153,8 +2508,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . contactId channelId . , . apply_segment_actions=false . contact_id channel_id, request_id action_result.
-     *
+     * Участие общее для всех каналов контакта. Передайте contactId и channelId раздельно. Канал нужен, чтобы назначить агента или отправить ответ на подписку. При apply_segment_actions=false меняется только участие. Возвращает contact_id и channel_id, при наличии request_id также action_result.
+     * Добавить в сегмент с выбором канала для агента и ответа на подписку
      */
     async channelsActionsAddToSegment(requestParameters: ChannelsActionsAddToSegmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactSegmentReceiptDto> {
         const response = await this.channelsActionsAddToSegmentRaw(requestParameters, initOverrides);
@@ -3162,8 +2517,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . ID .
-     *
+     * Назначает агента в диалог через указанную связь. Возвращает ID контакта и канала отдельно.
+     * Назначить агента в диалог контакта в канале
      */
     async channelsActionsAssignDialogAgentRaw(requestParameters: ChannelsActionsAssignDialogAgentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactAgentReceiptDto>> {
         if (requestParameters['contactId'] == null) {
@@ -3197,24 +2552,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/{contactId}/channels/{channelId}/actions/assign-dialog-agent`.replace(`{${"contactId"}}`, encodeURIComponent(String(requestParameters['contactId']))).replace(`{${"channelId"}}`, encodeURIComponent(String(requestParameters['channelId']))),
             method: 'POST',
@@ -3227,8 +2565,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . ID .
-     *
+     * Назначает агента в диалог через указанную связь. Возвращает ID контакта и канала отдельно.
+     * Назначить агента в диалог контакта в канале
      */
     async channelsActionsAssignDialogAgent(requestParameters: ChannelsActionsAssignDialogAgentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactAgentReceiptDto> {
         const response = await this.channelsActionsAssignDialogAgentRaw(requestParameters, initOverrides);
@@ -3236,8 +2574,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . ID .
-     *
+     * Запускает сценарий через выбранный канал. Возвращает ID контакта и канала отдельно.
+     * Запустить автоматизацию для контакта в канале
      */
     async channelsActionsStartAutomationRaw(requestParameters: ChannelsActionsStartAutomationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactAutomationReceiptDto>> {
         if (requestParameters['contactId'] == null) {
@@ -3271,24 +2609,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/{contactId}/channels/{channelId}/actions/start-automation`.replace(`{${"contactId"}}`, encodeURIComponent(String(requestParameters['contactId']))).replace(`{${"channelId"}}`, encodeURIComponent(String(requestParameters['channelId']))),
             method: 'POST',
@@ -3301,8 +2622,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . ID .
-     *
+     * Запускает сценарий через выбранный канал. Возвращает ID контакта и канала отдельно.
+     * Запустить автоматизацию для контакта в канале
      */
     async channelsActionsStartAutomation(requestParameters: ChannelsActionsStartAutomationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactAutomationReceiptDto> {
         const response = await this.channelsActionsStartAutomationRaw(requestParameters, initOverrides);
@@ -3310,8 +2631,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . prepare_id , . ready=false prepare_id . ready=true total .
-     *
+     * Показывает, готова ли выборка контактов для массового действия. По prepare_id возвращает выбранное действие, аудиторию и число адресатов. При ready=false повторите вызов с тем же prepare_id для продолжения сбора. При ready=true поле total содержит окончательное число адресатов.
+     * Проверить подготовку массового действия с контактами
      */
     async contactsBulkPreparationRaw(requestParameters: ContactsBulkPreparationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactBulkPreparationViewDto>> {
         if (requestParameters['confirmBulkOperationDto'] == null) {
@@ -3331,24 +2652,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/bulk/preparation`,
             method: 'POST',
@@ -3361,8 +2665,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . prepare_id , . ready=false prepare_id . ready=true total .
-     *
+     * Показывает, готова ли выборка контактов для массового действия. По prepare_id возвращает выбранное действие, аудиторию и число адресатов. При ready=false повторите вызов с тем же prepare_id для продолжения сбора. При ready=true поле total содержит окончательное число адресатов.
+     * Проверить подготовку массового действия с контактами
      */
     async contactsBulkPreparation(requestParameters: ContactsBulkPreparationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactBulkPreparationViewDto> {
         const response = await this.contactsBulkPreparationRaw(requestParameters, initOverrides);
@@ -3370,8 +2674,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . . . . , . channel_ids. , action.automation.one_channel_per_recipient=false. . action.automation.repeat_active_automation=true , . prepare_id confirmation_path. . .
-     *
+     * При изменении сегмента каждый контакт учитывается один раз. Дополнительные действия выполняются в одном выбранном канале. При обновлении профилей учитывается каждый подходящий канал контакта. При прямом назначении агента для каждого подходящего канала выбирается отдельный личный диалог. Если включён вызов агента и подходят два канала, один контакт может получить два ответа. Для автоматизации по умолчанию выбирается один канал на получателя даже при нескольких channel_ids. Чтобы выбрать все подходящие каналы, передайте action.automation.one_channel_per_recipient=false. Без повтора запуск в другом канале того же контакта может быть пропущен. Значение action.automation.repeat_active_automation=true разрешает повтор для всей выборки, включая ранее добавленных участников. Возвращает prepare_id и confirmation_path. Покажите пользователю путь для подтверждения в кабинете. До подтверждения действие не выполняется.
+     * Подготовить массовое действие с контактами
      */
     async contactsBulkPrepareRaw(requestParameters: ContactsBulkPrepareRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactBulkPreparationViewDto>> {
         if (requestParameters['prepareContactOperationDto'] == null) {
@@ -3391,24 +2695,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/bulk/prepare`,
             method: 'POST',
@@ -3421,8 +2708,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . . . . , . channel_ids. , action.automation.one_channel_per_recipient=false. . action.automation.repeat_active_automation=true , . prepare_id confirmation_path. . .
-     *
+     * При изменении сегмента каждый контакт учитывается один раз. Дополнительные действия выполняются в одном выбранном канале. При обновлении профилей учитывается каждый подходящий канал контакта. При прямом назначении агента для каждого подходящего канала выбирается отдельный личный диалог. Если включён вызов агента и подходят два канала, один контакт может получить два ответа. Для автоматизации по умолчанию выбирается один канал на получателя даже при нескольких channel_ids. Чтобы выбрать все подходящие каналы, передайте action.automation.one_channel_per_recipient=false. Без повтора запуск в другом канале того же контакта может быть пропущен. Значение action.automation.repeat_active_automation=true разрешает повтор для всей выборки, включая ранее добавленных участников. Возвращает prepare_id и confirmation_path. Покажите пользователю путь для подтверждения в кабинете. До подтверждения действие не выполняется.
+     * Подготовить массовое действие с контактами
      */
     async contactsBulkPrepare(requestParameters: ContactsBulkPrepareRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactBulkPreparationViewDto> {
         const response = await this.contactsBulkPrepareRaw(requestParameters, initOverrides);
@@ -3430,8 +2717,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * external_user_ids . MAX chatId, VK Telegram userId. ID .
-     * ID
+     * Загружает контакты в выбранный канал по списку external_user_ids с проверкой подписки. Для MAX нужны chatId, для VK и Telegram — userId. Возвращает ID фонового процесса.
+     * Импортировать контактов по списку внешних ID
      */
     async contactsImportRaw(requestParameters: ContactsImportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>> {
         if (requestParameters['createImportProcessDto'] == null) {
@@ -3451,24 +2738,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/import`,
             method: 'POST',
@@ -3481,8 +2751,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * external_user_ids . MAX chatId, VK Telegram userId. ID .
-     * ID
+     * Загружает контакты в выбранный канал по списку external_user_ids с проверкой подписки. Для MAX нужны chatId, для VK и Telegram — userId. Возвращает ID фонового процесса.
+     * Импортировать контактов по списку внешних ID
      */
     async contactsImport(requestParameters: ContactsImportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto> {
         const response = await this.contactsImportRaw(requestParameters, initOverrides);
@@ -3490,8 +2760,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * source_id , CSV, TSV TXT. 50 .
-     *
+     * По source_id подтверждает загрузку файла с контактами, определяет кодировку и разделитель CSV, TSV или TXT. Возвращает до 50 примеров строк для настройки импорта.
+     * Показать столбцы и первые строки загруженного файла
      */
     async contactsImportFileInspectRaw(requestParameters: ContactsImportFileInspectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ParsedContactTableDto>> {
         if (requestParameters['inspectContactFileDto'] == null) {
@@ -3511,24 +2781,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/import/file/inspect`,
             method: 'POST',
@@ -3541,8 +2794,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * source_id , CSV, TSV TXT. 50 .
-     *
+     * По source_id подтверждает загрузку файла с контактами, определяет кодировку и разделитель CSV, TSV или TXT. Возвращает до 50 примеров строк для настройки импорта.
+     * Показать столбцы и первые строки загруженного файла
      */
     async contactsImportFileInspect(requestParameters: ContactsImportFileInspectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ParsedContactTableDto> {
         const response = await this.contactsImportFileInspectRaw(requestParameters, initOverrides);
@@ -3550,8 +2803,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . CSV, TSV TXT . process_id . .
-     *
+     * Проверяет файл перед импортом контактов. В фоне ищет дубликаты по всему загруженному файлу CSV, TSV или TXT и составляет план импорта. Возвращает process_id проверки. Для записи контактов нужен отдельный запуск.
+     * Подготовить предпросмотр импорта контактов из файла
      */
     async contactsImportFilePreviewRaw(requestParameters: ContactsImportFilePreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactFilePreviewStateDto>> {
         if (requestParameters['prepareContactFileDto'] == null) {
@@ -3571,24 +2824,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/import/file/preview`,
             method: 'POST',
@@ -3601,8 +2837,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . CSV, TSV TXT . process_id . .
-     *
+     * Проверяет файл перед импортом контактов. В фоне ищет дубликаты по всему загруженному файлу CSV, TSV или TXT и составляет план импорта. Возвращает process_id проверки. Для записи контактов нужен отдельный запуск.
+     * Подготовить предпросмотр импорта контактов из файла
      */
     async contactsImportFilePreview(requestParameters: ContactsImportFilePreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactFilePreviewStateDto> {
         const response = await this.contactsImportFilePreviewRaw(requestParameters, initOverrides);
@@ -3610,8 +2846,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * process_id . , . .
-     *
+     * Укажите process_id прерванного импорта. Запись контактов возобновится с последней сохранённой порции, пока файл доступен. Уже применённые изменения не повторяются.
+     * Продолжить импорт контактов из файла после сбоя
      */
     async contactsImportFileResumeRaw(requestParameters: ContactsImportFileResumeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>> {
         if (requestParameters['contactFileJobReferenceDto'] == null) {
@@ -3631,24 +2867,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/import/file/resume`,
             method: 'POST',
@@ -3661,8 +2880,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * process_id . , . .
-     *
+     * Укажите process_id прерванного импорта. Запись контактов возобновится с последней сохранённой порции, пока файл доступен. Уже применённые изменения не повторяются.
+     * Продолжить импорт контактов из файла после сбоя
      */
     async contactsImportFileResume(requestParameters: ContactsImportFileResumeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto> {
         const response = await this.contactsImportFileResumeRaw(requestParameters, initOverrides);
@@ -3670,8 +2889,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * process_id , . , . .
-     *
+     * Передайте process_id проверки, чтобы продолжить подготовку предпросмотра импорта контактов. Пока файл доступен, проверка продолжится с сохранённой позиции. Найденные дубликаты сохраняются.
+     * Возобновить подготовку и проверку файла после сбоя
      */
     async contactsImportFileRetryRaw(requestParameters: ContactsImportFileRetryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactFilePreviewStateDto>> {
         if (requestParameters['contactFileJobReferenceDto'] == null) {
@@ -3691,24 +2910,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/import/file/retry`,
             method: 'POST',
@@ -3721,8 +2923,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * process_id , . , . .
-     *
+     * Передайте process_id проверки, чтобы продолжить подготовку предпросмотра импорта контактов. Пока файл доступен, проверка продолжится с сохранённой позиции. Найденные дубликаты сохраняются.
+     * Возобновить подготовку и проверку файла после сбоя
      */
     async contactsImportFileRetry(requestParameters: ContactsImportFileRetryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactFilePreviewStateDto> {
         const response = await this.contactsImportFileRetryRaw(requestParameters, initOverrides);
@@ -3730,8 +2932,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . process_id fingerprint . skip_invalid=true. . .
-     *
+     * После проверки файла запускает запись контактов и переменных с сохранением прогресса. Передайте process_id проверки и fingerprint из предпросмотра. Пропуск ошибочных строк требует skip_invalid=true. Новые правки операторов сохраняются. Разрешение на сообщения не выдаётся.
+     * Запустить подтверждённый импорт контактов из файла
      */
     async contactsImportFileStartRaw(requestParameters: ContactsImportFileStartRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>> {
         if (requestParameters['startContactFileDto'] == null) {
@@ -3751,24 +2953,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/import/file/start`,
             method: 'POST',
@@ -3781,8 +2966,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . process_id fingerprint . skip_invalid=true. . .
-     *
+     * После проверки файла запускает запись контактов и переменных с сохранением прогресса. Передайте process_id проверки и fingerprint из предпросмотра. Пропуск ошибочных строк требует skip_invalid=true. Новые правки операторов сохраняются. Разрешение на сообщения не выдаётся.
+     * Запустить подтверждённый импорт контактов из файла
      */
     async contactsImportFileStart(requestParameters: ContactsImportFileStartRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto> {
         const response = await this.contactsImportFileStartRaw(requestParameters, initOverrides);
@@ -3790,8 +2975,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * source_id upload_url CSV, TSV TXT 2 . PUT . .
-     *
+     * Возвращает source_id и ссылку upload_url для импорта контактов из CSV, TSV или TXT до 2 ГиБ. Загрузите файл по ссылке методом PUT в течение часа. Файл доступен для импорта семь дней.
+     * Получить ссылку для загрузки файла с контактами
      */
     async contactsImportFileUploadRaw(requestParameters: ContactsImportFileUploadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactFileUploadDto>> {
         if (requestParameters['createContactFileDto'] == null) {
@@ -3811,24 +2996,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/import/file/upload`,
             method: 'POST',
@@ -3841,8 +3009,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * source_id upload_url CSV, TSV TXT 2 . PUT . .
-     *
+     * Возвращает source_id и ссылку upload_url для импорта контактов из CSV, TSV или TXT до 2 ГиБ. Загрузите файл по ссылке методом PUT в течение часа. Файл доступен для импорта семь дней.
+     * Получить ссылку для загрузки файла с контактами
      */
     async contactsImportFileUpload(requestParameters: ContactsImportFileUploadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactFileUploadDto> {
         const response = await this.contactsImportFileUploadRaw(requestParameters, initOverrides);
@@ -3850,8 +3018,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * 10 , 10 000 64 . , ID. . .
-     * CSV, TSV TXT
+     * Принимает небольшую таблицу до 10 МиБ, 10 000 строк и 64 столбцов. Определяет кодировку и разделитель, сохраняет текстовые ID. Контакты не изменяются. Для больших баз используйте загрузку файла импорта.
+     * Прочитать небольшую таблицу CSV, TSV или TXT
      */
     async contactsImportTableParseRaw(requestParameters: ContactsImportTableParseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ParsedContactTableDto>> {
         if (requestParameters['parseContactTableDto'] == null) {
@@ -3871,24 +3039,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/import/table/parse`,
             method: 'POST',
@@ -3901,8 +3052,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * 10 , 10 000 64 . , ID. . .
-     * CSV, TSV TXT
+     * Принимает небольшую таблицу до 10 МиБ, 10 000 строк и 64 столбцов. Определяет кодировку и разделитель, сохраняет текстовые ID. Контакты не изменяются. Для больших баз используйте загрузку файла импорта.
+     * Прочитать небольшую таблицу CSV, TSV или TXT
      */
     async contactsImportTableParse(requestParameters: ContactsImportTableParseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ParsedContactTableDto> {
         const response = await this.contactsImportTableParseRaw(requestParameters, initOverrides);
@@ -3910,8 +3061,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , . . .
-     *
+     * Проверяет таблицу, дубликаты и значения, сравнивает план с контактами выбранного канала. Изменения не сохраняются. Для запуска передайте контрольную сумму предпросмотра.
+     * Проверить строки таблицы и подготовить предпросмотр
      */
     async contactsImportTablePreviewRaw(requestParameters: ContactsImportTablePreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactTablePreviewDto>> {
         if (requestParameters['previewContactTableDto'] == null) {
@@ -3931,24 +3082,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/import/table/preview`,
             method: 'POST',
@@ -3961,8 +3095,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , . . .
-     *
+     * Проверяет таблицу, дубликаты и значения, сравнивает план с контактами выбранного канала. Изменения не сохраняются. Для запуска передайте контрольную сумму предпросмотра.
+     * Проверить строки таблицы и подготовить предпросмотр
      */
     async contactsImportTablePreview(requestParameters: ContactsImportTablePreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactTablePreviewDto> {
         const response = await this.contactsImportTablePreviewRaw(requestParameters, initOverrides);
@@ -3970,8 +3104,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , . , , .
-     *
+     * Проверяет предпросмотр и явное согласие пропустить ошибки. Фоновый процесс сохраняет контакты, типизированные переменные и прогресс порциями. Пустые ячейки не стирают данные, автоматизации не запускаются, известный статус подписки и чёрный список сохраняются.
+     * Запустить подтверждённый импорт таблицы
      */
     async contactsImportTableStartRaw(requestParameters: ContactsImportTableStartRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>> {
         if (requestParameters['startContactTableDto'] == null) {
@@ -3991,24 +3125,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/import/table/start`,
             method: 'POST',
@@ -4021,8 +3138,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , . , , .
-     *
+     * Проверяет предпросмотр и явное согласие пропустить ошибки. Фоновый процесс сохраняет контакты, типизированные переменные и прогресс порциями. Пустые ячейки не стирают данные, автоматизации не запускаются, известный статус подписки и чёрный список сохраняются.
+     * Запустить подтверждённый импорт таблицы
      */
     async contactsImportTableStart(requestParameters: ContactsImportTableStartRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto> {
         const response = await this.contactsImportTableStartRaw(requestParameters, initOverrides);
@@ -4030,8 +3147,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . . GPT Luna ; .
-     * GPT Luna
+     * Определяет заголовки первой строки и назначение столбцов по небольшой выборке с маскированными значениями. Поддерживает автоматический и явный выбор наличия заголовков. GPT Luna возвращает редактируемые предложения; при недоступности модели остаётся ручной выбор.
+     * Предложить сопоставление столбцов с GPT Luna
      */
     async contactsImportTableSuggestRaw(requestParameters: ContactsImportTableSuggestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SuggestedContactTableDto>> {
         if (requestParameters['suggestContactTableDto'] == null) {
@@ -4051,24 +3168,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/import/table/suggest`,
             method: 'POST',
@@ -4081,8 +3181,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . . GPT Luna ; .
-     * GPT Luna
+     * Определяет заголовки первой строки и назначение столбцов по небольшой выборке с маскированными значениями. Поддерживает автоматический и явный выбор наличия заголовков. GPT Luna возвращает редактируемые предложения; при недоступности модели остаётся ручной выбор.
+     * Предложить сопоставление столбцов с GPT Luna
      */
     async contactsImportTableSuggest(requestParameters: ContactsImportTableSuggestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuggestedContactTableDto> {
         const response = await this.contactsImportTableSuggestRaw(requestParameters, initOverrides);
@@ -4090,8 +3190,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * contact_id segmentId . . . .
-     * ID
+     * По contact_id и segmentId исключает одного участника из сегмента. Контакт остаётся в проекте. Достаточно права управления контактами в одном действующем канале контакта. Сегмент должен быть из того же проекта и разрешать ручное изменение состава.
+     * Убрать контакт из сегмента по ID контакта
      */
     async deleteSegmentsRaw(requestParameters: DeleteSegmentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactResponseDto>> {
         if (requestParameters['contactId'] == null) {
@@ -4116,24 +3216,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/{contact_id}/segments/{segmentId}`.replace(`{${"contact_id"}}`, encodeURIComponent(String(requestParameters['contactId']))).replace(`{${"segmentId"}}`, encodeURIComponent(String(requestParameters['segmentId']))),
             method: 'DELETE',
@@ -4145,8 +3228,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * contact_id segmentId . . . .
-     * ID
+     * По contact_id и segmentId исключает одного участника из сегмента. Контакт остаётся в проекте. Достаточно права управления контактами в одном действующем канале контакта. Сегмент должен быть из того же проекта и разрешать ручное изменение состава.
+     * Убрать контакт из сегмента по ID контакта
      */
     async deleteSegments(requestParameters: DeleteSegmentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactResponseDto> {
         const response = await this.deleteSegmentsRaw(requestParameters, initOverrides);
@@ -4154,8 +3237,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * run_id. , . CSV TXT. ID .
-     *
+     * Выгружает в файл список контактов конкретного запуска рассылки по run_id. Можно отобрать адресатов по каналу, контакту и результату отправки. Выберите формат CSV или TXT. Сразу возвращает ID фонового процесса экспорта.
+     * Экспортировать получателей запуска рассылки в файл
      */
     async exportByDeliveryRaw(requestParameters: ExportByDeliveryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>> {
         if (requestParameters['exportContactsByDeliveryDto'] == null) {
@@ -4175,24 +3258,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/export/by-delivery`,
             method: 'POST',
@@ -4205,8 +3271,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * run_id. , . CSV TXT. ID .
-     *
+     * Выгружает в файл список контактов конкретного запуска рассылки по run_id. Можно отобрать адресатов по каналу, контакту и результату отправки. Выберите формат CSV или TXT. Сразу возвращает ID фонового процесса экспорта.
+     * Экспортировать получателей запуска рассылки в файл
      */
     async exportByDelivery(requestParameters: ExportByDeliveryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto> {
         const response = await this.exportByDeliveryRaw(requestParameters, initOverrides);
@@ -4214,8 +3280,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает только метаданные активных контекстных автоматизаций проекта, принимающих новые запуски.
+     * Выбрать опубликованную автоматизацию для запуска контактов
      */
     async getAutomationOptionsRaw(requestParameters: GetAutomationOptionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationOptionsResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -4273,24 +3339,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/automation-options`,
             method: 'GET',
@@ -4302,8 +3351,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает только метаданные активных контекстных автоматизаций проекта, принимающих новые запуски.
+     * Выбрать опубликованную автоматизацию для запуска контактов
      */
     async getAutomationOptions(requestParameters: GetAutomationOptionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationOptionsResponseDto> {
         const response = await this.getAutomationOptionsRaw(requestParameters, initOverrides);
@@ -4311,8 +3360,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * ,
+     * Проверяет доступные пользователю каналы проекта для выбора одного канала на человека.
+     * Проверить, доступен ли выбор одного канала на получателя
      */
     async getBulkRecipientChannelScopeRaw(requestParameters: GetBulkRecipientChannelScopeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactRecipientChannelScopeDto>> {
         if (requestParameters['projectId'] == null) {
@@ -4338,24 +3387,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/bulk/recipient-channel-scope`,
             method: 'GET',
@@ -4367,8 +3399,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * ,
+     * Проверяет доступные пользователю каналы проекта для выбора одного канала на человека.
+     * Проверить, доступен ли выбор одного канала на получателя
      */
     async getBulkRecipientChannelScope(requestParameters: GetBulkRecipientChannelScopeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactRecipientChannelScopeDto> {
         const response = await this.getBulkRecipientChannelScopeRaw(requestParameters, initOverrides);
@@ -4376,8 +3408,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает количество контактов, у которых переменная существует и содержит пустой массив.
+     * Посчитать контактов с пустым массивом
      */
     async getByVariableCountArrayEmptyRaw(requestParameters: GetByVariableCountArrayEmptyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CountContactsByVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -4418,24 +3450,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/by-variable/count/array/empty`,
             method: 'GET',
@@ -4447,8 +3462,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает количество контактов, у которых переменная существует и содержит пустой массив.
+     * Посчитать контактов с пустым массивом
      */
     async getByVariableCountArrayEmpty(requestParameters: GetByVariableCountArrayEmptyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CountContactsByVariableResponseDto> {
         const response = await this.getByVariableCountArrayEmptyRaw(requestParameters, initOverrides);
@@ -4456,8 +3471,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * ,
+     * Возвращает количество контактов с длиной массива больше либо равной заданной.
+     * Посчитать контактов, чьи массивы не короче заданной длины
      */
     async getByVariableCountArrayLengthAtLeastRaw(requestParameters: GetByVariableCountArrayLengthAtLeastRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CountContactsByVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -4509,24 +3524,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/by-variable/count/array/length-at-least`,
             method: 'GET',
@@ -4538,8 +3536,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * ,
+     * Возвращает количество контактов с длиной массива больше либо равной заданной.
+     * Посчитать контактов, чьи массивы не короче заданной длины
      */
     async getByVariableCountArrayLengthAtLeast(requestParameters: GetByVariableCountArrayLengthAtLeastRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CountContactsByVariableResponseDto> {
         const response = await this.getByVariableCountArrayLengthAtLeastRaw(requestParameters, initOverrides);
@@ -4547,8 +3545,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * ,
+     * Возвращает количество контактов с длиной массива меньше либо равной заданной.
+     * Посчитать контактов, чьи массивы не длиннее заданного значения
      */
     async getByVariableCountArrayLengthAtMostRaw(requestParameters: GetByVariableCountArrayLengthAtMostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CountContactsByVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -4600,24 +3598,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/by-variable/count/array/length-at-most`,
             method: 'GET',
@@ -4629,8 +3610,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * ,
+     * Возвращает количество контактов с длиной массива меньше либо равной заданной.
+     * Посчитать контактов, чьи массивы не длиннее заданного значения
      */
     async getByVariableCountArrayLengthAtMost(requestParameters: GetByVariableCountArrayLengthAtMostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CountContactsByVariableResponseDto> {
         const response = await this.getByVariableCountArrayLengthAtMostRaw(requestParameters, initOverrides);
@@ -4638,8 +3619,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Сравнивает сохранённую длину массива с точным целым значением.
+     * Посчитать контактов с массивом заданной длины
      */
     async getByVariableCountArrayLengthEqualsRaw(requestParameters: GetByVariableCountArrayLengthEqualsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CountContactsByVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -4691,24 +3672,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/by-variable/count/array/length-equals`,
             method: 'GET',
@@ -4720,8 +3684,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Сравнивает сохранённую длину массива с точным целым значением.
+     * Посчитать контактов с массивом заданной длины
      */
     async getByVariableCountArrayLengthEquals(requestParameters: GetByVariableCountArrayLengthEqualsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CountContactsByVariableResponseDto> {
         const response = await this.getByVariableCountArrayLengthEqualsRaw(requestParameters, initOverrides);
@@ -4729,8 +3693,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает количество контактов, у которых массив содержит хотя бы один элемент.
+     * Посчитать контактов с непустым массивом
      */
     async getByVariableCountArrayNotEmptyRaw(requestParameters: GetByVariableCountArrayNotEmptyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CountContactsByVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -4771,24 +3735,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/by-variable/count/array/not-empty`,
             method: 'GET',
@@ -4800,8 +3747,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает количество контактов, у которых массив содержит хотя бы один элемент.
+     * Посчитать контактов с непустым массивом
      */
     async getByVariableCountArrayNotEmpty(requestParameters: GetByVariableCountArrayNotEmptyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CountContactsByVariableResponseDto> {
         const response = await this.getByVariableCountArrayNotEmptyRaw(requestParameters, initOverrides);
@@ -4809,8 +3756,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает только общее количество контактов, у которых логическая переменная точно равна переданному значению.
+     * Посчитать контактов по точному логическому значению переменной
      */
     async getByVariableCountEqualsBooleanRaw(requestParameters: GetByVariableCountEqualsBooleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CountContactsByVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -4862,24 +3809,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/by-variable/count/equals/boolean`,
             method: 'GET',
@@ -4891,8 +3821,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает только общее количество контактов, у которых логическая переменная точно равна переданному значению.
+     * Посчитать контактов по точному логическому значению переменной
      */
     async getByVariableCountEqualsBoolean(requestParameters: GetByVariableCountEqualsBooleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CountContactsByVariableResponseDto> {
         const response = await this.getByVariableCountEqualsBooleanRaw(requestParameters, initOverrides);
@@ -4900,8 +3830,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , null.
-     * , null
+     * Возвращает только общее количество контактов, у которых переменная существует и содержит явное значение null.
+     * Посчитать контактов, у которых значение переменной равно null
      */
     async getByVariableCountEqualsNullRaw(requestParameters: GetByVariableCountEqualsNullRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CountContactsByVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -4942,24 +3872,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/by-variable/count/equals/null`,
             method: 'GET',
@@ -4971,8 +3884,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , null.
-     * , null
+     * Возвращает только общее количество контактов, у которых переменная существует и содержит явное значение null.
+     * Посчитать контактов, у которых значение переменной равно null
      */
     async getByVariableCountEqualsNull(requestParameters: GetByVariableCountEqualsNullRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CountContactsByVariableResponseDto> {
         const response = await this.getByVariableCountEqualsNullRaw(requestParameters, initOverrides);
@@ -4980,8 +3893,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает только общее количество контактов, у которых числовая переменная точно равна переданному значению.
+     * Посчитать контактов по точному числовому значению переменной
      */
     async getByVariableCountEqualsNumberRaw(requestParameters: GetByVariableCountEqualsNumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CountContactsByVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -5033,24 +3946,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/by-variable/count/equals/number`,
             method: 'GET',
@@ -5062,8 +3958,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает только общее количество контактов, у которых числовая переменная точно равна переданному значению.
+     * Посчитать контактов по точному числовому значению переменной
      */
     async getByVariableCountEqualsNumber(requestParameters: GetByVariableCountEqualsNumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CountContactsByVariableResponseDto> {
         const response = await this.getByVariableCountEqualsNumberRaw(requestParameters, initOverrides);
@@ -5071,8 +3967,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает только общее количество контактов, у которых строковая переменная точно равна переданному значению.
+     * Посчитать контактов по точному строковому значению переменной
      */
     async getByVariableCountEqualsStringRaw(requestParameters: GetByVariableCountEqualsStringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CountContactsByVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -5124,24 +4020,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/by-variable/count/equals/string`,
             method: 'GET',
@@ -5153,8 +4032,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает только общее количество контактов, у которых строковая переменная точно равна переданному значению.
+     * Посчитать контактов по точному строковому значению переменной
      */
     async getByVariableCountEqualsString(requestParameters: GetByVariableCountEqualsStringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CountContactsByVariableResponseDto> {
         const response = await this.getByVariableCountEqualsStringRaw(requestParameters, initOverrides);
@@ -5162,8 +4041,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     * ,
+     * Возвращает только общее количество контактов с заданной переменной. Подсчёт выполняется отдельно от загрузки страниц списка.
+     * Посчитать контактов, у которых существует переменная
      */
     async getByVariableCountExistsRaw(requestParameters: GetByVariableCountExistsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CountContactsByVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -5204,24 +4083,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/by-variable/count/exists`,
             method: 'GET',
@@ -5233,8 +4095,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     * ,
+     * Возвращает только общее количество контактов с заданной переменной. Подсчёт выполняется отдельно от загрузки страниц списка.
+     * Посчитать контактов, у которых существует переменная
      */
     async getByVariableCountExists(requestParameters: GetByVariableCountExistsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CountContactsByVariableResponseDto> {
         const response = await this.getByVariableCountExistsRaw(requestParameters, initOverrides);
@@ -5242,8 +4104,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * - .
-     *
+     * Возвращает страницу контактов с существующей переменной-массивом без элементов.
+     * Найти контактов с пустым массивом
      */
     async getByVariableSearchArrayEmptyRaw(requestParameters: GetByVariableSearchArrayEmptyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SearchContactsByVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -5304,24 +4166,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/by-variable/search/array/empty`,
             method: 'GET',
@@ -5333,8 +4178,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * - .
-     *
+     * Возвращает страницу контактов с существующей переменной-массивом без элементов.
+     * Найти контактов с пустым массивом
      */
     async getByVariableSearchArrayEmpty(requestParameters: GetByVariableSearchArrayEmptyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SearchContactsByVariableResponseDto> {
         const response = await this.getByVariableSearchArrayEmptyRaw(requestParameters, initOverrides);
@@ -5342,8 +4187,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * ,
+     * Возвращает страницу контактов с длиной массива больше либо равной заданной.
+     * Найти контактов, чьи массивы не короче заданной длины
      */
     async getByVariableSearchArrayLengthAtLeastRaw(requestParameters: GetByVariableSearchArrayLengthAtLeastRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SearchContactsByVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -5415,24 +4260,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/by-variable/search/array/length-at-least`,
             method: 'GET',
@@ -5444,8 +4272,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * ,
+     * Возвращает страницу контактов с длиной массива больше либо равной заданной.
+     * Найти контактов, чьи массивы не короче заданной длины
      */
     async getByVariableSearchArrayLengthAtLeast(requestParameters: GetByVariableSearchArrayLengthAtLeastRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SearchContactsByVariableResponseDto> {
         const response = await this.getByVariableSearchArrayLengthAtLeastRaw(requestParameters, initOverrides);
@@ -5453,8 +4281,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * ,
+     * Возвращает страницу контактов с длиной массива меньше либо равной заданной.
+     * Найти контактов, чьи массивы не длиннее заданного значения
      */
     async getByVariableSearchArrayLengthAtMostRaw(requestParameters: GetByVariableSearchArrayLengthAtMostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SearchContactsByVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -5526,24 +4354,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/by-variable/search/array/length-at-most`,
             method: 'GET',
@@ -5555,8 +4366,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * ,
+     * Возвращает страницу контактов с длиной массива меньше либо равной заданной.
+     * Найти контактов, чьи массивы не длиннее заданного значения
      */
     async getByVariableSearchArrayLengthAtMost(requestParameters: GetByVariableSearchArrayLengthAtMostRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SearchContactsByVariableResponseDto> {
         const response = await this.getByVariableSearchArrayLengthAtMostRaw(requestParameters, initOverrides);
@@ -5564,8 +4375,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает страницу контактов с точным количеством элементов массива.
+     * Найти контактов с массивом заданной длины
      */
     async getByVariableSearchArrayLengthEqualsRaw(requestParameters: GetByVariableSearchArrayLengthEqualsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SearchContactsByVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -5637,24 +4448,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/by-variable/search/array/length-equals`,
             method: 'GET',
@@ -5666,8 +4460,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает страницу контактов с точным количеством элементов массива.
+     * Найти контактов с массивом заданной длины
      */
     async getByVariableSearchArrayLengthEquals(requestParameters: GetByVariableSearchArrayLengthEqualsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SearchContactsByVariableResponseDto> {
         const response = await this.getByVariableSearchArrayLengthEqualsRaw(requestParameters, initOverrides);
@@ -5675,8 +4469,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает страницу контактов, у которых массив содержит хотя бы один элемент.
+     * Найти контактов с непустым массивом
      */
     async getByVariableSearchArrayNotEmptyRaw(requestParameters: GetByVariableSearchArrayNotEmptyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SearchContactsByVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -5737,24 +4531,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/by-variable/search/array/not-empty`,
             method: 'GET',
@@ -5766,8 +4543,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает страницу контактов, у которых массив содержит хотя бы один элемент.
+     * Найти контактов с непустым массивом
      */
     async getByVariableSearchArrayNotEmpty(requestParameters: GetByVariableSearchArrayNotEmptyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SearchContactsByVariableResponseDto> {
         const response = await this.getByVariableSearchArrayNotEmptyRaw(requestParameters, initOverrides);
@@ -5775,8 +4552,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает историю документов согласий, принятых контактом в сегментах проекта.
+     * Принятые согласия контакта
      */
     async getConsentAcceptancesRaw(requestParameters: GetConsentAcceptancesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SegmentContactConsentAcceptancesResponseDto>> {
         if (requestParameters['contactId'] == null) {
@@ -5794,24 +4571,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/{contact_id}/consent-acceptances`.replace(`{${"contact_id"}}`, encodeURIComponent(String(requestParameters['contactId']))),
             method: 'GET',
@@ -5823,8 +4583,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает историю документов согласий, принятых контактом в сегментах проекта.
+     * Принятые согласия контакта
      */
     async getConsentAcceptances(requestParameters: GetConsentAcceptancesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SegmentContactConsentAcceptancesResponseDto> {
         const response = await this.getConsentAcceptancesRaw(requestParameters, initOverrides);
@@ -5832,8 +4592,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * ID . . , API HTTP 503.
-     *
+     * В проекте связи одной платформы с одинаковым внешним ID пользователя объединяются в один контакт. Возвращаются только доступные каналы. Если контакты проекта временно недоступны, API возвращает HTTP 503.
+     * Получить контакты проекта
      */
     async getContactsRaw(requestParameters: GetContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactsPageDto>> {
         if (requestParameters['projectId'] == null) {
@@ -5887,24 +4647,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts`,
             method: 'GET',
@@ -5916,8 +4659,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * ID . . , API HTTP 503.
-     *
+     * В проекте связи одной платформы с одинаковым внешним ID пользователя объединяются в один контакт. Возвращаются только доступные каналы. Если контакты проекта временно недоступны, API возвращает HTTP 503.
+     * Получить контакты проекта
      */
     async getContacts(requestParameters: GetContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactsPageDto> {
         const response = await this.getContactsRaw(requestParameters, initOverrides);
@@ -5925,8 +4668,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * 1000 CSV, TSV TXT . process_id . chunk=0 offset=0, next_chunk next_offset chunk offset done=true.
-     *
+     * Возвращает до 1000 ошибок проверки CSV, TSV или TXT и конфликтов записи за страницу. Укажите process_id проверки или импорта. Начните с chunk=0 и offset=0, затем передавайте next_chunk и next_offset в chunk и offset до done=true.
+     * Получить отчёт об ошибках импорта контактов из файла
      */
     async getContactsImportFileErrorsRaw(requestParameters: GetContactsImportFileErrorsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactFileErrorsPageDto>> {
         if (requestParameters['channelId'] == null) {
@@ -5981,24 +4724,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/import/file/errors`,
             method: 'GET',
@@ -6010,8 +4736,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * 1000 CSV, TSV TXT . process_id . chunk=0 offset=0, next_chunk next_offset chunk offset done=true.
-     *
+     * Возвращает до 1000 ошибок проверки CSV, TSV или TXT и конфликтов записи за страницу. Укажите process_id проверки или импорта. Начните с chunk=0 и offset=0, затем передавайте next_chunk и next_offset в chunk и offset до done=true.
+     * Получить отчёт об ошибках импорта контактов из файла
      */
     async getContactsImportFileErrors(requestParameters: GetContactsImportFileErrorsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactFileErrorsPageDto> {
         const response = await this.getContactsImportFileErrorsRaw(requestParameters, initOverrides);
@@ -6019,8 +4745,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * process_id CSV, TSV TXT. processed_rows , , total_rows . (phase=ready), preview , preview.fingerprint .
-     *
+     * По process_id показывает состояние проверки загруженного CSV, TSV или TXT. В processed_rows видно, сколько строк уже проверено, в total_rows — сколько прочитано. Когда предпросмотр готов (phase=ready), в preview доступны итоги, а в preview.fingerprint — контрольная сумма для запуска импорта.
+     * Показать прогресс проверки строк файла и предпросмотр импорта
      */
     async getContactsImportFileStatusRaw(requestParameters: GetContactsImportFileStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactFilePreviewStateDto>> {
         if (requestParameters['channelId'] == null) {
@@ -6053,24 +4779,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/import/file/status`,
             method: 'GET',
@@ -6082,8 +4791,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * process_id CSV, TSV TXT. processed_rows , , total_rows . (phase=ready), preview , preview.fingerprint .
-     *
+     * По process_id показывает состояние проверки загруженного CSV, TSV или TXT. В processed_rows видно, сколько строк уже проверено, в total_rows — сколько прочитано. Когда предпросмотр готов (phase=ready), в preview доступны итоги, а в preview.fingerprint — контрольная сумма для запуска импорта.
+     * Показать прогресс проверки строк файла и предпросмотр импорта
      */
     async getContactsImportFileStatus(requestParameters: GetContactsImportFileStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactFilePreviewStateDto> {
         const response = await this.getContactsImportFileStatusRaw(requestParameters, initOverrides);
@@ -6091,8 +4800,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . 20 .
-     *
+     * Ответы на момент отправки по доступным каналам проекта. До 20 заявок на страницу.
+     * Заявки контакта с лендингов
      */
     async getLandingFormsRaw(requestParameters: GetLandingFormsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingFormHistoryDto>> {
         if (requestParameters['contactId'] == null) {
@@ -6125,24 +4834,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/{contactId}/landing-forms`.replace(`{${"contactId"}}`, encodeURIComponent(String(requestParameters['contactId']))),
             method: 'GET',
@@ -6154,8 +4846,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . 20 .
-     *
+     * Ответы на момент отправки по доступным каналам проекта. До 20 заявок на страницу.
+     * Заявки контакта с лендингов
      */
     async getLandingForms(requestParameters: GetLandingFormsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingFormHistoryDto> {
         const response = await this.getLandingFormsRaw(requestParameters, initOverrides);
@@ -6163,8 +4855,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * parent_id utm_source, parent_id . q . , , .
-     * UTM-
+     * Без parent_id возвращает utm_source, с parent_id — следующий уровень выбранной ветки. Поиск q возвращает полные подходящие пути. Результат учитывает каналы, сегменты, состояние членства и права пользователя.
+     * Получить доступные UTM-метки контактов
      */
     async getSubscriptionUtmTreeRaw(requestParameters: GetSubscriptionUtmTreeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactSubscriptionUtmTreeResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -6218,24 +4910,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/subscription-utm/tree`,
             method: 'GET',
@@ -6247,8 +4922,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * parent_id utm_source, parent_id . q . , , .
-     * UTM-
+     * Без parent_id возвращает utm_source, с parent_id — следующий уровень выбранной ветки. Поиск q возвращает полные подходящие пути. Результат учитывает каналы, сегменты, состояние членства и права пользователя.
+     * Получить доступные UTM-метки контактов
      */
     async getSubscriptionUtmTree(requestParameters: GetSubscriptionUtmTreeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactSubscriptionUtmTreeResponseDto> {
         const response = await this.getSubscriptionUtmTreeRaw(requestParameters, initOverrides);
@@ -6256,8 +4931,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * ID contact_id. UUID channel_id. channel_id , . dialog_id .
-     *
+     * Укажите ID контакта в contact_id. Для отправки через конкретный канал укажите его полный UUID отдельно в channel_id. Без channel_id система выберет доступный личный диалог с учётом входящих сообщений, подписки и прав на отправку. В ответе вернётся dialog_id выбранной переписки.
+     * Отправить сообщение контакту
      */
     async messagesRaw(requestParameters: MessagesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactMessageResultDto>> {
         if (requestParameters['sendContactMessageDto'] == null) {
@@ -6277,24 +4952,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialogs"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialogs"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialogs"]],["oauth2-user",["can_manage_dialogs"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/messages`,
             method: 'POST',
@@ -6307,8 +4965,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * ID contact_id. UUID channel_id. channel_id , . dialog_id .
-     *
+     * Укажите ID контакта в contact_id. Для отправки через конкретный канал укажите его полный UUID отдельно в channel_id. Без channel_id система выберет доступный личный диалог с учётом входящих сообщений, подписки и прав на отправку. В ответе вернётся dialog_id выбранной переписки.
+     * Отправить сообщение контакту
      */
     async messages(requestParameters: MessagesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactMessageResultDto> {
         const response = await this.messagesRaw(requestParameters, initOverrides);
@@ -6316,8 +4974,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * prepare_id. .
-     *
+     * Требуется личное подтверждение и prepare_id. Повтор возвращает исходный процесс.
+     * Подтвердить подготовленное действие в кабинете
      */
     async refreshRaw(requestParameters: RefreshRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>> {
         if (requestParameters['confirmBulkOperationDto'] == null) {
@@ -6337,24 +4995,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/refresh`,
             method: 'POST',
@@ -6367,8 +5008,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * prepare_id. .
-     *
+     * Требуется личное подтверждение и prepare_id. Повтор возвращает исходный процесс.
+     * Подтвердить подготовленное действие в кабинете
      */
     async refresh(requestParameters: RefreshRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto> {
         const response = await this.refreshRaw(requestParameters, initOverrides);
@@ -6376,8 +5017,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . 50 contact_ids selection_ref . channel_ids. total include_total.
-     *
+     * Ищет контакты по фильтрам и доступным каналам. Для точного выбора передайте до 50 contact_ids или selection_ref временной выборки. Для выбора канала задайте channel_ids. Точный total вычисляется по include_total.
+     * Поиск контактов
      */
     async searchRaw(requestParameters: SearchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactSearchPageDto>> {
         if (requestParameters['searchContactsDto'] == null) {
@@ -6397,24 +5038,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/search`,
             method: 'POST',
@@ -6427,8 +5051,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . 50 contact_ids selection_ref . channel_ids. total include_total.
-     *
+     * Ищет контакты по фильтрам и доступным каналам. Для точного выбора передайте до 50 contact_ids или selection_ref временной выборки. Для выбора канала задайте channel_ids. Точный total вычисляется по include_total.
+     * Поиск контактов
      */
     async search(requestParameters: SearchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactSearchPageDto> {
         const response = await this.searchRaw(requestParameters, initOverrides);
@@ -6436,8 +5060,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . .
-     *
+     * Возвращает отдельную выборку контактов по автоматизации, шагу и статусу. Общие фильтры контактов к ней не применяются.
+     * Найти контактов по состоянию автоматизации
      */
     async searchByAutomationRaw(requestParameters: SearchByAutomationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SearchContactsByAutomationResponseDto>> {
         if (requestParameters['searchContactsByAutomationDto'] == null) {
@@ -6457,24 +5081,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/search/by-automation`,
             method: 'POST',
@@ -6487,8 +5094,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . .
-     *
+     * Возвращает отдельную выборку контактов по автоматизации, шагу и статусу. Общие фильтры контактов к ней не применяются.
+     * Найти контактов по состоянию автоматизации
      */
     async searchByAutomation(requestParameters: SearchByAutomationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SearchContactsByAutomationResponseDto> {
         const response = await this.searchByAutomationRaw(requestParameters, initOverrides);
@@ -6496,8 +5103,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , . run_id . , contact_id result, delivered read.
-     *
+     * Показывает, кому доставили сообщение рассылки, кто его прочитал и у кого отправка завершилась ошибкой. По run_id возвращает страницу получателей запуска и итоги по каналам. Можно выбрать каналы, проверить одного контакта по contact_id или отобрать получателей по result, например delivered или read.
+     * Показать результаты отправки по получателям запуска рассылки
      */
     async searchByDeliveryRaw(requestParameters: SearchByDeliveryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SearchContactsByDeliveryResponseDto>> {
         if (requestParameters['searchContactsByDeliveryDto'] == null) {
@@ -6517,24 +5124,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/search/by-delivery`,
             method: 'POST',
@@ -6547,8 +5137,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , . run_id . , contact_id result, delivered read.
-     *
+     * Показывает, кому доставили сообщение рассылки, кто его прочитал и у кого отправка завершилась ошибкой. По run_id возвращает страницу получателей запуска и итоги по каналам. Можно выбрать каналы, проверить одного контакта по contact_id или отобрать получателей по result, например delivered или read.
+     * Показать результаты отправки по получателям запуска рассылки
      */
     async searchByDelivery(requestParameters: SearchByDeliveryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SearchContactsByDeliveryResponseDto> {
         const response = await this.searchByDeliveryRaw(requestParameters, initOverrides);
@@ -6556,8 +5146,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * prepare_id. .
-     *
+     * Требуется личное подтверждение и prepare_id. Повтор возвращает исходный процесс.
+     * Подтвердить подготовленное действие в кабинете
      */
     async segmentOperationRaw(requestParameters: SegmentOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>> {
         if (requestParameters['confirmBulkOperationDto'] == null) {
@@ -6577,24 +5167,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/segment-operation`,
             method: 'POST',
@@ -6607,8 +5180,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * prepare_id. .
-     *
+     * Требуется личное подтверждение и prepare_id. Повтор возвращает исходный процесс.
+     * Подтвердить подготовленное действие в кабинете
      */
     async segmentOperation(requestParameters: SegmentOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto> {
         const response = await this.segmentOperationRaw(requestParameters, initOverrides);
@@ -6616,8 +5189,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . . . . .
-     *
+     * Добавляет контакт в сегмент сразу для всех его каналов. Достаточно права управления контактами в одном действующем канале контакта. Вступление может запустить автоматизацию. Без указания канала или диалога агент не назначается и ответ на подписку не отправляется. Сегмент должен быть из того же проекта и допускать ручное изменение состава.
+     * Добавить доступного контакта в сегмент
      */
     async segmentsRaw(requestParameters: SegmentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactResponseDto>> {
         if (requestParameters['contactId'] == null) {
@@ -6642,24 +5215,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/{contact_id}/segments/{segmentId}`.replace(`{${"contact_id"}}`, encodeURIComponent(String(requestParameters['contactId']))).replace(`{${"segmentId"}}`, encodeURIComponent(String(requestParameters['segmentId']))),
             method: 'POST',
@@ -6671,8 +5227,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . . . . .
-     *
+     * Добавляет контакт в сегмент сразу для всех его каналов. Достаточно права управления контактами в одном действующем канале контакта. Вступление может запустить автоматизацию. Без указания канала или диалога агент не назначается и ответ на подписку не отправляется. Сегмент должен быть из того же проекта и допускать ручное изменение состава.
+     * Добавить доступного контакта в сегмент
      */
     async segments(requestParameters: SegmentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactResponseDto> {
         const response = await this.segmentsRaw(requestParameters, initOverrides);
@@ -6680,8 +5236,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , 50 ID. total selection_ref 24 . . filters.selection_ref, selection_ref senler.openContacts.
-     * ID
+     * Для точного списка, который нельзя выразить обычными фильтрами, в том числе для более чем 50 ID. Возвращает total и selection_ref на 24 часа. При просмотре заново проверяются права на каналы. Для поиска передайте filters.selection_ref, для открытия списка в кабинете — selection_ref в senler.openContacts.
+     * Создать временную выборку контактов по ID
      */
     async selectionsRaw(requestParameters: SelectionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactSelectionDto>> {
         if (requestParameters['createContactSelectionDto'] == null) {
@@ -6701,24 +5257,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/selections`,
             method: 'POST',
@@ -6731,8 +5270,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , 50 ID. total selection_ref 24 . . filters.selection_ref, selection_ref senler.openContacts.
-     * ID
+     * Для точного списка, который нельзя выразить обычными фильтрами, в том числе для более чем 50 ID. Возвращает total и selection_ref на 24 часа. При просмотре заново проверяются права на каналы. Для поиска передайте filters.selection_ref, для открытия списка в кабинете — selection_ref в senler.openContacts.
+     * Создать временную выборку контактов по ID
      */
     async selections(requestParameters: SelectionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactSelectionDto> {
         const response = await this.selectionsRaw(requestParameters, initOverrides);
@@ -6740,8 +5279,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * id . , POST /api/contacts/{contact_id}/actions/{action}.
-     *
+     * В поле id возвращается идентификатор процесса. Чтобы применить действие напрямую, используйте POST /api/contacts/{contact_id}/actions/{action}.
+     * Создать процесс для действия приложения над одним контактом
      */
     async singleOperationRaw(requestParameters: SingleOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>> {
         if (requestParameters['executeSingleContactOperationDto'] == null) {
@@ -6761,24 +5300,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/single-operation`,
             method: 'POST',
@@ -6791,8 +5313,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * id . , POST /api/contacts/{contact_id}/actions/{action}.
-     *
+     * В поле id возвращается идентификатор процесса. Чтобы применить действие напрямую, используйте POST /api/contacts/{contact_id}/actions/{action}.
+     * Создать процесс для действия приложения над одним контактом
      */
     async singleOperation(requestParameters: SingleOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto> {
         const response = await this.singleOperationRaw(requestParameters, initOverrides);
@@ -6800,8 +5322,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Читает результат ранее запущенного действия без повторного выполнения.
+     * Получить результат действия приложения для одного контакта
      */
     async singleOperationResultRaw(requestParameters: SingleOperationResultRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SingleContactOperationResultDto>> {
         if (requestParameters['getSingleContactResultDto'] == null) {
@@ -6821,24 +5343,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/single-operation/result`,
             method: 'POST',
@@ -6851,8 +5356,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Читает результат ранее запущенного действия без повторного выполнения.
+     * Получить результат действия приложения для одного контакта
      */
     async singleOperationResult(requestParameters: SingleOperationResultRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SingleContactOperationResultDto> {
         const response = await this.singleOperationResultRaw(requestParameters, initOverrides);
@@ -6860,8 +5365,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . . .
-     *
+     * Укажите проект и контакт. Одним запросом меняйте одно поле. Для изменения достаточно права управления контактами хотя бы в одном из каналов контакта.
+     * Изменить общее поле контакта
      */
     async updateProfileRaw(requestParameters: UpdateProfileRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<EditedContactDto>> {
         if (requestParameters['editContactDto'] == null) {
@@ -6881,24 +5386,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/profile`,
             method: 'PATCH',
@@ -6911,8 +5399,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . . .
-     *
+     * Укажите проект и контакт. Одним запросом меняйте одно поле. Для изменения достаточно права управления контактами хотя бы в одном из каналов контакта.
+     * Изменить общее поле контакта
      */
     async updateProfile(requestParameters: UpdateProfileRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<EditedContactDto> {
         const response = await this.updateProfileRaw(requestParameters, initOverrides);
@@ -6920,8 +5408,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , (VK), .  ** :** VK  **:** - ( ) - 403 Forbidden - (is_new: false) - , (is_new: false)
-     *
+     * Проверяет, разрешил ли пользователь сообщения от сообщества (VK), и добавляет контакта в канал.  **Поддерживаемые платформы:** VK  **Поведение:** - Если пользователь разрешил сообщения → создаёт контакта (или обновляет существующего) и возвращает данные - Если пользователь НЕ разрешил → 403 Forbidden - Если контакт уже существует и подписан → возвращает существующего (is_new: false) - Если контакт существует, но отписан → обновляет статус подписки и возвращает (is_new: false)
+     * Проверить подписку и добавить контакта
      */
     async verifySubscriptionRaw(requestParameters: VerifySubscriptionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<VerifySubscriptionAndAddResponseDto>> {
         if (requestParameters['verifySubscriptionAndAddDto'] == null) {
@@ -6941,24 +5429,7 @@ export class ContactsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contacts/verify-subscription`,
             method: 'POST',
@@ -6971,8 +5442,8 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , (VK), .  ** :** VK  **:** - ( ) - 403 Forbidden - (is_new: false) - , (is_new: false)
-     *
+     * Проверяет, разрешил ли пользователь сообщения от сообщества (VK), и добавляет контакта в канал.  **Поддерживаемые платформы:** VK  **Поведение:** - Если пользователь разрешил сообщения → создаёт контакта (или обновляет существующего) и возвращает данные - Если пользователь НЕ разрешил → 403 Forbidden - Если контакт уже существует и подписан → возвращает существующего (is_new: false) - Если контакт существует, но отписан → обновляет статус подписки и возвращает (is_new: false)
+     * Проверить подписку и добавить контакта
      */
     async verifySubscription(requestParameters: VerifySubscriptionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<VerifySubscriptionAndAddResponseDto> {
         const response = await this.verifySubscriptionRaw(requestParameters, initOverrides);

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,31 +22,31 @@ import {
 } from './SummarizationResponseDto';
 
 /**
- * SummarizationHistoryResponseDto.
+ * Поле SummarizationHistoryResponseDto.
  * @export
  * @interface SummarizationHistoryResponseDto
  */
 export interface SummarizationHistoryResponseDto {
     /**
-     *
+     * Список суммаризаций
      * @type {Array<SummarizationResponseDto>}
      * @memberof SummarizationHistoryResponseDto
      */
     items: Array<SummarizationResponseDto>;
     /**
-     *
+     * Общее количество
      * @type {number}
      * @memberof SummarizationHistoryResponseDto
      */
     total: number;
     /**
-     *
+     * Лимит
      * @type {number}
      * @memberof SummarizationHistoryResponseDto
      */
     limit: number;
     /**
-     *
+     * Смещение
      * @type {number}
      * @memberof SummarizationHistoryResponseDto
      */

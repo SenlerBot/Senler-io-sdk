@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,37 +10,37 @@
  * Do not edit the class manually.
  */
 /**
- * ContactSubscriptionUtmDto.
+ * Поле ContactSubscriptionUtmDto.
  * @export
  * @interface ContactSubscriptionUtmDto
  */
 export interface ContactSubscriptionUtmDto {
     /**
-     * (utm_source)
+     * Источник (utm_source)
      * @type {string}
      * @memberof ContactSubscriptionUtmDto
      */
     utmSource: string | null;
     /**
-     * (utm_medium)
+     * Канал трафика (utm_medium)
      * @type {string}
      * @memberof ContactSubscriptionUtmDto
      */
     utmMedium: string | null;
     /**
-     * (utm_campaign)
+     * Кампания (utm_campaign)
      * @type {string}
      * @memberof ContactSubscriptionUtmDto
      */
     utmCampaign: string | null;
     /**
-     * (utm_content)
+     * Содержание (utm_content)
      * @type {string}
      * @memberof ContactSubscriptionUtmDto
      */
     utmContent: string | null;
     /**
-     * (utm_term)
+     * Ключевое слово (utm_term)
      * @type {string}
      * @memberof ContactSubscriptionUtmDto
      */

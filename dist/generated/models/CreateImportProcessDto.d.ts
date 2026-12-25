@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,19 +10,19 @@
  * Do not edit the class manually.
  */
 /**
- * CreateImportProcessDto.
+ * Поле CreateImportProcessDto.
  * @export
  * @interface CreateImportProcessDto
  */
 export interface CreateImportProcessDto {
     /**
-     * UUID
+     * UUID канала
      * @type {string}
      * @memberof CreateImportProcessDto
      */
     channelId: string;
     /**
-     * . . MAX chatId, - userId.
+     * Уникальный массив внешних идентификаторов платформы. Значения тримятся. Для MAX передавай chatId, для остальных платформ - userId.
      * @type {Array<string>}
      * @memberof CreateImportProcessDto
      */

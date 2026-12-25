@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,25 +14,25 @@
 
 import { mapValues } from '../runtime';
 /**
- * GetUploadUrlResponseDto.
+ * Поле GetUploadUrlResponseDto.
  * @export
  * @interface GetUploadUrlResponseDto
  */
 export interface GetUploadUrlResponseDto {
     /**
-     * ID
+     * ID загрузки для подтверждения
      * @type {string}
      * @memberof GetUploadUrlResponseDto
      */
     uploadId: string;
     /**
-     * S3- PUT-
+     * Временная S3-ссылка для прямой загрузки файла PUT-запросом
      * @type {string}
      * @memberof GetUploadUrlResponseDto
      */
     uploadUrl: string;
     /**
-     * URL
+     * Время действия URL в секундах
      * @type {number}
      * @memberof GetUploadUrlResponseDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,19 +14,19 @@
 
 import { mapValues } from '../runtime';
 /**
- * ReplaceAppVersionResourceDto.
+ * Поле ReplaceAppVersionResourceDto.
  * @export
  * @interface ReplaceAppVersionResourceDto
  */
 export interface ReplaceAppVersionResourceDto {
     /**
-     * ID ,
+     * Стабильный ID ресурса приложения, идентичность которого нужно сохранить
      * @type {string}
      * @memberof ReplaceAppVersionResourceDto
      */
     appResourceId: string;
     /**
-     * ID
+     * ID новой исходной сущности того же типа
      * @type {string}
      * @memberof ReplaceAppVersionResourceDto
      */

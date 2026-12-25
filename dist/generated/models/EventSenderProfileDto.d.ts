@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,61 +10,61 @@
  * Do not edit the class manually.
  */
 /**
- * EventSenderProfileDto.
+ * Поле EventSenderProfileDto.
  * @export
  * @interface EventSenderProfileDto
  */
 export interface EventSenderProfileDto {
     /**
-     *
+     * Имя отправителя
      * @type {string}
      * @memberof EventSenderProfileDto
      */
     firstName?: string;
     /**
-     *
+     * Фамилия отправителя
      * @type {string}
      * @memberof EventSenderProfileDto
      */
     lastName?: string;
     /**
-     * @username
+     * @username или короткое имя платформенного отправителя
      * @type {string}
      * @memberof EventSenderProfileDto
      */
     username?: string;
     /**
-     * URL
+     * URL аватара
      * @type {string}
      * @memberof EventSenderProfileDto
      */
     avatarUrl?: string;
     /**
-     *
+     * Тип платформы отправителя
      * @type {string}
      * @memberof EventSenderProfileDto
      */
     platformType?: EventSenderProfileDtoPlatformTypeEnum;
     /**
-     * . .
+     * Заметка оператора по контакту. Заполняется только для сообщений контакта в истории диалога.
      * @type {string}
      * @memberof EventSenderProfileDto
      */
     operatorNotes?: string | null;
     /**
-     * space, sender.type=space
+     * Тип space, если sender.type=space
      * @type {string}
      * @memberof EventSenderProfileDto
      */
     spaceKind?: EventSenderProfileDtoSpaceKindEnum;
     /**
-     * space, sender.type=space
+     * Обобщенный тип space, если sender.type=space
      * @type {string}
      * @memberof EventSenderProfileDto
      */
     spaceType?: EventSenderProfileDtoSpaceTypeEnum;
     /**
-     * , sender.type=space
+     * Ссылка на платформенный объект, если sender.type=space
      * @type {string}
      * @memberof EventSenderProfileDto
      */

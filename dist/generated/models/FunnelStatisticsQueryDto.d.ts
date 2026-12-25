@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,37 +11,37 @@
  */
 import type { ContactSubscriptionUtmPathDto } from './ContactSubscriptionUtmPathDto';
 /**
- * FunnelStatisticsQueryDto.
+ * Поле FunnelStatisticsQueryDto.
  * @export
  * @interface FunnelStatisticsQueryDto
  */
 export interface FunnelStatisticsQueryDto {
     /**
-     * .
+     * Контакты с любым из маркеров. В истории используются маркеры на момент перехода
      * @type {Array<string>}
      * @memberof FunnelStatisticsQueryDto
      */
     markerIds?: Array<string>;
     /**
-     *
+     * Включить контактов без маркеров
      * @type {boolean}
      * @memberof FunnelStatisticsQueryDto
      */
     withoutMarkers?: boolean;
     /**
-     *
+     * Начало периода включительно
      * @type {Date}
      * @memberof FunnelStatisticsQueryDto
      */
     from: Date;
     /**
-     *
+     * Конец периода исключительно
      * @type {Date}
      * @memberof FunnelStatisticsQueryDto
      */
     to: Date;
     /**
-     * UTM-
+     * UTM-ветки входа в воронку
      * @type {Array<ContactSubscriptionUtmPathDto>}
      * @memberof FunnelStatisticsQueryDto
      */

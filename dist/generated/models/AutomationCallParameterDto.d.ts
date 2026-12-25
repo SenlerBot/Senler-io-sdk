@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,37 +10,37 @@
  * Do not edit the class manually.
  */
 /**
- * AutomationCallParameterDto.
+ * Поле AutomationCallParameterDto.
  * @export
  * @interface AutomationCallParameterDto
  */
 export interface AutomationCallParameterDto {
     /**
-     *
+     * Имя параметра и переменной процесса
      * @type {string}
      * @memberof AutomationCallParameterDto
      */
     name: string;
     /**
-     *
+     * Тип значения
      * @type {string}
      * @memberof AutomationCallParameterDto
      */
     type: AutomationCallParameterDtoTypeEnum;
     /**
-     *
+     * Описание значения для агента
      * @type {string}
      * @memberof AutomationCallParameterDto
      */
     description: string;
     /**
-     *
+     * Обязательный параметр
      * @type {boolean}
      * @memberof AutomationCallParameterDto
      */
     required: boolean;
     /**
-     * ; (mixed type)
+     * Значение по умолчанию; тип проверяется по объявлению параметра (mixed type)
      * @type {{ [key: string]: any; }}
      * @memberof AutomationCallParameterDto
      */

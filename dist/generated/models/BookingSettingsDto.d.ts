@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,55 +10,55 @@
  * Do not edit the class manually.
  */
 /**
- * BookingSettingsDto.
+ * Поле BookingSettingsDto.
  * @export
  * @interface BookingSettingsDto
  */
 export interface BookingSettingsDto {
     /**
-     *
+     * Шаг доступных интервалов в минутах
      * @type {number}
      * @memberof BookingSettingsDto
      */
     slotStepMinutes: number;
     /**
-     *
+     * Горизонт записи в днях
      * @type {number}
      * @memberof BookingSettingsDto
      */
     bookingHorizonDays: number;
     /**
-     *
+     * Минимальное время до начала в минутах
      * @type {number}
      * @memberof BookingSettingsDto
      */
     minAdvanceMinutes: number;
     /**
-     *
+     * Клиентская отмена не позднее указанного количества минут до начала
      * @type {number}
      * @memberof BookingSettingsDto
      */
     cancelBeforeMinutes: number;
     /**
-     *
+     * Автоматически подтверждать новые записи
      * @type {boolean}
      * @memberof BookingSettingsDto
      */
     autoConfirm: boolean;
     /**
-     * IANA
+     * Часовой пояс проекта IANA
      * @type {string}
      * @memberof BookingSettingsDto
      */
     readonly timezone: string;
     /**
-     * ; 0,
+     * Версия настроек; 0, если еще не сохранены
      * @type {number}
      * @memberof BookingSettingsDto
      */
     revision: number;
     /**
-     * . .
+     * Валюта новых услуг. По умолчанию используется валюта оплаты проекта.
      * @type {string}
      * @memberof BookingSettingsDto
      */

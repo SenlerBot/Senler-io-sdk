@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -75,8 +76,8 @@ export interface UpdateRestoreRequest {
 export class AgentAssignmentRulesApi extends runtime.BaseAPI {
 
     /**
-     * . channel_id segment_id; , .
-     *
+     * Создает новое правило автоматического назначения агента. Область действия задается полем channel_id или segment_id; если оба поля не указаны, правило действует на весь проект.
+     * Создать правило автоназначения
      */
     async agentAssignmentRulesCreateRaw(requestParameters: AgentAssignmentRulesCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentAssignmentRuleResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -107,24 +108,7 @@ export class AgentAssignmentRulesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/assignment-rules`,
             method: 'POST',
@@ -137,8 +121,8 @@ export class AgentAssignmentRulesApi extends runtime.BaseAPI {
     }
 
     /**
-     * . channel_id segment_id; , .
-     *
+     * Создает новое правило автоматического назначения агента. Область действия задается полем channel_id или segment_id; если оба поля не указаны, правило действует на весь проект.
+     * Создать правило автоназначения
      */
     async agentAssignmentRulesCreate(requestParameters: AgentAssignmentRulesCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentAssignmentRuleResponseDto> {
         const response = await this.agentAssignmentRulesCreateRaw(requestParameters, initOverrides);
@@ -146,8 +130,8 @@ export class AgentAssignmentRulesApi extends runtime.BaseAPI {
     }
 
     /**
-     * ruleId . .
-     *
+     * По ruleId убирает одно правило автоматического назначения. Удаление обратимо.
+     * Удалить правило автоназначения
      */
     async agentAssignmentRulesDeactivateRaw(requestParameters: AgentAssignmentRulesDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SuccessResponseDto>> {
         if (requestParameters['ruleId'] == null) {
@@ -165,24 +149,7 @@ export class AgentAssignmentRulesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/assignment-rules/{ruleId}`.replace(`{${"ruleId"}}`, encodeURIComponent(String(requestParameters['ruleId']))),
             method: 'DELETE',
@@ -194,8 +161,8 @@ export class AgentAssignmentRulesApi extends runtime.BaseAPI {
     }
 
     /**
-     * ruleId . .
-     *
+     * По ruleId убирает одно правило автоматического назначения. Удаление обратимо.
+     * Удалить правило автоназначения
      */
     async agentAssignmentRulesDeactivate(requestParameters: AgentAssignmentRulesDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuccessResponseDto> {
         const response = await this.agentAssignmentRulesDeactivateRaw(requestParameters, initOverrides);
@@ -203,8 +170,8 @@ export class AgentAssignmentRulesApi extends runtime.BaseAPI {
     }
 
     /**
-     * ruleId , (agent_id), . is_active , .
-     * ID
+     * По ruleId можно узнать, какой агент привязан к правилу назначения (agent_id), для каких диалогов и в какой роли он назначается. Поле is_active позволяет проверить, активно ли правило автоназначения.
+     * Получить правило автоназначения агента по ID
      */
     async agentAssignmentRulesGetByIdRaw(requestParameters: AgentAssignmentRulesGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentAssignmentRuleResponseDto>> {
         if (requestParameters['ruleId'] == null) {
@@ -222,24 +189,7 @@ export class AgentAssignmentRulesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/assignment-rules/{ruleId}`.replace(`{${"ruleId"}}`, encodeURIComponent(String(requestParameters['ruleId']))),
             method: 'GET',
@@ -251,8 +201,8 @@ export class AgentAssignmentRulesApi extends runtime.BaseAPI {
     }
 
     /**
-     * ruleId , (agent_id), . is_active , .
-     * ID
+     * По ruleId можно узнать, какой агент привязан к правилу назначения (agent_id), для каких диалогов и в какой роли он назначается. Поле is_active позволяет проверить, активно ли правило автоназначения.
+     * Получить правило автоназначения агента по ID
      */
     async agentAssignmentRulesGetById(requestParameters: AgentAssignmentRulesGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentAssignmentRuleResponseDto> {
         const response = await this.agentAssignmentRulesGetByIdRaw(requestParameters, initOverrides);
@@ -260,8 +210,8 @@ export class AgentAssignmentRulesApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , .
-     *
+     * Возвращает список правил назначения агентов в проекте. Включает правило по умолчанию, правила для сегментов и исключения для каналов.
+     * Получить все правила автоназначения проекта
      */
     async agentAssignmentRulesListRaw(requestParameters: AgentAssignmentRulesListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentAssignmentRulesListDto>> {
         if (requestParameters['projectId'] == null) {
@@ -283,24 +233,7 @@ export class AgentAssignmentRulesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/assignment-rules`,
             method: 'GET',
@@ -312,8 +245,8 @@ export class AgentAssignmentRulesApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , .
-     *
+     * Возвращает список правил назначения агентов в проекте. Включает правило по умолчанию, правила для сегментов и исключения для каналов.
+     * Получить все правила автоназначения проекта
      */
     async agentAssignmentRulesList(requestParameters: AgentAssignmentRulesListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentAssignmentRulesListDto> {
         const response = await this.agentAssignmentRulesListRaw(requestParameters, initOverrides);
@@ -321,8 +254,8 @@ export class AgentAssignmentRulesApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . , is_active=false, is_active=true. agent_id=null .
-     *
+     * Позволяет заменить агента, изменить тип диалогов или приостановить правило автоматического назначения. Чтобы временно отключить правило, передайте is_active=false, чтобы снова включить — is_active=true. При agent_id=null диалог остаётся без агента для этой роли.
+     * Изменить правило автоназначения агента
      */
     async agentAssignmentRulesUpdateRaw(requestParameters: AgentAssignmentRulesUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentAssignmentRuleResponseDto>> {
         if (requestParameters['ruleId'] == null) {
@@ -349,24 +282,7 @@ export class AgentAssignmentRulesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/assignment-rules/{ruleId}`.replace(`{${"ruleId"}}`, encodeURIComponent(String(requestParameters['ruleId']))),
             method: 'PATCH',
@@ -379,8 +295,8 @@ export class AgentAssignmentRulesApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . , is_active=false, is_active=true. agent_id=null .
-     *
+     * Позволяет заменить агента, изменить тип диалогов или приостановить правило автоматического назначения. Чтобы временно отключить правило, передайте is_active=false, чтобы снова включить — is_active=true. При agent_id=null диалог остаётся без агента для этой роли.
+     * Изменить правило автоназначения агента
      */
     async agentAssignmentRulesUpdate(requestParameters: AgentAssignmentRulesUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentAssignmentRuleResponseDto> {
         const response = await this.agentAssignmentRulesUpdateRaw(requestParameters, initOverrides);
@@ -388,8 +304,8 @@ export class AgentAssignmentRulesApi extends runtime.BaseAPI {
     }
 
     /**
-     * , ruleId. , is_active.
-     *
+     * Чтобы отменить удаление правила автоназначения, передайте ruleId. Возвращает восстановленное правило и его настройки, включая признак активности is_active.
+     * Восстановить удалённое правило автоназначения агента
      */
     async updateRestoreRaw(requestParameters: UpdateRestoreRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentAssignmentRuleResponseDto>> {
         if (requestParameters['ruleId'] == null) {
@@ -407,24 +323,7 @@ export class AgentAssignmentRulesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/assignment-rules/{ruleId}/restore`.replace(`{${"ruleId"}}`, encodeURIComponent(String(requestParameters['ruleId']))),
             method: 'PATCH',
@@ -436,8 +335,8 @@ export class AgentAssignmentRulesApi extends runtime.BaseAPI {
     }
 
     /**
-     * , ruleId. , is_active.
-     *
+     * Чтобы отменить удаление правила автоназначения, передайте ruleId. Возвращает восстановленное правило и его настройки, включая признак активности is_active.
+     * Восстановить удалённое правило автоназначения агента
      */
     async updateRestore(requestParameters: UpdateRestoreRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentAssignmentRuleResponseDto> {
         const response = await this.updateRestoreRaw(requestParameters, initOverrides);

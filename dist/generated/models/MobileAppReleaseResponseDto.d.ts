@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,43 +10,43 @@
  * Do not edit the class manually.
  */
 /**
- * MobileAppReleaseResponseDto.
+ * Поле MobileAppReleaseResponseDto.
  * @export
  * @interface MobileAppReleaseResponseDto
  */
 export interface MobileAppReleaseResponseDto {
     /**
-     *
+     * Мобильная платформа
      * @type {string}
      * @memberof MobileAppReleaseResponseDto
      */
     platform: MobileAppReleaseResponseDtoPlatformEnum;
     /**
-     * ,
+     * Версия приложения, доступная внешним тестировщикам
      * @type {string}
      * @memberof MobileAppReleaseResponseDto
      */
     versionName: string | null;
     /**
-     * ,
+     * Номер сборки, доступной внешним тестировщикам
      * @type {string}
      * @memberof MobileAppReleaseResponseDto
      */
     buildNumber: string | null;
     /**
-     * App Store Connect
+     * Дата загрузки выбранной сборки в App Store Connect
      * @type {Date}
      * @memberof MobileAppReleaseResponseDto
      */
     sourceUploadedAt: Date | null;
     /**
-     * TestFlight
+     * Дата окончания доступности сборки в TestFlight
      * @type {Date}
      * @memberof MobileAppReleaseResponseDto
      */
     expiresAt: Date | null;
     /**
-     * App Store Connect
+     * Дата последней успешной синхронизации с App Store Connect
      * @type {Date}
      * @memberof MobileAppReleaseResponseDto
      */

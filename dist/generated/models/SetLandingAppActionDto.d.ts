@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,25 +12,25 @@
 import type { LandingAppBindingDto } from './LandingAppBindingDto';
 import type { LandingButtonContentDto } from './LandingButtonContentDto';
 /**
- * SetLandingAppActionDto.
+ * Поле SetLandingAppActionDto.
  * @export
  * @interface SetLandingAppActionDto
  */
 export interface SetLandingAppActionDto {
     /**
-     * revision . 409 .
+     * Текущая revision блока из последнего чтения или ответа записи. При конфликте 409 перечитайте блок перед повтором.
      * @type {number}
      * @memberof SetLandingAppActionDto
      */
     expectedRevision: number;
     /**
-     * , .
+     * Визуальная кнопка, сохраняемая атомарно вместе с действием.
      * @type {LandingButtonContentDto}
      * @memberof SetLandingAppActionDto
      */
     button: LandingButtonContentDto;
     /**
-     *
+     * Подключение и настройки действия
      * @type {LandingAppBindingDto}
      * @memberof SetLandingAppActionDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,61 +11,61 @@
  */
 import type { ContactSubscriptionUtmPathDto } from './ContactSubscriptionUtmPathDto';
 /**
- * DeliveryAudienceFilterDto.
+ * Поле DeliveryAudienceFilterDto.
  * @export
  * @interface DeliveryAudienceFilterDto
  */
 export interface DeliveryAudienceFilterDto {
     /**
-     *
+     * Исключить действующих участников любого из указанных сегментов
      * @type {Array<string>}
      * @memberof DeliveryAudienceFilterDto
      */
     excludeSegmentIds?: Array<string>;
     /**
-     * , . ID , 24 . channel_id, .
+     * Чтобы не ограничивать выборку, пропустите поле. Каждый элемент — ID контакта в проекте, 24 шестнадцатеричных символа. Канал указывается отдельно в channel_id, если метод поддерживает выбор канала.
      * @type {Array<string>}
      * @memberof DeliveryAudienceFilterDto
      */
     contactIds?: Array<string>;
     /**
-     * UUID .
+     * UUID каналов. Один или несколько
      * @type {Array<string>}
      * @memberof DeliveryAudienceFilterDto
      */
     channelIds?: Array<string>;
     /**
-     *
+     * Тип канала
      * @type {string}
      * @memberof DeliveryAudienceFilterDto
      */
     channelType?: DeliveryAudienceFilterDtoChannelTypeEnum;
     /**
-     * ID (ObjectId, 20 )
+     * Фильтр по ID сегмента (ObjectId, массив до 20 элементов)
      * @type {Array<string>}
      * @memberof DeliveryAudienceFilterDto
      */
     segmentId?: Array<string>;
     /**
-     * : true = , false =
+     * Фильтр по членству в сегменте: true = текущий участник, false = бывший
      * @type {boolean}
      * @memberof DeliveryAudienceFilterDto
      */
     segmentIsMember?: boolean;
     /**
-     * ,
+     * Фильтр по сегментам, для которых контакт ожидает принятия соглашений
      * @type {Array<string>}
      * @memberof DeliveryAudienceFilterDto
      */
     pendingSegmentId?: Array<string>;
     /**
-     * UTM- . . .
+     * UTM-метки перехода. Достаточно совпадения одной ветки. При отборе по подписке проверяются метки вступления в тот же сегмент.
      * @type {Array<ContactSubscriptionUtmPathDto>}
      * @memberof DeliveryAudienceFilterDto
      */
     utmPaths?: Array<ContactSubscriptionUtmPathDto>;
     /**
-     * utm_paths. .
+     * Каналы перехода для utm_paths. Без этого условия учитываются все доступные источники независимо от канала доставки.
      * @type {Array<string>}
      * @memberof DeliveryAudienceFilterDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,25 +14,25 @@
 
 import { mapValues } from '../runtime';
 /**
- * DirectSubscriptionUnavailableLinkDto.
+ * Поле DirectSubscriptionUnavailableLinkDto.
  * @export
  * @interface DirectSubscriptionUnavailableLinkDto
  */
 export interface DirectSubscriptionUnavailableLinkDto {
     /**
-     * : vk_messages_external, vk_messages_direct, telegram_bot_subscription, max_bot_subscription.
+     * Допустимые значения: vk_messages_external, vk_messages_direct, telegram_bot_subscription, max_bot_subscription.
      * @type {string}
      * @memberof DirectSubscriptionUnavailableLinkDto
      */
     kind: DirectSubscriptionUnavailableLinkDtoKindEnum;
     /**
-     * : unavailable.
+     * Допустимые значения: unavailable.
      * @type {string}
      * @memberof DirectSubscriptionUnavailableLinkDto
      */
     status: DirectSubscriptionUnavailableLinkDtoStatusEnum;
     /**
-     * : channel_paused, channel_token_not_found, vk_group_identity_missing, telegram_bot_username_missing, max_bot_username_missing.
+     * Допустимые значения: channel_paused, channel_token_not_found, vk_group_identity_missing, telegram_bot_username_missing, max_bot_username_missing.
      * @type {string}
      * @memberof DirectSubscriptionUnavailableLinkDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,19 +10,19 @@
  * Do not edit the class manually.
  */
 /**
- * LandingPublicationBlockRevisionDto.
+ * Поле LandingPublicationBlockRevisionDto.
  * @export
  * @interface LandingPublicationBlockRevisionDto
  */
 export interface LandingPublicationBlockRevisionDto {
     /**
-     * ID
+     * ID проверенного блока
      * @type {string}
      * @memberof LandingPublicationBlockRevisionDto
      */
     blockId: string;
     /**
-     *
+     * Проверенная ревизия блока
      * @type {number}
      * @memberof LandingPublicationBlockRevisionDto
      */

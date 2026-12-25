@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * AutomationRunVariableBindingDto.
+ * Поле AutomationRunVariableBindingDto.
  * @export
  * @interface AutomationRunVariableBindingDto
  */
 export interface AutomationRunVariableBindingDto {
     /**
-     * .
+     * Имя переменной в запускаемом процессе.
      * @type {string}
      * @memberof AutomationRunVariableBindingDto
      */
     targetVariableName: string;
     /**
-     * .
+     * Область исходной переменной.
      * @type {string}
      * @memberof AutomationRunVariableBindingDto
      */
     sourceVariableScope: AutomationRunVariableBindingDtoSourceVariableScopeEnum;
     /**
-     * .
+     * Имя исходной переменной или путь к вложенному значению.
      * @type {string}
      * @memberof AutomationRunVariableBindingDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,49 +10,49 @@
  * Do not edit the class manually.
  */
 /**
- * EventTriggerContextDto.
+ * Поле EventTriggerContextDto.
  * @export
  * @interface EventTriggerContextDto
  */
 export interface EventTriggerContextDto {
     /**
-     * trigger-
+     * Источник trigger-контекста
      * @type {string}
      * @memberof EventTriggerContextDto
      */
     source: EventTriggerContextDtoSourceEnum;
     /**
-     * trigger
+     * Логический ключ trigger
      * @type {string}
      * @memberof EventTriggerContextDto
      */
     key?: string;
     /**
-     *
+     * Ключ события платформы
      * @type {string}
      * @memberof EventTriggerContextDto
      */
     eventKey?: string;
     /**
-     *
+     * Имя триггера
      * @type {string}
      * @memberof EventTriggerContextDto
      */
     trigger?: string;
     /**
-     * trigger-
+     * Отображаемое имя trigger-источника
      * @type {string}
      * @memberof EventTriggerContextDto
      */
     displayName?: string;
     /**
-     *
+     * Стартовые данные
      * @type {string}
      * @memberof EventTriggerContextDto
      */
     startPayload?: string;
     /**
-     * trigger/source flow
+     * Ошибка trigger/source flow
      * @type {string}
      * @memberof EventTriggerContextDto
      */

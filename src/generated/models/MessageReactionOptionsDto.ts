@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,25 +14,25 @@
 
 import { mapValues } from '../runtime';
 /**
- * MessageReactionOptionsDto.
+ * Поле MessageReactionOptionsDto.
  * @export
  * @interface MessageReactionOptionsDto
  */
 export interface MessageReactionOptionsDto {
     /**
-     * , .
+     * Реакции, доступные собеседнику в этом канале и сообщении.
      * @type {Array<string>}
      * @memberof MessageReactionOptionsDto
      */
     emojis: Array<MessageReactionOptionsDtoEmojisEnum>;
     /**
-     * , .
+     * Реакции этого канала, которые оператор может снять с сообщения.
      * @type {Array<string>}
      * @memberof MessageReactionOptionsDto
      */
     selectedEmojis?: Array<MessageReactionOptionsDtoSelectedEmojisEnum>;
     /**
-     * .
+     * Идентификатор канала в списке авторов выбранных реакций.
      * @type {string}
      * @memberof MessageReactionOptionsDto
      */

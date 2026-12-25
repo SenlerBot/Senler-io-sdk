@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,43 +29,43 @@ import {
 } from './StatisticsAiResponseCostComponentDto';
 
 /**
- * StatisticsAiResponseAudioGenerationBreakdownDto.
+ * Поле StatisticsAiResponseAudioGenerationBreakdownDto.
  * @export
  * @interface StatisticsAiResponseAudioGenerationBreakdownDto
  */
 export interface StatisticsAiResponseAudioGenerationBreakdownDto {
     /**
-     *
+     * Стоимость создания аудио
      * @type {StatisticsAiResponseCostComponentDto}
      * @memberof StatisticsAiResponseAudioGenerationBreakdownDto
      */
     cost: StatisticsAiResponseCostComponentDto;
     /**
-     *
+     * Количество операций генерации аудио
      * @type {StatisticsNullableMetricDeltaDto}
      * @memberof StatisticsAiResponseAudioGenerationBreakdownDto
      */
     operations: StatisticsNullableMetricDeltaDto;
     /**
-     * ,
+     * Суммарная длительность созданного аудио, секунды
      * @type {StatisticsNullableMetricDeltaDto}
      * @memberof StatisticsAiResponseAudioGenerationBreakdownDto
      */
     durationSeconds: StatisticsNullableMetricDeltaDto;
     /**
-     *
+     * Количество озвученных символов
      * @type {StatisticsNullableMetricDeltaDto}
      * @memberof StatisticsAiResponseAudioGenerationBreakdownDto
      */
     characters: StatisticsNullableMetricDeltaDto;
     /**
-     *
+     * Текстовые входные токены генератора аудио
      * @type {StatisticsNullableMetricDeltaDto}
      * @memberof StatisticsAiResponseAudioGenerationBreakdownDto
      */
     textInputTokens: StatisticsNullableMetricDeltaDto;
     /**
-     *
+     * Выходные аудиотокены
      * @type {StatisticsNullableMetricDeltaDto}
      * @memberof StatisticsAiResponseAudioGenerationBreakdownDto
      */

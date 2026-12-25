@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,49 +11,49 @@
  */
 import type { LandingTimerBlockPayloadDto } from './LandingTimerBlockPayloadDto';
 /**
- * CreateTimerLandingBlockDto.
+ * Поле CreateTimerLandingBlockDto.
  * @export
  * @interface CreateTimerLandingBlockDto
  */
 export interface CreateTimerLandingBlockDto {
     /**
-     * ID . ID .
+     * Постоянный ID нового блока. Повтор с тем же ID возвращает существующий блок без повторного создания.
      * @type {string}
      * @memberof CreateTimerLandingBlockDto
      */
     blockId?: string;
     /**
-     * ;
+     * Вариант страницы; по умолчанию запасная страница
      * @type {string}
      * @memberof CreateTimerLandingBlockDto
      */
     pageVariantId?: string;
     /**
-     * order_revision . 409 .
+     * Текущая order_revision из последнего чтения или ответа записи. При конфликте 409 перечитайте порядок перед повтором.
      * @type {number}
      * @memberof CreateTimerLandingBlockDto
      */
     expectedOrderRevision: number;
     /**
-     *
+     * Показывать блок на странице
      * @type {boolean}
      * @memberof CreateTimerLandingBlockDto
      */
     isVisible: boolean;
     /**
-     *
+     * Поставить новый блок после указанного логического блока
      * @type {string}
      * @memberof CreateTimerLandingBlockDto
      */
     afterBlockId?: string;
     /**
-     *
+     * Поставить новый блок перед указанным логическим блоком
      * @type {string}
      * @memberof CreateTimerLandingBlockDto
      */
     beforeBlockId?: string;
     /**
-     * .
+     * Содержимое блока с таймером.
      * @type {LandingTimerBlockPayloadDto}
      * @memberof CreateTimerLandingBlockDto
      */

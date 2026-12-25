@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,61 +12,61 @@
 import type { DealFieldDto } from './DealFieldDto';
 import type { DealStageDto } from './DealStageDto';
 /**
- * SaveDealFunnelDto.
+ * Поле SaveDealFunnelDto.
  * @export
  * @interface SaveDealFunnelDto
  */
 export interface SaveDealFunnelDto {
     /**
-     * .
+     * Уникальный ключ команды. При повторной отправке сохраните тот же ключ
      * @type {string}
      * @memberof SaveDealFunnelDto
      */
     commandId: string;
     /**
-     *
+     * Текущая версия записи для проверки конкурентных изменений
      * @type {number}
      * @memberof SaveDealFunnelDto
      */
     revision?: number;
     /**
-     *
+     * Название
      * @type {string}
      * @memberof SaveDealFunnelDto
      */
     name: string;
     /**
-     * ISO 4217
+     * Код валюты ISO 4217
      * @type {string}
      * @memberof SaveDealFunnelDto
      */
     currency: string;
     /**
-     *
+     * Этапы в порядке отображения
      * @type {Array<DealStageDto>}
      * @memberof SaveDealFunnelDto
      */
     stages: Array<DealStageDto>;
     /**
-     *
+     * Настраиваемые поля
      * @type {Array<DealFieldDto>}
      * @memberof SaveDealFunnelDto
      */
     fields: Array<DealFieldDto>;
     /**
-     *
+     * Причины отказа
      * @type {Array<string>}
      * @memberof SaveDealFunnelDto
      */
     lossReasons: Array<string>;
     /**
-     *
+     * Поля карточки на доске
      * @type {Array<string>}
      * @memberof SaveDealFunnelDto
      */
     cardFields: Array<string>;
     /**
-     *
+     * Этап при полной оплате
      * @type {string}
      * @memberof SaveDealFunnelDto
      */

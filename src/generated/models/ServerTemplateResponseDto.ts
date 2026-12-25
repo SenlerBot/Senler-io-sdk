@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -36,163 +36,163 @@ import {
 } from './McpServerTemplateManualAuthHeaderDto';
 
 /**
- * ServerTemplateResponseDto.
+ * Поле ServerTemplateResponseDto.
  * @export
  * @interface ServerTemplateResponseDto
  */
 export interface ServerTemplateResponseDto {
     /**
-     * ID MCP
+     * ID готового MCP сервера
      * @type {string}
      * @memberof ServerTemplateResponseDto
      */
     id: string;
     /**
-     * MCP
+     * Название готового MCP сервера
      * @type {string}
      * @memberof ServerTemplateResponseDto
      */
     name: string;
     /**
-     * MCP
+     * Описание готового MCP сервера
      * @type {string}
      * @memberof ServerTemplateResponseDto
      */
     description?: string | null;
     /**
-     * URL MCP 128x128
+     * URL иконки готового MCP сервера 128x128
      * @type {string}
      * @memberof ServerTemplateResponseDto
      */
     avatarUrl?: string | null;
     /**
-     * URL MCP 706x398
+     * URL баннера готового MCP сервера 706x398
      * @type {string}
      * @memberof ServerTemplateResponseDto
      */
     bannerUrl?: string | null;
     /**
-     * MCP
+     * Ключ провайдера авторизации для установленных MCP серверов
      * @type {string}
      * @memberof ServerTemplateResponseDto
      */
     authProviderKey?: ServerTemplateResponseDtoAuthProviderKeyEnum | null;
     /**
-     * URL MCP
+     * Базовый URL готового MCP сервера
      * @type {string}
      * @memberof ServerTemplateResponseDto
      */
     baseUrl?: string | null;
     /**
-     * URL
+     * Нужно ли указать свой URL при установке
      * @type {boolean}
      * @memberof ServerTemplateResponseDto
      */
     requiresCustomUrl: boolean;
     /**
-     * MCP
+     * Поддерживает ли учётные данные проекта для MCP
      * @type {boolean}
      * @memberof ServerTemplateResponseDto
      */
     supportsProjectAuth: boolean;
     /**
-     * MCP
+     * Поддерживает ли учётные данные контакта для MCP
      * @type {boolean}
      * @memberof ServerTemplateResponseDto
      */
     supportsContactAuth: boolean;
     /**
-     *
+     * Поддерживает ли ручной токен доступа
      * @type {boolean}
      * @memberof ServerTemplateResponseDto
      */
     supportsManualToken: boolean;
     /**
-     * OAuth-
+     * Поддерживает ли OAuth-авторизацию
      * @type {boolean}
      * @memberof ServerTemplateResponseDto
      */
     supportsOauth: boolean;
     /**
-     *
+     * Можно ли подключить без авторизации
      * @type {boolean}
      * @memberof ServerTemplateResponseDto
      */
     supportsNoAuth: boolean;
     /**
-     * MCP
+     * Приватный ли готовый MCP сервер
      * @type {boolean}
      * @memberof ServerTemplateResponseDto
      */
     isPrivate: boolean;
     /**
-     * ID , MCP
+     * ID проектов, которым разрешён доступ к приватному готовому MCP серверу
      * @type {Array<string>}
      * @memberof ServerTemplateResponseDto
      */
     allowedProjectIds?: Array<string>;
     /**
-     * , MCP- OpenAPI.
+     * Политика, ограничивающая доступные MCP-инструменты и методы OpenAPI.
      * @type {McpServerTemplateToolPolicyDto}
      * @memberof ServerTemplateResponseDto
      */
     toolPolicy?: McpServerTemplateToolPolicyDto | null;
     /**
-     * HTTP- , . , .
+     * HTTP-заголовки авторизации, которые пользователь может указать при установке. В схеме только метаданные, без секретных значений.
      * @type {Array<McpServerTemplateManualAuthHeaderDto>}
      * @memberof ServerTemplateResponseDto
      */
     manualAuthHeaders?: Array<McpServerTemplateManualAuthHeaderDto>;
     /**
-     * query-
+     * Доступные query-параметры для установки
      * @type {{ [key: string]: any; }}
      * @memberof ServerTemplateResponseDto
      */
     availableQueryParams?: { [key: string]: any; };
     /**
-     * Query-
+     * Query-параметры по умолчанию
      * @type {{ [key: string]: any; }}
      * @memberof ServerTemplateResponseDto
      */
     defaultQueryParams?: { [key: string]: any; };
     /**
-     * MCP ( )
+     * Теги готового MCP сервера (может быть пустым массивом)
      * @type {Array<string>}
      * @memberof ServerTemplateResponseDto
      */
     tags: Array<string>;
     /**
-     * MCP
+     * Категория готового MCP сервера
      * @type {ServerTemplateCategoryDto}
      * @memberof ServerTemplateResponseDto
      */
     category: ServerTemplateCategoryDto | null;
     /**
-     * ()
+     * Количество установок (динамическое)
      * @type {number}
      * @memberof ServerTemplateResponseDto
      */
     installCount: number;
     /**
-     * MCP (-10 )
+     * Популярный готовый MCP сервер (топ-10 по установкам)
      * @type {boolean}
      * @memberof ServerTemplateResponseDto
      */
     isFeatured: boolean;
     /**
-     * MCP
+     * Активен ли готовый MCP сервер
      * @type {boolean}
      * @memberof ServerTemplateResponseDto
      */
     isActive: boolean;
     /**
-     * MCP
+     * Дата создания готового MCP сервера
      * @type {Date}
      * @memberof ServerTemplateResponseDto
      */
     createdAt: Date;
     /**
-     * MCP
+     * Дата последнего обновления готового MCP сервера
      * @type {Date}
      * @memberof ServerTemplateResponseDto
      */

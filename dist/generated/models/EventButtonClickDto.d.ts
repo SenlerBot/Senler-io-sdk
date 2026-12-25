@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,67 +10,67 @@
  * Do not edit the class manually.
  */
 /**
- * EventButtonClickDto.
+ * Поле EventButtonClickDto.
  * @export
  * @interface EventButtonClickDto
  */
 export interface EventButtonClickDto {
     /**
-     * Telegram-; 64 UTF-8.
+     * Данные действия Telegram-виджета; не более 64 байт UTF-8.
      * @type {string}
      * @memberof EventButtonClickDto
      */
     widgetData?: string;
     /**
-     * .
+     * Идентификатор нажатого экземпляра кнопки.
      * @type {string}
      * @memberof EventButtonClickDto
      */
     buttonInstanceId?: string;
     /**
-     * .
+     * Идентификатор действия кнопки.
      * @type {string}
      * @memberof EventButtonClickDto
      */
     callbackData?: string;
     /**
-     *
+     * Текст кнопки
      * @type {string}
      * @memberof EventButtonClickDto
      */
     buttonText?: string;
     /**
-     * ID Telegram
+     * ID запроса кнопки в Telegram
      * @type {string}
      * @memberof EventButtonClickDto
      */
     callbackId?: string;
     /**
-     * ID
+     * ID сообщения с кнопкой
      * @type {string}
      * @memberof EventButtonClickDto
      */
     messageId?: string;
     /**
-     *
+     * Тип действия кнопки
      * @type {string}
      * @memberof EventButtonClickDto
      */
     action?: string;
     /**
-     * URL ( -)
+     * URL (для кнопок-ссылок)
      * @type {string}
      * @memberof EventButtonClickDto
      */
     url?: string;
     /**
-     *
+     * Ключ логического события кнопки
      * @type {string}
      * @memberof EventButtonClickDto
      */
     eventKey?: string;
     /**
-     * ID
+     * Внешний ID события платформы для нажатия кнопки
      * @type {string}
      * @memberof EventButtonClickDto
      */

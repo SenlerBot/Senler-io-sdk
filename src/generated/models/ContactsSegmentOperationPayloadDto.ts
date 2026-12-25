@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,25 +22,25 @@ import {
 } from './ContactsSegmentOperationParamsDto';
 
 /**
- * ContactsSegmentOperationPayloadDto.
+ * Поле ContactsSegmentOperationPayloadDto.
  * @export
  * @interface ContactsSegmentOperationPayloadDto
  */
 export interface ContactsSegmentOperationPayloadDto {
     /**
-     * .
+     * Доступен повтор по сохранённому списку получателей.
      * @type {boolean}
      * @memberof ContactsSegmentOperationPayloadDto
      */
     frozenAudience?: boolean;
     /**
-     * ID
+     * ID проекта
      * @type {string}
      * @memberof ContactsSegmentOperationPayloadDto
      */
     projectId: string;
     /**
-     *
+     * Параметры массовой операции с сегментом
      * @type {ContactsSegmentOperationParamsDto}
      * @memberof ContactsSegmentOperationPayloadDto
      */

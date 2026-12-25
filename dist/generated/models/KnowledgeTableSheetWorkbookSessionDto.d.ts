@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,49 +12,49 @@
 import type { KnowledgeTableSheetSubscriptionTokensDto } from './KnowledgeTableSheetSubscriptionTokensDto';
 import type { KnowledgeTableSheetChannelsDto } from './KnowledgeTableSheetChannelsDto';
 /**
- * KnowledgeTableSheetWorkbookSessionDto.
+ * Поле KnowledgeTableSheetWorkbookSessionDto.
  * @export
  * @interface KnowledgeTableSheetWorkbookSessionDto
  */
 export interface KnowledgeTableSheetWorkbookSessionDto {
     /**
-     * UUID
+     * UUID рабочей книги таблицы
      * @type {string}
      * @memberof KnowledgeTableSheetWorkbookSessionDto
      */
     workbookId: string;
     /**
-     * UUID
+     * UUID таблицы базы данных во внешнем редакторе
      * @type {string}
      * @memberof KnowledgeTableSheetWorkbookSessionDto
      */
     externalTableId: string;
     /**
-     *
+     * Текущая ревизия рабочей книги
      * @type {number}
      * @memberof KnowledgeTableSheetWorkbookSessionDto
      */
     currentRevision: number;
     /**
-     *
+     * Хеш состояния рабочей книги
      * @type {string}
      * @memberof KnowledgeTableSheetWorkbookSessionDto
      */
     stateHash: string;
     /**
-     *
+     * Ревизия снимка рабочей книги
      * @type {number}
      * @memberof KnowledgeTableSheetWorkbookSessionDto
      */
     snapshotRevision: number;
     /**
-     * ID
+     * ID клиента для подключения к табличному редактору
      * @type {string}
      * @memberof KnowledgeTableSheetWorkbookSessionDto
      */
     clientId: string;
     /**
-     *
+     * Снимок рабочей книги для первичной загрузки таблицы
      * @type {{ [key: string]: any; }}
      * @memberof KnowledgeTableSheetWorkbookSessionDto
      */
@@ -62,25 +62,25 @@ export interface KnowledgeTableSheetWorkbookSessionDto {
         [key: string]: any;
     };
     /**
-     * URL Centrifugo
+     * URL Centrifugo для совместного редактирования таблицы
      * @type {string}
      * @memberof KnowledgeTableSheetWorkbookSessionDto
      */
     centrifugoUrl: string;
     /**
-     * JWT- Centrifugo
+     * JWT-токен подключения к Centrifugo
      * @type {string}
      * @memberof KnowledgeTableSheetWorkbookSessionDto
      */
     connectionToken: string;
     /**
-     * Centrifugo ,
+     * Каналы Centrifugo для операций, присутствия и пользовательских событий
      * @type {KnowledgeTableSheetChannelsDto}
      * @memberof KnowledgeTableSheetWorkbookSessionDto
      */
     channels: KnowledgeTableSheetChannelsDto;
     /**
-     * JWT- Centrifugo
+     * JWT-токены подписки Centrifugo для каналов таблицы
      * @type {KnowledgeTableSheetSubscriptionTokensDto}
      * @memberof KnowledgeTableSheetWorkbookSessionDto
      */

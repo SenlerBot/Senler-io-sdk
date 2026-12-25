@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,49 +10,49 @@
  * Do not edit the class manually.
  */
 /**
- * SpeechRecognitionCostCabinetDto.
+ * Поле SpeechRecognitionCostCabinetDto.
  * @export
  * @interface SpeechRecognitionCostCabinetDto
  */
 export interface SpeechRecognitionCostCabinetDto {
     /**
-     *
+     * Модель
      * @type {string}
      * @memberof SpeechRecognitionCostCabinetDto
      */
     model?: string;
     /**
-     * -,
+     * Тип аудио-тарификации, по которому посчитано распознавание
      * @type {string}
      * @memberof SpeechRecognitionCostCabinetDto
      */
     pricingType?: SpeechRecognitionCostCabinetDtoPricingTypeEnum;
     /**
-     * ()
+     * Длительность (секунды)
      * @type {number}
      * @memberof SpeechRecognitionCostCabinetDto
      */
     durationSeconds?: number;
     /**
-     *
+     * Язык
      * @type {string}
      * @memberof SpeechRecognitionCostCabinetDto
      */
     language?: string;
     /**
-     * Text input prompt,
+     * Text input токены prompt, если они были
      * @type {number}
      * @memberof SpeechRecognitionCostCabinetDto
      */
     textInputTokens?: number;
     /**
-     * Text output
+     * Text output токены транскрипта
      * @type {number}
      * @memberof SpeechRecognitionCostCabinetDto
      */
     textOutputTokens?: number;
     /**
-     * Audio input
+     * Audio input токены
      * @type {number}
      * @memberof SpeechRecognitionCostCabinetDto
      */

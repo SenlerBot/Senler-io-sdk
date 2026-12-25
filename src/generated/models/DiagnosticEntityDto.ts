@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,151 +29,151 @@ import {
 } from './DiagnosticReferenceDto';
 
 /**
- * DiagnosticEntityDto.
+ * Поле DiagnosticEntityDto.
  * @export
  * @interface DiagnosticEntityDto
  */
 export interface DiagnosticEntityDto {
     /**
-     * ID: agent:UUID automation:MongoID.
+     * Тип сущности и ID: agent:UUID или automation:MongoID.
      * @type {string}
      * @memberof DiagnosticEntityDto
      */
     ref: string;
     /**
-     * .
+     * Тип сущности.
      * @type {string}
      * @memberof DiagnosticEntityDto
      */
     entityType: DiagnosticEntityDtoEntityTypeEnum;
     /**
-     * .
+     * Название сущности.
      * @type {string}
      * @memberof DiagnosticEntityDto
      */
     name: string;
     /**
-     * . , .
+     * Фактически прочитанная версия настроек. Отсутствует, пока источник не получен.
      * @type {string}
      * @memberof DiagnosticEntityDto
      */
     settingsView?: DiagnosticEntityDtoSettingsViewEnum;
     /**
-     * ; .
+     * Результат фактического чтения истории во время проверки; отдельно от счётчиков подбора.
      * @type {string}
      * @memberof DiagnosticEntityDto
      */
     historyStatus?: DiagnosticEntityDtoHistoryStatusEnum;
     /**
-     * .
+     * Существующий аватар агента или автоматизации.
      * @type {string}
      * @memberof DiagnosticEntityDto
      */
     avatarUrl?: string;
     /**
-     * , ; .
+     * Связанные сущности из примеров, поясняющих проверку; сами по себе не означают ошибку.
      * @type {Array<DiagnosticReferenceDto>}
      * @memberof DiagnosticEntityDto
      */
     reviewReferences?: Array<DiagnosticReferenceDto>;
     /**
-     * ID .
+     * ID сущности.
      * @type {string}
      * @memberof DiagnosticEntityDto
      */
     entityId: string;
     /**
-     * .
+     * Время обновления сущности.
      * @type {Date}
      * @memberof DiagnosticEntityDto
      */
     updatedAt: Date;
     /**
-     * .
+     * Время создания сущности.
      * @type {Date}
      * @memberof DiagnosticEntityDto
      */
     createdAt: Date;
     /**
-     * AI- null.
+     * Последний завершённый AI-анализ или null.
      * @type {Date}
      * @memberof DiagnosticEntityDto
      */
     lastCheckedAt: Date | null;
     /**
-     * .
+     * Причины попадания в выборку.
      * @type {Array<string>}
      * @memberof DiagnosticEntityDto
      */
     reasons: Array<DiagnosticEntityDtoReasonsEnum>;
     /**
-     * , .
+     * Число событий агента или начатых шагов автоматизации, включая неудачные.
      * @type {number}
      * @memberof DiagnosticEntityDto
      */
     activityCount: number;
     /**
-     * ; .
+     * Зафиксированные ошибки; не является долей неудачных запусков.
      * @type {number}
      * @memberof DiagnosticEntityDto
      */
     errorCount: number;
     /**
-     * ; .
+     * Открытые инциденты автоматизации в доступной выборке; могут быть старше периода.
      * @type {number}
      * @memberof DiagnosticEntityDto
      */
     openIncidentCount: number;
     /**
-     * ; .
+     * Доступность наблюдений; отсутствие данных не означает исправность.
      * @type {string}
      * @memberof DiagnosticEntityDto
      */
     dataStatus: DiagnosticEntityDtoDataStatusEnum;
     /**
-     * .
+     * Проверяемая версия настроек.
      * @type {string}
      * @memberof DiagnosticEntityDto
      */
     version: string;
     /**
-     * AI .
+     * Передана ли AI полная конфигурация поддерживаемого набора настроек.
      * @type {boolean}
      * @memberof DiagnosticEntityDto
      */
     configurationComplete: boolean;
     /**
-     * .
+     * События текущего периода вне ранее проверенных интервалов.
      * @type {number}
      * @memberof DiagnosticEntityDto
      */
     newActivityCount: number;
     /**
-     * .
+     * Ошибки текущего периода вне ранее проверенных интервалов.
      * @type {number}
      * @memberof DiagnosticEntityDto
      */
     newErrorCount: number;
     /**
-     * AI-.
+     * Состояние AI-разбора.
      * @type {string}
      * @memberof DiagnosticEntityDto
      */
     analysisStatus: DiagnosticEntityDtoAnalysisStatusEnum;
     /**
-     * AI-.
+     * Технические замечания и AI-рекомендации.
      * @type {Array<DiagnosticFindingDto>}
      * @memberof DiagnosticEntityDto
      */
     findings: Array<DiagnosticFindingDto>;
     /**
-     * AI-, .
+     * Итог AI-разбора, если он выполнялся.
      * @type {string}
      * @memberof DiagnosticEntityDto
      */
     summary: string | null;
     /**
-     * . AI; .
+     * Пояснения сервиса о фактически проверенных данных. Отдельны от выводов AI; появляются после проверки.
      * @type {Array<string>}
      * @memberof DiagnosticEntityDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -36,91 +36,91 @@ import {
 } from './BookingServiceDiscountDto';
 
 /**
- * BookingCreateVisitDto.
+ * Поле BookingCreateVisitDto.
  * @export
  * @interface BookingCreateVisitDto
  */
 export interface BookingCreateVisitDto {
     /**
-     *
+     * Промокод клиента
      * @type {string}
      * @memberof BookingCreateVisitDto
      */
     promoCode?: string;
     /**
-     *
+     * Скидка администратора
      * @type {BookingManualDiscountDto}
      * @memberof BookingCreateVisitDto
      */
     manualDiscount?: BookingManualDiscountDto;
     /**
-     * . .
+     * Индивидуальные ручные скидки. Для каждой указанной услуги заменяют общую скидку.
      * @type {Array<BookingServiceDiscountDto>}
      * @memberof BookingCreateVisitDto
      */
     serviceDiscounts?: Array<BookingServiceDiscountDto>;
     /**
-     * . .
+     * Подтверждённые цены за место по порядку услуг. При изменении суммы или валюты запись отклоняется.
      * @type {Array<BookingExpectedPriceDto>}
      * @memberof BookingCreateVisitDto
      */
     expectedPrices?: Array<BookingExpectedPriceDto>;
     /**
-     * ID , 24 . channel_id, . .
+     * ID контакта в проекте, 24 шестнадцатеричных символа. Канал указывается отдельно в channel_id, если метод поддерживает выбор канала. Гость не может назначить произвольного клиента.
      * @type {string}
      * @memberof BookingCreateVisitDto
      */
     contactId?: string;
     /**
-     * .
+     * Исходный канал для уведомлений выбранного контакта.
      * @type {string}
      * @memberof BookingCreateVisitDto
      */
     channelId?: string;
     /**
-     *
+     * Имя клиента
      * @type {string}
      * @memberof BookingCreateVisitDto
      */
     clientName: string;
     /**
-     * ; ,
+     * Телефон клиента; пустая строка, если не запрашивается формой
      * @type {string}
      * @memberof BookingCreateVisitDto
      */
     clientPhone: string;
     /**
-     * Email ; ,
+     * Email клиента; пустая строка, если не запрашивается формой
      * @type {string}
      * @memberof BookingCreateVisitDto
      */
     clientEmail: string;
     /**
-     *
+     * Комментарий клиента
      * @type {string}
      * @memberof BookingCreateVisitDto
      */
     comment: string;
     /**
-     *
+     * Индивидуальные услуги в порядке выполнения за один визит
      * @type {Array<string>}
      * @memberof BookingCreateVisitDto
      */
     serviceIds: Array<string>;
     /**
-     * specialist_id . ID . .
+     * Вместо specialist_id для визита. По одному ID специалиста на каждую услугу в порядке визита. Один специалист может повторяться.
      * @type {Array<string>}
      * @memberof BookingCreateVisitDto
      */
     specialistIds?: Array<string>;
     /**
-     * , specialist_ids
+     * Общий специалист, если не передан specialist_ids
      * @type {string}
      * @memberof BookingCreateVisitDto
      */
     specialistId?: string;
     /**
-     *
+     * Начало первой услуги с часовым поясом
      * @type {Date}
      * @memberof BookingCreateVisitDto
      */

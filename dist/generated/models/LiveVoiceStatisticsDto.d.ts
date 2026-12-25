@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,31 +10,31 @@
  * Do not edit the class manually.
  */
 /**
- * LiveVoiceStatisticsDto.
+ * Поле LiveVoiceStatisticsDto.
  * @export
  * @interface LiveVoiceStatisticsDto
  */
 export interface LiveVoiceStatisticsDto {
     /**
-     *
+     * Количество живых разговоров за период
      * @type {number}
      * @memberof LiveVoiceStatisticsDto
      */
     sessions: number;
     /**
-     * ,
+     * Накопленная длительность по данным провайдера, секунды
      * @type {number}
      * @memberof LiveVoiceStatisticsDto
      */
     durationSeconds: number;
     /**
-     * (1 = 10000 ). .
+     * Расходы на живое голосовое общение в минимальных единицах кредита (1 кредит = 10000 единиц). Уже включены в общие расходы.
      * @type {number}
      * @memberof LiveVoiceStatisticsDto
      */
     credits: number;
     /**
-     * ,
+     * Сессии, для которых итоговая длительность ещё не подтверждена
      * @type {number}
      * @memberof LiveVoiceStatisticsDto
      */

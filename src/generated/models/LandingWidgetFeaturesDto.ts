@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,49 +14,49 @@
 
 import { mapValues } from '../runtime';
 /**
- * LandingWidgetFeaturesDto.
+ * Поле LandingWidgetFeaturesDto.
  * @export
  * @interface LandingWidgetFeaturesDto
  */
 export interface LandingWidgetFeaturesDto {
     /**
-     * .
+     * Разрешить загрузку файлов в этом блоке.
      * @type {boolean}
      * @memberof LandingWidgetFeaturesDto
      */
     fileUpload?: boolean;
     /**
-     * .
+     * Разрешить голосовые сообщения в этом блоке.
      * @type {boolean}
      * @memberof LandingWidgetFeaturesDto
      */
     voiceMessages?: boolean;
     /**
-     * .
+     * Живое голосовое общение в этом блоке.
      * @type {boolean}
      * @memberof LandingWidgetFeaturesDto
      */
     liveVoice?: boolean;
     /**
-     * .
+     * Показывать панель выбора эмодзи в этом блоке.
      * @type {boolean}
      * @memberof LandingWidgetFeaturesDto
      */
     emoji?: boolean;
     /**
-     * .
+     * При достаточной ширине одновременно показывать список диалогов и диалог.
      * @type {boolean}
      * @memberof LandingWidgetFeaturesDto
      */
     splitView?: boolean;
     /**
-     * .
+     * Разрешить выбор элемента страницы и передачу его контекста в вопрос.
      * @type {boolean}
      * @memberof LandingWidgetFeaturesDto
      */
     elementSelection?: boolean;
     /**
-     * MCP, MCP .
+     * Показывать кнопку подключения MCP, если MCP настроен в выбранном виджете.
      * @type {boolean}
      * @memberof LandingWidgetFeaturesDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -51,73 +51,73 @@ export interface UpdateMembersRequest {
  */
 export declare class AppsMembersApi extends runtime.BaseAPI {
     /**
-     * .
-     *
+     * Отменяет ожидающее приглашение в приложение.
+     * Отменить приглашение в приложение
      */
     deleteInvitationsRaw(requestParameters: DeleteInvitationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SuccessResponseDto>>;
     /**
-     * .
-     *
+     * Отменяет ожидающее приглашение в приложение.
+     * Отменить приглашение в приложение
      */
     deleteInvitations(requestParameters: DeleteInvitationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuccessResponseDto>;
     /**
-     * .
-     *
+     * Отключает доступ участника к приложению.
+     * Удалить участника приложения
      */
     deleteMembersRaw(requestParameters: DeleteMembersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SuccessResponseDto>>;
     /**
-     * .
-     *
+     * Отключает доступ участника к приложению.
+     * Удалить участника приложения
      */
     deleteMembers(requestParameters: DeleteMembersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuccessResponseDto>;
     /**
-     * .
-     *
+     * Возвращает приглашения в приложение с фильтром по статусу.
+     * Получить приглашения в приложение
      */
     getInvitationsRaw(requestParameters: GetInvitationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AppInvitationListItemDto>>>;
     /**
-     * .
-     *
+     * Возвращает приглашения в приложение с фильтром по статусу.
+     * Получить приглашения в приложение
      */
     getInvitations(requestParameters: GetInvitationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AppInvitationListItemDto>>;
     /**
-     * , .
-     *
+     * Возвращает участников приложения, их роли и данные пользователей.
+     * Получить участников приложения
      */
     getMembersRaw(requestParameters: GetMembersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AppMemberListItemDto>>>;
     /**
-     * , .
-     *
+     * Возвращает участников приложения, их роли и данные пользователей.
+     * Получить участников приложения
      */
     getMembers(requestParameters: GetMembersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AppMemberListItemDto>>;
     /**
-     * .
-     *
+     * Возвращает данные участника приложения и его права доступа.
+     * Получить участника приложения
      */
     getMembers2Raw(requestParameters: GetMembers2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetAppMemberResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает данные участника приложения и его права доступа.
+     * Получить участника приложения
      */
     getMembers2(requestParameters: GetMembers2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetAppMemberResponseDto>;
     /**
-     * ID email .
-     *
+     * Создаёт приглашение по ID пользователя или email и возвращает ссылку.
+     * Создать приглашение в приложение
      */
     invitationsRaw(requestParameters: InvitationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppInvitationCreatedResponseDto>>;
     /**
-     * ID email .
-     *
+     * Создаёт приглашение по ID пользователя или email и возвращает ссылку.
+     * Создать приглашение в приложение
      */
     invitations(requestParameters: InvitationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppInvitationCreatedResponseDto>;
     /**
-     * .
-     *
+     * Обновляет роль участника приложения и связанные права доступа.
+     * Обновить участника приложения
      */
     updateMembersRaw(requestParameters: UpdateMembersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<UpdateAppMemberResponseDto>>;
     /**
-     * .
-     *
+     * Обновляет роль участника приложения и связанные права доступа.
+     * Обновить участника приложения
      */
     updateMembers(requestParameters: UpdateMembersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<UpdateAppMemberResponseDto>;
 }

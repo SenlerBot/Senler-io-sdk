@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,37 +10,37 @@
  * Do not edit the class manually.
  */
 /**
- * AppVersionUpdateImpactResponseDto.
+ * Поле AppVersionUpdateImpactResponseDto.
  * @export
  * @interface AppVersionUpdateImpactResponseDto
  */
 export interface AppVersionUpdateImpactResponseDto {
     /**
-     *
+     * Последствие обновления для установленного проекта
      * @type {string}
      * @memberof AppVersionUpdateImpactResponseDto
      */
     kind: AppVersionUpdateImpactResponseDtoKindEnum;
     /**
-     * ID
+     * Стабильный ID затронутого ресурса
      * @type {string}
      * @memberof AppVersionUpdateImpactResponseDto
      */
     appResourceId: string;
     /**
-     *
+     * Тип затронутого ресурса
      * @type {string}
      * @memberof AppVersionUpdateImpactResponseDto
      */
     resourceType: AppVersionUpdateImpactResponseDtoResourceTypeEnum;
     /**
-     *
+     * Название затронутого ресурса
      * @type {string}
      * @memberof AppVersionUpdateImpactResponseDto
      */
     resourceName: string | null;
     /**
-     * ID
+     * Стабильный ID действия внутри ресурса
      * @type {string}
      * @memberof AppVersionUpdateImpactResponseDto
      */

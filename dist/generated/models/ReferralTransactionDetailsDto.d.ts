@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,49 +10,49 @@
  * Do not edit the class manually.
  */
 /**
- * ReferralTransactionDetailsDto.
+ * Поле ReferralTransactionDetailsDto.
  * @export
  * @interface ReferralTransactionDetailsDto
  */
 export interface ReferralTransactionDetailsDto {
     /**
-     * .
+     * Начисление или отдельная отмена вознаграждения.
      * @type {string}
      * @memberof ReferralTransactionDetailsDto
      */
     kind: ReferralTransactionDetailsDtoKindEnum;
     /**
-     * : .
+     * Способ привлечения: ссылка или промокод.
      * @type {string}
      * @memberof ReferralTransactionDetailsDto
      */
     source: ReferralTransactionDetailsDtoSourceEnum;
     /**
-     * ID .
+     * ID первоначального начисления в общей истории баланса.
      * @type {string}
      * @memberof ReferralTransactionDetailsDto
      */
     rewardTransactionId: string;
     /**
-     * , .
+     * Процент, сохранённый при первоначальном начислении.
      * @type {number}
      * @memberof ReferralTransactionDetailsDto
      */
     commissionPercent: number;
     /**
-     * , .
+     * Имя приглашённого пользователя, без контактных данных.
      * @type {string}
      * @memberof ReferralTransactionDetailsDto
      */
     invitedName: string | null;
     /**
-     * .
+     * Аватар приглашённого пользователя.
      * @type {string}
      * @memberof ReferralTransactionDetailsDto
      */
     invitedAvatarUrl: string | null;
     /**
-     * .
+     * Название приглашённого проекта.
      * @type {string}
      * @memberof ReferralTransactionDetailsDto
      */

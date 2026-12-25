@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,37 +14,37 @@
 
 import { mapValues } from '../runtime';
 /**
- * PublicDocumentationResolvedLinkDto.
+ * Поле PublicDocumentationResolvedLinkDto.
  * @export
  * @interface PublicDocumentationResolvedLinkDto
  */
 export interface PublicDocumentationResolvedLinkDto {
     /**
-     *
+     * Исходный адрес ссылки или изображения
      * @type {string}
      * @memberof PublicDocumentationResolvedLinkDto
      */
     href: string;
     /**
-     *
+     * Тип ссылки
      * @type {string}
      * @memberof PublicDocumentationResolvedLinkDto
      */
     kind: PublicDocumentationResolvedLinkDtoKindEnum;
     /**
-     * URL
+     * Безопасный разрешённый URL
      * @type {string}
      * @memberof PublicDocumentationResolvedLinkDto
      */
     url: string | null;
     /**
-     * UUID
+     * UUID целевой страницы
      * @type {string}
      * @memberof PublicDocumentationResolvedLinkDto
      */
     targetFileId: string | null;
     /**
-     * /api/documentation/page; null ,
+     * Ссылка для чтения целой страницы через /api/documentation/page; null для файлов, внешних и недоступных страниц
      * @type {string}
      * @memberof PublicDocumentationResolvedLinkDto
      */

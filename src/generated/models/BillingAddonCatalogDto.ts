@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,79 +22,79 @@ import {
 } from './BillingAddonPriceCatalogDto';
 
 /**
- * BillingAddonCatalogDto.
+ * Поле BillingAddonCatalogDto.
  * @export
  * @interface BillingAddonCatalogDto
  */
 export interface BillingAddonCatalogDto {
     /**
-     * id.
+     * Поле id.
      * @type {string}
      * @memberof BillingAddonCatalogDto
      */
     id: string;
     /**
-     * : credits, automation_speed, mailing_daily, api_daily, storage, mailing_messages.
+     * Допустимые значения: credits, automation_speed, mailing_daily, api_daily, storage, mailing_messages.
      * @type {string}
      * @memberof BillingAddonCatalogDto
      */
     kind: BillingAddonCatalogDtoKindEnum;
     /**
-     * : recurring, one_time.
+     * Допустимые значения: recurring, one_time.
      * @type {string}
      * @memberof BillingAddonCatalogDto
      */
     purchaseType: BillingAddonCatalogDtoPurchaseTypeEnum;
     /**
-     * is tariff bound.
+     * Поле is tariff bound.
      * @type {boolean}
      * @memberof BillingAddonCatalogDto
      */
     isTariffBound: boolean;
     /**
-     * : fixed, by_tariff.
+     * Допустимые значения: fixed, by_tariff.
      * @type {string}
      * @memberof BillingAddonCatalogDto
      */
     pricingMode: BillingAddonCatalogDtoPricingModeEnum;
     /**
-     * name ru.
+     * Поле name ru.
      * @type {string}
      * @memberof BillingAddonCatalogDto
      */
     nameRu: string;
     /**
-     * name en.
+     * Поле name en.
      * @type {string}
      * @memberof BillingAddonCatalogDto
      */
     nameEn: string;
     /**
-     * description ru.
+     * Поле description ru.
      * @type {string}
      * @memberof BillingAddonCatalogDto
      */
     descriptionRu: string | null;
     /**
-     * description en.
+     * Поле description en.
      * @type {string}
      * @memberof BillingAddonCatalogDto
      */
     descriptionEn: string | null;
     /**
-     * kind=credits 10000 . mailing_messages , storage , mailing_daily , api_daily , automation_speed .
+     * При kind=credits делите на 10000 для показа в кредитах. Для mailing_messages это сообщения, для storage — ГиБ, для mailing_daily — сообщения в сутки, для api_daily — запросы в сутки, для automation_speed — шаги в секунду.
      * @type {number}
      * @memberof BillingAddonCatalogDto
      */
     quantity: number;
     /**
-     * sort order.
+     * Поле sort order.
      * @type {number}
      * @memberof BillingAddonCatalogDto
      */
     sortOrder: number;
     /**
-     * prices.
+     * Список значений поля prices.
      * @type {Array<BillingAddonPriceCatalogDto>}
      * @memberof BillingAddonCatalogDto
      */

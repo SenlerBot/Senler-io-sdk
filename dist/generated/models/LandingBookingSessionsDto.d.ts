@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,19 +11,19 @@
  */
 import type { BookingSessionDto } from './BookingSessionDto';
 /**
- * LandingBookingSessionsDto.
+ * Поле LandingBookingSessionsDto.
  * @export
  * @interface LandingBookingSessionsDto
  */
 export interface LandingBookingSessionsDto {
     /**
-     * sessions.
+     * Список значений поля sessions.
      * @type {Array<BookingSessionDto>}
      * @memberof LandingBookingSessionsDto
      */
     sessions: Array<BookingSessionDto>;
     /**
-     * truncated.
+     * Поле truncated.
      * @type {boolean}
      * @memberof LandingBookingSessionsDto
      */

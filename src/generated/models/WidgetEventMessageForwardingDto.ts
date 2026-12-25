@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,37 +14,37 @@
 
 import { mapValues } from '../runtime';
 /**
- * WidgetEventMessageForwardingDto.
+ * Поле WidgetEventMessageForwardingDto.
  * @export
  * @interface WidgetEventMessageForwardingDto
  */
 export interface WidgetEventMessageForwardingDto {
     /**
-     *
+     * Сообщение было переслано
      * @type {boolean}
      * @memberof WidgetEventMessageForwardingDto
      */
     isForwarded?: boolean;
     /**
-     *
+     * Сколько сообщений было переслано
      * @type {number}
      * @memberof WidgetEventMessageForwardingDto
      */
     forwardCount?: number;
     /**
-     * ID /
+     * ID исходного чата/канала
      * @type {string}
      * @memberof WidgetEventMessageForwardingDto
      */
     fromChat?: string;
     /**
-     * ID
+     * ID исходного пользователя
      * @type {string}
      * @memberof WidgetEventMessageForwardingDto
      */
     fromUser?: string;
     /**
-     *
+     * Когда был зафиксирован факт пересылки
      * @type {string}
      * @memberof WidgetEventMessageForwardingDto
      */

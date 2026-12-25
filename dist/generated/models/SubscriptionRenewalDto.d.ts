@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,31 +10,31 @@
  * Do not edit the class manually.
  */
 /**
- * SubscriptionRenewalDto.
+ * Поле SubscriptionRenewalDto.
  * @export
  * @interface SubscriptionRenewalDto
  */
 export interface SubscriptionRenewalDto {
     /**
-     * ,
+     * Начало конкретного продления, открытого пользователем или из уведомления
      * @type {Date}
      * @memberof SubscriptionRenewalDto
      */
     renewalAt?: Date;
     /**
-     * , . .
+     * Резерв, созданный кнопкой «Использовать» в окне промокода. Отсутствует в обычной покупке.
      * @type {string}
      * @memberof SubscriptionRenewalDto
      */
     promoApplicationId?: string;
     /**
-     * ,
+     * Общий период, до конца которого выравниваются позиции подписки
      * @type {string}
      * @memberof SubscriptionRenewalDto
      */
     period: SubscriptionRenewalDtoPeriodEnum;
     /**
-     *
+     * Использовать денежный баланс проекта перед внешней оплатой
      * @type {boolean}
      * @memberof SubscriptionRenewalDto
      */

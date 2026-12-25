@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -91,8 +92,8 @@ export interface GetActiveForTrainingRequest {
 export class DataSourcesApi extends runtime.BaseAPI {
 
     /**
-     * URL . URL, id. name , config . .
-     *
+     * Проверяет доступность URL и добавляет сайт как источник обучения. Если в проекте уже есть активный источник с тем же URL, возвращает тот же id. Переданный name обновляет название, а config заменяет настройки целиком. Загрузка страниц запускается отдельно.
+     * Добавить сайт в источники обучения проекта
      */
     async bindWebsiteRaw(requestParameters: BindWebsiteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DataSourceResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -123,24 +124,7 @@ export class DataSourcesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_data_sources"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_data_sources"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_data_sources"]],["oauth2-user",["can_manage_data_sources"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/data-sources/bind-website`,
             method: 'POST',
@@ -153,8 +137,8 @@ export class DataSourcesApi extends runtime.BaseAPI {
     }
 
     /**
-     * URL . URL, id. name , config . .
-     *
+     * Проверяет доступность URL и добавляет сайт как источник обучения. Если в проекте уже есть активный источник с тем же URL, возвращает тот же id. Переданный name обновляет название, а config заменяет настройки целиком. Загрузка страниц запускается отдельно.
+     * Добавить сайт в источники обучения проекта
      */
     async bindWebsite(requestParameters: BindWebsiteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DataSourceResponseDto> {
         const response = await this.bindWebsiteRaw(requestParameters, initOverrides);
@@ -162,8 +146,8 @@ export class DataSourcesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Создаёт новый источник данных для проекта.
+     * Создать источник данных
      */
     async dataSourcesCreateRaw(requestParameters: DataSourcesCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DataSourceResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -194,24 +178,7 @@ export class DataSourcesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_data_sources"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_data_sources"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_data_sources"]],["oauth2-user",["can_manage_data_sources"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/data-sources`,
             method: 'POST',
@@ -224,8 +191,8 @@ export class DataSourcesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Создаёт новый источник данных для проекта.
+     * Создать источник данных
      */
     async dataSourcesCreate(requestParameters: DataSourcesCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DataSourceResponseDto> {
         const response = await this.dataSourcesCreateRaw(requestParameters, initOverrides);
@@ -233,8 +200,8 @@ export class DataSourcesApi extends runtime.BaseAPI {
     }
 
     /**
-     * ID . ID.
-     *
+     * По ID удаляет источник данных проекта. Запись можно восстановить по тому же ID.
+     * Удалить сайт или другой источник обучения
      */
     async dataSourcesDeactivateRaw(requestParameters: DataSourcesDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
         if (requestParameters['id'] == null) {
@@ -252,24 +219,7 @@ export class DataSourcesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_data_sources"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_data_sources"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_data_sources"]],["oauth2-user",["can_manage_data_sources"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/data-sources/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'DELETE',
@@ -281,16 +231,16 @@ export class DataSourcesApi extends runtime.BaseAPI {
     }
 
     /**
-     * ID . ID.
-     *
+     * По ID удаляет источник данных проекта. Запись можно восстановить по тому же ID.
+     * Удалить сайт или другой источник обучения
      */
     async dataSourcesDeactivate(requestParameters: DataSourcesDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.dataSourcesDeactivateRaw(requestParameters, initOverrides);
     }
 
     /**
-     * , .
-     * ID
+     * Возвращает название, конфигурацию и признаки активности одного источника данных проекта.
+     * Получить настройки источника обучения по ID
      */
     async dataSourcesGetByIdRaw(requestParameters: DataSourcesGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DataSourceResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -308,24 +258,7 @@ export class DataSourcesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/data-sources/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -337,8 +270,8 @@ export class DataSourcesApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     * ID
+     * Возвращает название, конфигурацию и признаки активности одного источника данных проекта.
+     * Получить настройки источника обучения по ID
      */
     async dataSourcesGetById(requestParameters: DataSourcesGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DataSourceResponseDto> {
         const response = await this.dataSourcesGetByIdRaw(requestParameters, initOverrides);
@@ -346,8 +279,8 @@ export class DataSourcesApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . .
-     *
+     * Возвращает все источники данных проекта, включая отключённые. Удалённые источники в список не входят.
+     * Получить список источников обучения проекта
      */
     async dataSourcesListRaw(requestParameters: DataSourcesListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<DataSourceResponseDto>>> {
         if (requestParameters['projectId'] == null) {
@@ -369,24 +302,7 @@ export class DataSourcesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/data-sources`,
             method: 'GET',
@@ -398,8 +314,8 @@ export class DataSourcesApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . .
-     *
+     * Возвращает все источники данных проекта, включая отключённые. Удалённые источники в список не входят.
+     * Получить список источников обучения проекта
      */
     async dataSourcesList(requestParameters: DataSourcesListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<DataSourceResponseDto>> {
         const response = await this.dataSourcesListRaw(requestParameters, initOverrides);
@@ -407,8 +323,8 @@ export class DataSourcesApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , is_enabled_for_training=false. config .
-     *
+     * Позволяет переименовать источник данных или изменить его настройки. Чтобы отключить источник от обучения, передайте is_enabled_for_training=false. Переданный config заменяет конфигурацию целиком.
+     * Изменить настройки источника обучения
      */
     async dataSourcesUpdateRaw(requestParameters: DataSourcesUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DataSourceResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -435,24 +351,7 @@ export class DataSourcesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_data_sources"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_data_sources"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_data_sources"]],["oauth2-user",["can_manage_data_sources"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/data-sources/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -465,8 +364,8 @@ export class DataSourcesApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , is_enabled_for_training=false. config .
-     *
+     * Позволяет переименовать источник данных или изменить его настройки. Чтобы отключить источник от обучения, передайте is_enabled_for_training=false. Переданный config заменяет конфигурацию целиком.
+     * Изменить настройки источника обучения
      */
     async dataSourcesUpdate(requestParameters: DataSourcesUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DataSourceResponseDto> {
         const response = await this.dataSourcesUpdateRaw(requestParameters, initOverrides);
@@ -474,8 +373,8 @@ export class DataSourcesApi extends runtime.BaseAPI {
     }
 
     /**
-     * ID .
-     *
+     * По ID возвращает ранее удалённый источник данных в проект с сохранёнными настройками.
+     * Восстановить удалённый источник обучения
      */
     async dataSourcesUpdateRestoreRaw(requestParameters: DataSourcesUpdateRestoreRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DataSourceResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -493,24 +392,7 @@ export class DataSourcesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_data_sources"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_data_sources"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_data_sources"]],["oauth2-user",["can_manage_data_sources"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/data-sources/{id}/restore`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -522,8 +404,8 @@ export class DataSourcesApi extends runtime.BaseAPI {
     }
 
     /**
-     * ID .
-     *
+     * По ID возвращает ранее удалённый источник данных в проект с сохранёнными настройками.
+     * Восстановить удалённый источник обучения
      */
     async dataSourcesUpdateRestore(requestParameters: DataSourcesUpdateRestoreRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DataSourceResponseDto> {
         const response = await this.dataSourcesUpdateRestoreRaw(requestParameters, initOverrides);
@@ -531,8 +413,8 @@ export class DataSourcesApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , .
-     *
+     * Проверяет, отвечает ли сайт по сохранённому адресу, и записывает результат и время проверки.
+     * Проверить доступность источника данных
      */
     async dataSourcesValidateRaw(requestParameters: DataSourcesValidateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ValidateDataSourceResultDto>> {
         if (requestParameters['id'] == null) {
@@ -550,24 +432,7 @@ export class DataSourcesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_data_sources"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_data_sources"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_data_sources"]],["oauth2-user",["can_manage_data_sources"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/data-sources/{id}/validate`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -579,8 +444,8 @@ export class DataSourcesApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , .
-     *
+     * Проверяет, отвечает ли сайт по сохранённому адресу, и записывает результат и время проверки.
+     * Проверить доступность источника данных
      */
     async dataSourcesValidate(requestParameters: DataSourcesValidateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ValidateDataSourceResultDto> {
         const response = await this.dataSourcesValidateRaw(requestParameters, initOverrides);
@@ -588,8 +453,8 @@ export class DataSourcesApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . is_active=true is_enabled_for_training=true.
-     *
+     * Показывает, какие источники включены для обучения агентов. Возвращает только записи с is_active=true и is_enabled_for_training=true.
+     * Получить активные источники для обучения
      */
     async getActiveForTrainingRaw(requestParameters: GetActiveForTrainingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<DataSourceResponseDto>>> {
         if (requestParameters['projectId'] == null) {
@@ -611,24 +476,7 @@ export class DataSourcesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/data-sources/active-for-training`,
             method: 'GET',
@@ -640,8 +488,8 @@ export class DataSourcesApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . is_active=true is_enabled_for_training=true.
-     *
+     * Показывает, какие источники включены для обучения агентов. Возвращает только записи с is_active=true и is_enabled_for_training=true.
+     * Получить активные источники для обучения
      */
     async getActiveForTraining(requestParameters: GetActiveForTrainingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<DataSourceResponseDto>> {
         const response = await this.getActiveForTrainingRaw(requestParameters, initOverrides);

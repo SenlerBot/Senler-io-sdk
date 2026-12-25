@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * DeliveryTestRecipientLinkResponseDto.
+ * Поле DeliveryTestRecipientLinkResponseDto.
  * @export
  * @interface DeliveryTestRecipientLinkResponseDto
  */
 export interface DeliveryTestRecipientLinkResponseDto {
     /**
-     *
+     * Тип следующего шага добавления получателя
      * @type {string}
      * @memberof DeliveryTestRecipientLinkResponseDto
      */
     kind: DeliveryTestRecipientLinkResponseDtoKindEnum;
     /**
-     * Deep-link Telegram MAX
+     * Deep-link бота для добавления получателя в Telegram или MAX
      * @type {string}
      * @memberof DeliveryTestRecipientLinkResponseDto
      */
     startUrl?: string;
     /**
-     * ID VK AllowMessagesFromCommunity
+     * ID сообщества VK для виджета AllowMessagesFromCommunity
      * @type {number}
      * @memberof DeliveryTestRecipientLinkResponseDto
      */

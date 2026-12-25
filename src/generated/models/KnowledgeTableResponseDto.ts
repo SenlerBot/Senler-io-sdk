@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,97 +14,97 @@
 
 import { mapValues } from '../runtime';
 /**
- * KnowledgeTableResponseDto.
+ * Поле KnowledgeTableResponseDto.
  * @export
  * @interface KnowledgeTableResponseDto
  */
 export interface KnowledgeTableResponseDto {
     /**
-     * UUID
+     * UUID таблицы
      * @type {string}
      * @memberof KnowledgeTableResponseDto
      */
     id: string;
     /**
-     * UUID
+     * UUID проекта для ресурсов проекта
      * @type {string}
      * @memberof KnowledgeTableResponseDto
      */
     projectId?: string | null;
     /**
-     *
+     * Тип владельца ресурса базы данных
      * @type {string}
      * @memberof KnowledgeTableResponseDto
      */
     ownerType: KnowledgeTableResponseDtoOwnerTypeEnum;
     /**
-     * UUID
+     * UUID владельца ресурса базы данных
      * @type {string}
      * @memberof KnowledgeTableResponseDto
      */
     ownerId: string;
     /**
-     * ID -
+     * ID приложения-владельца документации
      * @type {string}
      * @memberof KnowledgeTableResponseDto
      */
     appId: string | null;
     /**
-     *
+     * Язык документации приложения
      * @type {string}
      * @memberof KnowledgeTableResponseDto
      */
     documentationLocale: string | null;
     /**
-     * UUID
+     * UUID папки
      * @type {string}
      * @memberof KnowledgeTableResponseDto
      */
     folderId: string | null;
     /**
-     *
+     * Название таблицы
      * @type {string}
      * @memberof KnowledgeTableResponseDto
      */
     name: string;
     /**
-     * . ; version sheet_revision.
+     * Асинхронно обновляемый снимок таблицы для чтения и поиска. Сразу после успешной записи может отставать на время фоновой синхронизации; с ограниченным ожиданием опрашивайте таблицу до роста version или sheet_revision.
      * @type {object}
      * @memberof KnowledgeTableResponseDto
      */
     workbookSnapshot: object;
     /**
-     * workbook_snapshot; , .
+     * Монотонная версия workbook_snapshot; используйте её, чтобы дождаться асинхронного обновления после записи.
      * @type {number}
      * @memberof KnowledgeTableResponseDto
      */
     version: number;
     /**
-     * , workbook_snapshot. .
+     * Последняя ревизия таблицы, уже применённая к workbook_snapshot. После записи значение может обновиться не мгновенно.
      * @type {number}
      * @memberof KnowledgeTableResponseDto
      */
     sheetRevision: number | null;
     /**
-     *
+     * Последний хэш состояния таблицы
      * @type {string}
      * @memberof KnowledgeTableResponseDto
      */
     sheetStateHash: string | null;
     /**
-     *
+     * Активна ли таблица
      * @type {boolean}
      * @memberof KnowledgeTableResponseDto
      */
     isActive: boolean;
     /**
-     *
+     * Дата и время создания
      * @type {Date}
      * @memberof KnowledgeTableResponseDto
      */
     createdAt: Date;
     /**
-     *
+     * Дата и время последнего обновления
      * @type {Date}
      * @memberof KnowledgeTableResponseDto
      */

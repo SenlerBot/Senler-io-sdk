@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,73 +12,73 @@
 import type { ConversationSegmentAnalysisStatusBreakdownDto } from './ConversationSegmentAnalysisStatusBreakdownDto';
 import type { ImportantDiscussionSourceBreakdownDto } from './ImportantDiscussionSourceBreakdownDto';
 /**
- * ImportantDiscussionAnalysisDto.
+ * Поле ImportantDiscussionAnalysisDto.
  * @export
  * @interface ImportantDiscussionAnalysisDto
  */
 export interface ImportantDiscussionAnalysisDto {
     /**
-     * ,
+     * Начало периода диалогов, использованного для определения тем
      * @type {Date}
      * @memberof ImportantDiscussionAnalysisDto
      */
     periodFrom?: Date;
     /**
-     * ,
+     * Конец периода диалогов, использованного для определения тем
      * @type {Date}
      * @memberof ImportantDiscussionAnalysisDto
      */
     periodTo?: Date;
     /**
-     *
+     * Источник содержательного контекста
      * @type {string}
      * @memberof ImportantDiscussionAnalysisDto
      */
     source: ImportantDiscussionAnalysisDtoSourceEnum;
     /**
-     *
+     * Все диалоги с сообщениями клиентов за период
      * @type {number}
      * @memberof ImportantDiscussionAnalysisDto
      */
     eligibleDialogs: number;
     /**
-     * summary
+     * Диалоги с доступными пользовательскими summary
      * @type {number}
      * @memberof ImportantDiscussionAnalysisDto
      */
     summarizedDialogs: number;
     /**
-     * , AI
+     * Уникальные диалоги, фактически представленные AI
      * @type {number}
      * @memberof ImportantDiscussionAnalysisDto
      */
     representedDialogs: number;
     /**
-     *
+     * Все найденные тематические группы сегментов
      * @type {number}
      * @memberof ImportantDiscussionAnalysisDto
      */
     availableDiscussionGroups: number;
     /**
-     * , AI
+     * Тематические группы, фактически переданные AI
      * @type {number}
      * @memberof ImportantDiscussionAnalysisDto
      */
     representedDiscussionGroups: number;
     /**
-     *
+     * Разбивка представленных диалогов по источникам
      * @type {ImportantDiscussionSourceBreakdownDto}
      * @memberof ImportantDiscussionAnalysisDto
      */
     sourceBreakdown: ImportantDiscussionSourceBreakdownDto;
     /**
-     * ,
+     * Состояние анализа сегментов, попадающих в период
      * @type {ConversationSegmentAnalysisStatusBreakdownDto}
      * @memberof ImportantDiscussionAnalysisDto
      */
     segmentAnalysis: ConversationSegmentAnalysisStatusBreakdownDto;
     /**
-     *
+     * Покрытие анализа тем в процентах
      * @type {number}
      * @memberof ImportantDiscussionAnalysisDto
      */

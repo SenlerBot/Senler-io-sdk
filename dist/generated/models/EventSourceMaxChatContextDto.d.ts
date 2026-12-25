@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -13,37 +13,37 @@ import type { EventAttributionDto } from './EventAttributionDto';
 import type { EventSourceMaxChatDataDto } from './EventSourceMaxChatDataDto';
 import type { AnalyticsSnapshotDto } from './AnalyticsSnapshotDto';
 /**
- * EventSourceMaxChatContextDto.
+ * Поле EventSourceMaxChatContextDto.
  * @export
  * @interface EventSourceMaxChatContextDto
  */
 export interface EventSourceMaxChatContextDto {
     /**
-     * . AI.
+     * Снимок аналитики текущего визита. Не передаётся в инструкцию AI.
      * @type {Array<AnalyticsSnapshotDto>}
      * @memberof EventSourceMaxChatContextDto
      */
     analytics?: Array<AnalyticsSnapshotDto>;
     /**
-     *
+     * Направление события
      * @type {string}
      * @memberof EventSourceMaxChatContextDto
      */
     direction: EventSourceMaxChatContextDtoDirectionEnum;
     /**
-     * UTM-
+     * UTM-метки источника
      * @type {EventAttributionDto}
      * @memberof EventSourceMaxChatContextDto
      */
     attribution?: EventAttributionDto;
     /**
-     *
+     * Тип источника события
      * @type {string}
      * @memberof EventSourceMaxChatContextDto
      */
     kind: EventSourceMaxChatContextDtoKindEnum;
     /**
-     * MAX
+     * Данные источника MAX
      * @type {EventSourceMaxChatDataDto}
      * @memberof EventSourceMaxChatContextDto
      */

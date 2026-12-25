@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,13 +22,13 @@ import {
 } from './LandingTelegramMiniAppResponseDto';
 
 /**
- * LandingTelegramMiniAppListResponseDto.
+ * Поле LandingTelegramMiniAppListResponseDto.
  * @export
  * @interface LandingTelegramMiniAppListResponseDto
  */
 export interface LandingTelegramMiniAppListResponseDto {
     /**
-     * Telegram Mini App .
+     * Настройки Telegram Mini App по каналам проекта.
      * @type {Array<LandingTelegramMiniAppResponseDto>}
      * @memberof LandingTelegramMiniAppListResponseDto
      */

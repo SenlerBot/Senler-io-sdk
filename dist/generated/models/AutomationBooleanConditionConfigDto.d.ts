@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -13,13 +13,13 @@ import type { AutomationTableOutputDto } from './AutomationTableOutputDto';
 import type { AutomationTableFilterDto } from './AutomationTableFilterDto';
 import type { AutomationTableResultFieldDto } from './AutomationTableResultFieldDto';
 /**
- * AutomationBooleanConditionConfigDto.
+ * Поле AutomationBooleanConditionConfigDto.
  * @export
  * @interface AutomationBooleanConditionConfigDto
  */
 export interface AutomationBooleanConditionConfigDto {
     /**
-     * condition.variable variable_*. equals not_equals , exists not_exists . . . (mixed type)
+     * Проверка профиля или одной подписки контакта в condition.variable вместо полей variable_*. Для equals и not_equals нужно непустое значение, для exists и not_exists его не указывают. Поля подписки не повторяются. Все критерии должны выполняться у одной подписки. (mixed type)
      * @type {{ [key: string]: any; }}
      * @memberof AutomationBooleanConditionConfigDto
      */
@@ -27,301 +27,301 @@ export interface AutomationBooleanConditionConfigDto {
         [key: string]: any;
     };
     /**
-     * . ID . .
+     * Контакт только для этого шага. Укажите ID или переменную. По умолчанию используется контакт запуска.
      * @type {string}
      * @memberof AutomationBooleanConditionConfigDto
      */
     targetContactId?: string;
     /**
-     * ID .
+     * Область переменной с ID контакта для этого шага.
      * @type {string}
      * @memberof AutomationBooleanConditionConfigDto
      */
     targetContactVariableScope?: AutomationBooleanConditionConfigDtoTargetContactVariableScopeEnum;
     /**
-     * ID . .
+     * Переменная с ID контакта для этого шага. Допускается путь к полю объекта.
      * @type {string}
      * @memberof AutomationBooleanConditionConfigDto
      */
     targetContactVariableName?: string;
     /**
-     * . ID . .
+     * Диалог для переменной или запуска другой автоматизации. Укажите ID либо переменную. Без выбора используется текущий контекст.
      * @type {string}
      * @memberof AutomationBooleanConditionConfigDto
      */
     targetDialogId?: string;
     /**
-     * ID .
+     * Область переменной с ID диалога для этого шага.
      * @type {string}
      * @memberof AutomationBooleanConditionConfigDto
      */
     targetDialogVariableScope?: AutomationBooleanConditionConfigDtoTargetDialogVariableScopeEnum;
     /**
-     * ID . .
+     * Переменная с ID диалога для этого шага. Допускается путь к полю объекта.
      * @type {string}
      * @memberof AutomationBooleanConditionConfigDto
      */
     targetDialogVariableName?: string;
     /**
-     * UUID .
+     * Область переменной с UUID канала для проверки состояния контакта или вызова автоматизации.
      * @type {string}
      * @memberof AutomationBooleanConditionConfigDto
      */
     contactChannelVariableScope?: AutomationBooleanConditionConfigDtoContactChannelVariableScopeEnum;
     /**
-     * UUID . .
+     * Переменная с UUID канала для проверки состояния контакта или вызова автоматизации. Допускается путь к полю объекта.
      * @type {string}
      * @memberof AutomationBooleanConditionConfigDto
      */
     contactChannelVariableName?: string;
     /**
-     * Mongo ID .
+     * Mongo ID сегмента.
      * @type {string}
      * @memberof AutomationBooleanConditionConfigDto
      */
     segmentId?: string;
     /**
-     * segment_id , .
+     * Вместо segment_id проверяет участие хотя бы в одном, во всех или ни в одном из доступных сегментов проекта.
      * @type {string}
      * @memberof AutomationBooleanConditionConfigDto
      */
     segmentMode?: AutomationBooleanConditionConfigDtoSegmentModeEnum;
     /**
-     * .
+     * Воронка текущего контакта.
      * @type {string}
      * @memberof AutomationBooleanConditionConfigDto
      */
     funnelId?: string;
     /**
-     * .
+     * Этап выбранной воронки.
      * @type {string}
      * @memberof AutomationBooleanConditionConfigDto
      */
     funnelStageId?: string;
     /**
-     * Mongo ID .
+     * Mongo ID выбранной автоматизации.
      * @type {string}
      * @memberof AutomationBooleanConditionConfigDto
      */
     targetAutomationId?: string;
     /**
-     * target_automation_id . .
+     * Вместо target_automation_id проверяет участие в других автоматизациях для диалогов. Текущая схема исключается целиком.
      * @type {string}
      * @memberof AutomationBooleanConditionConfigDto
      */
     automationMode?: AutomationBooleanConditionConfigDtoAutomationModeEnum;
     /**
-     * UUID .
+     * UUID выбранного агента.
      * @type {string}
      * @memberof AutomationBooleanConditionConfigDto
      */
     agentId?: string;
     /**
-     * .
+     * Роль агента в диалоге.
      * @type {string}
      * @memberof AutomationBooleanConditionConfigDto
      */
     agentRole?: AutomationBooleanConditionConfigDtoAgentRoleEnum;
     /**
-     * .
+     * Группа операторов для передачи или проверки назначения.
      * @type {string}
      * @memberof AutomationBooleanConditionConfigDto
      */
     operatorGroupId?: string;
     /**
-     * . .
+     * Конкретный оператор для назначения или проверки. В условии отсутствие означает любого оператора.
      * @type {string}
      * @memberof AutomationBooleanConditionConfigDto
      */
     operatorUserId?: string;
     /**
-     * .
+     * Что проверить в назначении оператора текущего диалога.
      * @type {string}
      * @memberof AutomationBooleanConditionConfigDto
      */
     operatorCondition?: AutomationBooleanConditionConfigDtoOperatorConditionEnum;
     /**
-     * , .
+     * Типы каналов, при совпадении с которыми условие продолжится по ветке «Да».
      * @type {Array<string>}
      * @memberof AutomationBooleanConditionConfigDto
      */
     channelTypes?: Array<AutomationBooleanConditionConfigDtoChannelTypesEnum>;
     /**
-     * , .
+     * Состояние контакта в канале, при совпадении с которым срабатывает ветка «Да».
      * @type {string}
      * @memberof AutomationBooleanConditionConfigDto
      */
     contactChannelState?: AutomationBooleanConditionConfigDtoContactChannelStateEnum;
     /**
-     * , , . .
+     * Группа, канал, беседа или сервер для проверки участия или события вступления и выхода. Сообщество ВК задаётся самим подключением.
      * @type {string}
      * @memberof AutomationBooleanConditionConfigDto
      */
     membershipSpaceId?: string;
     /**
-     * .
+     * Канал проекта для проверки состояния контакта или запуска другой автоматизации с выбранным контактом.
      * @type {string}
      * @memberof AutomationBooleanConditionConfigDto
      */
     contactChannelId?: string;
     /**
-     * UUID .
+     * UUID таблицы базы данных проекта.
      * @type {string}
      * @memberof AutomationBooleanConditionConfigDto
      */
     tableId?: string;
     /**
-     * .
+     * Идентификатор листа внутри таблицы.
      * @type {string}
      * @memberof AutomationBooleanConditionConfigDto
      */
     tableSheetId?: string;
     /**
-     * first_row ; custom .
+     * first_row использует первую строку как шапку; custom использует явно выбранный диапазон.
      * @type {string}
      * @memberof AutomationBooleanConditionConfigDto
      */
     tableStructureMode?: AutomationBooleanConditionConfigDtoTableStructureModeEnum;
     /**
-     * A1. custom.
+     * Диапазон шапки в формате A1. Обязателен в режиме custom.
      * @type {string}
      * @memberof AutomationBooleanConditionConfigDto
      */
     tableHeaderRange?: string;
     /**
-     * A1. .
+     * Необязательный диапазон строк данных в формате A1. Без него данные продолжаются от строки после шапки до последней заполненной строки.
      * @type {string}
      * @memberof AutomationBooleanConditionConfigDto
      */
     tableDataRange?: string;
     /**
-     * . .
+     * Условия поиска строки. Все условия объединяются через И.
      * @type {Array<AutomationTableFilterDto>}
      * @memberof AutomationBooleanConditionConfigDto
      */
     tableFilters?: Array<AutomationTableFilterDto>;
     /**
-     * , , , .
+     * Значения ячеек первой найденной строки, сохраняемые в переменные процесса, контакта, диалога или проекта.
      * @type {Array<AutomationTableOutputDto>}
      * @memberof AutomationBooleanConditionConfigDto
      */
     tableOutputs?: Array<AutomationTableOutputDto>;
     /**
-     * .
+     * Сопоставление столбцов с именами полей объекта первой строки или объектов массива всех строк.
      * @type {Array<AutomationTableResultFieldDto>}
      * @memberof AutomationBooleanConditionConfigDto
      */
     tableResultFields?: Array<AutomationTableResultFieldDto>;
     /**
-     * .
+     * Способ сохранения результата поиска строки.
      * @type {string}
      * @memberof AutomationBooleanConditionConfigDto
      */
     tableResultMode?: AutomationBooleanConditionConfigDtoTableResultModeEnum;
     /**
-     * : .
+     * Способ сохранения первой найденной строки: целым объектом или по полям.
      * @type {string}
      * @memberof AutomationBooleanConditionConfigDto
      */
     tableFirstRowSaveMode?: AutomationBooleanConditionConfigDtoTableFirstRowSaveModeEnum;
     /**
-     * : .
+     * Область переменной результата: объекта первой строки или массива всех строк.
      * @type {string}
      * @memberof AutomationBooleanConditionConfigDto
      */
     tableResultVariableScope?: AutomationBooleanConditionConfigDtoTableResultVariableScopeEnum;
     /**
-     * : .
+     * Имя переменной результата: объекта первой строки или массива объектов.
      * @type {string}
      * @memberof AutomationBooleanConditionConfigDto
      */
     tableResultVariableName?: string;
     /**
-     * .
+     * Вид проверки текущей даты и времени.
      * @type {string}
      * @memberof AutomationBooleanConditionConfigDto
      */
     dateTimeCondition?: AutomationBooleanConditionConfigDtoDateTimeConditionEnum;
     /**
-     * ISO 8601.
+     * Начальная дата и время в ISO 8601.
      * @type {Date}
      * @memberof AutomationBooleanConditionConfigDto
      */
     dateTimeStart?: Date;
     /**
-     * ISO 8601.
+     * Конечная дата и время в ISO 8601.
      * @type {Date}
      * @memberof AutomationBooleanConditionConfigDto
      */
     dateTimeEnd?: Date;
     /**
-     * 1 () 7.
+     * Дни недели от 1 (понедельник) до 7.
      * @type {Array<number>}
      * @memberof AutomationBooleanConditionConfigDto
      */
     dateTimeWeekdays?: Array<number>;
     /**
-     * HH:mm.
+     * Начало времени суток в формате HH:mm.
      * @type {string}
      * @memberof AutomationBooleanConditionConfigDto
      */
     dateTimeStartTime?: string;
     /**
-     * HH:mm.
+     * Конец времени суток в формате HH:mm.
      * @type {string}
      * @memberof AutomationBooleanConditionConfigDto
      */
     dateTimeEndTime?: string;
     /**
-     * IANA .
+     * IANA часовой пояс.
      * @type {string}
      * @memberof AutomationBooleanConditionConfigDto
      */
     dateTimeTimezone?: string;
     /**
-     * .
+     * Область переменной.
      * @type {string}
      * @memberof AutomationBooleanConditionConfigDto
      */
     variableScope?: AutomationBooleanConditionConfigDtoVariableScopeEnum;
     /**
-     * .
+     * Имя переменной или путь к вложенному значению.
      * @type {string}
      * @memberof AutomationBooleanConditionConfigDto
      */
     variableName?: string;
     /**
-     * . , , .
+     * Тип выбранной переменной. Для переменной процесса задаётся шагом, для переменной проекта, контакта или диалога совпадает с её определением.
      * @type {string}
      * @memberof AutomationBooleanConditionConfigDto
      */
     variableType?: AutomationBooleanConditionConfigDtoVariableTypeEnum;
     /**
-     * . convert .
+     * Операция изменения выбранной переменной. convert преобразует исходный массив в кнопки сообщения.
      * @type {string}
      * @memberof AutomationBooleanConditionConfigDto
      */
     variableOperation?: AutomationBooleanConditionConfigDtoVariableOperationEnum;
     /**
-     * .
+     * Оператор проверки переменной.
      * @type {string}
      * @memberof AutomationBooleanConditionConfigDto
      */
     variableOperator?: AutomationBooleanConditionConfigDtoVariableOperatorEnum;
     /**
-     * , . .
+     * Учитывать регистр при сравнении строк, поиске подстроки и проверке регулярного выражения. По умолчанию регистр учитывается.
      * @type {boolean}
      * @memberof AutomationBooleanConditionConfigDto
      */
     variableCaseSensitive?: boolean;
     /**
-     * , .
+     * Тип значения, записываемого или используемого в правой части сравнения.
      * @type {string}
      * @memberof AutomationBooleanConditionConfigDto
      */
     variableValueType?: AutomationBooleanConditionConfigDtoVariableValueTypeEnum;
     /**
-     * . matches_regex 512 . contains_phone string (, BY) any +. contains_email contains_phone_ru . matches_format number, phone, email, url, date time. convert , {{project.catalog}}. (mixed type)
+     * Значение переменной или сравнения. Для matches_regex укажите само выражение до 512 символов без разделителей и подстановок. Для contains_phone укажите тип string и код страны из двух заглавных латинских букв (например, BY) или any для международных номеров с +. Для contains_email и contains_phone_ru значение и его тип не нужны. Для matches_format укажите number, phone, email, url, date или time. Для convert передайте ссылку на исходную переменную, например {{project.catalog}}. (mixed type)
      * @type {{ [key: string]: any; }}
      * @memberof AutomationBooleanConditionConfigDto
      */
@@ -329,13 +329,13 @@ export interface AutomationBooleanConditionConfigDto {
         [key: string]: any;
     } | null;
     /**
-     * convert. .
+     * Путь внутри элемента массива для текста кнопки при convert. Без пути текст берётся из значения элемента.
      * @type {string}
      * @memberof AutomationBooleanConditionConfigDto
      */
     variableItemLabelPath?: string;
     /**
-     * .
+     * Единица длительности для сдвига переменной даты.
      * @type {string}
      * @memberof AutomationBooleanConditionConfigDto
      */

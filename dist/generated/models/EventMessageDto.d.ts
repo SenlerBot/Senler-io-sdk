@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,49 +10,49 @@
  * Do not edit the class manually.
  */
 /**
- * EventMessageDto.
+ * Поле EventMessageDto.
  * @export
  * @interface EventMessageDto
  */
 export interface EventMessageDto {
     /**
-     *
+     * Содержимое сообщения
      * @type {string}
      * @memberof EventMessageDto
      */
     content: string;
     /**
-     *
+     * Формат исходного содержимого сообщения
      * @type {string}
      * @memberof EventMessageDto
      */
     contentFormat: EventMessageDtoContentFormatEnum;
     /**
-     *
+     * Отключить предпросмотр ссылок
      * @type {boolean}
      * @memberof EventMessageDto
      */
     disableLinkPreview?: boolean;
     /**
-     * AI ( assistant )
+     * Модель AI (для assistant сообщений)
      * @type {string}
      * @memberof EventMessageDto
      */
     model?: string;
     /**
-     * email-
+     * Тема сообщения для email-каналов
      * @type {string}
      * @memberof EventMessageDto
      */
     subject?: string;
     /**
-     *
+     * Исходный текст до нормализации
      * @type {string}
      * @memberof EventMessageDto
      */
     rawText?: string;
     /**
-     * HTML- email
+     * HTML-содержимое email для безопасного отображения
      * @type {string}
      * @memberof EventMessageDto
      */

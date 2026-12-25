@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,19 +14,19 @@
 
 import { mapValues } from '../runtime';
 /**
- * DialogMessageNoteMarkerDto.
+ * Поле DialogMessageNoteMarkerDto.
  * @export
  * @interface DialogMessageNoteMarkerDto
  */
 export interface DialogMessageNoteMarkerDto {
     /**
-     * ID
+     * ID события сообщения
      * @type {string}
      * @memberof DialogMessageNoteMarkerDto
      */
     eventId: string;
     /**
-     *
+     * Дата сообщения для навигации по истории
      * @type {Date}
      * @memberof DialogMessageNoteMarkerDto
      */

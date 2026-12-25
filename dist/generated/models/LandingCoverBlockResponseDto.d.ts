@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,25 +12,25 @@
 import type { LandingCoverBlockPayloadDto } from './LandingCoverBlockPayloadDto';
 import type { LandingCoverBlockResponseDtoAction } from './LandingCoverBlockResponseDtoAction';
 /**
- * LandingCoverBlockResponseDto.
+ * Поле LandingCoverBlockResponseDto.
  * @export
  * @interface LandingCoverBlockResponseDto
  */
 export interface LandingCoverBlockResponseDto {
     /**
-     * ID
+     * Стабильный логический ID блока
      * @type {string}
      * @memberof LandingCoverBlockResponseDto
      */
     id: string;
     /**
-     * ID
+     * ID физического документа текущей версии блока
      * @type {string}
      * @memberof LandingCoverBlockResponseDto
      */
     documentId: string;
     /**
-     *
+     * Ключ позиции для сортировки
      * @type {string}
      * @memberof LandingCoverBlockResponseDto
      */
@@ -42,25 +42,25 @@ export interface LandingCoverBlockResponseDto {
      */
     action: LandingCoverBlockResponseDtoAction | null;
     /**
-     *
+     * Показывать блок на странице
      * @type {boolean}
      * @memberof LandingCoverBlockResponseDto
      */
     isVisible: boolean;
     /**
-     * optimistic locking
+     * Ревизия блока для optimistic locking
      * @type {number}
      * @memberof LandingCoverBlockResponseDto
      */
     revision: number;
     /**
-     *
+     * Тип блока
      * @type {string}
      * @memberof LandingCoverBlockResponseDto
      */
     type: LandingCoverBlockResponseDtoTypeEnum;
     /**
-     *
+     * Содержимое обложки
      * @type {LandingCoverBlockPayloadDto}
      * @memberof LandingCoverBlockResponseDto
      */

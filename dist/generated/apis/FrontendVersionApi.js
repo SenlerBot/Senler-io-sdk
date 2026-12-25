@@ -3,7 +3,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -54,8 +54,8 @@ const index_1 = require("../models/index");
  */
 class FrontendVersionApi extends runtime.BaseAPI {
     /**
-     * . , .
-     *
+     * Возвращает актуальные версии частей интерфейса. Клиент сравнивает их со своей версией и решает, нужно ли предложить обновление.
+     * Получить актуальные версии интерфейса
      */
     async frontendVersionListRaw(requestParameters, initOverrides) {
         const queryParameters = {};
@@ -72,8 +72,8 @@ class FrontendVersionApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.FrontendVersionStatusDtoFromJSON)(jsonValue));
     }
     /**
-     * . , .
-     *
+     * Возвращает актуальные версии частей интерфейса. Клиент сравнивает их со своей версией и решает, нужно ли предложить обновление.
+     * Получить актуальные версии интерфейса
      */
     async frontendVersionList(requestParameters = {}, initOverrides) {
         const response = await this.frontendVersionListRaw(requestParameters, initOverrides);

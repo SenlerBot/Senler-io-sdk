@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,37 +14,37 @@
 
 import { mapValues } from '../runtime';
 /**
- * SetKnowledgeTableColumnsVisibilityDto.
+ * Поле SetKnowledgeTableColumnsVisibilityDto.
  * @export
  * @interface SetKnowledgeTableColumnsVisibilityDto
  */
 export interface SetKnowledgeTableColumnsVisibilityDto {
     /**
-     * . , .
+     * Идентификатор листа. Если не передан, используется первый лист.
      * @type {string}
      * @memberof SetKnowledgeTableColumnsVisibilityDto
      */
     sheetId?: string;
     /**
-     * .
+     * Проверить запрос и вернуть предварительный результат без изменения таблицы.
      * @type {boolean}
      * @memberof SetKnowledgeTableColumnsVisibilityDto
      */
     dryRun?: boolean;
     /**
-     * , A C.
+     * Первая колонка, например A или C.
      * @type {string}
      * @memberof SetKnowledgeTableColumnsVisibilityDto
      */
     startColumn: string;
     /**
-     * .
+     * Количество колонок.
      * @type {number}
      * @memberof SetKnowledgeTableColumnsVisibilityDto
      */
     count: number;
     /**
-     * true , false .
+     * true — скрыть колонки, false — показать.
      * @type {boolean}
      * @memberof SetKnowledgeTableColumnsVisibilityDto
      */

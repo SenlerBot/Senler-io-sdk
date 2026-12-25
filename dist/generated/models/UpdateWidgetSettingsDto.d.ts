@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,73 +14,73 @@ import type { WidgetExternalAiSettingsDto } from './WidgetExternalAiSettingsDto'
 import type { WidgetWelcomeSettingsDto } from './WidgetWelcomeSettingsDto';
 import type { WidgetThemeDto } from './WidgetThemeDto';
 /**
- * UpdateWidgetSettingsDto.
+ * Поле UpdateWidgetSettingsDto.
  * @export
  * @interface UpdateWidgetSettingsDto
  */
 export interface UpdateWidgetSettingsDto {
     /**
-     * (, , )
+     * Визуальные настройки виджета (позиция, приветствие, цвета кнопки)
      * @type {WidgetThemeDto}
      * @memberof UpdateWidgetSettingsDto
      */
     theme?: WidgetThemeDto;
     /**
-     * ( , , , )
+     * Функциональные настройки (загрузка файлов, голосовые, эмодзи, выбор элемента)
      * @type {WidgetFeaturesDto}
      * @memberof UpdateWidgetSettingsDto
      */
     features?: WidgetFeaturesDto;
     /**
-     * HMAC identity verification ( user_hash)
+     * Включить HMAC identity verification в сгенерированном коде виджета (добавляет user_hash)
      * @type {boolean}
      * @memberof UpdateWidgetSettingsDto
      */
     identityVerification?: boolean;
     /**
-     * : ru, en auto ()
+     * Язык виджета: ru, en или auto (автоопределение)
      * @type {string}
      * @memberof UpdateWidgetSettingsDto
      */
     language?: UpdateWidgetSettingsDtoLanguageEnum;
     /**
-     * :
+     * Режим отображения виджета: всплывающее окно или встроенный блок
      * @type {string}
      * @memberof UpdateWidgetSettingsDto
      */
     displayMode?: UpdateWidgetSettingsDtoDisplayModeEnum;
     /**
-     *
+     * Вид приветствия и сообщение из опубликованной автоматизации
      * @type {WidgetWelcomeSettingsDto}
      * @memberof UpdateWidgetSettingsDto
      */
     welcome?: WidgetWelcomeSettingsDto;
     /**
-     * CORS
+     * Разрешенные домены для CORS
      * @type {Array<string>}
      * @memberof UpdateWidgetSettingsDto
      */
     allowedDomains?: Array<string>;
     /**
-     * host-
+     * Предлагать оплату на host-сайте при исчерпании кредитов
      * @type {boolean}
      * @memberof UpdateWidgetSettingsDto
      */
     offerCreditPurchase?: boolean;
     /**
-     * MCP
+     * Настройка страницы подключения MCP в своём ИИ
      * @type {WidgetExternalAiSettingsDto}
      * @memberof UpdateWidgetSettingsDto
      */
     externalAi?: WidgetExternalAiSettingsDto;
     /**
-     *
+     * Название канала
      * @type {string}
      * @memberof UpdateWidgetSettingsDto
      */
     name?: string;
     /**
-     * URL
+     * URL аватара канала
      * @type {string}
      * @memberof UpdateWidgetSettingsDto
      */

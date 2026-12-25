@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,67 +10,67 @@
  * Do not edit the class manually.
  */
 /**
- * LandingTelegramMiniAppResponseDto.
+ * Поле LandingTelegramMiniAppResponseDto.
  * @export
  * @interface LandingTelegramMiniAppResponseDto
  */
 export interface LandingTelegramMiniAppResponseDto {
     /**
-     * UUID Telegram-
+     * UUID Telegram-канала
      * @type {string}
      * @memberof LandingTelegramMiniAppResponseDto
      */
     channelId: string;
     /**
-     * ID
+     * Короткий публичный ID канала
      * @type {string}
      * @memberof LandingTelegramMiniAppResponseDto
      */
     channelPublicId: string;
     /**
-     * Telegram- @.
+     * Имя пользователя Telegram-бота без @.
      * @type {string}
      * @memberof LandingTelegramMiniAppResponseDto
      */
     botUsername: string | null;
     /**
-     * Mini App.
+     * Статус подтверждения основного Mini App.
      * @type {string}
      * @memberof LandingTelegramMiniAppResponseDto
      */
     mainStatus: LandingTelegramMiniAppResponseDtoMainStatusEnum;
     /**
-     * Mini App.
+     * Ошибка последней проверки основного Mini App.
      * @type {string}
      * @memberof LandingTelegramMiniAppResponseDto
      */
     mainError: string | null;
     /**
-     * Mini App.
+     * Дата последней проверки основного Mini App.
      * @type {Date}
      * @memberof LandingTelegramMiniAppResponseDto
      */
     mainLastCheckedAt: Date | null;
     /**
-     * Telegram Mini App.
+     * Короткое имя Telegram Mini App.
      * @type {string}
      * @memberof LandingTelegramMiniAppResponseDto
      */
     shortName: string | null;
     /**
-     * Mini App .
+     * Статус подтверждения Mini App с коротким именем.
      * @type {string}
      * @memberof LandingTelegramMiniAppResponseDto
      */
     shortNameStatus: LandingTelegramMiniAppResponseDtoShortNameStatusEnum;
     /**
-     * Mini App .
+     * Ошибка последней проверки Mini App с коротким именем.
      * @type {string}
      * @memberof LandingTelegramMiniAppResponseDto
      */
     shortNameError: string | null;
     /**
-     * Mini App .
+     * Дата последней проверки Mini App с коротким именем.
      * @type {Date}
      * @memberof LandingTelegramMiniAppResponseDto
      */

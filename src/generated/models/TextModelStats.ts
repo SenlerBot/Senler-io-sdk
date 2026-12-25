@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,37 +14,37 @@
 
 import { mapValues } from '../runtime';
 /**
- * TextModelStats.
+ * Поле TextModelStats.
  * @export
  * @interface TextModelStats
  */
 export interface TextModelStats {
     /**
-     *
+     * Название модели
      * @type {string}
      * @memberof TextModelStats
      */
     model: string;
     /**
-     * AI
+     * Провайдер AI
      * @type {string}
      * @memberof TextModelStats
      */
     provider?: TextModelStatsProviderEnum;
     /**
-     *
+     * Количество вызовов
      * @type {number}
      * @memberof TextModelStats
      */
     count: number;
     /**
-     *
+     * Токенов использовано
      * @type {number}
      * @memberof TextModelStats
      */
     tokens: number;
     /**
-     * , (/); : 1.25 = 125
+     * Затраты провайдера, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof TextModelStats
      */

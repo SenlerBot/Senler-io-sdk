@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,43 +14,43 @@
 
 import { mapValues } from '../runtime';
 /**
- * . constraints , children .
+ * Ошибка проверки одного поля запроса. constraints содержит нарушенные правила, а children — ошибки внутри вложенного объекта или элемента массива.
  * @export
  * @interface ValidationErrorDto
  */
 export interface ValidationErrorDto {
     /**
-     * , . , .
+     * Объект, который проходил проверку. Может отсутствовать, если проверка не включает исходный объект в ответ.
      * @type {object}
      * @memberof ValidationErrorDto
      */
     target?: object;
     /**
-     * ; .
+     * Имя поля с ошибкой относительно текущего объекта; во вложенном массиве может быть индексом элемента.
      * @type {string}
      * @memberof ValidationErrorDto
      */
     property?: string;
     /**
-     * . , .
+     * Отклонённое значение поля. Может отсутствовать, например если обязательное поле не было передано.
      * @type {object}
      * @memberof ValidationErrorDto
      */
     value?: object;
     /**
-     * : , . , children.
+     * Нарушенные правила: ключ — название проверки, значение — сообщение для пользователя. Может отсутствовать, если ошибки находятся только во вложенных полях children.
      * @type {object}
      * @memberof ValidationErrorDto
      */
     constraints?: object;
     /**
-     * . ; .
+     * Ошибки вложенных полей или элементов массива. Пустой массив означает отсутствие вложенных ошибок; поле также может отсутствовать в ответе.
      * @type {Array<ValidationErrorDto>}
      * @memberof ValidationErrorDto
      */
     children: Array<ValidationErrorDto>;
     /**
-     * . , .
+     * Дополнительные сведения по названиям проверок. Поле отсутствует, если проверки не передали свой контекст.
      * @type {object}
      * @memberof ValidationErrorDto
      */

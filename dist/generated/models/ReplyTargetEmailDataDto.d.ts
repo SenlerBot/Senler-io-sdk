@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,43 +10,43 @@
  * Do not edit the class manually.
  */
 /**
- * ReplyTargetEmailDataDto.
+ * Поле ReplyTargetEmailDataDto.
  * @export
  * @interface ReplyTargetEmailDataDto
  */
 export interface ReplyTargetEmailDataDto {
     /**
-     * Email
+     * Email отправителя
      * @type {string}
      * @memberof ReplyTargetEmailDataDto
      */
     from: string;
     /**
-     * Email
+     * Email получателя
      * @type {string}
      * @memberof ReplyTargetEmailDataDto
      */
     to: string;
     /**
-     *
+     * Тема письма
      * @type {string}
      * @memberof ReplyTargetEmailDataDto
      */
     subject?: string;
     /**
-     * Message-ID
+     * Message-ID письма
      * @type {string}
      * @memberof ReplyTargetEmailDataDto
      */
     messageId?: string;
     /**
-     * Thread-ID
+     * Thread-ID цепочки
      * @type {string}
      * @memberof ReplyTargetEmailDataDto
      */
     threadId?: string;
     /**
-     * References email thread
+     * Ссылки References для email thread
      * @type {Array<string>}
      * @memberof ReplyTargetEmailDataDto
      */

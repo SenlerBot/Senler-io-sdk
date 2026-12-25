@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -76,8 +77,8 @@ export interface LandingDomainsListRequest {
 export class LandingDomainsApi extends runtime.BaseAPI {
 
     /**
-     * . ; . previous_address_id . .
-     *
+     * Назначает единственный собственный адрес страницы на готовом домене. При смене пути старые пути на том же домене перенаправляют на новый; при смене домена старые адреса удаляются. previous_address_id защищает от устаревшей формы. Сохранение не публикует черновик.
+     * Назначить короткий адрес лендинга
      */
     async addressesRaw(requestParameters: AddressesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingDomainsResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -115,24 +116,7 @@ export class LandingDomainsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_landings"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_landings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_landings"]],["oauth2-user",["can_manage_landings"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/landings/domains/{domainId}/addresses`.replace(`{${"domainId"}}`, encodeURIComponent(String(requestParameters['domainId']))),
             method: 'POST',
@@ -145,8 +129,8 @@ export class LandingDomainsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . ; . previous_address_id . .
-     *
+     * Назначает единственный собственный адрес страницы на готовом домене. При смене пути старые пути на том же домене перенаправляют на новый; при смене домена старые адреса удаляются. previous_address_id защищает от устаревшей формы. Сохранение не публикует черновик.
+     * Назначить короткий адрес лендинга
      */
     async addresses(requestParameters: AddressesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingDomainsResponseDto> {
         const response = await this.addressesRaw(requestParameters, initOverrides);
@@ -154,8 +138,8 @@ export class LandingDomainsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , DNS HTTPS- . .
-     *
+     * Проверяет владение, DNS и HTTPS-ответ сервера лендингов. Временная ошибка проверки сохраняет ранее подтверждённое подключение.
+     * Проверить подключение домена
      */
     async checkRaw(requestParameters: CheckRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingDomainsResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -184,24 +168,7 @@ export class LandingDomainsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_landings"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_landings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_landings"]],["oauth2-user",["can_manage_landings"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/landings/domains/{domainId}/check`.replace(`{${"domainId"}}`, encodeURIComponent(String(requestParameters['domainId']))),
             method: 'POST',
@@ -213,8 +180,8 @@ export class LandingDomainsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , DNS HTTPS- . .
-     *
+     * Проверяет владение, DNS и HTTPS-ответ сервера лендингов. Временная ошибка проверки сохраняет ранее подтверждённое подключение.
+     * Проверить подключение домена
      */
     async check(requestParameters: CheckRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingDomainsResponseDto> {
         const response = await this.checkRaw(requestParameters, initOverrides);
@@ -222,8 +189,8 @@ export class LandingDomainsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Удаляет собственный адрес лендинга и его старые пути. Лендинг и стандартная ссылка сохраняются.
+     * Удалить короткий адрес
      */
     async deleteAddressesRaw(requestParameters: DeleteAddressesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingDomainMutationResultDto>> {
         if (requestParameters['projectId'] == null) {
@@ -252,24 +219,7 @@ export class LandingDomainsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_landings"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_landings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_landings"]],["oauth2-user",["can_manage_landings"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/landings/domains/addresses/{addressId}`.replace(`{${"addressId"}}`, encodeURIComponent(String(requestParameters['addressId']))),
             method: 'DELETE',
@@ -281,8 +231,8 @@ export class LandingDomainsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Удаляет собственный адрес лендинга и его старые пути. Лендинг и стандартная ссылка сохраняются.
+     * Удалить короткий адрес
      */
     async deleteAddresses(requestParameters: DeleteAddressesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingDomainMutationResultDto> {
         const response = await this.deleteAddressesRaw(requestParameters, initOverrides);
@@ -290,8 +240,8 @@ export class LandingDomainsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . DNS HTTPS.
-     *
+     * Создаёт ожидающее подтверждения подключение. Адреса можно назначать после проверки DNS и HTTPS.
+     * Подключить свой домен
      */
     async landingDomainsCreateRaw(requestParameters: LandingDomainsCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingDomainsResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -322,24 +272,7 @@ export class LandingDomainsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_landings"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_landings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_landings"]],["oauth2-user",["can_manage_landings"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/landings/domains`,
             method: 'POST',
@@ -352,8 +285,8 @@ export class LandingDomainsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . DNS HTTPS.
-     *
+     * Создаёт ожидающее подтверждения подключение. Адреса можно назначать после проверки DNS и HTTPS.
+     * Подключить свой домен
      */
     async landingDomainsCreate(requestParameters: LandingDomainsCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingDomainsResponseDto> {
         const response = await this.landingDomainsCreateRaw(requestParameters, initOverrides);
@@ -361,8 +294,8 @@ export class LandingDomainsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Удаляет подключение и адреса на этом домене. Стандартные ссылки лендингов сохраняются.
+     * Отключить домен
      */
     async landingDomainsDeactivateRaw(requestParameters: LandingDomainsDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingDomainMutationResultDto>> {
         if (requestParameters['projectId'] == null) {
@@ -391,24 +324,7 @@ export class LandingDomainsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_landings"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_landings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_landings"]],["oauth2-user",["can_manage_landings"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/landings/domains/{domainId}`.replace(`{${"domainId"}}`, encodeURIComponent(String(requestParameters['domainId']))),
             method: 'DELETE',
@@ -420,8 +336,8 @@ export class LandingDomainsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Удаляет подключение и адреса на этом домене. Стандартные ссылки лендингов сохраняются.
+     * Отключить домен
      */
     async landingDomainsDeactivate(requestParameters: LandingDomainsDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingDomainMutationResultDto> {
         const response = await this.landingDomainsDeactivateRaw(requestParameters, initOverrides);
@@ -429,8 +345,8 @@ export class LandingDomainsApi extends runtime.BaseAPI {
     }
 
     /**
-     * 20 DNS- 50 .
-     *
+     * Возвращает до 20 доменов с DNS-инструкцией и до 50 адресов на домен.
+     * Домены лендингов проекта
      */
     async landingDomainsListRaw(requestParameters: LandingDomainsListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingDomainsResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -452,24 +368,7 @@ export class LandingDomainsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/landings/domains`,
             method: 'GET',
@@ -481,8 +380,8 @@ export class LandingDomainsApi extends runtime.BaseAPI {
     }
 
     /**
-     * 20 DNS- 50 .
-     *
+     * Возвращает до 20 доменов с DNS-инструкцией и до 50 адресов на домен.
+     * Домены лендингов проекта
      */
     async landingDomainsList(requestParameters: LandingDomainsListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingDomainsResponseDto> {
         const response = await this.landingDomainsListRaw(requestParameters, initOverrides);

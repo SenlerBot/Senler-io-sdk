@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,25 +11,25 @@
  */
 import type { CabinetAiCostAmountDto } from './CabinetAiCostAmountDto';
 /**
- * CabinetAiCostComponentDto.
+ * Поле CabinetAiCostComponentDto.
  * @export
  * @interface CabinetAiCostComponentDto
  */
 export interface CabinetAiCostComponentDto {
     /**
-     * ; legacy-
+     * Взаимоисключающая категория расхода; отменённые генерации и legacy-остаток вынесены отдельно
      * @type {string}
      * @memberof CabinetAiCostComponentDto
      */
     kind: CabinetAiCostComponentDtoKindEnum;
     /**
-     * ; reasoning-
+     * Аддитивный объём токенов категории; кэшированные и reasoning-токены не складываются повторно
      * @type {number}
      * @memberof CabinetAiCostComponentDto
      */
     tokens: number;
     /**
-     *
+     * Расход категории
      * @type {CabinetAiCostAmountDto}
      * @memberof CabinetAiCostComponentDto
      */

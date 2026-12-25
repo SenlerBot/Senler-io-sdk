@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,37 +22,37 @@ import {
 } from './ContactSubscriptionUtmPathDto';
 
 /**
- * ContactFunnelFilterDto.
+ * Поле ContactFunnelFilterDto.
  * @export
  * @interface ContactFunnelFilterDto
  */
 export interface ContactFunnelFilterDto {
     /**
-     * .
+     * Контакты с любым из маркеров. В истории используются маркеры на момент перехода
      * @type {Array<string>}
      * @memberof ContactFunnelFilterDto
      */
     markerIds?: Array<string>;
     /**
-     *
+     * Включить контактов без маркеров
      * @type {boolean}
      * @memberof ContactFunnelFilterDto
      */
     withoutMarkers?: boolean;
     /**
-     * ID
+     * ID воронки
      * @type {string}
      * @memberof ContactFunnelFilterDto
      */
     funnelId: string;
     /**
-     * ;
+     * Этапы этой воронки; пустой массив означает любой этап
      * @type {Array<string>}
      * @memberof ContactFunnelFilterDto
      */
     stageIds: Array<string>;
     /**
-     * UTM . ,
+     * UTM при входе в эту воронку. Проверяются у того же участия, что воронка и этап
      * @type {Array<ContactSubscriptionUtmPathDto>}
      * @memberof ContactFunnelFilterDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,19 +10,19 @@
  * Do not edit the class manually.
  */
 /**
- * SaveSupportScheduleOperatorsDto.
+ * Поле SaveSupportScheduleOperatorsDto.
  * @export
  * @interface SaveSupportScheduleOperatorsDto
  */
 export interface SaveSupportScheduleOperatorsDto {
     /**
-     * ,
+     * Изменить только порядок действующих операторов, не включая заново отключённых участников
      * @type {boolean}
      * @memberof SaveSupportScheduleOperatorsDto
      */
     reorderOnly?: boolean;
     /**
-     * . . .
+     * Участники проекта в порядке отображения в графике. Выбранные активные участники становятся операторами. Остальные действующие операторы сохраняются в конце списка.
      * @type {Set<string>}
      * @memberof SaveSupportScheduleOperatorsDto
      */

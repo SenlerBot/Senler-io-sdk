@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,43 +11,43 @@
  */
 import type { KnowledgeBaseSearchHitDto } from './KnowledgeBaseSearchHitDto';
 /**
- * PaginatedKnowledgeBaseSearchResponseDto.
+ * Поле PaginatedKnowledgeBaseSearchResponseDto.
  * @export
  * @interface PaginatedKnowledgeBaseSearchResponseDto
  */
 export interface PaginatedKnowledgeBaseSearchResponseDto {
     /**
-     *
+     * Найденные ресурсы
      * @type {Array<KnowledgeBaseSearchHitDto>}
      * @memberof PaginatedKnowledgeBaseSearchResponseDto
      */
     items: Array<KnowledgeBaseSearchHitDto>;
     /**
-     *
+     * Общее количество найденных ресурсов
      * @type {number}
      * @memberof PaginatedKnowledgeBaseSearchResponseDto
      */
     total: number;
     /**
-     *
+     * Номер текущей страницы
      * @type {number}
      * @memberof PaginatedKnowledgeBaseSearchResponseDto
      */
     page: number;
     /**
-     *
+     * Количество элементов на странице
      * @type {number}
      * @memberof PaginatedKnowledgeBaseSearchResponseDto
      */
     limit: number;
     /**
-     *
+     * Общее количество страниц
      * @type {number}
      * @memberof PaginatedKnowledgeBaseSearchResponseDto
      */
     totalPages: number;
     /**
-     *
+     * Есть ли следующая страница
      * @type {boolean}
      * @memberof PaginatedKnowledgeBaseSearchResponseDto
      */

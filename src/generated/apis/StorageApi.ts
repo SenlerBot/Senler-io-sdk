@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -101,8 +102,8 @@ export interface UpdateIncomingPolicyRequest {
 export class StorageApi extends runtime.BaseAPI {
 
     /**
-     * S3
-     *
+     * Удаляет файл из S3 и помечает в БД как удалённый
+     * Удалить файл из хранилища
      */
     async deleteFilesRaw(requestParameters: DeleteFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StorageFileDeleteResponseDto>> {
         if (requestParameters['fileId'] == null) {
@@ -120,24 +121,7 @@ export class StorageApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_storage"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_storage"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_storage"]],["oauth2-user",["can_manage_storage"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/storage/files/{fileId}`.replace(`{${"fileId"}}`, encodeURIComponent(String(requestParameters['fileId']))),
             method: 'DELETE',
@@ -149,8 +133,8 @@ export class StorageApi extends runtime.BaseAPI {
     }
 
     /**
-     * S3
-     *
+     * Удаляет файл из S3 и помечает в БД как удалённый
+     * Удалить файл из хранилища
      */
     async deleteFiles(requestParameters: DeleteFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StorageFileDeleteResponseDto> {
         const response = await this.deleteFilesRaw(requestParameters, initOverrides);
@@ -158,8 +142,8 @@ export class StorageApi extends runtime.BaseAPI {
     }
 
     /**
-     * pending, uploaded confirmed . . .
-     *
+     * Удаляет файлы проекта со статусом pending, uploaded или confirmed независимо от их возраста. В выборку попадают и только что загруженные файлы. Возвращает число удалённых файлов и их суммарный размер.
+     * Очистить хранилище проекта от неиспользованных загрузок
      */
     async deleteOrphanedRaw(requestParameters: DeleteOrphanedRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StorageOrphanedDeleteResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -181,24 +165,7 @@ export class StorageApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_storage"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_storage"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_storage"]],["oauth2-user",["can_manage_storage"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/storage/orphaned`,
             method: 'DELETE',
@@ -210,8 +177,8 @@ export class StorageApi extends runtime.BaseAPI {
     }
 
     /**
-     * pending, uploaded confirmed . . .
-     *
+     * Удаляет файлы проекта со статусом pending, uploaded или confirmed независимо от их возраста. В выборку попадают и только что загруженные файлы. Возвращает число удалённых файлов и их суммарный размер.
+     * Очистить хранилище проекта от неиспользованных загрузок
      */
     async deleteOrphaned(requestParameters: DeleteOrphanedRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StorageOrphanedDeleteResponseDto> {
         const response = await this.deleteOrphanedRaw(requestParameters, initOverrides);
@@ -219,8 +186,8 @@ export class StorageApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * ID
+     * Возвращает сведения о подходящих файлах для выбора в проекте с учётом прав доступа.
+     * Найти доступные файлы проекта по имени или ID
      */
     async getFileReferencesRaw(requestParameters: GetFileReferencesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<ProjectReferenceDto>>> {
         if (requestParameters['projectId'] == null) {
@@ -250,24 +217,7 @@ export class StorageApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/storage/file-references`,
             method: 'GET',
@@ -279,8 +229,8 @@ export class StorageApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * ID
+     * Возвращает сведения о подходящих файлах для выбора в проекте с учётом прав доступа.
+     * Найти доступные файлы проекта по имени или ID
      */
     async getFileReferences(requestParameters: GetFileReferencesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<ProjectReferenceDto>> {
         const response = await this.getFileReferencesRaw(requestParameters, initOverrides);
@@ -288,8 +238,8 @@ export class StorageApi extends runtime.BaseAPI {
     }
 
     /**
-     *
-     *
+     * Получить список всех файлов с фильтрацией и пагинацией
+     * Список файлов хранилища проекта
      */
     async getFilesRaw(requestParameters: GetFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StorageFilesListResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -335,24 +285,7 @@ export class StorageApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/storage/files`,
             method: 'GET',
@@ -364,8 +297,8 @@ export class StorageApi extends runtime.BaseAPI {
     }
 
     /**
-     *
-     *
+     * Получить список всех файлов с фильтрацией и пагинацией
+     * Список файлов хранилища проекта
      */
     async getFiles(requestParameters: GetFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StorageFilesListResponseDto> {
         const response = await this.getFilesRaw(requestParameters, initOverrides);
@@ -373,8 +306,8 @@ export class StorageApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает текущие настройки хранения входящих вложений для указанного проекта.
+     * Настройки хранения вложений сообщений
      */
     async getIncomingPolicyRaw(requestParameters: GetIncomingPolicyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IncomingStoragePolicyDto>> {
         if (requestParameters['projectId'] == null) {
@@ -396,24 +329,7 @@ export class StorageApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/storage/incoming-policy`,
             method: 'GET',
@@ -425,8 +341,8 @@ export class StorageApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает текущие настройки хранения входящих вложений для указанного проекта.
+     * Настройки хранения вложений сообщений
      */
     async getIncomingPolicy(requestParameters: GetIncomingPolicyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<IncomingStoragePolicyDto> {
         const response = await this.getIncomingPolicyRaw(requestParameters, initOverrides);
@@ -434,8 +350,8 @@ export class StorageApi extends runtime.BaseAPI {
     }
 
     /**
-     * . 24 .
-     *
+     * Ограниченная выборка без удаления файлов. Первые 24 часа после успешной загрузки файлы исключены из очистки.
+     * Предварительная оценка очистки вложений сообщений
      */
     async getIncomingPolicyPreviewRaw(requestParameters: GetIncomingPolicyPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IncomingStorageCleanupPreviewDto>> {
         if (requestParameters['projectId'] == null) {
@@ -457,24 +373,7 @@ export class StorageApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/storage/incoming-policy/preview`,
             method: 'GET',
@@ -486,8 +385,8 @@ export class StorageApi extends runtime.BaseAPI {
     }
 
     /**
-     * . 24 .
-     *
+     * Ограниченная выборка без удаления файлов. Первые 24 часа после успешной загрузки файлы исключены из очистки.
+     * Предварительная оценка очистки вложений сообщений
      */
     async getIncomingPolicyPreview(requestParameters: GetIncomingPolicyPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<IncomingStorageCleanupPreviewDto> {
         const response = await this.getIncomingPolicyPreviewRaw(requestParameters, initOverrides);
@@ -495,8 +394,8 @@ export class StorageApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , . , .
-     * ,
+     * Возвращает информацию о занятом месте, количестве файлов, разбивку по типам и диалогам. Все размеры включают как оригиналы, так и превью изображений.
+     * Проверить, сколько места занимают файлы в хранилище проекта
      */
     async getStatsRaw(requestParameters: GetStatsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StorageStatsResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -518,24 +417,7 @@ export class StorageApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/storage/stats`,
             method: 'GET',
@@ -547,8 +429,8 @@ export class StorageApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , . , .
-     * ,
+     * Возвращает информацию о занятом месте, количестве файлов, разбивку по типам и диалогам. Все размеры включают как оригиналы, так и превью изображений.
+     * Проверить, сколько места занимают файлы в хранилище проекта
      */
     async getStats(requestParameters: GetStatsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StorageStatsResponseDto> {
         const response = await this.getStatsRaw(requestParameters, initOverrides);
@@ -556,8 +438,8 @@ export class StorageApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Обновляет настройки хранения вложений проекта и записывает изменение в журнал аудита.
+     * Изменить долю вложений сообщений и автоочистку
      */
     async updateIncomingPolicyRaw(requestParameters: UpdateIncomingPolicyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IncomingStoragePolicyDto>> {
         if (requestParameters['projectId'] == null) {
@@ -588,24 +470,7 @@ export class StorageApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_projects"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_projects"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_projects"]],["oauth2-user",["can_manage_projects"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/storage/incoming-policy`,
             method: 'PATCH',
@@ -618,8 +483,8 @@ export class StorageApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Обновляет настройки хранения вложений проекта и записывает изменение в журнал аудита.
+     * Изменить долю вложений сообщений и автоочистку
      */
     async updateIncomingPolicy(requestParameters: UpdateIncomingPolicyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<IncomingStoragePolicyDto> {
         const response = await this.updateIncomingPolicyRaw(requestParameters, initOverrides);

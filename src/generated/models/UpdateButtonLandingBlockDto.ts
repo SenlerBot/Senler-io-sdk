@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,25 +22,25 @@ import {
 } from './LandingButtonBlockPayloadDto';
 
 /**
- * UpdateButtonLandingBlockDto.
+ * Поле UpdateButtonLandingBlockDto.
  * @export
  * @interface UpdateButtonLandingBlockDto
  */
 export interface UpdateButtonLandingBlockDto {
     /**
-     * revision . 409 .
+     * Текущая revision блока из последнего чтения или ответа записи. При конфликте 409 перечитайте блок перед повтором.
      * @type {number}
      * @memberof UpdateButtonLandingBlockDto
      */
     expectedRevision: number;
     /**
-     *
+     * Показывать блок на странице
      * @type {boolean}
      * @memberof UpdateButtonLandingBlockDto
      */
     isVisible: boolean;
     /**
-     * .
+     * Содержимое блока с кнопкой.
      * @type {LandingButtonBlockPayloadDto}
      * @memberof UpdateButtonLandingBlockDto
      */

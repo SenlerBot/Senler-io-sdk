@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,55 +14,55 @@
 
 import { mapValues } from '../runtime';
 /**
- * AgentUsageStats.
+ * Поле AgentUsageStats.
  * @export
  * @interface AgentUsageStats
  */
 export interface AgentUsageStats {
     /**
-     * ID
+     * ID агента
      * @type {string}
      * @memberof AgentUsageStats
      */
     agentId: string;
     /**
-     *
+     * Название агента
      * @type {string}
      * @memberof AgentUsageStats
      */
     agentName?: string;
     /**
-     * URL
+     * URL аватара агента
      * @type {string}
      * @memberof AgentUsageStats
      */
     agentAvatarUrl?: string | null;
     /**
-     *
+     * Количество событий
      * @type {number}
      * @memberof AgentUsageStats
      */
     eventsCount: number;
     /**
-     *
+     * Количество диалогов
      * @type {number}
      * @memberof AgentUsageStats
      */
     dialogsCount: number;
     /**
-     * , (/); : 1.25 = 125
+     * Затраты провайдера, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof AgentUsageStats
      */
     providerCost: number;
     /**
-     * : RUB USD . ; financial.client.rub_projects_money, usd_projects_money total_rub.
+     * Сумма минимальных денежных единиц событий без конвертации: копейки RUB и центы USD могут смешиваться. Не трактуйте как сумму в одной валюте; используйте financial.client.rub_projects_money, usd_projects_money или total_rub.
      * @type {number}
      * @memberof AgentUsageStats
      */
     clientCost: number;
     /**
-     *
+     * Процент от общего
      * @type {number}
      * @memberof AgentUsageStats
      */

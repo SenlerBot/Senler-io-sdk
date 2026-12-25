@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,37 +10,37 @@
  * Do not edit the class manually.
  */
 /**
- * EmitAppAutomationEventResponseDto.
+ * Поле EmitAppAutomationEventResponseDto.
  * @export
  * @interface EmitAppAutomationEventResponseDto
  */
 export interface EmitAppAutomationEventResponseDto {
     /**
-     * accepted.
+     * Поле accepted.
      * @type {boolean}
      * @memberof EmitAppAutomationEventResponseDto
      */
     accepted: boolean;
     /**
-     * duplicate.
+     * Поле duplicate.
      * @type {boolean}
      * @memberof EmitAppAutomationEventResponseDto
      */
     duplicate: boolean;
     /**
-     * senler event id.
+     * Поле senler event id.
      * @type {string}
      * @memberof EmitAppAutomationEventResponseDto
      */
     senlerEventId: string | null;
     /**
-     * : scheduled, ignored.
+     * Допустимые значения: scheduled, ignored.
      * @type {string}
      * @memberof EmitAppAutomationEventResponseDto
      */
     status: EmitAppAutomationEventResponseDtoStatusEnum;
     /**
-     * : deal_dialog, contact_dialog, created_dialog, unresolved.
+     * Допустимые значения: deal_dialog, contact_dialog, created_dialog, unresolved.
      * @type {string}
      * @memberof EmitAppAutomationEventResponseDto
      */

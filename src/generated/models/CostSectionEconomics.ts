@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,31 +29,31 @@ import {
 } from './ProviderCostBreakdown';
 
 /**
- * CostSectionEconomics.
+ * Поле CostSectionEconomics.
  * @export
  * @interface CostSectionEconomics
  */
 export interface CostSectionEconomics {
     /**
-     *
+     * Секция стоимости события
      * @type {string}
      * @memberof CostSectionEconomics
      */
     section: CostSectionEconomicsSectionEnum;
     /**
-     * ()
+     * Себестоимость секции (провайдеры)
      * @type {ProviderCostBreakdown}
      * @memberof CostSectionEconomics
      */
     provider: ProviderCostBreakdown;
     /**
-     * ( + )
+     * Потрачено клиентами по секции (кредиты + денежный эквивалент)
      * @type {ClientSpending}
      * @memberof CostSectionEconomics
      */
     client: ClientSpending;
     /**
-     * costs
+     * Событий с costs в секции
      * @type {number}
      * @memberof CostSectionEconomics
      */

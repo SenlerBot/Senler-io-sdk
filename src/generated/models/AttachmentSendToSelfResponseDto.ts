@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,31 +14,31 @@
 
 import { mapValues } from '../runtime';
 /**
- * AttachmentSendToSelfResponseDto.
+ * Поле AttachmentSendToSelfResponseDto.
  * @export
  * @interface AttachmentSendToSelfResponseDto
  */
 export interface AttachmentSendToSelfResponseDto {
     /**
-     *
+     * Исходное сообщение с вложением отправлено выбранному получателю
      * @type {boolean}
      * @memberof AttachmentSendToSelfResponseDto
      */
     success: boolean;
     /**
-     * ID
+     * ID контакта проекта
      * @type {string}
      * @memberof AttachmentSendToSelfResponseDto
      */
     contactId: string;
     /**
-     *
+     * Канал исходного сообщения
      * @type {string}
      * @memberof AttachmentSendToSelfResponseDto
      */
     channelId: string;
     /**
-     * ID
+     * ID получателя на платформе
      * @type {string}
      * @memberof AttachmentSendToSelfResponseDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,31 +22,31 @@ import {
 } from './ScopedUnitEconomics';
 
 /**
- * ScopedFinancialMetrics.
+ * Поле ScopedFinancialMetrics.
  * @export
  * @interface ScopedFinancialMetrics
  */
 export interface ScopedFinancialMetrics {
     /**
-     * USD/RUB, 1 ; : 1 USD = 95.5 RUB
+     * Курс USD/RUB, число в основных единицах целевой валюты за 1 основную единицу исходной валюты; пример: 1 USD = 95.5 RUB
      * @type {number}
      * @memberof ScopedFinancialMetrics
      */
     usdToRubRate: number;
     /**
-     * RUB, 1 ; : 1 1 / = 10000
+     * Курс кредитов RUB, целое число в минимальных единицах кредита за 1 минимальную единицу валюты; пример: 1 кредит за 1 цент/копейку = 10000
      * @type {number}
      * @memberof ScopedFinancialMetrics
      */
     creditRateRub: number;
     /**
-     * USD, 1 ; : 1 1 / = 10000
+     * Курс кредитов USD, целое число в минимальных единицах кредита за 1 минимальную единицу валюты; пример: 1 кредит за 1 цент/копейку = 10000
      * @type {number}
      * @memberof ScopedFinancialMetrics
      */
     creditRateUsd: number;
     /**
-     *
+     * Расходы событий в запрошенной области доступа
      * @type {ScopedUnitEconomics}
      * @memberof ScopedFinancialMetrics
      */

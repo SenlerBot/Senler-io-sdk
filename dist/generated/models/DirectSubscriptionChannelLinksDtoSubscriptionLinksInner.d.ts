@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -13,7 +13,7 @@ import type { DirectSubscriptionAvailableLinkDto } from './DirectSubscriptionAva
 import type { DirectSubscriptionUnavailableLinkDto } from './DirectSubscriptionUnavailableLinkDto';
 /**
  * @type DirectSubscriptionChannelLinksDtoSubscriptionLinksInner
- * : subscription links.
+ * Элемент массива: Список значений поля subscription links.
  * @export
  */
 export type DirectSubscriptionChannelLinksDtoSubscriptionLinksInner = {

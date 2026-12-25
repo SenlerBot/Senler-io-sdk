@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,31 +11,31 @@
  */
 import type { ContactTableIssueDto } from './ContactTableIssueDto';
 /**
- * ContactFileErrorsPageDto.
+ * Поле ContactFileErrorsPageDto.
  * @export
  * @interface ContactFileErrorsPageDto
  */
 export interface ContactFileErrorsPageDto {
     /**
-     * 1000
+     * Не более 1000 ошибок из одной части плана импорта
      * @type {Array<ContactTableIssueDto>}
      * @memberof ContactFileErrorsPageDto
      */
     issues: Array<ContactTableIssueDto>;
     /**
-     * chunk
+     * Номер следующей части отчёта для параметра chunk
      * @type {number}
      * @memberof ContactFileErrorsPageDto
      */
     nextChunk: number;
     /**
-     * offset
+     * Позиция следующей страницы внутри части для параметра offset
      * @type {number}
      * @memberof ContactFileErrorsPageDto
      */
     nextOffset: number;
     /**
-     *
+     * Все страницы отчёта прочитаны
      * @type {boolean}
      * @memberof ContactFileErrorsPageDto
      */

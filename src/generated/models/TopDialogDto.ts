@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,37 +14,37 @@
 
 import { mapValues } from '../runtime';
 /**
- * TopDialogDto.
+ * Поле TopDialogDto.
  * @export
  * @interface TopDialogDto
  */
 export interface TopDialogDto {
     /**
-     * ID
+     * ID диалога
      * @type {string}
      * @memberof TopDialogDto
      */
     dialogId: string;
     /**
-     *
+     * Название диалога
      * @type {string}
      * @memberof TopDialogDto
      */
     dialogTitle: string;
     /**
-     *
+     * Количество файлов
      * @type {number}
      * @memberof TopDialogDto
      */
     filesCount: number;
     /**
-     * ( )
+     * Общий размер в байтах (включая превью)
      * @type {number}
      * @memberof TopDialogDto
      */
     totalSize: number;
     /**
-     * ()
+     * Общий размер (форматированный)
      * @type {string}
      * @memberof TopDialogDto
      */

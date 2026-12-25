@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,121 +14,121 @@
 
 import { mapValues } from '../runtime';
 /**
- * AutomationCreatedResponseDto.
+ * Поле AutomationCreatedResponseDto.
  * @export
  * @interface AutomationCreatedResponseDto
  */
 export interface AutomationCreatedResponseDto {
     /**
-     * Mongo ID .
+     * Mongo ID автоматизации.
      * @type {string}
      * @memberof AutomationCreatedResponseDto
      */
     id: string;
     /**
-     * UUID .
+     * UUID проекта.
      * @type {string}
      * @memberof AutomationCreatedResponseDto
      */
     projectId: string;
     /**
-     * ID , , null.
+     * ID установленного приложения, которому принадлежит автоматизация, или null.
      * @type {string}
      * @memberof AutomationCreatedResponseDto
      */
     appId: string | null;
     /**
-     * .
+     * Название.
      * @type {string}
      * @memberof AutomationCreatedResponseDto
      */
     name: string;
     /**
-     * .
+     * Описание.
      * @type {string}
      * @memberof AutomationCreatedResponseDto
      */
     description: string | null;
     /**
-     * URL .
+     * URL аватара.
      * @type {string}
      * @memberof AutomationCreatedResponseDto
      */
     avatarUrl: string | null;
     /**
-     * .
+     * Включено ли отдельное публичное название в виджете.
      * @type {boolean}
      * @memberof AutomationCreatedResponseDto
      */
     widgetPublicNameEnabled: boolean;
     /**
-     * .
+     * Публичное название автоматизации для виджета.
      * @type {string}
      * @memberof AutomationCreatedResponseDto
      */
     widgetPublicName: string | null;
     /**
-     * .
+     * Тип контекста автоматизации.
      * @type {string}
      * @memberof AutomationCreatedResponseDto
      */
     type: AutomationCreatedResponseDtoTypeEnum;
     /**
-     * , .
+     * Типы каналов, выбранные для настройки возможностей автоматизации в редакторе.
      * @type {Array<string>}
      * @memberof AutomationCreatedResponseDto
      */
     channelTypes: Array<AutomationCreatedResponseDtoChannelTypesEnum>;
     /**
-     * .
+     * Состояние.
      * @type {string}
      * @memberof AutomationCreatedResponseDto
      */
     status: AutomationCreatedResponseDtoStatusEnum;
     /**
-     * .
+     * Управляется ли схема установленным готовым решением и недоступна для ручного редактирования.
      * @type {boolean}
      * @memberof AutomationCreatedResponseDto
      */
     isReadOnly: boolean;
     /**
-     * Mongo ID .
+     * Mongo ID опубликованной версии.
      * @type {string}
      * @memberof AutomationCreatedResponseDto
      */
     publishedVersionId: string | null;
     /**
-     * , . . , true.
+     * Есть ли в черновике изменения, которых нет в активной опубликованной версии. В списке проекта значение считается сравнением графов. Если опубликованной версии нет, значение true.
      * @type {boolean}
      * @memberof AutomationCreatedResponseDto
      */
     hasUnpublishedChanges: boolean;
     /**
-     * migration epoch.
+     * Текущая migration epoch.
      * @type {number}
      * @memberof AutomationCreatedResponseDto
      */
     migrationEpoch: number;
     /**
-     * .
+     * Дата создания.
      * @type {Date}
      * @memberof AutomationCreatedResponseDto
      */
     createdAt: Date;
     /**
-     * .
+     * Дата изменения.
      * @type {Date}
      * @memberof AutomationCreatedResponseDto
      */
     updatedAt: Date;
     /**
-     * UUID .
+     * UUID системного шага «Начало» в созданном черновике.
      * @type {string}
      * @memberof AutomationCreatedResponseDto
      */
     startNodeId: string;
     /**
-     * .
+     * Ревизия черновика при создании для первого изменения.
      * @type {number}
      * @memberof AutomationCreatedResponseDto
      */

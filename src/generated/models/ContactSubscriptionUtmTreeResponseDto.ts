@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,25 +22,25 @@ import {
 } from './ContactSubscriptionUtmTreeNodeDto';
 
 /**
- * ContactSubscriptionUtmTreeResponseDto.
+ * Поле ContactSubscriptionUtmTreeResponseDto.
  * @export
  * @interface ContactSubscriptionUtmTreeResponseDto
  */
 export interface ContactSubscriptionUtmTreeResponseDto {
     /**
-     * nodes.
+     * Список значений поля nodes.
      * @type {Array<ContactSubscriptionUtmTreeNodeDto>}
      * @memberof ContactSubscriptionUtmTreeResponseDto
      */
     nodes: Array<ContactSubscriptionUtmTreeNodeDto>;
     /**
-     * null,
+     * Курсор следующей страницы или null, если результаты загружены полностью
      * @type {string}
      * @memberof ContactSubscriptionUtmTreeResponseDto
      */
     nextCursor: string | null;
     /**
-     * UTM ;
+     * Первичное заполнение вариантов UTM ещё идёт; повторите запрос позже
      * @type {boolean}
      * @memberof ContactSubscriptionUtmTreeResponseDto
      */

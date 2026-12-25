@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,25 +29,25 @@ import {
 } from './LandingButtonContentDto';
 
 /**
- * SetLandingOpenBookingActionDto.
+ * Поле SetLandingOpenBookingActionDto.
  * @export
  * @interface SetLandingOpenBookingActionDto
  */
 export interface SetLandingOpenBookingActionDto {
     /**
-     * revision . 409 .
+     * Текущая revision блока из последнего чтения или ответа записи. При конфликте 409 перечитайте блок перед повтором.
      * @type {number}
      * @memberof SetLandingOpenBookingActionDto
      */
     expectedRevision: number;
     /**
-     * , .
+     * Визуальная кнопка, сохраняемая атомарно вместе с действием.
      * @type {LandingButtonContentDto}
      * @memberof SetLandingOpenBookingActionDto
      */
     button: LandingButtonContentDto;
     /**
-     *
+     * Настройки каталога услуг и выбора времени записи
      * @type {LandingBookingConfigDto}
      * @memberof SetLandingOpenBookingActionDto
      */

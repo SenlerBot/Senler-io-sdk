@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -64,115 +64,115 @@ import {
 } from './InstallationSetupStepVariableResponseDto';
 
 /**
- * InstallationSetupStepResponseDto.
+ * Поле InstallationSetupStepResponseDto.
  * @export
  * @interface InstallationSetupStepResponseDto
  */
 export interface InstallationSetupStepResponseDto {
     /**
-     *
+     * Состав и состояние шаблона
      * @type {InstallationTemplateDto}
      * @memberof InstallationSetupStepResponseDto
      */
     template?: InstallationTemplateDto;
     /**
-     * ID
+     * ID шага настройки
      * @type {string}
      * @memberof InstallationSetupStepResponseDto
      */
     id: string;
     /**
-     * ,
+     * Сценарий, в котором показывается шаг
      * @type {string}
      * @memberof InstallationSetupStepResponseDto
      */
     phase: InstallationSetupStepResponseDtoPhaseEnum;
     /**
-     *
+     * Тип шага настройки
      * @type {string}
      * @memberof InstallationSetupStepResponseDto
      */
     type: InstallationSetupStepResponseDtoTypeEnum;
     /**
-     *
+     * Заголовок шага настройки
      * @type {LocalizedTextDto}
      * @memberof InstallationSetupStepResponseDto
      */
     title: LocalizedTextDto;
     /**
-     *
+     * Описание шага настройки
      * @type {LocalizedTextDto}
      * @memberof InstallationSetupStepResponseDto
      */
     description?: LocalizedTextDto;
     /**
-     *
+     * Обязателен ли шаг настройки
      * @type {boolean}
      * @memberof InstallationSetupStepResponseDto
      */
     isRequired: boolean;
     /**
-     * ID ,
+     * ID установленного агента, связанного с шагом
      * @type {string}
      * @memberof InstallationSetupStepResponseDto
      */
     installedAgentId?: string | null;
     /**
-     *
+     * Роль агента в диалоге
      * @type {string}
      * @memberof InstallationSetupStepResponseDto
      */
     role?: InstallationSetupStepResponseDtoRoleEnum | null;
     /**
-     *
+     * Переменные шага настройки
      * @type {Array<InstallationSetupStepVariableResponseDto>}
      * @memberof InstallationSetupStepResponseDto
      */
     variables: Array<InstallationSetupStepVariableResponseDto>;
     /**
-     *
+     * Настройки назначения агента по умолчанию
      * @type {DefaultAssignmentResponseDto}
      * @memberof InstallationSetupStepResponseDto
      */
     defaultAssignment?: DefaultAssignmentResponseDto;
     /**
-     * subscription_links
+     * Разрешённые ссылки для шага subscription_links
      * @type {Array<InstallationSubscriptionLinkResponseDto>}
      * @memberof InstallationSetupStepResponseDto
      */
     subscriptionLinks: Array<InstallationSubscriptionLinkResponseDto>;
     /**
-     *
+     * Сегмент для шага настройки согласий
      * @type {InstallationConsentSegmentResponseDto}
      * @memberof InstallationSetupStepResponseDto
      */
     consentSegment?: InstallationConsentSegmentResponseDto;
     /**
-     * ID
+     * Текущий ID агента по умолчанию из сохранённого состояния шага
      * @type {string}
      * @memberof InstallationSetupStepResponseDto
      */
     currentDefaultAgentId?: string | null;
     /**
-     * ID
+     * Текущий ID диалога из сохранённого состояния шага
      * @type {string}
      * @memberof InstallationSetupStepResponseDto
      */
     currentDialogId?: string | null;
     /**
-     *
+     * Порядок отображения шага
      * @type {number}
      * @memberof InstallationSetupStepResponseDto
      */
     order: number;
     /**
-     *
+     * Порядок выполнения шага в текущем сценарии
      * @type {number}
      * @memberof InstallationSetupStepResponseDto
      */
     executionOrder: number;
     /**
-     *
+     * Состояние выполнения шага
      * @type {InstallationSetupStepStateResponseDto}
      * @memberof InstallationSetupStepResponseDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,31 +11,31 @@
  */
 import type { AuditValueReferenceDto } from './AuditValueReferenceDto';
 /**
- * AuditChangeDto.
+ * Поле AuditChangeDto.
  * @export
  * @interface AuditChangeDto
  */
 export interface AuditChangeDto {
     /**
-     *
+     * Имя изменённого поля сущности
      * @type {string}
      * @memberof AuditChangeDto
      */
     field: string;
     /**
-     *
+     * Человекочитаемое название поля на языке запроса
      * @type {string}
      * @memberof AuditChangeDto
      */
     fieldLabel: string;
     /**
-     *
+     * Тип значения для универсального отображения клиентом
      * @type {string}
      * @memberof AuditChangeDto
      */
     valueKind: AuditChangeDtoValueKindEnum;
     /**
-     * old/new
+     * Машиночитаемая сводка изменения без хранения больших old/new значений
      * @type {{ [key: string]: any; }}
      * @memberof AuditChangeDto
      */
@@ -43,13 +43,13 @@ export interface AuditChangeDto {
         [key: string]: any;
     };
     /**
-     *
+     * Человекочитаемая сводка изменения на языке запроса
      * @type {string}
      * @memberof AuditChangeDto
      */
     changeSummary?: string | null;
     /**
-     * ( ). , . (mixed type)
+     * Предыдущее значение (для скалярных полей и объектов). Значение приходит напрямую, без обёртки. (mixed type)
      * @type {{ [key: string]: any; }}
      * @memberof AuditChangeDto
      */
@@ -57,19 +57,19 @@ export interface AuditChangeDto {
         [key: string]: any;
     } | null;
     /**
-     * old_value
+     * Человекочитаемое представление old_value на языке запроса
      * @type {string}
      * @memberof AuditChangeDto
      */
     oldValueDisplay?: string | null;
     /**
-     * old_value,
+     * Обогащённое отображение old_value, если поле ссылается на сущность
      * @type {AuditValueReferenceDto}
      * @memberof AuditChangeDto
      */
     oldValueRef?: AuditValueReferenceDto;
     /**
-     * ( ). , . (mixed type)
+     * Новое значение (для скалярных полей и объектов). Значение приходит напрямую, без обёртки. (mixed type)
      * @type {{ [key: string]: any; }}
      * @memberof AuditChangeDto
      */
@@ -77,19 +77,19 @@ export interface AuditChangeDto {
         [key: string]: any;
     } | null;
     /**
-     * new_value
+     * Человекочитаемое представление new_value на языке запроса
      * @type {string}
      * @memberof AuditChangeDto
      */
     newValueDisplay?: string | null;
     /**
-     * new_value,
+     * Обогащённое отображение new_value, если поле ссылается на сущность
      * @type {AuditValueReferenceDto}
      * @memberof AuditChangeDto
      */
     newValueRef?: AuditValueReferenceDto;
     /**
-     * ( )
+     * Добавленные элементы (для массивов)
      * @type {Array<{ [key: string]: any; }>}
      * @memberof AuditChangeDto
      */
@@ -97,19 +97,19 @@ export interface AuditChangeDto {
         [key: string]: any;
     }>;
     /**
-     * added
+     * Человекочитаемые представления added в том же порядке
      * @type {Array<string>}
      * @memberof AuditChangeDto
      */
     addedDisplay?: Array<string>;
     /**
-     * added,
+     * Обогащённое отображение added, если элементы массива ссылаются на сущности
      * @type {Array<AuditValueReferenceDto>}
      * @memberof AuditChangeDto
      */
     addedRefs?: Array<AuditValueReferenceDto>;
     /**
-     * ( )
+     * Удалённые элементы (для массивов)
      * @type {Array<{ [key: string]: any; }>}
      * @memberof AuditChangeDto
      */
@@ -117,13 +117,13 @@ export interface AuditChangeDto {
         [key: string]: any;
     }>;
     /**
-     * removed
+     * Человекочитаемые представления removed в том же порядке
      * @type {Array<string>}
      * @memberof AuditChangeDto
      */
     removedDisplay?: Array<string>;
     /**
-     * removed,
+     * Обогащённое отображение removed, если элементы массива ссылаются на сущности
      * @type {Array<AuditValueReferenceDto>}
      * @memberof AuditChangeDto
      */

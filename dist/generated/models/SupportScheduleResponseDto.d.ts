@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,31 +14,31 @@ import type { SupportShiftDto } from './SupportShiftDto';
 import type { SupportScheduleSettingsDto } from './SupportScheduleSettingsDto';
 import type { SupportScheduleOperatorDto } from './SupportScheduleOperatorDto';
 /**
- * SupportScheduleResponseDto.
+ * Поле SupportScheduleResponseDto.
  * @export
  * @interface SupportScheduleResponseDto
  */
 export interface SupportScheduleResponseDto {
     /**
-     *
+     * Настройки графика
      * @type {SupportScheduleSettingsDto}
      * @memberof SupportScheduleResponseDto
      */
     settings: SupportScheduleSettingsDto;
     /**
-     *
+     * Смены проекта
      * @type {Array<SupportShiftDto>}
      * @memberof SupportScheduleResponseDto
      */
     shifts: Array<SupportShiftDto>;
     /**
-     * ,
+     * Назначения операторов, пересекающие выбранный диапазон
      * @type {Array<SupportScheduleAssignmentDto>}
      * @memberof SupportScheduleResponseDto
      */
     assignments: Array<SupportScheduleAssignmentDto>;
     /**
-     *
+     * Операторы техподдержки проекта
      * @type {Array<SupportScheduleOperatorDto>}
      * @memberof SupportScheduleResponseDto
      */

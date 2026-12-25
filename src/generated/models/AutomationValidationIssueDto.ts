@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,37 +14,37 @@
 
 import { mapValues } from '../runtime';
 /**
- * AutomationValidationIssueDto.
+ * Поле AutomationValidationIssueDto.
  * @export
  * @interface AutomationValidationIssueDto
  */
 export interface AutomationValidationIssueDto {
     /**
-     * .
+     * Стабильный машинный код проблемы.
      * @type {string}
      * @memberof AutomationValidationIssueDto
      */
     code: string;
     /**
-     * .
+     * Понятное пользователю описание проблемы.
      * @type {string}
      * @memberof AutomationValidationIssueDto
      */
     message: string;
     /**
-     * UUID , .
+     * UUID шага, к которому относится проблема.
      * @type {string}
      * @memberof AutomationValidationIssueDto
      */
     nodeId: string | null;
     /**
-     * UUID , .
+     * UUID связи, к которой относится проблема.
      * @type {string}
      * @memberof AutomationValidationIssueDto
      */
     edgeId: string | null;
     /**
-     * config .
+     * Путь поля внутри config шага.
      * @type {string}
      * @memberof AutomationValidationIssueDto
      */

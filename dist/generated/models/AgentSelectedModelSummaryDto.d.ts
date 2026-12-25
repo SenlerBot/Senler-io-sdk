@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,43 +10,43 @@
  * Do not edit the class manually.
  */
 /**
- * AgentSelectedModelSummaryDto.
+ * Поле AgentSelectedModelSummaryDto.
  * @export
  * @interface AgentSelectedModelSummaryDto
  */
 export interface AgentSelectedModelSummaryDto {
     /**
-     * ID
+     * ID выбранной логической модели
      * @type {string}
      * @memberof AgentSelectedModelSummaryDto
      */
     id: string;
     /**
-     * Slug
+     * Slug выбранной модели
      * @type {string}
      * @memberof AgentSelectedModelSummaryDto
      */
     slug: string;
     /**
-     *
+     * Отображаемое имя выбранной модели
      * @type {string}
      * @memberof AgentSelectedModelSummaryDto
      */
     displayName: string;
     /**
-     *
+     * Показывается ли модель в публичном списке моделей
      * @type {boolean}
      * @memberof AgentSelectedModelSummaryDto
      */
     isPublic: boolean;
     /**
-     *
+     * Можно ли сейчас выбрать модель для нового агента или вместо другой модели
      * @type {boolean}
      * @memberof AgentSelectedModelSummaryDto
      */
     isSelectable: boolean;
     /**
-     *
+     * Поддерживает ли выбранная модель изображения
      * @type {boolean}
      * @memberof AgentSelectedModelSummaryDto
      */

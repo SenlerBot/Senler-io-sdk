@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,19 +10,19 @@
  * Do not edit the class manually.
  */
 /**
- * LandingHtmlPatchResponseDto.
+ * Поле LandingHtmlPatchResponseDto.
  * @export
  * @interface LandingHtmlPatchResponseDto
  */
 export interface LandingHtmlPatchResponseDto {
     /**
-     * ID .
+     * ID изменённого логического блока.
      * @type {string}
      * @memberof LandingHtmlPatchResponseDto
      */
     blockId: string;
     /**
-     * ; expected_revision .
+     * Ревизия блока после применения всех замен; используйте её как expected_revision следующей правки.
      * @type {number}
      * @memberof LandingHtmlPatchResponseDto
      */

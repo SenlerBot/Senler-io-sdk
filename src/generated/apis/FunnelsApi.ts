@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -284,8 +285,8 @@ export interface UpdateFunnelsRequest {
 export class FunnelsApi extends runtime.BaseAPI {
 
     /**
-     * , . .
-     *
+     * Скрывает подключение, сохраняя импортированные факты. Требует права управления аналитикой проекта.
+     * Мягко удалить источник приложения из воронки
      */
     async deleteFunnelAppElementsRaw(requestParameters: DeleteFunnelAppElementsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
         if (requestParameters['funnelId'] == null) {
@@ -321,24 +322,7 @@ export class FunnelsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_analytics"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_analytics"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_analytics"]],["oauth2-user",["can_manage_analytics"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/funnel-app-elements/{funnelId}/{id}`.replace(`{${"funnelId"}}`, encodeURIComponent(String(requestParameters['funnelId']))).replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'DELETE',
@@ -350,16 +334,16 @@ export class FunnelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . .
-     *
+     * Скрывает подключение, сохраняя импортированные факты. Требует права управления аналитикой проекта.
+     * Мягко удалить источник приложения из воронки
      */
     async deleteFunnelAppElements(requestParameters: DeleteFunnelAppElementsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.deleteFunnelAppElementsRaw(requestParameters, initOverrides);
     }
 
     /**
-     * deleted_at . , . . .
-     *
+     * Мягко удаляет воронку через deleted_at с проверкой версии. Прекращает новые переходы и скрывает воронку из текущих этапов контактов, фильтров и выбора в автоматизациях. Контакты и история переходов сохраняются. Повторное удаление безопасно.
+     * Удалить воронку
      */
     async deleteFunnelsRaw(requestParameters: DeleteFunnelsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
         if (requestParameters['projectId'] == null) {
@@ -399,24 +383,7 @@ export class FunnelsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_analytics"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_analytics"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_analytics"]],["oauth2-user",["can_manage_analytics"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/funnels/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'DELETE',
@@ -428,16 +395,16 @@ export class FunnelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * deleted_at . , . . .
-     *
+     * Мягко удаляет воронку через deleted_at с проверкой версии. Прекращает новые переходы и скрывает воронку из текущих этапов контактов, фильтров и выбора в автоматизациях. Контакты и история переходов сохраняются. Повторное удаление безопасно.
+     * Удалить воронку
      */
     async deleteFunnels(requestParameters: DeleteFunnelsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.deleteFunnelsRaw(requestParameters, initOverrides);
     }
 
     /**
-     * deleted_at . . .
-     *
+     * Помечает этап датой deleted_at и удаляет связанные правила с проверкой версии. Заполненный или последний этап удалить нельзя. Запись этапа и история переходов сохраняются.
+     * Удалить пустой этап
      */
     async deleteFunnelsStagesRaw(requestParameters: DeleteFunnelsStagesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FunnelResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -484,24 +451,7 @@ export class FunnelsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_analytics"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_analytics"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_analytics"]],["oauth2-user",["can_manage_analytics"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/funnels/{id}/stages/{stageId}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))).replace(`{${"stageId"}}`, encodeURIComponent(String(requestParameters['stageId']))),
             method: 'DELETE',
@@ -513,8 +463,8 @@ export class FunnelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * deleted_at . . .
-     *
+     * Помечает этап датой deleted_at и удаляет связанные правила с проверкой версии. Заполненный или последний этап удалить нельзя. Запись этапа и история переходов сохраняются.
+     * Удалить пустой этап
      */
     async deleteFunnelsStages(requestParameters: DeleteFunnelsStagesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FunnelResponseDto> {
         const response = await this.deleteFunnelsStagesRaw(requestParameters, initOverrides);
@@ -522,8 +472,8 @@ export class FunnelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . .
-     *
+     * Сохраняет конфигурацию, выбранный показатель и копию определения элемента. Требует права управления аналитикой проекта.
+     * Подключить источник приложения к воронке
      */
     async funnelAppElementsRaw(requestParameters: FunnelAppElementsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FunnelAppElementResponseDto>> {
         if (requestParameters['funnelId'] == null) {
@@ -561,24 +511,7 @@ export class FunnelsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_analytics"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_analytics"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_analytics"]],["oauth2-user",["can_manage_analytics"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/funnel-app-elements/{funnelId}`.replace(`{${"funnelId"}}`, encodeURIComponent(String(requestParameters['funnelId']))),
             method: 'POST',
@@ -591,8 +524,8 @@ export class FunnelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . .
-     *
+     * Сохраняет конфигурацию, выбранный показатель и копию определения элемента. Требует права управления аналитикой проекта.
+     * Подключить источник приложения к воронке
      */
     async funnelAppElements(requestParameters: FunnelAppElementsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FunnelAppElementResponseDto> {
         const response = await this.funnelAppElementsRaw(requestParameters, initOverrides);
@@ -600,8 +533,8 @@ export class FunnelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Привязывает выбранную кампанию и показатель к существующей воронке проекта.
+     * Добавить рекламу в источники воронки
      */
     async funnelAppElementsAdvertisingRaw(requestParameters: FunnelAppElementsAdvertisingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FunnelAppElementResponseDto>> {
         if (requestParameters['funnelId'] == null) {
@@ -639,24 +572,7 @@ export class FunnelsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_analytics"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_analytics"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_analytics"]],["oauth2-user",["can_manage_analytics"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/funnel-app-elements/{funnelId}/advertising`.replace(`{${"funnelId"}}`, encodeURIComponent(String(requestParameters['funnelId']))),
             method: 'POST',
@@ -669,8 +585,8 @@ export class FunnelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Привязывает выбранную кампанию и показатель к существующей воронке проекта.
+     * Добавить рекламу в источники воронки
      */
     async funnelAppElementsAdvertising(requestParameters: FunnelAppElementsAdvertisingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FunnelAppElementResponseDto> {
         const response = await this.funnelAppElementsAdvertisingRaw(requestParameters, initOverrides);
@@ -678,8 +594,8 @@ export class FunnelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . . ; next_cursor .
-     *
+     * Требует управления аналитикой и доступа ко всем контактам проекта. Сохраняет сопоставление и даты без запуска агента или перемещения этапа. Повтор безопасен; next_cursor запрашивается отдельно.
+     * Импортировать страницу связанных фактов источника
      */
     async funnelAppElementsImportRaw(requestParameters: FunnelAppElementsImportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FunnelAppImportResponseDto>> {
         if (requestParameters['funnelId'] == null) {
@@ -749,24 +665,7 @@ export class FunnelsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_analytics"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_analytics"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_analytics"]],["oauth2-user",["can_manage_analytics"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/funnel-app-elements/{funnelId}/{id}/import`.replace(`{${"funnelId"}}`, encodeURIComponent(String(requestParameters['funnelId']))).replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -778,8 +677,8 @@ export class FunnelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . . ; next_cursor .
-     *
+     * Требует управления аналитикой и доступа ко всем контактам проекта. Сохраняет сопоставление и даты без запуска агента или перемещения этапа. Повтор безопасен; next_cursor запрашивается отдельно.
+     * Импортировать страницу связанных фактов источника
      */
     async funnelAppElementsImport(requestParameters: FunnelAppElementsImportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FunnelAppImportResponseDto> {
         const response = await this.funnelAppElementsImportRaw(requestParameters, initOverrides);
@@ -787,8 +686,8 @@ export class FunnelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , .
-     *
+     * Создаёт воронку. Этапы не заполняются прошлыми контактами, агенты не запускаются.
+     * Создать воронку
      */
     async funnelsRaw(requestParameters: FunnelsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FunnelResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -819,24 +718,7 @@ export class FunnelsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_analytics"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_analytics"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_analytics"]],["oauth2-user",["can_manage_analytics"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/funnels`,
             method: 'POST',
@@ -849,8 +731,8 @@ export class FunnelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , .
-     *
+     * Создаёт воронку. Этапы не заполняются прошлыми контактами, агенты не запускаются.
+     * Создать воронку
      */
     async funnels(requestParameters: FunnelsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FunnelResponseDto> {
         const response = await this.funnelsRaw(requestParameters, initOverrides);
@@ -858,8 +740,8 @@ export class FunnelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . , . can_manage_contacts . , .
-     *
+     * Добавляет, перемещает или выводит явно выбранных контактов. Сохраняет фактическую дату перехода без подписок, запусков агентов и автоматизаций. Для изменения маркеров без смены этапа достаточно can_manage_contacts в одном действующем канале контакта. Для входа в воронку, смены этапа или выхода это право требуется во всех каналах контакта.
+     * Поместить выбранных контактов на этап
      */
     async funnelsPlaceContactsRaw(requestParameters: FunnelsPlaceContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FunnelPlacementResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -897,24 +779,7 @@ export class FunnelsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contacts"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contacts"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contacts"]],["oauth2-user",["can_manage_contacts"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/funnels/{id}/place-contacts`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -927,8 +792,8 @@ export class FunnelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . , . can_manage_contacts . , .
-     *
+     * Добавляет, перемещает или выводит явно выбранных контактов. Сохраняет фактическую дату перехода без подписок, запусков агентов и автоматизаций. Для изменения маркеров без смены этапа достаточно can_manage_contacts в одном действующем канале контакта. Для входа в воронку, смены этапа или выхода это право требуется во всех каналах контакта.
+     * Поместить выбранных контактов на этап
      */
     async funnelsPlaceContacts(requestParameters: FunnelsPlaceContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FunnelPlacementResponseDto> {
         const response = await this.funnelsPlaceContactsRaw(requestParameters, initOverrides);
@@ -936,8 +801,8 @@ export class FunnelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Возвращает ограниченную выборку для подтверждения. Не изменяет состояние и не создаёт вымышленных прошлых переходов.
+     * Выбрать контактов для добавления в этап
      */
     async funnelsPreviewContactsRaw(requestParameters: FunnelsPreviewContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FunnelPreviewResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -975,24 +840,7 @@ export class FunnelsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/funnels/{id}/preview-contacts`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -1005,8 +853,8 @@ export class FunnelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Возвращает ограниченную выборку для подтверждения. Не изменяет состояние и не создаёт вымышленных прошлых переходов.
+     * Выбрать контактов для добавления в этап
      */
     async funnelsPreviewContacts(requestParameters: FunnelsPreviewContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FunnelPreviewResponseDto> {
         const response = await this.funnelsPreviewContactsRaw(requestParameters, initOverrides);
@@ -1014,8 +862,8 @@ export class FunnelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . [from, to), . markers.period_count , , . , . . . UTM .
-     *
+     * Текущее количество не зависит от периода. Прохождения считаются по фактическим входам за [from, to), включая повторные. markers.period_count — уникальные контакты, получившие маркер на этапе за период, включая назначения внутри этапа. Для «Без маркеров» — уникальные контакты, вошедшие на этап без маркеров за период. Последующие назначения и уход с этапа не уменьшают число. Повторы считаются один раз в каждой группе. Фильтры используют UTM участия и снимок маркеров на момент события.
+     * Количество контактов и прохождений этапов
      */
     async funnelsStatisticsRaw(requestParameters: FunnelsStatisticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FunnelStatisticsResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1053,24 +901,7 @@ export class FunnelsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/funnels/{id}/statistics`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -1083,8 +914,8 @@ export class FunnelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . [from, to), . markers.period_count , , . , . . . UTM .
-     *
+     * Текущее количество не зависит от периода. Прохождения считаются по фактическим входам за [from, to), включая повторные. markers.period_count — уникальные контакты, получившие маркер на этапе за период, включая назначения внутри этапа. Для «Без маркеров» — уникальные контакты, вошедшие на этап без маркеров за период. Последующие назначения и уход с этапа не уменьшают число. Повторы считаются один раз в каждой группе. Фильтры используют UTM участия и снимок маркеров на момент события.
+     * Количество контактов и прохождений этапов
      */
     async funnelsStatistics(requestParameters: FunnelsStatisticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FunnelStatisticsResponseDto> {
         const response = await this.funnelsStatisticsRaw(requestParameters, initOverrides);
@@ -1092,8 +923,8 @@ export class FunnelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Возвращает активные подключения в порядке отображения. Требует права просмотра аналитики проекта.
+     * Источники приложений в воронке
      */
     async getFunnelAppElementsRaw(requestParameters: GetFunnelAppElementsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FunnelAppElementsResponseDto>> {
         if (requestParameters['funnelId'] == null) {
@@ -1122,24 +953,7 @@ export class FunnelsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/funnel-app-elements/{funnelId}`.replace(`{${"funnelId"}}`, encodeURIComponent(String(requestParameters['funnelId']))),
             method: 'GET',
@@ -1151,8 +965,8 @@ export class FunnelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Возвращает активные подключения в порядке отображения. Требует права просмотра аналитики проекта.
+     * Источники приложений в воронке
      */
     async getFunnelAppElements(requestParameters: GetFunnelAppElementsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FunnelAppElementsResponseDto> {
         const response = await this.getFunnelAppElementsRaw(requestParameters, initOverrides);
@@ -1160,8 +974,8 @@ export class FunnelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает одно подключение приложения в выбранной воронке проекта.
+     * Получить настройки источника воронки
      */
     async getFunnelAppElements2Raw(requestParameters: GetFunnelAppElements2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FunnelAppElementResponseDto>> {
         if (requestParameters['funnelId'] == null) {
@@ -1197,24 +1011,7 @@ export class FunnelsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/funnel-app-elements/{funnelId}/{id}`.replace(`{${"funnelId"}}`, encodeURIComponent(String(requestParameters['funnelId']))).replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -1226,8 +1023,8 @@ export class FunnelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает одно подключение приложения в выбранной воронке проекта.
+     * Получить настройки источника воронки
      */
     async getFunnelAppElements2(requestParameters: GetFunnelAppElements2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FunnelAppElementResponseDto> {
         const response = await this.getFunnelAppElements2Raw(requestParameters, initOverrides);
@@ -1235,8 +1032,8 @@ export class FunnelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Возвращает активные элементы установленных плагинов проекта. Требует права управления аналитикой.
+     * Доступные источники приложений для воронок
      */
     async getFunnelAppElementsAvailableRaw(requestParameters: GetFunnelAppElementsAvailableRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AvailableFunnelAppsResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1258,24 +1055,7 @@ export class FunnelsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_analytics"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_analytics"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_analytics"]],["oauth2-user",["can_manage_analytics"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/funnel-app-elements/available`,
             method: 'GET',
@@ -1287,8 +1067,8 @@ export class FunnelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Возвращает активные элементы установленных плагинов проекта. Требует права управления аналитикой.
+     * Доступные источники приложений для воронок
      */
     async getFunnelAppElementsAvailable(requestParameters: GetFunnelAppElementsAvailableRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AvailableFunnelAppsResponseDto> {
         const response = await this.getFunnelAppElementsAvailableRaw(requestParameters, initOverrides);
@@ -1296,8 +1076,8 @@ export class FunnelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . .
-     *
+     * Требует просмотра аналитики и доступа ко всем контактам проекта, включая записи без сопоставленного канала. Чтение не создаёт контактов и не сохраняет сопоставления.
+     * Статистика источника с детализацией по контактам
      */
     async getFunnelAppElementsReportRaw(requestParameters: GetFunnelAppElementsReportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FunnelAppReportResponseDto>> {
         if (requestParameters['funnelId'] == null) {
@@ -1367,24 +1147,7 @@ export class FunnelsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/funnel-app-elements/{funnelId}/{id}/report`.replace(`{${"funnelId"}}`, encodeURIComponent(String(requestParameters['funnelId']))).replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -1396,8 +1159,8 @@ export class FunnelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . .
-     *
+     * Требует просмотра аналитики и доступа ко всем контактам проекта, включая записи без сопоставленного канала. Чтение не создаёт контактов и не сохраняет сопоставления.
+     * Статистика источника с детализацией по контактам
      */
     async getFunnelAppElementsReport(requestParameters: GetFunnelAppElementsReportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FunnelAppReportResponseDto> {
         const response = await this.getFunnelAppElementsReportRaw(requestParameters, initOverrides);
@@ -1405,8 +1168,8 @@ export class FunnelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . records , next_cursor null. .
-     *
+     * Возвращает итог и временной ряд. records всегда пустой, next_cursor — null. Не создаёт контактов и не сохраняет сопоставления.
+     * Общие показатели источника без данных контактов
      */
     async getFunnelAppElementsSummaryRaw(requestParameters: GetFunnelAppElementsSummaryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FunnelAppReportResponseDto>> {
         if (requestParameters['funnelId'] == null) {
@@ -1476,24 +1239,7 @@ export class FunnelsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/funnel-app-elements/{funnelId}/{id}/summary`.replace(`{${"funnelId"}}`, encodeURIComponent(String(requestParameters['funnelId']))).replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -1505,8 +1251,8 @@ export class FunnelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . records , next_cursor null. .
-     *
+     * Возвращает итог и временной ряд. records всегда пустой, next_cursor — null. Не создаёт контактов и не сохраняет сопоставления.
+     * Общие показатели источника без данных контактов
      */
     async getFunnelAppElementsSummary(requestParameters: GetFunnelAppElementsSummaryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FunnelAppReportResponseDto> {
         const response = await this.getFunnelAppElementsSummaryRaw(requestParameters, initOverrides);
@@ -1514,8 +1260,8 @@ export class FunnelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает настройки воронок и их постоянные этапы.
+     * Воронки проекта
      */
     async getFunnelsRaw(requestParameters: GetFunnelsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FunnelsListResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1537,24 +1283,7 @@ export class FunnelsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/funnels`,
             method: 'GET',
@@ -1566,8 +1295,8 @@ export class FunnelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает настройки воронок и их постоянные этапы.
+     * Воронки проекта
      */
     async getFunnels(requestParameters: GetFunnelsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FunnelsListResponseDto> {
         const response = await this.getFunnelsRaw(requestParameters, initOverrides);
@@ -1575,8 +1304,8 @@ export class FunnelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает воронку выбранного проекта.
+     * Настройки воронки
      */
     async getFunnels2Raw(requestParameters: GetFunnels2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FunnelResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1605,24 +1334,7 @@ export class FunnelsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/funnels/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -1634,8 +1346,8 @@ export class FunnelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает воронку выбранного проекта.
+     * Настройки воронки
      */
     async getFunnels2(requestParameters: GetFunnels2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FunnelResponseDto> {
         const response = await this.getFunnels2Raw(requestParameters, initOverrides);
@@ -1643,8 +1355,8 @@ export class FunnelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Возвращает ресурсы проекта и событийные метрики для условий перехода. Поиск и выдача ограничены.
+     * Варианты параметров условий воронки
      */
     async getFunnelsConditionOptionsRaw(requestParameters: GetFunnelsConditionOptionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FunnelConditionOptionsResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1685,24 +1397,7 @@ export class FunnelsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_analytics"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_analytics"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_analytics"]],["oauth2-user",["can_manage_analytics"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/funnels/condition-options`,
             method: 'GET',
@@ -1714,8 +1409,8 @@ export class FunnelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Возвращает ресурсы проекта и событийные метрики для условий перехода. Поиск и выдача ограничены.
+     * Варианты параметров условий воронки
      */
     async getFunnelsConditionOptions(requestParameters: GetFunnelsConditionOptionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FunnelConditionOptionsResponseDto> {
         const response = await this.getFunnelsConditionOptionsRaw(requestParameters, initOverrides);
@@ -1723,8 +1418,8 @@ export class FunnelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает названия воронок и этапов без условий перехода.
+     * Воронки и этапы для фильтра контактов
      */
     async getFunnelsOptionsRaw(requestParameters: GetFunnelsOptionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FunnelOptionsResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1746,24 +1441,7 @@ export class FunnelsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/funnels/options`,
             method: 'GET',
@@ -1775,8 +1453,8 @@ export class FunnelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает названия воронок и этапов без условий перехода.
+     * Воронки и этапы для фильтра контактов
      */
     async getFunnelsOptions(requestParameters: GetFunnelsOptionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FunnelOptionsResponseDto> {
         const response = await this.getFunnelsOptionsRaw(requestParameters, initOverrides);
@@ -1784,8 +1462,8 @@ export class FunnelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * UTM , . , . .
-     *
+     * Те же период и UTM входа, что у счётчика прохождений. Возвращает контактов и сохранённые причины переходов, включая повторные входы. Постраничная выдача от новых записей к старым без дублей.
+     * История входов в этап
      */
     async getFunnelsStagesHistoryRaw(requestParameters: GetFunnelsStagesHistoryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FunnelHistoryResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1859,24 +1537,7 @@ export class FunnelsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/funnels/{id}/stages/{stageId}/history`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))).replace(`{${"stageId"}}`, encodeURIComponent(String(requestParameters['stageId']))),
             method: 'GET',
@@ -1888,8 +1549,8 @@ export class FunnelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * UTM , . , . .
-     *
+     * Те же период и UTM входа, что у счётчика прохождений. Возвращает контактов и сохранённые причины переходов, включая повторные входы. Постраничная выдача от новых записей к старым без дублей.
+     * История входов в этап
      */
     async getFunnelsStagesHistory(requestParameters: GetFunnelsStagesHistoryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FunnelHistoryResponseDto> {
         const response = await this.getFunnelsStagesHistoryRaw(requestParameters, initOverrides);
@@ -1897,8 +1558,8 @@ export class FunnelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * UTM , , .
-     * UTM
+     * Дерево и поиск UTM из сохранённой истории участия, включая контактов, покинувших воронку.
+     * UTM входов в воронку
      */
     async getFunnelsUtmTreeRaw(requestParameters: GetFunnelsUtmTreeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactSubscriptionUtmTreeResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1943,24 +1604,7 @@ export class FunnelsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/funnels/{id}/utm-tree`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -1972,8 +1616,8 @@ export class FunnelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * UTM , , .
-     * UTM
+     * Дерево и поиск UTM из сохранённой истории участия, включая контактов, покинувших воронку.
+     * UTM входов в воронку
      */
     async getFunnelsUtmTree(requestParameters: GetFunnelsUtmTreeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactSubscriptionUtmTreeResponseDto> {
         const response = await this.getFunnelsUtmTreeRaw(requestParameters, initOverrides);
@@ -1981,8 +1625,8 @@ export class FunnelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Изменяет только название и расположение с проверкой ревизии. Не обращается к приложению и не меняет конфигурацию или зафиксированное определение.
+     * Изменить название и расположение источника воронки
      */
     async updateFunnelAppElementsRaw(requestParameters: UpdateFunnelAppElementsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FunnelAppElementResponseDto>> {
         if (requestParameters['funnelId'] == null) {
@@ -2027,24 +1671,7 @@ export class FunnelsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_analytics"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_analytics"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_analytics"]],["oauth2-user",["can_manage_analytics"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/funnel-app-elements/{funnelId}/{id}`.replace(`{${"funnelId"}}`, encodeURIComponent(String(requestParameters['funnelId']))).replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PUT',
@@ -2057,8 +1684,8 @@ export class FunnelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Изменяет только название и расположение с проверкой ревизии. Не обращается к приложению и не меняет конфигурацию или зафиксированное определение.
+     * Изменить название и расположение источника воронки
      */
     async updateFunnelAppElements(requestParameters: UpdateFunnelAppElementsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FunnelAppElementResponseDto> {
         const response = await this.updateFunnelAppElementsRaw(requestParameters, initOverrides);
@@ -2066,8 +1693,8 @@ export class FunnelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . data_source_key ID replace_source=true: . ID . .
-     *
+     * Проверяет ревизию. При смене data_source_key или области внешних ID требует replace_source=true: прежнее подключение мягко удаляется и создаётся новое на том же месте. Возвращённый ID может измениться. Исторические факты не перезаписываются.
+     * Сохранить настройки приложения для источника воронки
      */
     async updateFunnelAppElementsConfigurationRaw(requestParameters: UpdateFunnelAppElementsConfigurationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FunnelAppElementResponseDto>> {
         if (requestParameters['funnelId'] == null) {
@@ -2112,24 +1739,7 @@ export class FunnelsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_analytics"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_analytics"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_analytics"]],["oauth2-user",["can_manage_analytics"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/funnel-app-elements/{funnelId}/{id}/configuration`.replace(`{${"funnelId"}}`, encodeURIComponent(String(requestParameters['funnelId']))).replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PUT',
@@ -2142,8 +1752,8 @@ export class FunnelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . data_source_key ID replace_source=true: . ID . .
-     *
+     * Проверяет ревизию. При смене data_source_key или области внешних ID требует replace_source=true: прежнее подключение мягко удаляется и создаётся новое на том же месте. Возвращённый ID может измениться. Исторические факты не перезаписываются.
+     * Сохранить настройки приложения для источника воронки
      */
     async updateFunnelAppElementsConfiguration(requestParameters: UpdateFunnelAppElementsConfigurationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FunnelAppElementResponseDto> {
         const response = await this.updateFunnelAppElementsConfigurationRaw(requestParameters, initOverrides);
@@ -2151,8 +1761,8 @@ export class FunnelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Обновляет настройки с проверкой версии. История и текущие этапы не пересчитываются.
+     * Сохранить воронку
      */
     async updateFunnelsRaw(requestParameters: UpdateFunnelsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FunnelResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -2190,24 +1800,7 @@ export class FunnelsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_analytics"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_analytics"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_analytics"]],["oauth2-user",["can_manage_analytics"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/funnels/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PUT',
@@ -2220,8 +1813,8 @@ export class FunnelsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Обновляет настройки с проверкой версии. История и текущие этапы не пересчитываются.
+     * Сохранить воронку
      */
     async updateFunnels(requestParameters: UpdateFunnelsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FunnelResponseDto> {
         const response = await this.updateFunnelsRaw(requestParameters, initOverrides);

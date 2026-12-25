@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -114,8 +115,8 @@ export interface VersionsResourcesRequest {
 export class AppVersionsApi extends runtime.BaseAPI {
 
     /**
-     * .
-     *
+     * Удаляет черновик версии вместе с его шагами настройки.
+     * Удалить черновик версии
      */
     async deleteVersionsRaw(requestParameters: DeleteVersionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SuccessResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -140,11 +141,7 @@ export class AppVersionsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/versions/{versionId}`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"versionId"}}`, encodeURIComponent(String(requestParameters['versionId']))),
             method: 'DELETE',
@@ -156,8 +153,8 @@ export class AppVersionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Удаляет черновик версии вместе с его шагами настройки.
+     * Удалить черновик версии
      */
     async deleteVersions(requestParameters: DeleteVersionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuccessResponseDto> {
         const response = await this.deleteVersionsRaw(requestParameters, initOverrides);
@@ -165,8 +162,8 @@ export class AppVersionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * ID .
-     *
+     * Удаляет ресурс по его стабильному ID внутри приложения.
+     * Удалить ресурс из черновика версии
      */
     async deleteVersionsResourcesRaw(requestParameters: DeleteVersionsResourcesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppVersionResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -198,11 +195,7 @@ export class AppVersionsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/versions/{versionId}/resources/{appResourceId}`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"versionId"}}`, encodeURIComponent(String(requestParameters['versionId']))).replace(`{${"appResourceId"}}`, encodeURIComponent(String(requestParameters['appResourceId']))),
             method: 'DELETE',
@@ -214,8 +207,8 @@ export class AppVersionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * ID .
-     *
+     * Удаляет ресурс по его стабильному ID внутри приложения.
+     * Удалить ресурс из черновика версии
      */
     async deleteVersionsResources(requestParameters: DeleteVersionsResourcesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVersionResponseDto> {
         const response = await this.deleteVersionsResourcesRaw(requestParameters, initOverrides);
@@ -223,8 +216,8 @@ export class AppVersionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает версии приложения с ресурсами и шагами настройки.
+     * Получить версии приложения
      */
     async getVersionsRaw(requestParameters: GetVersionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AppVersionResponseDto>>> {
         if (requestParameters['appId'] == null) {
@@ -242,11 +235,7 @@ export class AppVersionsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/versions`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))),
             method: 'GET',
@@ -258,8 +247,8 @@ export class AppVersionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает версии приложения с ресурсами и шагами настройки.
+     * Получить версии приложения
      */
     async getVersions(requestParameters: GetVersionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AppVersionResponseDto>> {
         const response = await this.getVersionsRaw(requestParameters, initOverrides);
@@ -267,8 +256,8 @@ export class AppVersionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает основные ресурсы для выбора и зависимости для отображения состава версии.
+     * Получить доступные ресурсы исходного проекта
      */
     async getVersionsSourceResourcesRaw(requestParameters: GetVersionsSourceResourcesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppSourceResourcesResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -286,11 +275,7 @@ export class AppVersionsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/versions/source-resources`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))),
             method: 'GET',
@@ -302,8 +287,8 @@ export class AppVersionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает основные ресурсы для выбора и зависимости для отображения состава версии.
+     * Получить доступные ресурсы исходного проекта
      */
     async getVersionsSourceResources(requestParameters: GetVersionsSourceResourcesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppSourceResourcesResponseDto> {
         const response = await this.getVersionsSourceResourcesRaw(requestParameters, initOverrides);
@@ -311,8 +296,8 @@ export class AppVersionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Обновляет режим обновления и список изменений черновой версии.
+     * Обновить черновик версии приложения
      */
     async updateVersionsRaw(requestParameters: UpdateVersionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppVersionResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -346,11 +331,7 @@ export class AppVersionsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/versions/{versionId}`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"versionId"}}`, encodeURIComponent(String(requestParameters['versionId']))),
             method: 'PATCH',
@@ -363,8 +344,8 @@ export class AppVersionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Обновляет режим обновления и список изменений черновой версии.
+     * Обновить черновик версии приложения
      */
     async updateVersions(requestParameters: UpdateVersionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVersionResponseDto> {
         const response = await this.updateVersionsRaw(requestParameters, initOverrides);
@@ -372,8 +353,8 @@ export class AppVersionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , ID .
-     *
+     * Атомарно заменяет источники нескольких ресурсов, сохраняя их стабильные ID в установленных проектах.
+     * Применить пакет замен ресурсов
      */
     async updateVersionsResourceReplacementsRaw(requestParameters: UpdateVersionsResourceReplacementsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppVersionResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -407,11 +388,7 @@ export class AppVersionsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/versions/{versionId}/resource-replacements`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"versionId"}}`, encodeURIComponent(String(requestParameters['versionId']))),
             method: 'PATCH',
@@ -424,8 +401,8 @@ export class AppVersionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , ID .
-     *
+     * Атомарно заменяет источники нескольких ресурсов, сохраняя их стабильные ID в установленных проектах.
+     * Применить пакет замен ресурсов
      */
     async updateVersionsResourceReplacements(requestParameters: UpdateVersionsResourceReplacementsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVersionResponseDto> {
         const response = await this.updateVersionsResourceReplacementsRaw(requestParameters, initOverrides);
@@ -433,8 +410,8 @@ export class AppVersionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Создаёт новую черновую версию приложения.
+     * Создать черновик версии приложения
      */
     async versionsRaw(requestParameters: VersionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppVersionResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -452,11 +429,7 @@ export class AppVersionsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/versions`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))),
             method: 'POST',
@@ -468,8 +441,8 @@ export class AppVersionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Создаёт новую черновую версию приложения.
+     * Создать черновик версии приложения
      */
     async versions(requestParameters: VersionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVersionResponseDto> {
         const response = await this.versionsRaw(requestParameters, initOverrides);
@@ -477,8 +450,8 @@ export class AppVersionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , . .
-     *
+     * Делает подготовленную версию готового решения доступной для новых установок и обновлений. Установка может обновиться автоматически, если все версии на пути до новой допускают автообновление. Карточку решения отправляют на модерацию в каталог отдельно.
+     * Опубликовать версию готового решения
      */
     async versionsPublishRaw(requestParameters: VersionsPublishRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppVersionResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -503,11 +476,7 @@ export class AppVersionsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_publish_app_versions"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_publish_app_versions"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/versions/{versionId}/publish`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"versionId"}}`, encodeURIComponent(String(requestParameters['versionId']))),
             method: 'POST',
@@ -519,8 +488,8 @@ export class AppVersionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , . .
-     *
+     * Делает подготовленную версию готового решения доступной для новых установок и обновлений. Установка может обновиться автоматически, если все версии на пути до новой допускают автообновление. Карточку решения отправляют на модерацию в каталог отдельно.
+     * Опубликовать версию готового решения
      */
     async versionsPublish(requestParameters: VersionsPublishRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVersionResponseDto> {
         const response = await this.versionsPublishRaw(requestParameters, initOverrides);
@@ -528,8 +497,8 @@ export class AppVersionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Разрешает все зависимости одним графом и возвращает итоговый черновик без сохранения.
+     * Проверить пакет замен ресурсов
      */
     async versionsResourceReplacementsPreviewRaw(requestParameters: VersionsResourceReplacementsPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppVersionResourceReplacementsPreviewDto>> {
         if (requestParameters['appId'] == null) {
@@ -563,11 +532,7 @@ export class AppVersionsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/versions/{versionId}/resource-replacements/preview`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"versionId"}}`, encodeURIComponent(String(requestParameters['versionId']))),
             method: 'POST',
@@ -580,8 +545,8 @@ export class AppVersionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Разрешает все зависимости одним графом и возвращает итоговый черновик без сохранения.
+     * Проверить пакет замен ресурсов
      */
     async versionsResourceReplacementsPreview(requestParameters: VersionsResourceReplacementsPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVersionResourceReplacementsPreviewDto> {
         const response = await this.versionsResourceReplacementsPreviewRaw(requestParameters, initOverrides);
@@ -589,8 +554,8 @@ export class AppVersionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Добавляет новый основной ресурс и автоматически подключает его зависимости.
+     * Добавить ресурс в черновик версии
      */
     async versionsResourcesRaw(requestParameters: VersionsResourcesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppVersionResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -624,11 +589,7 @@ export class AppVersionsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/versions/{versionId}/resources`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"versionId"}}`, encodeURIComponent(String(requestParameters['versionId']))),
             method: 'POST',
@@ -641,8 +602,8 @@ export class AppVersionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Добавляет новый основной ресурс и автоматически подключает его зависимости.
+     * Добавить ресурс в черновик версии
      */
     async versionsResources(requestParameters: VersionsResourcesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVersionResponseDto> {
         const response = await this.versionsResourcesRaw(requestParameters, initOverrides);

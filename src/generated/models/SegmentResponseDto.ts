@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,85 +22,85 @@ import {
 } from './SegmentConsentSnapshotDto';
 
 /**
- * SegmentResponseDto.
+ * Поле SegmentResponseDto.
  * @export
  * @interface SegmentResponseDto
  */
 export interface SegmentResponseDto {
     /**
-     *
+     * Пропускать автоответ агентов на подписку и оформившее её сообщение
      * @type {boolean}
      * @memberof SegmentResponseDto
      */
     suppressAgentResponseOnSubscription: boolean;
     /**
-     * ID
+     * ID сегмента
      * @type {string}
      * @memberof SegmentResponseDto
      */
     id: string;
     /**
-     * UUID
+     * UUID проекта
      * @type {string}
      * @memberof SegmentResponseDto
      */
     projectId: string;
     /**
-     *
+     * Название сегмента
      * @type {string}
      * @memberof SegmentResponseDto
      */
     name: string;
     /**
-     *
+     * Теги сегмента
      * @type {Array<string>}
      * @memberof SegmentResponseDto
      */
     tags?: Array<string>;
     /**
-     * ID
+     * Короткий публичный ID сегмента
      * @type {string}
      * @memberof SegmentResponseDto
      */
     publicId: string;
     /**
-     * -
+     * Агент-владелец сегмента
      * @type {string}
      * @memberof SegmentResponseDto
      */
     agentId: string | null;
     /**
-     *
+     * Доступен ли сегмент только для чтения в ручном редакторе
      * @type {boolean}
      * @memberof SegmentResponseDto
      */
     isReadOnly: boolean;
     /**
-     * ,
+     * Согласия, которые нужно принять перед подпиской
      * @type {Array<SegmentConsentSnapshotDto>}
      * @memberof SegmentResponseDto
      */
     requiredConsents: Array<SegmentConsentSnapshotDto>;
     /**
-     *
+     * Пользовательский текст над системным сообщением со списком соглашений
      * @type {string}
      * @memberof SegmentResponseDto
      */
     consentPromptText: string | null;
     /**
-     *
+     * Дата мягкого удаления
      * @type {Date}
      * @memberof SegmentResponseDto
      */
     deletedAt: Date | null;
     /**
-     *
+     * Дата создания
      * @type {Date}
      * @memberof SegmentResponseDto
      */
     createdAt: Date;
     /**
-     *
+     * Дата обновления
      * @type {Date}
      * @memberof SegmentResponseDto
      */

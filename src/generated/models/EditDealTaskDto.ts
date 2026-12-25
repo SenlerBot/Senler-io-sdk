@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,49 +14,49 @@
 
 import { mapValues } from '../runtime';
 /**
- * EditDealTaskDto.
+ * Поле EditDealTaskDto.
  * @export
  * @interface EditDealTaskDto
  */
 export interface EditDealTaskDto {
     /**
-     * .
+     * Уникальный ключ команды. При повторной отправке сохраните тот же ключ
      * @type {string}
      * @memberof EditDealTaskDto
      */
     commandId: string;
     /**
-     *
+     * Текущая версия записи для проверки конкурентных изменений
      * @type {number}
      * @memberof EditDealTaskDto
      */
     revision: number;
     /**
-     *
+     * Сделка
      * @type {string}
      * @memberof EditDealTaskDto
      */
     dealId: string;
     /**
-     *
+     * Название
      * @type {string}
      * @memberof EditDealTaskDto
      */
     title?: string;
     /**
-     *
+     * Состояние задачи
      * @type {string}
      * @memberof EditDealTaskDto
      */
     status?: EditDealTaskDtoStatusEnum;
     /**
-     *
+     * Срок выполнения
      * @type {Date}
      * @memberof EditDealTaskDto
      */
     dueAt?: Date;
     /**
-     *
+     * Ответственный участник проекта
      * @type {string}
      * @memberof EditDealTaskDto
      */

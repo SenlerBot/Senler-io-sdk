@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -503,8 +504,8 @@ export interface UpdateTablesRowsVisibilityRequest {
 export class KnowledgeBaseApi extends runtime.BaseAPI {
 
     /**
-     * . ID . Idempotency-Key.
-     * ZIP-
+     * Загружает архив и запускает фоновый импорт. Возвращает ID операции для проверки прогресса. При повторе запроса используйте тот же Idempotency-Key.
+     * Запустить импорт ZIP-архива в базу данных
      */
     async archiveImportsRaw(requestParameters: ArchiveImportsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeArchiveImportOperationResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -551,24 +552,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_knowledge_base"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_knowledge_base"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_knowledge_base"]],["oauth2-user",["can_manage_knowledge_base"]],["api-key",[]]]);
         const consumes: runtime.Consume[] = [
             { contentType: 'multipart/form-data' },
         ];
@@ -621,8 +605,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * . ID . Idempotency-Key.
-     * ZIP-
+     * Загружает архив и запускает фоновый импорт. Возвращает ID операции для проверки прогресса. При повторе запроса используйте тот же Idempotency-Key.
+     * Запустить импорт ZIP-архива в базу данных
      */
     async archiveImports(requestParameters: ArchiveImportsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeArchiveImportOperationResponseDto> {
         const response = await this.archiveImportsRaw(requestParameters, initOverrides);
@@ -630,8 +614,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . ZIP .
-     * ZIP-
+     * Отменяет только импорт, который ждёт решения по дубликатам. Удаляет сохранённый ZIP и освобождает проект для нового импорта.
+     * Отменить импорт ZIP-архива при дублях
      */
     async deleteArchiveImportsRaw(requestParameters: DeleteArchiveImportsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
         if (requestParameters['operationId'] == null) {
@@ -664,24 +648,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_knowledge_base"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_knowledge_base"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_knowledge_base"]],["oauth2-user",["can_manage_knowledge_base"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/knowledge-base/archive-imports/{operationId}`.replace(`{${"operationId"}}`, encodeURIComponent(String(requestParameters['operationId']))),
             method: 'DELETE',
@@ -693,16 +660,16 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . ZIP .
-     * ZIP-
+     * Отменяет только импорт, который ждёт решения по дубликатам. Удаляет сохранённый ZIP и освобождает проект для нового импорта.
+     * Отменить импорт ZIP-архива при дублях
      */
     async deleteArchiveImports(requestParameters: DeleteArchiveImportsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.deleteArchiveImportsRaw(requestParameters, initOverrides);
     }
 
     /**
-     * .
-     *
+     * Мягко удаляет папку из базы данных проекта.
+     * Удалить папку базы данных
      */
     async deleteFoldersRaw(requestParameters: DeleteFoldersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
         if (requestParameters['id'] == null) {
@@ -720,24 +687,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_knowledge_base"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_knowledge_base"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_knowledge_base"]],["oauth2-user",["can_manage_knowledge_base"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/knowledge-base/folders/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'DELETE',
@@ -749,16 +699,16 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Мягко удаляет папку из базы данных проекта.
+     * Удалить папку базы данных
      */
     async deleteFolders(requestParameters: DeleteFoldersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.deleteFoldersRaw(requestParameters, initOverrides);
     }
 
     /**
-     * .
-     *
+     * Мягко удаляет таблицу из базы данных проекта.
+     * Удалить таблицу базы данных
      */
     async deleteTablesRaw(requestParameters: DeleteTablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
         if (requestParameters['id'] == null) {
@@ -776,24 +726,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_knowledge_base"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_knowledge_base"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_knowledge_base"]],["oauth2-user",["can_manage_knowledge_base"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/knowledge-base/tables/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'DELETE',
@@ -805,16 +738,16 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Мягко удаляет таблицу из базы данных проекта.
+     * Удалить таблицу базы данных
      */
     async deleteTables(requestParameters: DeleteTablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.deleteTablesRaw(requestParameters, initOverrides);
     }
 
     /**
-     * .
-     *
+     * Удаляет указанное количество колонок из листа таблицы базы данных.
+     * Удалить колонки таблицы
      */
     async deleteTablesColumnsRaw(requestParameters: DeleteTablesColumnsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableMutationResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -862,24 +795,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_knowledge_base"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_knowledge_base"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_knowledge_base"]],["oauth2-user",["can_manage_knowledge_base"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/knowledge-base/tables/{id}/columns`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'DELETE',
@@ -891,8 +807,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Удаляет указанное количество колонок из листа таблицы базы данных.
+     * Удалить колонки таблицы
      */
     async deleteTablesColumns(requestParameters: DeleteTablesColumnsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableMutationResponseDto> {
         const response = await this.deleteTablesColumnsRaw(requestParameters, initOverrides);
@@ -900,8 +816,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * sheet changeset. start_row 1-based .
-     *
+     * Удаляет строки листа через sheet changeset. start_row задаётся как 1-based номер строки.
+     * Удалить строки таблицы
      */
     async deleteTablesRowsRaw(requestParameters: DeleteTablesRowsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableMutationResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -949,24 +865,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_knowledge_base"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_knowledge_base"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_knowledge_base"]],["oauth2-user",["can_manage_knowledge_base"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/knowledge-base/tables/{id}/rows`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'DELETE',
@@ -978,8 +877,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * sheet changeset. start_row 1-based .
-     *
+     * Удаляет строки листа через sheet changeset. start_row задаётся как 1-based номер строки.
+     * Удалить строки таблицы
      */
     async deleteTablesRows(requestParameters: DeleteTablesRowsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableMutationResponseDto> {
         const response = await this.deleteTablesRowsRaw(requestParameters, initOverrides);
@@ -987,8 +886,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * Markdown- .
-     *
+     * Создаёт Markdown- или текстовый файл в базе данных проекта.
+     * Создать текстовый файл базы данных
      */
     async filesRaw(requestParameters: FilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeFileResponseDto>> {
         if (requestParameters['createKnowledgeFileDto'] == null) {
@@ -1008,24 +907,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_knowledge_base"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_knowledge_base"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_knowledge_base"]],["oauth2-user",["can_manage_knowledge_base"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/knowledge-base/files`,
             method: 'POST',
@@ -1038,8 +920,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * Markdown- .
-     *
+     * Создаёт Markdown- или текстовый файл в базе данных проекта.
+     * Создать текстовый файл базы данных
      */
     async files(requestParameters: FilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeFileResponseDto> {
         const response = await this.filesRaw(requestParameters, initOverrides);
@@ -1047,8 +929,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * PNG, JPEG, WebP GIF . 20 40 . image_recognition_mode .
-     * URL attachment_id
+     * Сохраняет оригинал PNG, JPEG, WebP или GIF в указанную папку через обычную загрузку базы данных. Максимум 20 МБ и 40 мегапикселей. Распознавание определяется image_recognition_mode и выполняется существующей очередью.
+     * Загрузить изображение в базу данных по URL или attachment_id
      */
     async filesFromUrlRaw(requestParameters: FilesFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeFileResponseDto>> {
         if (requestParameters['importProjectKnowledgeImageDto'] == null) {
@@ -1068,24 +950,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_knowledge_base"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_knowledge_base"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_knowledge_base"]],["oauth2-user",["can_manage_knowledge_base"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/knowledge-base/files/from-url`,
             method: 'POST',
@@ -1098,8 +963,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * PNG, JPEG, WebP GIF . 20 40 . image_recognition_mode .
-     * URL attachment_id
+     * Сохраняет оригинал PNG, JPEG, WebP или GIF в указанную папку через обычную загрузку базы данных. Максимум 20 МБ и 40 мегапикселей. Распознавание определяется image_recognition_mode и выполняется существующей очередью.
+     * Загрузить изображение в базу данных по URL или attachment_id
      */
     async filesFromUrl(requestParameters: FilesFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeFileResponseDto> {
         const response = await this.filesFromUrlRaw(requestParameters, initOverrides);
@@ -1107,8 +972,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * ZIP .
-     *
+     * Сканирует файл или ZIP без импорта и возвращает варианты стоимости и времени.
+     * Оценить распознавание изображений перед загрузкой
      */
     async filesRecognitionEstimateRaw(requestParameters: FilesRecognitionEstimateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeImageRecognitionEstimateResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1137,24 +1002,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_knowledge_base"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_knowledge_base"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_knowledge_base"]],["oauth2-user",["can_manage_knowledge_base"]],["api-key",[]]]);
         const consumes: runtime.Consume[] = [
             { contentType: 'multipart/form-data' },
         ];
@@ -1191,8 +1039,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * ZIP .
-     *
+     * Сканирует файл или ZIP без импорта и возвращает варианты стоимости и времени.
+     * Оценить распознавание изображений перед загрузкой
      */
     async filesRecognitionEstimate(requestParameters: FilesRecognitionEstimateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeImageRecognitionEstimateResponseDto> {
         const response = await this.filesRecognitionEstimateRaw(requestParameters, initOverrides);
@@ -1200,8 +1048,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Загружает исходный файл, сохраняет оригинал и извлекает поддерживаемый текстовый контент.
+     * Загрузить файл базы данных
      */
     async filesUploadRaw(requestParameters: FilesUploadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeFileResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1226,24 +1074,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_knowledge_base"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_knowledge_base"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_knowledge_base"]],["oauth2-user",["can_manage_knowledge_base"]],["api-key",[]]]);
         const consumes: runtime.Consume[] = [
             { contentType: 'multipart/form-data' },
         ];
@@ -1296,8 +1127,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Загружает исходный файл, сохраняет оригинал и извлекает поддерживаемый текстовый контент.
+     * Загрузить файл базы данных
      */
     async filesUpload(requestParameters: FilesUploadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeFileResponseDto> {
         const response = await this.filesUploadRaw(requestParameters, initOverrides);
@@ -1305,8 +1136,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Создаёт папку в базе данных проекта.
+     * Создать папку базы данных
      */
     async foldersRaw(requestParameters: FoldersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeFolderResponseDto>> {
         if (requestParameters['createKnowledgeFolderDto'] == null) {
@@ -1326,24 +1157,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_knowledge_base"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_knowledge_base"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_knowledge_base"]],["oauth2-user",["can_manage_knowledge_base"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/knowledge-base/folders`,
             method: 'POST',
@@ -1356,8 +1170,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Создаёт папку в базе данных проекта.
+     * Создать папку базы данных
      */
     async folders(requestParameters: FoldersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeFolderResponseDto> {
         const response = await this.foldersRaw(requestParameters, initOverrides);
@@ -1365,8 +1179,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * ID , .
-     * ZIP-
+     * Позволяет восстановить ID и состояние операции, если клиент не получил ответ на запрос загрузки.
+     * Найти фоновый импорт ZIP-архива по ключу идемпотентности
      */
     async getArchiveImportsRaw(requestParameters: GetArchiveImportsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeArchiveImportOperationResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1403,24 +1217,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/knowledge-base/archive-imports`,
             method: 'GET',
@@ -1432,8 +1229,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * ID , .
-     * ZIP-
+     * Позволяет восстановить ID и состояние операции, если клиент не получил ответ на запрос загрузки.
+     * Найти фоновый импорт ZIP-архива по ключу идемпотентности
      */
     async getArchiveImports(requestParameters: GetArchiveImportsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeArchiveImportOperationResponseDto> {
         const response = await this.getArchiveImportsRaw(requestParameters, initOverrides);
@@ -1441,8 +1238,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * operationId , . include_result=true.
-     * ZIP-
+     * По operationId возвращает этап, прогресс и последнюю ошибку. Для получения полного результата передайте include_result=true.
+     * Проверить статус импорта ZIP-архива базы данных
      */
     async getArchiveImports2Raw(requestParameters: GetArchiveImports2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeArchiveImportOperationResponseDto>> {
         if (requestParameters['operationId'] == null) {
@@ -1475,24 +1272,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/knowledge-base/archive-imports/{operationId}`.replace(`{${"operationId"}}`, encodeURIComponent(String(requestParameters['operationId']))),
             method: 'GET',
@@ -1504,8 +1284,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * operationId , . include_result=true.
-     * ZIP-
+     * По operationId возвращает этап, прогресс и последнюю ошибку. Для получения полного результата передайте include_result=true.
+     * Проверить статус импорта ZIP-архива базы данных
      */
     async getArchiveImports2(requestParameters: GetArchiveImports2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeArchiveImportOperationResponseDto> {
         const response = await this.getArchiveImports2Raw(requestParameters, initOverrides);
@@ -1513,8 +1293,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Используется издателями для проверки актуальности ресурсов отдельно от ключа идемпотентности конкретной передачи.
+     * Найти последний завершённый импорт такого же содержимого
      */
     async getArchiveImportsContentRaw(requestParameters: GetArchiveImportsContentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeArchiveImportOperationResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1588,24 +1368,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/knowledge-base/archive-imports/content`,
             method: 'GET',
@@ -1617,8 +1380,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Используется издателями для проверки актуальности ресурсов отдельно от ключа идемпотентности конкретной передачи.
+     * Найти последний завершённый импорт такого же содержимого
      */
     async getArchiveImportsContent(requestParameters: GetArchiveImportsContentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeArchiveImportOperationResponseDto> {
         const response = await this.getArchiveImportsContentRaw(requestParameters, initOverrides);
@@ -1626,8 +1389,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * NDJSON .
-     *
+     * Возвращает NDJSON с готовыми описаниями изображений для переноса в другой архив базы данных.
+     * Выгрузить переносимые описания изображений папки
      */
     async getImageContextsExportRaw(requestParameters: GetImageContextsExportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<string>> {
         if (requestParameters['projectId'] == null) {
@@ -1660,24 +1423,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/knowledge-base/image-contexts/export`,
             method: 'GET',
@@ -1693,8 +1439,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * NDJSON .
-     *
+     * Возвращает NDJSON с готовыми описаниями изображений для переноса в другой архив базы данных.
+     * Выгрузить переносимые описания изображений папки
      */
     async getImageContextsExport(requestParameters: GetImageContextsExportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<string> {
         const response = await this.getImageContextsExportRaw(requestParameters, initOverrides);
@@ -1702,8 +1448,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * , AI-.
-     *
+     * Возвращает прогресс запуска, предварительную оценку и фактически учтённые AI-расходы.
+     * Получить состояние распознавания изображений
      */
     async getImageRecognitionRunsRaw(requestParameters: GetImageRecognitionRunsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeImageRecognitionRunResponseDto>> {
         if (requestParameters['runId'] == null) {
@@ -1732,24 +1478,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/knowledge-base/image-recognition/runs/{runId}`.replace(`{${"runId"}}`, encodeURIComponent(String(requestParameters['runId']))),
             method: 'GET',
@@ -1761,8 +1490,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * , AI-.
-     *
+     * Возвращает прогресс запуска, предварительную оценку и фактически учтённые AI-расходы.
+     * Получить состояние распознавания изображений
      */
     async getImageRecognitionRuns(requestParameters: GetImageRecognitionRunsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeImageRecognitionRunResponseDto> {
         const response = await this.getImageRecognitionRunsRaw(requestParameters, initOverrides);
@@ -1770,8 +1499,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает папки, файлы и таблицы из выбранной родительской папки.
+     * Получить ресурсы базы данных
      */
     async getResourcesRaw(requestParameters: GetResourcesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeResourceListResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1805,24 +1534,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/knowledge-base/resources`,
             method: 'GET',
@@ -1834,8 +1546,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает папки, файлы и таблицы из выбранной родительской папки.
+     * Получить ресурсы базы данных
      */
     async getResources(requestParameters: GetResourcesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeResourceListResponseDto> {
         const response = await this.getResourcesRaw(requestParameters, initOverrides);
@@ -1843,8 +1555,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * ID. , .
-     * ,
+     * Выберите ресурсы проекта по ID. Возвращает названия, статусы и другие свойства без текста файлов и ячеек таблиц.
+     * Получить сведения о выбранных папках, файлах и таблицах
      */
     async getResourcesMetadataRaw(requestParameters: GetResourcesMetadataRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeResourceListResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1878,24 +1590,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/knowledge-base/resources/metadata`,
             method: 'GET',
@@ -1907,8 +1602,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * ID. , .
-     * ,
+     * Выберите ресурсы проекта по ID. Возвращает названия, статусы и другие свойства без текста файлов и ячеек таблиц.
+     * Получить сведения о выбранных папках, файлах и таблицах
      */
     async getResourcesMetadata(requestParameters: GetResourcesMetadataRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeResourceListResponseDto> {
         const response = await this.getResourcesMetadataRaw(requestParameters, initOverrides);
@@ -1916,8 +1611,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * , ID .
-     *
+     * Возвращает выбранные папки, файлы и таблицы по их ID внутри одного проекта.
+     * Получить выбранные ресурсы базы данных
      */
     async getResourcesResolveRaw(requestParameters: GetResourcesResolveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeResourcesResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1951,24 +1646,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/knowledge-base/resources/resolve`,
             method: 'GET',
@@ -1980,8 +1658,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * , ID .
-     *
+     * Возвращает выбранные папки, файлы и таблицы по их ID внутри одного проекта.
+     * Получить выбранные ресурсы базы данных
      */
     async getResourcesResolve(requestParameters: GetResourcesResolveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeResourcesResponseDto> {
         const response = await this.getResourcesResolveRaw(requestParameters, initOverrides);
@@ -1989,8 +1667,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     * ,
+     * Ищет активные папки, файлы и таблицы базы данных по текстовому запросу.
+     * Найти папки, файлы и таблицы базы данных по названию или содержимому
      */
     async getSearchRaw(requestParameters: GetSearchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PaginatedKnowledgeBaseSearchResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -2043,24 +1721,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/knowledge-base/search`,
             method: 'GET',
@@ -2072,8 +1733,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     * ,
+     * Ищет активные папки, файлы и таблицы базы данных по текстовому запросу.
+     * Найти папки, файлы и таблицы базы данных по названию или содержимому
      */
     async getSearch(requestParameters: GetSearchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PaginatedKnowledgeBaseSearchResponseDto> {
         const response = await this.getSearchRaw(requestParameters, initOverrides);
@@ -2081,8 +1742,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает идентификаторы и названия доступных таблиц проекта для выбора в интерфейсе.
+     * Найти таблицы проекта без загрузки содержимого
      */
     async getTableReferencesRaw(requestParameters: GetTableReferencesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<ProjectReferenceDto>>> {
         if (requestParameters['projectId'] == null) {
@@ -2124,24 +1785,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/knowledge-base/table-references`,
             method: 'GET',
@@ -2153,8 +1797,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает идентификаторы и названия доступных таблиц проекта для выбора в интерфейсе.
+     * Найти таблицы проекта без загрузки содержимого
      */
     async getTableReferences(requestParameters: GetTableReferencesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<ProjectReferenceDto>> {
         const response = await this.getTableReferencesRaw(requestParameters, initOverrides);
@@ -2162,8 +1806,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает одну таблицу базы данных в найденном проекте.
+     * Получить таблицу базы данных
      */
     async getTablesRaw(requestParameters: GetTablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -2181,24 +1825,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/knowledge-base/tables/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -2210,8 +1837,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает одну таблицу базы данных в найденном проекте.
+     * Получить таблицу базы данных
      */
     async getTables(requestParameters: GetTablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableResponseDto> {
         const response = await this.getTablesRaw(requestParameters, initOverrides);
@@ -2219,8 +1846,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * A1 notation, A1:D20. .
-     *
+     * Читает диапазон в A1 notation, например A1:D20. Используйте для проверки текущего содержимого перед изменением.
+     * Прочитать диапазон ячеек таблицы
      */
     async getTablesRangeRaw(requestParameters: GetTablesRangeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableRangeResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -2261,24 +1888,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/knowledge-base/tables/{id}/range`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -2290,8 +1900,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * A1 notation, A1:D20. .
-     *
+     * Читает диапазон в A1 notation, например A1:D20. Используйте для проверки текущего содержимого перед изменением.
+     * Прочитать диапазон ячеек таблицы
      */
     async getTablesRange(requestParameters: GetTablesRangeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableRangeResponseDto> {
         const response = await this.getTablesRangeRaw(requestParameters, initOverrides);
@@ -2299,8 +1909,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * . ID, , , .
-     *
+     * Показывает структуру таблицы базы данных. Для каждого листа возвращает ID, название, число строк и столбцов, а также заголовки колонок из первой строки.
+     * Показать листы и столбцы таблицы базы данных
      */
     async getTablesSchemaRaw(requestParameters: GetTablesSchemaRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableSchemaResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -2318,24 +1928,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/knowledge-base/tables/{id}/schema`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -2347,8 +1940,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * . ID, , , .
-     *
+     * Показывает структуру таблицы базы данных. Для каждого листа возвращает ID, название, число строк и столбцов, а также заголовки колонок из первой строки.
+     * Показать листы и столбцы таблицы базы данных
      */
     async getTablesSchema(requestParameters: GetTablesSchemaRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableSchemaResponseDto> {
         const response = await this.getTablesSchemaRaw(requestParameters, initOverrides);
@@ -2356,8 +1949,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Мягко удаляет файл из базы данных проекта.
+     * Удалить файл базы данных
      */
     async knowledgeBaseDeleteFilesRaw(requestParameters: KnowledgeBaseDeleteFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
         if (requestParameters['id'] == null) {
@@ -2375,24 +1968,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_knowledge_base"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_knowledge_base"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_knowledge_base"]],["oauth2-user",["can_manage_knowledge_base"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/knowledge-base/files/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'DELETE',
@@ -2404,16 +1980,16 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Мягко удаляет файл из базы данных проекта.
+     * Удалить файл базы данных
      */
     async knowledgeBaseDeleteFiles(requestParameters: KnowledgeBaseDeleteFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.knowledgeBaseDeleteFilesRaw(requestParameters, initOverrides);
     }
 
     /**
-     * .
-     *
+     * Возвращает один файл базы данных в найденном проекте.
+     * Получить файл базы данных
      */
     async knowledgeBaseGetFilesRaw(requestParameters: KnowledgeBaseGetFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeFileResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -2431,24 +2007,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/knowledge-base/files/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'GET',
@@ -2460,8 +2019,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает один файл базы данных в найденном проекте.
+     * Получить файл базы данных
      */
     async knowledgeBaseGetFiles(requestParameters: KnowledgeBaseGetFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeFileResponseDto> {
         const response = await this.knowledgeBaseGetFilesRaw(requestParameters, initOverrides);
@@ -2469,8 +2028,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * . JSON API MCP ; CSV/XLSX .
-     *
+     * Создаёт пустой табличный ресурс в базе данных проекта. Для заполнения через JSON API или MCP используйте типизированное добавление строк; загрузка CSV/XLSX нужна только при наличии файла.
+     * Создать таблицу базы данных
      */
     async tablesRaw(requestParameters: TablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableResponseDto>> {
         if (requestParameters['createKnowledgeTableDto'] == null) {
@@ -2490,24 +2049,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_knowledge_base"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_knowledge_base"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_knowledge_base"]],["oauth2-user",["can_manage_knowledge_base"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/knowledge-base/tables`,
             method: 'POST',
@@ -2520,8 +2062,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * . JSON API MCP ; CSV/XLSX .
-     *
+     * Создаёт пустой табличный ресурс в базе данных проекта. Для заполнения через JSON API или MCP используйте типизированное добавление строк; загрузка CSV/XLSX нужна только при наличии файла.
+     * Создать таблицу базы данных
      */
     async tables(requestParameters: TablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableResponseDto> {
         const response = await this.tablesRaw(requestParameters, initOverrides);
@@ -2529,8 +2071,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Вставляет указанное количество колонок в лист таблицы базы данных.
+     * Вставить колонки таблицы
      */
     async tablesColumnsInsertRaw(requestParameters: TablesColumnsInsertRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableMutationResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -2557,24 +2099,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_knowledge_base"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_knowledge_base"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_knowledge_base"]],["oauth2-user",["can_manage_knowledge_base"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/knowledge-base/tables/{id}/columns/insert`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -2587,8 +2112,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Вставляет указанное количество колонок в лист таблицы базы данных.
+     * Вставить колонки таблицы
      */
     async tablesColumnsInsert(requestParameters: TablesColumnsInsertRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableMutationResponseDto> {
         const response = await this.tablesColumnsInsertRaw(requestParameters, initOverrides);
@@ -2596,8 +2121,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Перемещает диапазон колонок внутри листа таблицы базы данных.
+     * Переместить колонки таблицы
      */
     async tablesColumnsMoveRaw(requestParameters: TablesColumnsMoveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableMutationResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -2624,24 +2149,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_knowledge_base"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_knowledge_base"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_knowledge_base"]],["oauth2-user",["can_manage_knowledge_base"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/knowledge-base/tables/{id}/columns/move`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -2654,8 +2162,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Перемещает диапазон колонок внутри листа таблицы базы данных.
+     * Переместить колонки таблицы
      */
     async tablesColumnsMove(requestParameters: TablesColumnsMoveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableMutationResponseDto> {
         const response = await this.tablesColumnsMoveRaw(requestParameters, initOverrides);
@@ -2663,8 +2171,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Очищает содержимое и оформление указанного диапазона ячеек таблицы.
+     * Очистить диапазон таблицы
      */
     async tablesRangeClearRaw(requestParameters: TablesRangeClearRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableMutationResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -2691,24 +2199,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_knowledge_base"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_knowledge_base"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_knowledge_base"]],["oauth2-user",["can_manage_knowledge_base"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/knowledge-base/tables/{id}/range/clear`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -2721,8 +2212,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Очищает содержимое и оформление указанного диапазона ячеек таблицы.
+     * Очистить диапазон таблицы
      */
     async tablesRangeClear(requestParameters: TablesRangeClearRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableMutationResponseDto> {
         const response = await this.tablesRangeClearRaw(requestParameters, initOverrides);
@@ -2730,8 +2221,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Копирует диапазон ячеек в указанную стартовую ячейку того же или другого листа.
+     * Скопировать диапазон таблицы
      */
     async tablesRangeCopyRaw(requestParameters: TablesRangeCopyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableMutationResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -2758,24 +2249,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_knowledge_base"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_knowledge_base"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_knowledge_base"]],["oauth2-user",["can_manage_knowledge_base"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/knowledge-base/tables/{id}/range/copy`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -2788,8 +2262,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Копирует диапазон ячеек в указанную стартовую ячейку того же или другого листа.
+     * Скопировать диапазон таблицы
      */
     async tablesRangeCopy(requestParameters: TablesRangeCopyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableMutationResponseDto> {
         const response = await this.tablesRangeCopyRaw(requestParameters, initOverrides);
@@ -2797,8 +2271,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Объединяет ячейки указанного диапазона таблицы базы данных.
+     * Объединить ячейки диапазона
      */
     async tablesRangeMergeRaw(requestParameters: TablesRangeMergeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableMutationResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -2825,24 +2299,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_knowledge_base"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_knowledge_base"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_knowledge_base"]],["oauth2-user",["can_manage_knowledge_base"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/knowledge-base/tables/{id}/range/merge`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -2855,8 +2312,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Объединяет ячейки указанного диапазона таблицы базы данных.
+     * Объединить ячейки диапазона
      */
     async tablesRangeMerge(requestParameters: TablesRangeMergeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableMutationResponseDto> {
         const response = await this.tablesRangeMergeRaw(requestParameters, initOverrides);
@@ -2864,8 +2321,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Перемещает диапазон ячеек в указанную стартовую ячейку того же или другого листа.
+     * Переместить диапазон таблицы
      */
     async tablesRangeMoveRaw(requestParameters: TablesRangeMoveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableMutationResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -2892,24 +2349,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_knowledge_base"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_knowledge_base"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_knowledge_base"]],["oauth2-user",["can_manage_knowledge_base"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/knowledge-base/tables/{id}/range/move`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -2922,8 +2362,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Перемещает диапазон ячеек в указанную стартовую ячейку того же или другого листа.
+     * Переместить диапазон таблицы
      */
     async tablesRangeMove(requestParameters: TablesRangeMoveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableMutationResponseDto> {
         const response = await this.tablesRangeMoveRaw(requestParameters, initOverrides);
@@ -2931,8 +2371,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Разъединяет объединённые ячейки в указанном диапазоне таблицы базы данных.
+     * Разъединить ячейки диапазона
      */
     async tablesRangeUnmergeRaw(requestParameters: TablesRangeUnmergeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableMutationResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -2959,24 +2399,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_knowledge_base"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_knowledge_base"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_knowledge_base"]],["oauth2-user",["can_manage_knowledge_base"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/knowledge-base/tables/{id}/range/unmerge`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -2989,8 +2412,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Разъединяет объединённые ячейки в указанном диапазоне таблицы базы данных.
+     * Разъединить ячейки диапазона
      */
     async tablesRangeUnmerge(requestParameters: TablesRangeUnmergeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableMutationResponseDto> {
         const response = await this.tablesRangeUnmergeRaw(requestParameters, initOverrides);
@@ -2998,8 +2421,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * . row_index column_index 0 ; . JSON API MCP .
-     *
+     * Добавляет прямоугольный блок после последней используемой строки. row_index и column_index считаются с 0 внутри переданного блока; неуказанные ячейки остаются пустыми. Подходит для заполнения пустой таблицы через JSON API или MCP без загрузки файла.
+     * Добавить строки из явно типизированных ячеек
      */
     async tablesRowsRaw(requestParameters: TablesRowsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableMutationResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -3026,24 +2449,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_knowledge_base"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_knowledge_base"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_knowledge_base"]],["oauth2-user",["can_manage_knowledge_base"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/knowledge-base/tables/{id}/rows`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -3056,8 +2462,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * . row_index column_index 0 ; . JSON API MCP .
-     *
+     * Добавляет прямоугольный блок после последней используемой строки. row_index и column_index считаются с 0 внутри переданного блока; неуказанные ячейки остаются пустыми. Подходит для заполнения пустой таблицы через JSON API или MCP без загрузки файла.
+     * Добавить строки из явно типизированных ячеек
      */
     async tablesRows(requestParameters: TablesRowsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableMutationResponseDto> {
         const response = await this.tablesRowsRaw(requestParameters, initOverrides);
@@ -3065,8 +2471,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Вставляет указанное количество строк в лист таблицы базы данных.
+     * Вставить строки таблицы
      */
     async tablesRowsInsertRaw(requestParameters: TablesRowsInsertRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableMutationResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -3093,24 +2499,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_knowledge_base"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_knowledge_base"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_knowledge_base"]],["oauth2-user",["can_manage_knowledge_base"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/knowledge-base/tables/{id}/rows/insert`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -3123,8 +2512,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Вставляет указанное количество строк в лист таблицы базы данных.
+     * Вставить строки таблицы
      */
     async tablesRowsInsert(requestParameters: TablesRowsInsertRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableMutationResponseDto> {
         const response = await this.tablesRowsInsertRaw(requestParameters, initOverrides);
@@ -3132,8 +2521,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Перемещает диапазон строк внутри листа таблицы базы данных.
+     * Переместить строки таблицы
      */
     async tablesRowsMoveRaw(requestParameters: TablesRowsMoveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableMutationResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -3160,24 +2549,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_knowledge_base"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_knowledge_base"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_knowledge_base"]],["oauth2-user",["can_manage_knowledge_base"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/knowledge-base/tables/{id}/rows/move`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -3190,8 +2562,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Перемещает диапазон строк внутри листа таблицы базы данных.
+     * Переместить строки таблицы
      */
     async tablesRowsMove(requestParameters: TablesRowsMoveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableMutationResponseDto> {
         const response = await this.tablesRowsMoveRaw(requestParameters, initOverrides);
@@ -3199,8 +2571,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * , (equals) (contains). . header_range data_range . , . total . group_by rows, groups total_groups.
-     *
+     * Фильтрует строки листа по значению в столбце, целиком (equals) или по части текста (contains). Шапка по умолчанию в первой строке. Задайте header_range для другой шапки и data_range для ограничения поиска. Поддерживает выбор столбцов, сортировку и страницы. total — число всех совпадений. При group_by возвращает пустой rows, группы с их счётчиками в groups и число групп в total_groups.
+     * Найти строки таблицы по значениям в столбцах
      */
     async tablesRowsQueryRaw(requestParameters: TablesRowsQueryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableRowsResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -3227,24 +2599,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/knowledge-base/tables/{id}/rows/query`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -3257,8 +2612,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * , (equals) (contains). . header_range data_range . , . total . group_by rows, groups total_groups.
-     *
+     * Фильтрует строки листа по значению в столбце, целиком (equals) или по части текста (contains). Шапка по умолчанию в первой строке. Задайте header_range для другой шапки и data_range для ограничения поиска. Поддерживает выбор столбцов, сортировку и страницы. total — число всех совпадений. При group_by возвращает пустой rows, группы с их счётчиками в groups и число групп в total_groups.
+     * Найти строки таблицы по значениям в столбцах
      */
     async tablesRowsQuery(requestParameters: TablesRowsQueryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableRowsResponseDto> {
         const response = await this.tablesRowsQueryRaw(requestParameters, initOverrides);
@@ -3266,8 +2621,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Запускает сервис таблиц при необходимости и возвращает сессию совместной работы.
+     * Создать совместную сессию таблицы
      */
     async tablesSheetSessionRaw(requestParameters: TablesSheetSessionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableSheetSessionResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -3289,24 +2644,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_knowledge_base"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_knowledge_base"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_knowledge_base"]],["oauth2-user",["can_manage_knowledge_base"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/knowledge-base/tables/{id}/sheet-session`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'POST',
@@ -3318,8 +2656,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Запускает сервис таблиц при необходимости и возвращает сессию совместной работы.
+     * Создать совместную сессию таблицы
      */
     async tablesSheetSession(requestParameters: TablesSheetSessionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableSheetSessionResponseDto> {
         const response = await this.tablesSheetSessionRaw(requestParameters, initOverrides);
@@ -3327,8 +2665,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * CSV- XLSX-.
-     *
+     * Создаёт табличный ресурс базы данных из CSV- или XLSX-файла.
+     * Загрузить таблицу базы данных
      */
     async tablesUploadRaw(requestParameters: TablesUploadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -3353,24 +2691,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_knowledge_base"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_knowledge_base"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_knowledge_base"]],["oauth2-user",["can_manage_knowledge_base"]],["api-key",[]]]);
         const consumes: runtime.Consume[] = [
             { contentType: 'multipart/form-data' },
         ];
@@ -3415,8 +2736,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * CSV- XLSX-.
-     *
+     * Создаёт табличный ресурс базы данных из CSV- или XLSX-файла.
+     * Загрузить таблицу базы данных
      */
     async tablesUpload(requestParameters: TablesUploadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableResponseDto> {
         const response = await this.tablesUploadRaw(requestParameters, initOverrides);
@@ -3424,8 +2745,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * ZIP, .
-     *
+     * Использует уже сохранённый ZIP, поэтому передавать архив повторно не нужно.
+     * Продолжить импорт после выбора способа обработки дублей
      */
     async updateArchiveImportsResolutionRaw(requestParameters: UpdateArchiveImportsResolutionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeArchiveImportOperationResponseDto>> {
         if (requestParameters['operationId'] == null) {
@@ -3467,24 +2788,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_knowledge_base"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_knowledge_base"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_knowledge_base"]],["oauth2-user",["can_manage_knowledge_base"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/knowledge-base/archive-imports/{operationId}/resolution`.replace(`{${"operationId"}}`, encodeURIComponent(String(requestParameters['operationId']))),
             method: 'PATCH',
@@ -3497,8 +2801,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * ZIP, .
-     *
+     * Использует уже сохранённый ZIP, поэтому передавать архив повторно не нужно.
+     * Продолжить импорт после выбора способа обработки дублей
      */
     async updateArchiveImportsResolution(requestParameters: UpdateArchiveImportsResolutionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeArchiveImportOperationResponseDto> {
         const response = await this.updateArchiveImportsResolutionRaw(requestParameters, initOverrides);
@@ -3506,8 +2810,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , . , ID folder_id.
-     *
+     * Меняет название, содержимое, настройки и активность файла. Чтобы переместить файл в другую папку, передайте её ID в folder_id.
+     * Изменить или переместить файл базы данных
      */
     async updateFilesRaw(requestParameters: UpdateFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeFileResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -3534,24 +2838,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_knowledge_base"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_knowledge_base"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_knowledge_base"]],["oauth2-user",["can_manage_knowledge_base"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/knowledge-base/files/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -3564,8 +2851,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , . , ID folder_id.
-     *
+     * Меняет название, содержимое, настройки и активность файла. Чтобы переместить файл в другую папку, передайте её ID в folder_id.
+     * Изменить или переместить файл базы данных
      */
     async updateFiles(requestParameters: UpdateFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeFileResponseDto> {
         const response = await this.updateFilesRaw(requestParameters, initOverrides);
@@ -3573,8 +2860,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , ID parent_folder_id.
-     *
+     * Меняет название и активность папки. Чтобы переместить папку, передайте ID новой родительской папки в parent_folder_id.
+     * Переименовать или переместить папку базы данных
      */
     async updateFoldersRaw(requestParameters: UpdateFoldersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeFolderResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -3601,24 +2888,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_knowledge_base"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_knowledge_base"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_knowledge_base"]],["oauth2-user",["can_manage_knowledge_base"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/knowledge-base/folders/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -3631,8 +2901,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , ID parent_folder_id.
-     *
+     * Меняет название и активность папки. Чтобы переместить папку, передайте ID новой родительской папки в parent_folder_id.
+     * Переименовать или переместить папку базы данных
      */
     async updateFolders(requestParameters: UpdateFoldersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeFolderResponseDto> {
         const response = await this.updateFoldersRaw(requestParameters, initOverrides);
@@ -3640,8 +2910,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Обновляет метаданные, папку или активность таблицы.
+     * Обновить таблицу базы данных
      */
     async updateTablesRaw(requestParameters: UpdateTablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -3668,24 +2938,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_knowledge_base"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_knowledge_base"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_knowledge_base"]],["oauth2-user",["can_manage_knowledge_base"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/knowledge-base/tables/{id}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -3698,8 +2951,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Обновляет метаданные, папку или активность таблицы.
+     * Обновить таблицу базы данных
      */
     async updateTables(requestParameters: UpdateTablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableResponseDto> {
         const response = await this.updateTablesRaw(requestParameters, initOverrides);
@@ -3707,8 +2960,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * JSON-.
-     * text/number/boolean/formula/empty
+     * Каждая ячейка имеет один явный вариант значения без неоднозначного JSON-типа.
+     * Изменить ячейки с отдельными типами text/number/boolean/formula/empty
      */
     async updateTablesCellsRaw(requestParameters: UpdateTablesCellsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableMutationResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -3735,24 +2988,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_knowledge_base"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_knowledge_base"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_knowledge_base"]],["oauth2-user",["can_manage_knowledge_base"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/knowledge-base/tables/{id}/cells`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -3765,8 +3001,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * JSON-.
-     * text/number/boolean/formula/empty
+     * Каждая ячейка имеет один явный вариант значения без неоднозначного JSON-типа.
+     * Изменить ячейки с отдельными типами text/number/boolean/formula/empty
      */
     async updateTablesCells(requestParameters: UpdateTablesCellsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableMutationResponseDto> {
         const response = await this.updateTablesCellsRaw(requestParameters, initOverrides);
@@ -3774,8 +3010,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Задаёт ширину для указанного диапазона колонок листа таблицы базы данных.
+     * Изменить ширину колонок таблицы
      */
     async updateTablesColumnsResizeRaw(requestParameters: UpdateTablesColumnsResizeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableMutationResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -3802,24 +3038,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_knowledge_base"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_knowledge_base"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_knowledge_base"]],["oauth2-user",["can_manage_knowledge_base"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/knowledge-base/tables/{id}/columns/resize`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -3832,8 +3051,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Задаёт ширину для указанного диапазона колонок листа таблицы базы данных.
+     * Изменить ширину колонок таблицы
      */
     async updateTablesColumnsResize(requestParameters: UpdateTablesColumnsResizeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableMutationResponseDto> {
         const response = await this.updateTablesColumnsResizeRaw(requestParameters, initOverrides);
@@ -3841,8 +3060,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Меняет видимость указанного диапазона колонок листа таблицы базы данных.
+     * Скрыть или показать колонки таблицы
      */
     async updateTablesColumnsVisibilityRaw(requestParameters: UpdateTablesColumnsVisibilityRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableMutationResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -3869,24 +3088,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_knowledge_base"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_knowledge_base"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_knowledge_base"]],["oauth2-user",["can_manage_knowledge_base"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/knowledge-base/tables/{id}/columns/visibility`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -3899,8 +3101,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Меняет видимость указанного диапазона колонок листа таблицы базы данных.
+     * Скрыть или показать колонки таблицы
      */
     async updateTablesColumnsVisibility(requestParameters: UpdateTablesColumnsVisibilityRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableMutationResponseDto> {
         const response = await this.updateTablesColumnsVisibilityRaw(requestParameters, initOverrides);
@@ -3908,8 +3110,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * start_cell. row_index column_index 0 ; . , upsert -.
-     *
+     * Записывает прямоугольный блок от start_cell. row_index и column_index считаются с 0 внутри блока; неуказанные ячейки записываются пустыми. Физический адрес подходит для явного редактирования диапазона, но не заменяет поиск или upsert по бизнес-ключу.
+     * Записать диапазон из явно типизированных ячеек
      */
     async updateTablesRangeRaw(requestParameters: UpdateTablesRangeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableMutationResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -3936,24 +3138,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_knowledge_base"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_knowledge_base"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_knowledge_base"]],["oauth2-user",["can_manage_knowledge_base"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/knowledge-base/tables/{id}/range`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PUT',
@@ -3966,8 +3151,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * start_cell. row_index column_index 0 ; . , upsert -.
-     *
+     * Записывает прямоугольный блок от start_cell. row_index и column_index считаются с 0 внутри блока; неуказанные ячейки записываются пустыми. Физический адрес подходит для явного редактирования диапазона, но не заменяет поиск или upsert по бизнес-ключу.
+     * Записать диапазон из явно типизированных ячеек
      */
     async updateTablesRange(requestParameters: UpdateTablesRangeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableMutationResponseDto> {
         const response = await this.updateTablesRangeRaw(requestParameters, initOverrides);
@@ -3975,8 +3160,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , , , outline, border, borders, spreadsheet grid / . scope=all , outer , inner .
-     *
+     * Применяет или очищает рамки у указанного диапазона ячеек таблицы. Используйте для запросов про рамку, границы, сетку, outline, border, borders, spreadsheet grid и оформление календарей/табличных блоков. scope=all ставит внешние и внутренние линии, outer — только внешнюю рамку, inner — внутреннюю сетку.
+     * Изменить рамки диапазона таблицы
      */
     async updateTablesRangeBordersRaw(requestParameters: UpdateTablesRangeBordersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableMutationResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -4003,24 +3188,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_knowledge_base"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_knowledge_base"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_knowledge_base"]],["oauth2-user",["can_manage_knowledge_base"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/knowledge-base/tables/{id}/range/borders`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -4033,8 +3201,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , , , outline, border, borders, spreadsheet grid / . scope=all , outer , inner .
-     *
+     * Применяет или очищает рамки у указанного диапазона ячеек таблицы. Используйте для запросов про рамку, границы, сетку, outline, border, borders, spreadsheet grid и оформление календарей/табличных блоков. scope=all ставит внешние и внутренние линии, outer — только внешнюю рамку, inner — внутреннюю сетку.
+     * Изменить рамки диапазона таблицы
      */
     async updateTablesRangeBorders(requestParameters: UpdateTablesRangeBordersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableMutationResponseDto> {
         const response = await this.updateTablesRangeBordersRaw(requestParameters, initOverrides);
@@ -4042,8 +3210,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , . , wrap text wrap_text.
-     *
+     * Применяет шрифт, цвета, перенос текста и числовой формат к указанному диапазону ячеек. Для запросов про перенос, wrap text и читаемость длинного текста используйте wrap_text.
+     * Оформить диапазон таблицы
      */
     async updateTablesRangeFormatRaw(requestParameters: UpdateTablesRangeFormatRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableMutationResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -4070,24 +3238,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_knowledge_base"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_knowledge_base"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_knowledge_base"]],["oauth2-user",["can_manage_knowledge_base"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/knowledge-base/tables/{id}/range/format`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -4100,8 +3251,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , . , wrap text wrap_text.
-     *
+     * Применяет шрифт, цвета, перенос текста и числовой формат к указанному диапазону ячеек. Для запросов про перенос, wrap text и читаемость длинного текста используйте wrap_text.
+     * Оформить диапазон таблицы
      */
     async updateTablesRangeFormat(requestParameters: UpdateTablesRangeFormatRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableMutationResponseDto> {
         const response = await this.updateTablesRangeFormatRaw(requestParameters, initOverrides);
@@ -4109,8 +3260,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Задаёт высоту для указанного диапазона строк листа таблицы базы данных.
+     * Изменить высоту строк таблицы
      */
     async updateTablesRowsResizeRaw(requestParameters: UpdateTablesRowsResizeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableMutationResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -4137,24 +3288,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_knowledge_base"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_knowledge_base"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_knowledge_base"]],["oauth2-user",["can_manage_knowledge_base"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/knowledge-base/tables/{id}/rows/resize`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -4167,8 +3301,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Задаёт высоту для указанного диапазона строк листа таблицы базы данных.
+     * Изменить высоту строк таблицы
      */
     async updateTablesRowsResize(requestParameters: UpdateTablesRowsResizeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableMutationResponseDto> {
         const response = await this.updateTablesRowsResizeRaw(requestParameters, initOverrides);
@@ -4176,8 +3310,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Меняет видимость указанного диапазона строк листа таблицы базы данных.
+     * Скрыть или показать строки таблицы
      */
     async updateTablesRowsVisibilityRaw(requestParameters: UpdateTablesRowsVisibilityRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableMutationResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -4204,24 +3338,7 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_knowledge_base"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_knowledge_base"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_knowledge_base"]],["oauth2-user",["can_manage_knowledge_base"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/knowledge-base/tables/{id}/rows/visibility`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
             method: 'PATCH',
@@ -4234,8 +3351,8 @@ export class KnowledgeBaseApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Меняет видимость указанного диапазона строк листа таблицы базы данных.
+     * Скрыть или показать строки таблицы
      */
     async updateTablesRowsVisibility(requestParameters: UpdateTablesRowsVisibilityRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableMutationResponseDto> {
         const response = await this.updateTablesRowsVisibilityRaw(requestParameters, initOverrides);

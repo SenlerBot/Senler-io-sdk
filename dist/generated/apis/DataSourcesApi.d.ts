@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -55,93 +55,93 @@ export interface GetActiveForTrainingRequest {
  */
 export declare class DataSourcesApi extends runtime.BaseAPI {
     /**
-     * URL . URL, id. name , config . .
-     *
+     * Проверяет доступность URL и добавляет сайт как источник обучения. Если в проекте уже есть активный источник с тем же URL, возвращает тот же id. Переданный name обновляет название, а config заменяет настройки целиком. Загрузка страниц запускается отдельно.
+     * Добавить сайт в источники обучения проекта
      */
     bindWebsiteRaw(requestParameters: BindWebsiteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DataSourceResponseDto>>;
     /**
-     * URL . URL, id. name , config . .
-     *
+     * Проверяет доступность URL и добавляет сайт как источник обучения. Если в проекте уже есть активный источник с тем же URL, возвращает тот же id. Переданный name обновляет название, а config заменяет настройки целиком. Загрузка страниц запускается отдельно.
+     * Добавить сайт в источники обучения проекта
      */
     bindWebsite(requestParameters: BindWebsiteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DataSourceResponseDto>;
     /**
-     * .
-     *
+     * Создаёт новый источник данных для проекта.
+     * Создать источник данных
      */
     dataSourcesCreateRaw(requestParameters: DataSourcesCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DataSourceResponseDto>>;
     /**
-     * .
-     *
+     * Создаёт новый источник данных для проекта.
+     * Создать источник данных
      */
     dataSourcesCreate(requestParameters: DataSourcesCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DataSourceResponseDto>;
     /**
-     * ID . ID.
-     *
+     * По ID удаляет источник данных проекта. Запись можно восстановить по тому же ID.
+     * Удалить сайт или другой источник обучения
      */
     dataSourcesDeactivateRaw(requestParameters: DataSourcesDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
     /**
-     * ID . ID.
-     *
+     * По ID удаляет источник данных проекта. Запись можно восстановить по тому же ID.
+     * Удалить сайт или другой источник обучения
      */
     dataSourcesDeactivate(requestParameters: DataSourcesDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
     /**
-     * , .
-     * ID
+     * Возвращает название, конфигурацию и признаки активности одного источника данных проекта.
+     * Получить настройки источника обучения по ID
      */
     dataSourcesGetByIdRaw(requestParameters: DataSourcesGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DataSourceResponseDto>>;
     /**
-     * , .
-     * ID
+     * Возвращает название, конфигурацию и признаки активности одного источника данных проекта.
+     * Получить настройки источника обучения по ID
      */
     dataSourcesGetById(requestParameters: DataSourcesGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DataSourceResponseDto>;
     /**
-     * , . .
-     *
+     * Возвращает все источники данных проекта, включая отключённые. Удалённые источники в список не входят.
+     * Получить список источников обучения проекта
      */
     dataSourcesListRaw(requestParameters: DataSourcesListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<DataSourceResponseDto>>>;
     /**
-     * , . .
-     *
+     * Возвращает все источники данных проекта, включая отключённые. Удалённые источники в список не входят.
+     * Получить список источников обучения проекта
      */
     dataSourcesList(requestParameters: DataSourcesListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<DataSourceResponseDto>>;
     /**
-     * . , is_enabled_for_training=false. config .
-     *
+     * Позволяет переименовать источник данных или изменить его настройки. Чтобы отключить источник от обучения, передайте is_enabled_for_training=false. Переданный config заменяет конфигурацию целиком.
+     * Изменить настройки источника обучения
      */
     dataSourcesUpdateRaw(requestParameters: DataSourcesUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DataSourceResponseDto>>;
     /**
-     * . , is_enabled_for_training=false. config .
-     *
+     * Позволяет переименовать источник данных или изменить его настройки. Чтобы отключить источник от обучения, передайте is_enabled_for_training=false. Переданный config заменяет конфигурацию целиком.
+     * Изменить настройки источника обучения
      */
     dataSourcesUpdate(requestParameters: DataSourcesUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DataSourceResponseDto>;
     /**
-     * ID .
-     *
+     * По ID возвращает ранее удалённый источник данных в проект с сохранёнными настройками.
+     * Восстановить удалённый источник обучения
      */
     dataSourcesUpdateRestoreRaw(requestParameters: DataSourcesUpdateRestoreRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DataSourceResponseDto>>;
     /**
-     * ID .
-     *
+     * По ID возвращает ранее удалённый источник данных в проект с сохранёнными настройками.
+     * Восстановить удалённый источник обучения
      */
     dataSourcesUpdateRestore(requestParameters: DataSourcesUpdateRestoreRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DataSourceResponseDto>;
     /**
-     * , , .
-     *
+     * Проверяет, отвечает ли сайт по сохранённому адресу, и записывает результат и время проверки.
+     * Проверить доступность источника данных
      */
     dataSourcesValidateRaw(requestParameters: DataSourcesValidateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ValidateDataSourceResultDto>>;
     /**
-     * , , .
-     *
+     * Проверяет, отвечает ли сайт по сохранённому адресу, и записывает результат и время проверки.
+     * Проверить доступность источника данных
      */
     dataSourcesValidate(requestParameters: DataSourcesValidateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ValidateDataSourceResultDto>;
     /**
-     * , . is_active=true is_enabled_for_training=true.
-     *
+     * Показывает, какие источники включены для обучения агентов. Возвращает только записи с is_active=true и is_enabled_for_training=true.
+     * Получить активные источники для обучения
      */
     getActiveForTrainingRaw(requestParameters: GetActiveForTrainingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<DataSourceResponseDto>>>;
     /**
-     * , . is_active=true is_enabled_for_training=true.
-     *
+     * Показывает, какие источники включены для обучения агентов. Возвращает только записи с is_active=true и is_enabled_for_training=true.
+     * Получить активные источники для обучения
      */
     getActiveForTraining(requestParameters: GetActiveForTrainingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<DataSourceResponseDto>>;
 }

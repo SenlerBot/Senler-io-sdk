@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,25 +11,25 @@
  */
 import type { LandingHtmlBlockPayloadDto } from './LandingHtmlBlockPayloadDto';
 /**
- * UpdateHtmlLandingBlockDto.
+ * Поле UpdateHtmlLandingBlockDto.
  * @export
  * @interface UpdateHtmlLandingBlockDto
  */
 export interface UpdateHtmlLandingBlockDto {
     /**
-     * revision . 409 .
+     * Текущая revision блока из последнего чтения или ответа записи. При конфликте 409 перечитайте блок перед повтором.
      * @type {number}
      * @memberof UpdateHtmlLandingBlockDto
      */
     expectedRevision: number;
     /**
-     *
+     * Показывать блок на странице
      * @type {boolean}
      * @memberof UpdateHtmlLandingBlockDto
      */
     isVisible: boolean;
     /**
-     * payload: html, css js. ; js .
+     * Полный новый payload: html, css и js. Для точечной правки перенесите неизменяемые поля из текущего блока; пропущенный js не сохраняется.
      * @type {LandingHtmlBlockPayloadDto}
      * @memberof UpdateHtmlLandingBlockDto
      */

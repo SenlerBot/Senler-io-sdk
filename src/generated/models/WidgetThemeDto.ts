@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -43,97 +43,97 @@ import {
 } from './WidgetColorsDto';
 
 /**
- * WidgetThemeDto.
+ * Поле WidgetThemeDto.
  * @export
  * @interface WidgetThemeDto
  */
 export interface WidgetThemeDto {
     /**
-     * URL (HTTP/HTTPS).
+     * URL иконки приветственного экрана (HTTP/HTTPS). Пустая строка возвращает стандартную иконку
      * @type {string}
      * @memberof WidgetThemeDto
      */
     welcomeIconUrl?: string;
     /**
-     * . ;
+     * Форма иконки приветственного экрана. По умолчанию круг; скругление применяется при отображении
      * @type {string}
      * @memberof WidgetThemeDto
      */
     welcomeIconShape?: WidgetThemeDtoWelcomeIconShapeEnum;
     /**
-     * . ?lang=ru|en|auto
+     * Мультиязычный заголовок чата в шапке виджета. Фронт выбирает язык по параметру ?lang=ru|en|auto
      * @type {WidgetLocalizedTextDto}
      * @memberof WidgetThemeDto
      */
     chatTitle?: WidgetLocalizedTextDto;
     /**
-     * . ?lang=ru|en|auto
+     * Мультиязычное название диалога по умолчанию до назначения агента или оператора. Фронт выбирает язык по параметру ?lang=ru|en|auto
      * @type {WidgetLocalizedTextDto}
      * @memberof WidgetThemeDto
      */
     defaultDialogTitle?: WidgetLocalizedTextDto;
     /**
-     *
+     * Позиция виджета на странице
      * @type {string}
      * @memberof WidgetThemeDto
      */
     position?: WidgetThemeDtoPositionEnum;
     /**
-     * placeholder . ?lang=ru|en|auto
+     * Мультиязычный placeholder в поле ввода сообщения. Фронт выбирает язык по параметру ?lang=ru|en|auto
      * @type {WidgetLocalizedTextDto}
      * @memberof WidgetThemeDto
      */
     welcomeMessage?: WidgetLocalizedTextDto;
     /**
-     * . ?lang=ru|en|auto
+     * Мультиязычное приветственное сообщение в пустом состоянии чата. Фронт выбирает язык по параметру ?lang=ru|en|auto
      * @type {WidgetLocalizedTextDto}
      * @memberof WidgetThemeDto
      */
     emptyStateMessage?: WidgetLocalizedTextDto;
     /**
-     * .
+     * Мультиязычные кнопки быстрого старта в пустом состоянии чата. При нажатии текст кнопки отправляется как сообщение
      * @type {WidgetLocalizedButtonsDto}
      * @memberof WidgetThemeDto
      */
     welcomeButtons?: WidgetLocalizedButtonsDto;
     /**
-     * ( )
+     * Настройки кнопки виджета (позиция и цвета)
      * @type {ButtonSettingsDto}
      * @memberof WidgetThemeDto
      */
     button?: ButtonSettingsDto;
     /**
-     * . 400
+     * Ширина окна виджета в пикселях. Если не задано — фронт использует 400
      * @type {number}
      * @memberof WidgetThemeDto
      */
     width?: number;
     /**
-     * . 600
+     * Высота окна виджета в пикселях. Если не задано — фронт использует 600
      * @type {number}
      * @memberof WidgetThemeDto
      */
     height?: number;
     /**
-     * . light
+     * Цветовая схема виджета. Если не задано — фронт использует light
      * @type {string}
      * @memberof WidgetThemeDto
      */
     themeMode?: WidgetThemeDtoThemeModeEnum;
     /**
-     * .
+     * Пользовательские цвета окна для обеих тем. Без настройки текущий вид сохраняется
      * @type {WidgetColorsDto}
      * @memberof WidgetThemeDto
      */
     colors?: WidgetColorsDto;
     /**
-     * . 12
+     * Скругление углов окна виджета в пикселях. Если не задано — фронт использует 12
      * @type {number}
      * @memberof WidgetThemeDto
      */
     borderRadius?: number;
     /**
-     *
+     * Показывать тень у окна виджета
      * @type {boolean}
      * @memberof WidgetThemeDto
      */

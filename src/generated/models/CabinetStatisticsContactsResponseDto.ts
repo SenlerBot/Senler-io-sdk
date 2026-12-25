@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -50,55 +50,55 @@ import {
 } from './StatisticsSourceFreshnessDto';
 
 /**
- * CabinetStatisticsContactsResponseDto.
+ * Поле CabinetStatisticsContactsResponseDto.
  * @export
  * @interface CabinetStatisticsContactsResponseDto
  */
 export interface CabinetStatisticsContactsResponseDto {
     /**
-     * ;
+     * Актуальность источников; задержка не скрывает накопленные данные
      * @type {Array<StatisticsSourceFreshnessDto>}
      * @memberof CabinetStatisticsContactsResponseDto
      */
     freshness: Array<StatisticsSourceFreshnessDto>;
     /**
-     *
+     * Начало периода
      * @type {Date}
      * @memberof CabinetStatisticsContactsResponseDto
      */
     periodStart: Date;
     /**
-     *
+     * Конец периода
      * @type {Date}
      * @memberof CabinetStatisticsContactsResponseDto
      */
     periodEnd: Date;
     /**
-     *
+     * Гранулярность временного графика
      * @type {string}
      * @memberof CabinetStatisticsContactsResponseDto
      */
     granularity: CabinetStatisticsContactsResponseDtoGranularityEnum;
     /**
-     *
+     * Карточки контактов
      * @type {StatisticsContactsSummaryDto}
      * @memberof CabinetStatisticsContactsResponseDto
      */
     summary: StatisticsContactsSummaryDto;
     /**
-     *
+     * Текущее состояние базы контактов
      * @type {StatisticsContactBaseDto}
      * @memberof CabinetStatisticsContactsResponseDto
      */
     contactBase: StatisticsContactBaseDto;
     /**
-     *
+     * Графики контактов
      * @type {StatisticsContactsChartsDto}
      * @memberof CabinetStatisticsContactsResponseDto
      */
     charts: StatisticsContactsChartsDto;
     /**
-     *
+     * Подписки и отписки в разрезе сегментов за выбранный период
      * @type {Array<StatisticsSegmentMembershipBreakdownDto>}
      * @memberof CabinetStatisticsContactsResponseDto
      */

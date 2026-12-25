@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,31 +22,31 @@ import {
 } from './McpServerListResponseDto';
 
 /**
- * McpServerListsResponseDto.
+ * Поле McpServerListsResponseDto.
  * @export
  * @interface McpServerListsResponseDto
  */
 export interface McpServerListsResponseDto {
     /**
-     * MCP
+     * Списки MCP серверов
      * @type {Array<McpServerListResponseDto>}
      * @memberof McpServerListsResponseDto
      */
     items: Array<McpServerListResponseDto>;
     /**
-     *
+     * Общее количество списков
      * @type {number}
      * @memberof McpServerListsResponseDto
      */
     total: number;
     /**
-     *
+     * Количество элементов на странице
      * @type {number}
      * @memberof McpServerListsResponseDto
      */
     limit: number;
     /**
-     * (offset)
+     * Смещение (offset)
      * @type {number}
      * @memberof McpServerListsResponseDto
      */

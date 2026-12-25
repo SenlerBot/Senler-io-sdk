@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,79 +10,79 @@
  * Do not edit the class manually.
  */
 /**
- * IncomingStoragePolicyDto.
+ * Поле IncomingStoragePolicyDto.
  * @export
  * @interface IncomingStoragePolicyDto
  */
 export interface IncomingStoragePolicyDto {
     /**
-     * , %. . .
+     * Доля хранилища для вложений сообщений, %. Важные файлы ограничены оставшейся долей. Группы не используют место друг друга.
      * @type {number}
      * @memberof IncomingStoragePolicyDto
      */
     incomingLimitPercent: number;
     /**
-     * . 24 .
+     * При нехватке места удалять самые старые вложения сообщений. Файлы защищены первые 24 часа после успешной загрузки.
      * @type {boolean}
      * @memberof IncomingStoragePolicyDto
      */
     incomingAutoCleanup: boolean;
     /**
-     * - . .
+     * Очистка приостановлена из-за отсутствия действующей подписки. Настройка автоочистки сохраняется.
      * @type {boolean}
      * @memberof IncomingStoragePolicyDto
      */
     cleanupPaused: boolean;
     /**
-     * . Null .
+     * Дата начала очистки превышения после подписки. Null при активной подписке или до включения правила хранения.
      * @type {Date}
      * @memberof IncomingStoragePolicyDto
      */
     retentionCleanupAt: Date | null;
     /**
-     * , .
+     * Занято вложениями сообщений и их резервами, байт.
      * @type {number}
      * @memberof IncomingStoragePolicyDto
      */
     incomingUsedBytes: number;
     /**
-     * , .
+     * Занято важными файлами и их резервами, байт.
      * @type {number}
      * @memberof IncomingStoragePolicyDto
      */
     importantUsedBytes: number;
     /**
-     * . .
+     * Разбивка объёма готова. До завершения разового учёта старых файлов объёмы групп неполные.
      * @type {boolean}
      * @memberof IncomingStoragePolicyDto
      */
     usageBreakdownReady: boolean;
     /**
-     * : , , .
+     * Состояние подсчёта: не запущен, выполняется, требует вмешательства или готов.
      * @type {string}
      * @memberof IncomingStoragePolicyDto
      */
     usageBreakdownStatus: IncomingStoragePolicyDtoUsageBreakdownStatusEnum;
     /**
-     * . .
+     * Раздельные лимиты и правила очистки включены. Подсчёт может завершиться раньше включения правил.
      * @type {boolean}
      * @memberof IncomingStoragePolicyDto
      */
     policyActive: boolean;
     /**
-     * , .
+     * Лимит вложений сообщений, байт.
      * @type {number}
      * @memberof IncomingStoragePolicyDto
      */
     incomingLimitBytes: number;
     /**
-     * , .
+     * Общий лимит хранилища, байт.
      * @type {number}
      * @memberof IncomingStoragePolicyDto
      */
     storageLimitBytes: number;
     /**
-     * , .
+     * Возраст автоматически повторяемых загрузок, дней.
      * @type {number}
      * @memberof IncomingStoragePolicyDto
      */

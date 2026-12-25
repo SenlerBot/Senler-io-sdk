@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,19 +11,19 @@
  */
 import type { AutomationMigrationRequiredDataDto } from './AutomationMigrationRequiredDataDto';
 /**
- * error.
+ * Поле error.
  * @export
  * @interface Publish409ResponseErrorOneOf
  */
 export interface Publish409ResponseErrorOneOf {
     /**
-     * : automation.migration_required.
+     * Допустимые значения: automation.migration_required.
      * @type {string}
      * @memberof Publish409ResponseErrorOneOf
      */
     name: Publish409ResponseErrorOneOfNameEnum;
     /**
-     * msg.
+     * Поле msg.
      * @type {string}
      * @memberof Publish409ResponseErrorOneOf
      */

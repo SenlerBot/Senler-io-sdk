@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,31 +10,31 @@
  * Do not edit the class manually.
  */
 /**
- * SubmitCryptoPaymentDto.
+ * Поле SubmitCryptoPaymentDto.
  * @export
  * @interface SubmitCryptoPaymentDto
  */
 export interface SubmitCryptoPaymentDto {
     /**
-     * -
+     * Адрес кошелька-плательщика
      * @type {string}
      * @memberof SubmitCryptoPaymentDto
      */
     payerAddress: string | null;
     /**
-     * EVM/TRON
+     * Хеш EVM/TRON транзакции
      * @type {string}
      * @memberof SubmitCryptoPaymentDto
      */
     txHash: string | null;
     /**
-     * BOC TonConnect
+     * BOC подписанного внешнего сообщения TonConnect
      * @type {string}
      * @memberof SubmitCryptoPaymentDto
      */
     txBoc: string | null;
     /**
-     * TON
+     * Хеш сообщения TON
      * @type {string}
      * @memberof SubmitCryptoPaymentDto
      */

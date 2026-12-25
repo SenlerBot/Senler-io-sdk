@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,37 +22,37 @@ import {
 } from './SegmentRequiredConsentDto';
 
 /**
- * CreateSegmentDto.
+ * Поле CreateSegmentDto.
  * @export
  * @interface CreateSegmentDto
  */
 export interface CreateSegmentDto {
     /**
-     *
+     * Теги сегмента
      * @type {Array<string>}
      * @memberof CreateSegmentDto
      */
     tags?: Array<string>;
     /**
-     * . .
+     * Пропускать автоответ агентов на фактическую подписку и оформившее её сообщение. Следующие сообщения обрабатываются как обычно.
      * @type {boolean}
      * @memberof CreateSegmentDto
      */
     suppressAgentResponseOnSubscription?: boolean;
     /**
-     *
+     * Название сегмента
      * @type {string}
      * @memberof CreateSegmentDto
      */
     name: string;
     /**
-     * ,
+     * Обязательные согласия, которые нужно принять перед подпиской
      * @type {Array<SegmentRequiredConsentDto>}
      * @memberof CreateSegmentDto
      */
     requiredConsents?: Array<SegmentRequiredConsentDto>;
     /**
-     *
+     * Пользовательский текст над системным сообщением со списком соглашений
      * @type {string}
      * @memberof CreateSegmentDto
      */

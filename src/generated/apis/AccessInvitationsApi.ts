@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -67,8 +68,8 @@ export interface InvitationsResendRequest {
 export class AccessInvitationsApi extends runtime.BaseAPI {
 
     /**
-     * pending-. /.
-     *
+     * Отменяет pending-приглашение. Нельзя отменить уже принятое/отклонённое.
+     * Отменить приглашение
      */
     async accessInvitationsDeleteInvitationsRaw(requestParameters: AccessInvitationsDeleteInvitationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SuccessResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -93,24 +94,7 @@ export class AccessInvitationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_access"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_access"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_access"]],["oauth2-user",["can_manage_access"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/access/{projectId}/invitations/{invitationId}`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))).replace(`{${"invitationId"}}`, encodeURIComponent(String(requestParameters['invitationId']))),
             method: 'DELETE',
@@ -122,8 +106,8 @@ export class AccessInvitationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * pending-. /.
-     *
+     * Отменяет pending-приглашение. Нельзя отменить уже принятое/отклонённое.
+     * Отменить приглашение
      */
     async accessInvitationsDeleteInvitations(requestParameters: AccessInvitationsDeleteInvitationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuccessResponseDto> {
         const response = await this.accessInvitationsDeleteInvitationsRaw(requestParameters, initOverrides);
@@ -131,8 +115,8 @@ export class AccessInvitationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . ?status=pending|accepted|declined|expired|cancelled.
-     *
+     * Возвращает приглашения проекта. Можно фильтровать по ?status=pending|accepted|declined|expired|cancelled.
+     * Список приглашений проекта
      */
     async accessInvitationsGetInvitationsRaw(requestParameters: AccessInvitationsGetInvitationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<InvitationListItemDto>>> {
         if (requestParameters['projectId'] == null) {
@@ -154,24 +138,7 @@ export class AccessInvitationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/access/{projectId}/invitations`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'GET',
@@ -183,8 +150,8 @@ export class AccessInvitationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . ?status=pending|accepted|declined|expired|cancelled.
-     *
+     * Возвращает приглашения проекта. Можно фильтровать по ?status=pending|accepted|declined|expired|cancelled.
+     * Список приглашений проекта
      */
     async accessInvitationsGetInvitations(requestParameters: AccessInvitationsGetInvitationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<InvitationListItemDto>> {
         const response = await this.accessInvitationsGetInvitationsRaw(requestParameters, initOverrides);
@@ -192,8 +159,8 @@ export class AccessInvitationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * user_id email. pending- ( 4 ). . can_manage_bookings.
-     *
+     * Создаёт приглашение по user_id или email. Если pending-приглашение уже существует — повторно отправляет (не чаще раз в 4 часа). Возвращает ссылку. Для привязки карточки специалиста требуется право can_manage_bookings.
+     * Создать приглашение в проект
      */
     async accessInvitationsInvitationsRaw(requestParameters: AccessInvitationsInvitationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<InvitationCreatedResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -220,11 +187,7 @@ export class AccessInvitationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_access"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_access"]]]);
         const response = await this.request({
             path: `/api/access/{projectId}/invitations`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'POST',
@@ -237,8 +200,8 @@ export class AccessInvitationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * user_id email. pending- ( 4 ). . can_manage_bookings.
-     *
+     * Создаёт приглашение по user_id или email. Если pending-приглашение уже существует — повторно отправляет (не чаще раз в 4 часа). Возвращает ссылку. Для привязки карточки специалиста требуется право can_manage_bookings.
+     * Создать приглашение в проект
      */
     async accessInvitationsInvitations(requestParameters: AccessInvitationsInvitationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<InvitationCreatedResponseDto> {
         const response = await this.accessInvitationsInvitationsRaw(requestParameters, initOverrides);
@@ -246,8 +209,8 @@ export class AccessInvitationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * ID 4 . can_manage_bookings.
-     *
+     * Отправляет действующее приглашение по его ID с интервалом не менее 4 часов. Для приглашения специалиста требуется право can_manage_bookings.
+     * Повторно отправить приглашение в проект
      */
     async invitationsResendRaw(requestParameters: InvitationsResendRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<InvitationCreatedResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -272,11 +235,7 @@ export class AccessInvitationsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_access"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_access"]]]);
         const response = await this.request({
             path: `/api/access/{projectId}/invitations/{invitationId}/resend`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))).replace(`{${"invitationId"}}`, encodeURIComponent(String(requestParameters['invitationId']))),
             method: 'POST',
@@ -288,8 +247,8 @@ export class AccessInvitationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * ID 4 . can_manage_bookings.
-     *
+     * Отправляет действующее приглашение по его ID с интервалом не менее 4 часов. Для приглашения специалиста требуется право can_manage_bookings.
+     * Повторно отправить приглашение в проект
      */
     async invitationsResend(requestParameters: InvitationsResendRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<InvitationCreatedResponseDto> {
         const response = await this.invitationsResendRaw(requestParameters, initOverrides);

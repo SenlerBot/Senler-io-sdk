@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,61 +10,61 @@
  * Do not edit the class manually.
  */
 /**
- * PrepaidRenewalCancellationItemDto.
+ * Поле PrepaidRenewalCancellationItemDto.
  * @export
  * @interface PrepaidRenewalCancellationItemDto
  */
 export interface PrepaidRenewalCancellationItemDto {
     /**
-     * : base_tariff, credits, automation_speed, mailing_daily, api_daily, storage.
+     * Допустимые значения: base_tariff, credits, automation_speed, mailing_daily, api_daily, storage.
      * @type {string}
      * @memberof PrepaidRenewalCancellationItemDto
      */
     kind: PrepaidRenewalCancellationItemDtoKindEnum;
     /**
-     * period id.
+     * Поле period id.
      * @type {string}
      * @memberof PrepaidRenewalCancellationItemDto
      */
     periodId: string;
     /**
-     * product id.
+     * Поле product id.
      * @type {string}
      * @memberof PrepaidRenewalCancellationItemDto
      */
     productId: string;
     /**
-     * name ru.
+     * Поле name ru.
      * @type {string}
      * @memberof PrepaidRenewalCancellationItemDto
      */
     nameRu: string;
     /**
-     * name en.
+     * Поле name en.
      * @type {string}
      * @memberof PrepaidRenewalCancellationItemDto
      */
     nameEn: string;
     /**
-     * period start.
+     * Поле period start.
      * @type {Date}
      * @memberof PrepaidRenewalCancellationItemDto
      */
     periodStart: Date;
     /**
-     * period end.
+     * Поле period end.
      * @type {Date}
      * @memberof PrepaidRenewalCancellationItemDto
      */
     periodEnd: Date;
     /**
-     * , (/); : 1.25 = 125
+     * Сумма возврата на баланс проекта, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof PrepaidRenewalCancellationItemDto
      */
     refundAmount: number;
     /**
-     * : USD, RUB.
+     * Допустимые значения: USD, RUB.
      * @type {string}
      * @memberof PrepaidRenewalCancellationItemDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -179,243 +179,243 @@ export interface UpdateFunnelsRequest {
  */
 export declare class FunnelsApi extends runtime.BaseAPI {
     /**
-     * , . .
-     *
+     * Скрывает подключение, сохраняя импортированные факты. Требует права управления аналитикой проекта.
+     * Мягко удалить источник приложения из воронки
      */
     deleteFunnelAppElementsRaw(requestParameters: DeleteFunnelAppElementsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
     /**
-     * , . .
-     *
+     * Скрывает подключение, сохраняя импортированные факты. Требует права управления аналитикой проекта.
+     * Мягко удалить источник приложения из воронки
      */
     deleteFunnelAppElements(requestParameters: DeleteFunnelAppElementsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
     /**
-     * deleted_at . , . . .
-     *
+     * Мягко удаляет воронку через deleted_at с проверкой версии. Прекращает новые переходы и скрывает воронку из текущих этапов контактов, фильтров и выбора в автоматизациях. Контакты и история переходов сохраняются. Повторное удаление безопасно.
+     * Удалить воронку
      */
     deleteFunnelsRaw(requestParameters: DeleteFunnelsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
     /**
-     * deleted_at . , . . .
-     *
+     * Мягко удаляет воронку через deleted_at с проверкой версии. Прекращает новые переходы и скрывает воронку из текущих этапов контактов, фильтров и выбора в автоматизациях. Контакты и история переходов сохраняются. Повторное удаление безопасно.
+     * Удалить воронку
      */
     deleteFunnels(requestParameters: DeleteFunnelsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
     /**
-     * deleted_at . . .
-     *
+     * Помечает этап датой deleted_at и удаляет связанные правила с проверкой версии. Заполненный или последний этап удалить нельзя. Запись этапа и история переходов сохраняются.
+     * Удалить пустой этап
      */
     deleteFunnelsStagesRaw(requestParameters: DeleteFunnelsStagesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FunnelResponseDto>>;
     /**
-     * deleted_at . . .
-     *
+     * Помечает этап датой deleted_at и удаляет связанные правила с проверкой версии. Заполненный или последний этап удалить нельзя. Запись этапа и история переходов сохраняются.
+     * Удалить пустой этап
      */
     deleteFunnelsStages(requestParameters: DeleteFunnelsStagesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FunnelResponseDto>;
     /**
-     * , . .
-     *
+     * Сохраняет конфигурацию, выбранный показатель и копию определения элемента. Требует права управления аналитикой проекта.
+     * Подключить источник приложения к воронке
      */
     funnelAppElementsRaw(requestParameters: FunnelAppElementsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FunnelAppElementResponseDto>>;
     /**
-     * , . .
-     *
+     * Сохраняет конфигурацию, выбранный показатель и копию определения элемента. Требует права управления аналитикой проекта.
+     * Подключить источник приложения к воронке
      */
     funnelAppElements(requestParameters: FunnelAppElementsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FunnelAppElementResponseDto>;
     /**
-     * .
-     *
+     * Привязывает выбранную кампанию и показатель к существующей воронке проекта.
+     * Добавить рекламу в источники воронки
      */
     funnelAppElementsAdvertisingRaw(requestParameters: FunnelAppElementsAdvertisingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FunnelAppElementResponseDto>>;
     /**
-     * .
-     *
+     * Привязывает выбранную кампанию и показатель к существующей воронке проекта.
+     * Добавить рекламу в источники воронки
      */
     funnelAppElementsAdvertising(requestParameters: FunnelAppElementsAdvertisingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FunnelAppElementResponseDto>;
     /**
-     * . . ; next_cursor .
-     *
+     * Требует управления аналитикой и доступа ко всем контактам проекта. Сохраняет сопоставление и даты без запуска агента или перемещения этапа. Повтор безопасен; next_cursor запрашивается отдельно.
+     * Импортировать страницу связанных фактов источника
      */
     funnelAppElementsImportRaw(requestParameters: FunnelAppElementsImportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FunnelAppImportResponseDto>>;
     /**
-     * . . ; next_cursor .
-     *
+     * Требует управления аналитикой и доступа ко всем контактам проекта. Сохраняет сопоставление и даты без запуска агента или перемещения этапа. Повтор безопасен; next_cursor запрашивается отдельно.
+     * Импортировать страницу связанных фактов источника
      */
     funnelAppElementsImport(requestParameters: FunnelAppElementsImportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FunnelAppImportResponseDto>;
     /**
-     * . , .
-     *
+     * Создаёт воронку. Этапы не заполняются прошлыми контактами, агенты не запускаются.
+     * Создать воронку
      */
     funnelsRaw(requestParameters: FunnelsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FunnelResponseDto>>;
     /**
-     * . , .
-     *
+     * Создаёт воронку. Этапы не заполняются прошлыми контактами, агенты не запускаются.
+     * Создать воронку
      */
     funnels(requestParameters: FunnelsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FunnelResponseDto>;
     /**
-     * , . , . can_manage_contacts . , .
-     *
+     * Добавляет, перемещает или выводит явно выбранных контактов. Сохраняет фактическую дату перехода без подписок, запусков агентов и автоматизаций. Для изменения маркеров без смены этапа достаточно can_manage_contacts в одном действующем канале контакта. Для входа в воронку, смены этапа или выхода это право требуется во всех каналах контакта.
+     * Поместить выбранных контактов на этап
      */
     funnelsPlaceContactsRaw(requestParameters: FunnelsPlaceContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FunnelPlacementResponseDto>>;
     /**
-     * , . , . can_manage_contacts . , .
-     *
+     * Добавляет, перемещает или выводит явно выбранных контактов. Сохраняет фактическую дату перехода без подписок, запусков агентов и автоматизаций. Для изменения маркеров без смены этапа достаточно can_manage_contacts в одном действующем канале контакта. Для входа в воронку, смены этапа или выхода это право требуется во всех каналах контакта.
+     * Поместить выбранных контактов на этап
      */
     funnelsPlaceContacts(requestParameters: FunnelsPlaceContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FunnelPlacementResponseDto>;
     /**
-     * . .
-     *
+     * Возвращает ограниченную выборку для подтверждения. Не изменяет состояние и не создаёт вымышленных прошлых переходов.
+     * Выбрать контактов для добавления в этап
      */
     funnelsPreviewContactsRaw(requestParameters: FunnelsPreviewContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FunnelPreviewResponseDto>>;
     /**
-     * . .
-     *
+     * Возвращает ограниченную выборку для подтверждения. Не изменяет состояние и не создаёт вымышленных прошлых переходов.
+     * Выбрать контактов для добавления в этап
      */
     funnelsPreviewContacts(requestParameters: FunnelsPreviewContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FunnelPreviewResponseDto>;
     /**
-     * . [from, to), . markers.period_count , , . , . . . UTM .
-     *
+     * Текущее количество не зависит от периода. Прохождения считаются по фактическим входам за [from, to), включая повторные. markers.period_count — уникальные контакты, получившие маркер на этапе за период, включая назначения внутри этапа. Для «Без маркеров» — уникальные контакты, вошедшие на этап без маркеров за период. Последующие назначения и уход с этапа не уменьшают число. Повторы считаются один раз в каждой группе. Фильтры используют UTM участия и снимок маркеров на момент события.
+     * Количество контактов и прохождений этапов
      */
     funnelsStatisticsRaw(requestParameters: FunnelsStatisticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FunnelStatisticsResponseDto>>;
     /**
-     * . [from, to), . markers.period_count , , . , . . . UTM .
-     *
+     * Текущее количество не зависит от периода. Прохождения считаются по фактическим входам за [from, to), включая повторные. markers.period_count — уникальные контакты, получившие маркер на этапе за период, включая назначения внутри этапа. Для «Без маркеров» — уникальные контакты, вошедшие на этап без маркеров за период. Последующие назначения и уход с этапа не уменьшают число. Повторы считаются один раз в каждой группе. Фильтры используют UTM участия и снимок маркеров на момент события.
+     * Количество контактов и прохождений этапов
      */
     funnelsStatistics(requestParameters: FunnelsStatisticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FunnelStatisticsResponseDto>;
     /**
-     * . .
-     *
+     * Возвращает активные подключения в порядке отображения. Требует права просмотра аналитики проекта.
+     * Источники приложений в воронке
      */
     getFunnelAppElementsRaw(requestParameters: GetFunnelAppElementsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FunnelAppElementsResponseDto>>;
     /**
-     * . .
-     *
+     * Возвращает активные подключения в порядке отображения. Требует права просмотра аналитики проекта.
+     * Источники приложений в воронке
      */
     getFunnelAppElements(requestParameters: GetFunnelAppElementsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FunnelAppElementsResponseDto>;
     /**
-     * .
-     *
+     * Возвращает одно подключение приложения в выбранной воронке проекта.
+     * Получить настройки источника воронки
      */
     getFunnelAppElements2Raw(requestParameters: GetFunnelAppElements2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FunnelAppElementResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает одно подключение приложения в выбранной воронке проекта.
+     * Получить настройки источника воронки
      */
     getFunnelAppElements2(requestParameters: GetFunnelAppElements2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FunnelAppElementResponseDto>;
     /**
-     * . .
-     *
+     * Возвращает активные элементы установленных плагинов проекта. Требует права управления аналитикой.
+     * Доступные источники приложений для воронок
      */
     getFunnelAppElementsAvailableRaw(requestParameters: GetFunnelAppElementsAvailableRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AvailableFunnelAppsResponseDto>>;
     /**
-     * . .
-     *
+     * Возвращает активные элементы установленных плагинов проекта. Требует права управления аналитикой.
+     * Доступные источники приложений для воронок
      */
     getFunnelAppElementsAvailable(requestParameters: GetFunnelAppElementsAvailableRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AvailableFunnelAppsResponseDto>;
     /**
-     * , . .
-     *
+     * Требует просмотра аналитики и доступа ко всем контактам проекта, включая записи без сопоставленного канала. Чтение не создаёт контактов и не сохраняет сопоставления.
+     * Статистика источника с детализацией по контактам
      */
     getFunnelAppElementsReportRaw(requestParameters: GetFunnelAppElementsReportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FunnelAppReportResponseDto>>;
     /**
-     * , . .
-     *
+     * Требует просмотра аналитики и доступа ко всем контактам проекта, включая записи без сопоставленного канала. Чтение не создаёт контактов и не сохраняет сопоставления.
+     * Статистика источника с детализацией по контактам
      */
     getFunnelAppElementsReport(requestParameters: GetFunnelAppElementsReportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FunnelAppReportResponseDto>;
     /**
-     * . records , next_cursor null. .
-     *
+     * Возвращает итог и временной ряд. records всегда пустой, next_cursor — null. Не создаёт контактов и не сохраняет сопоставления.
+     * Общие показатели источника без данных контактов
      */
     getFunnelAppElementsSummaryRaw(requestParameters: GetFunnelAppElementsSummaryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FunnelAppReportResponseDto>>;
     /**
-     * . records , next_cursor null. .
-     *
+     * Возвращает итог и временной ряд. records всегда пустой, next_cursor — null. Не создаёт контактов и не сохраняет сопоставления.
+     * Общие показатели источника без данных контактов
      */
     getFunnelAppElementsSummary(requestParameters: GetFunnelAppElementsSummaryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FunnelAppReportResponseDto>;
     /**
-     * .
-     *
+     * Возвращает настройки воронок и их постоянные этапы.
+     * Воронки проекта
      */
     getFunnelsRaw(requestParameters: GetFunnelsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FunnelsListResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает настройки воронок и их постоянные этапы.
+     * Воронки проекта
      */
     getFunnels(requestParameters: GetFunnelsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FunnelsListResponseDto>;
     /**
-     * .
-     *
+     * Возвращает воронку выбранного проекта.
+     * Настройки воронки
      */
     getFunnels2Raw(requestParameters: GetFunnels2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FunnelResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает воронку выбранного проекта.
+     * Настройки воронки
      */
     getFunnels2(requestParameters: GetFunnels2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FunnelResponseDto>;
     /**
-     * . .
-     *
+     * Возвращает ресурсы проекта и событийные метрики для условий перехода. Поиск и выдача ограничены.
+     * Варианты параметров условий воронки
      */
     getFunnelsConditionOptionsRaw(requestParameters: GetFunnelsConditionOptionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FunnelConditionOptionsResponseDto>>;
     /**
-     * . .
-     *
+     * Возвращает ресурсы проекта и событийные метрики для условий перехода. Поиск и выдача ограничены.
+     * Варианты параметров условий воронки
      */
     getFunnelsConditionOptions(requestParameters: GetFunnelsConditionOptionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FunnelConditionOptionsResponseDto>;
     /**
-     * .
-     *
+     * Возвращает названия воронок и этапов без условий перехода.
+     * Воронки и этапы для фильтра контактов
      */
     getFunnelsOptionsRaw(requestParameters: GetFunnelsOptionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FunnelOptionsResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает названия воронок и этапов без условий перехода.
+     * Воронки и этапы для фильтра контактов
      */
     getFunnelsOptions(requestParameters: GetFunnelsOptionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FunnelOptionsResponseDto>;
     /**
-     * UTM , . , . .
-     *
+     * Те же период и UTM входа, что у счётчика прохождений. Возвращает контактов и сохранённые причины переходов, включая повторные входы. Постраничная выдача от новых записей к старым без дублей.
+     * История входов в этап
      */
     getFunnelsStagesHistoryRaw(requestParameters: GetFunnelsStagesHistoryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FunnelHistoryResponseDto>>;
     /**
-     * UTM , . , . .
-     *
+     * Те же период и UTM входа, что у счётчика прохождений. Возвращает контактов и сохранённые причины переходов, включая повторные входы. Постраничная выдача от новых записей к старым без дублей.
+     * История входов в этап
      */
     getFunnelsStagesHistory(requestParameters: GetFunnelsStagesHistoryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FunnelHistoryResponseDto>;
     /**
-     * UTM , , .
-     * UTM
+     * Дерево и поиск UTM из сохранённой истории участия, включая контактов, покинувших воронку.
+     * UTM входов в воронку
      */
     getFunnelsUtmTreeRaw(requestParameters: GetFunnelsUtmTreeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactSubscriptionUtmTreeResponseDto>>;
     /**
-     * UTM , , .
-     * UTM
+     * Дерево и поиск UTM из сохранённой истории участия, включая контактов, покинувших воронку.
+     * UTM входов в воронку
      */
     getFunnelsUtmTree(requestParameters: GetFunnelsUtmTreeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactSubscriptionUtmTreeResponseDto>;
     /**
-     * . .
-     *
+     * Изменяет только название и расположение с проверкой ревизии. Не обращается к приложению и не меняет конфигурацию или зафиксированное определение.
+     * Изменить название и расположение источника воронки
      */
     updateFunnelAppElementsRaw(requestParameters: UpdateFunnelAppElementsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FunnelAppElementResponseDto>>;
     /**
-     * . .
-     *
+     * Изменяет только название и расположение с проверкой ревизии. Не обращается к приложению и не меняет конфигурацию или зафиксированное определение.
+     * Изменить название и расположение источника воронки
      */
     updateFunnelAppElements(requestParameters: UpdateFunnelAppElementsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FunnelAppElementResponseDto>;
     /**
-     * . data_source_key ID replace_source=true: . ID . .
-     *
+     * Проверяет ревизию. При смене data_source_key или области внешних ID требует replace_source=true: прежнее подключение мягко удаляется и создаётся новое на том же месте. Возвращённый ID может измениться. Исторические факты не перезаписываются.
+     * Сохранить настройки приложения для источника воронки
      */
     updateFunnelAppElementsConfigurationRaw(requestParameters: UpdateFunnelAppElementsConfigurationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FunnelAppElementResponseDto>>;
     /**
-     * . data_source_key ID replace_source=true: . ID . .
-     *
+     * Проверяет ревизию. При смене data_source_key или области внешних ID требует replace_source=true: прежнее подключение мягко удаляется и создаётся новое на том же месте. Возвращённый ID может измениться. Исторические факты не перезаписываются.
+     * Сохранить настройки приложения для источника воронки
      */
     updateFunnelAppElementsConfiguration(requestParameters: UpdateFunnelAppElementsConfigurationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FunnelAppElementResponseDto>;
     /**
-     * . .
-     *
+     * Обновляет настройки с проверкой версии. История и текущие этапы не пересчитываются.
+     * Сохранить воронку
      */
     updateFunnelsRaw(requestParameters: UpdateFunnelsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FunnelResponseDto>>;
     /**
-     * . .
-     *
+     * Обновляет настройки с проверкой версии. История и текущие этапы не пересчитываются.
+     * Сохранить воронку
      */
     updateFunnels(requestParameters: UpdateFunnelsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FunnelResponseDto>;
 }

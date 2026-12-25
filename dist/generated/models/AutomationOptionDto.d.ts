@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,97 +11,97 @@
  */
 import type { AutomationCallEntryDto } from './AutomationCallEntryDto';
 /**
- * AutomationOptionDto.
+ * Поле AutomationOptionDto.
  * @export
  * @interface AutomationOptionDto
  */
 export interface AutomationOptionDto {
     /**
-     * Mongo ID .
+     * Mongo ID автоматизации.
      * @type {string}
      * @memberof AutomationOptionDto
      */
     id: string;
     /**
-     * UUID .
+     * UUID проекта.
      * @type {string}
      * @memberof AutomationOptionDto
      */
     projectId: string;
     /**
-     * ID , , null.
+     * ID установленного приложения, которому принадлежит автоматизация, или null.
      * @type {string}
      * @memberof AutomationOptionDto
      */
     appId: string | null;
     /**
-     * .
+     * Название.
      * @type {string}
      * @memberof AutomationOptionDto
      */
     name: string;
     /**
-     * .
+     * Описание.
      * @type {string}
      * @memberof AutomationOptionDto
      */
     description: string | null;
     /**
-     * URL .
+     * URL аватара.
      * @type {string}
      * @memberof AutomationOptionDto
      */
     avatarUrl: string | null;
     /**
-     * .
+     * Включено ли отдельное публичное название в виджете.
      * @type {boolean}
      * @memberof AutomationOptionDto
      */
     widgetPublicNameEnabled: boolean;
     /**
-     * .
+     * Публичное название автоматизации для виджета.
      * @type {string}
      * @memberof AutomationOptionDto
      */
     widgetPublicName: string | null;
     /**
-     * .
+     * Тип контекста автоматизации.
      * @type {string}
      * @memberof AutomationOptionDto
      */
     type: AutomationOptionDtoTypeEnum;
     /**
-     * , .
+     * Типы каналов, выбранные для настройки возможностей автоматизации в редакторе.
      * @type {Array<string>}
      * @memberof AutomationOptionDto
      */
     channelTypes: Array<AutomationOptionDtoChannelTypesEnum>;
     /**
-     * .
+     * Состояние.
      * @type {string}
      * @memberof AutomationOptionDto
      */
     status: AutomationOptionDtoStatusEnum;
     /**
-     * .
+     * Управляется ли схема установленным готовым решением и недоступна для ручного редактирования.
      * @type {boolean}
      * @memberof AutomationOptionDto
      */
     isReadOnly: boolean;
     /**
-     * Mongo ID .
+     * Mongo ID опубликованной версии.
      * @type {string}
      * @memberof AutomationOptionDto
      */
     publishedVersionId: string | null;
     /**
-     * .
+     * В опубликованном графе есть шаг «Вернуть результат».
      * @type {boolean}
      * @memberof AutomationOptionDto
      */
     returnsResult: boolean;
     /**
-     * ID.
+     * Именованные входы опубликованной версии при выборе автоматизаций по ID.
      * @type {Array<AutomationCallEntryDto>}
      * @memberof AutomationOptionDto
      */

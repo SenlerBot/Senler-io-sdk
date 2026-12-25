@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,19 +12,19 @@
 import type { ResourcePackageLinkAccessItemDto } from './ResourcePackageLinkAccessItemDto';
 import type { ResourcePackagePreviewDto } from './ResourcePackagePreviewDto';
 /**
- * ResourcePackageLinkAccessPreviewResponseDto.
+ * Поле ResourcePackageLinkAccessPreviewResponseDto.
  * @export
  * @interface ResourcePackageLinkAccessPreviewResponseDto
  */
 export interface ResourcePackageLinkAccessPreviewResponseDto {
     /**
-     *
+     * Ссылка на пакет ресурсов
      * @type {ResourcePackageLinkAccessItemDto}
      * @memberof ResourcePackageLinkAccessPreviewResponseDto
      */
     link: ResourcePackageLinkAccessItemDto;
     /**
-     *
+     * Предпросмотр пакета ресурсов
      * @type {ResourcePackagePreviewDto}
      * @memberof ResourcePackageLinkAccessPreviewResponseDto
      */

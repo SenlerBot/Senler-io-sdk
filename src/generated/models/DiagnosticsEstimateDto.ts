@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -36,31 +36,31 @@ import {
 } from './EstimateBalanceDto';
 
 /**
- * DiagnosticsEstimateDto.
+ * Поле DiagnosticsEstimateDto.
  * @export
  * @interface DiagnosticsEstimateDto
  */
 export interface DiagnosticsEstimateDto {
     /**
-     *
+     * Доступные модели с оценкой стоимости
      * @type {Array<EstimateModelItemDto>}
      * @memberof DiagnosticsEstimateDto
      */
     models: Array<EstimateModelItemDto>;
     /**
-     *
+     * Баланс проекта
      * @type {EstimateBalanceDto}
      * @memberof DiagnosticsEstimateDto
      */
     balance: EstimateBalanceDto;
     /**
-     * .
+     * Запас расходов на дополнительные тестовые диалоги.
      * @type {DialogTestEstimateDto}
      * @memberof DiagnosticsEstimateDto
      */
     dialogTests?: DialogTestEstimateDto;
     /**
-     * , AI-.
+     * Количество сущностей, требующих нового AI-разбора.
      * @type {number}
      * @memberof DiagnosticsEstimateDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,61 +10,61 @@
  * Do not edit the class manually.
  */
 /**
- * ChannelHistoryScanResponseDto.
+ * Поле ChannelHistoryScanResponseDto.
  * @export
  * @interface ChannelHistoryScanResponseDto
  */
 export interface ChannelHistoryScanResponseDto {
     /**
-     * API
+     * История канала может быть просканирована внешним API
      * @type {boolean}
      * @memberof ChannelHistoryScanResponseDto
      */
     historySupported: boolean;
     /**
-     *
+     * Статус истории
      * @type {string}
      * @memberof ChannelHistoryScanResponseDto
      */
     historyScanStatus: ChannelHistoryScanResponseDtoHistoryScanStatusEnum;
     /**
-     *
+     * Покрытие истории с
      * @type {Date}
      * @memberof ChannelHistoryScanResponseDto
      */
     historyCoveredFrom?: Date | null;
     /**
-     *
+     * Покрытие истории по
      * @type {Date}
      * @memberof ChannelHistoryScanResponseDto
      */
     historyCoveredTo?: Date | null;
     /**
-     * scan
+     * Последняя ошибка scan
      * @type {string}
      * @memberof ChannelHistoryScanResponseDto
      */
     historyLastError?: string | null;
     /**
-     * scan
+     * Запрошенная глубина последнего scan
      * @type {number}
      * @memberof ChannelHistoryScanResponseDto
      */
     historyDepthDays?: number | null;
     /**
-     * /
+     * Сколько событий найдено/уже было в истории
      * @type {number}
      * @memberof ChannelHistoryScanResponseDto
      */
     historyFetchedCount?: number;
     /**
-     * platform_message_key
+     * Сколько дублей пропущено по platform_message_key
      * @type {number}
      * @memberof ChannelHistoryScanResponseDto
      */
     historyDedupedCount?: number;
     /**
-     * ID
+     * ID канала
      * @type {string}
      * @memberof ChannelHistoryScanResponseDto
      */

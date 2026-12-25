@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,43 +22,43 @@ import {
 } from './ResourcePackageResourcePreviewDto';
 
 /**
- * ResourcePackageDraftPreviewResponseDto.
+ * Поле ResourcePackageDraftPreviewResponseDto.
  * @export
  * @interface ResourcePackageDraftPreviewResponseDto
  */
 export interface ResourcePackageDraftPreviewResponseDto {
     /**
-     *
+     * Название пакета ресурсов
      * @type {string}
      * @memberof ResourcePackageDraftPreviewResponseDto
      */
     name: string;
     /**
-     *
+     * Тип основного ресурса
      * @type {string}
      * @memberof ResourcePackageDraftPreviewResponseDto
      */
     rootResourceType: ResourcePackageDraftPreviewResponseDtoRootResourceTypeEnum;
     /**
-     *
+     * Идентификатор основного ресурса в исходном проекте
      * @type {string}
      * @memberof ResourcePackageDraftPreviewResponseDto
      */
     rootResourceId: string;
     /**
-     * UUID
+     * UUID исходного проекта
      * @type {string}
      * @memberof ResourcePackageDraftPreviewResponseDto
      */
     sourceProjectId: string;
     /**
-     *
+     * Версия схемы пакета
      * @type {number}
      * @memberof ResourcePackageDraftPreviewResponseDto
      */
     schemaVersion: number;
     /**
-     * ,
+     * Ресурсы, включённые в пакет
      * @type {Array<ResourcePackageResourcePreviewDto>}
      * @memberof ResourcePackageDraftPreviewResponseDto
      */

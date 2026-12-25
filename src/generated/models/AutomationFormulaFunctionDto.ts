@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,49 +14,49 @@
 
 import { mapValues } from '../runtime';
 /**
- * AutomationFormulaFunctionDto.
+ * Поле AutomationFormulaFunctionDto.
  * @export
  * @interface AutomationFormulaFunctionDto
  */
 export interface AutomationFormulaFunctionDto {
     /**
-     * name.
+     * Поле name.
      * @type {string}
      * @memberof AutomationFormulaFunctionDto
      */
     name: string;
     /**
-     * signature.
+     * Поле signature.
      * @type {string}
      * @memberof AutomationFormulaFunctionDto
      */
     signature: string;
     /**
-     * example.
+     * Поле example.
      * @type {string}
      * @memberof AutomationFormulaFunctionDto
      */
     example: string;
     /**
-     * description.
+     * Поле description.
      * @type {string}
      * @memberof AutomationFormulaFunctionDto
      */
     description: string;
     /**
-     * category.
+     * Поле category.
      * @type {string}
      * @memberof AutomationFormulaFunctionDto
      */
     category: string;
     /**
-     * min args.
+     * Поле min args.
      * @type {number}
      * @memberof AutomationFormulaFunctionDto
      */
     minArgs: number;
     /**
-     * max args.
+     * Поле max args.
      * @type {number}
      * @memberof AutomationFormulaFunctionDto
      */

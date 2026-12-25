@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,25 +22,25 @@ import {
 } from './ChannelResponseDto';
 
 /**
- * CreateTelegramChannelDataDto.
+ * Поле CreateTelegramChannelDataDto.
  * @export
  * @interface CreateTelegramChannelDataDto
  */
 export interface CreateTelegramChannelDataDto {
     /**
-     * Telegram
+     * Созданный Telegram канал
      * @type {ChannelResponseDto}
      * @memberof CreateTelegramChannelDataDto
      */
     channel: ChannelResponseDto;
     /**
-     * URL Telegram
+     * URL входящих уведомлений Telegram
      * @type {string}
      * @memberof CreateTelegramChannelDataDto
      */
     webhookUrl: string;
     /**
-     * Telegram
+     * Секрет для проверки входящих уведомлений Telegram
      * @type {string}
      * @memberof CreateTelegramChannelDataDto
      */

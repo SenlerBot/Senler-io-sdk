@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,43 +14,43 @@
 
 import { mapValues } from '../runtime';
 /**
- * AutomationBatchConnectOperationDto.
+ * Поле AutomationBatchConnectOperationDto.
  * @export
  * @interface AutomationBatchConnectOperationDto
  */
 export interface AutomationBatchConnectOperationDto {
     /**
-     * .
+     * Соединить два шага.
      * @type {string}
      * @memberof AutomationBatchConnectOperationDto
      */
     kind: AutomationBatchConnectOperationDtoKindEnum;
     /**
-     * UUID . , API UUID.
+     * UUID связи. Если не передан, API создаст стабильный UUID.
      * @type {string}
      * @memberof AutomationBatchConnectOperationDto
      */
     edgeId?: string;
     /**
-     * UUID .
+     * UUID исходного шага.
      * @type {string}
      * @memberof AutomationBatchConnectOperationDto
      */
     sourceNodeId: string;
     /**
-     * UUID .
+     * UUID целевого шага.
      * @type {string}
      * @memberof AutomationBatchConnectOperationDto
      */
     targetNodeId: string;
     /**
-     * source_node_id (), target_node_id () source_port ( ). . from_port to_port . reply . branch:<branch_id> ID config.ai_branches otherwise . getAutomationNodes allowed_source_ports. next, .
+     * Передайте source_node_id (откуда), target_node_id (куда) и source_port (выход исходного шага). У целевого шага вход один. Полей from_port и to_port нет. Используйте reply для ответа пользователя на сообщение с включённым ожиданием. Для условия ИИ используйте branch:<branch_id> с ID из config.ai_branches либо otherwise для резервной ветки. Перед соединением вызовите getAutomationNodes для исходного шага и скопируйте нужное значение из allowed_source_ports. Для обычного продолжения используйте next, если он есть в списке.
      * @type {string}
      * @memberof AutomationBatchConnectOperationDto
      */
     sourcePort?: string;
     /**
-     * connect.
+     * Порядок ветки для connect.
      * @type {number}
      * @memberof AutomationBatchConnectOperationDto
      */

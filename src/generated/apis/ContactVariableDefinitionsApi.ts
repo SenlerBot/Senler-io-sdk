@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -85,8 +86,8 @@ export interface ContactVariableDefinitionsUpdateRequest {
 export class ContactVariableDefinitionsApi extends runtime.BaseAPI {
 
     /**
-     *
-     *
+     * Создает новое определение переменной для контактов проекта
+     * Создать определение переменной контакта
      */
     async contactVariableDefinitionsCreateRaw(requestParameters: ContactVariableDefinitionsCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactVariableDefinitionResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -117,24 +118,7 @@ export class ContactVariableDefinitionsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contact_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contact_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contact_variables"]],["oauth2-user",["can_manage_contact_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contact-variables/definitions`,
             method: 'POST',
@@ -147,8 +131,8 @@ export class ContactVariableDefinitionsApi extends runtime.BaseAPI {
     }
 
     /**
-     *
-     *
+     * Создает новое определение переменной для контактов проекта
+     * Создать определение переменной контакта
      */
     async contactVariableDefinitionsCreate(requestParameters: ContactVariableDefinitionsCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactVariableDefinitionResponseDto> {
         const response = await this.contactVariableDefinitionsCreateRaw(requestParameters, initOverrides);
@@ -156,8 +140,8 @@ export class ContactVariableDefinitionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . . , .
-     * ,
+     * Скрывает определение в проекте. Уже записанные значения у контактов сохраняются. Для восстановления создайте определение с прежним именем, типом и схемой.
+     * Удалить определение переменной контакта, сохранив значения
      */
     async contactVariableDefinitionsDeactivateRaw(requestParameters: ContactVariableDefinitionsDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariablesDeactivate200Response>> {
         if (requestParameters['projectId'] == null) {
@@ -186,24 +170,7 @@ export class ContactVariableDefinitionsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contact_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contact_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contact_variables"]],["oauth2-user",["can_manage_contact_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contact-variables/definitions/{name}`.replace(`{${"name"}}`, encodeURIComponent(String(requestParameters['name']))),
             method: 'DELETE',
@@ -215,8 +182,8 @@ export class ContactVariableDefinitionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . . , .
-     * ,
+     * Скрывает определение в проекте. Уже записанные значения у контактов сохраняются. Для восстановления создайте определение с прежним именем, типом и схемой.
+     * Удалить определение переменной контакта, сохранив значения
      */
     async contactVariableDefinitionsDeactivate(requestParameters: ContactVariableDefinitionsDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariablesDeactivate200Response> {
         const response = await this.contactVariableDefinitionsDeactivateRaw(requestParameters, initOverrides);
@@ -224,8 +191,8 @@ export class ContactVariableDefinitionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . , , .
-     *
+     * Позволяет посмотреть определение переменной контакта и узнать, как она настроена в проекте. Возвращает тип, схему проверки, описание и инструкцию для агента.
+     * Получить определение и схему переменной контакта по имени
      */
     async contactVariableDefinitionsGetByIdRaw(requestParameters: ContactVariableDefinitionsGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactVariableDefinitionResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -258,24 +225,7 @@ export class ContactVariableDefinitionsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contact-variables/definitions/{name}`.replace(`{${"name"}}`, encodeURIComponent(String(requestParameters['name']))),
             method: 'GET',
@@ -287,8 +237,8 @@ export class ContactVariableDefinitionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . , , .
-     *
+     * Позволяет посмотреть определение переменной контакта и узнать, как она настроена в проекте. Возвращает тип, схему проверки, описание и инструкцию для агента.
+     * Получить определение и схему переменной контакта по имени
      */
     async contactVariableDefinitionsGetById(requestParameters: ContactVariableDefinitionsGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactVariableDefinitionResponseDto> {
         const response = await this.contactVariableDefinitionsGetByIdRaw(requestParameters, initOverrides);
@@ -296,8 +246,8 @@ export class ContactVariableDefinitionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * ID
-     * ID
+     * Возвращает существующие в проекте определения пользовательских переменных для переданных ID
+     * Получить определения переменных контакта по стабильным ID
      */
     async contactVariableDefinitionsGetByIdsRaw(requestParameters: ContactVariableDefinitionsGetByIdsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<ContactVariableDefinitionResponseDto>>> {
         if (requestParameters['projectId'] == null) {
@@ -334,24 +284,7 @@ export class ContactVariableDefinitionsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contact-variables/definitions/by-ids`,
             method: 'GET',
@@ -363,8 +296,8 @@ export class ContactVariableDefinitionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * ID
-     * ID
+     * Возвращает существующие в проекте определения пользовательских переменных для переданных ID
+     * Получить определения переменных контакта по стабильным ID
      */
     async contactVariableDefinitionsGetByIds(requestParameters: ContactVariableDefinitionsGetByIdsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<ContactVariableDefinitionResponseDto>> {
         const response = await this.contactVariableDefinitionsGetByIdsRaw(requestParameters, initOverrides);
@@ -372,8 +305,8 @@ export class ContactVariableDefinitionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает активные проектные определения переменных контактов с пагинацией и необязательным поиском по имени, описанию или инструкции агента.
+     * Получить список определений переменных контактов
      */
     async contactVariableDefinitionsListRaw(requestParameters: ContactVariableDefinitionsListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactVariableDefinitionListResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -411,24 +344,7 @@ export class ContactVariableDefinitionsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contact-variables/definitions`,
             method: 'GET',
@@ -440,8 +356,8 @@ export class ContactVariableDefinitionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает активные проектные определения переменных контактов с пагинацией и необязательным поиском по имени, описанию или инструкции агента.
+     * Получить список определений переменных контактов
      */
     async contactVariableDefinitionsList(requestParameters: ContactVariableDefinitionsListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactVariableDefinitionListResponseDto> {
         const response = await this.contactVariableDefinitionsListRaw(requestParameters, initOverrides);
@@ -449,8 +365,8 @@ export class ContactVariableDefinitionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , . , .
-     *
+     * Позволяет отредактировать описание, инструкцию для агента, тип или схему проверки переменной для всех контактов проекта. Смена типа или схемы может быть недоступна, если переменная уже используется или есть несовместимые значения.
+     * Изменить определение и схему переменной контакта
      */
     async contactVariableDefinitionsUpdateRaw(requestParameters: ContactVariableDefinitionsUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactVariableDefinitionResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -488,24 +404,7 @@ export class ContactVariableDefinitionsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_contact_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_contact_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_contact_variables"]],["oauth2-user",["can_manage_contact_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/contact-variables/definitions/{name}`.replace(`{${"name"}}`, encodeURIComponent(String(requestParameters['name']))),
             method: 'PATCH',
@@ -518,8 +417,8 @@ export class ContactVariableDefinitionsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , . , .
-     *
+     * Позволяет отредактировать описание, инструкцию для агента, тип или схему проверки переменной для всех контактов проекта. Смена типа или схемы может быть недоступна, если переменная уже используется или есть несовместимые значения.
+     * Изменить определение и схему переменной контакта
      */
     async contactVariableDefinitionsUpdate(requestParameters: ContactVariableDefinitionsUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactVariableDefinitionResponseDto> {
         const response = await this.contactVariableDefinitionsUpdateRaw(requestParameters, initOverrides);

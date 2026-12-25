@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,25 +14,25 @@
 
 import { mapValues } from '../runtime';
 /**
- * RecommendationDto.
+ * Поле RecommendationDto.
  * @export
  * @interface RecommendationDto
  */
 export interface RecommendationDto {
     /**
-     * : deviation, system_issue
+     * Тип: deviation, system_issue
      * @type {string}
      * @memberof RecommendationDto
      */
     type: string;
     /**
-     *
+     * Текст рекомендации
      * @type {string}
      * @memberof RecommendationDto
      */
     message: string;
     /**
-     *
+     * Имена затронутых агентов
      * @type {Array<string>}
      * @memberof RecommendationDto
      */

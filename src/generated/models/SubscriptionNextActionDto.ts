@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,31 +14,31 @@
 
 import { mapValues } from '../runtime';
 /**
- * SubscriptionNextActionDto.
+ * Поле SubscriptionNextActionDto.
  * @export
  * @interface SubscriptionNextActionDto
  */
 export interface SubscriptionNextActionDto {
     /**
-     * : planned_change, prepaid_activation, renewal, expiration.
+     * Допустимые значения: planned_change, prepaid_activation, renewal, expiration.
      * @type {string}
      * @memberof SubscriptionNextActionDto
      */
     kind: SubscriptionNextActionDtoKindEnum;
     /**
-     *
+     * Дата следующего понятного пользователю события
      * @type {Date}
      * @memberof SubscriptionNextActionDto
      */
     at: Date;
     /**
-     * period start.
+     * Поле period start.
      * @type {Date}
      * @memberof SubscriptionNextActionDto
      */
     periodStart: Date | null;
     /**
-     * period end.
+     * Поле period end.
      * @type {Date}
      * @memberof SubscriptionNextActionDto
      */

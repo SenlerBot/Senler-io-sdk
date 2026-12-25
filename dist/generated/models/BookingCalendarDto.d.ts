@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,37 +14,37 @@ import type { BookingBusyIntervalDto } from './BookingBusyIntervalDto';
 import type { BookingExceptionDto } from './BookingExceptionDto';
 import type { BookingBusyResourceDto } from './BookingBusyResourceDto';
 /**
- * BookingCalendarDto.
+ * Поле BookingCalendarDto.
  * @export
  * @interface BookingCalendarDto
  */
 export interface BookingCalendarDto {
     /**
-     * , . .
+     * Интервалы, когда заняты все единицы ресурса. Только в дневном журнале без фильтра по услуге.
      * @type {Array<BookingBusyResourceDto>}
      * @memberof BookingCalendarDto
      */
     resourceBusy?: Array<BookingBusyResourceDto>;
     /**
-     * . .
+     * Занятость дня независимо от фильтров журнала. Только для сотрудников.
      * @type {Array<BookingBusyIntervalDto>}
      * @memberof BookingCalendarDto
      */
     busy?: Array<BookingBusyIntervalDto>;
     /**
-     *
+     * Занятия выбранного периода
      * @type {Array<BookingSessionDto>}
      * @memberof BookingCalendarDto
      */
     sessions: Array<BookingSessionDto>;
     /**
-     *
+     * Исключения расписания в периоде
      * @type {Array<BookingExceptionDto>}
      * @memberof BookingCalendarDto
      */
     exceptions: Array<BookingExceptionDto>;
     /**
-     * ;
+     * Достигнут лимит календаря; следует сузить период или фильтры
      * @type {boolean}
      * @memberof BookingCalendarDto
      */

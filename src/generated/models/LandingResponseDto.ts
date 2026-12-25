@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,91 +22,91 @@ import {
 } from './LandingVersionResponseDto';
 
 /**
- * LandingResponseDto.
+ * Поле LandingResponseDto.
  * @export
  * @interface LandingResponseDto
  */
 export interface LandingResponseDto {
     /**
-     * ID
+     * ID лендинга
      * @type {string}
      * @memberof LandingResponseDto
      */
     id: string;
     /**
-     * ID
+     * ID проекта
      * @type {string}
      * @memberof LandingResponseDto
      */
     projectId: string;
     /**
-     *
+     * Название лендинга
      * @type {string}
      * @memberof LandingResponseDto
      */
     name: string;
     /**
-     * ID
+     * Публичный ID лендинга
      * @type {string}
      * @memberof LandingResponseDto
      */
     publicId: string;
     /**
-     *
+     * Разрешена ли работа опубликованного лендинга
      * @type {boolean}
      * @memberof LandingResponseDto
      */
     isEnabled: boolean;
     /**
-     *
+     * Дата мягкого удаления лендинга
      * @type {Date}
      * @memberof LandingResponseDto
      */
     deletedAt: Date | null;
     /**
-     * -
+     * Агент-владелец лендинга
      * @type {string}
      * @memberof LandingResponseDto
      */
     agentId: string | null;
     /**
-     *
+     * Доступен ли лендинг только для чтения в ручном редакторе
      * @type {boolean}
      * @memberof LandingResponseDto
      */
     isReadOnly: boolean;
     /**
-     * ID
+     * ID текущего черновика
      * @type {string}
      * @memberof LandingResponseDto
      */
     draftVersionId: string;
     /**
-     * ID
+     * ID активной опубликованной версии
      * @type {string}
      * @memberof LandingResponseDto
      */
     publishedVersionId: string | null;
     /**
-     *
+     * Текущий редактируемый черновик
      * @type {LandingVersionResponseDto}
      * @memberof LandingResponseDto
      */
     draft: LandingVersionResponseDto;
     /**
-     *
+     * Активная опубликованная версия
      * @type {LandingVersionResponseDto}
      * @memberof LandingResponseDto
      */
     published: LandingVersionResponseDto | null;
     /**
-     *
+     * Публичная ссылка на лендинг
      * @type {string}
      * @memberof LandingResponseDto
      */
     webUrl: string | null;
     /**
-     *
+     * Есть ли в текущем черновике изменения относительно активной опубликованной версии
      * @type {boolean}
      * @memberof LandingResponseDto
      */

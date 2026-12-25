@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,31 +22,31 @@ import {
 } from './ProductMetricPointDto';
 
 /**
- * ProductMetricComparisonDto.
+ * Поле ProductMetricComparisonDto.
  * @export
  * @interface ProductMetricComparisonDto
  */
 export interface ProductMetricComparisonDto {
     /**
-     *
+     * Значение за выбранный период
      * @type {number}
      * @memberof ProductMetricComparisonDto
      */
     current: number;
     /**
-     *
+     * Значение за предыдущий равный период
      * @type {number}
      * @memberof ProductMetricComparisonDto
      */
     previous: number;
     /**
-     * ; null
+     * Изменение в процентах; null при нулевой базе
      * @type {number}
      * @memberof ProductMetricComparisonDto
      */
     changePercent: number | null;
     /**
-     *
+     * Динамика за выбранный период
      * @type {Array<ProductMetricPointDto>}
      * @memberof ProductMetricComparisonDto
      */

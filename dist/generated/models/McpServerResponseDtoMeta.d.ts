@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,20 +10,20 @@
  * Do not edit the class manually.
  */
 /**
- *
+ * Дополнительные метаданные
  * @export
  * @interface McpServerResponseDtoMeta
  */
 export interface McpServerResponseDtoMeta {
     [key: string]: any | any;
     /**
-     * MCP
+     * Теги MCP сервера
      * @type {Array<string>}
      * @memberof McpServerResponseDtoMeta
      */
     tags?: Array<string>;
     /**
-     * MCP,
+     * Таймаут вызова метода MCP, в секундах
      * @type {number}
      * @memberof McpServerResponseDtoMeta
      */

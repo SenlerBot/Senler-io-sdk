@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,25 +14,25 @@ import type { ProcessResponseDtoPayload } from './ProcessResponseDtoPayload';
 import type { ProcessProgressDto } from './ProcessProgressDto';
 import type { ProcessResponseDtoResult } from './ProcessResponseDtoResult';
 /**
- * ProcessResponseDto.
+ * Поле ProcessResponseDto.
  * @export
  * @interface ProcessResponseDto
  */
 export interface ProcessResponseDto {
     /**
-     * ID
+     * ID процесса
      * @type {string}
      * @memberof ProcessResponseDto
      */
     id: string;
     /**
-     *
+     * Тип процесса
      * @type {string}
      * @memberof ProcessResponseDto
      */
     type: ProcessResponseDtoTypeEnum;
     /**
-     *
+     * Статус процесса
      * @type {string}
      * @memberof ProcessResponseDto
      */
@@ -44,7 +44,7 @@ export interface ProcessResponseDto {
      */
     payload: ProcessResponseDtoPayload;
     /**
-     *
+     * Прогресс выполнения
      * @type {ProcessProgressDto}
      * @memberof ProcessResponseDto
      */
@@ -56,61 +56,61 @@ export interface ProcessResponseDto {
      */
     result?: ProcessResponseDtoResult;
     /**
-     *
+     * Безопасное сообщение об ошибке для пользовательского интерфейса
      * @type {string}
      * @memberof ProcessResponseDto
      */
     errorMessage?: string;
     /**
-     * Senler.ru. pending ; failed .
+     * Безопасная причина остановки или ожидания импорта Senler.ru. При pending временный сбой повторяется автоматически; при failed нужен новый запуск.
      * @type {string}
      * @memberof ProcessResponseDto
      */
     errorCode?: ProcessResponseDtoErrorCodeEnum;
     /**
-     * ID -. Null , API- .
+     * ID пользователя-инициатора. Null для приложения, API-ключа или системного процесса.
      * @type {string}
      * @memberof ProcessResponseDto
      */
     userId: string | null;
     /**
-     *
+     * Инициатор процесса
      * @type {ProcessInitiatorDto}
      * @memberof ProcessResponseDto
      */
     initiator: ProcessInitiatorDto;
     /**
-     * ID . Null admin/global .
+     * ID проекта. Null для admin/global процессов.
      * @type {string}
      * @memberof ProcessResponseDto
      */
     projectId: string | null;
     /**
-     *
+     * Дата создания
      * @type {Date}
      * @memberof ProcessResponseDto
      */
     createdAt: Date;
     /**
-     *
+     * Дата начала выполнения
      * @type {Date}
      * @memberof ProcessResponseDto
      */
     startedAt?: Date;
     /**
-     * retry- pending
+     * Дата следующей retry-попытки для pending процесса
      * @type {Date}
      * @memberof ProcessResponseDto
      */
     nextRetryAt?: Date;
     /**
-     * retry-
+     * Количество retry-попыток
      * @type {number}
      * @memberof ProcessResponseDto
      */
     retryCount: number;
     /**
-     *
+     * Дата завершения
      * @type {Date}
      * @memberof ProcessResponseDto
      */

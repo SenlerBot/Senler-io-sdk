@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -36,73 +36,73 @@ import {
 } from './MetricsLogAgentDto';
 
 /**
- * MetricsLogItemDto.
+ * Поле MetricsLogItemDto.
  * @export
  * @interface MetricsLogItemDto
  */
 export interface MetricsLogItemDto {
     /**
-     * ID event_metrics
+     * ID записи в event_metrics
      * @type {string}
      * @memberof MetricsLogItemDto
      */
     id: string;
     /**
-     * ID
+     * ID события
      * @type {string}
      * @memberof MetricsLogItemDto
      */
     eventId: string;
     /**
-     * ID
+     * ID диалога
      * @type {string}
      * @memberof MetricsLogItemDto
      */
     dialogId: string;
     /**
-     *
+     * Временная метка
      * @type {string}
      * @memberof MetricsLogItemDto
      */
     timestamp: string;
     /**
-     *
+     * Агент
      * @type {MetricsLogAgentDto}
      * @memberof MetricsLogItemDto
      */
     agent: MetricsLogAgentDto;
     /**
-     *
+     * Метрика
      * @type {MetricsLogMetricDto}
      * @memberof MetricsLogItemDto
      */
     metric: MetricsLogMetricDto;
     /**
-     *
+     * Отображаемое значение
      * @type {string}
      * @memberof MetricsLogItemDto
      */
     value: string;
     /**
-     * (semantic score 0-1)
+     * Числовое значение (semantic score 0-1)
      * @type {number}
      * @memberof MetricsLogItemDto
      */
     numericValue?: number | null;
     /**
-     * AI (0-1)
+     * Уверенность AI в извлечении (0-1)
      * @type {number}
      * @memberof MetricsLogItemDto
      */
     confidenceScore: number;
     /**
-     *
+     * Оценка относительно нормы
      * @type {MetricsLogEvaluationDto}
      * @memberof MetricsLogItemDto
      */
     evaluation?: MetricsLogEvaluationDto | null;
     /**
-     * ID
+     * ID канала
      * @type {string}
      * @memberof MetricsLogItemDto
      */

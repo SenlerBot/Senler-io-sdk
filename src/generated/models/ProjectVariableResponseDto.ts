@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,85 +22,85 @@ import {
 } from './VariableSchemaDto';
 
 /**
- * ProjectVariableResponseDto.
+ * Поле ProjectVariableResponseDto.
  * @export
  * @interface ProjectVariableResponseDto
  */
 export interface ProjectVariableResponseDto {
     /**
-     * ID
+     * Стабильный ID переменной
      * @type {string}
      * @memberof ProjectVariableResponseDto
      */
     id: string;
     /**
-     * ID
+     * ID проекта
      * @type {string}
      * @memberof ProjectVariableResponseDto
      */
     projectId: string;
     /**
-     * ID (null = )
+     * ID приложения (null = обычная переменная проекта)
      * @type {string}
      * @memberof ProjectVariableResponseDto
      */
     appId: string | null;
     /**
-     *
+     * Имя переменной
      * @type {string}
      * @memberof ProjectVariableResponseDto
      */
     name: string;
     /**
-     *
+     * Тип переменной
      * @type {string}
      * @memberof ProjectVariableResponseDto
      */
     type: ProjectVariableResponseDtoTypeEnum;
     /**
-     * . null. (mixed type)
+     * Значение переменной. Для секретной переменной возвращается null. (mixed type)
      * @type {{ [key: string]: any; }}
      * @memberof ProjectVariableResponseDto
      */
     value: { [key: string]: any; } | null;
     /**
-     * .
+     * Переменная содержит секрет.
      * @type {boolean}
      * @memberof ProjectVariableResponseDto
      */
     isSecret?: boolean;
     /**
-     * HTTPS origin, .
+     * HTTPS origin, которому разрешено получать секрет.
      * @type {string}
      * @memberof ProjectVariableResponseDto
      */
     secretOrigin?: string;
     /**
-     *
+     * Краткое описание
      * @type {string}
      * @memberof ProjectVariableResponseDto
      */
     description?: string;
     /**
-     * AI
+     * Детальная инструкция для AI агента
      * @type {string}
      * @memberof ProjectVariableResponseDto
      */
     agentInstruction?: string;
     /**
-     *
+     * Схема валидации
      * @type {VariableSchemaDto}
      * @memberof ProjectVariableResponseDto
      */
     schema?: VariableSchemaDto;
     /**
-     *
+     * Дата создания
      * @type {Date}
      * @memberof ProjectVariableResponseDto
      */
     createdAt: Date;
     /**
-     *
+     * Дата обновления
      * @type {Date}
      * @memberof ProjectVariableResponseDto
      */

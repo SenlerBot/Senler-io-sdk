@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,37 +11,37 @@
  */
 import type { TokensUsedDto } from './TokensUsedDto';
 /**
- * GenerationCostDto.
+ * Поле GenerationCostDto.
  * @export
  * @interface GenerationCostDto
  */
 export interface GenerationCostDto {
     /**
-     * , ; 1 = 10000 ; : 12.5 = 125000
+     * Стоимость в кредитах, целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof GenerationCostDto
      */
     creditsCost: number;
     /**
-     * (, tool-calls), ; 1 = 10000 ; : 12.5 = 125000
+     * Оценка стоимости до генерации (кредиты, без учёта tool-calls), целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof GenerationCostDto
      */
     estimatedCreditsCost: number;
     /**
-     * AI
+     * Модель AI
      * @type {string}
      * @memberof GenerationCostDto
      */
     model: string;
     /**
-     *
+     * Использованные токены
      * @type {TokensUsedDto}
      * @memberof GenerationCostDto
      */
     tokensUsed: TokensUsedDto;
     /**
-     *
+     * Время генерации в мс
      * @type {number}
      * @memberof GenerationCostDto
      */

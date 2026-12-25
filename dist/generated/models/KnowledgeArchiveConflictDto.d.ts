@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,43 +11,43 @@
  */
 import type { KnowledgeArchiveReplaceImpactDto } from './KnowledgeArchiveReplaceImpactDto';
 /**
- * KnowledgeArchiveConflictDto.
+ * Поле KnowledgeArchiveConflictDto.
  * @export
  * @interface KnowledgeArchiveConflictDto
  */
 export interface KnowledgeArchiveConflictDto {
     /**
-     *
+     * Тип ресурса базы данных
      * @type {string}
      * @memberof KnowledgeArchiveConflictDto
      */
     resourceType: KnowledgeArchiveConflictDtoResourceTypeEnum;
     /**
-     *
+     * Путь внутри загруженного архива
      * @type {string}
      * @memberof KnowledgeArchiveConflictDto
      */
     archivePath: string;
     /**
-     * UUID
+     * UUID существующего ресурса
      * @type {string}
      * @memberof KnowledgeArchiveConflictDto
      */
     existingId: string;
     /**
-     *
+     * Название существующего ресурса
      * @type {string}
      * @memberof KnowledgeArchiveConflictDto
      */
     existingName: string;
     /**
-     * , duplicate_resolution=rename
+     * Название, которое будет использовано при duplicate_resolution=rename
      * @type {string}
      * @memberof KnowledgeArchiveConflictDto
      */
     suggestedName: string;
     /**
-     *
+     * Что изменится при замене папки
      * @type {KnowledgeArchiveReplaceImpactDto}
      * @memberof KnowledgeArchiveConflictDto
      */

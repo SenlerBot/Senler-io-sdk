@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,49 +14,49 @@
 
 import { mapValues } from '../runtime';
 /**
- * AutomationMessageButtonDto.
+ * Поле AutomationMessageButtonDto.
  * @export
  * @interface AutomationMessageButtonDto
  */
 export interface AutomationMessageButtonDto {
     /**
-     * UUID . button:<button_id>.
+     * Стабильный UUID кнопки. Выход текстовой кнопки имеет идентификатор button:<button_id>.
      * @type {string}
      * @memberof AutomationMessageButtonDto
      */
     buttonId: string;
     /**
-     * text ; link URL.
+     * text продолжает процесс по отдельной связи после нажатия; link только открывает URL.
      * @type {string}
      * @memberof AutomationMessageButtonDto
      */
     type: AutomationMessageButtonDtoTypeEnum;
     /**
-     * .
+     * Текст кнопки.
      * @type {string}
      * @memberof AutomationMessageButtonDto
      */
     text: string;
     /**
-     * Telegram .
+     * Текст уведомления в Telegram при нажатии кнопки перехода в блоке «Сообщение».
      * @type {string}
      * @memberof AutomationMessageButtonDto
      */
     telegramCallbackNotice?: string;
     /**
-     * . .
+     * Смысловой вид кнопки. Канал использует ближайшее доступное оформление.
      * @type {string}
      * @memberof AutomationMessageButtonDto
      */
     appearance?: AutomationMessageButtonDtoAppearanceEnum;
     /**
-     * , 1. , .
+     * Логический номер строки, начиная с 1. При отправке строка дополнительно делится, если превышает лимит целевого канала.
      * @type {number}
      * @memberof AutomationMessageButtonDto
      */
     row?: number;
     /**
-     * HTTPS-. link.
+     * HTTPS-ссылка. Обязательна только для кнопки типа link.
      * @type {string}
      * @memberof AutomationMessageButtonDto
      */

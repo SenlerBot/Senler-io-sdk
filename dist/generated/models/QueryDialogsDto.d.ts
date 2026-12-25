@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,271 +10,271 @@
  * Do not edit the class manually.
  */
 /**
- * QueryDialogsDto.
+ * Поле QueryDialogsDto.
  * @export
  * @interface QueryDialogsDto
  */
 export interface QueryDialogsDto {
     /**
-     * . , .
+     * Только доступные получатели сообщений. Продолжение страницы определяется курсором, а при поиске — исходным размером страницы.
      * @type {boolean}
      * @memberof QueryDialogsDto
      */
     messageRecipientsOnly?: boolean;
     /**
-     * (UUID )
+     * Фильтр по назначенным операторам (UUID пользователей)
      * @type {Array<string>}
      * @memberof QueryDialogsDto
      */
     operatorUserIds?: Array<string>;
     /**
-     *
+     * Фильтр по ответственным группам операторов
      * @type {Array<string>}
      * @memberof QueryDialogsDto
      */
     supportGroupId?: Array<string>;
     /**
-     *
+     * Показать диалоги без ответственной группы
      * @type {string}
      * @memberof QueryDialogsDto
      */
     supportGroupAssignment?: QueryDialogsDtoSupportGroupAssignmentEnum;
     /**
-     * active , snoozed , all
+     * active — не отложенные, snoozed — отложенные, all — любые
      * @type {string}
      * @memberof QueryDialogsDto
      */
     snoozeStatus?: QueryDialogsDtoSnoozeStatusEnum;
     /**
-     * ( 2 )
+     * Текстовый поиск по содержимому сообщений (минимум 2 символа)
      * @type {string}
      * @memberof QueryDialogsDto
      */
     q?: string;
     /**
-     * . false search.total_matches .
+     * Вычислять количество совпадений внутри каждого найденного диалога. При false поле search.total_matches отсутствует.
      * @type {boolean}
      * @memberof QueryDialogsDto
      */
     includeMatchCounts?: boolean;
     /**
-     * q. false total . cursor- .
+     * Вычислять общее количество диалогов при текстовом поиске по q. При false поле total отсутствует. Не влияет на cursor-пагинацию без текста.
      * @type {boolean}
      * @memberof QueryDialogsDto
      */
     includeTotal?: boolean;
     /**
-     * q.
+     * Смещение для текстового поиска по q.
      * @type {number}
      * @memberof QueryDialogsDto
      */
     from?: number;
     /**
-     * q.
+     * Размер страницы для текстового поиска по q.
      * @type {number}
      * @memberof QueryDialogsDto
      */
     size?: number;
     /**
-     * Cursor q. , .
+     * Cursor из предыдущего ответа для списка без q. Значение непрозрачное, не разбирай вручную.
      * @type {string}
      * @memberof QueryDialogsDto
      */
     before?: string;
     /**
-     * . q.
+     * Лимит записей. Используется без q.
      * @type {number}
      * @memberof QueryDialogsDto
      */
     limit?: number;
     /**
-     * ( q)
+     * Сортировка (используется БЕЗ q)
      * @type {string}
      * @memberof QueryDialogsDto
      */
     sortBy?: QueryDialogsDtoSortByEnum;
     /**
-     * UUID
+     * UUID проекта
      * @type {string}
      * @memberof QueryDialogsDto
      */
     projectId: string;
     /**
-     * UUID (, 20 ).
+     * Фильтр по UUID каналов (массив, до 20 элементов).
      * @type {Array<string>}
      * @memberof QueryDialogsDto
      */
     channelId?: Array<string>;
     /**
-     * UUID (, 20 )
+     * Фильтр по UUID агентов (массив, до 20 элементов)
      * @type {Array<string>}
      * @memberof QueryDialogsDto
      */
     agentId?: Array<string>;
     /**
-     * , . .
+     * История тестов, созданных для этого агента. Не зависит от текущих назначений агентов.
      * @type {string}
      * @memberof QueryDialogsDto
      */
     testAgentId?: string;
     /**
-     * ID
+     * Фильтр тестовых диалогов по ID автоматизации
      * @type {string}
      * @memberof QueryDialogsDto
      */
     testAutomationId?: string;
     /**
-     *
+     * Фильтр тестовых диалогов по стартовому узлу автоматизации
      * @type {string}
      * @memberof QueryDialogsDto
      */
     testAutomationTriggerNodeId?: string;
     /**
-     *
+     * Фильтр тестовых диалогов по сессии проверки триггера
      * @type {string}
      * @memberof QueryDialogsDto
      */
     testAutomationTriggerSessionId?: string;
     /**
-     * ID , 24 . channel_id, . UUID channel_id.
+     * ID контакта в проекте, 24 шестнадцатеричных символа. Канал указывается отдельно в channel_id, если метод поддерживает выбор канала. Для ограничения по каналам передайте их UUID в отдельном фильтре channel_id.
      * @type {string}
      * @memberof QueryDialogsDto
      */
     contactId?: string;
     /**
-     * 20 . ID , 24 . channel_id, .
+     * До 20 контактов проекта. Каждый элемент — ID контакта в проекте, 24 шестнадцатеричных символа. Канал указывается отдельно в channel_id, если метод поддерживает выбор канала.
      * @type {Array<string>}
      * @memberof QueryDialogsDto
      */
     contactIds?: Array<string>;
     /**
-     * ID (ObjectId, , 100 )
+     * Фильтр по ID диалогов (ObjectId, массив, до 100 элементов)
      * @type {Array<string>}
      * @memberof QueryDialogsDto
      */
     dialogIds?: Array<string>;
     /**
-     * . dialog_ids.
+     * Непрозрачная ссылка на сохранённую выборку диалогов из аналитики. Нельзя передавать вместе с dialog_ids.
      * @type {string}
      * @memberof QueryDialogsDto
      */
     selectionRef?: string;
     /**
-     * . active completed ( archived)
+     * Фильтр по статусу диалога. Если не указан — возвращаются active и completed (без archived)
      * @type {string}
      * @memberof QueryDialogsDto
      */
     status?: QueryDialogsDtoStatusEnum;
     /**
-     * : answered - , unanswered -
+     * Фильтр по статусу ответа операторской стороны: answered - клиенту ответили, unanswered - клиент ждёт ответа
      * @type {string}
      * @memberof QueryDialogsDto
      */
     operatorResponseStatus?: QueryDialogsDtoOperatorResponseStatusEnum;
     /**
-     * : unanswered -
+     * Фильтр по статусу ответа контакта: unanswered - ждём ответа клиента на последнее исходящее сообщение
      * @type {string}
      * @memberof QueryDialogsDto
      */
     contactResponseStatus?: QueryDialogsDtoContactResponseStatusEnum;
     /**
-     * : me - , none -
+     * Фильтр по назначению оператора: me - назначенные на текущего пользователя, none - свободные
      * @type {string}
      * @memberof QueryDialogsDto
      */
     operatorAssignment?: QueryDialogsDtoOperatorAssignmentEnum;
     /**
-     * UUID
+     * Фильтр по UUID назначенного оператора
      * @type {string}
      * @memberof QueryDialogsDto
      */
     operatorUserId?: string;
     /**
-     *
+     * Фильтр по типу диалога
      * @type {string}
      * @memberof QueryDialogsDto
      */
     dialogType?: QueryDialogsDtoDialogTypeEnum;
     /**
-     * ID ( VK/TG)
+     * Внешний ID диалога (для VK/TG)
      * @type {string}
      * @memberof QueryDialogsDto
      */
     externalDialogId?: string;
     /**
-     * leaf space ID (ObjectId, , 20 )
+     * Фильтр по leaf space ID (ObjectId, массив, до 20 элементов)
      * @type {Array<string>}
      * @memberof QueryDialogsDto
      */
     spaceId?: Array<string>;
     /**
-     * space path (space_ids ObjectId, 20 )
+     * Фильтр по любому уровню space path (space_ids содержит хотя бы один ObjectId, до 20 элементов)
      * @type {Array<string>}
      * @memberof QueryDialogsDto
      */
     spaceIds?: Array<string>;
     /**
-     * : true - , false - , -
+     * Фильтр по наличию канала: true - только с каналом, false - только без канала, не передан - без фильтра
      * @type {boolean}
      * @memberof QueryDialogsDto
      */
     hasChannel?: boolean;
     /**
-     * : true - , false -
+     * Фильтр по наличию контакта: true - только с контактом, false - только без контакта
      * @type {boolean}
      * @memberof QueryDialogsDto
      */
     hasContact?: boolean;
     /**
-     * : true - , false -
+     * Фильтр по наличию событий: true - только с событиями, false - только без событий
      * @type {boolean}
      * @memberof QueryDialogsDto
      */
     hasEvents?: boolean;
     /**
-     *
+     * Наличие заметок у сообщений диалога
      * @type {boolean}
      * @memberof QueryDialogsDto
      */
     hasMessageNotes?: boolean;
     /**
-     * : true - , false -
+     * Фильтр по тестовым диалогам: true - только тестовые, false - без тестовых
      * @type {boolean}
      * @memberof QueryDialogsDto
      */
     isTest?: boolean;
     /**
-     * : true - , false -
+     * Фильтр по отключенной автопривязке: true - только такие диалоги, false - только обычные
      * @type {boolean}
      * @memberof QueryDialogsDto
      */
     autoAssignDisabled?: boolean;
     /**
-     * : all - , muted - , not_muted -
+     * Фильтр по отключению звуковых уведомлений: all - все диалоги, muted - звук отключён, not_muted - звук включён
      * @type {string}
      * @memberof QueryDialogsDto
      */
     muteStatus?: QueryDialogsDtoMuteStatusEnum;
     /**
-     * spam- email-: all - , spam - , not_spam -
+     * Фильтр по spam-статусу email-диалога: all - все, spam - только спам, not_spam - без спама
      * @type {string}
      * @memberof QueryDialogsDto
      */
     spamStatus?: QueryDialogsDtoSpamStatusEnum;
     /**
-     * ( , 50 )
+     * Теги для фильтрации (массив строк, до 50 элементов)
      * @type {Array<string>}
      * @memberof QueryDialogsDto
      */
     tags?: Array<string>;
     /**
-     * (started_at >= )
+     * Начало временного диапазона (started_at >= значение)
      * @type {string}
      * @memberof QueryDialogsDto
      */
     startedAfter?: string;
     /**
-     * (started_at <= )
+     * Конец временного диапазона (started_at <= значение)
      * @type {string}
      * @memberof QueryDialogsDto
      */

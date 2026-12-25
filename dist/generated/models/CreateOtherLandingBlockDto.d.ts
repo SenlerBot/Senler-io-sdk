@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,49 +10,49 @@
  * Do not edit the class manually.
  */
 /**
- * CreateOtherLandingBlockDto.
+ * Поле CreateOtherLandingBlockDto.
  * @export
  * @interface CreateOtherLandingBlockDto
  */
 export interface CreateOtherLandingBlockDto {
     /**
-     * ID . ID .
+     * Постоянный ID нового блока. Повтор с тем же ID возвращает существующий блок без повторного создания.
      * @type {string}
      * @memberof CreateOtherLandingBlockDto
      */
     blockId?: string;
     /**
-     * ;
+     * Вариант страницы; по умолчанию запасная страница
      * @type {string}
      * @memberof CreateOtherLandingBlockDto
      */
     pageVariantId?: string;
     /**
-     * order_revision . 409 .
+     * Текущая order_revision из последнего чтения или ответа записи. При конфликте 409 перечитайте порядок перед повтором.
      * @type {number}
      * @memberof CreateOtherLandingBlockDto
      */
     expectedOrderRevision: number;
     /**
-     *
+     * Показывать блок на странице
      * @type {boolean}
      * @memberof CreateOtherLandingBlockDto
      */
     isVisible: boolean;
     /**
-     *
+     * Поставить новый блок после указанного логического блока
      * @type {string}
      * @memberof CreateOtherLandingBlockDto
      */
     afterBlockId?: string;
     /**
-     *
+     * Поставить новый блок перед указанным логическим блоком
      * @type {string}
      * @memberof CreateOtherLandingBlockDto
      */
     beforeBlockId?: string;
     /**
-     * . {}; .
+     * Разделитель. Содержимое — пустой объект {}; дополнительные поля не допускаются.
      * @type {object}
      * @memberof CreateOtherLandingBlockDto
      */

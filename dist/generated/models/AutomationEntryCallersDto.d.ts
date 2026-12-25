@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,19 +11,19 @@
  */
 import type { AutomationEntryCallerDto } from './AutomationEntryCallerDto';
 /**
- * AutomationEntryCallersDto.
+ * Поле AutomationEntryCallersDto.
  * @export
  * @interface AutomationEntryCallersDto
  */
 export interface AutomationEntryCallersDto {
     /**
-     * , .
+     * До десяти автоматизаций, вызывающих вход в опубликованной версии.
      * @type {Array<AutomationEntryCallerDto>}
      * @memberof AutomationEntryCallersDto
      */
     items: Array<AutomationEntryCallerDto>;
     /**
-     * , .
+     * Есть и другие автоматизации, вызывающие эту точку входа.
      * @type {boolean}
      * @memberof AutomationEntryCallersDto
      */

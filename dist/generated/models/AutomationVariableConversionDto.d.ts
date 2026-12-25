@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,31 +10,31 @@
  * Do not edit the class manually.
  */
 /**
- * AutomationVariableConversionDto.
+ * Поле AutomationVariableConversionDto.
  * @export
  * @interface AutomationVariableConversionDto
  */
 export interface AutomationVariableConversionDto {
     /**
-     * : array_to_buttons, array_count, array_item_at, array_to_text, text_to_number, text_to_array, text_to_date, text_to_object, text_to_json, json_to_object, json_to_array, json_to_text, number_to_text, date_to_text, boolean_to_text, reaction_to_text.
+     * Допустимые значения: array_to_buttons, array_count, array_item_at, array_to_text, text_to_number, text_to_array, text_to_date, text_to_object, text_to_json, json_to_object, json_to_array, json_to_text, number_to_text, date_to_text, boolean_to_text, reaction_to_text.
      * @type {string}
      * @memberof AutomationVariableConversionDto
      */
     kind: AutomationVariableConversionDtoKindEnum;
     /**
-     * : newline, comma, semicolon.
+     * Допустимые значения: newline, comma, semicolon.
      * @type {string}
      * @memberof AutomationVariableConversionDto
      */
     separator?: AutomationVariableConversionDtoSeparatorEnum;
     /**
-     * template.
+     * Поле template.
      * @type {string}
      * @memberof AutomationVariableConversionDto
      */
     template?: string;
     /**
-     * numbered.
+     * Поле numbered.
      * @type {boolean}
      * @memberof AutomationVariableConversionDto
      */
@@ -52,37 +52,37 @@ export interface AutomationVariableConversionDto {
      */
     itemNumberFrom?: string;
     /**
-     * fraction digits.
+     * Поле fraction digits.
      * @type {number}
      * @memberof AutomationVariableConversionDto
      */
     fractionDigits?: number;
     /**
-     * : day_month_year, iso, day_month_time.
+     * Допустимые значения: day_month_year, iso, day_month_time.
      * @type {string}
      * @memberof AutomationVariableConversionDto
      */
     dateFormat?: AutomationVariableConversionDtoDateFormatEnum;
     /**
-     * time zone.
+     * Поле time zone.
      * @type {string}
      * @memberof AutomationVariableConversionDto
      */
     timeZone?: string;
     /**
-     * : ru-RU, en-US.
+     * Допустимые значения: ru-RU, en-US.
      * @type {string}
      * @memberof AutomationVariableConversionDto
      */
     locale?: AutomationVariableConversionDtoLocaleEnum;
     /**
-     * true text.
+     * Поле true text.
      * @type {string}
      * @memberof AutomationVariableConversionDto
      */
     trueText?: string;
     /**
-     * false text.
+     * Поле false text.
      * @type {string}
      * @memberof AutomationVariableConversionDto
      */

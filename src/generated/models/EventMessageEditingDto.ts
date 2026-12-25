@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,37 +22,37 @@ import {
 } from './EventSenderDto';
 
 /**
- * EventMessageEditingDto.
+ * Поле EventMessageEditingDto.
  * @export
  * @interface EventMessageEditingDto
  */
 export interface EventMessageEditingDto {
     /**
-     *
+     * Сообщение было отредактировано
      * @type {boolean}
      * @memberof EventMessageEditingDto
      */
     isEdited?: boolean;
     /**
-     *
+     * Время редактирования
      * @type {Date}
      * @memberof EventMessageEditingDto
      */
     editedAt?: Date;
     /**
-     *
+     * Количество правок
      * @type {number}
      * @memberof EventMessageEditingDto
      */
     editCount?: number;
     /**
-     *
+     * Исходный текст сообщения
      * @type {string}
      * @memberof EventMessageEditingDto
      */
     originalContent?: string;
     /**
-     *
+     * Кто отредактировал сообщение
      * @type {EventSenderDto}
      * @memberof EventMessageEditingDto
      */

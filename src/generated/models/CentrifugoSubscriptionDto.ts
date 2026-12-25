@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,32 +14,32 @@
 
 import { mapValues } from '../runtime';
 /**
- * CentrifugoSubscriptionDto.
+ * Поле CentrifugoSubscriptionDto.
  * @export
  * @interface CentrifugoSubscriptionDto
  */
 export interface CentrifugoSubscriptionDto {
     /**
-     * : , .
-     * *_access (dialog_access, dialogs_access, project_access,
+     * Подтверждение доступа к каналу: пользователь, канал и срок действия.
+     * Для закрытых пространств имён *_access (dialog_access, dialogs_access, project_access,
      * editor_access, landing_access, automation_access, notifications_access, processes_access,
-     * agent_access) getData: async () => ({ authorization: subscription_token });
-     * API.
-     * token Centrifugo.
-     * , , ,
-     * X-Realtime-Protocol: access-v1.
-     * JWT; getToken.
+     * agent_access) передавайте через getData: async () => ({ authorization: subscription_token });
+     * при переподключении получайте новое подтверждение из API.
+     * Для остальных каналов передавайте как token подписки Centrifugo.
+     * Для нового протокола списка, проекта, редакторов, уведомлений и задач передавайте
+     * заголовок X-Realtime-Protocol: access-v1. Без него во время перехода возвращается
+     * прежний канал и короткоживущий JWT; обновляйте его через getToken.
      * @type {string}
      * @memberof CentrifugoSubscriptionDto
      */
     subscriptionToken: string;
     /**
-     * . :
-     * - dialog_access:{dialogId} - (cabinet/admin)
-     * - dialog_access:contact:{projectId}:{channelId}:{contactId} -
-     * - dialogs_access:project:{projectId} - (admin)
-     * - dialogs_access:project:{projectId}:user:{userId} -
-     * - processes_access:project:{projectId} -
+     * Название канала для подписки. Форматы:
+     * - dialog_access:{dialogId} - события конкретного диалога (cabinet/admin)
+     * - dialog_access:contact:{projectId}:{channelId}:{contactId} - переписка контакта в указанном канале
+     * - dialogs_access:project:{projectId} - список диалогов проекта (admin)
+     * - dialogs_access:project:{projectId}:user:{userId} - список диалогов пользователя
+     * - processes_access:project:{projectId} - фоновые задачи проекта
      * @type {string}
      * @memberof CentrifugoSubscriptionDto
      */

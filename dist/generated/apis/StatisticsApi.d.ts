@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -86,81 +86,81 @@ export interface StatisticsGetLiveVoiceRequest {
  */
 export declare class StatisticsApi extends runtime.BaseAPI {
     /**
-     * , , heatmap .
-     *
+     * Возвращает сообщения, диалоги, графики и heatmap активности.
+     * Статистика коммуникаций
      */
     getCommunicationsRaw(requestParameters: GetCommunicationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CabinetStatisticsCommunicationsResponseDto>>;
     /**
-     * , , heatmap .
-     *
+     * Возвращает сообщения, диалоги, графики и heatmap активности.
+     * Статистика коммуникаций
      */
     getCommunications(requestParameters: GetCommunicationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CabinetStatisticsCommunicationsResponseDto>;
     /**
-     * cursor-.
-     *
+     * Возвращает события подписки и отписки контактов за выбранный период с cursor-пагинацией.
+     * Журнал подписок и отписок контактов
      */
     getContactsSubscriptionEventsRaw(requestParameters: GetContactsSubscriptionEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CabinetStatisticsContactSubscriptionEventsResponseDto>>;
     /**
-     * cursor-.
-     *
+     * Возвращает события подписки и отписки контактов за выбранный период с cursor-пагинацией.
+     * Журнал подписок и отписок контактов
      */
     getContactsSubscriptionEvents(requestParameters: GetContactsSubscriptionEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CabinetStatisticsContactSubscriptionEventsResponseDto>;
     /**
-     * , , . AI- , ; . project_currency_cost event-time credit_rate, . GET /api/billing/projects/:projectId/credit-usage-summary.
-     *
+     * Возвращает карточки, прогноз баланса, график и разрезы затрат. Расход AI-ответов разбит на взаимоисключающие компоненты, включая встроенные инструменты модели; вызовы инструментов доступны отдельным перекрывающимся срезом. project_currency_cost — технический эквивалент по внутреннему event-time credit_rate, а не стоимость по оплаченному тарифу. Для ответа пользователю о стоимости используйте GET /api/billing/projects/:projectId/credit-usage-summary.
+     * Статистика затрат
      */
     getCostsRaw(requestParameters: GetCostsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CabinetStatisticsCostsResponseDto>>;
     /**
-     * , , . AI- , ; . project_currency_cost event-time credit_rate, . GET /api/billing/projects/:projectId/credit-usage-summary.
-     *
+     * Возвращает карточки, прогноз баланса, график и разрезы затрат. Расход AI-ответов разбит на взаимоисключающие компоненты, включая встроенные инструменты модели; вызовы инструментов доступны отдельным перекрывающимся срезом. project_currency_cost — технический эквивалент по внутреннему event-time credit_rate, а не стоимость по оплаченному тарифу. Для ответа пользователю о стоимости используйте GET /api/billing/projects/:projectId/credit-usage-summary.
+     * Статистика затрат
      */
     getCosts(requestParameters: GetCostsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CabinetStatisticsCostsResponseDto>;
     /**
-     * , AI-. , . .
-     * AI-
+     * Возвращает пагинированную атрибуцию расходов только тех вызовов инструментов, которые связаны с завершёнными и сохранёнными AI-ответами. Это перекрывающийся срез атомарных категорий, а не дополнительная категория расходов. Несвязанные вызовы инструментов проекта сюда не входят.
+     * Расходы AI-ответов по инструментам
      */
     getCostsAiResponseToolsRaw(requestParameters: GetCostsAiResponseToolsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CabinetStatisticsAiResponseToolsResponseDto>>;
     /**
-     * , AI-. , . .
-     * AI-
+     * Возвращает пагинированную атрибуцию расходов только тех вызовов инструментов, которые связаны с завершёнными и сохранёнными AI-ответами. Это перекрывающийся срез атомарных категорий, а не дополнительная категория расходов. Несвязанные вызовы инструментов проекта сюда не входят.
+     * Расходы AI-ответов по инструментам
      */
     getCostsAiResponseTools(requestParameters: GetCostsAiResponseToolsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CabinetStatisticsAiResponseToolsResponseDto>;
     /**
-     *
+     * Статистика исходящих сообщений по времени каждого действия
      */
     getMessagesRaw(requestParameters: GetMessagesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MessageStatisticsResponseDto>>;
     /**
-     *
+     * Статистика исходящих сообщений по времени каждого действия
      */
     getMessages(requestParameters: GetMessagesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MessageStatisticsResponseDto>;
     /**
-     * , . AI- summary.ai_response_costs.average_direct_credits_per_response.
-     *
+     * Возвращает основные карточки, прогноз баланса и состояние базы контактов. Полная средняя стоимость одного завершённого AI-ответа находится в summary.ai_response_costs.average_direct_credits_per_response.
+     * Обзор статистики кабинета
      */
     getOverviewRaw(requestParameters: GetOverviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CabinetStatisticsOverviewResponseDto>>;
     /**
-     * , . AI- summary.ai_response_costs.average_direct_credits_per_response.
-     *
+     * Возвращает основные карточки, прогноз баланса и состояние базы контактов. Полная средняя стоимость одного завершённого AI-ответа находится в summary.ai_response_costs.average_direct_credits_per_response.
+     * Обзор статистики кабинета
      */
     getOverview(requestParameters: GetOverviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CabinetStatisticsOverviewResponseDto>;
     /**
-     * , .
-     *
+     * Возвращает карточки контактов, состояние базы и графики подписок.
+     * Статистика контактов
      */
     statisticsGetContactsRaw(requestParameters: StatisticsGetContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CabinetStatisticsContactsResponseDto>>;
     /**
-     * , .
-     *
+     * Возвращает карточки контактов, состояние базы и графики подписок.
+     * Статистика контактов
      */
     statisticsGetContacts(requestParameters: StatisticsGetContactsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CabinetStatisticsContactsResponseDto>;
     /**
-     * . . AI-.
-     *
+     * Длительность и кредиты голосовых сессий. Эти списания входят в общие расходы. Работа агента и его инструментов учитывается отдельно в обычных AI-ответах.
+     * Расходы на живое голосовое общение
      */
     statisticsGetLiveVoiceRaw(requestParameters: StatisticsGetLiveVoiceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LiveVoiceStatisticsDto>>;
     /**
-     * . . AI-.
-     *
+     * Длительность и кредиты голосовых сессий. Эти списания входят в общие расходы. Работа агента и его инструментов учитывается отдельно в обычных AI-ответах.
+     * Расходы на живое голосовое общение
      */
     statisticsGetLiveVoice(requestParameters: StatisticsGetLiveVoiceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LiveVoiceStatisticsDto>;
 }

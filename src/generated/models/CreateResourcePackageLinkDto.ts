@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,25 +14,25 @@
 
 import { mapValues } from '../runtime';
 /**
- * CreateResourcePackageLinkDto.
+ * Поле CreateResourcePackageLinkDto.
  * @export
  * @interface CreateResourcePackageLinkDto
  */
 export interface CreateResourcePackageLinkDto {
     /**
-     * UUID . .
+     * UUID попытки создания ссылки. Повтор возвращает ранее созданную ссылку.
      * @type {string}
      * @memberof CreateResourcePackageLinkDto
      */
     requestId?: string;
     /**
-     * ,
+     * Раздел кабинета, где создана ссылка
      * @type {string}
      * @memberof CreateResourcePackageLinkDto
      */
     sourceSection?: CreateResourcePackageLinkDtoSourceSectionEnum;
     /**
-     * . 7 . never .
+     * Срок действия ссылки. По умолчанию 7 дней. Значение never делает ссылку бессрочной.
      * @type {string}
      * @memberof CreateResourcePackageLinkDto
      */

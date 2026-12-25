@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,13 +22,13 @@ import {
 } from './DialogAiResponseQueueItemDto';
 
 /**
- * DialogAiResponseQueueDto.
+ * Поле DialogAiResponseQueueDto.
  * @export
  * @interface DialogAiResponseQueueDto
  */
 export interface DialogAiResponseQueueDto {
     /**
-     * 50 . ai_response_started , .
+     * До 50 ожидающих и выполняемых запросов этого диалога. Наличие ai_response_started означает, что запрос уже выполняется.
      * @type {Array<DialogAiResponseQueueItemDto>}
      * @memberof DialogAiResponseQueueDto
      */

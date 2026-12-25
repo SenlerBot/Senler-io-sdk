@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,19 +14,19 @@
 
 import { mapValues } from '../runtime';
 /**
- * AutomationTableResultFieldDto.
+ * Поле AutomationTableResultFieldDto.
  * @export
  * @interface AutomationTableResultFieldDto
  */
 export interface AutomationTableResultFieldDto {
     /**
-     * , 0 (A = 0, B = 1).
+     * Абсолютный индекс столбца найденной строки, начиная с 0 (A = 0, B = 1).
      * @type {number}
      * @memberof AutomationTableResultFieldDto
      */
     columnIndex: number;
     /**
-     * . {{run.current_item.customer_name}}.
+     * Имя поля в объекте результата. Используется в путях вида {{run.current_item.customer_name}}.
      * @type {string}
      * @memberof AutomationTableResultFieldDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -13,49 +13,49 @@ import type { WidgetCustomActionCapabilityDto } from './WidgetCustomActionCapabi
 import type { EventSourceWidgetContextItemDto } from './EventSourceWidgetContextItemDto';
 import type { WidgetRequestContextDto } from './WidgetRequestContextDto';
 /**
- * EventSourceWidgetContactDataDto.
+ * Поле EventSourceWidgetContactDataDto.
  * @export
  * @interface EventSourceWidgetContactDataDto
  */
 export interface EventSourceWidgetContactDataDto {
     /**
-     * .
+     * Доступность встроенного интерфейса виджета в момент исходного обращения.
      * @type {boolean}
      * @memberof EventSourceWidgetContactDataDto
      */
     builtInUi?: boolean;
     /**
-     *
+     * Параметры запроса виджета
      * @type {WidgetRequestContextDto}
      * @memberof EventSourceWidgetContactDataDto
      */
     request?: WidgetRequestContextDto;
     /**
-     * ID
+     * ID контакта исходного сообщения виджета
      * @type {string}
      * @memberof EventSourceWidgetContactDataDto
      */
     contactId: string;
     /**
-     * ID
+     * ID пользователя виджета
      * @type {string}
      * @memberof EventSourceWidgetContactDataDto
      */
     userId?: string;
     /**
-     * ,
+     * Единый массив тегов контекста, приложенных к сообщению виджета
      * @type {Array<EventSourceWidgetContextItemDto>}
      * @memberof EventSourceWidgetContactDataDto
      */
     contextItems?: Array<EventSourceWidgetContextItemDto>;
     /**
-     * Custom actions host-, .
+     * Custom actions host-страницы, доступные виджету в момент события.
      * @type {Array<WidgetCustomActionCapabilityDto>}
      * @memberof EventSourceWidgetContactDataDto
      */
     customActions?: Array<WidgetCustomActionCapabilityDto>;
     /**
-     * title/description custom_actions. , ru+en.
+     * Язык title/description у custom_actions. Если не указан, агент использует двуязычный поисковый запрос ru+en.
      * @type {string}
      * @memberof EventSourceWidgetContactDataDto
      */

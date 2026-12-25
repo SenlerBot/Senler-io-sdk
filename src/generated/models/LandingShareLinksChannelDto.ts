@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,49 +29,49 @@ import {
 } from './LandingShareLinksChannelDtoOpeningLinksInner';
 
 /**
- * LandingShareLinksChannelDto.
+ * Поле LandingShareLinksChannelDto.
  * @export
  * @interface LandingShareLinksChannelDto
  */
 export interface LandingShareLinksChannelDto {
     /**
-     * ID
+     * Внутренний ID канала
      * @type {string}
      * @memberof LandingShareLinksChannelDto
      */
     channelId: string;
     /**
-     * ID
+     * Публичный ID канала
      * @type {string}
      * @memberof LandingShareLinksChannelDto
      */
     channelPublicId: string;
     /**
-     * : vk, tg, max.
+     * Допустимые значения: vk, tg, max.
      * @type {string}
      * @memberof LandingShareLinksChannelDto
      */
     channelType: LandingShareLinksChannelDtoChannelTypeEnum;
     /**
-     *
+     * Аватар канала
      * @type {string}
      * @memberof LandingShareLinksChannelDto
      */
     avatarUrl: string | null;
     /**
-     *
+     * Отображаемое название канала
      * @type {string}
      * @memberof LandingShareLinksChannelDto
      */
     label: string;
     /**
-     *
+     * Способы открыть этот лендинг через канал
      * @type {Array<LandingShareLinksChannelDtoOpeningLinksInner>}
      * @memberof LandingShareLinksChannelDto
      */
     openingLinks: Array<LandingShareLinksChannelDtoOpeningLinksInner>;
     /**
-     * . .
+     * Прямые способы подписки. Заполняются только для лендинга агента и каналов его единственного действия подписки.
      * @type {Array<DirectSubscriptionChannelLinksDtoSubscriptionLinksInner>}
      * @memberof LandingShareLinksChannelDto
      */

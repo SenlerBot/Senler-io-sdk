@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,55 +10,55 @@
  * Do not edit the class manually.
  */
 /**
- * ProjectUsageStats.
+ * Поле ProjectUsageStats.
  * @export
  * @interface ProjectUsageStats
  */
 export interface ProjectUsageStats {
     /**
-     * ID
+     * ID проекта
      * @type {string}
      * @memberof ProjectUsageStats
      */
     projectId: string;
     /**
-     *
+     * Название проекта
      * @type {string}
      * @memberof ProjectUsageStats
      */
     projectName?: string;
     /**
-     * URL
+     * URL аватара проекта
      * @type {string}
      * @memberof ProjectUsageStats
      */
     projectAvatarUrl?: string | null;
     /**
-     *
+     * Количество событий
      * @type {number}
      * @memberof ProjectUsageStats
      */
     eventsCount: number;
     /**
-     *
+     * Количество диалогов
      * @type {number}
      * @memberof ProjectUsageStats
      */
     dialogsCount: number;
     /**
-     * , (/); : 1.25 = 125
+     * Затраты провайдера, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof ProjectUsageStats
      */
     providerCost: number;
     /**
-     * : RUB USD . ; financial.client.rub_projects_money, usd_projects_money total_rub.
+     * Сумма минимальных денежных единиц событий без конвертации: копейки RUB и центы USD могут смешиваться. Не трактуйте как сумму в одной валюте; используйте financial.client.rub_projects_money, usd_projects_money или total_rub.
      * @type {number}
      * @memberof ProjectUsageStats
      */
     clientCost: number;
     /**
-     *
+     * Процент от общего
      * @type {number}
      * @memberof ProjectUsageStats
      */

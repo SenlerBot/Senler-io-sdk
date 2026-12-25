@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,43 +11,43 @@
  */
 import type { McpServerResponseDto } from './McpServerResponseDto';
 /**
- * PaginatedServersResponseDto.
+ * Поле PaginatedServersResponseDto.
  * @export
  * @interface PaginatedServersResponseDto
  */
 export interface PaginatedServersResponseDto {
     /**
-     * MCP
+     * Список MCP серверов
      * @type {Array<McpServerResponseDto>}
      * @memberof PaginatedServersResponseDto
      */
     items: Array<McpServerResponseDto>;
     /**
-     * MCP
+     * Общее количество MCP серверов
      * @type {number}
      * @memberof PaginatedServersResponseDto
      */
     total: number;
     /**
-     *
+     * Номер текущей страницы
      * @type {number}
      * @memberof PaginatedServersResponseDto
      */
     page: number;
     /**
-     *
+     * Количество элементов на странице
      * @type {number}
      * @memberof PaginatedServersResponseDto
      */
     limit: number;
     /**
-     *
+     * Общее количество страниц
      * @type {number}
      * @memberof PaginatedServersResponseDto
      */
     totalPages: number;
     /**
-     *
+     * Есть ли следующая страница
      * @type {boolean}
      * @memberof PaginatedServersResponseDto
      */

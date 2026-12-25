@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,31 +10,31 @@
  * Do not edit the class manually.
  */
 /**
- * AppSourceProjectResponseDto.
+ * Поле AppSourceProjectResponseDto.
  * @export
  * @interface AppSourceProjectResponseDto
  */
 export interface AppSourceProjectResponseDto {
     /**
-     * ID -
+     * ID проекта-источника приложения
      * @type {string}
      * @memberof AppSourceProjectResponseDto
      */
     id: string;
     /**
-     * -
+     * Название проекта-источника приложения
      * @type {string}
      * @memberof AppSourceProjectResponseDto
      */
     name: string;
     /**
-     * URL -
+     * URL аватарки проекта-источника
      * @type {string}
      * @memberof AppSourceProjectResponseDto
      */
     avatarUrl: string | null;
     /**
-     * -
+     * Количество участников проекта-источника
      * @type {number}
      * @memberof AppSourceProjectResponseDto
      */

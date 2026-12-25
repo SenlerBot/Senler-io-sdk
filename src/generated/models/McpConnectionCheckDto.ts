@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,25 +14,25 @@
 
 import { mapValues } from '../runtime';
 /**
- * McpConnectionCheckDto.
+ * Поле McpConnectionCheckDto.
  * @export
  * @interface McpConnectionCheckDto
  */
 export interface McpConnectionCheckDto {
     /**
-     *
+     * Результат запроса каталога инструментов
      * @type {string}
      * @memberof McpConnectionCheckDto
      */
     status: McpConnectionCheckDtoStatusEnum;
     /**
-     *
+     * Время проверки подключения
      * @type {Date}
      * @memberof McpConnectionCheckDto
      */
     checkedAt: Date;
     /**
-     *
+     * Число доступных инструментов при успешном подключении
      * @type {number}
      * @memberof McpConnectionCheckDto
      */

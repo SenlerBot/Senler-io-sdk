@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,25 +11,25 @@
  */
 import type { FunnelStageDto } from './FunnelStageDto';
 /**
- * FunnelOptionDto.
+ * Поле FunnelOptionDto.
  * @export
  * @interface FunnelOptionDto
  */
 export interface FunnelOptionDto {
     /**
-     * ID
+     * ID воронки
      * @type {string}
      * @memberof FunnelOptionDto
      */
     id: string;
     /**
-     *
+     * Название воронки
      * @type {string}
      * @memberof FunnelOptionDto
      */
     name: string;
     /**
-     *
+     * Этапы
      * @type {Array<FunnelStageDto>}
      * @memberof FunnelOptionDto
      */

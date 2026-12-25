@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,43 +10,43 @@
  * Do not edit the class manually.
  */
 /**
- * CreateAutomationEdgeDto.
+ * Поле CreateAutomationEdgeDto.
  * @export
  * @interface CreateAutomationEdgeDto
  */
 export interface CreateAutomationEdgeDto {
     /**
-     * UUID .
+     * Стабильный UUID связи.
      * @type {string}
      * @memberof CreateAutomationEdgeDto
      */
     edgeId?: string;
     /**
-     * UUID .
+     * UUID исходного узла.
      * @type {string}
      * @memberof CreateAutomationEdgeDto
      */
     sourceNodeId: string;
     /**
-     * UUID .
+     * UUID целевого узла.
      * @type {string}
      * @memberof CreateAutomationEdgeDto
      */
     targetNodeId: string;
     /**
-     * source_node_id (), target_node_id () source_port ( ). . from_port to_port . reply . branch:<branch_id> ID config.ai_branches otherwise . getAutomationNodes allowed_source_ports. next, .
+     * Передайте source_node_id (откуда), target_node_id (куда) и source_port (выход исходного шага). У целевого шага вход один. Полей from_port и to_port нет. Используйте reply для ответа пользователя на сообщение с включённым ожиданием. Для условия ИИ используйте branch:<branch_id> с ID из config.ai_branches либо otherwise для резервной ветки. Перед соединением вызовите getAutomationNodes для исходного шага и скопируйте нужное значение из allowed_source_ports. Для обычного продолжения используйте next, если он есть в списке.
      * @type {string}
      * @memberof CreateAutomationEdgeDto
      */
     sourcePort: string;
     /**
-     * .
+     * Порядок ветки.
      * @type {number}
      * @memberof CreateAutomationEdgeDto
      */
     order?: number;
     /**
-     * UUID .
+     * Идемпотентный UUID операции.
      * @type {string}
      * @memberof CreateAutomationEdgeDto
      */

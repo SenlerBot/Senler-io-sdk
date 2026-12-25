@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,31 +11,31 @@
  */
 import type { ContactVariableDefinitionResponseDto } from './ContactVariableDefinitionResponseDto';
 /**
- * ContactVariableDefinitionListResponseDto.
+ * Поле ContactVariableDefinitionListResponseDto.
  * @export
  * @interface ContactVariableDefinitionListResponseDto
  */
 export interface ContactVariableDefinitionListResponseDto {
     /**
-     *
+     * Определения переменных контактов на текущей странице
      * @type {Array<ContactVariableDefinitionResponseDto>}
      * @memberof ContactVariableDefinitionListResponseDto
      */
     items: Array<ContactVariableDefinitionResponseDto>;
     /**
-     *
+     * Общее количество определений
      * @type {number}
      * @memberof ContactVariableDefinitionListResponseDto
      */
     total: number;
     /**
-     *
+     * Текущая страница
      * @type {number}
      * @memberof ContactVariableDefinitionListResponseDto
      */
     page: number;
     /**
-     *
+     * Количество элементов на странице
      * @type {number}
      * @memberof ContactVariableDefinitionListResponseDto
      */

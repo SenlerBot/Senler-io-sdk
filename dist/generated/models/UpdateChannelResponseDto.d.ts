@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,25 +11,25 @@
  */
 import type { ChannelResponseDto } from './ChannelResponseDto';
 /**
- * UpdateChannelResponseDto.
+ * Поле UpdateChannelResponseDto.
  * @export
  * @interface UpdateChannelResponseDto
  */
 export interface UpdateChannelResponseDto {
     /**
-     *
+     * Обновленный канал
      * @type {ChannelResponseDto}
      * @memberof UpdateChannelResponseDto
      */
     channel: ChannelResponseDto;
     /**
-     * HTML ( widget )
+     * HTML код виджета (только для widget каналов)
      * @type {string}
      * @memberof UpdateChannelResponseDto
      */
     widgetCode?: string;
     /**
-     * URL iframe ( widget )
+     * URL для iframe виджета (только для widget каналов)
      * @type {string}
      * @memberof UpdateChannelResponseDto
      */

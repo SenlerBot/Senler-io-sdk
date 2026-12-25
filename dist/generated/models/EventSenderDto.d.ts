@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,37 +11,37 @@
  */
 import type { EventSenderProfileDto } from './EventSenderProfileDto';
 /**
- * EventSenderDto.
+ * Поле EventSenderDto.
  * @export
  * @interface EventSenderDto
  */
 export interface EventSenderDto {
     /**
-     * ID (agent_id, contact_id, user_id, channel_id, space_id, app_id, api_key_id, delivery_id)
+     * ID отправителя (agent_id, contact_id, user_id, channel_id, space_id, app_id, api_key_id, delivery_id)
      * @type {string}
      * @memberof EventSenderDto
      */
     id: string;
     /**
-     *
+     * Тип отправителя
      * @type {string}
      * @memberof EventSenderDto
      */
     type: EventSenderDtoTypeEnum;
     /**
-     * ID
+     * Внешний ID отправителя на платформе
      * @type {string}
      * @memberof EventSenderDto
      */
     externalId?: string;
     /**
-     *
+     * Отправитель отмечен как оператор проекта
      * @type {boolean}
      * @memberof EventSenderDto
      */
     isProjectOperator?: boolean;
     /**
-     * Read-side ,
+     * Read-side профиль отправителя, вычисленный при выдаче ответа
      * @type {EventSenderProfileDto}
      * @memberof EventSenderDto
      */

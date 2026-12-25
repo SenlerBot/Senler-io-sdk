@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,61 +14,61 @@
 
 import { mapValues } from '../runtime';
 /**
- * ContactsSegmentOperationProcessResultDto.
+ * Поле ContactsSegmentOperationProcessResultDto.
  * @export
  * @interface ContactsSegmentOperationProcessResultDto
  */
 export interface ContactsSegmentOperationProcessResultDto {
     /**
-     *
+     * Добавлено в сегмент
      * @type {number}
      * @memberof ContactsSegmentOperationProcessResultDto
      */
     added: number;
     /**
-     *
+     * Удалено из сегмента
      * @type {number}
      * @memberof ContactsSegmentOperationProcessResultDto
      */
     removed: number;
     /**
-     *
+     * Действия сегмента применены к диалогу
      * @type {number}
      * @memberof ContactsSegmentOperationProcessResultDto
      */
     actionsApplied: number;
     /**
-     *
+     * Агентов назначено в диалоги
      * @type {number}
      * @memberof ContactsSegmentOperationProcessResultDto
      */
     agentsAssigned: number;
     /**
-     *
+     * Вызовов агентов запущено
      * @type {number}
      * @memberof ContactsSegmentOperationProcessResultDto
      */
     agentsInvoked: number;
     /**
-     *
+     * Запусков автоматизаций создано
      * @type {number}
      * @memberof ContactsSegmentOperationProcessResultDto
      */
     automationsStarted: number;
     /**
-     *
+     * Пропущено без изменения
      * @type {number}
      * @memberof ContactsSegmentOperationProcessResultDto
      */
     skipped: number;
     /**
-     *
+     * Ошибок обработки
      * @type {number}
      * @memberof ContactsSegmentOperationProcessResultDto
      */
     failed: number;
     /**
-     *
+     * Время выполнения в миллисекундах
      * @type {number}
      * @memberof ContactsSegmentOperationProcessResultDto
      */

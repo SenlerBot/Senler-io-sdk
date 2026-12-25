@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,19 +10,19 @@
  * Do not edit the class manually.
  */
 /**
- * NamedRemoveSegmentActionDto.
+ * Поле NamedRemoveSegmentActionDto.
  * @export
  * @interface NamedRemoveSegmentActionDto
  */
 export interface NamedRemoveSegmentActionDto {
     /**
-     * ID .
+     * ID сегмента этого проекта.
      * @type {string}
      * @memberof NamedRemoveSegmentActionDto
      */
     segmentId: string;
     /**
-     * : remove-from-segment.
+     * Допустимые значения: remove-from-segment.
      * @type {string}
      * @memberof NamedRemoveSegmentActionDto
      */

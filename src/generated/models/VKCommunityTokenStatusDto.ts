@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,37 +14,37 @@
 
 import { mapValues } from '../runtime';
 /**
- * VKCommunityTokenStatusDto.
+ * Поле VKCommunityTokenStatusDto.
  * @export
  * @interface VKCommunityTokenStatusDto
  */
 export interface VKCommunityTokenStatusDto {
     /**
-     * VK.
+     * Состояние токена сообщества VK.
      * @type {string}
      * @memberof VKCommunityTokenStatusDto
      */
     status?: VKCommunityTokenStatusDtoStatusEnum;
     /**
-     * VK.
+     * Есть активный токен сообщества VK.
      * @type {boolean}
      * @memberof VKCommunityTokenStatusDto
      */
     hasActiveToken?: boolean;
     /**
-     * VK .
+     * Активный токен сообщества VK валиден.
      * @type {boolean}
      * @memberof VKCommunityTokenStatusDto
      */
     isValid?: boolean;
     /**
-     * .
+     * Последняя подтверждённая ошибка токена сообщества.
      * @type {string}
      * @memberof VKCommunityTokenStatusDto
      */
     validationError?: string;
     /**
-     * .
+     * Время последней проверки токена сообщества.
      * @type {string}
      * @memberof VKCommunityTokenStatusDto
      */

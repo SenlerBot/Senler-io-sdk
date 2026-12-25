@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,13 +11,13 @@
  */
 import type { ProjectResponseDto } from './ProjectResponseDto';
 /**
- * ProjectConfirmAvatarUploadResponseDto.
+ * Поле ProjectConfirmAvatarUploadResponseDto.
  * @export
  * @interface ProjectConfirmAvatarUploadResponseDto
  */
 export interface ProjectConfirmAvatarUploadResponseDto {
     /**
-     * avatar_url
+     * Обновленный проект с новым avatar_url
      * @type {ProjectResponseDto}
      * @memberof ProjectConfirmAvatarUploadResponseDto
      */

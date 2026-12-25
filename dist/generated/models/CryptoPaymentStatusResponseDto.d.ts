@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,85 +10,85 @@
  * Do not edit the class manually.
  */
 /**
- * CryptoPaymentStatusResponseDto.
+ * Поле CryptoPaymentStatusResponseDto.
  * @export
  * @interface CryptoPaymentStatusResponseDto
  */
 export interface CryptoPaymentStatusResponseDto {
     /**
-     * ID
+     * ID заказа
      * @type {string}
      * @memberof CryptoPaymentStatusResponseDto
      */
     orderId: string;
     /**
-     * ID crypto intent
+     * ID активного crypto intent
      * @type {string}
      * @memberof CryptoPaymentStatusResponseDto
      */
     intentId: string | null;
     /**
-     * on-chain ID
+     * Целочисленный on-chain ID
      * @type {string}
      * @memberof CryptoPaymentStatusResponseDto
      */
     onchainPaymentId: string | null;
     /**
-     *
+     * Криптопровайдер
      * @type {string}
      * @memberof CryptoPaymentStatusResponseDto
      */
     provider: CryptoPaymentStatusResponseDtoProviderEnum;
     /**
-     *
+     * Пользовательский статус криптоплатежа
      * @type {string}
      * @memberof CryptoPaymentStatusResponseDto
      */
     status: CryptoPaymentStatusResponseDtoStatusEnum;
     /**
-     *
+     * Статус обычного заказа
      * @type {string}
      * @memberof CryptoPaymentStatusResponseDto
      */
     orderStatus: CryptoPaymentStatusResponseDtoOrderStatusEnum;
     /**
-     * -
+     * Хеш блокчейн-транзакции
      * @type {string}
      * @memberof CryptoPaymentStatusResponseDto
      */
     txHash: string | null;
     /**
-     *
+     * Текущее количество подтверждений
      * @type {number}
      * @memberof CryptoPaymentStatusResponseDto
      */
     confirmations: number | null;
     /**
-     *
+     * Необходимое количество подтверждений
      * @type {number}
      * @memberof CryptoPaymentStatusResponseDto
      */
     requiredConfirmations: number | null;
     /**
-     * atomic units
+     * Полученная сумма в atomic units
      * @type {string}
      * @memberof CryptoPaymentStatusResponseDto
      */
     amountUnits: string | null;
     /**
-     * intent
+     * Время истечения intent
      * @type {Date}
      * @memberof CryptoPaymentStatusResponseDto
      */
     expiresAt: Date | null;
     /**
-     *
+     * Требуется ручная сверка платежа
      * @type {boolean}
      * @memberof CryptoPaymentStatusResponseDto
      */
     reconciliationRequired: boolean;
     /**
-     *
+     * Причина ручной сверки
      * @type {string}
      * @memberof CryptoPaymentStatusResponseDto
      */

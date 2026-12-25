@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,49 +10,49 @@
  * Do not edit the class manually.
  */
 /**
- * CreateDealTaskDto.
+ * Поле CreateDealTaskDto.
  * @export
  * @interface CreateDealTaskDto
  */
 export interface CreateDealTaskDto {
     /**
-     * .
+     * Уникальный ключ команды. При повторной отправке сохраните тот же ключ
      * @type {string}
      * @memberof CreateDealTaskDto
      */
     commandId: string;
     /**
-     *
+     * Текущая версия записи для проверки конкурентных изменений
      * @type {number}
      * @memberof CreateDealTaskDto
      */
     revision: number;
     /**
-     *
+     * Сделка
      * @type {string}
      * @memberof CreateDealTaskDto
      */
     dealId: string;
     /**
-     *
+     * Название
      * @type {string}
      * @memberof CreateDealTaskDto
      */
     title: string;
     /**
-     *
+     * Вид операции или задачи
      * @type {string}
      * @memberof CreateDealTaskDto
      */
     kind: CreateDealTaskDtoKindEnum;
     /**
-     *
+     * Срок выполнения
      * @type {Date}
      * @memberof CreateDealTaskDto
      */
     dueAt: Date;
     /**
-     *
+     * Ответственный участник проекта
      * @type {string}
      * @memberof CreateDealTaskDto
      */

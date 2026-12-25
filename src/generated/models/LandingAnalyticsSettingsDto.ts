@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,79 +14,79 @@
 
 import { mapValues } from '../runtime';
 /**
- * LandingAnalyticsSettingsDto.
+ * Поле LandingAnalyticsSettingsDto.
  * @export
  * @interface LandingAnalyticsSettingsDto
  */
 export interface LandingAnalyticsSettingsDto {
     /**
-     * ; null
+     * Идентификатор Яндекс Метрики; null при отсутствии
      * @type {string}
      * @memberof LandingAnalyticsSettingsDto
      */
     yandexMetrikaId: string | null;
     /**
-     *
+     * Включено подключение Яндекс Метрики
      * @type {boolean}
      * @memberof LandingAnalyticsSettingsDto
      */
     yandexMetrikaEnabled: boolean;
     /**
-     *
+     * Включён Вебвизор Яндекс Метрики
      * @type {boolean}
      * @memberof LandingAnalyticsSettingsDto
      */
     yandexMetrikaWebvisorEnabled: boolean;
     /**
-     *
+     * Включена карта кликов Яндекс Метрики
      * @type {boolean}
      * @memberof LandingAnalyticsSettingsDto
      */
     yandexMetrikaClickmapEnabled: boolean;
     /**
-     * Google Analytics 4; null
+     * Идентификатор Google Analytics 4; null при отсутствии
      * @type {string}
      * @memberof LandingAnalyticsSettingsDto
      */
     googleAnalyticsId: string | null;
     /**
-     * Google Analytics 4
+     * Включено подключение Google Analytics 4
      * @type {boolean}
      * @memberof LandingAnalyticsSettingsDto
      */
     googleAnalyticsEnabled: boolean;
     /**
-     * Facebook (Meta); null
+     * Идентификатор пикселя Facebook (Meta); null при отсутствии
      * @type {string}
      * @memberof LandingAnalyticsSettingsDto
      */
     facebookPixelId: string | null;
     /**
-     * Facebook (Meta)
+     * Включено подключение пикселя Facebook (Meta)
      * @type {boolean}
      * @memberof LandingAnalyticsSettingsDto
      */
     facebookPixelEnabled: boolean;
     /**
-     * Google Tag Manager; null
+     * Идентификатор Google Tag Manager; null при отсутствии
      * @type {string}
      * @memberof LandingAnalyticsSettingsDto
      */
     googleTagManagerId: string | null;
     /**
-     * Google Tag Manager
+     * Включено подключение Google Tag Manager
      * @type {boolean}
      * @memberof LandingAnalyticsSettingsDto
      */
     googleTagManagerEnabled: boolean;
     /**
-     * VK ; null
+     * Идентификатор пикселя VK Рекламы; null при отсутствии
      * @type {string}
      * @memberof LandingAnalyticsSettingsDto
      */
     vkAdsPixelId: string | null;
     /**
-     * VK
+     * Включено подключение пикселя VK Рекламы
      * @type {boolean}
      * @memberof LandingAnalyticsSettingsDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,31 +11,31 @@
  */
 import type { LocalizedTextDto } from './LocalizedTextDto';
 /**
- * UpdateCustomInstructionStepDto.
+ * Поле UpdateCustomInstructionStepDto.
  * @export
  * @interface UpdateCustomInstructionStepDto
  */
 export interface UpdateCustomInstructionStepDto {
     /**
-     *
+     * Заголовок шага настройки
      * @type {LocalizedTextDto}
      * @memberof UpdateCustomInstructionStepDto
      */
     title: LocalizedTextDto;
     /**
-     * . custom_instruction .
+     * Обязательно ли выполнить шаг настройки. Для custom_instruction значение не используется.
      * @type {boolean}
      * @memberof UpdateCustomInstructionStepDto
      */
     isRequired?: boolean;
     /**
-     *
+     * Порядок отображения шага
      * @type {number}
      * @memberof UpdateCustomInstructionStepDto
      */
     order?: number;
     /**
-     * , , null, . .
+     * Передайте оба перевода, чтобы заменить описание, или null, чтобы удалить его. Без этого поля описание сохранится.
      * @type {LocalizedTextDto}
      * @memberof UpdateCustomInstructionStepDto
      */

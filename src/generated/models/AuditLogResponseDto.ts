@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,97 +29,97 @@ import {
 } from './AuditChangeDto';
 
 /**
- * AuditLogResponseDto.
+ * Поле AuditLogResponseDto.
  * @export
  * @interface AuditLogResponseDto
  */
 export interface AuditLogResponseDto {
     /**
-     * ID .
+     * ID записи аудита.
      * @type {string}
      * @memberof AuditLogResponseDto
      */
     id: string;
     /**
-     * ID .
+     * ID проекта.
      * @type {string}
      * @memberof AuditLogResponseDto
      */
     projectId: string;
     /**
-     * ( actor_type)
+     * Кто выполнил действие (резолвлено по actor_type)
      * @type {AuditActorDto}
      * @memberof AuditLogResponseDto
      */
     actor: AuditActorDto;
     /**
-     * , .
+     * Тип участника, который выполнил действие.
      * @type {string}
      * @memberof AuditLogResponseDto
      */
     actorType: AuditLogResponseDtoActorTypeEnum;
     /**
-     * , . MCP- -.
+     * Актор, который выполнил действие от имени основного автора. Для пользовательских MCP-запросов — ИИ-агент.
      * @type {AuditActorDto}
      * @memberof AuditLogResponseDto
      */
     delegatedActor?: AuditActorDto | null;
     /**
-     * . null .
+     * Тип делегированного актора. null для обычных действий без делегирования.
      * @type {string}
      * @memberof AuditLogResponseDto
      */
     delegatedActorType?: AuditLogResponseDtoDelegatedActorTypeEnum | null;
     /**
-     *
+     * Тип изменённой сущности
      * @type {string}
      * @memberof AuditLogResponseDto
      */
     entityType: AuditLogResponseDtoEntityTypeEnum;
     /**
-     * ID .
+     * ID изменённой сущности.
      * @type {string}
      * @memberof AuditLogResponseDto
      */
     entityId: string;
     /**
-     * (null )
+     * Имя сущности (null если удалена)
      * @type {string}
      * @memberof AuditLogResponseDto
      */
     entityName?: string | null;
     /**
-     * .
+     * Тип действия.
      * @type {string}
      * @memberof AuditLogResponseDto
      */
     action: AuditLogResponseDtoActionEnum;
     /**
-     * , diff
+     * Предметный код события для действий, которые не выражаются обычным diff
      * @type {string}
      * @memberof AuditLogResponseDto
      */
     eventType?: AuditLogResponseDtoEventTypeEnum | null;
     /**
-     * payload
+     * Машиночитаемые данные предметного события без больших payload и секретов
      * @type {{ [key: string]: any; }}
      * @memberof AuditLogResponseDto
      */
     eventData?: { [key: string]: any; } | null;
     /**
-     * . , ; entity_name.
+     * Полное человекочитаемое описание предметного события на языке запроса. Уже содержит название целевой сущности, когда оно нужно; клиенту не следует дописывать entity_name.
      * @type {string}
      * @memberof AuditLogResponseDto
      */
     eventSummary?: string | null;
     /**
-     *
+     * Список изменённых полей
      * @type {Array<AuditChangeDto>}
      * @memberof AuditLogResponseDto
      */
     changes: Array<AuditChangeDto>;
     /**
-     * .
+     * Дата действия.
      * @type {Date}
      * @memberof AuditLogResponseDto
      */

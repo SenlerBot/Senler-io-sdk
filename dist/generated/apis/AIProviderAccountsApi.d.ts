@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -49,73 +49,73 @@ export interface UpdateAiProviderCredentialsPolicyRequest {
  */
 export declare class AIProviderAccountsApi extends runtime.BaseAPI {
     /**
-     * .
-     * -
+     * Повторно проверяет сохранённый ключ и обновляет его состояние.
+     * Проверить подключённый ключ ИИ-провайдера
      */
     aiProviderCredentialsTestRaw(requestParameters: AiProviderCredentialsTestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectAiProviderCredentialResponseDto>>;
     /**
-     * .
-     * -
+     * Повторно проверяет сохранённый ключ и обновляет его состояние.
+     * Проверить подключённый ключ ИИ-провайдера
      */
     aiProviderCredentialsTest(requestParameters: AiProviderCredentialsTestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectAiProviderCredentialResponseDto>;
     /**
-     * .
-     * -
+     * Удаляет зашифрованный ключ выбранного провайдера из проекта.
+     * Отключить аккаунт ИИ-провайдера
      */
     deleteAiProviderCredentialsRaw(requestParameters: DeleteAiProviderCredentialsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SuccessResponseDto>>;
     /**
-     * .
-     * -
+     * Удаляет зашифрованный ключ выбранного провайдера из проекта.
+     * Отключить аккаунт ИИ-провайдера
      */
     deleteAiProviderCredentials(requestParameters: DeleteAiProviderCredentialsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuccessResponseDto>;
     /**
-     * .
-     * OpenAI OpenRouter
+     * Возвращает право тарифа и безопасные маски ключей без самих секретов.
+     * Получить подключённые аккаунты OpenAI и OpenRouter
      */
     getAiProviderCredentialsRaw(requestParameters: GetAiProviderCredentialsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectAiProviderCredentialsResponseDto>>;
     /**
-     * .
-     * OpenAI OpenRouter
+     * Возвращает право тарифа и безопасные маски ключей без самих секретов.
+     * Получить подключённые аккаунты OpenAI и OpenRouter
      */
     getAiProviderCredentials(requestParameters: GetAiProviderCredentialsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectAiProviderCredentialsResponseDto>;
     /**
-     * .
-     *
+     * Возвращает поддерживаемых провайдеров для формы подключения.
+     * Получить поддерживаемые собственные аккаунты ИИ
      */
     getAiProviderCredentialsProvidersRaw(requestParameters: GetAiProviderCredentialsProvidersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectAiProviderCatalogResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает поддерживаемых провайдеров для формы подключения.
+     * Получить поддерживаемые собственные аккаунты ИИ
      */
     getAiProviderCredentialsProviders(requestParameters: GetAiProviderCredentialsProvidersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectAiProviderCatalogResponseDto>;
     /**
-     * .
-     *
+     * Возвращает только признаки маршрута и провайдеров без масок ключей.
+     * Получить безопасное состояние маршрутизации моделей
      */
     getAiProviderCredentialsRoutingStatusRaw(requestParameters: GetAiProviderCredentialsRoutingStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectAiCredentialRoutingStatusResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает только признаки маршрута и провайдеров без масок ключей.
+     * Получить безопасное состояние маршрутизации моделей
      */
     getAiProviderCredentialsRoutingStatus(requestParameters: GetAiProviderCredentialsRoutingStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectAiCredentialRoutingStatusResponseDto>;
     /**
-     * .
-     * -
+     * Проверяет ключ у провайдера и сохраняет его в зашифрованном виде для проекта.
+     * Подключить или заменить ключ аккаунта ИИ-провайдера
      */
     updateAiProviderCredentialsRaw(requestParameters: UpdateAiProviderCredentialsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectAiProviderCredentialResponseDto>>;
     /**
-     * .
-     * -
+     * Проверяет ключ у провайдера и сохраняет его в зашифрованном виде для проекта.
+     * Подключить или заменить ключ аккаунта ИИ-провайдера
      */
     updateAiProviderCredentials(requestParameters: UpdateAiProviderCredentialsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectAiProviderCredentialResponseDto>;
     /**
-     * Senler.
-     *
+     * Сохраняет выбор собственных ключей и подстановки аккаунтов Senler.
+     * Изменить порядок использования аккаунтов ИИ
      */
     updateAiProviderCredentialsPolicyRaw(requestParameters: UpdateAiProviderCredentialsPolicyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectAiProviderCredentialsResponseDto>>;
     /**
-     * Senler.
-     *
+     * Сохраняет выбор собственных ключей и подстановки аккаунтов Senler.
+     * Изменить порядок использования аккаунтов ИИ
      */
     updateAiProviderCredentialsPolicy(requestParameters: UpdateAiProviderCredentialsPolicyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectAiProviderCredentialsResponseDto>;
 }

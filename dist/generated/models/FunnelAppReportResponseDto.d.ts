@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -13,55 +13,55 @@ import type { FunnelAppReportPointDto } from './FunnelAppReportPointDto';
 import type { FunnelAppReportRecordDto } from './FunnelAppReportRecordDto';
 import type { AppFunnelMetricDto } from './AppFunnelMetricDto';
 /**
- * FunnelAppReportResponseDto.
+ * Поле FunnelAppReportResponseDto.
  * @export
  * @interface FunnelAppReportResponseDto
  */
 export interface FunnelAppReportResponseDto {
     /**
-     *
+     * Выбранный показатель
      * @type {AppFunnelMetricDto}
      * @memberof FunnelAppReportResponseDto
      */
     metric: AppFunnelMetricDto;
     /**
-     *
+     * Режим статистики
      * @type {string}
      * @memberof FunnelAppReportResponseDto
      */
     mode: FunnelAppReportResponseDtoModeEnum;
     /**
-     *
+     * Актуальность данных у источника
      * @type {Date}
      * @memberof FunnelAppReportResponseDto
      */
     asOf: Date;
     /**
-     * . null , 0 .
+     * Итог источника за весь интервал. null означает отсутствие данных, 0 — измеренный ноль.
      * @type {number}
      * @memberof FunnelAppReportResponseDto
      */
     total: number | null;
     /**
-     *
+     * Значения по датам
      * @type {Array<FunnelAppReportPointDto>}
      * @memberof FunnelAppReportResponseDto
      */
     series: Array<FunnelAppReportPointDto>;
     /**
-     *
+     * Детализация с идентификаторами
      * @type {Array<FunnelAppReportRecordDto>}
      * @memberof FunnelAppReportResponseDto
      */
     records: Array<FunnelAppReportRecordDto>;
     /**
-     * , null
+     * Курсор следующей страницы, null для последней
      * @type {string}
      * @memberof FunnelAppReportResponseDto
      */
     nextCursor: string | null;
     /**
-     *
+     * Детализация охватывает все объекты отчёта
      * @type {boolean}
      * @memberof FunnelAppReportResponseDto
      */

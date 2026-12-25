@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,19 +10,19 @@
  * Do not edit the class manually.
  */
 /**
- * StartMigrationResponseDto.
+ * Поле StartMigrationResponseDto.
  * @export
  * @interface StartMigrationResponseDto
  */
 export interface StartMigrationResponseDto {
     /**
-     * ID
+     * ID процесса миграции
      * @type {string}
      * @memberof StartMigrationResponseDto
      */
     processId: string;
     /**
-     * ID
+     * ID нового канала
      * @type {string}
      * @memberof StartMigrationResponseDto
      */

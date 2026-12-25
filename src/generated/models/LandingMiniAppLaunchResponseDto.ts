@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,43 +14,43 @@
 
 import { mapValues } from '../runtime';
 /**
- * LandingMiniAppLaunchResponseDto.
+ * Поле LandingMiniAppLaunchResponseDto.
  * @export
  * @interface LandingMiniAppLaunchResponseDto
  */
 export interface LandingMiniAppLaunchResponseDto {
     /**
-     * : Telegram/MAX VK.
+     * Параметр запуска действия: короткий серверный контекст для Telegram/MAX или подписанный токен для VK.
      * @type {string}
      * @memberof LandingMiniAppLaunchResponseDto
      */
     launchParam: string;
     /**
-     * (utm_source).
+     * Разрешённый источник трафика (utm_source).
      * @type {string}
      * @memberof LandingMiniAppLaunchResponseDto
      */
     utmSource: string | null;
     /**
-     * (utm_medium).
+     * Разрешённый тип трафика (utm_medium).
      * @type {string}
      * @memberof LandingMiniAppLaunchResponseDto
      */
     utmMedium: string | null;
     /**
-     * (utm_campaign).
+     * Разрешённая кампания (utm_campaign).
      * @type {string}
      * @memberof LandingMiniAppLaunchResponseDto
      */
     utmCampaign: string | null;
     /**
-     * (utm_content).
+     * Разрешённый вариант материала (utm_content).
      * @type {string}
      * @memberof LandingMiniAppLaunchResponseDto
      */
     utmContent: string | null;
     /**
-     * (utm_term).
+     * Разрешённый ключ или аудитория (utm_term).
      * @type {string}
      * @memberof LandingMiniAppLaunchResponseDto
      */

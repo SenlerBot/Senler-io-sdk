@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,49 +14,49 @@ import type { StatisticsSummaryDto } from './StatisticsSummaryDto';
 import type { StatisticsContactBaseDto } from './StatisticsContactBaseDto';
 import type { StatisticsSourceFreshnessDto } from './StatisticsSourceFreshnessDto';
 /**
- * CabinetStatisticsOverviewResponseDto.
+ * Поле CabinetStatisticsOverviewResponseDto.
  * @export
  * @interface CabinetStatisticsOverviewResponseDto
  */
 export interface CabinetStatisticsOverviewResponseDto {
     /**
-     * ;
+     * Актуальность источников; задержка не скрывает накопленные данные
      * @type {Array<StatisticsSourceFreshnessDto>}
      * @memberof CabinetStatisticsOverviewResponseDto
      */
     freshness: Array<StatisticsSourceFreshnessDto>;
     /**
-     *
+     * Начало периода
      * @type {Date}
      * @memberof CabinetStatisticsOverviewResponseDto
      */
     periodStart: Date;
     /**
-     *
+     * Конец периода
      * @type {Date}
      * @memberof CabinetStatisticsOverviewResponseDto
      */
     periodEnd: Date;
     /**
-     *
+     * Гранулярность временного графика
      * @type {string}
      * @memberof CabinetStatisticsOverviewResponseDto
      */
     granularity: CabinetStatisticsOverviewResponseDtoGranularityEnum;
     /**
-     *
+     * Основные карточки статистики
      * @type {StatisticsSummaryDto}
      * @memberof CabinetStatisticsOverviewResponseDto
      */
     summary: StatisticsSummaryDto;
     /**
-     *
+     * Прогноз кредитного баланса
      * @type {StatisticsBalanceForecastDto}
      * @memberof CabinetStatisticsOverviewResponseDto
      */
     balanceForecast: StatisticsBalanceForecastDto;
     /**
-     *
+     * Текущее состояние базы контактов
      * @type {StatisticsContactBaseDto}
      * @memberof CabinetStatisticsOverviewResponseDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,13 +10,13 @@
  * Do not edit the class manually.
  */
 /**
- * TestProjectWebhookDto.
+ * Поле TestProjectWebhookDto.
  * @export
  * @interface TestProjectWebhookDto
  */
 export interface TestProjectWebhookDto {
     /**
-     * http: ; test . HTTP- . hermes : ; , .
+     * Для http: тип тестового события из подписки; без поля отправляется test с синтетическими данными. HTTP-тест не включает вебхук. Для hermes поле не передавать: проверяются все выбранные типы; ожидающая подключения подписка включается автоматически, ручная пауза сохраняется.
      * @type {string}
      * @memberof TestProjectWebhookDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,13 +10,13 @@
  * Do not edit the class manually.
  */
 /**
- * AdOperationResponseDto.
+ * Поле AdOperationResponseDto.
  * @export
  * @interface AdOperationResponseDto
  */
 export interface AdOperationResponseDto {
     /**
-     * ref .
+     * Зафиксированные при подтверждении аудитории по ref группы.
      * @type {{ [key: string]: string; }}
      * @memberof AdOperationResponseDto
      */
@@ -24,37 +24,37 @@ export interface AdOperationResponseDto {
         [key: string]: string;
     };
     /**
-     *
+     * Версия подтверждённого черновика
      * @type {number}
      * @memberof AdOperationResponseDto
      */
     draftRevision?: number;
     /**
-     *
+     * Идентификатор операции
      * @type {string}
      * @memberof AdOperationResponseDto
      */
     id: string;
     /**
-     *
+     * Кабинет
      * @type {string}
      * @memberof AdOperationResponseDto
      */
     accountId: string;
     /**
-     *
+     * Состояние
      * @type {string}
      * @memberof AdOperationResponseDto
      */
     status: string;
     /**
-     *
+     * Результат на площадке
      * @type {string}
      * @memberof AdOperationResponseDto
      */
     externalId?: string;
     /**
-     *
+     * Причина ошибки
      * @type {string}
      * @memberof AdOperationResponseDto
      */

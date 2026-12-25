@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,19 +10,19 @@
  * Do not edit the class manually.
  */
 /**
- * ProjectWebhookHeaderDto.
+ * Поле ProjectWebhookHeaderDto.
  * @export
  * @interface ProjectWebhookHeaderDto
  */
 export interface ProjectWebhookHeaderDto {
     /**
-     * HTTP- . .
+     * Имя HTTP-заголовка без учёта регистра. Служебные заголовки зарезервированы.
      * @type {string}
      * @memberof ProjectWebhookHeaderDto
      */
     name: string;
     /**
-     * , Bearer <key>. . value . API.
+     * Значение, например Bearer <key>. Обязательно для нового заголовка. При обновлении отсутствие value сохраняет прежнее значение заголовка с этим именем. Значения никогда не возвращаются в публичном API.
      * @type {string}
      * @memberof ProjectWebhookHeaderDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,43 +10,43 @@
  * Do not edit the class manually.
  */
 /**
- * McpServerTemplateManualAuthHeaderDto.
+ * Поле McpServerTemplateManualAuthHeaderDto.
  * @export
  * @interface McpServerTemplateManualAuthHeaderDto
  */
 export interface McpServerTemplateManualAuthHeaderDto {
     /**
-     * HTTP-, MCP
+     * Название HTTP-заголовка, который будет отправлен установленному MCP серверу
      * @type {string}
      * @memberof McpServerTemplateManualAuthHeaderDto
      */
     name: string;
     /**
-     * ,
+     * Подпись поля, которую пользователь видит при установке
      * @type {string}
      * @memberof McpServerTemplateManualAuthHeaderDto
      */
     label?: string;
     /**
-     * ,
+     * Короткая подсказка, которую пользователь видит при установке
      * @type {string}
      * @memberof McpServerTemplateManualAuthHeaderDto
      */
     description?: string;
     /**
-     *
+     * Обязательно ли пользователь должен заполнить значение при установке
      * @type {boolean}
      * @memberof McpServerTemplateManualAuthHeaderDto
      */
     required?: boolean;
     /**
-     *
+     * Нужно ли скрывать значение при вводе
      * @type {boolean}
      * @memberof McpServerTemplateManualAuthHeaderDto
      */
     secret?: boolean;
     /**
-     * ,
+     * Префикс, который добавляется к значению перед отправкой заголовка
      * @type {string}
      * @memberof McpServerTemplateManualAuthHeaderDto
      */

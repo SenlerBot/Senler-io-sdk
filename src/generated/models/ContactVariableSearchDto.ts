@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,49 +14,49 @@
 
 import { mapValues } from '../runtime';
 /**
- * ContactVariableSearchDto.
+ * Поле ContactVariableSearchDto.
  * @export
  * @interface ContactVariableSearchDto
  */
 export interface ContactVariableSearchDto {
     /**
-     * . .
+     * Показать только контакты с доступным профилем в указанном канале. Переменная общая для всех каналов.
      * @type {string}
      * @memberof ContactVariableSearchDto
      */
     channelId?: string;
     /**
-     * : string, array.
+     * Допустимые значения: string, array.
      * @type {string}
      * @memberof ContactVariableSearchDto
      */
     kind: ContactVariableSearchDtoKindEnum;
     /**
-     * minimum length.
+     * Поле minimum length.
      * @type {number}
      * @memberof ContactVariableSearchDto
      */
     minimumLength?: number;
     /**
-     * equals.
+     * Поле equals.
      * @type {string}
      * @memberof ContactVariableSearchDto
      */
     equals?: string;
     /**
-     * limit.
+     * Поле limit.
      * @type {number}
      * @memberof ContactVariableSearchDto
      */
     limit?: number;
     /**
-     * cursor.
+     * Поле cursor.
      * @type {string}
      * @memberof ContactVariableSearchDto
      */
     cursor?: string;
     /**
-     * . ID , 24 . channel_id, .
+     * Поиск выполняется по владельцу переменной независимо от канала. Каждый элемент — ID контакта в проекте, 24 шестнадцатеричных символа. Канал указывается отдельно в channel_id, если метод поддерживает выбор канала.
      * @type {Array<string>}
      * @memberof ContactVariableSearchDto
      */

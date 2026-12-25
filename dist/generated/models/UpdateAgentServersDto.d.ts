@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * UpdateAgentServersDto.
+ * Поле UpdateAgentServersDto.
  * @export
  * @interface UpdateAgentServersDto
  */
 export interface UpdateAgentServersDto {
     /**
-     * MCP: provider_direct, senler_direct, senler_list none
+     * Способ подключения MCP: provider_direct, senler_direct, senler_list или none
      * @type {string}
      * @memberof UpdateAgentServersDto
      */
     serverBindingMode?: UpdateAgentServersDtoServerBindingModeEnum;
     /**
-     * UUID senler_list. null.
+     * UUID набора для режима senler_list. Для очистки выбора в черновике передайте null.
      * @type {string}
      * @memberof UpdateAgentServersDto
      */
     mcpServerListId?: string | null;
     /**
-     * ID provider_direct senler_direct
+     * ID явно выбранных серверов для provider_direct и senler_direct
      * @type {Array<string>}
      * @memberof UpdateAgentServersDto
      */

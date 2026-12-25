@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,67 +11,67 @@
  */
 import type { AppLandingActionMetadataDto } from './AppLandingActionMetadataDto';
 /**
- * InstalledLandingAppMethodDto.
+ * Поле InstalledLandingAppMethodDto.
  * @export
  * @interface InstalledLandingAppMethodDto
  */
 export interface InstalledLandingAppMethodDto {
     /**
-     * ID
+     * ID плагина
      * @type {string}
      * @memberof InstalledLandingAppMethodDto
      */
     appId: string;
     /**
-     *
+     * Способ настройки в редакторе лендинга
      * @type {string}
      * @memberof InstalledLandingAppMethodDto
      */
     configurationMode: InstalledLandingAppMethodDtoConfigurationModeEnum;
     /**
-     *
+     * Можно вызвать из обычной кнопки без заполнения формы посетителем
      * @type {boolean}
      * @memberof InstalledLandingAppMethodDto
      */
     buttonSupported: boolean;
     /**
-     * ; null iframe-
+     * Подписка на сегмент или отдельное действие; null для iframe-блока
      * @type {string}
      * @memberof InstalledLandingAppMethodDto
      */
     buttonMode: InstalledLandingAppMethodDtoButtonModeEnum | null;
     /**
-     * ID
+     * ID подключения плагина
      * @type {string}
      * @memberof InstalledLandingAppMethodDto
      */
     installationId: string;
     /**
-     *
+     * Название подключённого плагина
      * @type {string}
      * @memberof InstalledLandingAppMethodDto
      */
     appName: string;
     /**
-     * URL
+     * URL иконки плагина
      * @type {string}
      * @memberof InstalledLandingAppMethodDto
      */
     appIconUrl: string | null;
     /**
-     * app.method_name
+     * Имя блока или действия для app.method_name
      * @type {string}
      * @memberof InstalledLandingAppMethodDto
      */
     methodName: string;
     /**
-     *
+     * Публичные возможности действия
      * @type {AppLandingActionMetadataDto}
      * @memberof InstalledLandingAppMethodDto
      */
     landing: AppLandingActionMetadataDto;
     /**
-     * JSON Schema ,
+     * JSON Schema публичной конфигурации, которую заполняет владелец лендинга
      * @type {{ [key: string]: any; }}
      * @memberof InstalledLandingAppMethodDto
      */

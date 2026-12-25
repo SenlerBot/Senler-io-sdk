@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,67 +10,67 @@
  * Do not edit the class manually.
  */
 /**
- * SegmentConsentDocumentResponseDto.
+ * Поле SegmentConsentDocumentResponseDto.
  * @export
  * @interface SegmentConsentDocumentResponseDto
  */
 export interface SegmentConsentDocumentResponseDto {
     /**
-     * ID .
+     * ID документа согласия.
      * @type {string}
      * @memberof SegmentConsentDocumentResponseDto
      */
     id: string;
     /**
-     * ID .
+     * ID проекта.
      * @type {string}
      * @memberof SegmentConsentDocumentResponseDto
      */
     projectId: string;
     /**
-     * .
+     * Название документа согласия.
      * @type {string}
      * @memberof SegmentConsentDocumentResponseDto
      */
     name: string;
     /**
-     * .
+     * Описание документа.
      * @type {string}
      * @memberof SegmentConsentDocumentResponseDto
      */
     description: string | null;
     /**
-     * .
+     * Версия документа.
      * @type {number}
      * @memberof SegmentConsentDocumentResponseDto
      */
     version: number;
     /**
-     * .
+     * Ссылка на файл документа.
      * @type {string}
      * @memberof SegmentConsentDocumentResponseDto
      */
     fileUrl: string | null;
     /**
-     * .
+     * Текст документа.
      * @type {string}
      * @memberof SegmentConsentDocumentResponseDto
      */
     content: string | null;
     /**
-     * .
+     * Дата удаления.
      * @type {Date}
      * @memberof SegmentConsentDocumentResponseDto
      */
     deletedAt: Date | null;
     /**
-     * .
+     * Дата создания.
      * @type {Date}
      * @memberof SegmentConsentDocumentResponseDto
      */
     createdAt: Date;
     /**
-     * .
+     * Дата обновления.
      * @type {Date}
      * @memberof SegmentConsentDocumentResponseDto
      */

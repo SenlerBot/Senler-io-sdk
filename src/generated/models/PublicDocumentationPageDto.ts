@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -43,67 +43,67 @@ import {
 } from './PublicDocumentationResolvedLinkDto';
 
 /**
- * PublicDocumentationPageDto.
+ * Поле PublicDocumentationPageDto.
  * @export
  * @interface PublicDocumentationPageDto
  */
 export interface PublicDocumentationPageDto {
     /**
-     *
+     * Стабильная ссылка на прочитанную страницу
      * @type {string}
      * @memberof PublicDocumentationPageDto
      */
     documentRef: string;
     /**
-     *
+     * Источник документации
      * @type {string}
      * @memberof PublicDocumentationPageDto
      */
     source: PublicDocumentationPageDtoSourceEnum;
     /**
-     *
+     * Язык страницы
      * @type {string}
      * @memberof PublicDocumentationPageDto
      */
     locale: string | null;
     /**
-     *
+     * Заголовок страницы
      * @type {string}
      * @memberof PublicDocumentationPageDto
      */
     title: string;
     /**
-     * Markdown
+     * Полный Markdown страницы без усечения
      * @type {string}
      * @memberof PublicDocumentationPageDto
      */
     content: string;
     /**
-     * , Markdown
+     * Элементы интерфейса, упомянутые в Markdown страницы
      * @type {Array<PublicDocumentationContextRefDto>}
      * @memberof PublicDocumentationPageDto
      */
     contextRefs: Array<PublicDocumentationContextRefDto>;
     /**
-     * custom actions host-
+     * Структурированные цели перехода для custom actions текущей host-страницы
      * @type {Array<PublicDocumentationNavigationTargetDto>}
      * @memberof PublicDocumentationPageDto
      */
     navigationTargets: Array<PublicDocumentationNavigationTargetDto>;
     /**
-     *
+     * Карта внутренних ссылок и изображений
      * @type {Array<PublicDocumentationResolvedLinkDto>}
      * @memberof PublicDocumentationPageDto
      */
     resolvedLinks: Array<PublicDocumentationResolvedLinkDto>;
     /**
-     * -
+     * Приложение-владелец документации
      * @type {PublicDocumentationAppDto}
      * @memberof PublicDocumentationPageDto
      */
     app: PublicDocumentationAppDto | null;
     /**
-     *
+     * Адрес страницы в пользовательской документации
      * @type {string}
      * @memberof PublicDocumentationPageDto
      */

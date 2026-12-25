@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,67 +10,67 @@
  * Do not edit the class manually.
  */
 /**
- * SavePaymentSettingsDto.
+ * Поле SavePaymentSettingsDto.
  * @export
  * @interface SavePaymentSettingsDto
  */
 export interface SavePaymentSettingsDto {
     /**
-     * (ISO 3166-1 alpha-2)
+     * Код страны (ISO 3166-1 alpha-2)
      * @type {string}
      * @memberof SavePaymentSettingsDto
      */
     country: string;
     /**
-     * ID
+     * ID выбранной платёжной системы
      * @type {string}
      * @memberof SavePaymentSettingsDto
      */
     paySystemId?: string;
     /**
-     * E-mail
+     * E-mail для чеков и уведомлений
      * @type {string}
      * @memberof SavePaymentSettingsDto
      */
     email: string;
     /**
-     * /
+     * Область / регион
      * @type {string}
      * @memberof SavePaymentSettingsDto
      */
     state?: string;
     /**
-     *
+     * Город
      * @type {string}
      * @memberof SavePaymentSettingsDto
      */
     city?: string;
     /**
-     *
+     * Улица
      * @type {string}
      * @memberof SavePaymentSettingsDto
      */
     street?: string;
     /**
-     *
+     * Индекс
      * @type {string}
      * @memberof SavePaymentSettingsDto
      */
     zip?: string;
     /**
-     *
+     * Номер дома
      * @type {string}
      * @memberof SavePaymentSettingsDto
      */
     houseNumber?: string;
     /**
-     *
+     * Название компании
      * @type {string}
      * @memberof SavePaymentSettingsDto
      */
     companyName?: string;
     /**
-     * .
+     * Доп. платёжная информация
      * @type {string}
      * @memberof SavePaymentSettingsDto
      */

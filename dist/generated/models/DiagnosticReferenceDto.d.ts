@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,55 +10,55 @@
  * Do not edit the class manually.
  */
 /**
- * DiagnosticReferenceDto.
+ * Поле DiagnosticReferenceDto.
  * @export
  * @interface DiagnosticReferenceDto
  */
 export interface DiagnosticReferenceDto {
     /**
-     * .
+     * Тип связанной сущности из проверенного источника.
      * @type {string}
      * @memberof DiagnosticReferenceDto
      */
     entityType: DiagnosticReferenceDtoEntityTypeEnum;
     /**
-     * ID ; .
+     * ID связанной сущности; адрес перехода формирует интерфейс.
      * @type {string}
      * @memberof DiagnosticReferenceDto
      */
     entityId: string;
     /**
-     * .
+     * Название из исходных данных или подпись типа сущности.
      * @type {string}
      * @memberof DiagnosticReferenceDto
      */
     label: string;
     /**
-     * ID .
+     * ID родительской автоматизации для перехода к конкретному шагу.
      * @type {string}
      * @memberof DiagnosticReferenceDto
      */
     parentId?: string;
     /**
-     * , .
+     * Вариант схемы, из которого получена ссылка на шаг во время проверки.
      * @type {string}
      * @memberof DiagnosticReferenceDto
      */
     settingsView?: DiagnosticReferenceDtoSettingsViewEnum;
     /**
-     * HTTP(S) .
+     * HTTP(S) адрес существующего аватара из исходных данных.
      * @type {string}
      * @memberof DiagnosticReferenceDto
      */
     avatarUrl?: string;
     /**
-     * .
+     * Точное имя переменной для открытия её настроек.
      * @type {string}
      * @memberof DiagnosticReferenceDto
      */
     variableName?: string;
     /**
-     * ; .
+     * Пространство приложения; такие переменные не подменяются переменными проекта.
      * @type {string}
      * @memberof DiagnosticReferenceDto
      */

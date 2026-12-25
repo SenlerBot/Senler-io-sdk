@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,25 +14,25 @@
 
 import { mapValues } from '../runtime';
 /**
- * PaymentCheckoutDto.
+ * Поле PaymentCheckoutDto.
  * @export
  * @interface PaymentCheckoutDto
  */
 export interface PaymentCheckoutDto {
     /**
-     *
+     * Способ продолжения оплаты на фронте
      * @type {string}
      * @memberof PaymentCheckoutDto
      */
     type: PaymentCheckoutDtoTypeEnum;
     /**
-     * URL redirect checkout
+     * URL редиректа для redirect checkout
      * @type {string}
      * @memberof PaymentCheckoutDto
      */
     redirectUrl: string | null;
     /**
-     * checkout
+     * Криптопровайдер для встроенного checkout
      * @type {string}
      * @memberof PaymentCheckoutDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,49 +12,49 @@
 import type { LandingChannelSelectionInputDto } from './LandingChannelSelectionInputDto';
 import type { LandingFormFieldDto } from './LandingFormFieldDto';
 /**
- * LandingFormPayloadDto.
+ * Поле LandingFormPayloadDto.
  * @export
  * @interface LandingFormPayloadDto
  */
 export interface LandingFormPayloadDto {
     /**
-     *
+     * Заголовок формы
      * @type {string}
      * @memberof LandingFormPayloadDto
      */
     title: string;
     /**
-     *
+     * Текст кнопки
      * @type {string}
      * @memberof LandingFormPayloadDto
      */
     submitText: string;
     /**
-     *
+     * Текст после успешной отправки
      * @type {string}
      * @memberof LandingFormPayloadDto
      */
     successText: string;
     /**
-     *
+     * Поля в порядке отображения
      * @type {Array<LandingFormFieldDto>}
      * @memberof LandingFormPayloadDto
      */
     fields: Array<LandingFormFieldDto>;
     /**
-     *
+     * При отправке заявки подписать на сегмент
      * @type {string}
      * @memberof LandingFormPayloadDto
      */
     segmentId?: string;
     /**
-     * . .
+     * Каналы для отправки формы. По умолчанию доступны все настроенные каналы.
      * @type {LandingChannelSelectionInputDto}
      * @memberof LandingFormPayloadDto
      */
     channelSelection?: LandingChannelSelectionInputDto;
     /**
-     *
+     * После отправки показать сообщение или добавить к нему кнопку перехода в чат
      * @type {string}
      * @memberof LandingFormPayloadDto
      */

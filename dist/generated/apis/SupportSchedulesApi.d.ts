@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -59,83 +59,83 @@ export interface UpdateSupportScheduleShiftsRequest {
  */
 export declare class SupportSchedulesApi extends runtime.BaseAPI {
     /**
-     * assignmentId. .
-     *
+     * Удаляет одно назначение из графика техподдержки по assignmentId. Шаблон смены и другие назначения сохраняются.
+     * Снять оператора со смены в графике
      */
     deleteSupportScheduleAssignmentsRaw(requestParameters: DeleteSupportScheduleAssignmentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SuccessResponseDto>>;
     /**
-     * assignmentId. .
-     *
+     * Удаляет одно назначение из графика техподдержки по assignmentId. Шаблон смены и другие назначения сохраняются.
+     * Снять оператора со смены в графике
      */
     deleteSupportScheduleAssignments(requestParameters: DeleteSupportScheduleAssignmentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuccessResponseDto>;
     /**
-     * . .
-     *
+     * Отключает шаблон для новых назначений. Старые назначения сохраняют ссылку на него для отображения истории.
+     * Удалить шаблон смены техподдержки
      */
     deleteSupportScheduleShiftsRaw(requestParameters: DeleteSupportScheduleShiftsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SuccessResponseDto>>;
     /**
-     * . .
-     *
+     * Отключает шаблон для новых назначений. Старые назначения сохраняют ссылку на него для отображения истории.
+     * Удалить шаблон смены техподдержки
      */
     deleteSupportScheduleShifts(requestParameters: DeleteSupportScheduleShiftsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuccessResponseDto>;
     /**
-     * UTC, .
-     *
+     * Возвращает расписание смен операторов и их назначения за выбранный период в UTC, настройки графика и список операторов.
+     * Получить график работы операторов техподдержки
      */
     getSupportScheduleRaw(requestParameters: GetSupportScheduleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SupportScheduleResponseDto>>;
     /**
-     * UTC, .
-     *
+     * Возвращает расписание смен операторов и их назначения за выбранный период в UTC, настройки графика и список операторов.
+     * Получить график работы операторов техподдержки
      */
     getSupportSchedule(requestParameters: GetSupportScheduleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SupportScheduleResponseDto>;
     /**
-     * . project_member_id, starts_at ends_at . shift_id. , is_day_off is_vacation.
-     *
+     * Создаёт назначение в графике техподдержки. Передайте project_member_id, starts_at и ends_at с часовым поясом. Шаблон смены можно указать в shift_id. Чтобы поставить оператору выходной или отпуск, используйте is_day_off или is_vacation.
+     * Назначить оператора на смену
      */
     supportScheduleAssignmentsRaw(requestParameters: SupportScheduleAssignmentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SupportScheduleAssignmentDto>>;
     /**
-     * . project_member_id, starts_at ends_at . shift_id. , is_day_off is_vacation.
-     *
+     * Создаёт назначение в графике техподдержки. Передайте project_member_id, starts_at и ends_at с часовым поясом. Шаблон смены можно указать в shift_id. Чтобы поставить оператору выходной или отпуск, используйте is_day_off или is_vacation.
+     * Назначить оператора на смену
      */
     supportScheduleAssignments(requestParameters: SupportScheduleAssignmentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SupportScheduleAssignmentDto>;
     /**
-     * . , .
-     *
+     * Задаёт название и время смены. Чтобы поставить оператора на конкретную дату, создайте назначение в графике.
+     * Создать шаблон смены техподдержки
      */
     supportScheduleShiftsRaw(requestParameters: SupportScheduleShiftsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SupportShiftDto>>;
     /**
-     * . , .
-     *
+     * Задаёт название и время смены. Чтобы поставить оператора на конкретную дату, создайте назначение в графике.
+     * Создать шаблон смены техподдержки
      */
     supportScheduleShifts(requestParameters: SupportScheduleShiftsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SupportShiftDto>;
     /**
-     * , , . . .
-     *
+     * Позволяет перенести смену, заменить оператора, изменить группы или заметку. Можно отметить назначенную смену как выходной. Проверяет пересечения с другими назначениями оператора.
+     * Изменить смену оператора в графике
      */
     updateSupportScheduleAssignmentsRaw(requestParameters: UpdateSupportScheduleAssignmentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SupportScheduleAssignmentDto>>;
     /**
-     * , , . . .
-     *
+     * Позволяет перенести смену, заменить оператора, изменить группы или заметку. Можно отметить назначенную смену как выходной. Проверяет пересечения с другими назначениями оператора.
+     * Изменить смену оператора в графике
      */
     updateSupportScheduleAssignments(requestParameters: UpdateSupportScheduleAssignmentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SupportScheduleAssignmentDto>;
     /**
-     * . enabled.
-     *
+     * Включает или выключает учёт графика техподдержки при расчёте времени ответа. Передайте enabled.
+     * Настроить расчёт времени ответа по графику техподдержки
      */
     updateSupportScheduleSettingsRaw(requestParameters: UpdateSupportScheduleSettingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SupportScheduleSettingsDto>>;
     /**
-     * . enabled.
-     *
+     * Включает или выключает учёт графика техподдержки при расчёте времени ответа. Передайте enabled.
+     * Настроить расчёт времени ответа по графику техподдержки
      */
     updateSupportScheduleSettings(requestParameters: UpdateSupportScheduleSettingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SupportScheduleSettingsDto>;
     /**
-     * , .
-     *
+     * Меняет название, рабочий интервал и оформление активной смены.
+     * Изменить шаблон смены техподдержки
      */
     updateSupportScheduleShiftsRaw(requestParameters: UpdateSupportScheduleShiftsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SupportShiftDto>>;
     /**
-     * , .
-     *
+     * Меняет название, рабочий интервал и оформление активной смены.
+     * Изменить шаблон смены техподдержки
      */
     updateSupportScheduleShifts(requestParameters: UpdateSupportScheduleShiftsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SupportShiftDto>;
 }

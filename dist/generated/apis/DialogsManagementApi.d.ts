@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -242,393 +242,393 @@ export interface UpdateUnarchiveRequest {
  */
 export declare class DialogsManagementApi extends runtime.BaseAPI {
     /**
-     * . ; .
-     *
+     * Фиксирует цели перед выполнением. Процесс продолжает работу после закрытия вкладки; новые сообщения не отмечаются прочитанными.
+     * Создать массовый процесс для диалогов
      */
     bulkRaw(requestParameters: BulkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>>;
     /**
-     * . ; .
-     *
+     * Фиксирует цели перед выполнением. Процесс продолжает работу после закрытия вкладки; новые сообщения не отмечаются прочитанными.
+     * Создать массовый процесс для диалогов
      */
     bulk(requestParameters: BulkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto>;
     /**
-     * , ID . . .
-     *
+     * Чтобы остановить массовую операцию с диалогами, передайте ID запущенного процесса. Обработка оставшихся диалогов прекращается. Уже выполненные изменения и история сохраняются.
+     * Отменить массовое действие с диалогами
      */
     bulkCancelRaw(requestParameters: BulkCancelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>>;
     /**
-     * , ID . . .
-     *
+     * Чтобы остановить массовую операцию с диалогами, передайте ID запущенного процесса. Обработка оставшихся диалогов прекращается. Уже выполненные изменения и история сохраняются.
+     * Отменить массовое действие с диалогами
      */
     bulkCancel(requestParameters: BulkCancelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto>;
     /**
-     * prepare_id , . , . ready=true total . confirmation_path .
-     *
+     * По prepare_id показывает, какое действие предстоит подтвердить. Если подбор диалогов ещё идёт, продолжает его. При ready=true поле total содержит итоговое число диалогов. В confirmation_path возвращает путь к экрану подтверждения в кабинете.
+     * Проверить подготовку массового действия с диалогами
      */
     bulkPreparationRaw(requestParameters: BulkPreparationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PreparedDialogOperationDto>>;
     /**
-     * prepare_id , . , . ready=true total . confirmation_path .
-     *
+     * По prepare_id показывает, какое действие предстоит подтвердить. Если подбор диалогов ещё идёт, продолжает его. При ready=true поле total содержит итоговое число диалогов. В confirmation_path возвращает путь к экрану подтверждения в кабинете.
+     * Проверить подготовку массового действия с диалогами
      */
     bulkPreparation(requestParameters: BulkPreparationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PreparedDialogOperationDto>;
     /**
-     * . prepare_id confirmation_path .
-     *
+     * Фиксирует выборку диалогов по фильтрам со всех страниц списка. Возвращает prepare_id для проверки готовности и confirmation_path для подтверждения действия пользователем в кабинете.
+     * Подготовить массовое действие с диалогами
      */
     bulkPrepareRaw(requestParameters: BulkPrepareRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BulkPreparationViewDto>>;
     /**
-     * . prepare_id confirmation_path .
-     *
+     * Фиксирует выборку диалогов по фильтрам со всех страниц списка. Возвращает prepare_id для проверки готовности и confirmation_path для подтверждения действия пользователем в кабинете.
+     * Подготовить массовое действие с диалогами
      */
     bulkPrepare(requestParameters: BulkPrepareRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BulkPreparationViewDto>;
     /**
-     * .
-     *
+     * Отвязывает агента от диалога.
+     * Отвязать агента от диалога
      */
     deleteAgentRaw(requestParameters: DeleteAgentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogDto>>;
     /**
-     * .
-     *
+     * Отвязывает агента от диалога.
+     * Отвязать агента от диалога
      */
     deleteAgent(requestParameters: DeleteAgentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogDto>;
     /**
-     * .  ** :** - **Telegram**: 48 ( + ) - **VK**: 24 ( ) - **MAX**: . Senler . 24 . - **Discord**: ( ) - **Widget**: ( )  **:** - (is_deleted=true) - ( ) - Centrifugo  ** :** HTTP 202 , . GET /api/events/{eventId}: message_interactions.platform_delete.state pending ( ), succeeded ( ), failed ( error/reason) not_required ( ). . , DELETE.
-     *
+     * Удаляет сообщение из диалога.  **Ограничения по каналам:** - **Telegram**: в течение 48 часов (свои + входящие в личке) - **VK**: в течение 24 часов (только свои сообщения) - **MAX**: только свои сообщения. В личном диалоге Senler отправляет запрос на удаление независимо от возраста сообщения. В остальных чатах действует ограничение в 24 часа. - **Discord**: без временного лимита (только свои сообщения) - **Widget**: без ограничений (можно удалять все)  **Примечание:** - Сообщение помечается как удалённое (is_deleted=true) - На платформе также выполняется удаление (если возможно) - Событие отправляется через Centrifugo всем подписчикам  **Проверка результата:** HTTP 202 подтверждает приём команды, а не удаление на платформе. Прочитайте GET /api/events/{eventId}: message_interactions.platform_delete.state показывает pending (ожидается результат), succeeded (подтверждено платформой), failed (ошибка в error/reason) или not_required (внешнее удаление не требуется). Отсутствие этого поля не подтверждает удаление. Для проверки используйте чтение события, а не повторный DELETE.
+     * Удалить сообщение
      */
     deleteEventsRaw(requestParameters: DeleteEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeleteMessageResponseDto>>;
     /**
-     * .  ** :** - **Telegram**: 48 ( + ) - **VK**: 24 ( ) - **MAX**: . Senler . 24 . - **Discord**: ( ) - **Widget**: ( )  **:** - (is_deleted=true) - ( ) - Centrifugo  ** :** HTTP 202 , . GET /api/events/{eventId}: message_interactions.platform_delete.state pending ( ), succeeded ( ), failed ( error/reason) not_required ( ). . , DELETE.
-     *
+     * Удаляет сообщение из диалога.  **Ограничения по каналам:** - **Telegram**: в течение 48 часов (свои + входящие в личке) - **VK**: в течение 24 часов (только свои сообщения) - **MAX**: только свои сообщения. В личном диалоге Senler отправляет запрос на удаление независимо от возраста сообщения. В остальных чатах действует ограничение в 24 часа. - **Discord**: без временного лимита (только свои сообщения) - **Widget**: без ограничений (можно удалять все)  **Примечание:** - Сообщение помечается как удалённое (is_deleted=true) - На платформе также выполняется удаление (если возможно) - Событие отправляется через Centrifugo всем подписчикам  **Проверка результата:** HTTP 202 подтверждает приём команды, а не удаление на платформе. Прочитайте GET /api/events/{eventId}: message_interactions.platform_delete.state показывает pending (ожидается результат), succeeded (подтверждено платформой), failed (ошибка в error/reason) или not_required (внешнее удаление не требуется). Отсутствие этого поля не подтверждает удаление. Для проверки используйте чтение события, а не повторный DELETE.
+     * Удалить сообщение
      */
     deleteEvents(requestParameters: DeleteEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeleteMessageResponseDto>;
     /**
-     * .
-     *
+     * Очищает назначение оператора для диалога.
+     * Снять оператора с диалога
      */
     deleteOperatorAssignmentRaw(requestParameters: DeleteOperatorAssignmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogDto>>;
     /**
-     * .
-     *
+     * Очищает назначение оператора для диалога.
+     * Снять оператора с диалога
      */
     deleteOperatorAssignment(requestParameters: DeleteOperatorAssignmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogDto>;
     /**
-     * .
-     * AI-
+     * Продолжает сохранённый запрос или формирует ответ по результатам уже выполненных действий.
+     * Восстановить AI-ответ после ошибки
      */
     eventsAiResponseRecoveryRetryRaw(requestParameters: EventsAiResponseRecoveryRetryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogAiResponseRecoveryRetryDto>>;
     /**
-     * .
-     * AI-
+     * Продолжает сохранённый запрос или формирует ответ по результатам уже выполненных действий.
+     * Восстановить AI-ответ после ошибки
      */
     eventsAiResponseRecoveryRetry(requestParameters: EventsAiResponseRecoveryRetryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogAiResponseRecoveryRetryDto>;
     /**
-     * AI-, .
-     * AI-
+     * Повторно запускает исходный AI-ответ, если после ошибки ещё не ответил оператор или другой агент.
+     * Повторить один AI-ответ после ошибки биллинга
      */
     eventsBillingRecoveryRetryRaw(requestParameters: EventsBillingRecoveryRetryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogAiBillingRecoveryRetryResponseDto>>;
     /**
-     * AI-, .
-     * AI-
+     * Повторно запускает исходный AI-ответ, если после ошибки ещё не ответил оператор или другой агент.
+     * Повторить один AI-ответ после ошибки биллинга
      */
     eventsBillingRecoveryRetry(requestParameters: EventsBillingRecoveryRetryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogAiBillingRecoveryRetryResponseDto>;
     /**
-     * id . , , .
-     *
+     * По id уже запущенного процесса возвращает статус массового действия с диалогами. Если доступны, показывает прогресс, результат или причину ошибки.
+     * Получить прогресс массового действия с диалогами
      */
     getBulkRaw(requestParameters: GetBulkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProcessResponseDto>>;
     /**
-     * id . , , .
-     *
+     * По id уже запущенного процесса возвращает статус массового действия с диалогами. Если доступны, показывает прогресс, результат или причину ошибки.
+     * Получить прогресс массового действия с диалогами
      */
     getBulk(requestParameters: GetBulkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto>;
     /**
-     * , , . total. exact=false .
-     *
+     * Показывает, сколько диалогов попадёт под массовое действие, например архивирование. Возвращает количество в total. При exact=false это оценка по текстовому поиску.
+     * Оценить количество диалогов для массовой операции
      */
     getBulkPreviewRaw(requestParameters: GetBulkPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogBulkPreviewDto>>;
     /**
-     * , , . total. exact=false .
-     *
+     * Показывает, сколько диалогов попадёт под массовое действие, например архивирование. Возвращает количество в total. При exact=false это оценка по текстовому поиску.
+     * Оценить количество диалогов для массовой операции
      */
     getBulkPreview(requestParameters: GetBulkPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogBulkPreviewDto>;
     /**
-     * .
-     * AI-
+     * Проверяет ошибку и последующую активность в диалоге.
+     * Проверить доступность восстановления AI-ответа
      */
     getEventsAiResponseRecoveryRaw(requestParameters: GetEventsAiResponseRecoveryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogAiResponseRecoveryStatusDto>>;
     /**
-     * .
-     * AI-
+     * Проверяет ошибку и последующую активность в диалоге.
+     * Проверить доступность восстановления AI-ответа
      */
     getEventsAiResponseRecovery(requestParameters: GetEventsAiResponseRecoveryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogAiResponseRecoveryStatusDto>;
     /**
-     * , .
-     * AI-
+     * Проверяет состояние одного события ошибки, последующий ответ и текущую доступность точечного повтора.
+     * Проверить доступность повтора AI-ответа после ошибки биллинга
      */
     getEventsBillingRecoveryRaw(requestParameters: GetEventsBillingRecoveryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogAiBillingRecoveryEventStatusDto>>;
     /**
-     * , .
-     * AI-
+     * Проверяет состояние одного события ошибки, последующий ответ и текущую доступность точечного повтора.
+     * Проверить доступность повтора AI-ответа после ошибки биллинга
      */
     getEventsBillingRecovery(requestParameters: GetEventsBillingRecoveryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogAiBillingRecoveryEventStatusDto>;
     /**
-     * , , requestId request_id . confirmed , declined , pending .
-     *
+     * Чтобы узнать, дошла ли реакция, передайте в requestId значение request_id из запроса на постановку или снятие реакции. Статус confirmed означает подтверждение, declined — отказ, pending — подтверждения пока нет.
+     * Проверить статус доставки реакции
      */
     getEventsReactionRaw(requestParameters: GetEventsReactionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MessageReactionDeliveryDto>>;
     /**
-     * , , requestId request_id . confirmed , declined , pending .
-     *
+     * Чтобы узнать, дошла ли реакция, передайте в requestId значение request_id из запроса на постановку или снятие реакции. Статус confirmed означает подтверждение, declined — отказ, pending — подтверждения пока нет.
+     * Проверить статус доставки реакции
      */
     getEventsReaction(requestParameters: GetEventsReactionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MessageReactionDeliveryDto>;
     /**
-     * emojis , . selected_emojis , .
-     * ,
+     * В emojis перечислены эмодзи, которые можно поставить на сообщение от имени канала. В selected_emojis — реакции канала, которые можно снять.
+     * Показать, какие реакции доступны для сообщения
      */
     getEventsReactionOptionsRaw(requestParameters: GetEventsReactionOptionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MessageReactionOptionsDto>>;
     /**
-     * emojis , . selected_emojis , .
-     * ,
+     * В emojis перечислены эмодзи, которые можно поставить на сообщение от имени канала. В selected_emojis — реакции канала, которые можно снять.
+     * Показать, какие реакции доступны для сообщения
      */
     getEventsReactionOptions(requestParameters: GetEventsReactionOptionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MessageReactionOptionsDto>;
     /**
-     * .
-     *
+     * Возвращает участников диалога.
+     * Получить участников диалога
      */
     getParticipantsRaw(requestParameters: GetParticipantsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogParticipantsResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает участников диалога.
+     * Получить участников диалога
      */
     getParticipants(requestParameters: GetParticipantsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogParticipantsResponseDto>;
     /**
-     * , , .
-     * AI- -
+     * Возвращает ожидающие диалоги, задачи аналитики, доступность восстановления и прогресс сохранённого запуска.
+     * Получить сводку пропущенных AI-ответов из-за биллинга
      */
     getProjectsBillingRecoveryRaw(requestParameters: GetProjectsBillingRecoveryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogAiBillingRecoverySummaryDto>>;
     /**
-     * , , .
-     * AI- -
+     * Возвращает ожидающие диалоги, задачи аналитики, доступность восстановления и прогресс сохранённого запуска.
+     * Получить сводку пропущенных AI-ответов из-за биллинга
      */
     getProjectsBillingRecovery(requestParameters: GetProjectsBillingRecoveryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogAiBillingRecoverySummaryDto>;
     /**
-     * .
-     *
+     * Справочник для выбора ответственного и фильтрации диалогов проекта.
+     * Операторы и группы для работы с диалогами
      */
     getProjectsSupportOperatorsRaw(requestParameters: GetProjectsSupportOperatorsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SupportOperatorDirectoryDto>>;
     /**
-     * .
-     *
+     * Справочник для выбора ответственного и фильтрации диалогов проекта.
+     * Операторы и группы для работы с диалогами
      */
     getProjectsSupportOperators(requestParameters: GetProjectsSupportOperatorsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SupportOperatorDirectoryDto>;
     /**
-     * . 50 , .
-     *
+     * Показывает историю смены ответственного за диалог и изменения статуса. Возвращает до 50 последних изменений с указанием автора, прежней и новой группы и оператора.
+     * Получить историю статусов и ответственных за диалог
      */
     getSupportHistoryRaw(requestParameters: GetSupportHistoryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<DialogSupportChangeDto>>>;
     /**
-     * . 50 , .
-     *
+     * Показывает историю смены ответственного за диалог и изменения статуса. Возвращает до 50 последних изменений с указанием автора, прежней и новой группы и оператора.
+     * Получить историю статусов и ответственных за диалог
      */
     getSupportHistory(requestParameters: GetSupportHistoryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<DialogSupportChangeDto>>;
     /**
-     * . . .
-     *
+     * После подтверждения пользователем запускает очистку ожидающих ответов и аналитики ограниченными порциями. Новые ожидания сохраняются. Недоступно во время активного восстановления.
+     * Скрыть уведомление и отменить ожидающее восстановление проекта
      */
     projectsBillingRecoveryDismissRaw(requestParameters: ProjectsBillingRecoveryDismissRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogAiBillingRecoveryBulkRetryResponseDto>>;
     /**
-     * . . .
-     *
+     * После подтверждения пользователем запускает очистку ожидающих ответов и аналитики ограниченными порциями. Новые ожидания сохраняются. Недоступно во время активного восстановления.
+     * Скрыть уведомление и отменить ожидающее восстановление проекта
      */
     projectsBillingRecoveryDismiss(requestParameters: ProjectsBillingRecoveryDismissRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogAiBillingRecoveryBulkRetryResponseDto>;
     /**
-     * , include_metrics=true, . . ; .
-     * AI-
+     * Сохраняет фоновый запуск выбранных ответов и, при include_metrics=true, аналитики. Фильтр без ответов оператора или агента применяется только к диалогам. Пустой выбор отклоняется; параллельный запуск возвращает конфликт.
+     * Повторить пропущенные AI-ответы проекта
      */
     projectsBillingRecoveryRetryRaw(requestParameters: ProjectsBillingRecoveryRetryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogAiBillingRecoveryBulkRetryResponseDto>>;
     /**
-     * , include_metrics=true, . . ; .
-     * AI-
+     * Сохраняет фоновый запуск выбранных ответов и, при include_metrics=true, аналитики. Фильтр без ответов оператора или агента применяется только к диалогам. Пустой выбор отклоняется; параллельный запуск возвращает конфликт.
+     * Повторить пропущенные AI-ответы проекта
      */
     projectsBillingRecoveryRetry(requestParameters: ProjectsBillingRecoveryRetryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogAiBillingRecoveryBulkRetryResponseDto>;
     /**
-     * . ; .
-     *
+     * Завершает текущий вопрос. Сохраняет историю; новое сообщение клиента начинает новый вопрос в том же диалоге.
+     * Закрыть диалог
      */
     supportCloseRaw(requestParameters: SupportCloseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogDto>>;
     /**
-     * . ; .
-     *
+     * Завершает текущий вопрос. Сохраняет историю; новое сообщение клиента начинает новый вопрос в том же диалоге.
+     * Закрыть диалог
      */
     supportClose(requestParameters: SupportCloseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogDto>;
     /**
-     * . .
-     *
+     * Отключает агентов и их ожидающие ответы. Передаёт диалог группе операторов и запускает распределение обращений.
+     * Передать диалог человеку и отключить агентов
      */
     supportHandoffRaw(requestParameters: SupportHandoffRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogDto>>;
     /**
-     * . .
-     *
+     * Отключает агентов и их ожидающие ответы. Передаёт диалог группе операторов и запускает распределение обращений.
+     * Передать диалог человеку и отключить агентов
      */
     supportHandoff(requestParameters: SupportHandoffRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogDto>;
     /**
-     * . .
-     *
+     * Возобновляет отложенный диалог с прежним ответственным. Для закрытого диалога проверяет текущую смену прежнего оператора.
+     * Вернуть в работу закрытый или отложенный диалог
      */
     supportReopenRaw(requestParameters: SupportReopenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogDto>>;
     /**
-     * . .
-     *
+     * Возобновляет отложенный диалог с прежним ответственным. Для закрытого диалога проверяет текущую смену прежнего оператора.
+     * Вернуть в работу закрытый или отложенный диалог
      */
     supportReopen(requestParameters: SupportReopenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogDto>;
     /**
-     * . .
-     *
+     * Убирает диалог из активной очереди до выбранного времени или нового сообщения клиента. Сроки ответа и ответственный сохраняются.
+     * Отложить диалог
      */
     supportSnoozeRaw(requestParameters: SupportSnoozeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogDto>>;
     /**
-     * . .
-     *
+     * Убирает диалог из активной очереди до выбранного времени или нового сообщения клиента. Сроки ответа и ответственный сохраняются.
+     * Отложить диалог
      */
     supportSnooze(requestParameters: SupportSnoozeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogDto>;
     /**
-     * .
-     *
+     * Привязывает агента к диалогу.
+     * Привязать агента к диалогу
      */
     updateAgentRaw(requestParameters: UpdateAgentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogDto>>;
     /**
-     * .
-     *
+     * Привязывает агента к диалогу.
+     * Привязать агента к диалогу
      */
     updateAgent(requestParameters: UpdateAgentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogDto>;
     /**
-     * . .
-     *
+     * Архивирует диалог и останавливает текущие автоматизации. Новое входящее сообщение автоматически возвращает диалог в работу.
+     * Архивировать диалог
      */
     updateArchiveRaw(requestParameters: UpdateArchiveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogDto>>;
     /**
-     * . .
-     *
+     * Архивирует диалог и останавливает текущие автоматизации. Новое входящее сообщение автоматически возвращает диалог в работу.
+     * Архивировать диалог
      */
     updateArchive(requestParameters: UpdateArchiveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogDto>;
     /**
-     * .
-     *
+     * Включает или выключает повторную автопривязку агентов для конкретного диалога.
+     * Установить флаг отключения автопривязки для диалога
      */
     updateAutoAssignDisabledRaw(requestParameters: UpdateAutoAssignDisabledRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogDto>>;
     /**
-     * .
-     *
+     * Включает или выключает повторную автопривязку агентов для конкретного диалога.
+     * Установить флаг отключения автопривязки для диалога
      */
     updateAutoAssignDisabled(requestParameters: UpdateAutoAssignDisabledRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogDto>;
     /**
-     * .  ** :** - **Telegram**: ( ) - **VK**: 24 ( ) - **MAX**: 24 ( ) - **Discord**: ( ) - **Widget**:  **:** - sender.type: assistant/system/segment/automation/user/admin/external_operator/channel - - - Centrifugo
-     *
+     * Редактирует текст сообщения в диалоге.  **Ограничения по каналам:** - **Telegram**: без временного лимита (только свои сообщения) - **VK**: в течение 24 часов (только свои сообщения) - **MAX**: в течение 24 часов (только свои сообщения) - **Discord**: без временного лимита (только свои сообщения) - **Widget**: без ограничений  **Примечание:** - Можно редактировать только сообщения sender.type: assistant/system/segment/automation/user/admin/external_operator/channel - Оригинальный текст сохраняется при первом редактировании - Счётчик редактирований инкрементируется - Событие отправляется через Centrifugo всем подписчикам
+     * Редактировать сообщение
      */
     updateEventsRaw(requestParameters: UpdateEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<EditMessageResponseDto>>;
     /**
-     * .  ** :** - **Telegram**: ( ) - **VK**: 24 ( ) - **MAX**: 24 ( ) - **Discord**: ( ) - **Widget**:  **:** - sender.type: assistant/system/segment/automation/user/admin/external_operator/channel - - - Centrifugo
-     *
+     * Редактирует текст сообщения в диалоге.  **Ограничения по каналам:** - **Telegram**: без временного лимита (только свои сообщения) - **VK**: в течение 24 часов (только свои сообщения) - **MAX**: в течение 24 часов (только свои сообщения) - **Discord**: без временного лимита (только свои сообщения) - **Widget**: без ограничений  **Примечание:** - Можно редактировать только сообщения sender.type: assistant/system/segment/automation/user/admin/external_operator/channel - Оригинальный текст сохраняется при первом редактировании - Счётчик редактирований инкрементируется - Событие отправляется через Centrifugo всем подписчикам
+     * Редактировать сообщение
      */
     updateEvents(requestParameters: UpdateEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<EditMessageResponseDto>;
     /**
-     * , Telegram-. pending request_id.
-     *
+     * Добавляет или снимает реакцию от имени подключённого канала, например Telegram-бота. При статусе pending проверьте доставку реакции по тому же request_id.
+     * Поставить или снять реакцию на сообщение от имени канала
      */
     updateEventsReactionRaw(requestParameters: UpdateEventsReactionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MessageReactionDeliveryDto>>;
     /**
-     * , Telegram-. pending request_id.
-     *
+     * Добавляет или снимает реакцию от имени подключённого канала, например Telegram-бота. При статусе pending проверьте доставку реакции по тому же request_id.
+     * Поставить или снять реакцию на сообщение от имени канала
      */
     updateEventsReaction(requestParameters: UpdateEventsReactionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MessageReactionDeliveryDto>;
     /**
-     * spam- email- , override spam-.
-     * email- \"\"
+     * Синхронизирует spam-статус выбранного входящего email-сообщения с почтовым провайдером, сохраняет override на отправителя и помечает диалог spam-тегом.
+     * Пометить email-сообщение как \"спам\"
      */
     updateEventsSpamRaw(requestParameters: UpdateEventsSpamRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogDto>>;
     /**
-     * spam- email- , override spam-.
-     * email- \"\"
+     * Синхронизирует spam-статус выбранного входящего email-сообщения с почтовым провайдером, сохраняет override на отправителя и помечает диалог spam-тегом.
+     * Пометить email-сообщение как \"спам\"
      */
     updateEventsSpam(requestParameters: UpdateEventsSpamRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogDto>;
     /**
-     * spam- email-, override auto-assign .
-     * email- \" \"
+     * Снимает spam-статус с текущего email-диалога, сохраняет override на отправителя и повторно применяет auto-assign правила.
+     * Пометить email-диалог как \"не спам\"
      */
     updateNotSpamRaw(requestParameters: UpdateNotSpamRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogDto>>;
     /**
-     * spam- email-, override auto-assign .
-     * email- \" \"
+     * Снимает spam-статус с текущего email-диалога, сохраняет override на отправителя и повторно применяет auto-assign правила.
+     * Пометить email-диалог как \"не спам\"
      */
     updateNotSpam(requestParameters: UpdateNotSpamRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogDto>;
     /**
-     * , .
-     *
+     * Назначает текущего пользователя оператором, который отвечает на диалог.
+     * Взять диалог на себя
      */
     updateOperatorAssignmentMeRaw(requestParameters: UpdateOperatorAssignmentMeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogDto>>;
     /**
-     * , .
-     *
+     * Назначает текущего пользователя оператором, который отвечает на диалог.
+     * Взять диалог на себя
      */
     updateOperatorAssignmentMe(requestParameters: UpdateOperatorAssignmentMeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogDto>;
     /**
-     * operator_response_status answered unanswered.
-     *
+     * Вручную переводит operator_response_status в answered или unanswered.
+     * Изменить статус ответа операторской стороны
      */
     updateOperatorResponseRaw(requestParameters: UpdateOperatorResponseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogDto>>;
     /**
-     * operator_response_status answered unanswered.
-     *
+     * Вручную переводит operator_response_status в answered или unanswered.
+     * Изменить статус ответа операторской стороны
      */
     updateOperatorResponse(requestParameters: UpdateOperatorResponseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogDto>;
     /**
-     * operator_response_status answered.
-     *
+     * Вручную переводит operator_response_status в answered.
+     * Пометить диалог отвеченным операторской стороной
      */
     updateOperatorResponseAnsweredRaw(requestParameters: UpdateOperatorResponseAnsweredRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogDto>>;
     /**
-     * operator_response_status answered.
-     *
+     * Вручную переводит operator_response_status в answered.
+     * Пометить диалог отвеченным операторской стороной
      */
     updateOperatorResponseAnswered(requestParameters: UpdateOperatorResponseAnsweredRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogDto>;
     /**
-     * priority , .
-     *
+     * Обновляет priority диалога, который используется в очереди поддержки.
+     * Изменить приоритет диалога
      */
     updatePriorityRaw(requestParameters: UpdatePriorityRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogDto>>;
     /**
-     * priority , .
-     *
+     * Обновляет priority диалога, который используется в очереди поддержки.
+     * Изменить приоритет диалога
      */
     updatePriority(requestParameters: UpdatePriorityRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogDto>;
     /**
-     * .
-     *
+     * Обновляет флаг отключения звуковых уведомлений для конкретного диалога в интерфейсе.
+     * Включить или отключить звуковые уведомления диалога
      */
     updateSoundMuteRaw(requestParameters: UpdateSoundMuteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogDto>>;
     /**
-     * .
-     *
+     * Обновляет флаг отключения звуковых уведомлений для конкретного диалога в интерфейсе.
+     * Включить или отключить звуковые уведомления диалога
      */
     updateSoundMute(requestParameters: UpdateSoundMuteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogDto>;
     /**
-     * , user_id. group_id. user_id . .
-     *
+     * Чтобы передать диалог другому оператору, укажите user_id. Для передачи группе укажите group_id. При смене группы без user_id прежний оператор снимается. Сообщения и сроки ответа сохраняются.
+     * Назначить ответственного или передать диалог группе
      */
     updateSupportAssignmentRaw(requestParameters: UpdateSupportAssignmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogDto>>;
     /**
-     * , user_id. group_id. user_id . .
-     *
+     * Чтобы передать диалог другому оператору, укажите user_id. Для передачи группе укажите group_id. При смене группы без user_id прежний оператор снимается. Сообщения и сроки ответа сохраняются.
+     * Назначить ответственного или передать диалог группе
      */
     updateSupportAssignment(requestParameters: UpdateSupportAssignmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogDto>;
     /**
-     * . .
-     *
+     * Восстанавливает архивированный диалог. Остановленные автоматизации не возобновляются.
+     * Восстановить диалог из архива
      */
     updateUnarchiveRaw(requestParameters: UpdateUnarchiveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DialogDto>>;
     /**
-     * . .
-     *
+     * Восстанавливает архивированный диалог. Остановленные автоматизации не возобновляются.
+     * Восстановить диалог из архива
      */
     updateUnarchive(requestParameters: UpdateUnarchiveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DialogDto>;
 }

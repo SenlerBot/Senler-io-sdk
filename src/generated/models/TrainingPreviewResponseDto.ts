@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -50,73 +50,73 @@ import {
 } from './TrainingDataVolumeEstimateDto';
 
 /**
- * TrainingPreviewResponseDto.
+ * Поле TrainingPreviewResponseDto.
  * @export
  * @interface TrainingPreviewResponseDto
  */
 export interface TrainingPreviewResponseDto {
     /**
-     *
+     * Серверная конфигурация доступных режимов обучения
      * @type {Array<TrainingModeOptionDto>}
      * @memberof TrainingPreviewResponseDto
      */
     modeOptions: Array<TrainingModeOptionDto>;
     /**
-     *
+     * Выбранная глубина истории
      * @type {number}
      * @memberof TrainingPreviewResponseDto
      */
     requestedHistoryDepthDays: number;
     /**
-     *
+     * Максимальная проверяемая глубина истории
      * @type {number}
      * @memberof TrainingPreviewResponseDto
      */
     maxHistoryDepthDays: number;
     /**
-     *
+     * Есть ли в выбранных каналах смысл показывать опцию загрузки истории
      * @type {boolean}
      * @memberof TrainingPreviewResponseDto
      */
     historyScanAvailable: boolean;
     /**
-     *
+     * Рекомендовать ли включить загрузку истории
      * @type {boolean}
      * @memberof TrainingPreviewResponseDto
      */
     historyScanRecommended: boolean;
     /**
-     * ,
+     * Причина, почему опция загрузки истории отключена
      * @type {string}
      * @memberof TrainingPreviewResponseDto
      */
     historyScanDisabledReason?: string | null;
     /**
-     *
+     * Сводная оценка объема данных
      * @type {TrainingDataVolumeEstimateDto}
      * @memberof TrainingPreviewResponseDto
      */
     dataVolume: TrainingDataVolumeEstimateDto;
     /**
-     *
+     * Оценка по каналам
      * @type {Array<TrainingChannelHistoryPreviewDto>}
      * @memberof TrainingPreviewResponseDto
      */
     channels: Array<TrainingChannelHistoryPreviewDto>;
     /**
-     *
+     * Оценка времени и кредитов
      * @type {TrainingPreviewEstimateDto}
      * @memberof TrainingPreviewResponseDto
      */
     estimate: TrainingPreviewEstimateDto;
     /**
-     *
+     * Условия оплаты этого запуска
      * @type {TrainingBillingPreviewDto}
      * @memberof TrainingPreviewResponseDto
      */
     billing: TrainingBillingPreviewDto;
     /**
-     * UI
+     * Предупреждения для UI
      * @type {Array<string>}
      * @memberof TrainingPreviewResponseDto
      */

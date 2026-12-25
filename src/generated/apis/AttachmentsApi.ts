@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -163,8 +164,8 @@ export interface SendToSelfRecipientVkConfirmRequest {
 export class AttachmentsApi extends runtime.BaseAPI {
 
     /**
-     * .
-     *
+     * Подтверждает завершённую загрузку и создаёт ссылку на вложение канала.
+     * Подтвердить вложение канала
      */
     async channelsConfirmRaw(requestParameters: ChannelsConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ConfirmUploadResponseDto>> {
         if (requestParameters['channelId'] == null) {
@@ -191,24 +192,7 @@ export class AttachmentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialogs"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialogs"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialogs"]],["oauth2-user",["can_manage_dialogs"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialogs/attachments/channels/{channelId}/confirm`.replace(`{${"channelId"}}`, encodeURIComponent(String(requestParameters['channelId']))),
             method: 'POST',
@@ -221,8 +205,8 @@ export class AttachmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Подтверждает завершённую загрузку и создаёт ссылку на вложение канала.
+     * Подтвердить вложение канала
      */
     async channelsConfirm(requestParameters: ChannelsConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ConfirmUploadResponseDto> {
         const response = await this.channelsConfirmRaw(requestParameters, initOverrides);
@@ -230,8 +214,8 @@ export class AttachmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * URL attachment_id , PDF, , , . URL Content-Type, HTML-. . 20 40 URL, ; . fileId . .
-     * URL attachment_id
+     * По прямому публичному URL или attachment_id загружает изображение, PDF, документ, аудио, видео или архив разрешённого для загрузки типа. URL должен возвращать файл с корректным Content-Type, а не HTML-страницу. Подтверждает файл с учётом квоты проекта. Максимум 20 МБ и 40 мегапикселей для изображений по URL, включая кадры анимации; меньший лимит проекта сохраняется. Передайте fileId из ответа в существующий метод отправки. Сообщение автоматически не отправляется.
+     * Импортировать вложение канала по URL или attachment_id
      */
     async channelsFromUrlRaw(requestParameters: ChannelsFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ConfirmUploadResponseDto>> {
         if (requestParameters['channelId'] == null) {
@@ -258,24 +242,7 @@ export class AttachmentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialogs"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialogs"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialogs"]],["oauth2-user",["can_manage_dialogs"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialogs/attachments/channels/{channelId}/from-url`.replace(`{${"channelId"}}`, encodeURIComponent(String(requestParameters['channelId']))),
             method: 'POST',
@@ -288,8 +255,8 @@ export class AttachmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * URL attachment_id , PDF, , , . URL Content-Type, HTML-. . 20 40 URL, ; . fileId . .
-     * URL attachment_id
+     * По прямому публичному URL или attachment_id загружает изображение, PDF, документ, аудио, видео или архив разрешённого для загрузки типа. URL должен возвращать файл с корректным Content-Type, а не HTML-страницу. Подтверждает файл с учётом квоты проекта. Максимум 20 МБ и 40 мегапикселей для изображений по URL, включая кадры анимации; меньший лимит проекта сохраняется. Передайте fileId из ответа в существующий метод отправки. Сообщение автоматически не отправляется.
+     * Импортировать вложение канала по URL или attachment_id
      */
     async channelsFromUrl(requestParameters: ChannelsFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ConfirmUploadResponseDto> {
         const response = await this.channelsFromUrlRaw(requestParameters, initOverrides);
@@ -297,8 +264,8 @@ export class AttachmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * S3- .
-     * S3-
+     * Создаёт временную S3-ссылку для загрузки вложения в указанном канале.
+     * Получить S3-ссылку для вложения канала
      */
     async channelsUploadUrlRaw(requestParameters: ChannelsUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetUploadUrlResponseDto>> {
         if (requestParameters['channelId'] == null) {
@@ -325,24 +292,7 @@ export class AttachmentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialogs"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialogs"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialogs"]],["oauth2-user",["can_manage_dialogs"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialogs/attachments/channels/{channelId}/upload-url`.replace(`{${"channelId"}}`, encodeURIComponent(String(requestParameters['channelId']))),
             method: 'POST',
@@ -355,8 +305,8 @@ export class AttachmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * S3- .
-     * S3-
+     * Создаёт временную S3-ссылку для загрузки вложения в указанном канале.
+     * Получить S3-ссылку для вложения канала
      */
     async channelsUploadUrl(requestParameters: ChannelsUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetUploadUrlResponseDto> {
         const response = await this.channelsUploadUrlRaw(requestParameters, initOverrides);
@@ -364,8 +314,8 @@ export class AttachmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Подтверждает завершённую загрузку и создаёт вложение существующего диалога.
+     * Подтвердить вложение существующего диалога
      */
     async dialogsConfirmRaw(requestParameters: DialogsConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ConfirmUploadResponseDto>> {
         if (requestParameters['dialogId'] == null) {
@@ -392,24 +342,7 @@ export class AttachmentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialogs"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialogs"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialogs"]],["oauth2-user",["can_manage_dialogs"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialogs/attachments/dialogs/{dialogId}/confirm`.replace(`{${"dialogId"}}`, encodeURIComponent(String(requestParameters['dialogId']))),
             method: 'POST',
@@ -422,8 +355,8 @@ export class AttachmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Подтверждает завершённую загрузку и создаёт вложение существующего диалога.
+     * Подтвердить вложение существующего диалога
      */
     async dialogsConfirm(requestParameters: DialogsConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ConfirmUploadResponseDto> {
         const response = await this.dialogsConfirmRaw(requestParameters, initOverrides);
@@ -431,8 +364,8 @@ export class AttachmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * URL attachment_id , PDF, , , . URL Content-Type, HTML-. . 20 40 URL, ; . fileId . .
-     * URL attachment_id
+     * По прямому публичному URL или attachment_id загружает изображение, PDF, документ, аудио, видео или архив разрешённого для загрузки типа. URL должен возвращать файл с корректным Content-Type, а не HTML-страницу. Подтверждает файл с учётом квоты проекта. Максимум 20 МБ и 40 мегапикселей для изображений по URL, включая кадры анимации; меньший лимит проекта сохраняется. Передайте fileId из ответа в существующий метод отправки. Сообщение автоматически не отправляется.
+     * Импортировать вложение диалога по URL или attachment_id
      */
     async dialogsFromUrlRaw(requestParameters: DialogsFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ConfirmUploadResponseDto>> {
         if (requestParameters['dialogId'] == null) {
@@ -459,24 +392,7 @@ export class AttachmentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialogs"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialogs"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialogs"]],["oauth2-user",["can_manage_dialogs"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialogs/attachments/dialogs/{dialogId}/from-url`.replace(`{${"dialogId"}}`, encodeURIComponent(String(requestParameters['dialogId']))),
             method: 'POST',
@@ -489,8 +405,8 @@ export class AttachmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * URL attachment_id , PDF, , , . URL Content-Type, HTML-. . 20 40 URL, ; . fileId . .
-     * URL attachment_id
+     * По прямому публичному URL или attachment_id загружает изображение, PDF, документ, аудио, видео или архив разрешённого для загрузки типа. URL должен возвращать файл с корректным Content-Type, а не HTML-страницу. Подтверждает файл с учётом квоты проекта. Максимум 20 МБ и 40 мегапикселей для изображений по URL, включая кадры анимации; меньший лимит проекта сохраняется. Передайте fileId из ответа в существующий метод отправки. Сообщение автоматически не отправляется.
+     * Импортировать вложение диалога по URL или attachment_id
      */
     async dialogsFromUrl(requestParameters: DialogsFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ConfirmUploadResponseDto> {
         const response = await this.dialogsFromUrlRaw(requestParameters, initOverrides);
@@ -498,8 +414,8 @@ export class AttachmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * S3- .
-     * S3-
+     * Создаёт временную S3-ссылку для загрузки вложения в существующий диалог.
+     * Получить S3-ссылку для вложения существующего диалога
      */
     async dialogsUploadUrlRaw(requestParameters: DialogsUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetUploadUrlResponseDto>> {
         if (requestParameters['dialogId'] == null) {
@@ -526,24 +442,7 @@ export class AttachmentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialogs"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialogs"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialogs"]],["oauth2-user",["can_manage_dialogs"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialogs/attachments/dialogs/{dialogId}/upload-url`.replace(`{${"dialogId"}}`, encodeURIComponent(String(requestParameters['dialogId']))),
             method: 'POST',
@@ -556,8 +455,8 @@ export class AttachmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * S3- .
-     * S3-
+     * Создаёт временную S3-ссылку для загрузки вложения в существующий диалог.
+     * Получить S3-ссылку для вложения существующего диалога
      */
     async dialogsUploadUrl(requestParameters: DialogsUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetUploadUrlResponseDto> {
         const response = await this.dialogsUploadUrlRaw(requestParameters, initOverrides);
@@ -565,8 +464,8 @@ export class AttachmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Скачивает вложение по короткоживущему токену. Токен создаётся авторизованным запросом и живёт несколько минут.
+     * Скачать вложение по короткому токену
      */
     async getDownloadRaw(requestParameters: GetDownloadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Blob>> {
         if (requestParameters['downloadToken'] == null) {
@@ -595,8 +494,8 @@ export class AttachmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Скачивает вложение по короткоживущему токену. Токен создаётся авторизованным запросом и живёт несколько минут.
+     * Скачать вложение по короткому токену
      */
     async getDownload(requestParameters: GetDownloadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Blob> {
         const response = await this.getDownloadRaw(requestParameters, initOverrides);
@@ -604,8 +503,8 @@ export class AttachmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Создаёт короткоживущую ссылку для скачивания файла из хранилища или напрямую с платформы без раскрытия токенов платформы.
+     * Получить ссылку для скачивания вложения
      */
     async getDownloadUrlRaw(requestParameters: GetDownloadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AttachmentDownloadUrlResponseDto>> {
         if (requestParameters['attachmentId'] == null) {
@@ -634,24 +533,7 @@ export class AttachmentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialogs/attachments/{attachmentId}/download-url`.replace(`{${"attachmentId"}}`, encodeURIComponent(String(requestParameters['attachmentId']))),
             method: 'GET',
@@ -663,8 +545,8 @@ export class AttachmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Создаёт короткоживущую ссылку для скачивания файла из хранилища или напрямую с платформы без раскрытия токенов платформы.
+     * Получить ссылку для скачивания вложения
      */
     async getDownloadUrl(requestParameters: GetDownloadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AttachmentDownloadUrlResponseDto> {
         const response = await this.getDownloadUrlRaw(requestParameters, initOverrides);
@@ -672,8 +554,8 @@ export class AttachmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает активных участников проекта с правом управления диалогами и привязкой к платформе исходного сообщения.
+     * Получить получателей для пересылки вложения себе
      */
     async getSendToSelfRecipientsRaw(requestParameters: GetSendToSelfRecipientsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AttachmentSendToSelfRecipientsResponseDto>> {
         if (requestParameters['attachmentId'] == null) {
@@ -702,24 +584,7 @@ export class AttachmentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialogs/attachments/{attachmentId}/send-to-self-recipients`.replace(`{${"attachmentId"}}`, encodeURIComponent(String(requestParameters['attachmentId']))),
             method: 'GET',
@@ -731,8 +596,8 @@ export class AttachmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает активных участников проекта с правом управления диалогами и привязкой к платформе исходного сообщения.
+     * Получить получателей для пересылки вложения себе
      */
     async getSendToSelfRecipients(requestParameters: GetSendToSelfRecipientsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AttachmentSendToSelfRecipientsResponseDto> {
         const response = await this.getSendToSelfRecipientsRaw(requestParameters, initOverrides);
@@ -740,8 +605,8 @@ export class AttachmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . AI-.
-     *
+     * Запускает загрузку выбранного файла из исходного сообщения. Операция идемпотентна и не запускает AI-распознавание.
+     * Загрузить отложенное историческое вложение
      */
     async loadRaw(requestParameters: LoadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AttachmentLoadResponseDto>> {
         if (requestParameters['attachmentId'] == null) {
@@ -770,24 +635,7 @@ export class AttachmentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialogs/attachments/{attachmentId}/load`.replace(`{${"attachmentId"}}`, encodeURIComponent(String(requestParameters['attachmentId']))),
             method: 'POST',
@@ -799,8 +647,8 @@ export class AttachmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . AI-.
-     *
+     * Запускает загрузку выбранного файла из исходного сообщения. Операция идемпотентна и не запускает AI-распознавание.
+     * Загрузить отложенное историческое вложение
      */
     async load(requestParameters: LoadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AttachmentLoadResponseDto> {
         const response = await this.loadRaw(requestParameters, initOverrides);
@@ -808,8 +656,8 @@ export class AttachmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Подтверждает завершённую загрузку и создаёт вложение локального тестового черновика.
+     * Подтвердить вложение локального тестового черновика
      */
     async projectsDraftsConfirmRaw(requestParameters: ProjectsDraftsConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ConfirmUploadResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -843,24 +691,7 @@ export class AttachmentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialogs"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialogs"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialogs"]],["oauth2-user",["can_manage_dialogs"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialogs/attachments/projects/{projectId}/drafts/{draftId}/confirm`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))).replace(`{${"draftId"}}`, encodeURIComponent(String(requestParameters['draftId']))),
             method: 'POST',
@@ -873,8 +704,8 @@ export class AttachmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Подтверждает завершённую загрузку и создаёт вложение локального тестового черновика.
+     * Подтвердить вложение локального тестового черновика
      */
     async projectsDraftsConfirm(requestParameters: ProjectsDraftsConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ConfirmUploadResponseDto> {
         const response = await this.projectsDraftsConfirmRaw(requestParameters, initOverrides);
@@ -882,8 +713,8 @@ export class AttachmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * URL attachment_id , PDF , . URL Content-Type. fileId . 20 , 40 URL . .
-     * URL attachment_id
+     * По прямому публичному URL или attachment_id загружает вложение, включая PDF и другие разрешённые типы файлов, для указанного черновика. URL должен возвращать файл с корректным Content-Type. Возвращает fileId для дальнейшей отправки. Максимум 20 МБ, 40 мегапикселей для изображений по URL и действующие лимиты проекта. Тест не запускается.
+     * Импортировать вложение тестового черновика по URL или attachment_id
      */
     async projectsDraftsFromUrlRaw(requestParameters: ProjectsDraftsFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ConfirmUploadResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -917,24 +748,7 @@ export class AttachmentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialogs"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialogs"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialogs"]],["oauth2-user",["can_manage_dialogs"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialogs/attachments/projects/{projectId}/drafts/{draftId}/from-url`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))).replace(`{${"draftId"}}`, encodeURIComponent(String(requestParameters['draftId']))),
             method: 'POST',
@@ -947,8 +761,8 @@ export class AttachmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * URL attachment_id , PDF , . URL Content-Type. fileId . 20 , 40 URL . .
-     * URL attachment_id
+     * По прямому публичному URL или attachment_id загружает вложение, включая PDF и другие разрешённые типы файлов, для указанного черновика. URL должен возвращать файл с корректным Content-Type. Возвращает fileId для дальнейшей отправки. Максимум 20 МБ, 40 мегапикселей для изображений по URL и действующие лимиты проекта. Тест не запускается.
+     * Импортировать вложение тестового черновика по URL или attachment_id
      */
     async projectsDraftsFromUrl(requestParameters: ProjectsDraftsFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ConfirmUploadResponseDto> {
         const response = await this.projectsDraftsFromUrlRaw(requestParameters, initOverrides);
@@ -956,8 +770,8 @@ export class AttachmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * S3- .
-     * S3-
+     * Создаёт временную S3-ссылку для загрузки вложения в локальный тестовый черновик.
+     * Получить S3-ссылку для вложения локального тестового черновика
      */
     async projectsDraftsUploadUrlRaw(requestParameters: ProjectsDraftsUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetUploadUrlResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -991,24 +805,7 @@ export class AttachmentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_dialogs"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_dialogs"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_dialogs"]],["oauth2-user",["can_manage_dialogs"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialogs/attachments/projects/{projectId}/drafts/{draftId}/upload-url`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))).replace(`{${"draftId"}}`, encodeURIComponent(String(requestParameters['draftId']))),
             method: 'POST',
@@ -1021,8 +818,8 @@ export class AttachmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * S3- .
-     * S3-
+     * Создаёт временную S3-ссылку для загрузки вложения в локальный тестовый черновик.
+     * Получить S3-ссылку для вложения локального тестового черновика
      */
     async projectsDraftsUploadUrl(requestParameters: ProjectsDraftsUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetUploadUrlResponseDto> {
         const response = await this.projectsDraftsUploadUrlRaw(requestParameters, initOverrides);
@@ -1030,8 +827,8 @@ export class AttachmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * API. read-like : .
-     *
+     * Пересылает или копирует исходное сообщение с вложением выбранному участнику проекта средствами платформы без скачивания файла в API. Это read-like операция: она не меняет диалог и только передаёт уже доступное пользователю вложение.
+     * Переслать исходное сообщение с вложением выбранному получателю
      */
     async sendToSelfRaw(requestParameters: SendToSelfRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AttachmentSendToSelfResponseDto>> {
         if (requestParameters['attachmentId'] == null) {
@@ -1069,24 +866,7 @@ export class AttachmentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialogs/attachments/{attachmentId}/send-to-self`.replace(`{${"attachmentId"}}`, encodeURIComponent(String(requestParameters['attachmentId']))),
             method: 'POST',
@@ -1099,8 +879,8 @@ export class AttachmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * API. read-like : .
-     *
+     * Пересылает или копирует исходное сообщение с вложением выбранному участнику проекта средствами платформы без скачивания файла в API. Это read-like операция: она не меняет диалог и только передаёт уже доступное пользователю вложение.
+     * Переслать исходное сообщение с вложением выбранному получателю
      */
     async sendToSelf(requestParameters: SendToSelfRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AttachmentSendToSelfResponseDto> {
         const response = await this.sendToSelfRaw(requestParameters, initOverrides);
@@ -1108,8 +888,8 @@ export class AttachmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Telegram/MAX deep-link . VK ID AllowMessagesFromCommunity; VK ID , VK_AUTH_REQUIRED.
-     *
+     * Для Telegram/MAX создаёт deep-link текущего бота. Для VK возвращает ID сообщества для виджета AllowMessagesFromCommunity; если VK ID не привязан, возвращает VK_AUTH_REQUIRED.
+     * Получить ссылку добавления получателя для пересылки себе
      */
     async sendToSelfRecipientLinkRaw(requestParameters: SendToSelfRecipientLinkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AttachmentSendToSelfRecipientLinkResponseDto>> {
         if (requestParameters['attachmentId'] == null) {
@@ -1138,24 +918,7 @@ export class AttachmentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialogs/attachments/{attachmentId}/send-to-self-recipient-link`.replace(`{${"attachmentId"}}`, encodeURIComponent(String(requestParameters['attachmentId']))),
             method: 'POST',
@@ -1167,8 +930,8 @@ export class AttachmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * Telegram/MAX deep-link . VK ID AllowMessagesFromCommunity; VK ID , VK_AUTH_REQUIRED.
-     *
+     * Для Telegram/MAX создаёт deep-link текущего бота. Для VK возвращает ID сообщества для виджета AllowMessagesFromCommunity; если VK ID не привязан, возвращает VK_AUTH_REQUIRED.
+     * Получить ссылку добавления получателя для пересылки себе
      */
     async sendToSelfRecipientLink(requestParameters: SendToSelfRecipientLinkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AttachmentSendToSelfRecipientLinkResponseDto> {
         const response = await this.sendToSelfRecipientLinkRaw(requestParameters, initOverrides);
@@ -1176,8 +939,8 @@ export class AttachmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * VK, .
-     * VK-
+     * Проверяет разрешение сообщений от сообщества VK, создаёт или обновляет контакта канала и связывает его с текущим участником проекта.
+     * Подтвердить VK-получателя для пересылки вложения себе
      */
     async sendToSelfRecipientVkConfirmRaw(requestParameters: SendToSelfRecipientVkConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AttachmentSendToSelfRecipientDto>> {
         if (requestParameters['attachmentId'] == null) {
@@ -1206,24 +969,7 @@ export class AttachmentsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/dialogs/attachments/{attachmentId}/send-to-self-recipient-vk-confirm`.replace(`{${"attachmentId"}}`, encodeURIComponent(String(requestParameters['attachmentId']))),
             method: 'POST',
@@ -1235,8 +981,8 @@ export class AttachmentsApi extends runtime.BaseAPI {
     }
 
     /**
-     * VK, .
-     * VK-
+     * Проверяет разрешение сообщений от сообщества VK, создаёт или обновляет контакта канала и связывает его с текущим участником проекта.
+     * Подтвердить VK-получателя для пересылки вложения себе
      */
     async sendToSelfRecipientVkConfirm(requestParameters: SendToSelfRecipientVkConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AttachmentSendToSelfRecipientDto> {
         const response = await this.sendToSelfRecipientVkConfirmRaw(requestParameters, initOverrides);

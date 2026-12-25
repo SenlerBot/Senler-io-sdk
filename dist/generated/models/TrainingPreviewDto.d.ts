@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,43 +11,43 @@
  */
 import type { TrainingMode } from './TrainingMode';
 /**
- * TrainingPreviewDto.
+ * Поле TrainingPreviewDto.
  * @export
  * @interface TrainingPreviewDto
  */
 export interface TrainingPreviewDto {
     /**
-     *
+     * Режим обучения
      * @type {TrainingMode}
      * @memberof TrainingPreviewDto
      */
     mode: TrainingMode;
     /**
-     * ID website sources
+     * ID website sources для использования
      * @type {Array<string>}
      * @memberof TrainingPreviewDto
      */
     websiteSourceIds?: Array<string>;
     /**
-     * ID ,
+     * ID подключенных каналов, чью накопленную историю можно использовать
      * @type {Array<string>}
      * @memberof TrainingPreviewDto
      */
     channelIds?: Array<string>;
     /**
-     * . 30, 365.
+     * Глубина истории каналов в днях. По умолчанию 30, максимум 365.
      * @type {number}
      * @memberof TrainingPreviewDto
      */
     historyDepthDays?: number;
     /**
-     * . false, .
+     * Загрузить историю выбранных каналов перед генерацией. Если false, используются только уже сохраненные события.
      * @type {boolean}
      * @memberof TrainingPreviewDto
      */
     scanChannelHistory?: boolean;
     /**
-     * . ., ; 1 = 10000 ; : 12.5 = 125000
+     * Подтвержденная пользователем верхняя оценка списания. Не требуется для бесплатного запуска., целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof TrainingPreviewDto
      */

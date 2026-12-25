@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,25 +11,25 @@
  */
 import type { BookingSlotDto } from './BookingSlotDto';
 /**
- * BookingAvailabilityDto.
+ * Поле BookingAvailabilityDto.
  * @export
  * @interface BookingAvailabilityDto
  */
 export interface BookingAvailabilityDto {
     /**
-     * ;
+     * Доступные интервалы; место закрепляется только после создания записи
      * @type {Array<BookingSlotDto>}
      * @memberof BookingAvailabilityDto
      */
     slots: Array<BookingSlotDto>;
     /**
-     *
+     * Часовой пояс расписания
      * @type {string}
      * @memberof BookingAvailabilityDto
      */
     timezone: string;
     /**
-     * ;
+     * Достигнут лимит результатов; следует сузить период или выбрать мастера
      * @type {boolean}
      * @memberof BookingAvailabilityDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,31 +11,31 @@
  */
 import type { AutomationValidationIssueDto } from './AutomationValidationIssueDto';
 /**
- * AutomationValidationResponseDto.
+ * Поле AutomationValidationResponseDto.
  * @export
  * @interface AutomationValidationResponseDto
  */
 export interface AutomationValidationResponseDto {
     /**
-     * . expected_draft_revision.
+     * Проверенная ревизия черновика. Для публикации передайте её как expected_draft_revision.
      * @type {number}
      * @memberof AutomationValidationResponseDto
      */
     draftRevision: number;
     /**
-     * .
+     * Можно ли публиковать текущий черновик.
      * @type {boolean}
      * @memberof AutomationValidationResponseDto
      */
     valid: boolean;
     /**
-     * , .
+     * Проблемы, блокирующие публикацию или тестирование.
      * @type {Array<AutomationValidationIssueDto>}
      * @memberof AutomationValidationResponseDto
      */
     errors: Array<AutomationValidationIssueDto>;
     /**
-     * , .
+     * Некритичные проблемы, которые не блокируют запуск или публикацию.
      * @type {Array<AutomationValidationIssueDto>}
      * @memberof AutomationValidationResponseDto
      */

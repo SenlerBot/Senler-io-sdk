@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,31 +14,31 @@
 
 import { mapValues } from '../runtime';
 /**
- * MaxBotInfoDto.
+ * Поле MaxBotInfoDto.
  * @export
  * @interface MaxBotInfoDto
  */
 export interface MaxBotInfoDto {
     /**
-     * ID MAX
+     * ID MAX бота
      * @type {string}
      * @memberof MaxBotInfoDto
      */
     userId: string;
     /**
-     * Username MAX
+     * Username MAX бота
      * @type {string}
      * @memberof MaxBotInfoDto
      */
     username?: string;
     /**
-     * MAX
+     * Имя MAX бота
      * @type {string}
      * @memberof MaxBotInfoDto
      */
     botName: string;
     /**
-     * URL MAX
+     * URL аватара MAX бота
      * @type {string}
      * @memberof MaxBotInfoDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,37 +10,37 @@
  * Do not edit the class manually.
  */
 /**
- * CustomerCostEstimateDto.
+ * Поле CustomerCostEstimateDto.
  * @export
  * @interface CustomerCostEstimateDto
  */
 export interface CustomerCostEstimateDto {
     /**
-     * estimated /; unavailable ; not_applicable
+     * estimated — оценка рассчитана по оплаченному тарифу/пакету; unavailable — надёжной оценки нет; not_applicable — операция не является расходом
      * @type {string}
      * @memberof CustomerCostEstimateDto
      */
     status: CustomerCostEstimateDtoStatusEnum;
     /**
-     *
+     * Основа расчёта клиентской стоимости
      * @type {string}
      * @memberof CustomerCostEstimateDto
      */
     basis: CustomerCostEstimateDtoBasisEnum;
     /**
-     * ; , (/); : 1.25 = 125
+     * Примерная стоимость использованных кредитов по фактически оплаченному тарифу или пакету; это не отдельное списание денег, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof CustomerCostEstimateDto
      */
     amount: number | null;
     /**
-     * ; null,
+     * Валюта оценки; null, когда оценка недоступна или неприменима
      * @type {string}
      * @memberof CustomerCostEstimateDto
      */
     currency: CustomerCostEstimateDtoCurrencyEnum | null;
     /**
-     *
+     * Версия алгоритма расчёта
      * @type {number}
      * @memberof CustomerCostEstimateDto
      */

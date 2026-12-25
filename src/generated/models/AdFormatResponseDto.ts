@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,55 +14,55 @@
 
 import { mapValues } from '../runtime';
 /**
- * AdFormatResponseDto.
+ * Поле AdFormatResponseDto.
  * @export
  * @interface AdFormatResponseDto
  */
 export interface AdFormatResponseDto {
     /**
-     *
+     * Рекламная площадка
      * @type {string}
      * @memberof AdFormatResponseDto
      */
     platform: AdFormatResponseDtoPlatformEnum;
     /**
-     *
+     * Ключ формата
      * @type {string}
      * @memberof AdFormatResponseDto
      */
     typeKey: string;
     /**
-     *
+     * Тип объекта
      * @type {string}
      * @memberof AdFormatResponseDto
      */
     kind: string;
     /**
-     *
+     * Название формата
      * @type {string}
      * @memberof AdFormatResponseDto
      */
     title: string;
     /**
-     *
+     * Версия схемы
      * @type {number}
      * @memberof AdFormatResponseDto
      */
     version: number;
     /**
-     *
+     * Совместимые родители
      * @type {Array<string>}
      * @memberof AdFormatResponseDto
      */
     parentTypes: Array<string>;
     /**
-     *
+     * Поддерживаемые действия
      * @type {Array<string>}
      * @memberof AdFormatResponseDto
      */
     supportedActions: Array<string>;
     /**
-     * JSON Schema
+     * JSON Schema для редактора и агента
      * @type {{ [key: string]: any; }}
      * @memberof AdFormatResponseDto
      */

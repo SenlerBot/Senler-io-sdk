@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,25 +14,25 @@
 
 import { mapValues } from '../runtime';
 /**
- * ContactFileUploadDto.
+ * Поле ContactFileUploadDto.
  * @export
  * @interface ContactFileUploadDto
  */
 export interface ContactFileUploadDto {
     /**
-     *
+     * Идентификатор загруженного файла
      * @type {string}
      * @memberof ContactFileUploadDto
      */
     sourceId: string;
     /**
-     * PUT application/octet-stream
+     * Временная ссылка для прямой загрузки файла методом PUT с типом application/octet-stream
      * @type {string}
      * @memberof ContactFileUploadDto
      */
     uploadUrl: string;
     /**
-     * expires at.
+     * Поле expires at.
      * @type {Date}
      * @memberof ContactFileUploadDto
      */

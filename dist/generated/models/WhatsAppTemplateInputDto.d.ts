@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,25 +11,25 @@
  */
 import type { WhatsAppTemplateVariableDto } from './WhatsAppTemplateVariableDto';
 /**
- * WhatsAppTemplateInputDto.
+ * Поле WhatsAppTemplateInputDto.
  * @export
  * @interface WhatsAppTemplateInputDto
  */
 export interface WhatsAppTemplateInputDto {
     /**
-     *
+     * Имя одобренного шаблона
      * @type {string}
      * @memberof WhatsAppTemplateInputDto
      */
     name: string;
     /**
-     *
+     * Код языка версии шаблона
      * @type {string}
      * @memberof WhatsAppTemplateInputDto
      */
     language: string;
     /**
-     *
+     * Значения всех переменных шаблона
      * @type {Array<WhatsAppTemplateVariableDto>}
      * @memberof WhatsAppTemplateInputDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,25 +12,25 @@
 import type { LandingCoverBlockResponseDtoAction } from './LandingCoverBlockResponseDtoAction';
 import type { LandingBookingBlockPayloadDto } from './LandingBookingBlockPayloadDto';
 /**
- * LandingBookingBlockResponseDto.
+ * Поле LandingBookingBlockResponseDto.
  * @export
  * @interface LandingBookingBlockResponseDto
  */
 export interface LandingBookingBlockResponseDto {
     /**
-     * ID
+     * Стабильный логический ID блока
      * @type {string}
      * @memberof LandingBookingBlockResponseDto
      */
     id: string;
     /**
-     * ID
+     * ID физического документа текущей версии блока
      * @type {string}
      * @memberof LandingBookingBlockResponseDto
      */
     documentId: string;
     /**
-     *
+     * Ключ позиции для сортировки
      * @type {string}
      * @memberof LandingBookingBlockResponseDto
      */
@@ -42,25 +42,25 @@ export interface LandingBookingBlockResponseDto {
      */
     action: LandingCoverBlockResponseDtoAction | null;
     /**
-     *
+     * Показывать блок на странице
      * @type {boolean}
      * @memberof LandingBookingBlockResponseDto
      */
     isVisible: boolean;
     /**
-     * optimistic locking
+     * Ревизия блока для optimistic locking
      * @type {number}
      * @memberof LandingBookingBlockResponseDto
      */
     revision: number;
     /**
-     * : booking.
+     * Допустимые значения: booking.
      * @type {string}
      * @memberof LandingBookingBlockResponseDto
      */
     type: LandingBookingBlockResponseDtoTypeEnum;
     /**
-     * -
+     * Содержимое блока и настройки онлайн-записи
      * @type {LandingBookingBlockPayloadDto}
      * @memberof LandingBookingBlockResponseDto
      */

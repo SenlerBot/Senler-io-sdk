@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,37 +11,37 @@
  */
 import type { AutomationMessageButtonDto } from './AutomationMessageButtonDto';
 /**
- * AutomationVkGalleryCardDto.
+ * Поле AutomationVkGalleryCardDto.
  * @export
  * @interface AutomationVkGalleryCardDto
  */
 export interface AutomationVkGalleryCardDto {
     /**
-     * UUID .
+     * Стабильный UUID карточки.
      * @type {string}
      * @memberof AutomationVkGalleryCardDto
      */
     cardId: string;
     /**
-     * UUID JPEG PNG. .
+     * UUID изображения JPEG или PNG. Обязателен для публикации.
      * @type {string}
      * @memberof AutomationVkGalleryCardDto
      */
     attachmentId?: string;
     /**
-     * .
+     * Заголовок карточки.
      * @type {string}
      * @memberof AutomationVkGalleryCardDto
      */
     title?: string;
     /**
-     * .
+     * Описание карточки.
      * @type {string}
      * @memberof AutomationVkGalleryCardDto
      */
     description?: string;
     /**
-     * . 40 .
+     * Кнопки карточки. Текст каждой кнопки содержит до 40 символов.
      * @type {Array<AutomationMessageButtonDto>}
      * @memberof AutomationVkGalleryCardDto
      */

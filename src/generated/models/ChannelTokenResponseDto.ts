@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,265 +14,265 @@
 
 import { mapValues } from '../runtime';
 /**
- * ChannelTokenResponseDto.
+ * Поле ChannelTokenResponseDto.
  * @export
  * @interface ChannelTokenResponseDto
  */
 export interface ChannelTokenResponseDto {
     /**
-     * UUID
+     * UUID токена
      * @type {string}
      * @memberof ChannelTokenResponseDto
      */
     id: string;
     /**
-     * ID (UUID)
+     * ID канала (UUID)
      * @type {string}
      * @memberof ChannelTokenResponseDto
      */
     channelId: string;
     /**
-     *
+     * Тип канала
      * @type {string}
      * @memberof ChannelTokenResponseDto
      */
     channelType: ChannelTokenResponseDtoChannelTypeEnum;
     /**
-     *
+     * Валиден ли токен
      * @type {boolean}
      * @memberof ChannelTokenResponseDto
      */
     isValid: boolean;
     /**
-     * credentials
+     * Версия контракта сохранённых credentials
      * @type {number}
      * @memberof ChannelTokenResponseDto
      */
     tokenVersion: number;
     /**
-     * credentials
+     * Текущая версия контракта credentials для платформы
      * @type {number}
      * @memberof ChannelTokenResponseDto
      */
     currentTokenVersion: number;
     /**
-     * ,
+     * Токен остаётся валидным, но рекомендуется повторная авторизация для новых возможностей
      * @type {boolean}
      * @memberof ChannelTokenResponseDto
      */
     tokenUpdateRecommended: boolean;
     /**
-     * : null , senler Senler OAuth
+     * Источник токена: null — прямой платформенный, senler — через Senler OAuth
      * @type {string}
      * @memberof ChannelTokenResponseDto
      */
     tokenSource?: ChannelTokenResponseDtoTokenSourceEnum | null;
     /**
-     *
+     * Время последней проверки токена
      * @type {string}
      * @memberof ChannelTokenResponseDto
      */
     lastCheckedAt?: string;
     /**
-     *
+     * Ошибка валидации
      * @type {string}
      * @memberof ChannelTokenResponseDto
      */
     validationError?: string;
     /**
-     * IMAP- email-
+     * Последняя техническая ошибка IMAP-подключения email-канала
      * @type {string}
      * @memberof ChannelTokenResponseDto
      */
     emailImapError?: string;
     /**
-     * OAuth scope
+     * OAuth scope токена
      * @type {string}
      * @memberof ChannelTokenResponseDto
      */
     tokenScope?: string | null;
     /**
-     * ISO . null -
+     * Дата истечения токена в ISO формате. Если null - токен бессрочный
      * @type {string}
      * @memberof ChannelTokenResponseDto
      */
     expiresAt?: string | null;
     /**
-     * ID
+     * ID группы ВКонтакте
      * @type {number}
      * @memberof ChannelTokenResponseDto
      */
     vkGroupId?: number;
     /**
-     * ID VK
+     * ID сервера подтверждения VK
      * @type {string}
      * @memberof ChannelTokenResponseDto
      */
     vkCallbackServerId?: string;
     /**
-     * ID Telegram
+     * ID Telegram бота
      * @type {string}
      * @memberof ChannelTokenResponseDto
      */
     telegramBotId?: string;
     /**
-     * Username Telegram
+     * Username Telegram бота
      * @type {string}
      * @memberof ChannelTokenResponseDto
      */
     telegramBotUsername?: string;
     /**
-     * Telegram
+     * Имя Telegram бота
      * @type {string}
      * @memberof ChannelTokenResponseDto
      */
     telegramBotName?: string;
     /**
-     * URL Telegram
+     * URL аватара Telegram бота
      * @type {string}
      * @memberof ChannelTokenResponseDto
      */
     telegramBotAvatarUrl?: string;
     /**
-     * ID MAX API
+     * ID подписки MAX API
      * @type {string}
      * @memberof ChannelTokenResponseDto
      */
     maxSubscriptionId?: string;
     /**
-     * ID MAX
+     * ID MAX бота
      * @type {string}
      * @memberof ChannelTokenResponseDto
      */
     maxBotId?: string;
     /**
-     * Username MAX
+     * Username MAX бота
      * @type {string}
      * @memberof ChannelTokenResponseDto
      */
     maxBotUsername?: string;
     /**
-     * MAX
+     * Имя MAX бота
      * @type {string}
      * @memberof ChannelTokenResponseDto
      */
     maxBotName?: string;
     /**
-     * URL MAX
+     * URL аватара MAX бота
      * @type {string}
      * @memberof ChannelTokenResponseDto
      */
     maxBotAvatarUrl?: string;
     /**
-     * ID Avito
+     * ID подключенного аккаунта Avito
      * @type {number}
      * @memberof ChannelTokenResponseDto
      */
     avitoUserId?: number;
     /**
-     * Avito
+     * Имя подключенного аккаунта Avito
      * @type {string}
      * @memberof ChannelTokenResponseDto
      */
     avitoAccountName?: string;
     /**
-     * URL Avito
+     * URL профиля Avito
      * @type {string}
      * @memberof ChannelTokenResponseDto
      */
     avitoProfileUrl?: string;
     /**
-     * Discord application_id
+     * Discord application_id привязанного бота
      * @type {string}
      * @memberof ChannelTokenResponseDto
      */
     discordApplicationId?: string;
     /**
-     * ID Discord-
+     * ID пользователя Discord-бота
      * @type {string}
      * @memberof ChannelTokenResponseDto
      */
     discordBotUserId?: string;
     /**
-     * Username Discord
+     * Username Discord бота
      * @type {string}
      * @memberof ChannelTokenResponseDto
      */
     discordBotUsername?: string;
     /**
-     * Discord-.
+     * Отображаемое имя Discord-бота.
      * @type {string}
      * @memberof ChannelTokenResponseDto
      */
     discordBotName?: string;
     /**
-     * URL Discord
+     * URL аватара Discord бота
      * @type {string}
      * @memberof ChannelTokenResponseDto
      */
     discordBotAvatarUrl?: string;
     /**
-     * Discord.
+     * Статус постоянного подключения Discord.
      * @type {string}
      * @memberof ChannelTokenResponseDto
      */
     discordGatewayStatus?: ChannelTokenResponseDtoDiscordGatewayStatusEnum;
     /**
-     * Discord.
+     * Последняя ошибка постоянного подключения Discord.
      * @type {string}
      * @memberof ChannelTokenResponseDto
      */
     discordGatewayError?: string;
     /**
-     * Discord.
+     * Время окончания временной блокировки постоянного подключения Discord.
      * @type {string}
      * @memberof ChannelTokenResponseDto
      */
     discordGatewayBlockedUntil?: string;
     /**
-     * URL VK
+     * URL аватара VK группы
      * @type {string}
      * @memberof ChannelTokenResponseDto
      */
     vkGroupAvatarUrl?: string;
     /**
-     *
+     * Статус вебхука
      * @type {string}
      * @memberof ChannelTokenResponseDto
      */
     webhookStatus: ChannelTokenResponseDtoWebhookStatusEnum;
     /**
-     *
+     * Включен ли вебхук
      * @type {boolean}
      * @memberof ChannelTokenResponseDto
      */
     webhookEnabled: boolean;
     /**
-     *
+     * Ошибка вебхука
      * @type {string}
      * @memberof ChannelTokenResponseDto
      */
     webhookError?: string;
     /**
-     *
+     * Предупреждение вебхука
      * @type {string}
      * @memberof ChannelTokenResponseDto
      */
     webhookWarning?: string;
     /**
-     *
+     * Время последней фактической проверки вебхука
      * @type {string}
      * @memberof ChannelTokenResponseDto
      */
     webhookLastCheckedAt?: string;
     /**
-     *
+     * Дата создания
      * @type {string}
      * @memberof ChannelTokenResponseDto
      */
     createdAt: string;
     /**
-     *
+     * Дата обновления
      * @type {string}
      * @memberof ChannelTokenResponseDto
      */

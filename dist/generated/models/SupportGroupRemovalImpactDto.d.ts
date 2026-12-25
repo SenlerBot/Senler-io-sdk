@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,13 +11,13 @@
  */
 import type { SupportGroupRemovalImpactItemDto } from './SupportGroupRemovalImpactItemDto';
 /**
- * SupportGroupRemovalImpactDto.
+ * Поле SupportGroupRemovalImpactDto.
  * @export
  * @interface SupportGroupRemovalImpactDto
  */
 export interface SupportGroupRemovalImpactDto {
     /**
-     * ;
+     * Последствия исключения из групп; существующие назначения и данные не изменяются
      * @type {Array<SupportGroupRemovalImpactItemDto>}
      * @memberof SupportGroupRemovalImpactDto
      */

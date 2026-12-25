@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,31 +14,31 @@
 
 import { mapValues } from '../runtime';
 /**
- * DeliveryAudienceRouteDto.
+ * Поле DeliveryAudienceRouteDto.
  * @export
  * @interface DeliveryAudienceRouteDto
  */
 export interface DeliveryAudienceRouteDto {
     /**
-     * ID
+     * ID контакта
      * @type {string}
      * @memberof DeliveryAudienceRouteDto
      */
     contactId: string;
     /**
-     * UUID
+     * UUID канала отправки
      * @type {string}
      * @memberof DeliveryAudienceRouteDto
      */
     channelId: string;
     /**
-     *
+     * Тип канала отправки
      * @type {string}
      * @memberof DeliveryAudienceRouteDto
      */
     channelType: DeliveryAudienceRouteDtoChannelTypeEnum;
     /**
-     * ID
+     * Внешний ID получателя на платформе
      * @type {string}
      * @memberof DeliveryAudienceRouteDto
      */

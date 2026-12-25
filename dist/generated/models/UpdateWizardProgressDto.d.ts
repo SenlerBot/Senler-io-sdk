@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,43 +12,43 @@
 import type { TrainingMode } from './TrainingMode';
 import type { WizardStep } from './WizardStep';
 /**
- * UpdateWizardProgressDto.
+ * Поле UpdateWizardProgressDto.
  * @export
  * @interface UpdateWizardProgressDto
  */
 export interface UpdateWizardProgressDto {
     /**
-     *
+     * Текущий шаг мастера создания агента
      * @type {WizardStep}
      * @memberof UpdateWizardProgressDto
      */
     currentStep: WizardStep;
     /**
-     * ID website sources (UUID data_sources)
+     * ID website sources (UUID из data_sources)
      * @type {Array<string>}
      * @memberof UpdateWizardProgressDto
      */
     websiteSourceIds?: Array<string>;
     /**
-     * ID
+     * ID подключенных каналов
      * @type {Array<string>}
      * @memberof UpdateWizardProgressDto
      */
     channelIds?: Array<string>;
     /**
-     *
+     * Глубина истории каналов в днях
      * @type {number}
      * @memberof UpdateWizardProgressDto
      */
     historyDepthDays?: number;
     /**
-     *
+     * Дозагружать историю каналов перед генерацией
      * @type {boolean}
      * @memberof UpdateWizardProgressDto
      */
     scanChannelHistory?: boolean;
     /**
-     *
+     * Режим обучения
      * @type {TrainingMode}
      * @memberof UpdateWizardProgressDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,61 +10,61 @@
  * Do not edit the class manually.
  */
 /**
- * ReactionValueDto.
+ * Поле ReactionValueDto.
  * @export
  * @interface ReactionValueDto
  */
 export interface ReactionValueDto {
     /**
-     * : reaction.
+     * Допустимые значения: reaction.
      * @type {string}
      * @memberof ReactionValueDto
      */
     kind: ReactionValueDtoKindEnum;
     /**
-     * platform type.
+     * Поле platform type.
      * @type {string}
      * @memberof ReactionValueDto
      */
     platformType: string;
     /**
-     * : emoji, custom_emoji, platform.
+     * Допустимые значения: emoji, custom_emoji, platform.
      * @type {string}
      * @memberof ReactionValueDto
      */
     type: ReactionValueDtoTypeEnum;
     /**
-     * source event id.
+     * Поле source event id.
      * @type {string}
      * @memberof ReactionValueDto
      */
     sourceEventId: string;
     /**
-     * message event id.
+     * Поле message event id.
      * @type {string}
      * @memberof ReactionValueDto
      */
     messageEventId: string;
     /**
-     * actor id.
+     * Поле actor id.
      * @type {string}
      * @memberof ReactionValueDto
      */
     actorId: string;
     /**
-     * emoji.
+     * Поле emoji.
      * @type {string}
      * @memberof ReactionValueDto
      */
     emoji?: string;
     /**
-     * id.
+     * Поле id.
      * @type {string}
      * @memberof ReactionValueDto
      */
     id?: string;
     /**
-     * media id.
+     * Поле media id.
      * @type {string}
      * @memberof ReactionValueDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,43 +10,43 @@
  * Do not edit the class manually.
  */
 /**
- * EventSourceAvitoChatDataDto.
+ * Поле EventSourceAvitoChatDataDto.
  * @export
  * @interface EventSourceAvitoChatDataDto
  */
 export interface EventSourceAvitoChatDataDto {
     /**
-     * ID Avito
+     * ID аккаунта Avito
      * @type {string}
      * @memberof EventSourceAvitoChatDataDto
      */
     accountUserId: string;
     /**
-     * ID Avito
+     * ID чата Avito
      * @type {string}
      * @memberof EventSourceAvitoChatDataDto
      */
     chatId: string;
     /**
-     * Avito
+     * Тип чата Avito
      * @type {string}
      * @memberof EventSourceAvitoChatDataDto
      */
     chatType: EventSourceAvitoChatDataDtoChatTypeEnum;
     /**
-     * ID Avito
+     * ID сообщения Avito
      * @type {string}
      * @memberof EventSourceAvitoChatDataDto
      */
     messageId?: string;
     /**
-     * ID Avito
+     * ID объявления Avito
      * @type {string}
      * @memberof EventSourceAvitoChatDataDto
      */
     itemId?: string;
     /**
-     * ID Avito
+     * ID собеседника Avito
      * @type {string}
      * @memberof EventSourceAvitoChatDataDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -212,383 +212,383 @@ export interface UpdateToolsSettingsRequest {
  */
 export declare class AppsApi extends runtime.BaseAPI {
     /**
-     * , .
-     *
+     * Объявляет событие и схему данных, которые приложение может передавать агентам.
+     * Добавить событие для агентов
      */
     agentEventsRaw(requestParameters: AgentEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppAgentEventResponseDto>>;
     /**
-     * , .
-     *
+     * Объявляет событие и схему данных, которые приложение может передавать агентам.
+     * Добавить событие для агентов
      */
     agentEvents(requestParameters: AgentEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppAgentEventResponseDto>;
     /**
-     * .
-     *
+     * Возвращает данные приложения.
+     * Получить приложение
      */
     appsGetByIdRaw(requestParameters: AppsGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает данные приложения.
+     * Получить приложение
      */
     appsGetById(requestParameters: AppsGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppResponseDto>;
     /**
-     * .
-     *
+     * Возвращает приложения разработчика.
+     * Получить мои приложения
      */
     appsListRaw(requestParameters: AppsListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AppListItemResponseDto>>>;
     /**
-     * .
-     *
+     * Возвращает приложения разработчика.
+     * Получить мои приложения
      */
     appsList(requestParameters?: AppsListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AppListItemResponseDto>>;
     /**
-     * , .
-     *
+     * Создаёт черновик шага и адрес, на который платформа отправит запрос при выполнении.
+     * Создать шаг автоматизации
      */
     automationStepsRaw(requestParameters: AutomationStepsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppAutomationStepResponseDto>>;
     /**
-     * , .
-     *
+     * Создаёт черновик шага и адрес, на который платформа отправит запрос при выполнении.
+     * Создать шаг автоматизации
      */
     automationSteps(requestParameters: AutomationStepsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppAutomationStepResponseDto>;
     /**
-     * PNG, JPEG WebP. key icon_asset_key . 20 40 . .
-     * URL attachment_id
+     * Скачивает и подтверждает PNG, JPEG или WebP. Передайте key из ответа в icon_asset_key при создании или изменении шага. Максимум 20 МБ и 40 мегапикселей. Шаг не публикуется.
+     * Загрузить иконку шага по URL или attachment_id
      */
     automationStepsIconFromUrlRaw(requestParameters: AutomationStepsIconFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppAutomationStepIconImportResponseDto>>;
     /**
-     * PNG, JPEG WebP. key icon_asset_key . 20 40 . .
-     * URL attachment_id
+     * Скачивает и подтверждает PNG, JPEG или WebP. Передайте key из ответа в icon_asset_key при создании или изменении шага. Максимум 20 МБ и 40 мегапикселей. Шаг не публикуется.
+     * Загрузить иконку шага по URL или attachment_id
      */
     automationStepsIconFromUrl(requestParameters: AutomationStepsIconFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppAutomationStepIconImportResponseDto>;
     /**
-     * S3- .
-     *
+     * Загруженный S3-ключ сохраняется вместе с определением шага.
+     * Получить временную ссылку для загрузки иконки шага
      */
     automationStepsIconUploadUrlRaw(requestParameters: AutomationStepsIconUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppAutomationStepIconUploadUrlResponseDto>>;
     /**
-     * S3- .
-     *
+     * Загруженный S3-ключ сохраняется вместе с определением шага.
+     * Получить временную ссылку для загрузки иконки шага
      */
     automationStepsIconUploadUrl(requestParameters: AutomationStepsIconUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppAutomationStepIconUploadUrlResponseDto>;
     /**
-     * .
-     *
+     * Удаляет событие и отключает его во всех ранее созданных настройках агентов.
+     * Удалить событие для агентов
      */
     deleteAgentEventsRaw(requestParameters: DeleteAgentEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
     /**
-     * .
-     *
+     * Удаляет событие и отключает его во всех ранее созданных настройках агентов.
+     * Удалить событие для агентов
      */
     deleteAgentEvents(requestParameters: DeleteAgentEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
     /**
-     * .
-     *
+     * Опубликованный или отключённый шаг нужно сохранить для действующих автоматизаций.
+     * Удалить черновик шага автоматизации
      */
     deleteAutomationStepsRaw(requestParameters: DeleteAutomationStepsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
     /**
-     * .
-     *
+     * Опубликованный или отключённый шаг нужно сохранить для действующих автоматизаций.
+     * Удалить черновик шага автоматизации
      */
     deleteAutomationSteps(requestParameters: DeleteAutomationStepsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
     /**
-     * , . .
-     *
+     * Скрывает элемент из списка новых подключений, сохраняя уже созданные. Требует права управления настройками приложения.
+     * Мягко удалить элемент приложения для воронок
      */
     deleteFunnelElementsRaw(requestParameters: DeleteFunnelElementsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
     /**
-     * , . .
-     *
+     * Скрывает элемент из списка новых подключений, сохраняя уже созданные. Требует права управления настройками приложения.
+     * Мягко удалить элемент приложения для воронок
      */
     deleteFunnelElements(requestParameters: DeleteFunnelElementsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
     /**
-     * .
-     *
+     * Отзывает выбранную установку приложения и связанные с ней токены.
+     * Удалить приложение из проекта разработчиком
      */
     deleteInstallationsRaw(requestParameters: DeleteInstallationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeveloperAppInstallationRemoveResponseDto>>;
     /**
-     * .
-     *
+     * Отзывает выбранную установку приложения и связанные с ней токены.
+     * Удалить приложение из проекта разработчиком
      */
     deleteInstallations(requestParameters: DeleteInstallationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeveloperAppInstallationRemoveResponseDto>;
     /**
-     * . .
-     *
+     * Мягко удаляет определение и прекращает выполнение на опубликованных лендингах. Требует права управления настройками приложения.
+     * Удалить блок или действие для лендинга
      */
     deleteLandingComponentsRaw(requestParameters: DeleteLandingComponentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
     /**
-     * . .
-     *
+     * Мягко удаляет определение и прекращает выполнение на опубликованных лендингах. Требует права управления настройками приложения.
+     * Удалить блок или действие для лендинга
      */
     deleteLandingComponents(requestParameters: DeleteLandingComponentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
     /**
-     * .
-     *
+     * Удаляет ручной инструмент из указанного приложения.
+     * Удалить инструмент приложения
      */
     deleteToolsRaw(requestParameters: DeleteToolsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
     /**
-     * .
-     *
+     * Удаляет ручной инструмент из указанного приложения.
+     * Удалить инструмент приложения
      */
     deleteTools(requestParameters: DeleteToolsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
     /**
-     * . .
-     *
+     * Добавляет элемент плагина с показателями и возможностями сопоставления. Требует права управления настройками приложения.
+     * Создать элемент приложения для воронок
      */
     funnelElementsRaw(requestParameters: FunnelElementsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppFunnelElementResponseDto>>;
     /**
-     * . .
-     *
+     * Добавляет элемент плагина с показателями и возможностями сопоставления. Требует права управления настройками приложения.
+     * Создать элемент приложения для воронок
      */
     funnelElements(requestParameters: FunnelElementsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppFunnelElementResponseDto>;
     /**
-     * , .
-     *
+     * Возвращает черновики, опубликованные и отключённые шаги приложения.
+     * Получить шаги автоматизаций приложения
      */
     getAutomationStepsRaw(requestParameters: GetAutomationStepsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppAutomationStepsResponseDto>>;
     /**
-     * , .
-     *
+     * Возвращает черновики, опубликованные и отключённые шаги приложения.
+     * Получить шаги автоматизаций приложения
      */
     getAutomationSteps(requestParameters: GetAutomationStepsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppAutomationStepsResponseDto>;
     /**
-     * .
-     *
+     * Возвращает короткоживущий код запуска для выбранного доступного проекта.
+     * Подготовить тестовый запуск встроенной страницы
      */
     getEmbeddedPageTestRaw(requestParameters: GetEmbeddedPageTestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppEmbeddedPageTestLaunchResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает короткоживущий код запуска для выбранного доступного проекта.
+     * Подготовить тестовый запуск встроенной страницы
      */
     getEmbeddedPageTest(requestParameters: GetEmbeddedPageTestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppEmbeddedPageTestLaunchResponseDto>;
     /**
-     * . .
-     *
+     * Возвращает активные определения элементов. Требует права управления настройками приложения.
+     * Элементы приложения для воронок
      */
     getFunnelElementsRaw(requestParameters: GetFunnelElementsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppFunnelElementsResponseDto>>;
     /**
-     * . .
-     *
+     * Возвращает активные определения элементов. Требует права управления настройками приложения.
+     * Элементы приложения для воронок
      */
     getFunnelElements(requestParameters: GetFunnelElementsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppFunnelElementsResponseDto>;
     /**
-     * , .
-     *
+     * Возвращает график установок и удалений, а также проекты приложения.
+     * Получить установки приложения разработчика
      */
     getInstallationsRaw(requestParameters: GetInstallationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeveloperAppInstallationsResponseDto>>;
     /**
-     * , .
-     *
+     * Возвращает график установок и удалений, а также проекты приложения.
+     * Получить установки приложения разработчика
      */
     getInstallations(requestParameters: GetInstallationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeveloperAppInstallationsResponseDto>;
     /**
-     * , . .
-     *
+     * Возвращает определения, созданные в карточке приложения. Требует права управления настройками приложения.
+     * Блоки и действия приложения для лендингов
      */
     getLandingComponentsRaw(requestParameters: GetLandingComponentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppLandingComponentsResponseDto>>;
     /**
-     * , . .
-     *
+     * Возвращает определения, созданные в карточке приложения. Требует права управления настройками приложения.
+     * Блоки и действия приложения для лендингов
      */
     getLandingComponents(requestParameters: GetLandingComponentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppLandingComponentsResponseDto>;
     /**
-     * iframe- POST- . .
-     *
+     * Регистрирует iframe-блок или POST-действие кнопки и его поля настройки. Требует права управления настройками приложения.
+     * Добавить блок или действие для лендинга
      */
     landingComponentsRaw(requestParameters: LandingComponentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppLandingComponentResponseDto>>;
     /**
-     * iframe- POST- . .
-     *
+     * Регистрирует iframe-блок или POST-действие кнопки и его поля настройки. Требует права управления настройками приложения.
+     * Добавить блок или действие для лендинга
      */
     landingComponents(requestParameters: LandingComponentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppLandingComponentResponseDto>;
     /**
-     * OAuth- grant_type: authorization_code ( ) refresh_token ( ). OAuth client credentials Authorization: Basic .
-     * access token
+     * Для стандартных OAuth-клиентов поддерживает grant_type: authorization_code (обмен кода после согласия пользователя) и refresh_token (обновление токена). OAuth client credentials можно передавать через Authorization: Basic или в теле запроса.
+     * Получить или обновить access token
      */
     oauthTokenRaw(requestParameters: OauthTokenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OauthToken200Response>>;
     /**
-     * OAuth- grant_type: authorization_code ( ) refresh_token ( ). OAuth client credentials Authorization: Basic .
-     * access token
+     * Для стандартных OAuth-клиентов поддерживает grant_type: authorization_code (обмен кода после согласия пользователя) и refresh_token (обновление токена). OAuth client credentials можно передавать через Authorization: Basic или в теле запроса.
+     * Получить или обновить access token
      */
     oauthToken(requestParameters: OauthTokenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OauthToken200Response>;
     /**
-     * client_secret. scope can_create_apps.
-     * OAuth
+     * Создаёт приложение и однократно возвращает client_secret. Требует scope can_create_apps.
+     * Создать приложение через пользовательский OAuth
      */
     provisionRaw(requestParameters: ProvisionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppProvisionResponseDto>>;
     /**
-     * client_secret. scope can_create_apps.
-     * OAuth
+     * Создаёт приложение и однократно возвращает client_secret. Требует scope can_create_apps.
+     * Создать приложение через пользовательский OAuth
      */
     provision(requestParameters: ProvisionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppProvisionResponseDto>;
     /**
-     * - .
-     *
+     * Создаёт проект-источник для приложения воронки продаж.
+     * Создать исходный проект приложения
      */
     sourceProjectRaw(requestParameters: SourceProjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppResponseDto>>;
     /**
-     * - .
-     *
+     * Создаёт проект-источник для приложения воронки продаж.
+     * Создать исходный проект приложения
      */
     sourceProject(requestParameters: SourceProjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppResponseDto>;
     /**
-     * .
-     *
+     * Отправляет приложение на проверку перед публикацией в каталоге.
+     * Отправить приложение на модерацию
      */
     submitForModerationRaw(requestParameters: SubmitForModerationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppResponseDto>>;
     /**
-     * .
-     *
+     * Отправляет приложение на проверку перед публикацией в каталоге.
+     * Отправить приложение на модерацию
      */
     submitForModeration(requestParameters: SubmitForModerationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppResponseDto>;
     /**
-     * .
-     *
+     * Создаёт ручной инструмент в конструкторе указанного приложения.
+     * Добавить инструмент приложения
      */
     toolsRaw(requestParameters: ToolsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppManualToolResponseDto>>;
     /**
-     * .
-     *
+     * Создаёт ручной инструмент в конструкторе указанного приложения.
+     * Добавить инструмент приложения
      */
     tools(requestParameters: ToolsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppManualToolResponseDto>;
     /**
-     * .
-     *
+     * Обновляет пользовательские описания и схему данных объявленного события.
+     * Изменить событие для агентов
      */
     updateAgentEventsRaw(requestParameters: UpdateAgentEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppAgentEventResponseDto>>;
     /**
-     * .
-     *
+     * Обновляет пользовательские описания и схему данных объявленного события.
+     * Изменить событие для агентов
      */
     updateAgentEvents(requestParameters: UpdateAgentEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppAgentEventResponseDto>;
     /**
-     * OpenAPI- MCP-.
-     *
+     * Задаёт OpenAPI-схему серверной части приложения и стабильное пространство имён MCP-действий.
+     * Обновить настройки действий приложения
      */
     updateAppActionsRaw(requestParameters: UpdateAppActionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppResponseDto>>;
     /**
-     * OpenAPI- MCP-.
-     *
+     * Задаёт OpenAPI-схему серверной части приложения и стабильное пространство имён MCP-действий.
+     * Обновить настройки действий приложения
      */
     updateAppActions(requestParameters: UpdateAppActionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppResponseDto>;
     /**
-     * . .
-     *
+     * Обновляет стабильный контракт шага. После первой публикации изменения ограничены правилами обратной совместимости для уже сохранённых автоматизаций.
+     * Изменить шаг автоматизации
      */
     updateAutomationStepsRaw(requestParameters: UpdateAutomationStepsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppAutomationStepResponseDto>>;
     /**
-     * . .
-     *
+     * Обновляет стабильный контракт шага. После первой публикации изменения ограничены правилами обратной совместимости для уже сохранённых автоматизаций.
+     * Изменить шаг автоматизации
      */
     updateAutomationSteps(requestParameters: UpdateAutomationStepsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppAutomationStepResponseDto>;
     /**
-     * . , .
-     *
+     * Публикация делает шаг доступным в каталоге автоматизаций. Отключение скрывает его для новых схем, не удаляя из уже сохранённых автоматизаций.
+     * Опубликовать или отключить шаг автоматизации
      */
     updateAutomationStepsStatusRaw(requestParameters: UpdateAutomationStepsStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppAutomationStepResponseDto>>;
     /**
-     * . , .
-     *
+     * Публикация делает шаг доступным в каталоге автоматизаций. Отключение скрывает его для новых схем, не удаляя из уже сохранённых автоматизаций.
+     * Опубликовать или отключить шаг автоматизации
      */
     updateAutomationStepsStatus(requestParameters: UpdateAutomationStepsStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppAutomationStepResponseDto>;
     /**
-     * .
-     *
+     * Скрывает или показывает одобренное приложение в публичном каталоге.
+     * Изменить видимость приложения в каталоге
      */
     updateCatalogVisibilityRaw(requestParameters: UpdateCatalogVisibilityRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppResponseDto>>;
     /**
-     * .
-     *
+     * Скрывает или показывает одобренное приложение в публичном каталоге.
+     * Изменить видимость приложения в каталоге
      */
     updateCatalogVisibility(requestParameters: UpdateCatalogVisibilityRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppResponseDto>;
     /**
-     * .
-     *
+     * Изменяет только настройки встроенной страницы плагина.
+     * Обновить настройки встроенной страницы приложения
      */
     updateEmbeddedPageSettingsRaw(requestParameters: UpdateEmbeddedPageSettingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppResponseDto>>;
     /**
-     * .
-     *
+     * Изменяет только настройки встроенной страницы плагина.
+     * Обновить настройки встроенной страницы приложения
      */
     updateEmbeddedPageSettings(requestParameters: UpdateEmbeddedPageSettingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppResponseDto>;
     /**
-     * . .
-     *
+     * Сохраняет новую ревизию определения без изменения существующих подключений. Требует права управления настройками приложения.
+     * Изменить элемент приложения для воронок
      */
     updateFunnelElementsRaw(requestParameters: UpdateFunnelElementsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppFunnelElementResponseDto>>;
     /**
-     * . .
-     *
+     * Сохраняет новую ревизию определения без изменения существующих подключений. Требует права управления настройками приложения.
+     * Изменить элемент приложения для воронок
      */
     updateFunnelElements(requestParameters: UpdateFunnelElementsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppFunnelElementResponseDto>;
     /**
-     * , , .
-     *
+     * Изменяет только название, описание, сайт и общие настройки приложения.
+     * Обновить основные настройки приложения
      */
     updateGeneralSettingsRaw(requestParameters: UpdateGeneralSettingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppResponseDto>>;
     /**
-     * , , .
-     *
+     * Изменяет только название, описание, сайт и общие настройки приложения.
+     * Обновить основные настройки приложения
      */
     updateGeneralSettings(requestParameters: UpdateGeneralSettingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppResponseDto>;
     /**
-     * . . .
-     *
+     * Обновляет определение и увеличивает его ревизию. Ключ и тип остаются постоянными. Требует права управления настройками приложения.
+     * Изменить блок или действие для лендинга
      */
     updateLandingComponentsRaw(requestParameters: UpdateLandingComponentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppLandingComponentResponseDto>>;
     /**
-     * . . .
-     *
+     * Обновляет определение и увеличивает его ревизию. Ключ и тип остаются постоянными. Требует права управления настройками приложения.
+     * Изменить блок или действие для лендинга
      */
     updateLandingComponents(requestParameters: UpdateLandingComponentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppLandingComponentResponseDto>;
     /**
-     * OAuth- .
-     * OAuth-
+     * Изменяет только OAuth-политику доступа к проекту.
+     * Обновить проектную OAuth-политику приложения
      */
     updateOauthAccessProjectRaw(requestParameters: UpdateOauthAccessProjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppResponseDto>>;
     /**
-     * OAuth- .
-     * OAuth-
+     * Изменяет только OAuth-политику доступа к проекту.
+     * Обновить проектную OAuth-политику приложения
      */
     updateOauthAccessProject(requestParameters: UpdateOauthAccessProjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppResponseDto>;
     /**
-     * OAuth- .
-     * OAuth-
+     * Изменяет только OAuth-политику доступа от имени пользователя.
+     * Обновить пользовательскую OAuth-политику приложения
      */
     updateOauthAccessUserRaw(requestParameters: UpdateOauthAccessUserRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppResponseDto>>;
     /**
-     * OAuth- .
-     * OAuth-
+     * Изменяет только OAuth-политику доступа от имени пользователя.
+     * Обновить пользовательскую OAuth-политику приложения
      */
     updateOauthAccessUser(requestParameters: UpdateOauthAccessUserRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppResponseDto>;
     /**
-     * OAuth redirect URI.
-     * OAuth redirect URI
+     * Изменяет только список разрешённых OAuth redirect URI.
+     * Обновить OAuth redirect URI приложения
      */
     updateOauthRedirectUrisRaw(requestParameters: UpdateOauthRedirectUrisRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppResponseDto>>;
     /**
-     * OAuth redirect URI.
-     * OAuth redirect URI
+     * Изменяет только список разрешённых OAuth redirect URI.
+     * Обновить OAuth redirect URI приложения
      */
     updateOauthRedirectUris(requestParameters: UpdateOauthRedirectUrisRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppResponseDto>;
     /**
-     * .
-     *
+     * Обновляет определение ручного инструмента указанного приложения.
+     * Изменить инструмент приложения
      */
     updateToolsRaw(requestParameters: UpdateToolsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppManualToolResponseDto>>;
     /**
-     * .
-     *
+     * Обновляет определение ручного инструмента указанного приложения.
+     * Изменить инструмент приложения
      */
     updateTools(requestParameters: UpdateToolsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppManualToolResponseDto>;
     /**
-     * .
-     *
+     * Изменяет только настройки инструментов плагина.
+     * Обновить настройки инструментов приложения
      */
     updateToolsSettingsRaw(requestParameters: UpdateToolsSettingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppResponseDto>>;
     /**
-     * .
-     *
+     * Изменяет только настройки инструментов плагина.
+     * Обновить настройки инструментов приложения
      */
     updateToolsSettings(requestParameters: UpdateToolsSettingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppResponseDto>;
 }

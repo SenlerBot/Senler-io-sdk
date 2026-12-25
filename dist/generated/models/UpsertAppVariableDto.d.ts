@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,19 +10,19 @@
  * Do not edit the class manually.
  */
 /**
- * UpsertAppVariableDto.
+ * Поле UpsertAppVariableDto.
  * @export
  * @interface UpsertAppVariableDto
  */
 export interface UpsertAppVariableDto {
     /**
-     *
+     * Значение переменной
      * @type {object}
      * @memberof UpsertAppVariableDto
      */
     value: object;
     /**
-     *
+     * Описание переменной
      * @type {string}
      * @memberof UpsertAppVariableDto
      */

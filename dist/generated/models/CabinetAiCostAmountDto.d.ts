@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * CabinetAiCostAmountDto.
+ * Поле CabinetAiCostAmountDto.
  * @export
  * @interface CabinetAiCostAmountDto
  */
 export interface CabinetAiCostAmountDto {
     /**
-     * , ; 1 = 10000 ; : 12.5 = 125000
+     * Списанные кредиты платформы, целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof CabinetAiCostAmountDto
      */
     credits: number;
     /**
-     * event-time ; , (/); : 1.25 = 125
+     * Технический денежный эквивалент кредитов по внутреннему event-time курсу; не является отдельным списанием денег, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof CabinetAiCostAmountDto
      */
     projectCurrencyCost: number;
     /**
-     * - , , ; 1 = 10000 ; : 12.5 = 125000
+     * Кредиты без надёжного денежного эквивалента из-за другой валюты, смешанного контекста или отсутствующего курса, целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof CabinetAiCostAmountDto
      */

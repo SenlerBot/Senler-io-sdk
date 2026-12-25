@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,43 +10,43 @@
  * Do not edit the class manually.
  */
 /**
- * ReplyTargetDiscordChannelDataDto.
+ * Поле ReplyTargetDiscordChannelDataDto.
  * @export
  * @interface ReplyTargetDiscordChannelDataDto
  */
 export interface ReplyTargetDiscordChannelDataDto {
     /**
-     * ID Discord
+     * ID канала Discord
      * @type {string}
      * @memberof ReplyTargetDiscordChannelDataDto
      */
     channelId: string;
     /**
-     * ID Discord
+     * ID сервера Discord
      * @type {string}
      * @memberof ReplyTargetDiscordChannelDataDto
      */
     guildId?: string;
     /**
-     * ID Discord
+     * ID категории Discord
      * @type {string}
      * @memberof ReplyTargetDiscordChannelDataDto
      */
     categoryId?: string;
     /**
-     *
+     * Название сервера
      * @type {string}
      * @memberof ReplyTargetDiscordChannelDataDto
      */
     guildName?: string;
     /**
-     *
+     * Название категории
      * @type {string}
      * @memberof ReplyTargetDiscordChannelDataDto
      */
     categoryName?: string;
     /**
-     *
+     * Название канала
      * @type {string}
      * @memberof ReplyTargetDiscordChannelDataDto
      */

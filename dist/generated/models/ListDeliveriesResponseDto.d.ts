@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,25 +11,25 @@
  */
 import type { DeliveryResponseDto } from './DeliveryResponseDto';
 /**
- * ListDeliveriesResponseDto.
+ * Поле ListDeliveriesResponseDto.
  * @export
  * @interface ListDeliveriesResponseDto
  */
 export interface ListDeliveriesResponseDto {
     /**
-     *
+     * Рассылки
      * @type {Array<DeliveryResponseDto>}
      * @memberof ListDeliveriesResponseDto
      */
     items: Array<DeliveryResponseDto>;
     /**
-     * .
+     * Есть следующая порция рассылок.
      * @type {boolean}
      * @memberof ListDeliveriesResponseDto
      */
     hasMore: boolean;
     /**
-     * ID .
+     * ID последней рассылки для получения следующей порции.
      * @type {string}
      * @memberof ListDeliveriesResponseDto
      */

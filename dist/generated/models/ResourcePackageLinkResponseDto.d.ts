@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,49 +10,49 @@
  * Do not edit the class manually.
  */
 /**
- * ResourcePackageLinkResponseDto.
+ * Поле ResourcePackageLinkResponseDto.
  * @export
  * @interface ResourcePackageLinkResponseDto
  */
 export interface ResourcePackageLinkResponseDto {
     /**
-     * UUID
+     * UUID ссылки
      * @type {string}
      * @memberof ResourcePackageLinkResponseDto
      */
     id: string;
     /**
-     * UUID .
+     * UUID пакета.
      * @type {string}
      * @memberof ResourcePackageLinkResponseDto
      */
     packageId: string;
     /**
-     * . .
+     * Секретный токен импорта. Повтор той же попытки создания возвращает исходный токен.
      * @type {string}
      * @memberof ResourcePackageLinkResponseDto
      */
     token: string;
     /**
-     * .
+     * Ссылка для передачи пакета.
      * @type {string}
      * @memberof ResourcePackageLinkResponseDto
      */
     url: string;
     /**
-     * , .
+     * Раздел кабинета, в котором создана ссылка.
      * @type {string}
      * @memberof ResourcePackageLinkResponseDto
      */
     sourceSection: ResourcePackageLinkResponseDtoSourceSectionEnum;
     /**
-     * .
+     * Статус ссылки.
      * @type {string}
      * @memberof ResourcePackageLinkResponseDto
      */
     status: ResourcePackageLinkResponseDtoStatusEnum;
     /**
-     * . Null , .
+     * Дата окончания действия. Null означает, что ссылка не истекает.
      * @type {Date}
      * @memberof ResourcePackageLinkResponseDto
      */

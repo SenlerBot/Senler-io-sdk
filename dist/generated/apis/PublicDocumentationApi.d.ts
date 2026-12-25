@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -48,63 +48,63 @@ export interface PublicDocumentationGetSearchRequest {
  */
 export declare class PublicDocumentationApi extends runtime.BaseAPI {
     /**
-     * Markdown-.
-     * Markdown-
+     * Возвращает опубликованные и видимые в каталоге приложения с Markdown-страницами.
+     * Получить приложения с публичной Markdown-документацией
      */
     getAppsRaw(requestParameters: GetAppsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<PublicDocumentationAppDto>>>;
     /**
-     * Markdown-.
-     * Markdown-
+     * Возвращает опубликованные и видимые в каталоге приложения с Markdown-страницами.
+     * Получить приложения с публичной Markdown-документацией
      */
     getApps(requestParameters?: GetAppsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<PublicDocumentationAppDto>>;
     /**
-     * slug, ID; ID.
-     *
+     * Публичное приложение доступно по slug, алиасу или ID; непубличное — только по точному ID.
+     * Получить метаданные документации приложения по ссылке
      */
     getApps2Raw(requestParameters: GetApps2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PublicDocumentationAppMetadataDto>>;
     /**
-     * slug, ID; ID.
-     *
+     * Публичное приложение доступно по slug, алиасу или ID; непубличное — только по точному ID.
+     * Получить метаданные документации приложения по ссылке
      */
     getApps2(requestParameters: GetApps2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PublicDocumentationAppMetadataDto>;
     /**
-     * Markdown .
-     * Markdown-
+     * Возвращает безопасно отображаемый Markdown и карту внутренних ссылок и изображений.
+     * Получить публичную Markdown-страницу приложения
      */
     getAppsFilesRaw(requestParameters: GetAppsFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PublicDocumentationFileDto>>;
     /**
-     * Markdown .
-     * Markdown-
+     * Возвращает безопасно отображаемый Markdown и карту внутренних ссылок и изображений.
+     * Получить публичную Markdown-страницу приложения
      */
     getAppsFiles(requestParameters: GetAppsFilesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PublicDocumentationFileDto>;
     /**
-     * Markdown- .
-     * Markdown-
+     * Возвращает непустые папки и активные Markdown-страницы выбранного языка.
+     * Получить дерево Markdown-документации приложения
      */
     getAppsTreeRaw(requestParameters: GetAppsTreeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PublicDocumentationTreeDto>>;
     /**
-     * Markdown- .
-     * Markdown-
+     * Возвращает непустые папки и активные Markdown-страницы выбранного языка.
+     * Получить дерево Markdown-документации приложения
      */
     getAppsTree(requestParameters: GetAppsTreeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PublicDocumentationTreeDto>;
     /**
-     * API- , document_ref . .
-     *
+     * Возвращает статью с ключами интерфейса либо справку выбранного публичного API-метода с параметрами, авторизацией и схемами по document_ref из поиска. Чтение справки не выполняет метод.
+     * Прочитать полную страницу из результата поиска документации
      */
     getPageRaw(requestParameters: GetPageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PublicDocumentationPageDto>>;
     /**
-     * API- , document_ref . .
-     *
+     * Возвращает статью с ключами интерфейса либо справку выбранного публичного API-метода с параметрами, авторизацией и схемами по document_ref из поиска. Чтение справки не выполняет метод.
+     * Прочитать полную страницу из результата поиска документации
      */
     getPage(requestParameters: GetPageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PublicDocumentationPageDto>;
     /**
-     * search_in=documentation ( ) Senler . search_in=api HTTP-, , . locale, scope, app audience . app ID .
-     * API Senler
+     * search_in=documentation (по умолчанию) ищет инструкции Senler и приложений. search_in=api ищет только справочник публичных HTTP-методов, параметров и схем, без поиска статей. locale, scope, app и audience применяются только к документации. Точный app ID разрешает поиск по документации непубличного приложения.
+     * Поиск инструкций или справочника API Senler
      */
     publicDocumentationGetSearchRaw(requestParameters: PublicDocumentationGetSearchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PublicDocumentationSearchResponseDto>>;
     /**
-     * search_in=documentation ( ) Senler . search_in=api HTTP-, , . locale, scope, app audience . app ID .
-     * API Senler
+     * search_in=documentation (по умолчанию) ищет инструкции Senler и приложений. search_in=api ищет только справочник публичных HTTP-методов, параметров и схем, без поиска статей. locale, scope, app и audience применяются только к документации. Точный app ID разрешает поиск по документации непубличного приложения.
+     * Поиск инструкций или справочника API Senler
      */
     publicDocumentationGetSearch(requestParameters: PublicDocumentationGetSearchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PublicDocumentationSearchResponseDto>;
 }

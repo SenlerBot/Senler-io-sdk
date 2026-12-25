@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,37 +10,37 @@
  * Do not edit the class manually.
  */
 /**
- * GenerateSummarizationRequestDto.
+ * Поле GenerateSummarizationRequestDto.
  * @export
  * @interface GenerateSummarizationRequestDto
  */
 export interface GenerateSummarizationRequestDto {
     /**
-     * (1 = 10000 ).
+     * Максимальная общая сумма списаний в минимальных единицах кредита (1 кредит = 10000 единиц).
      * @type {number}
      * @memberof GenerateSummarizationRequestDto
      */
     maxCredits: number;
     /**
-     * ID
+     * Уникальный ID запуска для защиты от повторного списания
      * @type {string}
      * @memberof GenerateSummarizationRequestDto
      */
     operationId: string;
     /**
-     * ID (UUID)
+     * ID проекта (UUID)
      * @type {string}
      * @memberof GenerateSummarizationRequestDto
      */
     projectId: string;
     /**
-     *
+     * Период анализа
      * @type {string}
      * @memberof GenerateSummarizationRequestDto
      */
     period?: GenerateSummarizationRequestDtoPeriodEnum;
     /**
-     * ID . provider route .
+     * ID логической модели для суммаризации. Конкретный provider route выбирается автоматически среди активных привязок модели.
      * @type {string}
      * @memberof GenerateSummarizationRequestDto
      */

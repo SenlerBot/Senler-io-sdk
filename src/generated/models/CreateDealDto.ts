@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,85 +22,85 @@ import {
 } from './DealValueDto';
 
 /**
- * CreateDealDto.
+ * Поле CreateDealDto.
  * @export
  * @interface CreateDealDto
  */
 export interface CreateDealDto {
     /**
-     * .
+     * Уникальный ключ команды. При повторной отправке сохраните тот же ключ
      * @type {string}
      * @memberof CreateDealDto
      */
     commandId: string;
     /**
-     *
+     * Название
      * @type {string}
      * @memberof CreateDealDto
      */
     title: string;
     /**
-     *
+     * Контакт проекта
      * @type {string}
      * @memberof CreateDealDto
      */
     contactId: string;
     /**
-     *
+     * Воронка сделок
      * @type {string}
      * @memberof CreateDealDto
      */
     funnelId: string;
     /**
-     *
+     * Этап воронки
      * @type {string}
      * @memberof CreateDealDto
      */
     stageId?: string;
     /**
-     * .
+     * Сумма в минимальных единицах валюты. Для исправления оплаты укажите новый итог
      * @type {number}
      * @memberof CreateDealDto
      */
     amount?: number;
     /**
-     *
+     * Ответственный участник проекта
      * @type {string}
      * @memberof CreateDealDto
      */
     assigneeId?: string;
     /**
-     *
+     * Описание сделки
      * @type {string}
      * @memberof CreateDealDto
      */
     description?: string;
     /**
-     *
+     * Срок выполнения
      * @type {Date}
      * @memberof CreateDealDto
      */
     dueAt?: Date;
     /**
-     *
+     * Способ доставки
      * @type {string}
      * @memberof CreateDealDto
      */
     delivery?: string;
     /**
-     * -
+     * Трек-номер или ссылка
      * @type {string}
      * @memberof CreateDealDto
      */
     tracking?: string;
     /**
-     *
+     * Причина отказа
      * @type {string}
      * @memberof CreateDealDto
      */
     lossReason?: string;
     /**
-     *
+     * Значения полей
      * @type {Array<DealValueDto>}
      * @memberof CreateDealDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,31 +11,31 @@
  */
 import type { RolePermissionsDto } from './RolePermissionsDto';
 /**
- * RolePresetsResponseDto.
+ * Поле RolePresetsResponseDto.
  * @export
  * @interface RolePresetsResponseDto
  */
 export interface RolePresetsResponseDto {
     /**
-     * Viewer
+     * Права роли Viewer
      * @type {RolePermissionsDto}
      * @memberof RolePresetsResponseDto
      */
     viewer: RolePermissionsDto;
     /**
-     * Member
+     * Права роли Member
      * @type {RolePermissionsDto}
      * @memberof RolePresetsResponseDto
      */
     member: RolePermissionsDto;
     /**
-     * Admin
+     * Права роли Admin
      * @type {RolePermissionsDto}
      * @memberof RolePresetsResponseDto
      */
     admin: RolePermissionsDto;
     /**
-     * Owner
+     * Права роли Owner
      * @type {RolePermissionsDto}
      * @memberof RolePresetsResponseDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,7 +10,7 @@
  * Do not edit the class manually.
  */
 /**
- * . (all). with_contact , without_contact .
+ * Фильтрует записи по наличию контакта на момент события. По умолчанию возвращает все записи (all). Значение with_contact возвращает записи с контактом, without_contact — записи без контакта.
  * @export
  */
 export declare const AutomationBookingContactFilter: {

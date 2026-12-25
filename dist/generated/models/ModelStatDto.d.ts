@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,55 +10,55 @@
  * Do not edit the class manually.
  */
 /**
- * ModelStatDto.
+ * Поле ModelStatDto.
  * @export
  * @interface ModelStatDto
  */
 export interface ModelStatDto {
     /**
-     *
+     * Название модели
      * @type {string}
      * @memberof ModelStatDto
      */
     modelName: string;
     /**
-     * usage-
+     * Количество usage-событий
      * @type {number}
      * @memberof ModelStatDto
      */
     usageEventsCount: number;
     /**
-     *
+     * Общее количество токенов
      * @type {number}
      * @memberof ModelStatDto
      */
     totalTokens: number;
     /**
-     * , (/); : 1.25 = 125
+     * Стоимость, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof ModelStatDto
      */
     cost: number;
     /**
-     * Prompt ; null,
+     * Prompt токены; null, если детализация недоступна
      * @type {number}
      * @memberof ModelStatDto
      */
     promptTokens: number | null;
     /**
-     * Completion ; null,
+     * Completion токены; null, если детализация недоступна
      * @type {number}
      * @memberof ModelStatDto
      */
     completionTokens: number | null;
     /**
-     * ; null,
+     * Кэшированные токены; null, если детализация недоступна
      * @type {number}
      * @memberof ModelStatDto
      */
     cachedTokens: number | null;
     /**
-     * ; null,
+     * Процент входящих текстовых токенов из кэша; null, если детализация недоступна
      * @type {number}
      * @memberof ModelStatDto
      */

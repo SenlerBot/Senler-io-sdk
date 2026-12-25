@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,89 +14,89 @@
 
 import { mapValues } from '../runtime';
 /**
- * CreateObjectMetricDto.
+ * Поле CreateObjectMetricDto.
  * @export
  * @interface CreateObjectMetricDto
  */
 export interface CreateObjectMetricDto {
     /**
-     *
+     * Название метрики
      * @type {string}
      * @memberof CreateObjectMetricDto
      */
     name: string;
     /**
-     * ()
+     * Описание метрики (необязательно)
      * @type {string}
      * @memberof CreateObjectMetricDto
      */
     description?: string;
     /**
-     * AI - ( ).
+     * Инструкция для AI - ЧТО извлечь (БЕЗ перечисления значений).
      *
-     * :
-     * - " "
-     * - " "
-     * - " "
+     * Примеры хороших промптов:
+     * - "Приоритет клиента по ценности для бизнеса"
+     * - "Этап воронки продаж"
+     * - "Уровень фрустрации пользователя"
      *
-     * - validation!
+     * НЕ НУЖНО писать список значений - они автоматически добавятся из validation!
      * @type {string}
      * @memberof CreateObjectMetricDto
      */
     aiExtractionPrompt: string;
     /**
-     * (null = , = )
+     * Типы агентов (null = для всех типов, массив = для конкретных типов)
      * @type {Array<string>}
      * @memberof CreateObjectMetricDto
      */
     agentTypes?: Array<string> | null;
     /**
-     * severity- ( /).
+     * Участвует ли в severity-аналитике (топ хороших/плохих).
      *
-     * :
-     * - text, object false ( )
-     * - true ( )
+     * По умолчанию:
+     * - text, object → false (нельзя изменить)
+     * - остальные типы → true (можно отключить)
      *
-     * true direction ( *_validation).
-     * false /.
+     * Если true — direction обязателен (задаётся в соответствующем *_validation).
+     * Если false — метрика не попадает в топ хороших/плохих.
      *
-     * : conversation_topic [sales, support, billing] false ( /)
+     * Пример: conversation_topic [sales, support, billing] → false (нет понятия хорошо/плохо)
      * @type {boolean}
      * @memberof CreateObjectMetricDto
      */
     isAnalyzable?: boolean;
     /**
-     * . : event.
+     * Уровень измерения метрики. По умолчанию: event.
      * @type {string}
      * @memberof CreateObjectMetricDto
      */
     measurementScope?: CreateObjectMetricDtoMeasurementScopeEnum;
     /**
-     * . measurement_scope=discussion event.
+     * Роль метрики темы. Обязательна для measurement_scope=discussion и не используется для event.
      * @type {string}
      * @memberof CreateObjectMetricDto
      */
     discussionRole?: CreateObjectMetricDtoDiscussionRoleEnum | null;
     /**
-     * ( ) .
+     * Норма (целевое значение) для нормативного режима аналитики.
      *
-     * null = : 50% min max.
-     * number: ( 60 support_resolution_time).
-     * enum: 0.0-1.0 ( enum, 0.67 = 'neutral' 4- enum).
-     * array scoring_mode=count: ( 1).
-     * boolean: % ( 0.8 = 80% ).
+     * null = авторасчёт: 50% между min и max.
+     * Для number: исходное числовое значение (например 60 для support_resolution_time).
+     * Для enum: 0.0-1.0 (позиция в enum, например 0.67 = 'neutral' в 4-значном enum).
+     * Для array со scoring_mode=count: целевое количество элементов (например 1).
+     * Для boolean: целевой % (например 0.8 = 80% без эскалации).
      * @type {number}
      * @memberof CreateObjectMetricDto
      */
     norm?: number;
     /**
-     * ID (UUID). . project_id builtin ( ).
+     * ID проекта (UUID). Обязателен для кастомных метрик. Без project_id — глобальная builtin (только админ).
      * @type {string}
      * @memberof CreateObjectMetricDto
      */
     projectId?: string;
     /**
-     * example value.
+     * Поле example value.
      * @type {{ [key: string]: any; }}
      * @memberof CreateObjectMetricDto
      */

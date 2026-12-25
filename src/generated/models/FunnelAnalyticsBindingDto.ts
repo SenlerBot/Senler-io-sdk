@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,31 +14,31 @@
 
 import { mapValues } from '../runtime';
 /**
- * FunnelAnalyticsBindingDto.
+ * Поле FunnelAnalyticsBindingDto.
  * @export
  * @interface FunnelAnalyticsBindingDto
  */
 export interface FunnelAnalyticsBindingDto {
     /**
-     * . , yandex_metrica google_analytics.
+     * Система аналитики. Например, yandex_metrica или google_analytics.
      * @type {string}
      * @memberof FunnelAnalyticsBindingDto
      */
     provider: string;
     /**
-     * ID , .
+     * ID счётчика, потока или пикселя в указанной системе.
      * @type {string}
      * @memberof FunnelAnalyticsBindingDto
      */
     sourceId: string;
     /**
-     * , client_id fbp.
+     * Тип идентификатора посетителя, например client_id или fbp.
      * @type {string}
      * @memberof FunnelAnalyticsBindingDto
      */
     identifierType: string;
     /**
-     * . .
+     * Ограничить сопоставление одним сайтом. Без значения — все сайты данного счётчика.
      * @type {string}
      * @memberof FunnelAnalyticsBindingDto
      */

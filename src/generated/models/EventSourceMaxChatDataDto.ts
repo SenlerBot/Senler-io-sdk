@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,43 +14,43 @@
 
 import { mapValues } from '../runtime';
 /**
- * EventSourceMaxChatDataDto.
+ * Поле EventSourceMaxChatDataDto.
  * @export
  * @interface EventSourceMaxChatDataDto
  */
 export interface EventSourceMaxChatDataDto {
     /**
-     * ID MAX
+     * ID чата MAX
      * @type {string}
      * @memberof EventSourceMaxChatDataDto
      */
     chatId: string;
     /**
-     * ID MAX
+     * ID пользователя MAX
      * @type {string}
      * @memberof EventSourceMaxChatDataDto
      */
     userId?: string;
     /**
-     * ID MAX
+     * ID отправителя MAX
      * @type {string}
      * @memberof EventSourceMaxChatDataDto
      */
     fromId?: string;
     /**
-     * ID MAX
+     * ID сообщения MAX
      * @type {string}
      * @memberof EventSourceMaxChatDataDto
      */
     messageId?: string;
     /**
-     * ID MAX,
+     * ID сообщения MAX, на которое дан ответ
      * @type {string}
      * @memberof EventSourceMaxChatDataDto
      */
     replyToMessageId?: string;
     /**
-     * MAX
+     * Тип чата MAX
      * @type {string}
      * @memberof EventSourceMaxChatDataDto
      */

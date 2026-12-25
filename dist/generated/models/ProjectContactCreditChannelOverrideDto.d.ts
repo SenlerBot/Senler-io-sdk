@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,37 +11,37 @@
  */
 import type { ContactCreditLimitRuleDto } from './ContactCreditLimitRuleDto';
 /**
- * ProjectContactCreditChannelOverrideDto.
+ * Поле ProjectContactCreditChannelOverrideDto.
  * @export
  * @interface ProjectContactCreditChannelOverrideDto
  */
 export interface ProjectContactCreditChannelOverrideDto {
     /**
-     * ID .
+     * ID канала с индивидуальной настройкой.
      * @type {string}
      * @memberof ProjectContactCreditChannelOverrideDto
      */
     channelId: string;
     /**
-     * : .
+     * Режим исключения: собственные правила или отсутствие лимита.
      * @type {string}
      * @memberof ProjectContactCreditChannelOverrideDto
      */
     mode: ProjectContactCreditChannelOverrideDtoModeEnum;
     /**
-     * custom.
+     * Правила канала в режиме custom.
      * @type {Array<ContactCreditLimitRuleDto>}
      * @memberof ProjectContactCreditChannelOverrideDto
      */
     rules?: Array<ContactCreditLimitRuleDto>;
     /**
-     * .
+     * Название канала.
      * @type {string}
      * @memberof ProjectContactCreditChannelOverrideDto
      */
     channelName: string;
     /**
-     * .
+     * Тип канала.
      * @type {string}
      * @memberof ProjectContactCreditChannelOverrideDto
      */

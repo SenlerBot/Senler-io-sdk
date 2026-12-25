@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -79,8 +80,8 @@ export interface UpdateInstalledAppToolsInstancesPrivateDataRequest {
 export class AgentInstalledAppToolsApi extends runtime.BaseAPI {
 
     /**
-     * . , .
-     *
+     * Удаляет у агента подключённый экземпляр инструмента приложения вместе с его настройками. Если у агента это был последний экземпляр инструмента, удаляет и само подключение.
+     * Отключить экземпляр инструмента приложения у агента
      */
     async deleteInstalledAppToolsInstancesRaw(requestParameters: DeleteInstalledAppToolsInstancesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AgentInstalledAppToolsGroupDto>>> {
         if (requestParameters['id'] == null) {
@@ -119,24 +120,7 @@ export class AgentInstalledAppToolsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{id}/installed-app-tools/{installationId}/{toolId}/instances/{instanceId}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))).replace(`{${"installationId"}}`, encodeURIComponent(String(requestParameters['installationId']))).replace(`{${"toolId"}}`, encodeURIComponent(String(requestParameters['toolId']))).replace(`{${"instanceId"}}`, encodeURIComponent(String(requestParameters['instanceId']))),
             method: 'DELETE',
@@ -148,8 +132,8 @@ export class AgentInstalledAppToolsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , .
-     *
+     * Удаляет у агента подключённый экземпляр инструмента приложения вместе с его настройками. Если у агента это был последний экземпляр инструмента, удаляет и само подключение.
+     * Отключить экземпляр инструмента приложения у агента
      */
     async deleteInstalledAppToolsInstances(requestParameters: DeleteInstalledAppToolsInstancesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AgentInstalledAppToolsGroupDto>> {
         const response = await this.deleteInstalledAppToolsInstancesRaw(requestParameters, initOverrides);
@@ -157,8 +141,8 @@ export class AgentInstalledAppToolsApi extends runtime.BaseAPI {
     }
 
     /**
-     * (private_data) , . has_private_data=false. , setup_required.
-     *
+     * Удаляет закрытые данные (private_data) выбранного экземпляра, например сохранённый ключ доступа. После очистки has_private_data=false. Если эти данные обязательны, статус экземпляра меняется на setup_required.
+     * Очистить закрытые данные экземпляра инструмента у агента
      */
     async deleteInstalledAppToolsInstancesPrivateDataRaw(requestParameters: DeleteInstalledAppToolsInstancesPrivateDataRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AgentInstalledAppToolsGroupDto>>> {
         if (requestParameters['id'] == null) {
@@ -197,24 +181,7 @@ export class AgentInstalledAppToolsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{id}/installed-app-tools/{installationId}/{toolId}/instances/{instanceId}/private-data`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))).replace(`{${"installationId"}}`, encodeURIComponent(String(requestParameters['installationId']))).replace(`{${"toolId"}}`, encodeURIComponent(String(requestParameters['toolId']))).replace(`{${"instanceId"}}`, encodeURIComponent(String(requestParameters['instanceId']))),
             method: 'DELETE',
@@ -226,8 +193,8 @@ export class AgentInstalledAppToolsApi extends runtime.BaseAPI {
     }
 
     /**
-     * (private_data) , . has_private_data=false. , setup_required.
-     *
+     * Удаляет закрытые данные (private_data) выбранного экземпляра, например сохранённый ключ доступа. После очистки has_private_data=false. Если эти данные обязательны, статус экземпляра меняется на setup_required.
+     * Очистить закрытые данные экземпляра инструмента у агента
      */
     async deleteInstalledAppToolsInstancesPrivateData(requestParameters: DeleteInstalledAppToolsInstancesPrivateDataRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AgentInstalledAppToolsGroupDto>> {
         const response = await this.deleteInstalledAppToolsInstancesPrivateDataRaw(requestParameters, initOverrides);
@@ -235,8 +202,8 @@ export class AgentInstalledAppToolsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . . , .
-     *
+     * Подключает к выбранному агенту инструмент из установленного приложения. Для настраиваемого инструмента можно задать экземпляру своё название и параметры. Возвращает обновлённый список инструментов агента, сгруппированный по приложениям.
+     * Подключить экземпляр инструмента приложения к агенту
      */
     async installedAppToolsInstancesRaw(requestParameters: InstalledAppToolsInstancesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AgentInstalledAppToolsGroupDto>>> {
         if (requestParameters['id'] == null) {
@@ -277,24 +244,7 @@ export class AgentInstalledAppToolsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{id}/installed-app-tools/{installationId}/{toolId}/instances`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))).replace(`{${"installationId"}}`, encodeURIComponent(String(requestParameters['installationId']))).replace(`{${"toolId"}}`, encodeURIComponent(String(requestParameters['toolId']))),
             method: 'POST',
@@ -307,8 +257,8 @@ export class AgentInstalledAppToolsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . . , .
-     *
+     * Подключает к выбранному агенту инструмент из установленного приложения. Для настраиваемого инструмента можно задать экземпляру своё название и параметры. Возвращает обновлённый список инструментов агента, сгруппированный по приложениям.
+     * Подключить экземпляр инструмента приложения к агенту
      */
     async installedAppToolsInstances(requestParameters: InstalledAppToolsInstancesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AgentInstalledAppToolsGroupDto>> {
         const response = await this.installedAppToolsInstancesRaw(requestParameters, initOverrides);
@@ -316,8 +266,8 @@ export class AgentInstalledAppToolsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Изменить один экземпляр инструмента приложений
      */
     async updateInstalledAppToolsInstancesRaw(requestParameters: UpdateInstalledAppToolsInstancesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AgentInstalledAppToolsGroupDto>>> {
         if (requestParameters['id'] == null) {
@@ -365,24 +315,7 @@ export class AgentInstalledAppToolsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{id}/installed-app-tools/{installationId}/{toolId}/instances/{instanceId}`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))).replace(`{${"installationId"}}`, encodeURIComponent(String(requestParameters['installationId']))).replace(`{${"toolId"}}`, encodeURIComponent(String(requestParameters['toolId']))).replace(`{${"instanceId"}}`, encodeURIComponent(String(requestParameters['instanceId']))),
             method: 'PATCH',
@@ -395,8 +328,8 @@ export class AgentInstalledAppToolsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Изменить один экземпляр инструмента приложений
      */
     async updateInstalledAppToolsInstances(requestParameters: UpdateInstalledAppToolsInstancesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AgentInstalledAppToolsGroupDto>> {
         const response = await this.updateInstalledAppToolsInstancesRaw(requestParameters, initOverrides);
@@ -404,8 +337,8 @@ export class AgentInstalledAppToolsApi extends runtime.BaseAPI {
     }
 
     /**
-     * private_data . has_private_data , .
-     *
+     * Сохраняет переданный объект private_data вместо всех прежних закрытых данных этого экземпляра инструмента. В ответе has_private_data показывает наличие данных, а их значения остаются скрытыми.
+     * Целиком заменить закрытые данные экземпляра инструмента у агента
      */
     async updateInstalledAppToolsInstancesPrivateDataRaw(requestParameters: UpdateInstalledAppToolsInstancesPrivateDataRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AgentInstalledAppToolsGroupDto>>> {
         if (requestParameters['id'] == null) {
@@ -453,24 +386,7 @@ export class AgentInstalledAppToolsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{id}/installed-app-tools/{installationId}/{toolId}/instances/{instanceId}/private-data`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))).replace(`{${"installationId"}}`, encodeURIComponent(String(requestParameters['installationId']))).replace(`{${"toolId"}}`, encodeURIComponent(String(requestParameters['toolId']))).replace(`{${"instanceId"}}`, encodeURIComponent(String(requestParameters['instanceId']))),
             method: 'PUT',
@@ -483,8 +399,8 @@ export class AgentInstalledAppToolsApi extends runtime.BaseAPI {
     }
 
     /**
-     * private_data . has_private_data , .
-     *
+     * Сохраняет переданный объект private_data вместо всех прежних закрытых данных этого экземпляра инструмента. В ответе has_private_data показывает наличие данных, а их значения остаются скрытыми.
+     * Целиком заменить закрытые данные экземпляра инструмента у агента
      */
     async updateInstalledAppToolsInstancesPrivateData(requestParameters: UpdateInstalledAppToolsInstancesPrivateDataRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AgentInstalledAppToolsGroupDto>> {
         const response = await this.updateInstalledAppToolsInstancesPrivateDataRaw(requestParameters, initOverrides);

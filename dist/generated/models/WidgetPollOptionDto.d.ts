@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,13 +10,13 @@
  * Do not edit the class manually.
  */
 /**
- * WidgetPollOptionDto.
+ * Поле WidgetPollOptionDto.
  * @export
  * @interface WidgetPollOptionDto
  */
 export interface WidgetPollOptionDto {
     /**
-     * .
+     * Разрешён ли множественный выбор в опросе.
      * @type {boolean}
      * @memberof WidgetPollOptionDto
      */

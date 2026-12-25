@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,43 +14,43 @@
 
 import { mapValues } from '../runtime';
 /**
- * CreateOrderDto.
+ * Поле CreateOrderDto.
  * @export
  * @interface CreateOrderDto
  */
 export interface CreateOrderDto {
     /**
-     *
+     * Платёжная система для разовой оплаты
      * @type {string}
      * @memberof CreateOrderDto
      */
     paySystemId?: string;
     /**
-     *
+     * Собственная сохранённая карта для этой покупки
      * @type {string}
      * @memberof CreateOrderDto
      */
     paymentMethodId?: string;
     /**
-     * . topup., (/); : 1.25 = 125
+     * Сумма пополнения баланса. Используется только для topup., целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof CreateOrderDto
      */
     amount?: number;
     /**
-     * (default: topup). billing_invoice.
+     * Тип заказа (default: topup). Покупки подписки используют billing_invoice.
      * @type {string}
      * @memberof CreateOrderDto
      */
     orderType?: CreateOrderDtoOrderTypeEnum;
     /**
-     * . true.
+     * Использовать баланс проекта при расчёте суммы внешней оплаты. По умолчанию true.
      * @type {boolean}
      * @memberof CreateOrderDto
      */
     useBalance?: boolean;
     /**
-     * UUID . order_type = billing_invoice. .
+     * UUID зафиксированного счёта. Обязателен при order_type = billing_invoice. Для пополнения баланса пропустите поле.
      * @type {string}
      * @memberof CreateOrderDto
      */

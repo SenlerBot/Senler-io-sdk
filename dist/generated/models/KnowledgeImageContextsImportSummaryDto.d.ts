@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * KnowledgeImageContextsImportSummaryDto.
+ * Поле KnowledgeImageContextsImportSummaryDto.
  * @export
  * @interface KnowledgeImageContextsImportSummaryDto
  */
 export interface KnowledgeImageContextsImportSummaryDto {
     /**
-     *
+     * Записей в переносимом манифесте
      * @type {number}
      * @memberof KnowledgeImageContextsImportSummaryDto
      */
     provided: number;
     /**
-     *
+     * Импортировано описаний для изображений архива
      * @type {number}
      * @memberof KnowledgeImageContextsImportSummaryDto
      */
     imported: number;
     /**
-     * ,
+     * Пропущено записей, не относящихся к изображениям архива
      * @type {number}
      * @memberof KnowledgeImageContextsImportSummaryDto
      */

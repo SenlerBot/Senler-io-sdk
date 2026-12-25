@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,31 +10,31 @@
  * Do not edit the class manually.
  */
 /**
- * AutomationTelegramWidgetActionDto.
+ * Поле AutomationTelegramWidgetActionDto.
  * @export
  * @interface AutomationTelegramWidgetActionDto
  */
 export interface AutomationTelegramWidgetActionDto {
     /**
-     * action id.
+     * Поле action id.
      * @type {string}
      * @memberof AutomationTelegramWidgetActionDto
      */
     actionId: string;
     /**
-     * key.
+     * Поле key.
      * @type {string}
      * @memberof AutomationTelegramWidgetActionDto
      */
     key: string;
     /**
-     * title.
+     * Поле title.
      * @type {string}
      * @memberof AutomationTelegramWidgetActionDto
      */
     title: string;
     /**
-     * value variable name.
+     * Поле value variable name.
      * @type {string}
      * @memberof AutomationTelegramWidgetActionDto
      */

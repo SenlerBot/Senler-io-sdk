@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,91 +10,91 @@
  * Do not edit the class manually.
  */
 /**
- * MemberChannelDto.
+ * Поле MemberChannelDto.
  * @export
  * @interface MemberChannelDto
  */
 export interface MemberChannelDto {
     /**
-     * ID
+     * ID канала
      * @type {string}
      * @memberof MemberChannelDto
      */
     id: string;
     /**
-     *
+     * Название канала
      * @type {string}
      * @memberof MemberChannelDto
      */
     name: string;
     /**
-     *
+     * Тип канала
      * @type {string}
      * @memberof MemberChannelDto
      */
     type: MemberChannelDtoTypeEnum;
     /**
-     * ID
+     * Внешний ID канала
      * @type {string}
      * @memberof MemberChannelDto
      */
     externalId?: string;
     /**
-     * URL
+     * URL аватара канала
      * @type {string}
      * @memberof MemberChannelDto
      */
     avatarUrl?: string;
     /**
-     *
+     * Роль участника в канале
      * @type {string}
      * @memberof MemberChannelDto
      */
     role: MemberChannelDtoRoleEnum;
     /**
-     *
+     * Просмотр контактов
      * @type {boolean}
      * @memberof MemberChannelDto
      */
     canViewContacts: boolean;
     /**
-     *
+     * Просмотр канала
      * @type {boolean}
      * @memberof MemberChannelDto
      */
     canViewChannel: boolean;
     /**
-     *
+     * Управление контактами
      * @type {boolean}
      * @memberof MemberChannelDto
      */
     canManageContacts: boolean;
     /**
-     *
+     * Управление каналом
      * @type {boolean}
      * @memberof MemberChannelDto
      */
     canManageChannel: boolean;
     /**
-     *
+     * Просмотр диалогов
      * @type {boolean}
      * @memberof MemberChannelDto
      */
     canViewDialogs: boolean;
     /**
-     * spaces
+     * Просмотр spaces
      * @type {boolean}
      * @memberof MemberChannelDto
      */
     canViewSpaces: boolean;
     /**
-     * spaces
+     * Управление spaces
      * @type {boolean}
      * @memberof MemberChannelDto
      */
     canManageSpaces: boolean;
     /**
-     *
+     * Дата добавления в канал
      * @type {string}
      * @memberof MemberChannelDto
      */

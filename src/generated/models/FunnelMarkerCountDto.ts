@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,25 +14,25 @@
 
 import { mapValues } from '../runtime';
 /**
- * FunnelMarkerCountDto.
+ * Поле FunnelMarkerCountDto.
  * @export
  * @interface FunnelMarkerCountDto
  */
 export interface FunnelMarkerCountDto {
     /**
-     * ID ; null
+     * ID маркера; null для группы «Без маркеров»
      * @type {string}
      * @memberof FunnelMarkerCountDto
      */
     markerId: string | null;
     /**
-     *
+     * Уникальных контактов с маркером на этапе сейчас
      * @type {number}
      * @memberof FunnelMarkerCountDto
      */
     count: number;
     /**
-     * , . . .
+     * Уникальных контактов, получивших маркер на этом этапе за период. Для «Без маркеров» — вошедших на этап без маркеров за период. Последующее назначение маркера и уход с этапа не уменьшают число. Повторы одного контакта считаются один раз в каждой группе
      * @type {number}
      * @memberof FunnelMarkerCountDto
      */

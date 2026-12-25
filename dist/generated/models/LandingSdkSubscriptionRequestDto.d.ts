@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,43 +11,43 @@
  */
 import type { LandingContactDto } from './LandingContactDto';
 /**
- * LandingSdkSubscriptionRequestDto.
+ * Поле LandingSdkSubscriptionRequestDto.
  * @export
  * @interface LandingSdkSubscriptionRequestDto
  */
 export interface LandingSdkSubscriptionRequestDto {
     /**
-     * ID
+     * ID сегмента этого проекта для публичной подписки
      * @type {string}
      * @memberof LandingSdkSubscriptionRequestDto
      */
     segmentId: string;
     /**
-     *
+     * Ограничить подписку одним каналом проекта
      * @type {string}
      * @memberof LandingSdkSubscriptionRequestDto
      */
     channelId?: string;
     /**
-     *
+     * Запросить телефон перед подпиской
      * @type {boolean}
      * @memberof LandingSdkSubscriptionRequestDto
      */
     phone?: boolean;
     /**
-     * email
+     * Запросить email перед подпиской
      * @type {boolean}
      * @memberof LandingSdkSubscriptionRequestDto
      */
     email?: boolean;
     /**
-     * HTML-. .
+     * Контакты из HTML-формы. Разрешения определяются опубликованными настройками лендинга.
      * @type {LandingContactDto}
      * @memberof LandingSdkSubscriptionRequestDto
      */
     contact?: LandingContactDto;
     /**
-     * . 20 , 16 . .
+     * Значения разрешённых переменных контакта по их точным именам. Не более 20 полей, весь набор данных формы — до 16 КиБ. Типы проверяются по определениям переменных проекта.
      * @type {{ [key: string]: any; }}
      * @memberof LandingSdkSubscriptionRequestDto
      */

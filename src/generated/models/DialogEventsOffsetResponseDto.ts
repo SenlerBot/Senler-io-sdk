@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,55 +29,55 @@ import {
 } from './DialogChatSearchEventDto';
 
 /**
- * DialogEventsOffsetResponseDto.
+ * Поле DialogEventsOffsetResponseDto.
  * @export
  * @interface DialogEventsOffsetResponseDto
  */
 export interface DialogEventsOffsetResponseDto {
     /**
-     * ( search.highlighted)
+     * Список найденных событий (с подсветкой совпадений в search.highlighted)
      * @type {Array<DialogChatSearchEventDto>}
      * @memberof DialogEventsOffsetResponseDto
      */
     items: Array<DialogChatSearchEventDto>;
     /**
-     * (null ). sender.type=channel
+     * Информация о канале диалога (null если диалог без канала). Используй для отображения sender.type=channel
      * @type {DialogChannelInfoDto}
      * @memberof DialogEventsOffsetResponseDto
      */
     channel: DialogChannelInfoDto | null;
     /**
-     * . " {total} "
+     * Общее количество найденных событий. Используй для "Найдено {total} сообщений"
      * @type {number}
      * @memberof DialogEventsOffsetResponseDto
      */
     total: number;
     /**
-     * (offset = )
+     * Тип пагинации (offset = постраничная)
      * @type {string}
      * @memberof DialogEventsOffsetResponseDto
      */
     paginationType: DialogEventsOffsetResponseDtoPaginationTypeEnum;
     /**
-     * ( )
+     * Текущая позиция (с какого элемента начинается выборка)
      * @type {number}
      * @memberof DialogEventsOffsetResponseDto
      */
     from: number;
     /**
-     * ( )
+     * Размер страницы (сколько элементов запрошено)
      * @type {number}
      * @memberof DialogEventsOffsetResponseDto
      */
     size: number;
     /**
-     *
+     * Поисковый запрос
      * @type {string}
      * @memberof DialogEventsOffsetResponseDto
      */
     query?: string;
     /**
-     * ()
+     * Время выполнения запроса (мс)
      * @type {number}
      * @memberof DialogEventsOffsetResponseDto
      */

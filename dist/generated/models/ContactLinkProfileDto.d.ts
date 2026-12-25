@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,175 +14,175 @@ import type { PendingSegmentResponseDto } from './PendingSegmentResponseDto';
 import type { ContactAnalyticsIdentifierDto } from './ContactAnalyticsIdentifierDto';
 import type { ContactSpaceLinkResponseDto } from './ContactSpaceLinkResponseDto';
 /**
- * ContactLinkProfileDto.
+ * Поле ContactLinkProfileDto.
  * @export
  * @interface ContactLinkProfileDto
  */
 export interface ContactLinkProfileDto {
     /**
-     * ID , .
+     * ID контакта, которому принадлежит адрес этого канала.
      * @type {string}
      * @memberof ContactLinkProfileDto
      */
     contactId?: string;
     /**
-     * . .
+     * Известные идентификаторы аналитики по сайтам и счётчикам. Данные конкретного визита хранятся в исходном событии.
      * @type {Array<ContactAnalyticsIdentifierDto>}
      * @memberof ContactLinkProfileDto
      */
     readonly analyticsIdentifiers: Array<ContactAnalyticsIdentifierDto>;
     /**
-     *
+     * Город контакта
      * @type {string}
      * @memberof ContactLinkProfileDto
      */
     city?: string | null;
     /**
-     *
+     * Страна контакта
      * @type {string}
      * @memberof ContactLinkProfileDto
      */
     country?: string | null;
     /**
-     * , .
+     * Последняя доступная дата рождения из канала, независимо от ручного изменения.
      * @type {ContactBirthdayDateDto}
      * @memberof ContactLinkProfileDto
      */
     birthdayChannel: ContactBirthdayDateDto | null;
     /**
-     *
+     * Время последней успешной проверки даты рождения в канале
      * @type {Date}
      * @memberof ContactLinkProfileDto
      */
     birthdayChannelUpdatedAt?: Date | null;
     /**
-     * ID
+     * ID контакта
      * @type {string}
      * @memberof ContactLinkProfileDto
      */
     id: string;
     /**
-     * UUID
+     * UUID канала
      * @type {string}
      * @memberof ContactLinkProfileDto
      */
     channelId: string;
     /**
-     *
+     * Тип канала
      * @type {string}
      * @memberof ContactLinkProfileDto
      */
     channelType: ContactLinkProfileDtoChannelTypeEnum;
     /**
-     * ID
+     * ID пользователя на платформе
      * @type {string}
      * @memberof ContactLinkProfileDto
      */
     externalUserId: string;
     /**
-     *
+     * Имя
      * @type {string}
      * @memberof ContactLinkProfileDto
      */
     firstName?: string | null;
     /**
-     *
+     * Фамилия
      * @type {string}
      * @memberof ContactLinkProfileDto
      */
     lastName?: string | null;
     /**
-     *
+     * Имя пользователя
      * @type {string}
      * @memberof ContactLinkProfileDto
      */
     username?: string | null;
     /**
-     * URL
+     * URL аватара
      * @type {string}
      * @memberof ContactLinkProfileDto
      */
     avatarUrl?: string | null;
     /**
-     * Email
+     * Email контакта
      * @type {string}
      * @memberof ContactLinkProfileDto
      */
     email?: string | null;
     /**
-     *
+     * Телефон контакта
      * @type {string}
      * @memberof ContactLinkProfileDto
      */
     phone?: string | null;
     /**
-     * ; null
+     * Подтвердила ли платформа возможность отправлять контакту сообщения; null — статус не проверен
      * @type {boolean}
      * @memberof ContactLinkProfileDto
      */
     isSubscribed: boolean | null;
     /**
-     * . false.
+     * Заблокирован в сообществе ВКонтакте. Для остальных каналов всегда false.
      * @type {boolean}
      * @memberof ContactLinkProfileDto
      */
     isBlocked: boolean;
     /**
-     *
+     * Контакт является идентичностью участника проекта для служебных отправок
      * @type {boolean}
      * @memberof ContactLinkProfileDto
      */
     isProjectMemberIdentity: boolean;
     /**
-     * , . .
+     * Событие, при обработке которого контакт впервые создан в канале. Фиксируется при создании и не меняется при последующих событиях.
      * @type {string}
      * @memberof ContactLinkProfileDto
      */
     contactSource: ContactLinkProfileDtoContactSourceEnum;
     /**
-     * : user = , group_chat = , channel = /
+     * Тип контакта: user = человек, group_chat = групповой чат, channel = внешний канал/сообщество
      * @type {string}
      * @memberof ContactLinkProfileDto
      */
     contactType: ContactLinkProfileDtoContactTypeEnum;
     /**
-     *
+     * Язык
      * @type {string}
      * @memberof ContactLinkProfileDto
      */
     languageCode?: string | null;
     /**
-     *
+     * Дата создания
      * @type {Date}
      * @memberof ContactLinkProfileDto
      */
     createdAt: Date;
     /**
-     *
+     * Дата обновления
      * @type {Date}
      * @memberof ContactLinkProfileDto
      */
     updatedAt: Date;
     /**
-     *
+     * Дата отписки
      * @type {Date}
      * @memberof ContactLinkProfileDto
      */
     unsubscribedAt?: Date | null;
     /**
-     *
+     * Дата последней синхронизации профиля
      * @type {Date}
      * @memberof ContactLinkProfileDto
      */
     lastProfileSyncAt?: Date | null;
     /**
-     * spaces
+     * Связи контакта со spaces
      * @type {Array<ContactSpaceLinkResponseDto>}
      * @memberof ContactLinkProfileDto
      */
     spaces: Array<ContactSpaceLinkResponseDto>;
     /**
-     * ,
+     * Сегменты, для вступления в которые ожидается принятие соглашений
      * @type {Array<PendingSegmentResponseDto>}
      * @memberof ContactLinkProfileDto
      */

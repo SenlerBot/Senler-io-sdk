@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -179,293 +179,293 @@ export interface UpdateProjectsAutoPurchaseRequest {
  */
 export declare class BillingApi extends runtime.BaseAPI {
     /**
-     * .
-     *
+     * Отменяет только ещё не начавшиеся оплаченные периоды и возвращает их стоимость.
+     * Отменить уже оплаченное будущее продление
      */
     deleteProjectsSubscriptionPrepaidRenewalRaw(requestParameters: DeleteProjectsSubscriptionPrepaidRenewalRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PrepaidRenewalCancellationPreviewDto>>;
     /**
-     * .
-     *
+     * Отменяет только ещё не начавшиеся оплаченные периоды и возвращает их стоимость.
+     * Отменить уже оплаченное будущее продление
      */
     deleteProjectsSubscriptionPrepaidRenewal(requestParameters: DeleteProjectsSubscriptionPrepaidRenewalRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PrepaidRenewalCancellationPreviewDto>;
     /**
-     * , .
-     *
+     * Текущий оплаченный период продолжит действовать, но новый период автоматически создан не будет.
+     * Отключить продление подписки
      */
     deleteProjectsSubscriptionRenewalRaw(requestParameters: DeleteProjectsSubscriptionRenewalRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SuccessResponseDto>>;
     /**
-     * , .
-     *
+     * Текущий оплаченный период продолжит действовать, но новый период автоматически создан не будет.
+     * Отключить продление подписки
      */
     deleteProjectsSubscriptionRenewal(requestParameters: DeleteProjectsSubscriptionRenewalRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuccessResponseDto>;
     /**
-     * .
-     *
+     * Отменяет весь ещё не применённый состав тарифа и дополнений.
+     * Отменить запланированную конфигурацию подписки
      */
     deleteProjectsSubscriptionScheduledConfigurationRaw(requestParameters: DeleteProjectsSubscriptionScheduledConfigurationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SuccessResponseDto>>;
     /**
-     * .
-     *
+     * Отменяет весь ещё не применённый состав тарифа и дополнений.
+     * Отменить запланированную конфигурацию подписки
      */
     deleteProjectsSubscriptionScheduledConfiguration(requestParameters: DeleteProjectsSubscriptionScheduledConfigurationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuccessResponseDto>;
     /**
-     * : .
-     *
+     * Возвращает детализацию транзакции: имена агентов и разбивку токенов.
+     * Детализация кредитной транзакции
      */
     getCreditTransactionsDetailsRaw(requestParameters: GetCreditTransactionsDetailsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreditTransactionDetailsResponseDto>>;
     /**
-     * : .
-     *
+     * Возвращает детализацию транзакции: имена агентов и разбивку токенов.
+     * Детализация кредитной транзакции
      */
     getCreditTransactionsDetails(requestParameters: GetCreditTransactionsDetailsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreditTransactionDetailsResponseDto>;
     /**
-     *
-     *
+     * Возвращает текущий баланс проекта с агрегированной статистикой
+     * Получить баланс проекта
      */
     getProjectsBalanceRaw(requestParameters: GetProjectsBalanceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectBalanceInfoDto>>;
     /**
-     *
-     *
+     * Возвращает текущий баланс проекта с агрегированной статистикой
+     * Получить баланс проекта
      */
     getProjectsBalance(requestParameters: GetProjectsBalanceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectBalanceInfoDto>;
     /**
-     * : (usage), (tariff_grant), (purchase/auto_purchase), (expiration), (adjustment).
-     *
+     * Возвращает историю операций с кредитами: списания (usage), начисления от тарифа (tariff_grant), покупки пакетов (purchase/auto_purchase), сгорания (expiration), корректировки (adjustment).
+     * Получить историю кредитных транзакций проекта
      */
     getProjectsCreditTransactionsRaw(requestParameters: GetProjectsCreditTransactionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreditTransactionsResponseDto>>;
     /**
-     * : (usage), (tariff_grant), (purchase/auto_purchase), (expiration), (adjustment).
-     *
+     * Возвращает историю операций с кредитами: списания (usage), начисления от тарифа (tariff_grant), покупки пакетов (purchase/auto_purchase), сгорания (expiration), корректировки (adjustment).
+     * Получить историю кредитных транзакций проекта
      */
     getProjectsCreditTransactions(requestParameters: GetProjectsCreditTransactionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreditTransactionsResponseDto>;
     /**
-     * . ; .
-     *
+     * Возвращает точное число списанных кредитов и единую клиентскую оценку их стоимости по фактически оплаченному тарифу или пакетам. Используйте этот метод как источник истины для ответов пользователю о стоимости; оценка не является отдельным списанием денег.
+     * Получить расход кредитов и стоимость по тарифу за период
      */
     getProjectsCreditUsageSummaryRaw(requestParameters: GetProjectsCreditUsageSummaryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreditUsageSummaryDto>>;
     /**
-     * . ; .
-     *
+     * Возвращает точное число списанных кредитов и единую клиентскую оценку их стоимости по фактически оплаченному тарифу или пакетам. Используйте этот метод как источник истины для ответов пользователю о стоимости; оценка не является отдельным списанием денег.
+     * Получить расход кредитов и стоимость по тарифу за период
      */
     getProjectsCreditUsageSummary(requestParameters: GetProjectsCreditUsageSummaryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreditUsageSummaryDto>;
     /**
-     * , ( order_items). ID : ?order_id=...; : ?status=pending,processing
-     *
+     * Возвращает заказы, связанные с проектом (через order_items). Фильтр по ID заказа: ?order_id=...; фильтр по статусам через запятую: ?status=pending,processing
+     * Получить заказы проекта
      */
     getProjectsOrdersRaw(requestParameters: GetProjectsOrdersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OrderListResponseDto>>;
     /**
-     * , ( order_items). ID : ?order_id=...; : ?status=pending,processing
-     *
+     * Возвращает заказы, связанные с проектом (через order_items). Фильтр по ID заказа: ?order_id=...; фильтр по статусам через запятую: ?status=pending,processing
+     * Получить заказы проекта
      */
     getProjectsOrders(requestParameters: GetProjectsOrdersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OrderListResponseDto>;
     /**
-     * intent/ Order; fallback realtime.
-     * durable-
+     * Возвращает состояние intent/транзакции вместе с терминальным статусом обычного Order; используется как fallback для realtime.
+     * Получить durable-статус криптоплатежа и обычного заказа
      */
     getProjectsOrdersCryptoStatusRaw(requestParameters: GetProjectsOrdersCryptoStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CryptoPaymentStatusResponseDto>>;
     /**
-     * intent/ Order; fallback realtime.
-     * durable-
+     * Возвращает состояние intent/транзакции вместе с терминальным статусом обычного Order; используется как fallback для realtime.
+     * Получить durable-статус криптоплатежа и обычного заказа
      */
     getProjectsOrdersCryptoStatus(requestParameters: GetProjectsOrdersCryptoStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CryptoPaymentStatusResponseDto>;
     /**
-     * : , , , . pay_system ( ).
-     *
+     * Возвращает текущие платёжные настройки: страна, платёжная система, контакт, адрес. Включает вложенный объект pay_system (если выбрана).
+     * Получить платёжные настройки проекта
      */
     getProjectsPaymentSettingsRaw(requestParameters: GetProjectsPaymentSettingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PaymentSettingsResponseDto>>;
     /**
-     * : , , , . pay_system ( ).
-     *
+     * Возвращает текущие платёжные настройки: страна, платёжная система, контакт, адрес. Включает вложенный объект pay_system (если выбрана).
+     * Получить платёжные настройки проекта
      */
     getProjectsPaymentSettings(requestParameters: GetProjectsPaymentSettingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PaymentSettingsResponseDto>;
     /**
-     * , .
-     * , ,
+     * Возвращает базовый тариф, постоянные доппакеты и несгораемый запас сообщений.
+     * Получить подписку, позиции, лимиты и ближайший счёт
      */
     getProjectsSubscriptionRaw(requestParameters: GetProjectsSubscriptionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectSubscriptionResponseDto>>;
     /**
-     * , .
-     * , ,
+     * Возвращает базовый тариф, постоянные доппакеты и несгораемый запас сообщений.
+     * Получить подписку, позиции, лимиты и ближайший счёт
      */
     getProjectsSubscription(requestParameters: GetProjectsSubscriptionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectSubscriptionResponseDto>;
     /**
-     * . kind purchase_type. catalog/page.
-     *
+     * Все подходящие доппакеты проекта с ценами. Для конкретного ресурса укажите kind и тип покупки purchase_type. Для постраничного просмотра используйте catalog/page.
+     * Получить доступные доппакеты подписки
      */
     getProjectsSubscriptionCatalogRaw(requestParameters: GetProjectsSubscriptionCatalogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SubscriptionCatalogResponseDto>>;
     /**
-     * . kind purchase_type. catalog/page.
-     *
+     * Все подходящие доппакеты проекта с ценами. Для конкретного ресурса укажите kind и тип покупки purchase_type. Для постраничного просмотра используйте catalog/page.
+     * Получить доступные доппакеты подписки
      */
     getProjectsSubscriptionCatalog(requestParameters: GetProjectsSubscriptionCatalogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SubscriptionCatalogResponseDto>;
     /**
-     * 20 ID, . kind purchase_type . next_cursor cursor .
-     *
+     * По умолчанию 20 доппакетов по возрастанию ID, каждый со всеми ценами. Фильтры kind и purchase_type можно сочетать. Передайте next_cursor в cursor для продолжения.
+     * Получить страницу доппакетов проекта
      */
     getProjectsSubscriptionCatalogPageRaw(requestParameters: GetProjectsSubscriptionCatalogPageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SubscriptionCatalogPageResponseDto>>;
     /**
-     * 20 ID, . kind purchase_type . next_cursor cursor .
-     *
+     * По умолчанию 20 доппакетов по возрастанию ID, каждый со всеми ценами. Фильтры kind и purchase_type можно сочетать. Передайте next_cursor в cursor для продолжения.
+     * Получить страницу доппакетов проекта
      */
     getProjectsSubscriptionCatalogPage(requestParameters: GetProjectsSubscriptionCatalogPageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SubscriptionCatalogPageResponseDto>;
     /**
-     * .
-     *
+     * Возвращает даты позиций и точную сумму возврата на баланс проекта.
+     * Рассчитать отмену уже оплаченного будущего продления
      */
     getProjectsSubscriptionPrepaidRenewalCancellationPreviewRaw(requestParameters: GetProjectsSubscriptionPrepaidRenewalCancellationPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PrepaidRenewalCancellationPreviewDto>>;
     /**
-     * .
-     *
+     * Возвращает даты позиций и точную сумму возврата на баланс проекта.
+     * Рассчитать отмену уже оплаченного будущего продления
      */
     getProjectsSubscriptionPrepaidRenewalCancellationPreview(requestParameters: GetProjectsSubscriptionPrepaidRenewalCancellationPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PrepaidRenewalCancellationPreviewDto>;
     /**
-     * status (current/upgrade/downgrade) . .
-     *
+     * Каждый тариф содержит status (current/upgrade/downgrade) относительно текущей подписки. Текущее и запланированное состояние возвращается методом получения подписки.
+     * Список тарифов для проекта
      */
     getProjectsTariffsRaw(requestParameters: GetProjectsTariffsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectTariffsResponseDto>>;
     /**
-     * status (current/upgrade/downgrade) . .
-     *
+     * Каждый тариф содержит status (current/upgrade/downgrade) относительно текущей подписки. Текущее и запланированное состояние возвращается методом получения подписки.
+     * Список тарифов для проекта
      */
     getProjectsTariffs(requestParameters: GetProjectsTariffsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectTariffsResponseDto>;
     /**
-     * (, , , )
-     *
+     * Возвращает историю денежных операций (пополнения, покупки, возвраты, конвертации)
+     * Получить список транзакций проекта
      */
     getProjectsTransactionsRaw(requestParameters: GetProjectsTransactionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BillingTransactionsResponseDto>>;
     /**
-     * (, , , )
-     *
+     * Возвращает историю денежных операций (пополнения, покупки, возвраты, конвертации)
+     * Получить список транзакций проекта
      */
     getProjectsTransactions(requestParameters: GetProjectsTransactionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BillingTransactionsResponseDto>;
     /**
-     * : , usage-
-     *
+     * Возвращает детальную информацию по транзакции: статистику по агентам, моделям или список usage-событий
+     * Получить детализацию транзакции
      */
     getTransactionsDetailsRaw(requestParameters: GetTransactionsDetailsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TransactionDetailsResponseDto>>;
     /**
-     * : , usage-
-     *
+     * Возвращает детальную информацию по транзакции: статистику по агентам, моделям или список usage-событий
+     * Получить детализацию транзакции
      */
     getTransactionsDetails(requestParameters: GetTransactionsDetailsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TransactionDetailsResponseDto>;
     /**
-     * .
-     *
+     * Создаёт единый счёт и при необходимости возвращает переход к оплате.
+     * Подтвердить отдельную разовую покупку дополнения
      */
     projectsOneTimeAddonsConfirmRaw(requestParameters: ProjectsOneTimeAddonsConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SubscriptionChangeConfirmResponseDto>>;
     /**
-     * .
-     *
+     * Создаёт единый счёт и при необходимости возвращает переход к оплате.
+     * Подтвердить отдельную разовую покупку дополнения
      */
     projectsOneTimeAddonsConfirm(requestParameters: ProjectsOneTimeAddonsConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SubscriptionChangeConfirmResponseDto>;
     /**
-     * .
-     *
+     * Возвращает стоимость разового дополнения по текущему тарифу без создания счёта.
+     * Рассчитать отдельную разовую покупку дополнения
      */
     projectsOneTimeAddonsPreviewRaw(requestParameters: ProjectsOneTimeAddonsPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SubscriptionChangePreviewResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает стоимость разового дополнения по текущему тарифу без создания счёта.
+     * Рассчитать отдельную разовую покупку дополнения
      */
     projectsOneTimeAddonsPreview(requestParameters: ProjectsOneTimeAddonsPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SubscriptionChangePreviewResponseDto>;
     /**
-     * checkout-: redirect crypto . payment_settings (, email). pay_system_id ; payment_settings .
-     *
+     * Создаёт заказ и возвращает checkout-действие: redirect для обычного шлюза или crypto для встроенной оплаты. Требует настроенные payment_settings (страна, email). pay_system_id обязателен; значение из payment_settings используется фронтом только как выбранное по умолчанию.
+     * Создать заказ на оплату
      */
     projectsOrdersRaw(requestParameters: ProjectsOrdersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateOrderResponseDto>>;
     /**
-     * checkout-: redirect crypto . payment_settings (, email). pay_system_id ; payment_settings .
-     *
+     * Создаёт заказ и возвращает checkout-действие: redirect для обычного шлюза или crypto для встроенной оплаты. Требует настроенные payment_settings (страна, email). pay_system_id обязателен; значение из payment_settings используется фронтом только как выбранное по умолчанию.
+     * Создать заказ на оплату
      */
     projectsOrders(requestParameters: ProjectsOrdersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateOrderResponseDto>;
     /**
-     * immutable intent Order. EVM payer_address; TRON .
-     * crypto intent
+     * Создаёт один immutable intent для обычного Order. Для EVM передайте payer_address; TRON выделяет уникальный депозитный адрес.
+     * Создать или получить активный crypto intent заказа
      */
     projectsOrdersCryptoIntentRaw(requestParameters: ProjectsOrdersCryptoIntentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CryptoPaymentIntentResponseDto>>;
     /**
-     * immutable intent Order. EVM payer_address; TRON .
-     * crypto intent
+     * Создаёт один immutable intent для обычного Order. Для EVM передайте payer_address; TRON выделяет уникальный депозитный адрес.
+     * Создать или получить активный crypto intent заказа
      */
     projectsOrdersCryptoIntent(requestParameters: ProjectsOrdersCryptoIntentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CryptoPaymentIntentResponseDto>;
     /**
-     * EVM- durable-. TRON- .
-     * - crypto intent
+     * Сохраняет EVM-транзакцию для durable-проверки. TRON-поступления обнаруживаются сканером автоматически.
+     * Передать блокчейн-транзакцию crypto intent на проверку
      */
     projectsOrdersCryptoSubmitRaw(requestParameters: ProjectsOrdersCryptoSubmitRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CryptoPaymentStatusResponseDto>>;
     /**
-     * EVM- durable-. TRON- .
-     * - crypto intent
+     * Сохраняет EVM-транзакцию для durable-проверки. TRON-поступления обнаруживаются сканером автоматически.
+     * Передать блокчейн-транзакцию crypto intent на проверку
      */
     projectsOrdersCryptoSubmit(requestParameters: ProjectsOrdersCryptoSubmitRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CryptoPaymentStatusResponseDto>;
     /**
-     * - . . 30 .
-     *
+     * Сверяет один заказ проекта с Т-Банком и применяет подтверждённый результат. Не создаёт оплату и не списывает деньги. Вызовы к банку ограничены одним на заказ за 30 секунд.
+     * Проверить незавершённую оплату в платёжной системе
      */
     projectsOrdersRefreshRaw(requestParameters: ProjectsOrdersRefreshRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>>;
     /**
-     * - . . 30 .
-     *
+     * Сверяет один заказ проекта с Т-Банком и применяет подтверждённый результат. Не создаёт оплату и не списывает деньги. Вызовы к банку ограничены одним на заказ за 30 секунд.
+     * Проверить незавершённую оплату в платёжной системе
      */
     projectsOrdersRefresh(requestParameters: ProjectsOrdersRefreshRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void>;
     /**
-     * , , . (RU), . RU: email . : email + .
-     *
+     * Сохраняет страну, способ оплаты, контактные данные и адрес. Если страна меняет валютную зону (RU↔другие), баланс конвертируется автоматически. Для RU: email обязателен. Для других стран: email + полный адрес обязательны.
+     * Сохранить платёжные настройки проекта
      */
     projectsPaymentSettingsRaw(requestParameters: ProjectsPaymentSettingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SavePaymentSettingsResponseDto>>;
     /**
-     * , , . (RU), . RU: email . : email + .
-     *
+     * Сохраняет страну, способ оплаты, контактные данные и адрес. Если страна меняет валютную зону (RU↔другие), баланс конвертируется автоматически. Для RU: email обязателен. Для других стран: email + полный адрес обязательны.
+     * Сохранить платёжные настройки проекта
      */
     projectsPaymentSettings(requestParameters: ProjectsPaymentSettingsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SavePaymentSettingsResponseDto>;
     /**
-     * completed, scheduled checkout_required. , .
-     *
+     * Возвращает completed, scheduled либо checkout_required. Если нужна внешняя оплата, в этом же запросе создаёт единый заказ и возвращает переход в платёжную систему.
+     * Подтвердить покупку или изменение подписки
      */
     projectsSubscriptionConfirmRaw(requestParameters: ProjectsSubscriptionConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SubscriptionChangeConfirmResponseDto>>;
     /**
-     * completed, scheduled checkout_required. , .
-     *
+     * Возвращает completed, scheduled либо checkout_required. Если нужна внешняя оплата, в этом же запросе создаёт единый заказ и возвращает переход в платёжную систему.
+     * Подтвердить покупку или изменение подписки
      */
     projectsSubscriptionConfirm(requestParameters: ProjectsSubscriptionConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SubscriptionChangeConfirmResponseDto>;
     /**
-     * , , .
-     *
+     * Считает цену, возврат за остаток, баланс и внешнюю доплату без изменений.
+     * Предварительно рассчитать изменение подписки
      */
     projectsSubscriptionPreviewRaw(requestParameters: ProjectsSubscriptionPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SubscriptionChangePreviewResponseDto>>;
     /**
-     * , , .
-     *
+     * Считает цену, возврат за остаток, баланс и внешнюю доплату без изменений.
+     * Предварительно рассчитать изменение подписки
      */
     projectsSubscriptionPreview(requestParameters: ProjectsSubscriptionPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SubscriptionChangePreviewResponseDto>;
     /**
-     * . .
-     *
+     * Создаёт и оплачивает единый счёт ближайшего продления тарифа и подходящих доппакетов. Текущие оплаченные периоды продолжают действовать до своих дат завершения.
+     * Продлить всю подписку заранее
      */
     projectsSubscriptionRenewRaw(requestParameters: ProjectsSubscriptionRenewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SubscriptionChangeConfirmResponseDto>>;
     /**
-     * . .
-     *
+     * Создаёт и оплачивает единый счёт ближайшего продления тарифа и подходящих доппакетов. Текущие оплаченные периоды продолжают действовать до своих дат завершения.
+     * Продлить всю подписку заранее
      */
     projectsSubscriptionRenew(requestParameters: ProjectsSubscriptionRenewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SubscriptionChangeConfirmResponseDto>;
     /**
-     * .
-     *
+     * Возвращает единый состав продления тарифа и подходящих доппакетов без создания счёта.
+     * Рассчитать ближайшее продление всей подписки
      */
     projectsSubscriptionRenewalPreviewRaw(requestParameters: ProjectsSubscriptionRenewalPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SubscriptionRenewalPreviewResponseDto>>;
     /**
-     * .
-     *
+     * Возвращает единый состав продления тарифа и подходящих доппакетов без создания счёта.
+     * Рассчитать ближайшее продление всей подписки
      */
     projectsSubscriptionRenewalPreview(requestParameters: ProjectsSubscriptionRenewalPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SubscriptionRenewalPreviewResponseDto>;
     /**
-     * : . addon_id .
-     *
+     * Автопокупка: когда кредиты заканчиваются — автоматически покупается выбранный пакет с баланса. При включении обязательно передать addon_id разового кредитного дополнения.
+     * Настроить автопокупку кредитов
      */
     updateProjectsAutoPurchaseRaw(requestParameters: UpdateProjectsAutoPurchaseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutoPurchaseResponseDto>>;
     /**
-     * : . addon_id .
-     *
+     * Автопокупка: когда кредиты заканчиваются — автоматически покупается выбранный пакет с баланса. При включении обязательно передать addon_id разового кредитного дополнения.
+     * Настроить автопокупку кредитов
      */
     updateProjectsAutoPurchase(requestParameters: UpdateProjectsAutoPurchaseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutoPurchaseResponseDto>;
 }

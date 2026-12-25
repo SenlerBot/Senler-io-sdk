@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,25 +14,25 @@
 
 import { mapValues } from '../runtime';
 /**
- * ConfirmLandingMaxMiniAppVerificationDto.
+ * Поле ConfirmLandingMaxMiniAppVerificationDto.
  * @export
  * @interface ConfirmLandingMaxMiniAppVerificationDto
  */
 export interface ConfirmLandingMaxMiniAppVerificationDto {
     /**
-     * startapp MAX.
+     * Короткий одноразовый токен подтверждения из параметра startapp MAX.
      * @type {string}
      * @memberof ConfirmLandingMaxMiniAppVerificationDto
      */
     verificationToken: string;
     /**
-     * MAX Mini App initData window.WebApp.initData.
+     * Подписанные MAX Mini App initData из window.WebApp.initData.
      * @type {string}
      * @memberof ConfirmLandingMaxMiniAppVerificationDto
      */
     platformPayload: string;
     /**
-     * URL Senler, MAX Mini App.
+     * Полный URL страницы Senler, фактически открытой MAX Mini App.
      * @type {string}
      * @memberof ConfirmLandingMaxMiniAppVerificationDto
      */

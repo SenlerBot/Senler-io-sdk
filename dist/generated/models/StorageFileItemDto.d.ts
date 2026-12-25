@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,121 +10,121 @@
  * Do not edit the class manually.
  */
 /**
- * StorageFileItemDto.
+ * Поле StorageFileItemDto.
  * @export
  * @interface StorageFileItemDto
  */
 export interface StorageFileItemDto {
     /**
-     * ID
+     * ID файла в хранилище
      * @type {string}
      * @memberof StorageFileItemDto
      */
     id: string;
     /**
-     * UUID upload-
+     * Публичный UUID upload-сессии
      * @type {string}
      * @memberof StorageFileItemDto
      */
     uploadId: string;
     /**
-     *
+     * Имя файла
      * @type {string}
      * @memberof StorageFileItemDto
      */
     fileName: string;
     /**
-     *
+     * Размер файла в байтах
      * @type {number}
      * @memberof StorageFileItemDto
      */
     fileSize: number;
     /**
-     *
+     * Размер файла в человекочитаемом формате
      * @type {string}
      * @memberof StorageFileItemDto
      */
     fileSizeFormatted: string;
     /**
-     * MIME-
+     * MIME-тип файла
      * @type {string}
      * @memberof StorageFileItemDto
      */
     mimeType: string;
     /**
-     *
+     * Категория медиа
      * @type {string}
      * @memberof StorageFileItemDto
      */
     mediaCategory: StorageFileItemDtoMediaCategoryEnum;
     /**
-     * URL , storage
+     * URL файла, вычисленный из текущей конфигурации storage
      * @type {string}
      * @memberof StorageFileItemDto
      */
     contentUrl?: string;
     /**
-     *
+     * Статус файла
      * @type {string}
      * @memberof StorageFileItemDto
      */
     status: StorageFileItemDtoStatusEnum;
     /**
-     * -
+     * Платформа-источник
      * @type {string}
      * @memberof StorageFileItemDto
      */
     platformType?: StorageFileItemDtoPlatformTypeEnum;
     /**
-     *
+     * Продуктовый источник файла
      * @type {string}
      * @memberof StorageFileItemDto
      */
     storageSource?: StorageFileItemDtoStorageSourceEnum;
     /**
-     * -
+     * Тип сущности-владельца файла
      * @type {string}
      * @memberof StorageFileItemDto
      */
     ownerType?: StorageFileItemDtoOwnerTypeEnum;
     /**
-     * ID -
+     * ID сущности-владельца файла
      * @type {string}
      * @memberof StorageFileItemDto
      */
     ownerId?: string;
     /**
-     * ID
+     * ID диалога
      * @type {string}
      * @memberof StorageFileItemDto
      */
     dialogId?: string | null;
     /**
-     *
+     * Название диалога
      * @type {string}
      * @memberof StorageFileItemDto
      */
     dialogTitle?: string;
     /**
-     * ID
+     * ID канала
      * @type {string}
      * @memberof StorageFileItemDto
      */
     channelId?: string;
     /**
-     * ID
+     * ID события
      * @type {string}
      * @memberof StorageFileItemDto
      */
     eventId?: string | null;
     /**
-     *
+     * Дата создания
      * @type {Date}
      * @memberof StorageFileItemDto
      */
     createdAt: Date;
     /**
-     *
+     * Дата первого использования
      * @type {Date}
      * @memberof StorageFileItemDto
      */

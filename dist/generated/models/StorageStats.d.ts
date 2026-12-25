@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,37 +10,37 @@
  * Do not edit the class manually.
  */
 /**
- * StorageStats.
+ * Поле StorageStats.
  * @export
  * @interface StorageStats
  */
 export interface StorageStats {
     /**
-     *
+     * Название хранилища
      * @type {string}
      * @memberof StorageStats
      */
     name: string;
     /**
-     *
+     * Количество записей
      * @type {number}
      * @memberof StorageStats
      */
     eventCount: number;
     /**
-     *
+     * Количество получено из метаданных хранилища и является приблизительным
      * @type {boolean}
      * @memberof StorageStats
      */
     isEstimated?: boolean;
     /**
-     *
+     * Самое старое событие
      * @type {string}
      * @memberof StorageStats
      */
     oldestEvent?: string;
     /**
-     *
+     * Самое новое событие
      * @type {string}
      * @memberof StorageStats
      */

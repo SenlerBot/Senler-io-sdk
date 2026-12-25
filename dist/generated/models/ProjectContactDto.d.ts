@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,49 +14,49 @@ import type { ContactProfileDto } from './ContactProfileDto';
 import type { ContactChannelDto } from './ContactChannelDto';
 import type { SegmentMembershipResponseDto } from './SegmentMembershipResponseDto';
 /**
- * ProjectContactDto.
+ * Поле ProjectContactDto.
  * @export
  * @interface ProjectContactDto
  */
 export interface ProjectContactDto {
     /**
-     *
+     * Общие настройки и данные человека
      * @type {ContactPersonDto}
      * @memberof ProjectContactDto
      */
     person?: ContactPersonDto;
     /**
-     * ID . .
+     * ID сегментов контакта во всём проекте. Список общий для всех его каналов.
      * @type {Array<string>}
      * @memberof ProjectContactDto
      */
     segmentIds: Array<string>;
     /**
-     * view=full. .
+     * Участие контакта в сегментах при view=full. Данные источника ограничены видимыми каналами.
      * @type {Array<SegmentMembershipResponseDto>}
      * @memberof ProjectContactDto
      */
     segments?: Array<SegmentMembershipResponseDto>;
     /**
-     * view=full
+     * Согласованные поля из доступных каналов при view=full
      * @type {ContactProfileDto}
      * @memberof ProjectContactDto
      */
     profile?: ContactProfileDto;
     /**
-     * view=full. .
+     * Расхождения между доступными каналами при view=full. Значения сохранены в профилях.
      * @type {Array<string>}
      * @memberof ProjectContactDto
      */
     conflictingFields?: Array<string>;
     /**
-     * ID
+     * ID контакта в проекте
      * @type {string}
      * @memberof ProjectContactDto
      */
     contactId: string;
     /**
-     *
+     * Доступные каналы контакта
      * @type {Array<ContactChannelDto>}
      * @memberof ProjectContactDto
      */

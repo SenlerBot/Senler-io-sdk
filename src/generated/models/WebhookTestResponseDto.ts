@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,55 +14,55 @@
 
 import { mapValues } from '../runtime';
 /**
- * WebhookTestResponseDto.
+ * Поле WebhookTestResponseDto.
  * @export
  * @interface WebhookTestResponseDto
  */
 export interface WebhookTestResponseDto {
     /**
-     * ID
+     * ID тестового события
      * @type {string}
      * @memberof WebhookTestResponseDto
      */
     eventId: string;
     /**
-     * ID
+     * ID операции доставки
      * @type {string}
      * @memberof WebhookTestResponseDto
      */
     operationId: string | null;
     /**
-     *
+     * Успешно ли отправлено тестовое событие
      * @type {boolean}
      * @memberof WebhookTestResponseDto
      */
     success: boolean;
     /**
-     * HTTP- URL
+     * HTTP-статус ответа внешнего URL
      * @type {number}
      * @memberof WebhookTestResponseDto
      */
     statusCode: number | null;
     /**
-     * URL
+     * Время ответа внешнего URL в миллисекундах
      * @type {number}
      * @memberof WebhookTestResponseDto
      */
     responseTimeMs: number | null;
     /**
-     * URL
+     * Тело ответа внешнего URL
      * @type {string}
      * @memberof WebhookTestResponseDto
      */
     responseBody: string | null;
     /**
-     *
+     * Было ли тело ответа сокращено до безопасного размера
      * @type {boolean}
      * @memberof WebhookTestResponseDto
      */
     responseTruncated: boolean;
     /**
-     *
+     * Ошибка отправки тестового события
      * @type {string}
      * @memberof WebhookTestResponseDto
      */

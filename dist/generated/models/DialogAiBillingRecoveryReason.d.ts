@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,7 +10,7 @@
  * Do not edit the class manually.
  */
 /**
- * ; unknown
+ * Причины пропуска ожидающих ответов и аналитики на момент ошибки; unknown — причина не сохранена
  * @export
  */
 export declare const DialogAiBillingRecoveryReason: {

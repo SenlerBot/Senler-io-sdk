@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,67 +22,67 @@ import {
 } from './VariableSchemaDto';
 
 /**
- * DialogVariableDefinitionResponseDto.
+ * Поле DialogVariableDefinitionResponseDto.
  * @export
  * @interface DialogVariableDefinitionResponseDto
  */
 export interface DialogVariableDefinitionResponseDto {
     /**
-     * ID
+     * Стабильный ID определения
      * @type {string}
      * @memberof DialogVariableDefinitionResponseDto
      */
     id: string;
     /**
-     * ID
+     * ID проекта
      * @type {string}
      * @memberof DialogVariableDefinitionResponseDto
      */
     projectId: string;
     /**
-     * ID null
+     * ID приложения или null
      * @type {string}
      * @memberof DialogVariableDefinitionResponseDto
      */
     appId: string | null;
     /**
-     *
+     * Имя переменной
      * @type {string}
      * @memberof DialogVariableDefinitionResponseDto
      */
     name: string;
     /**
-     *
+     * Тип переменной
      * @type {string}
      * @memberof DialogVariableDefinitionResponseDto
      */
     type: DialogVariableDefinitionResponseDtoTypeEnum;
     /**
-     *
+     * Краткое описание
      * @type {string}
      * @memberof DialogVariableDefinitionResponseDto
      */
     description?: string;
     /**
-     * AI-
+     * Инструкция для AI-агента
      * @type {string}
      * @memberof DialogVariableDefinitionResponseDto
      */
     agentInstruction?: string;
     /**
-     *
+     * Схема валидации
      * @type {VariableSchemaDto}
      * @memberof DialogVariableDefinitionResponseDto
      */
     schema?: VariableSchemaDto;
     /**
-     *
+     * Дата создания
      * @type {Date}
      * @memberof DialogVariableDefinitionResponseDto
      */
     createdAt: Date;
     /**
-     *
+     * Дата обновления
      * @type {Date}
      * @memberof DialogVariableDefinitionResponseDto
      */

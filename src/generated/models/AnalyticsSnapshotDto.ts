@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,37 +14,37 @@
 
 import { mapValues } from '../runtime';
 /**
- * AnalyticsSnapshotDto.
+ * Поле AnalyticsSnapshotDto.
  * @export
  * @interface AnalyticsSnapshotDto
  */
 export interface AnalyticsSnapshotDto {
     /**
-     * . , yandex_metrica google_analytics.
+     * Система аналитики. Например, yandex_metrica или google_analytics.
      * @type {string}
      * @memberof AnalyticsSnapshotDto
      */
     provider: string;
     /**
-     * ID , .
+     * ID счётчика, потока или пикселя в указанной системе.
      * @type {string}
      * @memberof AnalyticsSnapshotDto
      */
     sourceId: string;
     /**
-     * Origin , . origin .
+     * Origin сайта, на котором получены идентификаторы. В виджете проверяется по origin родительской страницы.
      * @type {string}
      * @memberof AnalyticsSnapshotDto
      */
     siteOrigin: string;
     /**
-     * , client_id. ; .
+     * Идентификаторы посетителя, например client_id. Пустой объект очищает текущий контекст счётчика; историю привязок не удаляет.
      * @type {{ [key: string]: string; }}
      * @memberof AnalyticsSnapshotDto
      */
     identifiers: { [key: string]: string; };
     /**
-     * : session_id, click_id . .
+     * Данные этого визита: session_id, click_id и подобные. Не сохраняются как постоянные идентификаторы контакта.
      * @type {{ [key: string]: string; }}
      * @memberof AnalyticsSnapshotDto
      */

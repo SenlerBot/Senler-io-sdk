@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,19 +14,19 @@
 
 import { mapValues } from '../runtime';
 /**
- * AutomationNodePositionDto.
+ * Поле AutomationNodePositionDto.
  * @export
  * @interface AutomationNodePositionDto
  */
 export interface AutomationNodePositionDto {
     /**
-     * X , . 64 px, 112 px. X 200240 px; , . .
+     * X левого верхнего угла узла в координатах холста, независимо от масштаба просмотра. Базовый блок имеет ширину 64 px, оболочка с подписью — 112 px. Для соседних связанных шагов обычно достаточно разницы X 200–240 px; это шаг между координатами, а не пустой зазор между блоками. Увеличивайте его только для размещения подписей выходов или обхода пересечений.
      * @type {number}
      * @memberof AutomationNodePositionDto
      */
     x: number;
     /**
-     * Y , . , Y 140180 px. ; .
+     * Y левого верхнего угла узла в координатах холста, независимо от масштаба просмотра. Последовательные шаги выравнивайте по одной горизонтали, параллельные ветки размещайте рядом с обычной разницей Y 140–180 px. Высота блока растёт с числом выходов; учитывайте подпись под блоком и увеличивайте интервал только при наложениях.
      * @type {number}
      * @memberof AutomationNodePositionDto
      */

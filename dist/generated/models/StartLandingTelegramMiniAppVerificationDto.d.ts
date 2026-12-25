@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,19 +10,19 @@
  * Do not edit the class manually.
  */
 /**
- * StartLandingTelegramMiniAppVerificationDto.
+ * Поле StartLandingTelegramMiniAppVerificationDto.
  * @export
  * @interface StartLandingTelegramMiniAppVerificationDto
  */
 export interface StartLandingTelegramMiniAppVerificationDto {
     /**
-     * UUID Telegram-
+     * UUID Telegram-канала
      * @type {string}
      * @memberof StartLandingTelegramMiniAppVerificationDto
      */
     channelId: string;
     /**
-     * Mini App : .
+     * Какой Mini App подтвердить: основной или с коротким именем.
      * @type {string}
      * @memberof StartLandingTelegramMiniAppVerificationDto
      */

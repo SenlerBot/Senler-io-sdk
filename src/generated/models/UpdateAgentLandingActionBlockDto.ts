@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,31 +22,31 @@ import {
 } from './AgentLandingVariantInitialContentDtoAction';
 
 /**
- * UpdateAgentLandingActionBlockDto.
+ * Поле UpdateAgentLandingActionBlockDto.
  * @export
  * @interface UpdateAgentLandingActionBlockDto
  */
 export interface UpdateAgentLandingActionBlockDto {
     /**
-     * revision . 409 .
+     * Текущая revision блока из последнего чтения или ответа записи. При конфликте 409 перечитайте блок перед повтором.
      * @type {number}
      * @memberof UpdateAgentLandingActionBlockDto
      */
     expectedRevision: number;
     /**
-     *
+     * Тип блока с поддержкой визуальной кнопки и действия
      * @type {string}
      * @memberof UpdateAgentLandingActionBlockDto
      */
     type: UpdateAgentLandingActionBlockDtoTypeEnum;
     /**
-     *
+     * Показывать блок на странице
      * @type {boolean}
      * @memberof UpdateAgentLandingActionBlockDto
      */
     isVisible: boolean;
     /**
-     * payload, ; type . . (mixed type)
+     * Полный новый payload, заменяющий прежний; вариант определяется полем type блока. Перенесите неизменяемые поля из текущего блока. (mixed type)
      * @type {{ [key: string]: any; }}
      * @memberof UpdateAgentLandingActionBlockDto
      */

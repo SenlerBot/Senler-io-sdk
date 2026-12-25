@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,79 +10,79 @@
  * Do not edit the class manually.
  */
 /**
- * StatisticsOperatorResponseDistributionDto.
+ * Поле StatisticsOperatorResponseDistributionDto.
  * @export
  * @interface StatisticsOperatorResponseDistributionDto
  */
 export interface StatisticsOperatorResponseDistributionDto {
     /**
-     *
+     * Первые ответы оператора
      * @type {number}
      * @memberof StatisticsOperatorResponseDistributionDto
      */
     firstResponsesCount: number;
     /**
-     * ,
+     * Все ответы оператора, попавшие в расчет времени ответа
      * @type {number}
      * @memberof StatisticsOperatorResponseDistributionDto
      */
     responsesCount: number;
     /**
-     * , ; null
+     * Среднее время первого ответа, сек; null при отсутствии замеров
      * @type {number}
      * @memberof StatisticsOperatorResponseDistributionDto
      */
     averageFirstResponseTimeSeconds: number | null;
     /**
-     * , ; null
+     * Среднее сырое время первого ответа без учета графика, сек; null при отсутствии замеров
      * @type {number}
      * @memberof StatisticsOperatorResponseDistributionDto
      */
     averageFirstResponseRawTimeSeconds: number | null;
     /**
-     * , ; null
+     * Среднее время ответа, сек; null при отсутствии замеров
      * @type {number}
      * @memberof StatisticsOperatorResponseDistributionDto
      */
     averageResponseTimeSeconds: number | null;
     /**
-     * , ; null
+     * Среднее сырое время ответа без учета графика, сек; null при отсутствии замеров
      * @type {number}
      * @memberof StatisticsOperatorResponseDistributionDto
      */
     averageResponseRawTimeSeconds: number | null;
     /**
-     * ,
+     * Медиана времени ответа, сек
      * @type {number}
      * @memberof StatisticsOperatorResponseDistributionDto
      */
     p50ResponseTimeSeconds: number;
     /**
-     * 90- : 90%
+     * 90-й перцентиль времени ответа с учётом рабочего графика: 90% ответов были даны не дольше этого значения
      * @type {number}
      * @memberof StatisticsOperatorResponseDistributionDto
      */
     p90ResponseTimeSeconds: number;
     /**
-     * ,
+     * Максимальное время ответа, сек
      * @type {number}
      * @memberof StatisticsOperatorResponseDistributionDto
      */
     maxResponseTimeSeconds: number;
     /**
-     * ,
+     * Сырая медиана времени ответа без учета графика, сек
      * @type {number}
      * @memberof StatisticsOperatorResponseDistributionDto
      */
     p50ResponseRawTimeSeconds: number;
     /**
-     * 90- : 90%
+     * 90-й перцентиль полного календарного времени ответа без учёта рабочего графика: 90% ответов были даны не дольше этого значения
      * @type {number}
      * @memberof StatisticsOperatorResponseDistributionDto
      */
     p90ResponseRawTimeSeconds: number;
     /**
-     * ,
+     * Максимальное сырое время ответа без учета графика, сек
      * @type {number}
      * @memberof StatisticsOperatorResponseDistributionDto
      */

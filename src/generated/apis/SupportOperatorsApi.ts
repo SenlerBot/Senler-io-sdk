@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -100,8 +101,8 @@ export interface UpdateSupportOperatorsGroupsRequest {
 export class SupportOperatorsApi extends runtime.BaseAPI {
 
     /**
-     * , .
-     *
+     * Отключает группу для новых назначений, сохраняя ссылки в истории диалогов и графике.
+     * Удалить группу операторов
      */
     async deleteSupportOperatorsGroupsRaw(requestParameters: DeleteSupportOperatorsGroupsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SuccessResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -126,24 +127,7 @@ export class SupportOperatorsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_access"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_access"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_access"]],["oauth2-user",["can_manage_access"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/access/{projectId}/support-operators/groups/{groupId}`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))).replace(`{${"groupId"}}`, encodeURIComponent(String(requestParameters['groupId']))),
             method: 'DELETE',
@@ -155,8 +139,8 @@ export class SupportOperatorsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Отключает группу для новых назначений, сохраняя ссылки в истории диалогов и графике.
+     * Удалить группу операторов
      */
     async deleteSupportOperatorsGroups(requestParameters: DeleteSupportOperatorsGroupsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuccessResponseDto> {
         const response = await this.deleteSupportOperatorsGroupsRaw(requestParameters, initOverrides);
@@ -164,8 +148,8 @@ export class SupportOperatorsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает группы активных операторов проекта и ограничения текущих смен.
+     * Получить группы и операторов
      */
     async getSupportOperatorsRaw(requestParameters: GetSupportOperatorsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SupportOperatorDirectoryDto>> {
         if (requestParameters['projectId'] == null) {
@@ -183,24 +167,7 @@ export class SupportOperatorsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/access/{projectId}/support-operators`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'GET',
@@ -212,8 +179,8 @@ export class SupportOperatorsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает группы активных операторов проекта и ограничения текущих смен.
+     * Получить группы и операторов
      */
     async getSupportOperators(requestParameters: GetSupportOperatorsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SupportOperatorDirectoryDto> {
         const response = await this.getSupportOperatorsRaw(requestParameters, initOverrides);
@@ -221,8 +188,8 @@ export class SupportOperatorsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . , , .
-     *
+     * Показывает, как распределяются обращения между операторами. Возвращает режим, область действия, группу по умолчанию и ограничение нагрузки.
+     * Получить настройки автоназначения операторов
      */
     async getSupportOperatorsAutoAssignmentRaw(requestParameters: GetSupportOperatorsAutoAssignmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SupportAutoAssignmentSettingsDto>> {
         if (requestParameters['projectId'] == null) {
@@ -240,24 +207,7 @@ export class SupportOperatorsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/access/{projectId}/support-operators/auto-assignment`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'GET',
@@ -269,8 +219,8 @@ export class SupportOperatorsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . , , .
-     *
+     * Показывает, как распределяются обращения между операторами. Возвращает режим, область действия, группу по умолчанию и ограничение нагрузки.
+     * Получить настройки автоназначения операторов
      */
     async getSupportOperatorsAutoAssignment(requestParameters: GetSupportOperatorsAutoAssignmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SupportAutoAssignmentSettingsDto> {
         const response = await this.getSupportOperatorsAutoAssignmentRaw(requestParameters, initOverrides);
@@ -278,8 +228,8 @@ export class SupportOperatorsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает настройки и участников одной группы проекта.
+     * Получить группу операторов
      */
     async getSupportOperatorsGroupsRaw(requestParameters: GetSupportOperatorsGroupsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SupportOperatorGroupDto>> {
         if (requestParameters['projectId'] == null) {
@@ -304,24 +254,7 @@ export class SupportOperatorsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/access/{projectId}/support-operators/groups/{groupId}`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))).replace(`{${"groupId"}}`, encodeURIComponent(String(requestParameters['groupId']))),
             method: 'GET',
@@ -333,8 +266,8 @@ export class SupportOperatorsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает настройки и участников одной группы проекта.
+     * Получить группу операторов
      */
     async getSupportOperatorsGroups(requestParameters: GetSupportOperatorsGroupsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SupportOperatorGroupDto> {
         const response = await this.getSupportOperatorsGroupsRaw(requestParameters, initOverrides);
@@ -342,8 +275,8 @@ export class SupportOperatorsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . ; .
-     *
+     * Возвращает последствия отдельно для каждого участника, если исключить его из этой группы. Только чтение; используется до сохранения состава группы.
+     * Проверить последствия исключения участников группы
      */
     async getSupportOperatorsGroupsRemovalImpactRaw(requestParameters: GetSupportOperatorsGroupsRemovalImpactRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SupportGroupRemovalImpactDto>> {
         if (requestParameters['projectId'] == null) {
@@ -368,24 +301,7 @@ export class SupportOperatorsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/access/{projectId}/support-operators/groups/{groupId}/removal-impact`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))).replace(`{${"groupId"}}`, encodeURIComponent(String(requestParameters['groupId']))),
             method: 'GET',
@@ -397,8 +313,8 @@ export class SupportOperatorsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . ; .
-     *
+     * Возвращает последствия отдельно для каждого участника, если исключить его из этой группы. Только чтение; используется до сохранения состава группы.
+     * Проверить последствия исключения участников группы
      */
     async getSupportOperatorsGroupsRemovalImpact(requestParameters: GetSupportOperatorsGroupsRemovalImpactRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SupportGroupRemovalImpactDto> {
         const response = await this.getSupportOperatorsGroupsRemovalImpactRaw(requestParameters, initOverrides);
@@ -406,8 +322,8 @@ export class SupportOperatorsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . ; .
-     *
+     * Показывает текущие и будущие смены, которые потеряют все доступные группы. Только чтение; исключение не блокируется.
+     * Проверить последствия исключения оператора из групп
      */
     async getSupportOperatorsMembersGroupRemovalImpactRaw(requestParameters: GetSupportOperatorsMembersGroupRemovalImpactRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SupportGroupRemovalImpactDto>> {
         if (requestParameters['projectId'] == null) {
@@ -443,24 +359,7 @@ export class SupportOperatorsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/access/{projectId}/support-operators/members/{memberId}/group-removal-impact`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))).replace(`{${"memberId"}}`, encodeURIComponent(String(requestParameters['memberId']))),
             method: 'GET',
@@ -472,8 +371,8 @@ export class SupportOperatorsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . ; .
-     *
+     * Показывает текущие и будущие смены, которые потеряют все доступные группы. Только чтение; исключение не блокируется.
+     * Проверить последствия исключения оператора из групп
      */
     async getSupportOperatorsMembersGroupRemovalImpact(requestParameters: GetSupportOperatorsMembersGroupRemovalImpactRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SupportGroupRemovalImpactDto> {
         const response = await this.getSupportOperatorsMembersGroupRemovalImpactRaw(requestParameters, initOverrides);
@@ -481,8 +380,8 @@ export class SupportOperatorsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Создает группу и добавляет выбранных операторов, сохраняя остальные группы каждого сотрудника.
+     * Создать группу операторов
      */
     async supportOperatorsGroupsRaw(requestParameters: SupportOperatorsGroupsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SupportOperatorGroupDto>> {
         if (requestParameters['projectId'] == null) {
@@ -509,24 +408,7 @@ export class SupportOperatorsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_access"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_access"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_access"]],["oauth2-user",["can_manage_access"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/access/{projectId}/support-operators/groups`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'POST',
@@ -539,8 +421,8 @@ export class SupportOperatorsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Создает группу и добавляет выбранных операторов, сохраняя остальные группы каждого сотрудника.
+     * Создать группу операторов
      */
     async supportOperatorsGroups(requestParameters: SupportOperatorsGroupsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SupportOperatorGroupDto> {
         const response = await this.supportOperatorsGroupsRaw(requestParameters, initOverrides);
@@ -548,8 +430,8 @@ export class SupportOperatorsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Настраивает распределение обращений среди операторов на рабочей смене. Учет графика в статистике задается отдельно.
+     * Настроить автоназначение операторов
      */
     async updateSupportOperatorsAutoAssignmentRaw(requestParameters: UpdateSupportOperatorsAutoAssignmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SupportAutoAssignmentSettingsDto>> {
         if (requestParameters['projectId'] == null) {
@@ -576,24 +458,7 @@ export class SupportOperatorsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_access"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_access"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_access"]],["oauth2-user",["can_manage_access"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/access/{projectId}/support-operators/auto-assignment`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'PUT',
@@ -606,8 +471,8 @@ export class SupportOperatorsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . .
-     *
+     * Настраивает распределение обращений среди операторов на рабочей смене. Учет графика в статистике задается отдельно.
+     * Настроить автоназначение операторов
      */
     async updateSupportOperatorsAutoAssignment(requestParameters: UpdateSupportOperatorsAutoAssignmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SupportAutoAssignmentSettingsDto> {
         const response = await this.updateSupportOperatorsAutoAssignmentRaw(requestParameters, initOverrides);
@@ -615,8 +480,8 @@ export class SupportOperatorsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Меняет название и состав группы, сохраняя участие операторов в остальных группах.
+     * Изменить группу операторов
      */
     async updateSupportOperatorsGroupsRaw(requestParameters: UpdateSupportOperatorsGroupsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SupportOperatorGroupDto>> {
         if (requestParameters['projectId'] == null) {
@@ -650,24 +515,7 @@ export class SupportOperatorsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_access"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_access"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_access"]],["oauth2-user",["can_manage_access"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/access/{projectId}/support-operators/groups/{groupId}`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))).replace(`{${"groupId"}}`, encodeURIComponent(String(requestParameters['groupId']))),
             method: 'PUT',
@@ -680,8 +528,8 @@ export class SupportOperatorsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Меняет название и состав группы, сохраняя участие операторов в остальных группах.
+     * Изменить группу операторов
      */
     async updateSupportOperatorsGroups(requestParameters: UpdateSupportOperatorsGroupsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SupportOperatorGroupDto> {
         const response = await this.updateSupportOperatorsGroupsRaw(requestParameters, initOverrides);

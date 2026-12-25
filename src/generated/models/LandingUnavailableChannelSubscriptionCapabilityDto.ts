@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,37 +22,37 @@ import {
 } from './LandingUnavailableOpeningLinkDtoSetup';
 
 /**
- * LandingUnavailableChannelSubscriptionCapabilityDto.
+ * Поле LandingUnavailableChannelSubscriptionCapabilityDto.
  * @export
  * @interface LandingUnavailableChannelSubscriptionCapabilityDto
  */
 export interface LandingUnavailableChannelSubscriptionCapabilityDto {
     /**
-     * ID
+     * Публичный ID канала
      * @type {string}
      * @memberof LandingUnavailableChannelSubscriptionCapabilityDto
      */
     channelPublicId: string;
     /**
-     *
+     * Канонический способ подписки
      * @type {string}
      * @memberof LandingUnavailableChannelSubscriptionCapabilityDto
      */
     method: LandingUnavailableChannelSubscriptionCapabilityDtoMethodEnum;
     /**
-     *
+     * Название канала
      * @type {string}
      * @memberof LandingUnavailableChannelSubscriptionCapabilityDto
      */
     label: string;
     /**
-     *
+     * Канал недоступен для запуска
      * @type {string}
      * @memberof LandingUnavailableChannelSubscriptionCapabilityDto
      */
     status: LandingUnavailableChannelSubscriptionCapabilityDtoStatusEnum;
     /**
-     *
+     * Причина недоступности канала
      * @type {string}
      * @memberof LandingUnavailableChannelSubscriptionCapabilityDto
      */

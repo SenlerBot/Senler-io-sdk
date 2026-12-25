@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -201,8 +202,8 @@ export interface UpdateLandingRealtimeFocusRequest {
 export class AgentsLandingApi extends runtime.BaseAPI {
 
     /**
-     * .
-     *
+     * Мягко удаляет один блок после проверки ревизии порядка.
+     * Удалить блок лендинга агента
      */
     async deleteLandingBlocksRaw(requestParameters: DeleteLandingBlocksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockDeleteMutationResponseDto>> {
         if (requestParameters['agentId'] == null) {
@@ -240,24 +241,7 @@ export class AgentsLandingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{agentId}/landing/blocks/{blockId}`.replace(`{${"agentId"}}`, encodeURIComponent(String(requestParameters['agentId']))).replace(`{${"blockId"}}`, encodeURIComponent(String(requestParameters['blockId']))),
             method: 'DELETE',
@@ -270,8 +254,8 @@ export class AgentsLandingApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Мягко удаляет один блок после проверки ревизии порядка.
+     * Удалить блок лендинга агента
      */
     async deleteLandingBlocks(requestParameters: DeleteLandingBlocksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockDeleteMutationResponseDto> {
         const response = await this.deleteLandingBlocksRaw(requestParameters, initOverrides);
@@ -279,8 +263,8 @@ export class AgentsLandingApi extends runtime.BaseAPI {
     }
 
     /**
-     * . AgentsUser ensureAcquisition; . MCP .
-     *
+     * Читает черновик и текущую публикацию лендинга агента без изменений. Перед первым редактированием подготовьте черновик через AgentsUser ensureAcquisition; публикация агента не создает лендинг автоматически. Подготовка доступна через MCP без открытия редактора в браузере.
+     * Получить лендинг агента
      */
     async getLandingRaw(requestParameters: GetLandingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingResponseDto>> {
         if (requestParameters['agentId'] == null) {
@@ -298,24 +282,7 @@ export class AgentsLandingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{agentId}/landing`.replace(`{${"agentId"}}`, encodeURIComponent(String(requestParameters['agentId']))),
             method: 'GET',
@@ -327,8 +294,8 @@ export class AgentsLandingApi extends runtime.BaseAPI {
     }
 
     /**
-     * . AgentsUser ensureAcquisition; . MCP .
-     *
+     * Читает черновик и текущую публикацию лендинга агента без изменений. Перед первым редактированием подготовьте черновик через AgentsUser ensureAcquisition; публикация агента не создает лендинг автоматически. Подготовка доступна через MCP без открытия редактора в браузере.
+     * Получить лендинг агента
      */
     async getLanding(requestParameters: GetLandingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingResponseDto> {
         const response = await this.getLandingRaw(requestParameters, initOverrides);
@@ -336,8 +303,8 @@ export class AgentsLandingApi extends runtime.BaseAPI {
     }
 
     /**
-     * . snapshot. valid , JavaScript; .
-     *
+     * Проверяет сохранённый черновик лендинга по правилам публикации агента без изменения данных. Результат относится к ревизиям в snapshot. valid не подтверждает внешний вид, адаптивность и работу JavaScript; для них нужна проверка в браузере.
+     * Проверить лендинг агента перед публикацией
      */
     async getLandingPublicationValidationRaw(requestParameters: GetLandingPublicationValidationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingPublicationValidationDto>> {
         if (requestParameters['agentId'] == null) {
@@ -355,24 +322,7 @@ export class AgentsLandingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{agentId}/landing/publication-validation`.replace(`{${"agentId"}}`, encodeURIComponent(String(requestParameters['agentId']))),
             method: 'GET',
@@ -384,8 +334,8 @@ export class AgentsLandingApi extends runtime.BaseAPI {
     }
 
     /**
-     * . snapshot. valid , JavaScript; .
-     *
+     * Проверяет сохранённый черновик лендинга по правилам публикации агента без изменения данных. Результат относится к ревизиям в snapshot. valid не подтверждает внешний вид, адаптивность и работу JavaScript; для них нужна проверка в браузере.
+     * Проверить лендинг агента перед публикацией
      */
     async getLandingPublicationValidation(requestParameters: GetLandingPublicationValidationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingPublicationValidationDto> {
         const response = await this.getLandingPublicationValidationRaw(requestParameters, initOverrides);
@@ -393,8 +343,8 @@ export class AgentsLandingApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает метаданные опубликованных версий без содержимого блоков.
+     * История публикаций лендинга агента
      */
     async getLandingPublicationsRaw(requestParameters: GetLandingPublicationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingPublicationsListResponseDto>> {
         if (requestParameters['agentId'] == null) {
@@ -412,24 +362,7 @@ export class AgentsLandingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{agentId}/landing/publications`.replace(`{${"agentId"}}`, encodeURIComponent(String(requestParameters['agentId']))),
             method: 'GET',
@@ -441,8 +374,8 @@ export class AgentsLandingApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает метаданные опубликованных версий без содержимого блоков.
+     * История публикаций лендинга агента
      */
     async getLandingPublications(requestParameters: GetLandingPublicationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingPublicationsListResponseDto> {
         const response = await this.getLandingPublicationsRaw(requestParameters, initOverrides);
@@ -450,8 +383,8 @@ export class AgentsLandingApi extends runtime.BaseAPI {
     }
 
     /**
-     * 10 . kind=app_release. next_cursor cursor .
-     *
+     * По умолчанию — 10 последних публикаций. Для снимков готовых решений укажите kind=app_release. Передайте next_cursor в cursor для продолжения.
+     * Получить страницу истории публикаций лендинга агента
      */
     async getLandingPublicationsPageRaw(requestParameters: GetLandingPublicationsPageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingPublicationsPageResponseDto>> {
         if (requestParameters['agentId'] == null) {
@@ -481,24 +414,7 @@ export class AgentsLandingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{agentId}/landing/publications/page`.replace(`{${"agentId"}}`, encodeURIComponent(String(requestParameters['agentId']))),
             method: 'GET',
@@ -510,8 +426,8 @@ export class AgentsLandingApi extends runtime.BaseAPI {
     }
 
     /**
-     * 10 . kind=app_release. next_cursor cursor .
-     *
+     * По умолчанию — 10 последних публикаций. Для снимков готовых решений укажите kind=app_release. Передайте next_cursor в cursor для продолжения.
+     * Получить страницу истории публикаций лендинга агента
      */
     async getLandingPublicationsPage(requestParameters: GetLandingPublicationsPageRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingPublicationsPageResponseDto> {
         const response = await this.getLandingPublicationsPageRaw(requestParameters, initOverrides);
@@ -519,8 +435,8 @@ export class AgentsLandingApi extends runtime.BaseAPI {
     }
 
     /**
-     * : . state next_action, . prepare_landing AgentsUser ensureAcquisition, publish_agent . AgentsUser getSubscriptionLinks. VK, Telegram MAX.
-     *
+     * Только чтение: не создает и не публикует страницу. Возвращает state и next_action, даже если лендинг ещё не создан. prepare_landing означает подготовку черновика через AgentsUser ensureAcquisition, publish_agent — публикацию агента. Для прямой ссылки подписки без лендинга используйте AgentsUser getSubscriptionLinks. У опубликованной страницы возвращает браузерную ссылку и способы открытия в VK, Telegram и MAX.
+     * Получить ссылку на лендинг агента
      */
     async getLandingShareLinksRaw(requestParameters: GetLandingShareLinksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentLandingLinksResponseDto>> {
         if (requestParameters['agentId'] == null) {
@@ -538,24 +454,7 @@ export class AgentsLandingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{agentId}/landing/share-links`.replace(`{${"agentId"}}`, encodeURIComponent(String(requestParameters['agentId']))),
             method: 'GET',
@@ -567,8 +466,8 @@ export class AgentsLandingApi extends runtime.BaseAPI {
     }
 
     /**
-     * : . state next_action, . prepare_landing AgentsUser ensureAcquisition, publish_agent . AgentsUser getSubscriptionLinks. VK, Telegram MAX.
-     *
+     * Только чтение: не создает и не публикует страницу. Возвращает state и next_action, даже если лендинг ещё не создан. prepare_landing означает подготовку черновика через AgentsUser ensureAcquisition, publish_agent — публикацию агента. Для прямой ссылки подписки без лендинга используйте AgentsUser getSubscriptionLinks. У опубликованной страницы возвращает браузерную ссылку и способы открытия в VK, Telegram и MAX.
+     * Получить ссылку на лендинг агента
      */
     async getLandingShareLinks(requestParameters: GetLandingShareLinksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentLandingLinksResponseDto> {
         const response = await this.getLandingShareLinksRaw(requestParameters, initOverrides);
@@ -576,8 +475,8 @@ export class AgentsLandingApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . . : UTM- . .
-     * ,
+     * Общая сводка по всем источникам трафика и показатели по вариантам страниц, блокам и результатам правил за выбранный период показов. Подписки учитываются по подтверждённому событию в пределах семи дней. Это не отчёт отдельного объявления: для выводов об источнике нужны UTM-метки и данные рекламной системы. Разница кликов и подписок не доказывает причину отказа.
+     * Статистика лендинга агента, вариантов и всех типов правил
      */
     async getLandingStatisticsRaw(requestParameters: GetLandingStatisticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingStatisticsReportDto>> {
         if (requestParameters['agentId'] == null) {
@@ -599,24 +498,7 @@ export class AgentsLandingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{agentId}/landing/statistics`.replace(`{${"agentId"}}`, encodeURIComponent(String(requestParameters['agentId']))),
             method: 'GET',
@@ -628,8 +510,8 @@ export class AgentsLandingApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . . : UTM- . .
-     * ,
+     * Общая сводка по всем источникам трафика и показатели по вариантам страниц, блокам и результатам правил за выбранный период показов. Подписки учитываются по подтверждённому событию в пределах семи дней. Это не отчёт отдельного объявления: для выводов об источнике нужны UTM-метки и данные рекламной системы. Разница кликов и подписок не доказывает причину отказа.
+     * Статистика лендинга агента, вариантов и всех типов правил
      */
     async getLandingStatistics(requestParameters: GetLandingStatisticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingStatisticsReportDto> {
         const response = await this.getLandingStatisticsRaw(requestParameters, initOverrides);
@@ -637,8 +519,8 @@ export class AgentsLandingApi extends runtime.BaseAPI {
     }
 
     /**
-     * S3- . url .
-     *
+     * Проверяет и публикует S3-изображение только в пространстве лендинга этого агента. Используйте поле url из ответа во всех полях изображений блоков и настроек лендинга.
+     * Подтвердить загрузку изображения лендинга агента
      */
     async landingAssetsConfirmRaw(requestParameters: LandingAssetsConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingAssetUploadResponseDto>> {
         if (requestParameters['agentId'] == null) {
@@ -665,24 +547,7 @@ export class AgentsLandingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{agentId}/landing/assets/confirm`.replace(`{${"agentId"}}`, encodeURIComponent(String(requestParameters['agentId']))),
             method: 'POST',
@@ -695,8 +560,8 @@ export class AgentsLandingApi extends runtime.BaseAPI {
     }
 
     /**
-     * S3- . url .
-     *
+     * Проверяет и публикует S3-изображение только в пространстве лендинга этого агента. Используйте поле url из ответа во всех полях изображений блоков и настроек лендинга.
+     * Подтвердить загрузку изображения лендинга агента
      */
     async landingAssetsConfirm(requestParameters: LandingAssetsConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingAssetUploadResponseDto> {
         const response = await this.landingAssetsConfirmRaw(requestParameters, initOverrides);
@@ -704,8 +569,8 @@ export class AgentsLandingApi extends runtime.BaseAPI {
     }
 
     /**
-     * url attachment_id PNG, JPEG, WebP PDF 10 . . PDF url , . , . 8000 40 . .
-     * PDF URL attachment_id
+     * Импортирует по url или attachment_id изображения PNG, JPEG, WebP и документы PDF до 10 МБ. Загруженный файл будет публичным. Для PDF используйте только url из успешного ответа как ссылку, например в кнопке. Если импорт не удался, не подставляйте вымышленную ссылку. Для изображений действуют ограничения до 8000 пикселей по стороне и до 40 мегапикселей. Сохранение и публикация лендинга выполняются отдельно.
+     * Загрузить изображение или PDF для лендинга агента по URL или attachment_id
      */
     async landingAssetsFromUrlRaw(requestParameters: LandingAssetsFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingAssetUploadResponseDto>> {
         if (requestParameters['agentId'] == null) {
@@ -732,24 +597,7 @@ export class AgentsLandingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{agentId}/landing/assets/from-url`.replace(`{${"agentId"}}`, encodeURIComponent(String(requestParameters['agentId']))),
             method: 'POST',
@@ -762,8 +610,8 @@ export class AgentsLandingApi extends runtime.BaseAPI {
     }
 
     /**
-     * url attachment_id PNG, JPEG, WebP PDF 10 . . PDF url , . , . 8000 40 . .
-     * PDF URL attachment_id
+     * Импортирует по url или attachment_id изображения PNG, JPEG, WebP и документы PDF до 10 МБ. Загруженный файл будет публичным. Для PDF используйте только url из успешного ответа как ссылку, например в кнопке. Если импорт не удался, не подставляйте вымышленную ссылку. Для изображений действуют ограничения до 8000 пикселей по стороне и до 40 мегапикселей. Сохранение и публикация лендинга выполняются отдельно.
+     * Загрузить изображение или PDF для лендинга агента по URL или attachment_id
      */
     async landingAssetsFromUrl(requestParameters: LandingAssetsFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingAssetUploadResponseDto> {
         const response = await this.landingAssetsFromUrlRaw(requestParameters, initOverrides);
@@ -771,8 +619,8 @@ export class AgentsLandingApi extends runtime.BaseAPI {
     }
 
     /**
-     * S3. PNG, JPEG WebP PUT- uploadUrl Authorization, . URL .
-     *
+     * Первый шаг обязательной загрузки изображения лендинга агента в S3. Загрузите PNG, JPEG или WebP PUT-запросом по полученному uploadUrl без заголовка Authorization, затем вызовите метод подтверждения. Сторонние URL нельзя передавать в блоки или настройки лендинга.
+     * Получить ссылку для загрузки изображения лендинга агента
      */
     async landingAssetsUploadUrlRaw(requestParameters: LandingAssetsUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<S3UploadUrlResponseDto>> {
         if (requestParameters['agentId'] == null) {
@@ -799,24 +647,7 @@ export class AgentsLandingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{agentId}/landing/assets/upload-url`.replace(`{${"agentId"}}`, encodeURIComponent(String(requestParameters['agentId']))),
             method: 'POST',
@@ -829,8 +660,8 @@ export class AgentsLandingApi extends runtime.BaseAPI {
     }
 
     /**
-     * S3. PNG, JPEG WebP PUT- uploadUrl Authorization, . URL .
-     *
+     * Первый шаг обязательной загрузки изображения лендинга агента в S3. Загрузите PNG, JPEG или WebP PUT-запросом по полученному uploadUrl без заголовка Authorization, затем вызовите метод подтверждения. Сторонние URL нельзя передавать в блоки или настройки лендинга.
+     * Получить ссылку для загрузки изображения лендинга агента
      */
     async landingAssetsUploadUrl(requestParameters: LandingAssetsUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<S3UploadUrlResponseDto> {
         const response = await this.landingAssetsUploadUrlRaw(requestParameters, initOverrides);
@@ -838,8 +669,8 @@ export class AgentsLandingApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Атомарно изменяет позиционный ключ одного блока.
+     * Переместить блок лендинга агента
      */
     async landingBlocksMoveRaw(requestParameters: LandingBlocksMoveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingBlockOrderMutationResponseDto>> {
         if (requestParameters['agentId'] == null) {
@@ -877,24 +708,7 @@ export class AgentsLandingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{agentId}/landing/blocks/{blockId}/move`.replace(`{${"agentId"}}`, encodeURIComponent(String(requestParameters['agentId']))).replace(`{${"blockId"}}`, encodeURIComponent(String(requestParameters['blockId']))),
             method: 'POST',
@@ -907,8 +721,8 @@ export class AgentsLandingApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Атомарно изменяет позиционный ключ одного блока.
+     * Переместить блок лендинга агента
      */
     async landingBlocksMove(requestParameters: LandingBlocksMoveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingBlockOrderMutationResponseDto> {
         const response = await this.landingBlocksMoveRaw(requestParameters, initOverrides);
@@ -916,8 +730,8 @@ export class AgentsLandingApi extends runtime.BaseAPI {
     }
 
     /**
-     * . ; expected_revision .
-     *
+     * Изменяет единый снимок черновика под блокировкой набора ресурсов агента. Сегмент подписки определяется сервером; expected_revision защищает от параллельных правок.
+     * Изменить правила и варианты лендинга агента
      */
     async landingPersonalizationRaw(requestParameters: LandingPersonalizationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingPersonalizationMutationResponseDto>> {
         if (requestParameters['agentId'] == null) {
@@ -948,24 +762,7 @@ export class AgentsLandingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{agentId}/landing/personalization`.replace(`{${"agentId"}}`, encodeURIComponent(String(requestParameters['agentId']))),
             method: 'POST',
@@ -978,8 +775,8 @@ export class AgentsLandingApi extends runtime.BaseAPI {
     }
 
     /**
-     * . ; expected_revision .
-     *
+     * Изменяет единый снимок черновика под блокировкой набора ресурсов агента. Сегмент подписки определяется сервером; expected_revision защищает от параллельных правок.
+     * Изменить правила и варианты лендинга агента
      */
     async landingPersonalization(requestParameters: LandingPersonalizationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingPersonalizationMutationResponseDto> {
         const response = await this.landingPersonalizationRaw(requestParameters, initOverrides);
@@ -987,8 +784,8 @@ export class AgentsLandingApi extends runtime.BaseAPI {
     }
 
     /**
-     * rule_outcomes ; input_data . . A/B-.
-     *
+     * rule_outcomes выбирает результаты без вызова ИИ; input_data эмулирует входные данные и вычисляет правила черновика. Тестовые данные не сохраняются в контакт. Предпросмотр исключён из A/B-статистики.
+     * Предпросмотр вариантов лендинга агента по результатам правил или тестовым данным
      */
     async landingPreviewRaw(requestParameters: LandingPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingPreviewResponseDto>> {
         if (requestParameters['agentId'] == null) {
@@ -1015,24 +812,7 @@ export class AgentsLandingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{agentId}/landing/preview`.replace(`{${"agentId"}}`, encodeURIComponent(String(requestParameters['agentId']))),
             method: 'POST',
@@ -1045,8 +825,8 @@ export class AgentsLandingApi extends runtime.BaseAPI {
     }
 
     /**
-     * rule_outcomes ; input_data . . A/B-.
-     *
+     * rule_outcomes выбирает результаты без вызова ИИ; input_data эмулирует входные данные и вычисляет правила черновика. Тестовые данные не сохраняются в контакт. Предпросмотр исключён из A/B-статистики.
+     * Предпросмотр вариантов лендинга агента по результатам правил или тестовым данным
      */
     async landingPreview(requestParameters: LandingPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingPreviewResponseDto> {
         const response = await this.landingPreviewRaw(requestParameters, initOverrides);
@@ -1054,8 +834,8 @@ export class AgentsLandingApi extends runtime.BaseAPI {
     }
 
     /**
-     * input_data ; . - . A/B-; . can_view_dialogs .
-     *
+     * input_data переопределяет данные только для проверки правил; контакт не изменяется. ИИ-условия могут выполнить платный запрос. Предпросмотр исключён из A/B-статистики; требуется доступ к контакту в действующем канале. Для истории и переменных диалога дополнительно требуется can_view_dialogs в выбранном канале.
+     * Предпросмотр вариантов лендинга агента на данных выбранного контакта
      */
     async landingPreviewContactRaw(requestParameters: LandingPreviewContactRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingPreviewResponseDto>> {
         if (requestParameters['agentId'] == null) {
@@ -1082,24 +862,7 @@ export class AgentsLandingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{agentId}/landing/preview-contact`.replace(`{${"agentId"}}`, encodeURIComponent(String(requestParameters['agentId']))),
             method: 'POST',
@@ -1112,8 +875,8 @@ export class AgentsLandingApi extends runtime.BaseAPI {
     }
 
     /**
-     * input_data ; . - . A/B-; . can_view_dialogs .
-     *
+     * input_data переопределяет данные только для проверки правил; контакт не изменяется. ИИ-условия могут выполнить платный запрос. Предпросмотр исключён из A/B-статистики; требуется доступ к контакту в действующем канале. Для истории и переменных диалога дополнительно требуется can_view_dialogs в выбранном канале.
+     * Предпросмотр вариантов лендинга агента на данных выбранного контакта
      */
     async landingPreviewContact(requestParameters: LandingPreviewContactRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingPreviewResponseDto> {
         const response = await this.landingPreviewContactRaw(requestParameters, initOverrides);
@@ -1121,8 +884,8 @@ export class AgentsLandingApi extends runtime.BaseAPI {
     }
 
     /**
-     * settings expected_settings_revision; . .
-     *
+     * Заменяет settings полным снимком с проверкой expected_settings_revision; сохраните существующие поля вне запрошенной правки. Изменения применяются при публикации агента вместе с остальными изменениями его черновика.
+     * Изменить настройки черновика лендинга агента
      */
     async updateLandingDraftRaw(requestParameters: UpdateLandingDraftRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingResponseDto>> {
         if (requestParameters['agentId'] == null) {
@@ -1153,24 +916,7 @@ export class AgentsLandingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{agentId}/landing/draft`.replace(`{${"agentId"}}`, encodeURIComponent(String(requestParameters['agentId']))),
             method: 'PATCH',
@@ -1183,8 +929,8 @@ export class AgentsLandingApi extends runtime.BaseAPI {
     }
 
     /**
-     * settings expected_settings_revision; . .
-     *
+     * Заменяет settings полным снимком с проверкой expected_settings_revision; сохраните существующие поля вне запрошенной правки. Изменения применяются при публикации агента вместе с остальными изменениями его черновика.
+     * Изменить настройки черновика лендинга агента
      */
     async updateLandingDraft(requestParameters: UpdateLandingDraftRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingResponseDto> {
         const response = await this.updateLandingDraftRaw(requestParameters, initOverrides);
@@ -1192,8 +938,8 @@ export class AgentsLandingApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Передает другим редакторам краткоживущую отметку выбранного блока.
+     * Обновить текущий блок редактора лендинга агента
      */
     async updateLandingRealtimeFocusRaw(requestParameters: UpdateLandingRealtimeFocusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingRealtimeFocusResponseDto>> {
         if (requestParameters['agentId'] == null) {
@@ -1224,24 +970,7 @@ export class AgentsLandingApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{agentId}/landing/realtime/focus`.replace(`{${"agentId"}}`, encodeURIComponent(String(requestParameters['agentId']))),
             method: 'PUT',
@@ -1254,8 +983,8 @@ export class AgentsLandingApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Передает другим редакторам краткоживущую отметку выбранного блока.
+     * Обновить текущий блок редактора лендинга агента
      */
     async updateLandingRealtimeFocus(requestParameters: UpdateLandingRealtimeFocusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingRealtimeFocusResponseDto> {
         const response = await this.updateLandingRealtimeFocusRaw(requestParameters, initOverrides);

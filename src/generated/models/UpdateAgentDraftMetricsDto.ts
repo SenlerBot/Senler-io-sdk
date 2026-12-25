@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,37 +14,37 @@
 
 import { mapValues } from '../runtime';
 /**
- * UpdateAgentDraftMetricsDto.
+ * Поле UpdateAgentDraftMetricsDto.
  * @export
  * @interface UpdateAgentDraftMetricsDto
  */
 export interface UpdateAgentDraftMetricsDto {
     /**
-     * ID . null .
+     * ID модели для метрик и суммаризаций. null — использовать модель ответа агента.
      * @type {string}
      * @memberof UpdateAgentDraftMetricsDto
      */
     metricsModelId?: string | null;
     /**
-     *
+     * Сбор метрик включен
      * @type {boolean}
      * @memberof UpdateAgentDraftMetricsDto
      */
     metricsCollectionEnabled?: boolean;
     /**
-     *
+     * Использовать стандартные метрики событий
      * @type {boolean}
      * @memberof UpdateAgentDraftMetricsDto
      */
     useDefaultEventMetrics?: boolean;
     /**
-     *
+     * Использовать стандартные категории обсуждений
      * @type {boolean}
      * @memberof UpdateAgentDraftMetricsDto
      */
     useDefaultDiscussionMetrics?: boolean;
     /**
-     * ID ,
+     * ID метрик из разделов, для которых выбран ручной режим
      * @type {Array<string>}
      * @memberof UpdateAgentDraftMetricsDto
      */

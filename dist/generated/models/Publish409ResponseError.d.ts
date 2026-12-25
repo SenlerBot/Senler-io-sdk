@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -13,7 +13,7 @@ import type { Publish409ResponseErrorOneOf } from './Publish409ResponseErrorOneO
 import type { Publish409ResponseErrorOneOf1 } from './Publish409ResponseErrorOneOf1';
 /**
  * @type Publish409ResponseError
- * error.
+ * Поле error.
  * @export
  */
 export type Publish409ResponseError = Publish409ResponseErrorOneOf | Publish409ResponseErrorOneOf1;

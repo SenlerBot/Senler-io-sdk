@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,86 +12,86 @@
 import type { LandingAppAttributionDto } from './LandingAppAttributionDto';
 import type { AnalyticsSnapshotDto } from './AnalyticsSnapshotDto';
 /**
- * CreateLandingSubscriptionContextDto.
+ * Поле CreateLandingSubscriptionContextDto.
  * @export
  * @interface CreateLandingSubscriptionContextDto
  */
 export interface CreateLandingSubscriptionContextDto {
     /**
-     * ; observed_block_ids
+     * Совместимость с сохранёнными публичными клиентами; используются observed_block_ids
      * @type {Array<string>}
      * @memberof CreateLandingSubscriptionContextDto
      * @deprecated
      */
     observedExperimentIds?: Array<string>;
     /**
-     *
+     * Страница действительно появилась в видимой вкладке
      * @type {boolean}
      * @memberof CreateLandingSubscriptionContextDto
      */
     pageObserved?: boolean;
     /**
-     * , . .
+     * Блоки, появившиеся на экране. Проверяются по серверному снимку посещения.
      * @type {Array<string>}
      * @memberof CreateLandingSubscriptionContextDto
      */
     observedBlockIds?: Array<string>;
     /**
-     * , .
+     * Контекст приложений из ссылки, передаваемый адресату после успешной подписки на сегмент.
      * @type {Array<LandingAppAttributionDto>}
      * @memberof CreateLandingSubscriptionContextDto
      */
     appContexts?: Array<LandingAppAttributionDto>;
     /**
-     * resolve
+     * Токен учёта событий из resolve
      * @type {string}
      * @memberof CreateLandingSubscriptionContextDto
      */
     eventToken?: string;
     /**
-     * . AI.
+     * Снимок аналитики текущего визита. Не передаётся в инструкцию AI.
      * @type {Array<AnalyticsSnapshotDto>}
      * @memberof CreateLandingSubscriptionContextDto
      */
     analytics?: Array<AnalyticsSnapshotDto>;
     /**
-     * ID .
+     * Публичный ID выбранного канала приложения или бота.
      * @type {string}
      * @memberof CreateLandingSubscriptionContextDto
      */
     channelPublicId: string;
     /**
-     * ID UTM-; UTM .
+     * Публичный ID сохранённой UTM-метки; её значения имеют приоритет над UTM ниже.
      * @type {string}
      * @memberof CreateLandingSubscriptionContextDto
      */
     trafficMarkPublicId?: string;
     /**
-     * (utm_source).
+     * Источник трафика (utm_source).
      * @type {string}
      * @memberof CreateLandingSubscriptionContextDto
      */
     utmSource?: string;
     /**
-     * (utm_medium).
+     * Тип трафика (utm_medium).
      * @type {string}
      * @memberof CreateLandingSubscriptionContextDto
      */
     utmMedium?: string;
     /**
-     * (utm_campaign).
+     * Кампания (utm_campaign).
      * @type {string}
      * @memberof CreateLandingSubscriptionContextDto
      */
     utmCampaign?: string;
     /**
-     * (utm_content).
+     * Вариант материала (utm_content).
      * @type {string}
      * @memberof CreateLandingSubscriptionContextDto
      */
     utmContent?: string;
     /**
-     * (utm_term).
+     * Ключ или аудитория (utm_term).
      * @type {string}
      * @memberof CreateLandingSubscriptionContextDto
      */

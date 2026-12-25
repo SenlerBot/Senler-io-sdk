@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,55 +14,55 @@
 
 import { mapValues } from '../runtime';
 /**
- * AgentProblemMetricDto.
+ * Поле AgentProblemMetricDto.
  * @export
  * @interface AgentProblemMetricDto
  */
 export interface AgentProblemMetricDto {
     /**
-     * ID (UUID)
+     * ID метрики (UUID)
      * @type {string}
      * @memberof AgentProblemMetricDto
      */
     metricId: string;
     /**
-     *
+     * Название метрики
      * @type {string}
      * @memberof AgentProblemMetricDto
      */
     metricName: string;
     /**
-     * Score (||) . >= 0
+     * Score (|отклонение|) для сортировки. Всегда >= 0
      * @type {number}
      * @memberof AgentProblemMetricDto
      */
     score: number;
     /**
-     *
+     * Текущее значение метрики у агента
      * @type {number}
      * @memberof AgentProblemMetricDto
      */
     value: number;
     /**
-     * Baseline: , ( evaluation_mode)
+     * Baseline: среднее, предыдущее или норма (зависит от evaluation_mode)
      * @type {number}
      * @memberof AgentProblemMetricDto
      */
     baseline: number;
     /**
-     * baseline %. = , =
+     * Отклонение от baseline в %. Положительное = выше, отрицательное = ниже
      * @type {number}
      * @memberof AgentProblemMetricDto
      */
     deviationPercent: number;
     /**
-     * . deviation_percent good/bad
+     * Нормализованное направление метрики. Вместе с deviation_percent определяет good/bad
      * @type {string}
      * @memberof AgentProblemMetricDto
      */
     direction: AgentProblemMetricDtoDirectionEnum | null;
     /**
-     * UI-
+     * Краткое описание для UI-карточки
      * @type {string}
      * @memberof AgentProblemMetricDto
      */

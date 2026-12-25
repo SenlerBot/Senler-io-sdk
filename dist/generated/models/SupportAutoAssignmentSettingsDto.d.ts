@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,37 +12,37 @@
 import type { SupportAssignmentMode } from './SupportAssignmentMode';
 import type { SupportAssignmentScope } from './SupportAssignmentScope';
 /**
- * SupportAutoAssignmentSettingsDto.
+ * Поле SupportAutoAssignmentSettingsDto.
  * @export
  * @interface SupportAutoAssignmentSettingsDto
  */
 export interface SupportAutoAssignmentSettingsDto {
     /**
-     *
+     * Автоматически назначать доступного оператора с учётом правил его группы
      * @type {boolean}
      * @memberof SupportAutoAssignmentSettingsDto
      */
     enabled: boolean;
     /**
-     *
+     * Какие обращения распределять
      * @type {SupportAssignmentScope}
      * @memberof SupportAutoAssignmentSettingsDto
      */
     scope: SupportAssignmentScope;
     /**
-     *
+     * Способ автоматического распределения
      * @type {SupportAssignmentMode}
      * @memberof SupportAutoAssignmentSettingsDto
      */
     mode: SupportAssignmentMode;
     /**
-     * ; null , . .
+     * Группа для новых обращений; null означает всех доступных операторов, включая операторов без группы. Явно выбранная группа диалога имеет приоритет.
      * @type {string}
      * @memberof SupportAutoAssignmentSettingsDto
      */
     groupId: string | null;
     /**
-     * ; null
+     * Максимум активных диалогов у оператора; null означает без ограничения
      * @type {number}
      * @memberof SupportAutoAssignmentSettingsDto
      */

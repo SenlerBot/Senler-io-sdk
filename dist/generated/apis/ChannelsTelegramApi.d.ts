@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -42,63 +42,63 @@ export interface TokensTelegramWebhookRequest {
  */
 export declare class ChannelsTelegramApi extends runtime.BaseAPI {
     /**
-     * Telegram bot token @BotFather. Telegram Bot API, , . , @BotFather bot token.
-     * Telegram
+     * Создает Telegram канал по реальному bot token из @BotFather. Метод проверяет токен через Telegram Bot API, создаёт канал, сохраняет токен и настраивает входящие уведомления. Если токена еще нет, сначала создайте или выберите бота в @BotFather и передайте выданный bot token.
+     * Создать Telegram канал
      */
     telegramRaw(requestParameters: TelegramRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateTelegramChannelResponseDto>>;
     /**
-     * Telegram bot token @BotFather. Telegram Bot API, , . , @BotFather bot token.
-     * Telegram
+     * Создает Telegram канал по реальному bot token из @BotFather. Метод проверяет токен через Telegram Bot API, создаёт канал, сохраняет токен и настраивает входящие уведомления. Если токена еще нет, сначала создайте или выберите бота в @BotFather и передайте выданный bot token.
+     * Создать Telegram канал
      */
     telegram(requestParameters: TelegramRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateTelegramChannelResponseDto>;
     /**
-     * token Telegram Telegram . Token bot_id, channel.external_id. .
-     * Telegram
+     * Привязывает или ротирует token Telegram бота для уже подключенного Telegram канала. Token должен принадлежать тому же bot_id, который уже зафиксирован в channel.external_id. Для каналов без источника автоматически устанавливает вебхук.
+     * Привязать Telegram токен к каналу
      */
     tokensTelegramBindRaw(requestParameters: TokensTelegramBindRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ChannelTokenResponseDto>>;
     /**
-     * token Telegram Telegram . Token bot_id, channel.external_id. .
-     * Telegram
+     * Привязывает или ротирует token Telegram бота для уже подключенного Telegram канала. Token должен принадлежать тому же bot_id, который уже зафиксирован в channel.external_id. Для каналов без источника автоматически устанавливает вебхук.
+     * Привязать Telegram токен к каналу
      */
     tokensTelegramBind(requestParameters: TokensTelegramBindRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ChannelTokenResponseDto>;
     /**
-     * Telegram Bot API .
-     * Telegram
+     * Проверяет текущий статус входящих уведомлений через Telegram Bot API и обновляет канал.
+     * Проверить статус входящих уведомлений Telegram
      */
     tokensTelegramCheckWebhookStatusRaw(requestParameters: TokensTelegramCheckWebhookStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CheckWebhookStatusResultDto>>;
     /**
-     * Telegram Bot API .
-     * Telegram
+     * Проверяет текущий статус входящих уведомлений через Telegram Bot API и обновляет канал.
+     * Проверить статус входящих уведомлений Telegram
      */
     tokensTelegramCheckWebhookStatus(requestParameters: TokensTelegramCheckWebhookStatusRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CheckWebhookStatusResultDto>;
     /**
-     * Telegram S3
-     * Telegram
+     * Скачивает аватарку бота из Telegram и загружает её в S3
+     * Обновить аватарку Telegram бота
      */
     tokensTelegramRefreshAvatarRaw(requestParameters: TokensTelegramRefreshAvatarRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ChannelTokenResponseDto>>;
     /**
-     * Telegram S3
-     * Telegram
+     * Скачивает аватарку бота из Telegram и загружает её в S3
+     * Обновить аватарку Telegram бота
      */
     tokensTelegramRefreshAvatar(requestParameters: TokensTelegramRefreshAvatarRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ChannelTokenResponseDto>;
     /**
-     * Telegram Bot API
-     * Telegram
+     * Проверяет токен Telegram бота через Bot API
+     * Проверить валидность Telegram токена
      */
     tokensTelegramValidateRaw(requestParameters: TokensTelegramValidateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ValidateTelegramTokenResultDto>>;
     /**
-     * Telegram Bot API
-     * Telegram
+     * Проверяет токен Telegram бота через Bot API
+     * Проверить валидность Telegram токена
      */
     tokensTelegramValidate(requestParameters: TokensTelegramValidateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ValidateTelegramTokenResultDto>;
     /**
-     * Telegram ( )
-     * Telegram
+     * Установить или удалить вебхук Telegram (только для каналов без источника)
+     * Управление Telegram вебхуком
      */
     tokensTelegramWebhookRaw(requestParameters: TokensTelegramWebhookRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SetupWebhookResultDto>>;
     /**
-     * Telegram ( )
-     * Telegram
+     * Установить или удалить вебхук Telegram (только для каналов без источника)
+     * Управление Telegram вебхуком
      */
     tokensTelegramWebhook(requestParameters: TokensTelegramWebhookRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SetupWebhookResultDto>;
 }

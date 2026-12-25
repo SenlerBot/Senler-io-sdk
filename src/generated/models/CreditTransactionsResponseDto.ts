@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,19 +22,19 @@ import {
 } from './CreditTransactionDto';
 
 /**
- * CreditTransactionsResponseDto.
+ * Поле CreditTransactionsResponseDto.
  * @export
  * @interface CreditTransactionsResponseDto
  */
 export interface CreditTransactionsResponseDto {
     /**
-     *
+     * Список кредитных транзакций
      * @type {Array<CreditTransactionDto>}
      * @memberof CreditTransactionsResponseDto
      */
     transactions: Array<CreditTransactionDto>;
     /**
-     *
+     * Общее количество
      * @type {number}
      * @memberof CreditTransactionsResponseDto
      */

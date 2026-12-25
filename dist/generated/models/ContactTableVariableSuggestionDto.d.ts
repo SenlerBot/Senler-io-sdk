@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,43 +10,43 @@
  * Do not edit the class manually.
  */
 /**
- * ContactTableVariableSuggestionDto.
+ * Поле ContactTableVariableSuggestionDto.
  * @export
  * @interface ContactTableVariableSuggestionDto
  */
 export interface ContactTableVariableSuggestionDto {
     /**
-     *
+     * Номер исходного столбца
      * @type {number}
      * @memberof ContactTableVariableSuggestionDto
      */
     column: number;
     /**
-     *
+     * Ключ в составном столбце переменных
      * @type {string}
      * @memberof ContactTableVariableSuggestionDto
      */
     sourceKey?: string;
     /**
-     *
+     * Предлагаемое имя новой переменной
      * @type {string}
      * @memberof ContactTableVariableSuggestionDto
      */
     name: string;
     /**
-     *
+     * Понятное описание назначения переменной
      * @type {string}
      * @memberof ContactTableVariableSuggestionDto
      */
     description: string;
     /**
-     *
+     * Предлагаемый тип новой переменной
      * @type {string}
      * @memberof ContactTableVariableSuggestionDto
      */
     type: ContactTableVariableSuggestionDtoTypeEnum;
     /**
-     *
+     * До трёх исходных значений из ограниченной выборки
      * @type {Array<string>}
      * @memberof ContactTableVariableSuggestionDto
      */

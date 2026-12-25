@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,55 +11,55 @@
  */
 import type { AdPlacementDto } from './AdPlacementDto';
 /**
- * AdDraftResponseDto.
+ * Поле AdDraftResponseDto.
  * @export
  * @interface AdDraftResponseDto
  */
 export interface AdDraftResponseDto {
     /**
-     *
+     * Исходный бюджет на все кабинеты в минимальных единицах
      * @type {number}
      * @memberof AdDraftResponseDto
      */
     plannedBudgetMinor?: number;
     /**
-     *
+     * Валюта исходного бюджета
      * @type {string}
      * @memberof AdDraftResponseDto
      */
     plannedCurrency?: string;
     /**
-     *
+     * Идентификатор черновика
      * @type {string}
      * @memberof AdDraftResponseDto
      */
     id: string;
     /**
-     *
+     * Название
      * @type {string}
      * @memberof AdDraftResponseDto
      */
     title: string;
     /**
-     *
+     * Версия черновика
      * @type {number}
      * @memberof AdDraftResponseDto
      */
     revision: number;
     /**
-     *
+     * Статус
      * @type {string}
      * @memberof AdDraftResponseDto
      */
     status: string;
     /**
-     *
+     * Подтверждённые кабинеты
      * @type {Array<string>}
      * @memberof AdDraftResponseDto
      */
     approvedAccounts: Array<string>;
     /**
-     *
+     * Размещения
      * @type {Array<AdPlacementDto>}
      * @memberof AdDraftResponseDto
      */

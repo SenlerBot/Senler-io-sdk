@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,37 +14,37 @@
 
 import { mapValues } from '../runtime';
 /**
- * AutomationHttpResultSummaryDto.
+ * Поле AutomationHttpResultSummaryDto.
  * @export
  * @interface AutomationHttpResultSummaryDto
  */
 export interface AutomationHttpResultSummaryDto {
     /**
-     * status code.
+     * Поле status code.
      * @type {number}
      * @memberof AutomationHttpResultSummaryDto
      */
     statusCode: number | null;
     /**
-     * duration ms.
+     * Поле duration ms.
      * @type {number}
      * @memberof AutomationHttpResultSummaryDto
      */
     durationMs: number;
     /**
-     * attempts.
+     * Поле attempts.
      * @type {number}
      * @memberof AutomationHttpResultSummaryDto
      */
     attempts: number;
     /**
-     * error code.
+     * Поле error code.
      * @type {string}
      * @memberof AutomationHttpResultSummaryDto
      */
     errorCode: string | null;
     /**
-     * error message.
+     * Поле error message.
      * @type {string}
      * @memberof AutomationHttpResultSummaryDto
      */

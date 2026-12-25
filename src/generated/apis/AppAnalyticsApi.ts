@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -45,8 +46,8 @@ export interface GetAnalyticsByAgentRequest {
 export class AppAnalyticsApi extends runtime.BaseAPI {
 
     /**
-     * .
-     *
+     * Возвращает сводную аналитику приложения по всем установкам.
+     * Аналитика приложения
      */
     async getAnalyticsRaw(requestParameters: GetAnalyticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScopedAnalyticsResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -72,11 +73,7 @@ export class AppAnalyticsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_view_app_analytics"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_view_app_analytics"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/analytics`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))),
             method: 'GET',
@@ -88,8 +85,8 @@ export class AppAnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает сводную аналитику приложения по всем установкам.
+     * Аналитика приложения
      */
     async getAnalytics(requestParameters: GetAnalyticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScopedAnalyticsResponseDto> {
         const response = await this.getAnalyticsRaw(requestParameters, initOverrides);
@@ -97,8 +94,8 @@ export class AppAnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает аналитику агента приложения по всем проектам.
+     * Аналитика агента приложения
      */
     async getAnalyticsByAgentRaw(requestParameters: GetAnalyticsByAgentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScopedAnalyticsResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -127,11 +124,7 @@ export class AppAnalyticsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_view_app_analytics"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_view_app_analytics"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/analytics/by-agent/{agentId}`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"agentId"}}`, encodeURIComponent(String(requestParameters['agentId']))),
             method: 'GET',
@@ -143,8 +136,8 @@ export class AppAnalyticsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает аналитику агента приложения по всем проектам.
+     * Аналитика агента приложения
      */
     async getAnalyticsByAgent(requestParameters: GetAnalyticsByAgentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScopedAnalyticsResponseDto> {
         const response = await this.getAnalyticsByAgentRaw(requestParameters, initOverrides);

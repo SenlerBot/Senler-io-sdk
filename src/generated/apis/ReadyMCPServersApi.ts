@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -77,8 +78,8 @@ export interface ReadyMcpServersListRequest {
 export class ReadyMCPServersApi extends runtime.BaseAPI {
 
     /**
-     * MCP .
-     * MCP
+     * Возвращает все категории готовых MCP серверов.
+     * Получить все категории готовых MCP серверов
      */
     async getCategoriesRaw(requestParameters: GetCategoriesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<ServerTemplateCategoryDto>>> {
         const queryParameters: any = {};
@@ -100,8 +101,8 @@ export class ReadyMCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * MCP .
-     * MCP
+     * Возвращает все категории готовых MCP серверов.
+     * Получить все категории готовых MCP серверов
      */
     async getCategories(requestParameters: GetCategoriesRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<ServerTemplateCategoryDto>> {
         const response = await this.getCategoriesRaw(requestParameters, initOverrides);
@@ -109,8 +110,8 @@ export class ReadyMCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * , MCP .
-     * MCP
+     * Возвращает элементы базы данных, привязанные к готовому MCP серверу.
+     * Получить базу данных готового MCP сервера
      */
     async getKnowledgeBaseRaw(requestParameters: GetKnowledgeBaseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<ServerTemplateKnowledgeSourceDto>>> {
         if (requestParameters['id'] == null) {
@@ -139,8 +140,8 @@ export class ReadyMCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * , MCP .
-     * MCP
+     * Возвращает элементы базы данных, привязанные к готовому MCP серверу.
+     * Получить базу данных готового MCP сервера
      */
     async getKnowledgeBase(requestParameters: GetKnowledgeBaseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<ServerTemplateKnowledgeSourceDto>> {
         const response = await this.getKnowledgeBaseRaw(requestParameters, initOverrides);
@@ -148,8 +149,8 @@ export class ReadyMCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * MCP , .
-     * MCP
+     * Возвращает публичные готовые MCP серверы и приватные серверы, доступные указанному проекту.
+     * Получить доступные проекту готовые MCP серверы
      */
     async getProjectCatalogRaw(requestParameters: GetProjectCatalogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ServerTemplateListResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -199,24 +200,7 @@ export class ReadyMCPServersApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/mcp-servers/templates/project-catalog`,
             method: 'GET',
@@ -228,8 +212,8 @@ export class ReadyMCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * MCP , .
-     * MCP
+     * Возвращает публичные готовые MCP серверы и приватные серверы, доступные указанному проекту.
+     * Получить доступные проекту готовые MCP серверы
      */
     async getProjectCatalog(requestParameters: GetProjectCatalogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ServerTemplateListResponseDto> {
         const response = await this.getProjectCatalogRaw(requestParameters, initOverrides);
@@ -237,8 +221,8 @@ export class ReadyMCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * MCP .
-     * MCP
+     * Возвращает детали готового MCP сервера.
+     * Получить детали готового MCP сервера
      */
     async readyMcpServersGetByIdRaw(requestParameters: ReadyMcpServersGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ServerTemplateResponseDto>> {
         if (requestParameters['id'] == null) {
@@ -267,8 +251,8 @@ export class ReadyMCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * MCP .
-     * MCP
+     * Возвращает детали готового MCP сервера.
+     * Получить детали готового MCP сервера
      */
     async readyMcpServersGetById(requestParameters: ReadyMcpServersGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ServerTemplateResponseDto> {
         const response = await this.readyMcpServersGetByIdRaw(requestParameters, initOverrides);
@@ -276,8 +260,8 @@ export class ReadyMCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * MCP .
-     * MCP
+     * Возвращает список публичных готовых MCP серверов.
+     * Получить список публичных готовых MCP серверов
      */
     async readyMcpServersListRaw(requestParameters: ReadyMcpServersListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ServerTemplateListResponseDto>> {
         const queryParameters: any = {};
@@ -327,8 +311,8 @@ export class ReadyMCPServersApi extends runtime.BaseAPI {
     }
 
     /**
-     * MCP .
-     * MCP
+     * Возвращает список публичных готовых MCP серверов.
+     * Получить список публичных готовых MCP серверов
      */
     async readyMcpServersList(requestParameters: ReadyMcpServersListRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ServerTemplateListResponseDto> {
         const response = await this.readyMcpServersListRaw(requestParameters, initOverrides);

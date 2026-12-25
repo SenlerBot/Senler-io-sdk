@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,85 +11,85 @@
  */
 import type { BookingAppointmentStatus } from './BookingAppointmentStatus';
 /**
- * LandingBookingCurrentAppointmentDto.
+ * Поле LandingBookingCurrentAppointmentDto.
  * @export
  * @interface LandingBookingCurrentAppointmentDto
  */
 export interface LandingBookingCurrentAppointmentDto {
     /**
-     *
+     * Клиент согласился на автоматическую запись из листа ожидания
      * @type {boolean}
      * @memberof LandingBookingCurrentAppointmentDto
      */
     waitlistAutoPromote?: boolean;
     /**
-     * id.
+     * Поле id.
      * @type {string}
      * @memberof LandingBookingCurrentAppointmentDto
      */
     id: string;
     /**
-     * service id.
+     * Поле service id.
      * @type {string}
      * @memberof LandingBookingCurrentAppointmentDto
      */
     serviceId: string;
     /**
-     *
+     * Название на момент записи
      * @type {string}
      * @memberof LandingBookingCurrentAppointmentDto
      */
     title: string;
     /**
-     * specialist id.
+     * Поле specialist id.
      * @type {string}
      * @memberof LandingBookingCurrentAppointmentDto
      */
     specialistId: string | null;
     /**
-     * starts at.
+     * Поле starts at.
      * @type {Date}
      * @memberof LandingBookingCurrentAppointmentDto
      */
     startsAt: Date;
     /**
-     * ends at.
+     * Поле ends at.
      * @type {Date}
      * @memberof LandingBookingCurrentAppointmentDto
      */
     endsAt: Date;
     /**
-     * timezone.
+     * Поле timezone.
      * @type {string}
      * @memberof LandingBookingCurrentAppointmentDto
      */
     timezone: string;
     /**
-     * status.
+     * Поле status.
      * @type {BookingAppointmentStatus}
      * @memberof LandingBookingCurrentAppointmentDto
      */
     status: BookingAppointmentStatus;
     /**
-     * seats.
+     * Поле seats.
      * @type {number}
      * @memberof LandingBookingCurrentAppointmentDto
      */
     seats: number;
     /**
-     *
+     * Стоимость одного места в минимальных единицах валюты
      * @type {number}
      * @memberof LandingBookingCurrentAppointmentDto
      */
     unitPriceMinor: number;
     /**
-     * currency code.
+     * Поле currency code.
      * @type {string}
      * @memberof LandingBookingCurrentAppointmentDto
      */
     currencyCode: string;
     /**
-     *
+     * Имя текущего специалиста
      * @type {string}
      * @memberof LandingBookingCurrentAppointmentDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,19 +14,19 @@
 
 import { mapValues } from '../runtime';
 /**
- * EventSearchMetadataDto.
+ * Поле EventSearchMetadataDto.
  * @export
  * @interface EventSearchMetadataDto
  */
 export interface EventSearchMetadataDto {
     /**
-     * ( - )
+     * Релевантность результата (чем выше - тем релевантнее)
      * @type {number}
      * @memberof EventSearchMetadataDto
      */
     score: number;
     /**
-     * HTML (<mark> )
+     * Текст с HTML подсветкой найденных фрагментов (<mark> теги)
      * @type {string}
      * @memberof EventSearchMetadataDto
      */

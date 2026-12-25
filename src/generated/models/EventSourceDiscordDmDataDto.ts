@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,31 +14,31 @@
 
 import { mapValues } from '../runtime';
 /**
- * EventSourceDiscordDmDataDto.
+ * Поле EventSourceDiscordDmDataDto.
  * @export
  * @interface EventSourceDiscordDmDataDto
  */
 export interface EventSourceDiscordDmDataDto {
     /**
-     * ID Discord.
+     * ID канала Discord.
      * @type {string}
      * @memberof EventSourceDiscordDmDataDto
      */
     channelId: string;
     /**
-     * ID Discord.
+     * ID сервера Discord.
      * @type {string}
      * @memberof EventSourceDiscordDmDataDto
      */
     guildId?: string;
     /**
-     * ID Discord.
+     * ID сообщения Discord.
      * @type {string}
      * @memberof EventSourceDiscordDmDataDto
      */
     messageId?: string;
     /**
-     * ID Discord.
+     * ID пользователя Discord.
      * @type {string}
      * @memberof EventSourceDiscordDmDataDto
      */

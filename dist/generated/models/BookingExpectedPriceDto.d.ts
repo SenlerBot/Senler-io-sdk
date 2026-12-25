@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,19 +10,19 @@
  * Do not edit the class manually.
  */
 /**
- * BookingExpectedPriceDto.
+ * Поле BookingExpectedPriceDto.
  * @export
  * @interface BookingExpectedPriceDto
  */
 export interface BookingExpectedPriceDto {
     /**
-     *
+     * Подтверждённая цена за одно место в минимальных единицах валюты
      * @type {number}
      * @memberof BookingExpectedPriceDto
      */
     priceMinor: number;
     /**
-     *
+     * Валюта подтверждённой цены
      * @type {string}
      * @memberof BookingExpectedPriceDto
      */

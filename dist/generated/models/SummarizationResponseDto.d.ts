@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -18,103 +18,103 @@ import type { GenerationCostDto } from './GenerationCostDto';
 import type { AdvertisingRecommendationDto } from './AdvertisingRecommendationDto';
 import type { PeriodInfoDto } from './PeriodInfoDto';
 /**
- * SummarizationResponseDto.
+ * Поле SummarizationResponseDto.
  * @export
  * @interface SummarizationResponseDto
  */
 export interface SummarizationResponseDto {
     /**
-     * ID
+     * ID суммаризации
      * @type {string}
      * @memberof SummarizationResponseDto
      */
     id: string;
     /**
-     *
+     * Период анализа
      * @type {PeriodInfoDto}
      * @memberof SummarizationResponseDto
      */
     period: PeriodInfoDto;
     /**
-     *
+     * Общая картина ситуации
      * @type {string}
      * @memberof SummarizationResponseDto
      */
     situationOverview: string;
     /**
-     *
+     * Что хорошо
      * @type {Array<string>}
      * @memberof SummarizationResponseDto
      */
     positiveHighlights: Array<string>;
     /**
-     *
+     * Проблемные области
      * @type {Array<string>}
      * @memberof SummarizationResponseDto
      */
     problemAreas: Array<string>;
     /**
-     *
+     * Покрытие анализа тем диалогов
      * @type {ImportantDiscussionAnalysisDto}
      * @memberof SummarizationResponseDto
      */
     discussionAnalysis: ImportantDiscussionAnalysisDto;
     /**
-     *
+     * Повторяющиеся важные темы из содержимого диалогов
      * @type {Array<ImportantDiscussionDto>}
      * @memberof SummarizationResponseDto
      */
     importantDiscussions: Array<ImportantDiscussionDto>;
     /**
-     *
+     * Рекомендации по агентам
      * @type {Array<AgentRecommendationDto>}
      * @memberof SummarizationResponseDto
      */
     agentRecommendations: Array<AgentRecommendationDto>;
     /**
-     * ,
+     * Рекомендации по автоматизациям, основанные на метриках их диалогов
      * @type {Array<AutomationRecommendationDto>}
      * @memberof SummarizationResponseDto
      */
     automationRecommendations: Array<AutomationRecommendationDto>;
     /**
-     *
+     * Советы по рекламе
      * @type {Array<AdvertisingRecommendationDto>}
      * @memberof SummarizationResponseDto
      */
     adRecommendations?: Array<AdvertisingRecommendationDto>;
     /**
-     * ,
+     * Состояние анализа автоматизаций, независимое от наличия рекомендаций
      * @type {AutomationAnalysisDto}
      * @memberof SummarizationResponseDto
      */
     automationAnalysis: AutomationAnalysisDto;
     /**
-     * -
+     * Бизнес-рекомендации
      * @type {Array<string>}
      * @memberof SummarizationResponseDto
      */
     businessRecommendations: Array<string>;
     /**
-     *
+     * Информация о генерации
      * @type {GenerationCostDto}
      * @memberof SummarizationResponseDto
      */
     generation: GenerationCostDto;
     /**
-     *
+     * Триггер генерации
      * @type {string}
      * @memberof SummarizationResponseDto
      */
     trigger: SummarizationResponseDtoTriggerEnum;
     /**
-     * ID ,
+     * ID пользователя, инициировавшего генерацию
      * @type {string}
      * @memberof SummarizationResponseDto
      */
     triggeredBy?: string;
     /**
-     * (ISO 8601)
+     * Дата генерации (ISO 8601)
      * @type {string}
      * @memberof SummarizationResponseDto
      */

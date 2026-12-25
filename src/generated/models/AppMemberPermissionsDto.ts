@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,85 +14,85 @@
 
 import { mapValues } from '../runtime';
 /**
- * AppMemberPermissionsDto.
+ * Поле AppMemberPermissionsDto.
  * @export
  * @interface AppMemberPermissionsDto
  */
 export interface AppMemberPermissionsDto {
     /**
-     *
+     * Просмотр приложения
      * @type {boolean}
      * @memberof AppMemberPermissionsDto
      */
     canViewApp: boolean;
     /**
-     *
+     * Просмотр участников приложения
      * @type {boolean}
      * @memberof AppMemberPermissionsDto
      */
     canViewAppMembers: boolean;
     /**
-     *
+     * Управление настройками приложения
      * @type {boolean}
      * @memberof AppMemberPermissionsDto
      */
     canManageAppSettings: boolean;
     /**
-     * OAuth- redirect URI
+     * Управление OAuth-политиками и redirect URI приложения
      * @type {boolean}
      * @memberof AppMemberPermissionsDto
      */
     canManageAppOauth: boolean;
     /**
-     *
+     * Управление участниками приложения
      * @type {boolean}
      * @memberof AppMemberPermissionsDto
      */
     canManageAppMembers: boolean;
     /**
-     * OAuth-
+     * Управление OAuth-данными приложения
      * @type {boolean}
      * @memberof AppMemberPermissionsDto
      */
     canManageAppCredentials: boolean;
     /**
-     * HTTP-
+     * Управление исходящими HTTP-уведомлениями приложения
      * @type {boolean}
      * @memberof AppMemberPermissionsDto
      */
     canManageAppWebhooks: boolean;
     /**
-     *
+     * Управление версиями приложения
      * @type {boolean}
      * @memberof AppMemberPermissionsDto
      */
     canManageAppVersions: boolean;
     /**
-     *
+     * Публикация версий приложения
      * @type {boolean}
      * @memberof AppMemberPermissionsDto
      */
     canPublishAppVersions: boolean;
     /**
-     *
+     * Управление публикацией в каталоге
      * @type {boolean}
      * @memberof AppMemberPermissionsDto
      */
     canManageAppCatalog: boolean;
     /**
-     *
+     * Управление документацией приложения
      * @type {boolean}
      * @memberof AppMemberPermissionsDto
      */
     canManageAppDocumentation: boolean;
     /**
-     *
+     * Просмотр аналитики приложения
      * @type {boolean}
      * @memberof AppMemberPermissionsDto
      */
     canViewAppAnalytics: boolean;
     /**
-     *
+     * Удаление приложения
      * @type {boolean}
      * @memberof AppMemberPermissionsDto
      */

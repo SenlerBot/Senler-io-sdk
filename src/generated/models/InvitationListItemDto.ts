@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -36,91 +36,91 @@ import {
 } from './InvitationInviterDto';
 
 /**
- * InvitationListItemDto.
+ * Поле InvitationListItemDto.
  * @export
  * @interface InvitationListItemDto
  */
 export interface InvitationListItemDto {
     /**
-     * ID
+     * ID приглашения
      * @type {string}
      * @memberof InvitationListItemDto
      */
     id: string;
     /**
-     * ID
+     * ID проекта
      * @type {string}
      * @memberof InvitationListItemDto
      */
     projectId: string;
     /**
-     * ID
+     * ID приглашённого пользователя
      * @type {string}
      * @memberof InvitationListItemDto
      */
     userId?: string;
     /**
-     * Email
+     * Email приглашённого пользователя
      * @type {string}
      * @memberof InvitationListItemDto
      */
     email?: string;
     /**
-     * ID ,
+     * ID карточки специалиста, выбранной для этого приглашения
      * @type {string}
      * @memberof InvitationListItemDto
      */
     bookingSpecialistId?: string;
     /**
-     * ,
+     * Роль, которую получит пользователь
      * @type {ProjectRole}
      * @memberof InvitationListItemDto
      */
     role: ProjectRole;
     /**
-     *
+     * Статус приглашения
      * @type {InvitationStatus}
      * @memberof InvitationListItemDto
      */
     status: InvitationStatus;
     /**
-     *
+     * Дата истечения приглашения
      * @type {string}
      * @memberof InvitationListItemDto
      */
     expiresAt: string;
     /**
-     *
+     * Дата создания приглашения
      * @type {string}
      * @memberof InvitationListItemDto
      */
     createdAt: string;
     /**
-     *
+     * Дата последней отправки приглашения
      * @type {string}
      * @memberof InvitationListItemDto
      */
     lastSentAt?: string;
     /**
-     *
+     * Дата принятия или отклонения приглашения
      * @type {string}
      * @memberof InvitationListItemDto
      */
     resolvedAt?: string;
     /**
-     * ,
+     * Пользователь, который отправил приглашение
      * @type {InvitationInviterDto}
      * @memberof InvitationListItemDto
      */
     invitedBy: InvitationInviterDto;
     /**
-     * ( ID)
+     * Приглашённый пользователь (если приглашение по ID)
      * @type {InvitationInviterDto}
      * @memberof InvitationListItemDto
      */
     invitedUser?: InvitationInviterDto;
     /**
-     * , (null = ). pending.
+     * Дата, после которой можно переотправить (null = можно прямо сейчас). Только для pending.
      * @type {Date}
      * @memberof InvitationListItemDto
      */

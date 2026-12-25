@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,25 +11,25 @@
  */
 import type { StatisticsContactSubscriptionEventDto } from './StatisticsContactSubscriptionEventDto';
 /**
- * CabinetStatisticsContactSubscriptionEventsResponseDto.
+ * Поле CabinetStatisticsContactSubscriptionEventsResponseDto.
  * @export
  * @interface CabinetStatisticsContactSubscriptionEventsResponseDto
  */
 export interface CabinetStatisticsContactSubscriptionEventsResponseDto {
     /**
-     *
+     * События подписок и отписок контактов
      * @type {Array<StatisticsContactSubscriptionEventDto>}
      * @memberof CabinetStatisticsContactSubscriptionEventsResponseDto
      */
     items: Array<StatisticsContactSubscriptionEventDto>;
     /**
-     *
+     * Есть ли следующая страница
      * @type {boolean}
      * @memberof CabinetStatisticsContactSubscriptionEventsResponseDto
      */
     hasMore: boolean;
     /**
-     * Cursor . cursor.
+     * Cursor для следующей страницы. Передай в параметр cursor.
      * @type {string}
      * @memberof CabinetStatisticsContactSubscriptionEventsResponseDto
      */

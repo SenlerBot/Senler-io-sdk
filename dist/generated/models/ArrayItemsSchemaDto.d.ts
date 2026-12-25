@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * ArrayItemsSchemaDto.
+ * Поле ArrayItemsSchemaDto.
  * @export
  * @interface ArrayItemsSchemaDto
  */
 export interface ArrayItemsSchemaDto {
     /**
-     *
+     * Тип элемента
      * @type {string}
      * @memberof ArrayItemsSchemaDto
      */
     type: ArrayItemsSchemaDtoTypeEnum;
     /**
-     *
+     * Разрешённые значения элементов
      * @type {Array<string>}
      * @memberof ArrayItemsSchemaDto
      */
     _enum?: Array<string>;
     /**
-     *
+     * Понятные подписи разрешённых значений
      * @type {{ [key: string]: string; }}
      * @memberof ArrayItemsSchemaDto
      */

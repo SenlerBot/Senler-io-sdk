@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -20,13 +20,13 @@ export interface CreateRequest {
  */
 export declare class OAuthApi extends runtime.BaseAPI {
     /**
-     * OAuth- URL .
-     * OAuth-
+     * Сохраняет OAuth-запрос на время входа пользователя в кабинет и возвращает короткий URL для продолжения.
+     * Создать продолжение OAuth-входа
      */
     createRaw(requestParameters: CreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CreateOAuthLoginContinuationResponseDto>>;
     /**
-     * OAuth- URL .
-     * OAuth-
+     * Сохраняет OAuth-запрос на время входа пользователя в кабинет и возвращает короткий URL для продолжения.
+     * Создать продолжение OAuth-входа
      */
     create(requestParameters: CreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CreateOAuthLoginContinuationResponseDto>;
 }

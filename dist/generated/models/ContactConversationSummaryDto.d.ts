@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * ContactConversationSummaryDto.
+ * Поле ContactConversationSummaryDto.
  * @export
  * @interface ContactConversationSummaryDto
  */
 export interface ContactConversationSummaryDto {
     /**
-     *
+     * Основной контакт личной переписки
      * @type {string}
      * @memberof ContactConversationSummaryDto
      */
     contactId: string;
     /**
-     * ,
+     * Число личных диалогов контакта в доступном канале, включая архивные
      * @type {number}
      * @memberof ContactConversationSummaryDto
      */
     dialogsCount: number;
     /**
-     *
+     * История всех диалогов подготовлена для просмотра и поиска
      * @type {boolean}
      * @memberof ContactConversationSummaryDto
      */

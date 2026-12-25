@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,31 +14,31 @@
 
 import { mapValues } from '../runtime';
 /**
- * SaveSupportOperatorGroupDto.
+ * Поле SaveSupportOperatorGroupDto.
  * @export
  * @interface SaveSupportOperatorGroupDto
  */
 export interface SaveSupportOperatorGroupDto {
     /**
-     *
+     * Название группы операторов
      * @type {string}
      * @memberof SaveSupportOperatorGroupDto
      */
     name: string;
     /**
-     * : ID . .
+     * Полный состав группы: ID участников проекта. Оператор может состоять в нескольких группах.
      * @type {Array<string>}
      * @memberof SaveSupportOperatorGroupDto
      */
     memberIds?: Array<string>;
     /**
-     * , . true.
+     * Назначать только операторам, начавшим смену. По умолчанию true.
      * @type {boolean}
      * @memberof SaveSupportOperatorGroupDto
      */
     requireShiftCheckIn?: boolean;
     /**
-     * . require_shift_check_in. true.
+     * Учитывать график работы группы. Требует require_shift_check_in. По умолчанию true.
      * @type {boolean}
      * @memberof SaveSupportOperatorGroupDto
      */

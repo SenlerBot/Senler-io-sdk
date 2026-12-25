@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,37 +10,37 @@
  * Do not edit the class manually.
  */
 /**
- * ImportContactsParamsDto.
+ * Поле ImportContactsParamsDto.
  * @export
  * @interface ImportContactsParamsDto
  */
 export interface ImportContactsParamsDto {
     /**
-     *
+     * Импорт использует файловый план с сохранением прогресса
      * @type {boolean}
      * @memberof ImportContactsParamsDto
      */
     fileImport?: boolean;
     /**
-     *
+     * Срок доступности файлового плана и полного отчёта
      * @type {Date}
      * @memberof ImportContactsParamsDto
      */
     fileExpiresAt?: Date;
     /**
-     * ID
+     * ID канала
      * @type {string}
      * @memberof ImportContactsParamsDto
      */
     channelId: string;
     /**
-     *
+     * Тип канала
      * @type {string}
      * @memberof ImportContactsParamsDto
      */
     channelType: ImportContactsParamsDtoChannelTypeEnum;
     /**
-     *
+     * Источник контактов
      * @type {string}
      * @memberof ImportContactsParamsDto
      */

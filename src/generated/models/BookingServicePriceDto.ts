@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,25 +14,25 @@
 
 import { mapValues } from '../runtime';
 /**
- * BookingServicePriceDto.
+ * Поле BookingServicePriceDto.
  * @export
  * @interface BookingServicePriceDto
  */
 export interface BookingServicePriceDto {
     /**
-     *
+     * Новая базовая цена с этой местной даты
      * @type {Date}
      * @memberof BookingServicePriceDto
      */
     from?: Date;
     /**
-     *
+     * Индивидуальная цена специалиста вместо базовой
      * @type {string}
      * @memberof BookingServicePriceDto
      */
     specialistId?: string;
     /**
-     *
+     * Цена в минимальных единицах валюты услуги
      * @type {number}
      * @memberof BookingServicePriceDto
      */

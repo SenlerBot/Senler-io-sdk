@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,49 +14,49 @@ import type { WidgetWelcomeSelectionDto } from './WidgetWelcomeSelectionDto';
 import type { LandingWidgetFeaturesDto } from './LandingWidgetFeaturesDto';
 import type { LandingButtonContentDto } from './LandingButtonContentDto';
 /**
- * LandingWidgetBlockPayloadDto.
+ * Поле LandingWidgetBlockPayloadDto.
  * @export
  * @interface LandingWidgetBlockPayloadDto
  */
 export interface LandingWidgetBlockPayloadDto {
     /**
-     * widget . Null .
+     * Канал типа widget текущего проекта. Null допустим в незавершённом черновике.
      * @type {string}
      * @memberof LandingWidgetBlockPayloadDto
      */
     channelId: string | null;
     /**
-     * .
+     * Способ размещения виджета на лендинге.
      * @type {string}
      * @memberof LandingWidgetBlockPayloadDto
      */
     placement: LandingWidgetBlockPayloadDtoPlacementEnum;
     /**
-     * , px. .
+     * Высота контейнера встроенного чата, px. Ширина определяется блоком.
      * @type {number}
      * @memberof LandingWidgetBlockPayloadDto
      */
     height: number;
     /**
-     * button.
+     * Кнопка лендинга для размещения button.
      * @type {LandingButtonContentDto}
      * @memberof LandingWidgetBlockPayloadDto
      */
     trigger: LandingButtonContentDto;
     /**
-     * . Null .
+     * Своё оформление блока. Null наследует текущие настройки канала.
      * @type {LandingWidgetAppearanceDto}
      * @memberof LandingWidgetBlockPayloadDto
      */
     appearance: LandingWidgetAppearanceDto | null;
     /**
-     * . .
+     * Функции чата при активных собственных настройках блока. Неуказанные параметры наследуются из выбранного виджета.
      * @type {LandingWidgetFeaturesDto}
      * @memberof LandingWidgetBlockPayloadDto
      */
     features?: LandingWidgetFeaturesDto;
     /**
-     * . . .
+     * Приветствие при активных собственных настройках блока. Сообщение должно быть разрешено в настройках выбранного канала. Отсутствующее поле наследует приветствие канала.
      * @type {WidgetWelcomeSelectionDto}
      * @memberof LandingWidgetBlockPayloadDto
      */

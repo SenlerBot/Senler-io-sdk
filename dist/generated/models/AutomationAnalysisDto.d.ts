@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,31 +10,31 @@
  * Do not edit the class manually.
  */
 /**
- * AutomationAnalysisDto.
+ * Поле AutomationAnalysisDto.
  * @export
  * @interface AutomationAnalysisDto
  */
 export interface AutomationAnalysisDto {
     /**
-     *
+     * Результат сбора данных автоматизаций для этой сводки
      * @type {string}
      * @memberof AutomationAnalysisDto
      */
     status: AutomationAnalysisDtoStatusEnum;
     /**
-     *
+     * Все найденные наблюдения метрик до порога достаточности
      * @type {number}
      * @memberof AutomationAnalysisDto
      */
     observationsCount: number;
     /**
-     * ,
+     * Наблюдения в группах, прошедших порог достаточности
      * @type {number}
      * @memberof AutomationAnalysisDto
      */
     eligibleObservationsCount: number;
     /**
-     *
+     * Количество опубликованных автоматизаций в момент анализа
      * @type {number}
      * @memberof AutomationAnalysisDto
      */

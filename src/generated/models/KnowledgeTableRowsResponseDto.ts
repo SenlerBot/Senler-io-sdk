@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,43 +22,43 @@ import {
 } from './KnowledgeTableRowGroupDto';
 
 /**
- * KnowledgeTableRowsResponseDto.
+ * Поле KnowledgeTableRowsResponseDto.
  * @export
  * @interface KnowledgeTableRowsResponseDto
  */
 export interface KnowledgeTableRowsResponseDto {
     /**
-     * table id.
+     * Поле table id.
      * @type {string}
      * @memberof KnowledgeTableRowsResponseDto
      */
     tableId: string;
     /**
-     * sheet id.
+     * Поле sheet id.
      * @type {string}
      * @memberof KnowledgeTableRowsResponseDto
      */
     sheetId: string;
     /**
-     * , , .
+     * Количество всех строк, соответствующих фильтрам, до пагинации и группировки.
      * @type {number}
      * @memberof KnowledgeTableRowsResponseDto
      */
     total: number;
     /**
-     * ; group_by , groups.
+     * Страница строк; при group_by всегда пустой массив, результаты находятся в groups.
      * @type {Array<{ [key: string]: any; }>}
      * @memberof KnowledgeTableRowsResponseDto
      */
     rows: Array<{ [key: string]: any; }>;
     /**
-     * ; group_by.
+     * Количество групп до пагинации; только для group_by.
      * @type {number}
      * @memberof KnowledgeTableRowsResponseDto
      */
     totalGroups?: number;
     /**
-     * ; group_by. count total.
+     * Страница групп; только для group_by. Сумма count на одной странице может быть меньше total.
      * @type {Array<KnowledgeTableRowGroupDto>}
      * @memberof KnowledgeTableRowsResponseDto
      */

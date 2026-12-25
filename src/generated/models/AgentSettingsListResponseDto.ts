@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,31 +22,31 @@ import {
 } from './AgentListItemDto';
 
 /**
- * AgentSettingsListResponseDto.
+ * Поле AgentSettingsListResponseDto.
  * @export
  * @interface AgentSettingsListResponseDto
  */
 export interface AgentSettingsListResponseDto {
     /**
-     * . ID .
+     * Краткие данные агентов для списков и выбора. Настройки доступны по ID агента.
      * @type {Array<AgentListItemDto>}
      * @memberof AgentSettingsListResponseDto
      */
     items: Array<AgentListItemDto>;
     /**
-     *
+     * Общее количество агентов
      * @type {number}
      * @memberof AgentSettingsListResponseDto
      */
     total: number;
     /**
-     *
+     * Количество элементов на странице
      * @type {number}
      * @memberof AgentSettingsListResponseDto
      */
     limit: number;
     /**
-     * (offset)
+     * Смещение (offset)
      * @type {number}
      * @memberof AgentSettingsListResponseDto
      */

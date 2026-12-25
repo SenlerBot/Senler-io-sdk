@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,25 +12,25 @@
 import type { LandingCoverBlockResponseDtoAction } from './LandingCoverBlockResponseDtoAction';
 import type { LandingTimerBlockPayloadDto } from './LandingTimerBlockPayloadDto';
 /**
- * LandingTimerBlockResponseDto.
+ * Поле LandingTimerBlockResponseDto.
  * @export
  * @interface LandingTimerBlockResponseDto
  */
 export interface LandingTimerBlockResponseDto {
     /**
-     * ID
+     * Стабильный логический ID блока
      * @type {string}
      * @memberof LandingTimerBlockResponseDto
      */
     id: string;
     /**
-     * ID
+     * ID физического документа текущей версии блока
      * @type {string}
      * @memberof LandingTimerBlockResponseDto
      */
     documentId: string;
     /**
-     *
+     * Ключ позиции для сортировки
      * @type {string}
      * @memberof LandingTimerBlockResponseDto
      */
@@ -42,25 +42,25 @@ export interface LandingTimerBlockResponseDto {
      */
     action: LandingCoverBlockResponseDtoAction | null;
     /**
-     *
+     * Показывать блок на странице
      * @type {boolean}
      * @memberof LandingTimerBlockResponseDto
      */
     isVisible: boolean;
     /**
-     * optimistic locking
+     * Ревизия блока для optimistic locking
      * @type {number}
      * @memberof LandingTimerBlockResponseDto
      */
     revision: number;
     /**
-     *
+     * Тип блока
      * @type {string}
      * @memberof LandingTimerBlockResponseDto
      */
     type: LandingTimerBlockResponseDtoTypeEnum;
     /**
-     *
+     * Содержимое таймера
      * @type {LandingTimerBlockPayloadDto}
      * @memberof LandingTimerBlockResponseDto
      */

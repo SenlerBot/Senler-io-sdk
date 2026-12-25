@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,25 +14,25 @@
 
 import { mapValues } from '../runtime';
 /**
- * ProjectAiProviderCatalogItemDto.
+ * Поле ProjectAiProviderCatalogItemDto.
  * @export
  * @interface ProjectAiProviderCatalogItemDto
  */
 export interface ProjectAiProviderCatalogItemDto {
     /**
-     * : openai, openrouter.
+     * Допустимые значения: openai, openrouter.
      * @type {string}
      * @memberof ProjectAiProviderCatalogItemDto
      */
     id: ProjectAiProviderCatalogItemDtoIdEnum;
     /**
-     * name ru.
+     * Поле name ru.
      * @type {string}
      * @memberof ProjectAiProviderCatalogItemDto
      */
     nameRu: string;
     /**
-     * name en.
+     * Поле name en.
      * @type {string}
      * @memberof ProjectAiProviderCatalogItemDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,43 +14,43 @@
 
 import { mapValues } from '../runtime';
 /**
- * LandingBookingConfigDto.
+ * Поле LandingBookingConfigDto.
  * @export
  * @interface LandingBookingConfigDto
  */
 export interface LandingBookingConfigDto {
     /**
-     * : , ,
+     * Цель записи: каталог, выбранные услуги, услуга или занятие
      * @type {string}
      * @memberof LandingBookingConfigDto
      */
     scope: LandingBookingConfigDtoScopeEnum;
     /**
-     * ;
+     * Разрешённые услуги; пустой массив для каталога и занятия
      * @type {Array<string>}
      * @memberof LandingBookingConfigDto
      */
     serviceIds: Array<string>;
     /**
-     * ID session
+     * ID занятия для цели session
      * @type {string}
      * @memberof LandingBookingConfigDto
      */
     sessionId: string | null;
     /**
-     * ;
+     * Разрешённые специалисты; пустой массив разрешает всех доступных
      * @type {Array<string>}
      * @memberof LandingBookingConfigDto
      */
     specialistIds: Array<string>;
     /**
-     *
+     * Запрашивать телефон
      * @type {boolean}
      * @memberof LandingBookingConfigDto
      */
     phoneEnabled: boolean;
     /**
-     * email
+     * Запрашивать email
      * @type {boolean}
      * @memberof LandingBookingConfigDto
      */

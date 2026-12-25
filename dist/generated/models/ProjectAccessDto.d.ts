@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,49 +14,49 @@ import type { ChannelAccessDto } from './ChannelAccessDto';
 import type { ProjectAccessSource } from './ProjectAccessSource';
 import type { ProjectRole } from './ProjectRole';
 /**
- * ProjectAccessDto.
+ * Поле ProjectAccessDto.
  * @export
  * @interface ProjectAccessDto
  */
 export interface ProjectAccessDto {
     /**
-     * project_members. null API key, OAuth, admin microservice-, project_members.
+     * Роль из project_members. null для API key, OAuth, admin и microservice-доступа, где нет записи project_members.
      * @type {ProjectRole}
      * @memberof ProjectAccessDto
      */
     role: ProjectRole | null;
     /**
-     *
+     * Источник текущего доступа к проекту
      * @type {ProjectAccessSource}
      * @memberof ProjectAccessDto
      */
     source: ProjectAccessSource;
     /**
-     *
+     * Эффективные права текущего доступа в проекте
      * @type {PermissionsDto}
      * @memberof ProjectAccessDto
      */
     permissions: PermissionsDto;
     /**
-     *
+     * Доступ ко всем каналам проекта
      * @type {boolean}
      * @memberof ProjectAccessDto
      */
     hasAccessToAllChannels: boolean;
     /**
-     * channel-scoped ( has_access_to_all_channels channel_members).
+     * Эффективный доступ текущего пользователя в channel-scoped доменах проекта (через has_access_to_all_channels или назначенные channel_members).
      * @type {ChannelAccessDto}
      * @memberof ProjectAccessDto
      */
     channelAccess: ChannelAccessDto;
     /**
-     * , .
+     * Может открыть список доступных диалогов, включая доступ поддержки приложения.
      * @type {boolean}
      * @memberof ProjectAccessDto
      */
     canListDialogs: boolean;
     /**
-     * , . null token/admin synthetic-.
+     * Дата выдачи текущего доступа, если она известна. null для token/admin synthetic-доступа.
      * @type {Date}
      * @memberof ProjectAccessDto
      */

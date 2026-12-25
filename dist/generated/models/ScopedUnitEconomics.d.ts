@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,37 +14,37 @@ import type { ClientSpending } from './ClientSpending';
 import type { ProviderCostBreakdown } from './ProviderCostBreakdown';
 import type { CostSectionEconomics } from './CostSectionEconomics';
 /**
- * ScopedUnitEconomics.
+ * Поле ScopedUnitEconomics.
  * @export
  * @interface ScopedUnitEconomics
  */
 export interface ScopedUnitEconomics {
     /**
-     * ()
+     * Себестоимость (провайдеры)
      * @type {ProviderCostBreakdown}
      * @memberof ScopedUnitEconomics
      */
     provider: ProviderCostBreakdown;
     /**
-     * ( + )
+     * Потрачено клиентами (кредиты + денежный эквивалент)
      * @type {ClientSpending}
      * @memberof ScopedUnitEconomics
      */
     client: ClientSpending;
     /**
-     * costs
+     * Событий с costs
      * @type {number}
      * @memberof ScopedUnitEconomics
      */
     eventsWithCosts: number;
     /**
-     * Unit Economics cost-
+     * Разбивка Unit Economics по cost-секциям
      * @type {Array<CostSectionEconomics>}
      * @memberof ScopedUnitEconomics
      */
     costsBySection: Array<CostSectionEconomics>;
     /**
-     *
+     * Клиентская древовидная разбивка расходов по назначению
      * @type {Array<UsagePurposeEconomics>}
      * @memberof ScopedUnitEconomics
      */

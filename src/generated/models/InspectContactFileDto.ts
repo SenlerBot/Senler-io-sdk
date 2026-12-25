@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,37 +14,37 @@
 
 import { mapValues } from '../runtime';
 /**
- * InspectContactFileDto.
+ * Поле InspectContactFileDto.
  * @export
  * @interface InspectContactFileDto
  */
 export interface InspectContactFileDto {
     /**
-     * channel id.
+     * Поле channel id.
      * @type {string}
      * @memberof InspectContactFileDto
      */
     channelId: string;
     /**
-     *
+     * Идентификатор загруженного файла
      * @type {string}
      * @memberof InspectContactFileDto
      */
     sourceId: string;
     /**
-     * : auto, utf-8, windows-1251.
+     * Допустимые значения: auto, utf-8, windows-1251.
      * @type {string}
      * @memberof InspectContactFileDto
      */
     encoding?: InspectContactFileDtoEncodingEnum;
     /**
-     * : auto, ,, ;, .
+     * Допустимые значения: auto, ,, ;, .
      * @type {string}
      * @memberof InspectContactFileDto
      */
     delimiter?: InspectContactFileDtoDelimiterEnum;
     /**
-     * has header.
+     * Поле has header.
      * @type {boolean}
      * @memberof InspectContactFileDto
      */

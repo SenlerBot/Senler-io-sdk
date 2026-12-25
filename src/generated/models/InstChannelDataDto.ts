@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,37 +14,37 @@
 
 import { mapValues } from '../runtime';
 /**
- * InstChannelDataDto.
+ * Поле InstChannelDataDto.
  * @export
  * @interface InstChannelDataDto
  */
 export interface InstChannelDataDto {
     /**
-     *
+     * Подключён ли токен канала
      * @type {boolean}
      * @memberof InstChannelDataDto
      */
     hasToken: boolean;
     /**
-     *
+     * Действует ли токен канала
      * @type {boolean}
      * @memberof InstChannelDataDto
      */
     tokenValid: boolean;
     /**
-     *
+     * Статус подписки на входящие сообщения
      * @type {string}
      * @memberof InstChannelDataDto
      */
     webhookStatus: InstChannelDataDtoWebhookStatusEnum;
     /**
-     *
+     * Ошибка настройки входящих сообщений
      * @type {string}
      * @memberof InstChannelDataDto
      */
     webhookError: string | null;
     /**
-     *
+     * Дата окончания действия токена
      * @type {Date}
      * @memberof InstChannelDataDto
      */

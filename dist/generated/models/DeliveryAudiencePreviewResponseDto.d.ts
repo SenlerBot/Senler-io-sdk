@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,55 +12,55 @@
 import type { DeliveryAudienceFilterDto } from './DeliveryAudienceFilterDto';
 import type { DeliveryAudienceRecipientDto } from './DeliveryAudienceRecipientDto';
 /**
- * DeliveryAudiencePreviewResponseDto.
+ * Поле DeliveryAudiencePreviewResponseDto.
  * @export
  * @interface DeliveryAudiencePreviewResponseDto
  */
 export interface DeliveryAudiencePreviewResponseDto {
     /**
-     * ID . .
+     * ID проверенной рассылки. Сравнивайте сохранённые условия только для этого черновика.
      * @type {string}
      * @memberof DeliveryAudiencePreviewResponseDto
      */
     deliveryId: string;
     /**
-     * ,
+     * Фильтры, применённые к этому предпросмотру
      * @type {DeliveryAudienceFilterDto}
      * @memberof DeliveryAudiencePreviewResponseDto
      */
     filters: DeliveryAudienceFilterDto;
     /**
-     * ,
+     * Сохранённые фильтры рассылки, которые будут использованы при запуске
      * @type {DeliveryAudienceFilterDto}
      * @memberof DeliveryAudiencePreviewResponseDto
      */
     savedFilters: DeliveryAudienceFilterDto;
     /**
-     *
+     * Источник применённых фильтров
      * @type {string}
      * @memberof DeliveryAudiencePreviewResponseDto
      */
     filterSource: DeliveryAudiencePreviewResponseDtoFilterSourceEnum;
     /**
-     * all_project . all_selected_channels . filtered , , , UTM-. .
+     * all_project — вся доступная база проекта. all_selected_channels — все доступные получатели выбранных каналов или типа канала. filtered — есть дополнительные условия, например выбор контактов, участие в сегментах, исключения или UTM-метки. Обязательные исключения действуют во всех режимах.
      * @type {string}
      * @memberof DeliveryAudiencePreviewResponseDto
      */
     audienceScope: DeliveryAudiencePreviewResponseDtoAudienceScopeEnum;
     /**
-     *
+     * Количество уникальных получателей после обязательных условий рассылки
      * @type {number}
      * @memberof DeliveryAudiencePreviewResponseDto
      */
     totalUniqueRecipients: number;
     /**
-     *
+     * Страница уникальных получателей
      * @type {Array<DeliveryAudienceRecipientDto>}
      * @memberof DeliveryAudiencePreviewResponseDto
      */
     items: Array<DeliveryAudienceRecipientDto>;
     /**
-     * cursor . null , .
+     * Передайте значение в cursor следующего запроса. Значение null означает, что это последняя страница.
      * @type {string}
      * @memberof DeliveryAudiencePreviewResponseDto
      */

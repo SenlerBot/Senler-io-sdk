@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,31 +14,31 @@ import type { AgentStatDto } from './AgentStatDto';
 import type { UsageEventDetailDto } from './UsageEventDetailDto';
 import type { BillingTransactionDto } from './BillingTransactionDto';
 /**
- * TransactionDetailsResponseDto.
+ * Поле TransactionDetailsResponseDto.
  * @export
  * @interface TransactionDetailsResponseDto
  */
 export interface TransactionDetailsResponseDto {
     /**
-     *
+     * Информация о транзакции
      * @type {BillingTransactionDto}
      * @memberof TransactionDetailsResponseDto
      */
     transaction: BillingTransactionDto;
     /**
-     * ( group_by=agent)
+     * Статистика по агентам (если group_by=agent)
      * @type {Array<AgentStatDto>}
      * @memberof TransactionDetailsResponseDto
      */
     byAgent?: Array<AgentStatDto>;
     /**
-     * ( group_by=model)
+     * Статистика по моделям (если group_by=model)
      * @type {Array<ModelStatDto>}
      * @memberof TransactionDetailsResponseDto
      */
     byModel?: Array<ModelStatDto>;
     /**
-     * usage- ( group_by=usage_events)
+     * Детализация usage-событий (если group_by=usage_events)
      * @type {Array<UsageEventDetailDto>}
      * @memberof TransactionDetailsResponseDto
      */

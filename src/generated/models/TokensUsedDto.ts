@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,61 +14,61 @@
 
 import { mapValues } from '../runtime';
 /**
- * TokensUsedDto.
+ * Поле TokensUsedDto.
  * @export
  * @interface TokensUsedDto
  */
 export interface TokensUsedDto {
     /**
-     *
+     * Токены промпта
      * @type {number}
      * @memberof TokensUsedDto
      */
     promptTokens: number;
     /**
-     *
+     * Токены ответа
      * @type {number}
      * @memberof TokensUsedDto
      */
     completionTokens: number;
     /**
-     *
+     * Всего токенов
      * @type {number}
      * @memberof TokensUsedDto
      */
     totalTokens: number;
     /**
-     * , prompt cache
+     * Токены, прочитанные из prompt cache
      * @type {number}
      * @memberof TokensUsedDto
      */
     cachedTokens?: number;
     /**
-     * , prompt cache
+     * Токены, записанные в prompt cache
      * @type {number}
      * @memberof TokensUsedDto
      */
     cacheWriteTokens?: number;
     /**
-     * Input- provider- 272K
+     * Input-токены provider-вызовов с контекстом больше 272K
      * @type {number}
      * @memberof TokensUsedDto
      */
     longContextInputTokens?: number;
     /**
-     * Output- provider- 272K
+     * Output-токены provider-вызовов с контекстом больше 272K
      * @type {number}
      * @memberof TokensUsedDto
      */
     longContextOutputTokens?: number;
     /**
-     * Cached- provider- 272K
+     * Cached-токены provider-вызовов с контекстом больше 272K
      * @type {number}
      * @memberof TokensUsedDto
      */
     longContextCachedTokens?: number;
     /**
-     * Cache-write provider- 272K
+     * Cache-write токены provider-вызовов с контекстом больше 272K
      * @type {number}
      * @memberof TokensUsedDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,43 +22,43 @@ import {
 } from './DealReferenceDto';
 
 /**
- * BatchDealsDto.
+ * Поле BatchDealsDto.
  * @export
  * @interface BatchDealsDto
  */
 export interface BatchDealsDto {
     /**
-     * .
+     * Уникальный ключ команды. При повторной отправке сохраните тот же ключ
      * @type {string}
      * @memberof BatchDealsDto
      */
     commandId: string;
     /**
-     *
+     * Записи текущей страницы
      * @type {Array<DealReferenceDto>}
      * @memberof BatchDealsDto
      */
     items: Array<DealReferenceDto>;
     /**
-     *
+     * Этап воронки
      * @type {string}
      * @memberof BatchDealsDto
      */
     stageId?: string;
     /**
-     *
+     * Ответственный участник проекта
      * @type {string}
      * @memberof BatchDealsDto
      */
     assigneeId?: string;
     /**
-     *
+     * Снять ответственного
      * @type {boolean}
      * @memberof BatchDealsDto
      */
     clearAssignee?: boolean;
     /**
-     *
+     * Причина отказа
      * @type {string}
      * @memberof BatchDealsDto
      */

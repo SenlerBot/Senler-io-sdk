@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,25 +11,25 @@
  */
 import type { ReplyTargetTelegramTopicDataDto } from './ReplyTargetTelegramTopicDataDto';
 /**
- * DialogTelegramTopicReplyTargetDto.
+ * Поле DialogTelegramTopicReplyTargetDto.
  * @export
  * @interface DialogTelegramTopicReplyTargetDto
  */
 export interface DialogTelegramTopicReplyTargetDto {
     /**
-     *
+     * Тип канала доставки
      * @type {string}
      * @memberof DialogTelegramTopicReplyTargetDto
      */
     channelType: DialogTelegramTopicReplyTargetDtoChannelTypeEnum;
     /**
-     * Telegram reply target
+     * Тип Telegram reply target
      * @type {string}
      * @memberof DialogTelegramTopicReplyTargetDto
      */
     kind: DialogTelegramTopicReplyTargetDtoKindEnum;
     /**
-     * Telegram-
+     * Telegram-данные маршрута ответа
      * @type {ReplyTargetTelegramTopicDataDto}
      * @memberof DialogTelegramTopicReplyTargetDto
      */

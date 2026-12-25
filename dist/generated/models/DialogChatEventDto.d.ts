@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -37,157 +37,157 @@ import type { EventFunnelDto } from './EventFunnelDto';
 import type { EventPollVoteDto } from './EventPollVoteDto';
 import type { EventAttachmentCabinetDto } from './EventAttachmentCabinetDto';
 /**
- * DialogChatEventDto.
+ * Поле DialogChatEventDto.
  * @export
  * @interface DialogChatEventDto
  */
 export interface DialogChatEventDto {
     /**
-     *
+     * Связь с карточкой живого разговора
      * @type {EventLiveVoiceDto}
      * @memberof DialogChatEventDto
      */
     liveVoice?: EventLiveVoiceDto;
     /**
-     *
+     * Фактический переход воронки
      * @type {EventFunnelDto}
      * @memberof DialogChatEventDto
      */
     funnel?: EventFunnelDto;
     /**
-     *
+     * Исходное изменение статуса автоматизации
      * @type {AutomationFunnelObservationDto}
      * @memberof DialogChatEventDto
      */
     automationObservation?: AutomationFunnelObservationDto;
     /**
-     * ID
+     * ID события
      * @type {string}
      * @memberof DialogChatEventDto
      */
     id: string;
     /**
-     * ID ;
+     * ID диалога; отсутствует у системных событий без диалога
      * @type {string}
      * @memberof DialogChatEventDto
      */
     dialogId?: string;
     /**
-     * ID MCP
+     * ID MCP сервера
      * @type {string}
      * @memberof DialogChatEventDto
      */
     mcpServerId?: string;
     /**
-     * ID
+     * ID канала
      * @type {string}
      * @memberof DialogChatEventDto
      */
     channelId?: string;
     /**
-     *
+     * Тип платформы
      * @type {string}
      * @memberof DialogChatEventDto
      */
     platformType?: DialogChatEventDtoPlatformTypeEnum;
     /**
-     * ID
+     * ID проекта
      * @type {string}
      * @memberof DialogChatEventDto
      */
     projectId?: string;
     /**
-     * ID
+     * ID агента
      * @type {string}
      * @memberof DialogChatEventDto
      */
     agentId?: string;
     /**
-     * ID
+     * ID приложения
      * @type {string}
      * @memberof DialogChatEventDto
      */
     appId?: string;
     /**
-     * ID
+     * ID контакта — автора события
      * @type {string}
      * @memberof DialogChatEventDto
      */
     contactId?: string;
     /**
-     * ID
+     * ID владельца личного диалога независимо от автора события
      * @type {string}
      * @memberof DialogChatEventDto
      */
     dialogContactId?: string;
     /**
-     *
+     * Крупная категория цели события
      * @type {string}
      * @memberof DialogChatEventDto
      */
     targetType: DialogChatEventDtoTargetTypeEnum;
     /**
-     * ID ,
+     * Устойчивый ID конкретной цели, если он существует
      * @type {string}
      * @memberof DialogChatEventDto
      */
     targetId?: string;
     /**
-     * ID
+     * ID сообщения на внешней платформе
      * @type {string}
      * @memberof DialogChatEventDto
      */
     externalMessageId?: string;
     /**
-     *
+     * Отправитель события
      * @type {EventSenderDto}
      * @memberof DialogChatEventDto
      */
     sender?: EventSenderDto;
     /**
-     *
+     * Структурированное сообщение
      * @type {EventMessageDto}
      * @memberof DialogChatEventDto
      */
     message?: EventMessageDto;
     /**
-     * cabinet-safe
+     * Вложения события в cabinet-safe формате
      * @type {Array<EventAttachmentCabinetDto>}
      * @memberof DialogChatEventDto
      */
     attachments: Array<EventAttachmentCabinetDto>;
     /**
-     *
+     * Кнопки сообщения
      * @type {Array<EventButtonDto>}
      * @memberof DialogChatEventDto
      */
     buttons: Array<EventButtonDto>;
     /**
-     *
+     * Данные нажатия кнопки
      * @type {EventButtonClickDto}
      * @memberof DialogChatEventDto
      */
     buttonClick?: EventButtonClickDto;
     /**
-     *
+     * Данные выполнения инструмента
      * @type {EventToolDto}
      * @memberof DialogChatEventDto
      */
     tool?: EventToolDto;
     /**
-     *
+     * Затраты события без служебных полей администратора
      * @type {EventCostsCabinetDto}
      * @memberof DialogChatEventDto
      */
     costs?: EventCostsCabinetDto;
     /**
-     *
+     * Взаимодействия с сообщением
      * @type {EventMessageInteractionsDto}
      * @memberof DialogChatEventDto
      */
     messageInteractions?: EventMessageInteractionsDto;
     /**
-     *
+     * Статус события
      * @type {EventStatusDto}
      * @memberof DialogChatEventDto
      */
@@ -205,121 +205,121 @@ export interface DialogChatEventDto {
      */
     deliveryRef?: DialogChatEventDtoDeliveryRef;
     /**
-     * AI-
+     * Контекст AI-обработки
      * @type {EventAiDto}
      * @memberof DialogChatEventDto
      */
     ai?: EventAiDto;
     /**
-     *
+     * Контекст индикатора набора текста
      * @type {EventTypingDto}
      * @memberof DialogChatEventDto
      */
     typing?: EventTypingDto;
     /**
-     *
+     * Контекст таймера
      * @type {EventTimerDto}
      * @memberof DialogChatEventDto
      */
     timer?: EventTimerDto;
     /**
-     *
+     * Контекст источника события
      * @type {EventTriggerContextDto}
      * @memberof DialogChatEventDto
      */
     triggerContext?: EventTriggerContextDto;
     /**
-     *
+     * Контекст модерации
      * @type {EventModerationDto}
      * @memberof DialogChatEventDto
      */
     moderation?: EventModerationDto;
     /**
-     *
+     * Контекст трансляции
      * @type {EventBroadcastDto}
      * @memberof DialogChatEventDto
      */
     broadcast?: EventBroadcastDto;
     /**
-     *
+     * Контекст реакции
      * @type {EventReactionDto}
      * @memberof DialogChatEventDto
      */
     reaction?: EventReactionDto;
     /**
-     *
+     * Контекст ответа в опросе
      * @type {EventPollAnswerChangeDto}
      * @memberof DialogChatEventDto
      */
     pollAnswer?: EventPollAnswerChangeDto;
     /**
-     *
+     * Контекст голоса в опросе
      * @type {EventPollVoteDto}
      * @memberof DialogChatEventDto
      */
     pollVote?: EventPollVoteDto;
     /**
-     *
+     * Контекст изменения чата
      * @type {EventChatChangeDto}
      * @memberof DialogChatEventDto
      */
     chatChange?: EventChatChangeDto;
     /**
-     *
+     * Ошибка события
      * @type {EventErrorDto}
      * @memberof DialogChatEventDto
      */
     error?: EventErrorDto;
     /**
-     *
+     * Иерархия события
      * @type {EventHierarchyDto}
      * @memberof DialogChatEventDto
      */
     hierarchy?: EventHierarchyDto;
     /**
-     * :
+     * Данные генерации: краткое содержание и метрики
      * @type {EventGenerationDto}
      * @memberof DialogChatEventDto
      */
     generation?: EventGenerationDto;
     /**
-     *
+     * Теги события
      * @type {Array<string>}
      * @memberof DialogChatEventDto
      */
     tags: Array<string>;
     /**
-     * ID
+     * ID кредитной транзакции
      * @type {string}
      * @memberof DialogChatEventDto
      */
     creditTransactionId?: string;
     /**
-     *
+     * Временная метка события
      * @type {Date}
      * @memberof DialogChatEventDto
      */
     timestamp: Date;
     /**
-     *
+     * Когда событие было создано
      * @type {Date}
      * @memberof DialogChatEventDto
      */
     createdAt: Date;
     /**
-     *
+     * Когда состояние события обновлялось последний раз
      * @type {Date}
      * @memberof DialogChatEventDto
      */
     updatedAt: Date;
     /**
-     *
+     * Монотонная версия состояния события
      * @type {number}
      * @memberof DialogChatEventDto
      */
     eventVersion: number;
     /**
-     *
+     * Тип события диалоговой истории
      * @type {string}
      * @memberof DialogChatEventDto
      */

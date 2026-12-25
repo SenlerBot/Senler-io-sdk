@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,13 +10,13 @@
  * Do not edit the class manually.
  */
 /**
- * SnoozeDialogDto.
+ * Поле SnoozeDialogDto.
  * @export
  * @interface SnoozeDialogDto
  */
 export interface SnoozeDialogDto {
     /**
-     * , ISO 8601
+     * Время возврата диалога, ISO 8601 с часовым поясом
      * @type {Date}
      * @memberof SnoozeDialogDto
      */

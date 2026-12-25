@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -17,55 +17,55 @@ import type { InstallationNumberVariableDto } from './InstallationNumberVariable
 import type { InstallationObjectVariableDto } from './InstallationObjectVariableDto';
 import type { InstallationBooleanVariableDto } from './InstallationBooleanVariableDto';
 /**
- * SubmitFillVariablesStepDto.
+ * Поле SubmitFillVariablesStepDto.
  * @export
  * @interface SubmitFillVariablesStepDto
  */
 export interface SubmitFillVariablesStepDto {
     /**
-     * reconfigure.
+     * Поле reconfigure.
      * @type {boolean}
      * @memberof SubmitFillVariablesStepDto
      */
     reconfigure?: boolean;
     /**
-     * strings.
+     * Список значений поля strings.
      * @type {Array<InstallationStringVariableDto>}
      * @memberof SubmitFillVariablesStepDto
      */
     strings?: Array<InstallationStringVariableDto>;
     /**
-     * numbers.
+     * Список значений поля numbers.
      * @type {Array<InstallationNumberVariableDto>}
      * @memberof SubmitFillVariablesStepDto
      */
     numbers?: Array<InstallationNumberVariableDto>;
     /**
-     * booleans.
+     * Список значений поля booleans.
      * @type {Array<InstallationBooleanVariableDto>}
      * @memberof SubmitFillVariablesStepDto
      */
     booleans?: Array<InstallationBooleanVariableDto>;
     /**
-     * dates.
+     * Список значений поля dates.
      * @type {Array<InstallationDateVariableDto>}
      * @memberof SubmitFillVariablesStepDto
      */
     dates?: Array<InstallationDateVariableDto>;
     /**
-     * arrays.
+     * Список значений поля arrays.
      * @type {Array<InstallationArrayVariableDto>}
      * @memberof SubmitFillVariablesStepDto
      */
     arrays?: Array<InstallationArrayVariableDto>;
     /**
-     * objects.
+     * Список значений поля objects.
      * @type {Array<InstallationObjectVariableDto>}
      * @memberof SubmitFillVariablesStepDto
      */
     objects?: Array<InstallationObjectVariableDto>;
     /**
-     * nulls.
+     * Список значений поля nulls.
      * @type {Array<InstallationVariableIdentityDto>}
      * @memberof SubmitFillVariablesStepDto
      */

@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -403,8 +404,8 @@ export interface UpdateValueStringRequest {
 export class ProjectVariablesApi extends runtime.BaseAPI {
 
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать логическую переменную проекта
      */
     async _booleanRaw(requestParameters: BooleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -435,24 +436,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_project_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_project_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_project_variables"]],["oauth2-user",["can_manage_project_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/project-variables/boolean`,
             method: 'POST',
@@ -465,8 +449,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать логическую переменную проекта
      */
     async _boolean(requestParameters: BooleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this._booleanRaw(requestParameters, initOverrides);
@@ -474,8 +458,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * -
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать переменную-массив проекта
      */
     async arrayRaw(requestParameters: ArrayRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -506,24 +490,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_project_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_project_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_project_variables"]],["oauth2-user",["can_manage_project_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/project-variables/array`,
             method: 'POST',
@@ -536,8 +503,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * -
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать переменную-массив проекта
      */
     async array(requestParameters: ArrayRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.arrayRaw(requestParameters, initOverrides);
@@ -545,8 +512,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать переменную проекта с датой
      */
     async dateRaw(requestParameters: DateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -577,24 +544,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_project_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_project_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_project_variables"]],["oauth2-user",["can_manage_project_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/project-variables/date`,
             method: 'POST',
@@ -607,8 +557,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать переменную проекта с датой
      */
     async date(requestParameters: DateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.dateRaw(requestParameters, initOverrides);
@@ -616,8 +566,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * ID
-     * ID
+     * Возвращает существующие переменные проекта для переданных ID
+     * Получить переменные проекта по стабильным ID
      */
     async getByIdsRaw(requestParameters: GetByIdsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<ProjectVariableResponseDto>>> {
         if (requestParameters['projectId'] == null) {
@@ -654,24 +604,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/project-variables/by-ids`,
             method: 'GET',
@@ -683,8 +616,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * ID
-     * ID
+     * Возвращает существующие переменные проекта для переданных ID
+     * Получить переменные проекта по стабильным ID
      */
     async getByIds(requestParameters: GetByIdsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<ProjectVariableResponseDto>> {
         const response = await this.getByIdsRaw(requestParameters, initOverrides);
@@ -692,8 +625,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * json, JSON-.
-     * JSON- -
+     * Тип определения остаётся json, а начальное значение строго является JSON-массивом.
+     * Создать JSON-переменную со значением-массивом
      */
     async jsonArrayRaw(requestParameters: JsonArrayRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -724,24 +657,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_project_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_project_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_project_variables"]],["oauth2-user",["can_manage_project_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/project-variables/json/array`,
             method: 'POST',
@@ -754,8 +670,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * json, JSON-.
-     * JSON- -
+     * Тип определения остаётся json, а начальное значение строго является JSON-массивом.
+     * Создать JSON-переменную со значением-массивом
      */
     async jsonArray(requestParameters: JsonArrayRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.jsonArrayRaw(requestParameters, initOverrides);
@@ -763,8 +679,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * json, boolean.
-     * JSON-
+     * Тип определения остаётся json, а начальное значение строго является boolean.
+     * Создать JSON-переменную с логическим значением
      */
     async jsonBooleanRaw(requestParameters: JsonBooleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -795,24 +711,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_project_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_project_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_project_variables"]],["oauth2-user",["can_manage_project_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/project-variables/json/boolean`,
             method: 'POST',
@@ -825,8 +724,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * json, boolean.
-     * JSON-
+     * Тип определения остаётся json, а начальное значение строго является boolean.
+     * Создать JSON-переменную с логическим значением
      */
     async jsonBoolean(requestParameters: JsonBooleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.jsonBooleanRaw(requestParameters, initOverrides);
@@ -834,8 +733,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * null value.
-     * JSON- null
+     * Начальный null задаётся выбранным маршрутом и не передаётся неоднозначным полем value.
+     * Создать JSON-переменную со значением null
      */
     async jsonNullRaw(requestParameters: JsonNullRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -866,24 +765,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_project_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_project_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_project_variables"]],["oauth2-user",["can_manage_project_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/project-variables/json/null`,
             method: 'POST',
@@ -896,8 +778,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * null value.
-     * JSON- null
+     * Начальный null задаётся выбранным маршрутом и не передаётся неоднозначным полем value.
+     * Создать JSON-переменную со значением null
      */
     async jsonNull(requestParameters: JsonNullRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.jsonNullRaw(requestParameters, initOverrides);
@@ -905,8 +787,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * json, .
-     * JSON-
+     * Тип определения остаётся json, а начальное значение строго является числом.
+     * Создать JSON-переменную с числовым значением
      */
     async jsonNumberRaw(requestParameters: JsonNumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -937,24 +819,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_project_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_project_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_project_variables"]],["oauth2-user",["can_manage_project_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/project-variables/json/number`,
             method: 'POST',
@@ -967,8 +832,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * json, .
-     * JSON-
+     * Тип определения остаётся json, а начальное значение строго является числом.
+     * Создать JSON-переменную с числовым значением
      */
     async jsonNumber(requestParameters: JsonNumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.jsonNumberRaw(requestParameters, initOverrides);
@@ -976,8 +841,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * json, JSON-.
-     * JSON- -
+     * Тип определения остаётся json, а начальное значение строго является JSON-объектом.
+     * Создать JSON-переменную со значением-объектом
      */
     async jsonObjectRaw(requestParameters: JsonObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1008,24 +873,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_project_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_project_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_project_variables"]],["oauth2-user",["can_manage_project_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/project-variables/json/object`,
             method: 'POST',
@@ -1038,8 +886,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * json, JSON-.
-     * JSON- -
+     * Тип определения остаётся json, а начальное значение строго является JSON-объектом.
+     * Создать JSON-переменную со значением-объектом
      */
     async jsonObject(requestParameters: JsonObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.jsonObjectRaw(requestParameters, initOverrides);
@@ -1047,8 +895,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * json, .
-     * JSON-
+     * Тип определения остаётся json, а начальное значение строго является строкой.
+     * Создать JSON-переменную со строковым значением
      */
     async jsonStringRaw(requestParameters: JsonStringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1079,24 +927,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_project_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_project_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_project_variables"]],["oauth2-user",["can_manage_project_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/project-variables/json/string`,
             method: 'POST',
@@ -1109,8 +940,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * json, .
-     * JSON-
+     * Тип определения остаётся json, а начальное значение строго является строкой.
+     * Создать JSON-переменную со строковым значением
      */
     async jsonString(requestParameters: JsonStringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.jsonStringRaw(requestParameters, initOverrides);
@@ -1118,8 +949,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать числовую переменную проекта
      */
     async numberRaw(requestParameters: NumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1150,24 +981,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_project_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_project_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_project_variables"]],["oauth2-user",["can_manage_project_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/project-variables/number`,
             method: 'POST',
@@ -1180,8 +994,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать числовую переменную проекта
      */
     async number(requestParameters: NumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.numberRaw(requestParameters, initOverrides);
@@ -1189,8 +1003,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * -
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать переменную-объект проекта
      */
     async objectRaw(requestParameters: ObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1221,24 +1035,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_project_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_project_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_project_variables"]],["oauth2-user",["can_manage_project_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/project-variables/object`,
             method: 'POST',
@@ -1251,8 +1048,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * -
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать переменную-объект проекта
      */
     async object(requestParameters: ObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.objectRaw(requestParameters, initOverrides);
@@ -1260,8 +1057,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , API .
-     *
+     * Помечает общую переменную проекта как удалённую. Если на неё есть ссылки, API отклонит удаление.
+     * Удалить переменную проекта по имени
      */
     async projectVariablesDeactivateRaw(requestParameters: ProjectVariablesDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariablesDeactivate200Response>> {
         if (requestParameters['projectId'] == null) {
@@ -1290,24 +1087,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_project_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_project_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_project_variables"]],["oauth2-user",["can_manage_project_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/project-variables/{name}`.replace(`{${"name"}}`, encodeURIComponent(String(requestParameters['name']))),
             method: 'DELETE',
@@ -1319,8 +1099,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , API .
-     *
+     * Помечает общую переменную проекта как удалённую. Если на неё есть ссылки, API отклонит удаление.
+     * Удалить переменную проекта по имени
      */
     async projectVariablesDeactivate(requestParameters: ProjectVariablesDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariablesDeactivate200Response> {
         const response = await this.projectVariablesDeactivateRaw(requestParameters, initOverrides);
@@ -1328,8 +1108,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , . app_id.
-     *
+     * По точному имени возвращает общую переменную проекта, её значение, тип и настройки. Для переменной установленного приложения укажите app_id.
+     * Получить значение переменной проекта по имени
      */
     async projectVariablesGetByIdRaw(requestParameters: ProjectVariablesGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1366,24 +1146,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/project-variables/{name}`.replace(`{${"name"}}`, encodeURIComponent(String(requestParameters['name']))),
             method: 'GET',
@@ -1395,8 +1158,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , . app_id.
-     *
+     * По точному имени возвращает общую переменную проекта, её значение, тип и настройки. Для переменной установленного приложения укажите app_id.
+     * Получить значение переменной проекта по имени
      */
     async projectVariablesGetById(requestParameters: ProjectVariablesGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.projectVariablesGetByIdRaw(requestParameters, initOverrides);
@@ -1404,8 +1167,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     *
-     *
+     * Возвращает все переменные проекта с пагинацией
+     * Получить список переменных проекта
      */
     async projectVariablesListRaw(requestParameters: ProjectVariablesListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableListResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1447,24 +1210,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/project-variables`,
             method: 'GET',
@@ -1476,8 +1222,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     *
-     *
+     * Возвращает все переменные проекта с пагинацией
+     * Получить список переменных проекта
      */
     async projectVariablesList(requestParameters: ProjectVariablesListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableListResponseDto> {
         const response = await this.projectVariablesListRaw(requestParameters, initOverrides);
@@ -1485,8 +1231,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Создаёт в проекте переменную для хранения реакции на сообщение.
+     * Создать переменную «Реакция» проекта
      */
     async reactionRaw(requestParameters: ReactionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1517,24 +1263,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_project_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_project_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_project_variables"]],["oauth2-user",["can_manage_project_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/project-variables/reaction`,
             method: 'POST',
@@ -1547,8 +1276,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Создаёт в проекте переменную для хранения реакции на сообщение.
+     * Создать переменную «Реакция» проекта
      */
     async reaction(requestParameters: ReactionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.reactionRaw(requestParameters, initOverrides);
@@ -1556,8 +1285,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать строковую переменную проекта
      */
     async stringRaw(requestParameters: StringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1588,24 +1317,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_project_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_project_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_project_variables"]],["oauth2-user",["can_manage_project_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/project-variables/string`,
             method: 'POST',
@@ -1618,8 +1330,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать строковую переменную проекта
      */
     async string(requestParameters: StringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.stringRaw(requestParameters, initOverrides);
@@ -1627,8 +1339,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * -
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Изменить схему переменной-массива
      */
     async updateArraySchemaRaw(requestParameters: UpdateArraySchemaRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1666,24 +1378,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_project_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_project_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_project_variables"]],["oauth2-user",["can_manage_project_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/project-variables/{name}/array-schema`.replace(`{${"name"}}`, encodeURIComponent(String(requestParameters['name']))),
             method: 'PATCH',
@@ -1696,8 +1391,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * -
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Изменить схему переменной-массива
      */
     async updateArraySchema(requestParameters: UpdateArraySchemaRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.updateArraySchemaRaw(requestParameters, initOverrides);
@@ -1705,8 +1400,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Изменить описание переменной без смены её типа
      */
     async updateMetadataRaw(requestParameters: UpdateMetadataRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1744,24 +1439,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_project_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_project_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_project_variables"]],["oauth2-user",["can_manage_project_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/project-variables/{name}/metadata`.replace(`{${"name"}}`, encodeURIComponent(String(requestParameters['name']))),
             method: 'PATCH',
@@ -1774,8 +1452,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Изменить описание переменной без смены её типа
      */
     async updateMetadata(requestParameters: UpdateMetadataRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.updateMetadataRaw(requestParameters, initOverrides);
@@ -1783,8 +1461,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * -
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Изменить схему переменной-объекта
      */
     async updateObjectSchemaRaw(requestParameters: UpdateObjectSchemaRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1822,24 +1500,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_project_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_project_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_project_variables"]],["oauth2-user",["can_manage_project_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/project-variables/{name}/object-schema`.replace(`{${"name"}}`, encodeURIComponent(String(requestParameters['name']))),
             method: 'PATCH',
@@ -1852,8 +1513,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * -
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Изменить схему переменной-объекта
      */
     async updateObjectSchema(requestParameters: UpdateObjectSchemaRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.updateObjectSchemaRaw(requestParameters, initOverrides);
@@ -1861,8 +1522,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * array. value .
-     *
+     * Меняет тип переменной проекта на array. Массив из value целиком заменяет прежнее значение.
+     * Сменить тип переменной проекта на массив
      */
     async updateTypeArrayRaw(requestParameters: UpdateTypeArrayRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1900,24 +1561,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_project_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_project_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_project_variables"]],["oauth2-user",["can_manage_project_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/project-variables/{name}/type/array`.replace(`{${"name"}}`, encodeURIComponent(String(requestParameters['name']))),
             method: 'PUT',
@@ -1930,8 +1574,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * array. value .
-     *
+     * Меняет тип переменной проекта на array. Массив из value целиком заменяет прежнее значение.
+     * Сменить тип переменной проекта на массив
      */
     async updateTypeArray(requestParameters: UpdateTypeArrayRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.updateTypeArrayRaw(requestParameters, initOverrides);
@@ -1939,8 +1583,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * (boolean). true false value.
-     *
+     * Меняет тип переменной проекта на логический (boolean). Новое значение — true или false из value.
+     * Сменить тип переменной проекта на логический
      */
     async updateTypeBooleanRaw(requestParameters: UpdateTypeBooleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1978,24 +1622,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_project_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_project_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_project_variables"]],["oauth2-user",["can_manage_project_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/project-variables/{name}/type/boolean`.replace(`{${"name"}}`, encodeURIComponent(String(requestParameters['name']))),
             method: 'PUT',
@@ -2008,8 +1635,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * (boolean). true false value.
-     *
+     * Меняет тип переменной проекта на логический (boolean). Новое значение — true или false из value.
+     * Сменить тип переменной проекта на логический
      */
     async updateTypeBoolean(requestParameters: UpdateTypeBooleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.updateTypeBooleanRaw(requestParameters, initOverrides);
@@ -2017,8 +1644,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * date. value ISO 8601.
-     *
+     * Меняет тип переменной проекта на date. В value передайте дату или дату со временем в формате ISO 8601.
+     * Сменить тип переменной проекта на дату
      */
     async updateTypeDateRaw(requestParameters: UpdateTypeDateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -2056,24 +1683,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_project_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_project_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_project_variables"]],["oauth2-user",["can_manage_project_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/project-variables/{name}/type/date`.replace(`{${"name"}}`, encodeURIComponent(String(requestParameters['name']))),
             method: 'PUT',
@@ -2086,8 +1696,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * date. value ISO 8601.
-     *
+     * Меняет тип переменной проекта на date. В value передайте дату или дату со временем в формате ISO 8601.
+     * Сменить тип переменной проекта на дату
      */
     async updateTypeDate(requestParameters: UpdateTypeDateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.updateTypeDateRaw(requestParameters, initOverrides);
@@ -2095,8 +1705,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * json value .
-     * JSON ()
+     * Меняет тип переменной проекта на json и сохраняет массив из value целиком.
+     * Сменить тип переменной проекта на JSON (массив)
      */
     async updateTypeJsonArrayRaw(requestParameters: UpdateTypeJsonArrayRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -2134,24 +1744,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_project_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_project_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_project_variables"]],["oauth2-user",["can_manage_project_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/project-variables/{name}/type/json/array`.replace(`{${"name"}}`, encodeURIComponent(String(requestParameters['name']))),
             method: 'PUT',
@@ -2164,8 +1757,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * json value .
-     * JSON ()
+     * Меняет тип переменной проекта на json и сохраняет массив из value целиком.
+     * Сменить тип переменной проекта на JSON (массив)
      */
     async updateTypeJsonArray(requestParameters: UpdateTypeJsonArrayRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.updateTypeJsonArrayRaw(requestParameters, initOverrides);
@@ -2173,8 +1766,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * json true false value.
-     * JSON ( )
+     * Меняет тип переменной проекта на json и сохраняет true или false из value.
+     * Сменить тип переменной проекта на JSON (логическое значение)
      */
     async updateTypeJsonBooleanRaw(requestParameters: UpdateTypeJsonBooleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -2212,24 +1805,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_project_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_project_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_project_variables"]],["oauth2-user",["can_manage_project_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/project-variables/{name}/type/json/boolean`.replace(`{${"name"}}`, encodeURIComponent(String(requestParameters['name']))),
             method: 'PUT',
@@ -2242,8 +1818,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * json true false value.
-     * JSON ( )
+     * Меняет тип переменной проекта на json и сохраняет true или false из value.
+     * Сменить тип переменной проекта на JSON (логическое значение)
      */
     async updateTypeJsonBoolean(requestParameters: UpdateTypeJsonBooleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.updateTypeJsonBooleanRaw(requestParameters, initOverrides);
@@ -2251,8 +1827,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * json null. .
-     * JSON (null)
+     * Меняет тип переменной проекта на json и устанавливает значение null. Можно передать описание и инструкцию для агента.
+     * Сменить тип переменной проекта на JSON (null)
      */
     async updateTypeJsonNullRaw(requestParameters: UpdateTypeJsonNullRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -2283,24 +1859,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_project_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_project_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_project_variables"]],["oauth2-user",["can_manage_project_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/project-variables/{name}/type/json/null`.replace(`{${"name"}}`, encodeURIComponent(String(requestParameters['name']))),
             method: 'PUT',
@@ -2313,8 +1872,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * json null. .
-     * JSON (null)
+     * Меняет тип переменной проекта на json и устанавливает значение null. Можно передать описание и инструкцию для агента.
+     * Сменить тип переменной проекта на JSON (null)
      */
     async updateTypeJsonNull(requestParameters: UpdateTypeJsonNullRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.updateTypeJsonNullRaw(requestParameters, initOverrides);
@@ -2322,8 +1881,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * json value.
-     * JSON ()
+     * Меняет тип переменной проекта на json и сохраняет число из value.
+     * Сменить тип переменной проекта на JSON (число)
      */
     async updateTypeJsonNumberRaw(requestParameters: UpdateTypeJsonNumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -2361,24 +1920,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_project_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_project_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_project_variables"]],["oauth2-user",["can_manage_project_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/project-variables/{name}/type/json/number`.replace(`{${"name"}}`, encodeURIComponent(String(requestParameters['name']))),
             method: 'PUT',
@@ -2391,8 +1933,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * json value.
-     * JSON ()
+     * Меняет тип переменной проекта на json и сохраняет число из value.
+     * Сменить тип переменной проекта на JSON (число)
      */
     async updateTypeJsonNumber(requestParameters: UpdateTypeJsonNumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.updateTypeJsonNumberRaw(requestParameters, initOverrides);
@@ -2400,8 +1942,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * json value .
-     * JSON ()
+     * Меняет тип переменной проекта на json и сохраняет объект из value целиком.
+     * Сменить тип переменной проекта на JSON (объект)
      */
     async updateTypeJsonObjectRaw(requestParameters: UpdateTypeJsonObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -2439,24 +1981,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_project_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_project_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_project_variables"]],["oauth2-user",["can_manage_project_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/project-variables/{name}/type/json/object`.replace(`{${"name"}}`, encodeURIComponent(String(requestParameters['name']))),
             method: 'PUT',
@@ -2469,8 +1994,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * json value .
-     * JSON ()
+     * Меняет тип переменной проекта на json и сохраняет объект из value целиком.
+     * Сменить тип переменной проекта на JSON (объект)
      */
     async updateTypeJsonObject(requestParameters: UpdateTypeJsonObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.updateTypeJsonObjectRaw(requestParameters, initOverrides);
@@ -2478,8 +2003,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * json value.
-     * JSON ()
+     * Меняет тип переменной проекта на json и сохраняет текст из value.
+     * Сменить тип переменной проекта на JSON (строка)
      */
     async updateTypeJsonStringRaw(requestParameters: UpdateTypeJsonStringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -2517,24 +2042,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_project_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_project_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_project_variables"]],["oauth2-user",["can_manage_project_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/project-variables/{name}/type/json/string`.replace(`{${"name"}}`, encodeURIComponent(String(requestParameters['name']))),
             method: 'PUT',
@@ -2547,8 +2055,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * json value.
-     * JSON ()
+     * Меняет тип переменной проекта на json и сохраняет текст из value.
+     * Сменить тип переменной проекта на JSON (строка)
      */
     async updateTypeJsonString(requestParameters: UpdateTypeJsonStringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.updateTypeJsonStringRaw(requestParameters, initOverrides);
@@ -2556,8 +2064,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * (number). value.
-     *
+     * Меняет тип существующей переменной проекта на числовой (number). Новое значение — число из value.
+     * Сменить тип переменной проекта на число
      */
     async updateTypeNumberRaw(requestParameters: UpdateTypeNumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -2595,24 +2103,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_project_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_project_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_project_variables"]],["oauth2-user",["can_manage_project_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/project-variables/{name}/type/number`.replace(`{${"name"}}`, encodeURIComponent(String(requestParameters['name']))),
             method: 'PUT',
@@ -2625,8 +2116,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * (number). value.
-     *
+     * Меняет тип существующей переменной проекта на числовой (number). Новое значение — число из value.
+     * Сменить тип переменной проекта на число
      */
     async updateTypeNumber(requestParameters: UpdateTypeNumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.updateTypeNumberRaw(requestParameters, initOverrides);
@@ -2634,8 +2125,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * object. value .
-     *
+     * Меняет тип переменной проекта на object. Объект из value целиком заменяет прежнее значение.
+     * Сменить тип переменной проекта на объект
      */
     async updateTypeObjectRaw(requestParameters: UpdateTypeObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -2673,24 +2164,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_project_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_project_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_project_variables"]],["oauth2-user",["can_manage_project_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/project-variables/{name}/type/object`.replace(`{${"name"}}`, encodeURIComponent(String(requestParameters['name']))),
             method: 'PUT',
@@ -2703,8 +2177,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * object. value .
-     *
+     * Меняет тип переменной проекта на object. Объект из value целиком заменяет прежнее значение.
+     * Сменить тип переменной проекта на объект
      */
     async updateTypeObject(requestParameters: UpdateTypeObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.updateTypeObjectRaw(requestParameters, initOverrides);
@@ -2712,8 +2186,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * reaction. value null.
-     *
+     * Меняет тип переменной проекта на reaction. В value передайте объект реакции на сообщение или null.
+     * Сменить тип переменной проекта на реакцию
      */
     async updateTypeReactionRaw(requestParameters: UpdateTypeReactionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -2751,24 +2225,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_project_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_project_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_project_variables"]],["oauth2-user",["can_manage_project_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/project-variables/{name}/type/reaction`.replace(`{${"name"}}`, encodeURIComponent(String(requestParameters['name']))),
             method: 'PUT',
@@ -2781,8 +2238,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * reaction. value null.
-     *
+     * Меняет тип переменной проекта на reaction. В value передайте объект реакции на сообщение или null.
+     * Сменить тип переменной проекта на реакцию
      */
     async updateTypeReaction(requestParameters: UpdateTypeReactionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.updateTypeReactionRaw(requestParameters, initOverrides);
@@ -2790,8 +2247,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * (string). value.
-     *
+     * Меняет тип существующей переменной проекта на строковый (string). Новое значение — текст из value.
+     * Сменить тип переменной проекта на строку
      */
     async updateTypeStringRaw(requestParameters: UpdateTypeStringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -2829,24 +2286,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_project_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_project_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_project_variables"]],["oauth2-user",["can_manage_project_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/project-variables/{name}/type/string`.replace(`{${"name"}}`, encodeURIComponent(String(requestParameters['name']))),
             method: 'PUT',
@@ -2859,8 +2299,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * (string). value.
-     *
+     * Меняет тип существующей переменной проекта на строковый (string). Новое значение — текст из value.
+     * Сменить тип переменной проекта на строку
      */
     async updateTypeString(requestParameters: UpdateTypeStringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.updateTypeStringRaw(requestParameters, initOverrides);
@@ -2868,8 +2308,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * -
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Установить значение-массив
      */
     async updateValueArrayRaw(requestParameters: UpdateValueArrayRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -2907,24 +2347,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_project_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_project_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_project_variables"]],["oauth2-user",["can_manage_project_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/project-variables/{name}/value/array`.replace(`{${"name"}}`, encodeURIComponent(String(requestParameters['name']))),
             method: 'PUT',
@@ -2937,8 +2360,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * -
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Установить значение-массив
      */
     async updateValueArray(requestParameters: UpdateValueArrayRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.updateValueArrayRaw(requestParameters, initOverrides);
@@ -2946,8 +2369,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Установить логическое значение переменной
      */
     async updateValueBooleanRaw(requestParameters: UpdateValueBooleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -2985,24 +2408,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_project_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_project_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_project_variables"]],["oauth2-user",["can_manage_project_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/project-variables/{name}/value/boolean`.replace(`{${"name"}}`, encodeURIComponent(String(requestParameters['name']))),
             method: 'PUT',
@@ -3015,8 +2421,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Установить логическое значение переменной
      */
     async updateValueBoolean(requestParameters: UpdateValueBooleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.updateValueBooleanRaw(requestParameters, initOverrides);
@@ -3024,8 +2430,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Установить значение даты
      */
     async updateValueDateRaw(requestParameters: UpdateValueDateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -3063,24 +2469,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_project_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_project_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_project_variables"]],["oauth2-user",["can_manage_project_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/project-variables/{name}/value/date`.replace(`{${"name"}}`, encodeURIComponent(String(requestParameters['name']))),
             method: 'PUT',
@@ -3093,8 +2482,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Установить значение даты
      */
     async updateValueDate(requestParameters: UpdateValueDateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.updateValueDateRaw(requestParameters, initOverrides);
@@ -3102,8 +2491,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * null
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Установить null как значение переменной
      */
     async updateValueNullRaw(requestParameters: UpdateValueNullRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -3132,24 +2521,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_project_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_project_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_project_variables"]],["oauth2-user",["can_manage_project_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/project-variables/{name}/value/null`.replace(`{${"name"}}`, encodeURIComponent(String(requestParameters['name']))),
             method: 'PUT',
@@ -3161,8 +2533,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * null
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Установить null как значение переменной
      */
     async updateValueNull(requestParameters: UpdateValueNullRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.updateValueNullRaw(requestParameters, initOverrides);
@@ -3170,8 +2542,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Установить числовое значение переменной
      */
     async updateValueNumberRaw(requestParameters: UpdateValueNumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -3209,24 +2581,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_project_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_project_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_project_variables"]],["oauth2-user",["can_manage_project_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/project-variables/{name}/value/number`.replace(`{${"name"}}`, encodeURIComponent(String(requestParameters['name']))),
             method: 'PUT',
@@ -3239,8 +2594,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Установить числовое значение переменной
      */
     async updateValueNumber(requestParameters: UpdateValueNumberRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.updateValueNumberRaw(requestParameters, initOverrides);
@@ -3248,8 +2603,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * -
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Установить значение-объект
      */
     async updateValueObjectRaw(requestParameters: UpdateValueObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -3287,24 +2642,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_project_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_project_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_project_variables"]],["oauth2-user",["can_manage_project_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/project-variables/{name}/value/object`.replace(`{${"name"}}`, encodeURIComponent(String(requestParameters['name']))),
             method: 'PUT',
@@ -3317,8 +2655,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * -
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Установить значение-объект
      */
     async updateValueObject(requestParameters: UpdateValueObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.updateValueObjectRaw(requestParameters, initOverrides);
@@ -3326,8 +2664,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * . null .
-     *
+     * Сохраняет реакцию в переменной проекта. Значение null очищает реакцию.
+     * Установить значение реакции
      */
     async updateValueReactionRaw(requestParameters: UpdateValueReactionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -3365,24 +2703,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_project_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_project_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_project_variables"]],["oauth2-user",["can_manage_project_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/project-variables/{name}/value/reaction`.replace(`{${"name"}}`, encodeURIComponent(String(requestParameters['name']))),
             method: 'PUT',
@@ -3395,8 +2716,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * . null .
-     *
+     * Сохраняет реакцию в переменной проекта. Значение null очищает реакцию.
+     * Установить значение реакции
      */
     async updateValueReaction(requestParameters: UpdateValueReactionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.updateValueReactionRaw(requestParameters, initOverrides);
@@ -3404,8 +2725,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Установить строковое значение переменной
      */
     async updateValueStringRaw(requestParameters: UpdateValueStringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectVariableResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -3443,24 +2764,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_project_variables"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_project_variables"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_project_variables"]],["oauth2-user",["can_manage_project_variables"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/project-variables/{name}/value/string`.replace(`{${"name"}}`, encodeURIComponent(String(requestParameters['name']))),
             method: 'PUT',
@@ -3473,8 +2777,8 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Установить строковое значение переменной
      */
     async updateValueString(requestParameters: UpdateValueStringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectVariableResponseDto> {
         const response = await this.updateValueStringRaw(requestParameters, initOverrides);

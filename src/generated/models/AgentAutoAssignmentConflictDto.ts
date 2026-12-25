@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,49 +29,49 @@ import {
 } from './AgentAutoAssignmentConflictChannelDto';
 
 /**
- * AgentAutoAssignmentConflictDto.
+ * Поле AgentAutoAssignmentConflictDto.
  * @export
  * @interface AgentAutoAssignmentConflictDto
  */
 export interface AgentAutoAssignmentConflictDto {
     /**
-     * : project = , channel =
+     * Где найден конфликт: project = правило проекта, channel = правило канала
      * @type {string}
      * @memberof AgentAutoAssignmentConflictDto
      */
     scope: AgentAutoAssignmentConflictDtoScopeEnum;
     /**
-     * ID
+     * ID правила автоназначения
      * @type {string}
      * @memberof AgentAutoAssignmentConflictDto
      */
     ruleId: string;
     /**
-     *
+     * Роль конфликтующего правила
      * @type {string}
      * @memberof AgentAutoAssignmentConflictDto
      */
     role: AgentAutoAssignmentConflictDtoRoleEnum;
     /**
-     * ,
+     * Агент, который сейчас назначен
      * @type {AgentAutoAssignmentConflictAgentDto}
      * @memberof AgentAutoAssignmentConflictDto
      */
     currentAgent: AgentAutoAssignmentConflictAgentDto;
     /**
-     * . null .
+     * Канал конфликтующего правила. null для правила проекта.
      * @type {AgentAutoAssignmentConflictChannelDto}
      * @memberof AgentAutoAssignmentConflictDto
      */
     channel?: AgentAutoAssignmentConflictChannelDto | null;
     /**
-     * , . project- selected_channels.
+     * Каналы, на которых правило проекта будет перекрыто выбранным агентом. Заполняется для project-конфликта в режиме selected_channels.
      * @type {Array<string>}
      * @memberof AgentAutoAssignmentConflictDto
      */
     affectedChannelIds?: Array<string>;
     /**
-     * .
+     * Категория диалогов конфликтующего правила.
      * @type {string}
      * @memberof AgentAutoAssignmentConflictDto
      */

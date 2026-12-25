@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,85 +10,85 @@
  * Do not edit the class manually.
  */
 /**
- * KnowledgeFileResolvedLinkDto.
+ * Поле KnowledgeFileResolvedLinkDto.
  * @export
  * @interface KnowledgeFileResolvedLinkDto
  */
 export interface KnowledgeFileResolvedLinkDto {
     /**
-     * Markdown
+     * Текст ссылки из Markdown
      * @type {string}
      * @memberof KnowledgeFileResolvedLinkDto
      */
     text: string;
     /**
-     * href Markdown
+     * Исходный href ссылки из Markdown
      * @type {string}
      * @memberof KnowledgeFileResolvedLinkDto
      */
     href: string;
     /**
-     *
+     * Тип резолва ссылки
      * @type {string}
      * @memberof KnowledgeFileResolvedLinkDto
      */
     kind: KnowledgeFileResolvedLinkDtoKindEnum;
     /**
-     * URL,
+     * Абсолютный внешний URL, если ссылка была успешно резолвнута
      * @type {string}
      * @memberof KnowledgeFileResolvedLinkDto
      */
     resolvedHref?: string | null;
     /**
-     * UUID ,
+     * UUID файла базы данных, если ссылка ведёт на файл
      * @type {string}
      * @memberof KnowledgeFileResolvedLinkDto
      */
     targetFileId?: string | null;
     /**
-     * ,
+     * Название файла базы данных, если ссылка ведёт на файл
      * @type {string}
      * @memberof KnowledgeFileResolvedLinkDto
      */
     targetTitle?: string | null;
     /**
-     * ,
+     * Тип файла базы данных, если ссылка ведёт на файл
      * @type {string}
      * @memberof KnowledgeFileResolvedLinkDto
      */
     targetFileKind?: KnowledgeFileResolvedLinkDtoTargetFileKindEnum;
     /**
-     * ,
+     * Исходное имя файла, если ссылка ведёт на файл
      * @type {string}
      * @memberof KnowledgeFileResolvedLinkDto
      */
     targetOriginalFileName?: string | null;
     /**
-     * MIME- ,
+     * MIME-тип файла, если ссылка ведёт на файл
      * @type {string}
      * @memberof KnowledgeFileResolvedLinkDto
      */
     targetMimeType?: string | null;
     /**
-     * ,
+     * Размер файла в байтах, если ссылка ведёт на файл
      * @type {string}
      * @memberof KnowledgeFileResolvedLinkDto
      */
     targetFileSize?: string | null;
     /**
-     * S3,
+     * Путь файла в S3, если ссылка ведёт на файл
      * @type {string}
      * @memberof KnowledgeFileResolvedLinkDto
      */
     targetStoragePath?: string | null;
     /**
-     * URL ,
+     * Публичный URL файла, если ссылка ведёт на файл
      * @type {string}
      * @memberof KnowledgeFileResolvedLinkDto
      */
     targetStorageUrl?: string | null;
     /**
-     * AI- ,
+     * AI-метаданные файла, если ссылка ведёт на файл
      * @type {{ [key: string]: any; }}
      * @memberof KnowledgeFileResolvedLinkDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,43 +11,43 @@
  */
 import type { FunnelValueDto } from './FunnelValueDto';
 /**
- * FunnelConditionInputDto.
+ * Поле FunnelConditionInputDto.
  * @export
  * @interface FunnelConditionInputDto
  */
 export interface FunnelConditionInputDto {
     /**
-     *
+     * Оператор сравнения
      * @type {string}
      * @memberof FunnelConditionInputDto
      */
     operator: FunnelConditionInputDtoOperatorEnum;
     /**
-     * ID , , , ,
+     * ID сегмента, агента, раздела, воронки, рассылки или приложения переменной
      * @type {string}
      * @memberof FunnelConditionInputDto
      */
     resourceId?: string;
     /**
-     * ID ,
+     * ID метрики, запуска рассылки или имя переменной
      * @type {string}
      * @memberof FunnelConditionInputDto
      */
     key?: string;
     /**
-     *
+     * Роль назначенного агента
      * @type {string}
      * @memberof FunnelConditionInputDto
      */
     role?: FunnelConditionInputDtoRoleEnum;
     /**
-     * ; exists/missing. segment: current/former/pending; mailing: all/sent/failed/not_sent; between: ISO- [ , ],
+     * Одно типизированное значение; пустой объект для exists/missing. segment: current/former/pending; mailing: all/sent/failed/not_sent; between: две ISO-границы [от включительно, до исключительно], пустая строка — открытая граница
      * @type {FunnelValueDto}
      * @memberof FunnelConditionInputDto
      */
     value: FunnelValueDto;
     /**
-     *
+     * Параметр контакта или связанного с ним события
      * @type {string}
      * @memberof FunnelConditionInputDto
      */

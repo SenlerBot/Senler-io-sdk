@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,25 +14,25 @@
 
 import { mapValues } from '../runtime';
 /**
- * AutomationLayoutReceiptDto.
+ * Поле AutomationLayoutReceiptDto.
  * @export
  * @interface AutomationLayoutReceiptDto
  */
 export interface AutomationLayoutReceiptDto {
     /**
-     * UUID .
+     * UUID сохранённой операции.
      * @type {string}
      * @memberof AutomationLayoutReceiptDto
      */
     operationId: string;
     /**
-     * , .
+     * Ревизия черновика сразу после этой операции, в том числе при повторе запроса.
      * @type {number}
      * @memberof AutomationLayoutReceiptDto
      */
     draftRevision: number;
     /**
-     * , .
+     * Количество шагов, у которых изменились координаты.
      * @type {number}
      * @memberof AutomationLayoutReceiptDto
      */

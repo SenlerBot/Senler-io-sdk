@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,49 +14,49 @@
 
 import { mapValues } from '../runtime';
 /**
- * QuickMetricsResponseDto.
+ * Поле QuickMetricsResponseDto.
  * @export
  * @interface QuickMetricsResponseDto
  */
 export interface QuickMetricsResponseDto {
     /**
-     *
+     * Период
      * @type {string}
      * @memberof QuickMetricsResponseDto
      */
     period: string;
     /**
-     *
+     * Дата начала
      * @type {string}
      * @memberof QuickMetricsResponseDto
      */
     dateFrom: string;
     /**
-     *
+     * Дата окончания
      * @type {string}
      * @memberof QuickMetricsResponseDto
      */
     dateTo: string;
     /**
-     *
+     * Всего диалогов
      * @type {number}
      * @memberof QuickMetricsResponseDto
      */
     totalDialogs: number;
     /**
-     *
+     * Всего событий
      * @type {number}
      * @memberof QuickMetricsResponseDto
      */
     totalEvents: number;
     /**
-     * ()
+     * Среднее время ответа (мс)
      * @type {number}
      * @memberof QuickMetricsResponseDto
      */
     avgResponseTimeMs: number;
     /**
-     *
+     * Процент ошибок
      * @type {number}
      * @memberof QuickMetricsResponseDto
      */

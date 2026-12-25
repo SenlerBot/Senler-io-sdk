@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,19 +22,19 @@ import {
 } from './ProjectRole';
 
 /**
- * ChannelRoleDto.
+ * Поле ChannelRoleDto.
  * @export
  * @interface ChannelRoleDto
  */
 export interface ChannelRoleDto {
     /**
-     * UUID ,
+     * UUID канала, к которому предоставляется доступ
      * @type {string}
      * @memberof ChannelRoleDto
      */
     channelId: string;
     /**
-     * . , , , .
+     * Роль участника в канале. Канальные права на контакты, диалоги, пространства, источники данных и управление каналом проставляются автоматически на основе роли.
      * @type {ProjectRole}
      * @memberof ChannelRoleDto
      */

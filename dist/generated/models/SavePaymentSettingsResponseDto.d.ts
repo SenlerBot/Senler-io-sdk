@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,25 +12,25 @@
 import type { BillingTransactionDto } from './BillingTransactionDto';
 import type { PaymentSettingsResponseDto } from './PaymentSettingsResponseDto';
 /**
- * SavePaymentSettingsResponseDto.
+ * Поле SavePaymentSettingsResponseDto.
  * @export
  * @interface SavePaymentSettingsResponseDto
  */
 export interface SavePaymentSettingsResponseDto {
     /**
-     *
+     * Сохранённые платёжные настройки
      * @type {PaymentSettingsResponseDto}
      * @memberof SavePaymentSettingsResponseDto
      */
     settings: PaymentSettingsResponseDto;
     /**
-     *
+     * Была ли выполнена конвертация валюты проекта после смены страны
      * @type {boolean}
      * @memberof SavePaymentSettingsResponseDto
      */
     converted: boolean;
     /**
-     * ,
+     * Транзакция конвертации валюты, если она была создана
      * @type {BillingTransactionDto}
      * @memberof SavePaymentSettingsResponseDto
      */

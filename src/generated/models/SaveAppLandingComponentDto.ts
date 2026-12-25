@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,73 +22,73 @@ import {
 } from './AppLandingConfigurationFieldDto';
 
 /**
- * SaveAppLandingComponentDto.
+ * Поле SaveAppLandingComponentDto.
  * @export
  * @interface SaveAppLandingComponentDto
  */
 export interface SaveAppLandingComponentDto {
     /**
-     *
+     * Постоянный ключ блока или действия внутри приложения
      * @type {string}
      * @memberof SaveAppLandingComponentDto
      */
     key: string;
     /**
-     * iframe-
+     * Действие обычной кнопки или отдельный iframe-блок
      * @type {string}
      * @memberof SaveAppLandingComponentDto
      */
     kind: SaveAppLandingComponentDtoKindEnum;
     /**
-     * : . null.
+     * Действие по нажатию кнопки: запрос приложению или подписка на сегмент. Для блока — null.
      * @type {string}
      * @memberof SaveAppLandingComponentDto
      */
     buttonMode: SaveAppLandingComponentDtoButtonModeEnum | null;
     /**
-     *
+     * Название в редакторе лендинга
      * @type {string}
      * @memberof SaveAppLandingComponentDto
      */
     title: string;
     /**
-     *
+     * Назначение блока или действия
      * @type {string}
      * @memberof SaveAppLandingComponentDto
      */
     description: string;
     /**
-     *
+     * Доступен для выбора и выполнения на лендингах
      * @type {boolean}
      * @memberof SaveAppLandingComponentDto
      */
     enabled: boolean;
     /**
-     * POST- . iframe-
+     * POST-обработчик отдельного действия. Для подписки и iframe-блока должен быть пустым
      * @type {string}
      * @memberof SaveAppLandingComponentDto
      */
     endpointUrl: string;
     /**
-     * HTTPS- iframe.
+     * HTTPS-адрес iframe. Для действия кнопки должен быть пустым
      * @type {string}
      * @memberof SaveAppLandingComponentDto
      */
     frameUrl: string;
     /**
-     *
+     * Требовать подтверждённую личность посетителя в мессенджере
      * @type {boolean}
      * @memberof SaveAppLandingComponentDto
      */
     requiresIdentity: boolean;
     /**
-     *
+     * Способ настройки в редакторе лендинга
      * @type {string}
      * @memberof SaveAppLandingComponentDto
      */
     configurationMode: SaveAppLandingComponentDtoConfigurationModeEnum;
     /**
-     * ,
+     * Поля, которые заполняет владелец лендинга
      * @type {Array<AppLandingConfigurationFieldDto>}
      * @memberof SaveAppLandingComponentDto
      */

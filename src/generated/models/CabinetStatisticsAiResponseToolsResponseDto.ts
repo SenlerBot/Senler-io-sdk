@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,73 +22,73 @@ import {
 } from './StatisticsAiResponseToolDto';
 
 /**
- * CabinetStatisticsAiResponseToolsResponseDto.
+ * Поле CabinetStatisticsAiResponseToolsResponseDto.
  * @export
  * @interface CabinetStatisticsAiResponseToolsResponseDto
  */
 export interface CabinetStatisticsAiResponseToolsResponseDto {
     /**
-     * . ready items , null
+     * Готовность проекции. При статусе не ready items пуст, а итоговые значения равны null
      * @type {string}
      * @memberof CabinetStatisticsAiResponseToolsResponseDto
      */
     dataStatus: CabinetStatisticsAiResponseToolsResponseDtoDataStatusEnum;
     /**
-     * project_currency_cost
+     * Текущая валюта проекта для project_currency_cost каждой строки
      * @type {string}
      * @memberof CabinetStatisticsAiResponseToolsResponseDto
      */
     projectCurrency: CabinetStatisticsAiResponseToolsResponseDtoProjectCurrencyEnum;
     /**
-     * , AI-;
+     * Детализация включает только инструменты, связанные с завершёнными и сохранёнными AI-ответами; это не все вызовы инструментов проекта
      * @type {string}
      * @memberof CabinetStatisticsAiResponseToolsResponseDto
      */
     attributionScope: CabinetStatisticsAiResponseToolsResponseDtoAttributionScopeEnum;
     /**
-     *
+     * Страница инструментов
      * @type {Array<StatisticsAiResponseToolDto>}
      * @memberof CabinetStatisticsAiResponseToolsResponseDto
      */
     items: Array<StatisticsAiResponseToolDto>;
     /**
-     * identity
+     * Всего identity инструментов в выбранном срезе
      * @type {number}
      * @memberof CabinetStatisticsAiResponseToolsResponseDto
      */
     total: number;
     /**
-     *
+     * Лимит страницы
      * @type {number}
      * @memberof CabinetStatisticsAiResponseToolsResponseDto
      */
     limit: number;
     /**
-     *
+     * Смещение страницы
      * @type {number}
      * @memberof CabinetStatisticsAiResponseToolsResponseDto
      */
     offset: number;
     /**
-     *
+     * Есть следующая страница
      * @type {boolean}
      * @memberof CabinetStatisticsAiResponseToolsResponseDto
      */
     hasMore: boolean;
     /**
-     * , tool identity; null, , ; 1 = 10000 ; : 12.5 = 125000
+     * Сумма кредитов, атрибутированных всем связанным tool identity; null, пока проекция не готова, целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof CabinetStatisticsAiResponseToolsResponseDto
      */
     totalAttributedToolCredits: number | null;
     /**
-     * ; null,
+     * Всего связанных вызовов по всем страницам; null, пока проекция не готова
      * @type {number}
      * @memberof CabinetStatisticsAiResponseToolsResponseDto
      */
     totalLinkedToolCalls: number | null;
     /**
-     * ; null,
+     * Всего неуспешных связанных вызовов; null, пока проекция не готова
      * @type {number}
      * @memberof CabinetStatisticsAiResponseToolsResponseDto
      */

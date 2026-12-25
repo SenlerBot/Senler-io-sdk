@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,43 +22,43 @@ import {
 } from './AppAgentEventResponseDto';
 
 /**
- * AgentInstalledAppEventsGroupDto.
+ * Поле AgentInstalledAppEventsGroupDto.
  * @export
  * @interface AgentInstalledAppEventsGroupDto
  */
 export interface AgentInstalledAppEventsGroupDto {
     /**
-     * ID
+     * ID приложения
      * @type {string}
      * @memberof AgentInstalledAppEventsGroupDto
      */
     appId: string;
     /**
-     * ID
+     * ID установки приложения
      * @type {string}
      * @memberof AgentInstalledAppEventsGroupDto
      */
     installationId: string;
     /**
-     *
+     * Название приложения
      * @type {string}
      * @memberof AgentInstalledAppEventsGroupDto
      */
     appName: string;
     /**
-     * URL
+     * URL иконки приложения
      * @type {string}
      * @memberof AgentInstalledAppEventsGroupDto
      */
     appIconUrl: string | null;
     /**
-     *
+     * Объявленные события
      * @type {Array<AppAgentEventResponseDto>}
      * @memberof AgentInstalledAppEventsGroupDto
      */
     events: Array<AppAgentEventResponseDto>;
     /**
-     * ID ,
+     * ID событий, на которые реагирует агент
      * @type {Array<string>}
      * @memberof AgentInstalledAppEventsGroupDto
      */

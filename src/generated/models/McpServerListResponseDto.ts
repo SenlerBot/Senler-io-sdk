@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,61 +22,61 @@ import {
 } from './ServerListMemberDto';
 
 /**
- * McpServerListResponseDto.
+ * Поле McpServerListResponseDto.
  * @export
  * @interface McpServerListResponseDto
  */
 export interface McpServerListResponseDto {
     /**
-     * ID MCP
+     * ID списка MCP серверов
      * @type {string}
      * @memberof McpServerListResponseDto
      */
     id: string;
     /**
-     * MCP
+     * Название списка MCP серверов
      * @type {string}
      * @memberof McpServerListResponseDto
      */
     name: string;
     /**
-     * MCP
+     * Описание списка MCP серверов
      * @type {string}
      * @memberof McpServerListResponseDto
      */
     description?: string | null;
     /**
-     * MCP . .
+     * MCP серверы в списке. Может быть пустым массивом.
      * @type {Array<ServerListMemberDto>}
      * @memberof McpServerListResponseDto
      */
     servers: Array<ServerListMemberDto>;
     /**
-     * : ID , .
+     * Полный состав набора: ID всех серверов, включая неактивные.
      * @type {Array<string>}
      * @memberof McpServerListResponseDto
      */
     mcpServerIds: Array<string>;
     /**
-     *
+     * Количество серверов в списке
      * @type {number}
      * @memberof McpServerListResponseDto
      */
     serverCount?: number;
     /**
-     *
+     * Дополнительные метаданные
      * @type {{ [key: string]: any; }}
      * @memberof McpServerListResponseDto
      */
     meta?: { [key: string]: any; };
     /**
-     *
+     * Дата и время создания
      * @type {Date}
      * @memberof McpServerListResponseDto
      */
     createdAt: Date;
     /**
-     *
+     * Дата и время последнего обновления
      * @type {Date}
      * @memberof McpServerListResponseDto
      */

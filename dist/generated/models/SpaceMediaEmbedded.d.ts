@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,73 +10,73 @@
  * Do not edit the class manually.
  */
 /**
- * SpaceMediaEmbedded.
+ * Поле SpaceMediaEmbedded.
  * @export
  * @interface SpaceMediaEmbedded
  */
 export interface SpaceMediaEmbedded {
     /**
-     * .
+     * Тип медиафайла.
      * @type {string}
      * @memberof SpaceMediaEmbedded
      */
     type: SpaceMediaEmbeddedTypeEnum;
     /**
-     * .
+     * Ссылка на медиафайл.
      * @type {string}
      * @memberof SpaceMediaEmbedded
      */
     url: string;
     /**
-     * .
+     * Ссылка на миниатюру медиафайла.
      * @type {string}
      * @memberof SpaceMediaEmbedded
      */
     thumbnailUrl?: string;
     /**
-     * .
+     * Ширина изображения или видео в пикселях.
      * @type {number}
      * @memberof SpaceMediaEmbedded
      */
     width?: number;
     /**
-     * .
+     * Высота изображения или видео в пикселях.
      * @type {number}
      * @memberof SpaceMediaEmbedded
      */
     height?: number;
     /**
-     * MIME- , image/png.
+     * MIME-тип файла, например image/png.
      * @type {string}
      * @memberof SpaceMediaEmbedded
      */
     mimeType?: string;
     /**
-     * .
+     * Порядковый номер медиафайла в сообщении.
      * @type {number}
      * @memberof SpaceMediaEmbedded
      */
     position: number;
     /**
-     * .
+     * Подпись к медиафайлу.
      * @type {string}
      * @memberof SpaceMediaEmbedded
      */
     caption?: string;
     /**
-     * ID .
+     * ID медиафайла на внешней платформе.
      * @type {string}
      * @memberof SpaceMediaEmbedded
      */
     sourceId?: string;
     /**
-     * .
+     * Признак обложки.
      * @type {boolean}
      * @memberof SpaceMediaEmbedded
      */
     isCover?: boolean;
     /**
-     * , .
+     * Текст, распознанный на изображении.
      * @type {string}
      * @memberof SpaceMediaEmbedded
      */

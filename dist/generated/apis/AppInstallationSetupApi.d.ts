@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -64,83 +64,83 @@ export interface SetupStepsSubscriptionLinksRequest {
  */
 export declare class AppInstallationSetupApi extends runtime.BaseAPI {
     /**
-     * assign_agent_to_dialog . ; . . installation_id steps[].id assign_agent_to_dialog .
-     *
+     * Выполняет шаг assign_agent_to_dialog существующей установки приложения в проекте. Агент и его роль определены этим шагом; запрос выбирает существующий диалог проекта. Сначала получите установку из списка установленных приложений и её шаги настройки. Используйте installation_id и steps[].id шага типа assign_agent_to_dialog из ответа настройки этой установки.
+     * Назначить агента приложения диалогу на шаге установки
      */
     setupStepsAssignAgentToDialogRaw(requestParameters: SetupStepsAssignAgentToDialogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<InstallationSetupResponseDto>>;
     /**
-     * assign_agent_to_dialog . ; . . installation_id steps[].id assign_agent_to_dialog .
-     *
+     * Выполняет шаг assign_agent_to_dialog существующей установки приложения в проекте. Агент и его роль определены этим шагом; запрос выбирает существующий диалог проекта. Сначала получите установку из списка установленных приложений и её шаги настройки. Используйте installation_id и steps[].id шага типа assign_agent_to_dialog из ответа настройки этой установки.
+     * Назначить агента приложения диалогу на шаге установки
      */
     setupStepsAssignAgentToDialog(requestParameters: SetupStepsAssignAgentToDialogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<InstallationSetupResponseDto>;
     /**
-     * , . API .
-     *
+     * Подключает выбранные документы проекта к сегменту, указанному автором шага. Создание документов выполняется существующим API согласий.
+     * Настроить согласия установленного решения
      */
     setupStepsConfigureConsentsRaw(requestParameters: SetupStepsConfigureConsentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<InstallationSetupResponseDto>>;
     /**
-     * , . API .
-     *
+     * Подключает выбранные документы проекта к сегменту, указанному автором шага. Создание документов выполняется существующим API согласий.
+     * Настроить согласия установленного решения
      */
     setupStepsConfigureConsents(requestParameters: SetupStepsConfigureConsentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<InstallationSetupResponseDto>;
     /**
-     * . .
-     *
+     * Запускает фоновое копирование или подтверждает завершённый импорт. Повторный запрос использует тот же результат.
+     * Создать ресурсы из шаблона решения
      */
     setupStepsCreateFromTemplateRaw(requestParameters: SetupStepsCreateFromTemplateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<InstallationSetupResponseDto>>;
     /**
-     * . .
-     *
+     * Запускает фоновое копирование или подтверждает завершённый импорт. Повторный запрос использует тот же результат.
+     * Создать ресурсы из шаблона решения
      */
     setupStepsCreateFromTemplate(requestParameters: SetupStepsCreateFromTemplateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<InstallationSetupResponseDto>;
     /**
-     * . .
-     *
+     * Отмечает ручной шаг установки выполненным. Текст инструкции задаёт автор при подготовке версии решения.
+     * Подтвердить выполнение инструкции автора при настройке решения
      */
     setupStepsCustomInstructionRaw(requestParameters: SetupStepsCustomInstructionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<InstallationSetupResponseDto>>;
     /**
-     * . .
-     *
+     * Отмечает ручной шаг установки выполненным. Текст инструкции задаёт автор при подготовке версии решения.
+     * Подтвердить выполнение инструкции автора при настройке решения
      */
     setupStepsCustomInstruction(requestParameters: SetupStepsCustomInstructionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<InstallationSetupResponseDto>;
     /**
-     * .
-     *
+     * Сохраняет переданные значения переменных шага в проекте установки и возвращает состояние настройки решения.
+     * Заполнить переменные при настройке установленного решения
      */
     setupStepsFillVariablesRaw(requestParameters: SetupStepsFillVariablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<InstallationSetupResponseDto>>;
     /**
-     * .
-     *
+     * Сохраняет переданные значения переменных шага в проекте установки и возвращает состояние настройки решения.
+     * Заполнить переменные при настройке установленного решения
      */
     setupStepsFillVariables(requestParameters: SetupStepsFillVariablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<InstallationSetupResponseDto>;
     /**
-     * dialog_id contact_id. UUID channel_id. ID .
-     *
+     * Принимает dialog_id или contact_id. С контактом можно передать UUID исходного канала в channel_id. Для доступного контакта находит или создаёт личный диалог и сохраняет ID диалога в переменную решения.
+     * Выбрать получателя на шаге установки
      */
     setupStepsSelectRecipientRaw(requestParameters: SetupStepsSelectRecipientRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<InstallationSetupResponseDto>>;
     /**
-     * dialog_id contact_id. UUID channel_id. ID .
-     *
+     * Принимает dialog_id или contact_id. С контактом можно передать UUID исходного канала в channel_id. Для доступного контакта находит или создаёт личный диалог и сохраняет ID диалога в переменную решения.
+     * Выбрать получателя на шаге установки
      */
     setupStepsSelectRecipient(requestParameters: SetupStepsSelectRecipientRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<InstallationSetupResponseDto>;
     /**
-     * .
-     * set_default_agent
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Отправить только правило шага set_default_agent
      */
     setupStepsSetDefaultAgentRaw(requestParameters: SetupStepsSetDefaultAgentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<InstallationSetupResponseDto>>;
     /**
-     * .
-     * set_default_agent
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Отправить только правило шага set_default_agent
      */
     setupStepsSetDefaultAgent(requestParameters: SetupStepsSetDefaultAgentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<InstallationSetupResponseDto>;
     /**
-     * .
-     * subscription_links
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Отправить только выбор ссылок шага subscription_links
      */
     setupStepsSubscriptionLinksRaw(requestParameters: SetupStepsSubscriptionLinksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<InstallationSetupResponseDto>>;
     /**
-     * .
-     * subscription_links
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Отправить только выбор ссылок шага subscription_links
      */
     setupStepsSubscriptionLinks(requestParameters: SetupStepsSubscriptionLinksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<InstallationSetupResponseDto>;
 }

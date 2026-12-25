@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,37 +22,37 @@ import {
 } from './ProcessResponseDto';
 
 /**
- * ListProcessesResponseDto.
+ * Поле ListProcessesResponseDto.
  * @export
  * @interface ListProcessesResponseDto
  */
 export interface ListProcessesResponseDto {
     /**
-     * next cursor.
+     * Поле next cursor.
      * @type {string}
      * @memberof ListProcessesResponseDto
      */
     nextCursor: string | null;
     /**
-     *
+     * Список процессов
      * @type {Array<ProcessResponseDto>}
      * @memberof ListProcessesResponseDto
      */
     processes: Array<ProcessResponseDto>;
     /**
-     * include_total=true; null, .
+     * Точное количество при include_total=true; null, если подсчёт не запрошен или превысил бюджет времени.
      * @type {number}
      * @memberof ListProcessesResponseDto
      */
     total: number | null;
     /**
-     *
+     * Количество элементов на странице
      * @type {number}
      * @memberof ListProcessesResponseDto
      */
     limit: number;
     /**
-     *
+     * Смещение
      * @type {number}
      * @memberof ListProcessesResponseDto
      */

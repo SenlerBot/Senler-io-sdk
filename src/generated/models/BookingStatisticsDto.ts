@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,67 +22,67 @@ import {
 } from './BookingCurrencyStatisticDto';
 
 /**
- * BookingStatisticsDto.
+ * Поле BookingStatisticsDto.
  * @export
  * @interface BookingStatisticsDto
  */
 export interface BookingStatisticsDto {
     /**
-     *
+     * Количество заявок без листа ожидания
      * @type {number}
      * @memberof BookingStatisticsDto
      */
     appointments: number;
     /**
-     *
+     * Завершённые визиты без повторного подсчёта услуг одного визита
      * @type {number}
      * @memberof BookingStatisticsDto
      */
     completedVisits: number;
     /**
-     *
+     * Количество завершённых услуг по записям
      * @type {number}
      * @memberof BookingStatisticsDto
      */
     completedServices: number;
     /**
-     *
+     * Количество мест в завершённых записях
      * @type {number}
      * @memberof BookingStatisticsDto
      */
     completedSeats: number;
     /**
-     *
+     * Количество отмененных заявок
      * @type {number}
      * @memberof BookingStatisticsDto
      */
     cancelled: number;
     /**
-     *
+     * Количество мест с неявкой
      * @type {number}
      * @memberof BookingStatisticsDto
      */
     noShowSeats: number;
     /**
-     *
+     * Количество заявок в листе ожидания
      * @type {number}
      * @memberof BookingStatisticsDto
      */
     waiting: number;
     /**
-     *
+     * Вместимость неотмененных занятий периода
      * @type {number}
      * @memberof BookingStatisticsDto
      */
     capacity: number;
     /**
-     *
+     * Занятые места неотмененных занятий периода
      * @type {number}
      * @memberof BookingStatisticsDto
      */
     occupiedSeats: number;
     /**
-     *
+     * Стоимость завершенных услуг отдельно по каждой валюте
      * @type {Array<BookingCurrencyStatisticDto>}
      * @memberof BookingStatisticsDto
      */

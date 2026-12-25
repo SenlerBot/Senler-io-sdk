@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -35,43 +35,43 @@ export interface IconUploadUrlRequest {
  */
 export declare class AppsIconApi extends runtime.BaseAPI {
     /**
-     * .
-     *
+     * Удаляет иконку приложения.
+     * Удалить иконку приложения
      */
     deleteIconRaw(requestParameters: DeleteIconRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppResponseDto>>;
     /**
-     * .
-     *
+     * Удаляет иконку приложения.
+     * Удалить иконку приложения
      */
     deleteIcon(requestParameters: DeleteIconRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppResponseDto>;
     /**
-     * .
-     *
+     * Проверяет загруженную иконку и сохраняет ссылку на неё.
+     * Подтвердить загрузку иконки приложения
      */
     iconConfirmRaw(requestParameters: IconConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppResponseDto>>;
     /**
-     * .
-     *
+     * Проверяет загруженную иконку и сохраняет ссылку на неё.
+     * Подтвердить загрузку иконки приложения
      */
     iconConfirm(requestParameters: IconConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppResponseDto>;
     /**
-     * PNG, JPEG WebP, icon_url. JSON- API MCP PUT . 20 40 .
-     * URL attachment_id
+     * Скачивает PNG, JPEG или WebP, сохраняет в хранилище и сразу обновляет icon_url. Полный JSON-вызов для API и MCP без PUT и отдельного подтверждения. Максимум 20 МБ и 40 мегапикселей.
+     * Установить иконку приложения по URL или attachment_id
      */
     iconFromUrlRaw(requestParameters: IconFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppResponseDto>>;
     /**
-     * PNG, JPEG WebP, icon_url. JSON- API MCP PUT . 20 40 .
-     * URL attachment_id
+     * Скачивает PNG, JPEG или WebP, сохраняет в хранилище и сразу обновляет icon_url. Полный JSON-вызов для API и MCP без PUT и отдельного подтверждения. Максимум 20 МБ и 40 мегапикселей.
+     * Установить иконку приложения по URL или attachment_id
      */
     iconFromUrl(requestParameters: IconFromUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppResponseDto>;
     /**
-     * S3- .
-     * S3-
+     * Возвращает временную S3-ссылку для прямой загрузки иконки приложения.
+     * Получить временную S3-ссылку для иконки приложения
      */
     iconUploadUrlRaw(requestParameters: IconUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<S3UploadUrlResponseDto>>;
     /**
-     * S3- .
-     * S3-
+     * Возвращает временную S3-ссылку для прямой загрузки иконки приложения.
+     * Получить временную S3-ссылку для иконки приложения
      */
     iconUploadUrl(requestParameters: IconUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<S3UploadUrlResponseDto>;
 }

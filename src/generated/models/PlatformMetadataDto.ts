@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,79 +22,79 @@ import {
 } from './PlatformIconsDto';
 
 /**
- * PlatformMetadataDto.
+ * Поле PlatformMetadataDto.
  * @export
  * @interface PlatformMetadataDto
  */
 export interface PlatformMetadataDto {
     /**
-     * ID
+     * ID платформы
      * @type {string}
      * @memberof PlatformMetadataDto
      */
     id: PlatformMetadataDtoIdEnum;
     /**
-     *
+     * Название на русском
      * @type {string}
      * @memberof PlatformMetadataDto
      */
     nameRu: string;
     /**
-     *
+     * Название на английском
      * @type {string}
      * @memberof PlatformMetadataDto
      */
     nameEn: string;
     /**
-     *
+     * Описание на русском
      * @type {string}
      * @memberof PlatformMetadataDto
      */
     descriptionRu: string;
     /**
-     *
+     * Описание на английском
      * @type {string}
      * @memberof PlatformMetadataDto
      */
     descriptionEn: string;
     /**
-     *
+     * Иконки платформы
      * @type {PlatformIconsDto}
      * @memberof PlatformMetadataDto
      */
     icons: PlatformIconsDto;
     /**
-     * URL
+     * URL платформы
      * @type {string}
      * @memberof PlatformMetadataDto
      */
     platformUrl: string;
     /**
-     * (HEX)
+     * Фирменный цвет платформы (HEX)
      * @type {string}
      * @memberof PlatformMetadataDto
      */
     color: string;
     /**
-     *
+     * Активна ли платформа
      * @type {boolean}
      * @memberof PlatformMetadataDto
      */
     isActive: boolean;
     /**
-     *
+     * Платформа находится в разработке
      * @type {boolean}
      * @memberof PlatformMetadataDto
      */
     isDevelopment: boolean;
     /**
-     *
+     * Массовые рассылки доступны для каналов платформы
      * @type {boolean}
      * @memberof PlatformMetadataDto
      */
     deliverySupported: boolean;
     /**
-     *
+     * Тестовая отправка рассылки доступна для каналов платформы
      * @type {boolean}
      * @memberof PlatformMetadataDto
      */

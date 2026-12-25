@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,55 +14,55 @@
 
 import { mapValues } from '../runtime';
 /**
- * PendingSegmentResponseDto.
+ * Поле PendingSegmentResponseDto.
  * @export
  * @interface PendingSegmentResponseDto
  */
 export interface PendingSegmentResponseDto {
     /**
-     * ID
+     * ID сегмента
      * @type {string}
      * @memberof PendingSegmentResponseDto
      */
     segmentId: string;
     /**
-     *
+     * Источник попытки вступления
      * @type {string}
      * @memberof PendingSegmentResponseDto
      */
     source: string;
     /**
-     *
+     * Причина попытки вступления
      * @type {string}
      * @memberof PendingSegmentResponseDto
      */
     reason: string;
     /**
-     * UUID -
+     * UUID канала-источника
      * @type {string}
      * @memberof PendingSegmentResponseDto
      */
     sourceChannelId?: string | null;
     /**
-     *
+     * Данные источника попытки вступления
      * @type {{ [key: string]: any; }}
      * @memberof PendingSegmentResponseDto
      */
     sourcePayload?: { [key: string]: any; } | null;
     /**
-     *
+     * Время первой попытки
      * @type {Date}
      * @memberof PendingSegmentResponseDto
      */
     requestedAt: Date;
     /**
-     *
+     * Время последней попытки
      * @type {Date}
      * @memberof PendingSegmentResponseDto
      */
     lastRequestedAt: Date;
     /**
-     *
+     * Время последней отправки запроса
      * @type {Date}
      * @memberof PendingSegmentResponseDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,19 +14,19 @@
 
 import { mapValues } from '../runtime';
 /**
- * UpdateIncomingStoragePolicyDto.
+ * Поле UpdateIncomingStoragePolicyDto.
  * @export
  * @interface UpdateIncomingStoragePolicyDto
  */
 export interface UpdateIncomingStoragePolicyDto {
     /**
-     * , %. . .
+     * Доля хранилища для вложений сообщений, %. Важные файлы ограничены оставшейся долей. Группы не используют место друг друга.
      * @type {number}
      * @memberof UpdateIncomingStoragePolicyDto
      */
     incomingLimitPercent: number;
     /**
-     * . 24 .
+     * При нехватке места удалять самые старые вложения сообщений. Файлы защищены первые 24 часа после успешной загрузки.
      * @type {boolean}
      * @memberof UpdateIncomingStoragePolicyDto
      */

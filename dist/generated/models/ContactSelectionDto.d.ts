@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * ContactSelectionDto.
+ * Поле ContactSelectionDto.
  * @export
  * @interface ContactSelectionDto
  */
 export interface ContactSelectionDto {
     /**
-     *
+     * Число уникальных доступных контактов на момент создания
      * @type {number}
      * @memberof ContactSelectionDto
      */
     total: number;
     /**
-     * filters.selection_ref . total = 0 .
+     * Код выборки для filters.selection_ref при поиске контактов. При total = 0 отсутствует.
      * @type {string}
      * @memberof ContactSelectionDto
      */
     selectionRef?: string;
     /**
-     * UTC. .
+     * Время окончания доступа к выборке в UTC. Просмотр не продлевает срок.
      * @type {Date}
      * @memberof ContactSelectionDto
      */

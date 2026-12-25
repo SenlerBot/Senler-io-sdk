@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,19 +10,19 @@
  * Do not edit the class manually.
  */
 /**
- * AppDocumentationOrderItemDto.
+ * Поле AppDocumentationOrderItemDto.
  * @export
  * @interface AppDocumentationOrderItemDto
  */
 export interface AppDocumentationOrderItemDto {
     /**
-     *
+     * Тип элемента публичного меню
      * @type {string}
      * @memberof AppDocumentationOrderItemDto
      */
     resourceType: AppDocumentationOrderItemDtoResourceTypeEnum;
     /**
-     * UUID Markdown-
+     * UUID папки или логической Markdown-страницы
      * @type {string}
      * @memberof AppDocumentationOrderItemDto
      */

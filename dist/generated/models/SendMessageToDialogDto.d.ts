@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -13,67 +13,67 @@ import type { MessageAttachmentReferenceDto } from './MessageAttachmentReference
 import type { WhatsAppTemplateInputDto } from './WhatsAppTemplateInputDto';
 import type { MessageButtonDto } from './MessageButtonDto';
 /**
- * SendMessageToDialogDto.
+ * Поле SendMessageToDialogDto.
  * @export
  * @interface SendMessageToDialogDto
  */
 export interface SendMessageToDialogDto {
     /**
-     * content, . plain_text ; markdown , , , , <u></u> <spoiler> </spoiler>. .
+     * Формат исходного content, независимо от канала. plain_text сохраняет символы буквально; markdown поддерживает списки, таблицы, ссылки, код, <u>подчёркивание</u> и <spoiler>скрытый текст</spoiler>. При редактировании без этого поля сохраняется текущий формат сообщения.
      * @type {string}
      * @memberof SendMessageToDialogDto
      */
     contentFormat?: SendMessageToDialogDtoContentFormatEnum;
     /**
-     *
+     * Сделка контакта в текущем диалоге
      * @type {string}
      * @memberof SendMessageToDialogDto
      */
     dealId?: string;
     /**
-     * WhatsApp. ; .
+     * Одобренный шаблон WhatsApp. Текст формирует сервер; вложение используется как заголовок шаблона.
      * @type {WhatsAppTemplateInputDto}
      * @memberof SendMessageToDialogDto
      */
     whatsappTemplate?: WhatsAppTemplateInputDto;
     /**
-     *
+     * Содержимое сообщения
      * @type {string}
      * @memberof SendMessageToDialogDto
      */
     content: string;
     /**
-     * . .
+     * Отключить карточки предпросмотра ссылок в поддерживаемых каналах. Ссылки остаются кликабельными.
      * @type {boolean}
      * @memberof SendMessageToDialogDto
      */
     disableLinkPreview?: boolean;
     /**
-     *
+     * Тип клиента
      * @type {string}
      * @memberof SendMessageToDialogDto
      */
     clientType?: SendMessageToDialogDtoClientTypeEnum;
     /**
-     * . .
+     * Ключ идемпотентности. Повторный запрос с тем же ключом в этом диалоге возвращает ранее созданное сообщение без повторной отправки.
      * @type {string}
      * @memberof SendMessageToDialogDto
      */
     idempotencyKey?: string;
     /**
-     * . fileId confirm; .
+     * Подтверждённые вложения. Передавайте только fileId из ответа confirm; сервер проверит владельца и цель загрузки.
      * @type {Array<MessageAttachmentReferenceDto>}
      * @memberof SendMessageToDialogDto
      */
     attachments?: Array<MessageAttachmentReferenceDto>;
     /**
-     * .
+     * Кнопки сообщения.
      * @type {Array<MessageButtonDto>}
      * @memberof SendMessageToDialogDto
      */
     buttons?: Array<MessageButtonDto>;
     /**
-     * ID ,
+     * ID события, на которое отвечает сообщение
      * @type {string}
      * @memberof SendMessageToDialogDto
      */

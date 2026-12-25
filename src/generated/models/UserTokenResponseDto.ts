@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,49 +14,49 @@
 
 import { mapValues } from '../runtime';
 /**
- * UserTokenResponseDto.
+ * Поле UserTokenResponseDto.
  * @export
  * @interface UserTokenResponseDto
  */
 export interface UserTokenResponseDto {
     /**
-     * JWT- OAuth
+     * JWT-токен доступа OAuth
      * @type {string}
      * @memberof UserTokenResponseDto
      */
     accessToken: string;
     /**
-     * . Bearer.
+     * Тип токена. Всегда Bearer.
      * @type {string}
      * @memberof UserTokenResponseDto
      */
     tokenType: string;
     /**
-     * . .
+     * Срок действия токена доступа в секундах. Пользовательский токен короткоживущий.
      * @type {number}
      * @memberof UserTokenResponseDto
      */
     expiresIn: number;
     /**
-     * OAuth
+     * Токен обновления OAuth
      * @type {string}
      * @memberof UserTokenResponseDto
      */
     refreshToken: string;
     /**
-     *
+     * Выданные права доступа через пробел
      * @type {string}
      * @memberof UserTokenResponseDto
      */
     scope: string;
     /**
-     * OAuth-
+     * Пользовательский OAuth-доступ
      * @type {string}
      * @memberof UserTokenResponseDto
      */
     subject: UserTokenResponseDtoSubjectEnum;
     /**
-     * ID OAuth-
+     * ID пользователя пользовательского OAuth-доступа
      * @type {string}
      * @memberof UserTokenResponseDto
      */

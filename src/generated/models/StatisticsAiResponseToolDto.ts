@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,79 +14,79 @@
 
 import { mapValues } from '../runtime';
 /**
- * StatisticsAiResponseToolDto.
+ * Поле StatisticsAiResponseToolDto.
  * @export
  * @interface StatisticsAiResponseToolDto
  */
 export interface StatisticsAiResponseToolDto {
     /**
-     * ; identity legacy-
+     * Имя инструмента; пустая строка означает отсутствующую identity в legacy-событии
      * @type {string}
      * @memberof StatisticsAiResponseToolDto
      */
     name: string;
     /**
-     * ; null,
+     * Тип инструмента; null, если событие не содержит классификацию
      * @type {string}
      * @memberof StatisticsAiResponseToolDto
      */
     kind: StatisticsAiResponseToolDtoKindEnum | null;
     /**
-     * ; null
+     * Категория инструмента; null для неклассифицированного события
      * @type {string}
      * @memberof StatisticsAiResponseToolDto
      */
     category: StatisticsAiResponseToolDtoCategoryEnum | null;
     /**
-     * ID MCP-; null MCP-
+     * ID MCP-сервера; null для встроенных инструментов и вызовов без MCP-сервера
      * @type {string}
      * @memberof StatisticsAiResponseToolDto
      */
     mcpServerId: string | null;
     /**
-     * MCP- ; null,
+     * Название MCP-сервера в этом проекте; null, если сервер не определён или удалён
      * @type {string}
      * @memberof StatisticsAiResponseToolDto
      */
     mcpServerName: string | null;
     /**
-     * method_name MCP- execute. , . Null
+     * Запрошенный method_name внутри MCP-инструмента execute. Это отдельная детализация одного вызова, а не дополнительная операция. Null для прямых инструментов или когда метод не записан в статистике
      * @type {string}
      * @memberof StatisticsAiResponseToolDto
      */
     methodName: string | null;
     /**
-     *
+     * Число связанных вызовов
      * @type {number}
      * @memberof StatisticsAiResponseToolDto
      */
     calls: number;
     /**
-     *
+     * Число неуспешных связанных вызовов
      * @type {number}
      * @memberof StatisticsAiResponseToolDto
      */
     failedCalls: number;
     /**
-     * , , ; 1 = 10000 ; : 12.5 = 125000
+     * Кредиты, атрибутированные этим вызовам, целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof StatisticsAiResponseToolDto
      */
     credits: number;
     /**
-     * credits event-time credit_rate; , (/); : 1.25 = 125
+     * Технический денежный эквивалент credits по внутреннему event-time credit_rate; не является стоимостью по оплаченному тарифу, целое число в минимальной единице валюты (цент/копейка); пример: 1.25 = 125
      * @type {number}
      * @memberof StatisticsAiResponseToolDto
      */
     projectCurrencyCost: number;
     /**
-     * credits - , event-time , ; 1 = 10000 ; : 12.5 = 125000
+     * Часть credits без надёжного денежного эквивалента из-за другой валюты, смешанного контекста или отсутствующего event-time курса, целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof StatisticsAiResponseToolDto
      */
     excludedFromProjectCurrencyCredits: number;
     /**
-     * credits total_attributed_tool_credits, %. , 100%
+     * Доля credits инструмента от total_attributed_tool_credits, %. Округляется до двух знаков, поэтому сумма строк может не равняться ровно 100%
      * @type {number}
      * @memberof StatisticsAiResponseToolDto
      */

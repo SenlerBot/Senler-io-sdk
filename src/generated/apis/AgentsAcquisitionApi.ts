@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -45,8 +46,8 @@ export interface UpdateAcquisitionSegmentDraftRequest {
 export class AgentsAcquisitionApi extends runtime.BaseAPI {
 
     /**
-     * . , version_id: null, revision: 0 has_unpublished_changes: false. version_id revision . version_id consent_prompt_text null.
-     *
+     * Возвращает настройки подписки из черновика агента. Если черновика нет, возвращает опубликованные настройки с version_id: null, revision: 0 и has_unpublished_changes: false. Для сохранения используйте version_id и revision из этого ответа. Поля version_id и consent_prompt_text присутствуют и могут иметь значение null.
+     * Получить черновик соглашений сегмента агента
      */
     async getAcquisitionSegmentDraftRaw(requestParameters: GetAcquisitionSegmentDraftRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentSegmentDraftResponseDto>> {
         if (requestParameters['agentId'] == null) {
@@ -64,24 +65,7 @@ export class AgentsAcquisitionApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{agentId}/acquisition/segment-draft`.replace(`{${"agentId"}}`, encodeURIComponent(String(requestParameters['agentId']))),
             method: 'GET',
@@ -93,8 +77,8 @@ export class AgentsAcquisitionApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , version_id: null, revision: 0 has_unpublished_changes: false. version_id revision . version_id consent_prompt_text null.
-     *
+     * Возвращает настройки подписки из черновика агента. Если черновика нет, возвращает опубликованные настройки с version_id: null, revision: 0 и has_unpublished_changes: false. Для сохранения используйте version_id и revision из этого ответа. Поля version_id и consent_prompt_text присутствуют и могут иметь значение null.
+     * Получить черновик соглашений сегмента агента
      */
     async getAcquisitionSegmentDraft(requestParameters: GetAcquisitionSegmentDraftRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentSegmentDraftResponseDto> {
         const response = await this.getAcquisitionSegmentDraftRaw(requestParameters, initOverrides);
@@ -102,8 +86,8 @@ export class AgentsAcquisitionApi extends runtime.BaseAPI {
     }
 
     /**
-     * ; . , . expected_version_id expected_revision : , null 0. HTTP 409: . HTTP 409 , , . , version_id: null, revision: 0 has_unpublished_changes: false. ID ; .
-     *
+     * Заменяет настройки подписки в черновике; изменения становятся публичными при публикации агента. Передайте полный список соглашений, текст и роль агента. expected_version_id и expected_revision должны совпадать с последним чтением: если черновика нет, это null и 0. При параллельном изменении возвращается HTTP 409: перечитайте настройки и согласуйте правки перед повтором. HTTP 409 также возвращается для агента, установленного из приложения, — его ресурсы доступны только для чтения. Если настройки совпадают с опубликованными, черновик удаляется и возвращаются version_id: null, revision: 0 и has_unpublished_changes: false. ID в примерах вымышлены; замените их значениями своего проекта.
+     * Сохранить соглашения в черновик сегмента агента
      */
     async updateAcquisitionSegmentDraftRaw(requestParameters: UpdateAcquisitionSegmentDraftRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AgentSegmentDraftResponseDto>> {
         if (requestParameters['agentId'] == null) {
@@ -130,24 +114,7 @@ export class AgentsAcquisitionApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_agents"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_agents"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_agents"]],["oauth2-user",["can_manage_agents"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/agents/{agentId}/acquisition/segment-draft`.replace(`{${"agentId"}}`, encodeURIComponent(String(requestParameters['agentId']))),
             method: 'PATCH',
@@ -160,8 +127,8 @@ export class AgentsAcquisitionApi extends runtime.BaseAPI {
     }
 
     /**
-     * ; . , . expected_version_id expected_revision : , null 0. HTTP 409: . HTTP 409 , , . , version_id: null, revision: 0 has_unpublished_changes: false. ID ; .
-     *
+     * Заменяет настройки подписки в черновике; изменения становятся публичными при публикации агента. Передайте полный список соглашений, текст и роль агента. expected_version_id и expected_revision должны совпадать с последним чтением: если черновика нет, это null и 0. При параллельном изменении возвращается HTTP 409: перечитайте настройки и согласуйте правки перед повтором. HTTP 409 также возвращается для агента, установленного из приложения, — его ресурсы доступны только для чтения. Если настройки совпадают с опубликованными, черновик удаляется и возвращаются version_id: null, revision: 0 и has_unpublished_changes: false. ID в примерах вымышлены; замените их значениями своего проекта.
+     * Сохранить соглашения в черновик сегмента агента
      */
     async updateAcquisitionSegmentDraft(requestParameters: UpdateAcquisitionSegmentDraftRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AgentSegmentDraftResponseDto> {
         const response = await this.updateAcquisitionSegmentDraftRaw(requestParameters, initOverrides);

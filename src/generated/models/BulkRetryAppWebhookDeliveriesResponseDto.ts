@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,25 +29,25 @@ import {
 } from './BulkRetryAppWebhookDeliveryFailureDto';
 
 /**
- * BulkRetryAppWebhookDeliveriesResponseDto.
+ * Поле BulkRetryAppWebhookDeliveriesResponseDto.
  * @export
  * @interface BulkRetryAppWebhookDeliveriesResponseDto
  */
 export interface BulkRetryAppWebhookDeliveriesResponseDto {
     /**
-     * requested count.
+     * Поле requested count.
      * @type {number}
      * @memberof BulkRetryAppWebhookDeliveriesResponseDto
      */
     requestedCount: number;
     /**
-     * created operations.
+     * Список значений поля created operations.
      * @type {Array<ReplayAppWebhookDeliveryResponseDto>}
      * @memberof BulkRetryAppWebhookDeliveriesResponseDto
      */
     createdOperations: Array<ReplayAppWebhookDeliveryResponseDto>;
     /**
-     * failed items.
+     * Список значений поля failed items.
      * @type {Array<BulkRetryAppWebhookDeliveryFailureDto>}
      * @memberof BulkRetryAppWebhookDeliveriesResponseDto
      */

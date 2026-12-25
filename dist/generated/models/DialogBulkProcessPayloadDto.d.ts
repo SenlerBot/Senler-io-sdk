@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,91 +11,91 @@
  */
 import type { DialogBulkFiltersDto } from './DialogBulkFiltersDto';
 /**
- * DialogBulkProcessPayloadDto.
+ * Поле DialogBulkProcessPayloadDto.
  * @export
  * @interface DialogBulkProcessPayloadDto
  */
 export interface DialogBulkProcessPayloadDto {
     /**
-     * . .
+     * Уникальный ключ отправки формы. Повтор запроса возвращает тот же процесс.
      * @type {string}
      * @memberof DialogBulkProcessPayloadDto
      */
     requestId: string;
     /**
-     *
+     * Проект диалогов
      * @type {string}
      * @memberof DialogBulkProcessPayloadDto
      */
     projectId: string;
     /**
-     *
+     * Массовое действие
      * @type {string}
      * @memberof DialogBulkProcessPayloadDto
      */
     action: DialogBulkProcessPayloadDtoActionEnum;
     /**
-     * ,
+     * Текущая выборка или весь проект, включая архив и тестовые диалоги
      * @type {string}
      * @memberof DialogBulkProcessPayloadDto
      */
     scope: DialogBulkProcessPayloadDtoScopeEnum;
     /**
-     * . . unarchive filtered status: archived.
+     * Фильтры текущего списка. Пагинация не ограничивает массовую операцию. Для unarchive с областью filtered требуется status: archived.
      * @type {DialogBulkFiltersDto}
      * @memberof DialogBulkProcessPayloadDto
      */
     filters: DialogBulkFiltersDto;
     /**
-     * . .
+     * Агент для назначения или снятия. Без агента снимается выбранная роль либо все роли.
      * @type {string}
      * @memberof DialogBulkProcessPayloadDto
      */
     agentId?: string;
     /**
-     * . .
+     * Роль агента. При снятии отсутствие роли означает обе роли.
      * @type {string}
      * @memberof DialogBulkProcessPayloadDto
      */
     agentRole?: DialogBulkProcessPayloadDtoAgentRoleEnum;
     /**
-     *
+     * Заменять занятую роль при назначении
      * @type {boolean}
      * @memberof DialogBulkProcessPayloadDto
      */
     replaceExisting?: boolean;
     /**
-     * ; AI-
+     * Дополнительно вызвать назначенного агента; может отправлять сообщения и расходовать AI-баланс
      * @type {boolean}
      * @memberof DialogBulkProcessPayloadDto
      */
     invokeAgent?: boolean;
     /**
-     *
+     * Запретить автоматическое назначение после снятия агентов
      * @type {boolean}
      * @memberof DialogBulkProcessPayloadDto
      */
     disableAutoAssign?: boolean;
     /**
-     * . .
+     * Автоматизация. Для остановки отсутствие значения означает все автоматизации.
      * @type {string}
      * @memberof DialogBulkProcessPayloadDto
      */
     automationId?: string;
     /**
-     * , . . .
+     * Разрешить ещё один запуск для уже добавленного контакта, в том числе после завершения процесса. Участие и очередь проверяются во всех диалогах контакта. Текущий процесс продолжится параллельно.
      * @type {boolean}
      * @memberof DialogBulkProcessPayloadDto
      */
     repeatActiveAutomation?: boolean;
     /**
-     *
+     * Подготовка выборки или выполнение действия
      * @type {string}
      * @memberof DialogBulkProcessPayloadDto
      */
     phase: DialogBulkProcessPayloadDtoPhaseEnum;
     /**
-     *
+     * Неизменная граница прочтения и выбора новых записей
      * @type {Date}
      * @memberof DialogBulkProcessPayloadDto
      */

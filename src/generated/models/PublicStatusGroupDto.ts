@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,31 +22,31 @@ import {
 } from './PublicStatusComponentDto';
 
 /**
- * PublicStatusGroupDto.
+ * Поле PublicStatusGroupDto.
  * @export
  * @interface PublicStatusGroupDto
  */
 export interface PublicStatusGroupDto {
     /**
-     * .
+     * Стабильный идентификатор группы функций.
      * @type {string}
      * @memberof PublicStatusGroupDto
      */
     id: string;
     /**
-     * .
+     * Название группы функций.
      * @type {string}
      * @memberof PublicStatusGroupDto
      */
     name: string;
     /**
-     * .
+     * Наиболее проблемное текущее состояние среди функций группы.
      * @type {string}
      * @memberof PublicStatusGroupDto
      */
     status: PublicStatusGroupDtoStatusEnum;
     /**
-     * .
+     * Клиентские функции группы.
      * @type {Array<PublicStatusComponentDto>}
      * @memberof PublicStatusGroupDto
      */

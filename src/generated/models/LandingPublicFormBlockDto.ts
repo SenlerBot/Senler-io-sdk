@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -43,13 +43,13 @@ import {
 } from './SegmentConsentSnapshotDto';
 
 /**
- * LandingPublicFormBlockDto.
+ * Поле LandingPublicFormBlockDto.
  * @export
  * @interface LandingPublicFormBlockDto
  */
 export interface LandingPublicFormBlockDto {
     /**
-     * ID
+     * Стабильный ID блока
      * @type {string}
      * @memberof LandingPublicFormBlockDto
      */
@@ -61,37 +61,37 @@ export interface LandingPublicFormBlockDto {
      */
     action: LandingPublicHtmlBlockDtoAction | null;
     /**
-     *
+     * Аккаунт посетителя подтверждён каналом
      * @type {boolean}
      * @memberof LandingPublicFormBlockDto
      */
     identified?: boolean;
     /**
-     *
+     * Доступные каналы для открытия формы
      * @type {Array<LandingAvailableChannelSubscriptionCapabilityDto>}
      * @memberof LandingPublicFormBlockDto
      */
     channels?: Array<LandingAvailableChannelSubscriptionCapabilityDto>;
     /**
-     *
+     * Версия соглашений
      * @type {string}
      * @memberof LandingPublicFormBlockDto
      */
     consentVersion?: string;
     /**
-     *
+     * Соглашения для подписки
      * @type {Array<SegmentConsentSnapshotDto>}
      * @memberof LandingPublicFormBlockDto
      */
     requiredConsents?: Array<SegmentConsentSnapshotDto>;
     /**
-     * : form.
+     * Допустимые значения: form.
      * @type {string}
      * @memberof LandingPublicFormBlockDto
      */
     type: LandingPublicFormBlockDtoTypeEnum;
     /**
-     *
+     * Содержимое блока и настройки формы
      * @type {LandingFormPayloadDto}
      * @memberof LandingPublicFormBlockDto
      */

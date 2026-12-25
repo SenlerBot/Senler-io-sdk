@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,49 +29,49 @@ import {
 } from './AutomationPaymentTestSampleDto';
 
 /**
- * SimulateAutomationTriggerTestEventPayloadDto.
+ * Поле SimulateAutomationTriggerTestEventPayloadDto.
  * @export
  * @interface SimulateAutomationTriggerTestEventPayloadDto
  */
 export interface SimulateAutomationTriggerTestEventPayloadDto {
     /**
-     * telegram_post_stars UUID , .
+     * Для telegram_post_stars обязателен UUID подключения бота, получившего событие.
      * @type {string}
      * @memberof SimulateAutomationTriggerTestEventPayloadDto
      */
     channelId?: string;
     /**
-     * telegram_post_stars .
+     * Для telegram_post_stars обязательны данные публикации и количество звёзд.
      * @type {TelegramPostStarsTestSampleDto}
      * @memberof SimulateAutomationTriggerTestEventPayloadDto
      */
     post?: TelegramPostStarsTestSampleDto;
     /**
-     * payment_received . payment.channel_id.
+     * Для payment_received обязателен пример платежа. Канал события берётся из payment.channel_id.
      * @type {AutomationPaymentTestSampleDto}
      * @memberof SimulateAutomationTriggerTestEventPayloadDto
      */
     payment?: AutomationPaymentTestSampleDto;
     /**
-     * . .
+     * Параметр кнопки «Начать». Не указывайте для нажатия без параметра.
      * @type {string}
      * @memberof SimulateAutomationTriggerTestEventPayloadDto
      */
     startPayload?: string;
     /**
-     * reaction_added/reaction_removed.
+     * Значение реакции для reaction_added/reaction_removed.
      * @type {string}
      * @memberof SimulateAutomationTriggerTestEventPayloadDto
      */
     reactionValue?: string;
     /**
-     * segment_subscribed.
+     * Сегмент для segment_subscribed.
      * @type {string}
      * @memberof SimulateAutomationTriggerTestEventPayloadDto
      */
     segmentId?: string;
     /**
-     * app_event_received.
+     * Тестовые данные события приложения для app_event_received.
      * @type {object}
      * @memberof SimulateAutomationTriggerTestEventPayloadDto
      */

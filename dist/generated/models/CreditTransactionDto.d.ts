@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,91 +14,91 @@ import type { LocalizedTextDto } from './LocalizedTextDto';
 import type { CreditTransactionDtoDetailsByModelValue } from './CreditTransactionDtoDetailsByModelValue';
 import type { CreditTransactionDtoDetailsByAgentValue } from './CreditTransactionDtoDetailsByAgentValue';
 /**
- * CreditTransactionDto.
+ * Поле CreditTransactionDto.
  * @export
  * @interface CreditTransactionDto
  */
 export interface CreditTransactionDto {
     /**
-     * ID
+     * ID транзакции
      * @type {string}
      * @memberof CreditTransactionDto
      */
     id: string;
     /**
-     *
+     * Тип операции
      * @type {string}
      * @memberof CreditTransactionDto
      */
     type: CreditTransactionDtoTypeEnum;
     /**
-     * pending ; completed
+     * pending — расход ещё накапливается; completed — итоговая транзакция
      * @type {string}
      * @memberof CreditTransactionDto
      */
     status: CreditTransactionDtoStatusEnum;
     /**
-     * (+ , ); pending , ; 1 = 10000 ; : 12.5 = 125000
+     * Кредиты (+ начисление, − списание); для pending — уже накопленный расход, целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof CreditTransactionDto
      */
     creditsAmount: number;
     /**
-     * , ; 1 = 10000 ; : 12.5 = 125000
+     * Тарифные кредиты до операции, целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof CreditTransactionDto
      */
     tariffCreditsBefore: number;
     /**
-     * , ; 1 = 10000 ; : 12.5 = 125000
+     * Тарифные кредиты после операции, целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof CreditTransactionDto
      */
     tariffCreditsAfter: number;
     /**
-     * ( ), ; 1 = 10000 ; : 12.5 = 125000
+     * Докупленные кредиты до операции (может быть отрицательным), целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof CreditTransactionDto
      */
     purchasedCreditsBefore: number;
     /**
-     * ( ), ; 1 = 10000 ; : 12.5 = 125000
+     * Докупленные кредиты после операции (может быть отрицательным), целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof CreditTransactionDto
      */
     purchasedCreditsAfter: number;
     /**
-     * . , .
+     * Клиентская оценка стоимости. Для ответа о расходах используйте только это поле, а не внутренние денежные эквиваленты статистики.
      * @type {CustomerCostEstimateDto}
      * @memberof CreditTransactionDto
      */
     customerCostEstimate: CustomerCostEstimateDto;
     /**
-     * ( usage)
+     * Начало периода (для usage)
      * @type {Date}
      * @memberof CreditTransactionDto
      */
     periodStart: Date | null;
     /**
-     * ( usage)
+     * Конец периода (для usage)
      * @type {Date}
      * @memberof CreditTransactionDto
      */
     periodEnd: Date | null;
     /**
-     * usage- ( usage)
+     * Количество usage-событий (для usage)
      * @type {number}
      * @memberof CreditTransactionDto
      */
     usageEventsCount?: number;
     /**
-     * ( usage)
+     * Общее количество токенов (для usage)
      * @type {number}
      * @memberof CreditTransactionDto
      */
     totalTokens?: number;
     /**
-     * ( UUID )
+     * Детализация по агентам (ключи — UUID агентов)
      * @type {{ [key: string]: CreditTransactionDtoDetailsByAgentValue; }}
      * @memberof CreditTransactionDto
      */
@@ -106,7 +106,7 @@ export interface CreditTransactionDto {
         [key: string]: CreditTransactionDtoDetailsByAgentValue;
     } | null;
     /**
-     *
+     * Детализация по моделям
      * @type {{ [key: string]: CreditTransactionDtoDetailsByModelValue; }}
      * @memberof CreditTransactionDto
      */
@@ -114,19 +114,19 @@ export interface CreditTransactionDto {
         [key: string]: CreditTransactionDtoDetailsByModelValue;
     } | null;
     /**
-     * ( tariff_grant)
+     * Название тарифа (для tariff_grant)
      * @type {LocalizedTextDto}
      * @memberof CreditTransactionDto
      */
     tariffName?: LocalizedTextDto | null;
     /**
-     * ( purchase/auto_purchase)
+     * Название дополнения с кредитами (для purchase/auto_purchase)
      * @type {LocalizedTextDto}
      * @memberof CreditTransactionDto
      */
     addonName?: LocalizedTextDto | null;
     /**
-     *
+     * Дата создания
      * @type {Date}
      * @memberof CreditTransactionDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,37 +22,37 @@ import {
 } from './PaymentCheckoutDto';
 
 /**
- * SubscriptionChangeConfirmResponseDto.
+ * Поле SubscriptionChangeConfirmResponseDto.
  * @export
  * @interface SubscriptionChangeConfirmResponseDto
  */
 export interface SubscriptionChangeConfirmResponseDto {
     /**
-     * : completed, scheduled, checkout_required.
+     * Допустимые значения: completed, scheduled, checkout_required.
      * @type {string}
      * @memberof SubscriptionChangeConfirmResponseDto
      */
     status: SubscriptionChangeConfirmResponseDtoStatusEnum;
     /**
-     * invoice id.
+     * Поле invoice id.
      * @type {string}
      * @memberof SubscriptionChangeConfirmResponseDto
      */
     invoiceId: string | null;
     /**
-     * order id.
+     * Поле order id.
      * @type {string}
      * @memberof SubscriptionChangeConfirmResponseDto
      */
     orderId: string | null;
     /**
-     * checkout.
+     * Поле checkout.
      * @type {PaymentCheckoutDto}
      * @memberof SubscriptionChangeConfirmResponseDto
      */
     checkout: PaymentCheckoutDto | null;
     /**
-     * effective at.
+     * Поле effective at.
      * @type {Date}
      * @memberof SubscriptionChangeConfirmResponseDto
      */

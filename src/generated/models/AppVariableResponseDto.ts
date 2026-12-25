@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,49 +14,49 @@
 
 import { mapValues } from '../runtime';
 /**
- * AppVariableResponseDto.
+ * Поле AppVariableResponseDto.
  * @export
  * @interface AppVariableResponseDto
  */
 export interface AppVariableResponseDto {
     /**
-     * ID
+     * ID переменной
      * @type {string}
      * @memberof AppVariableResponseDto
      */
     id: string;
     /**
-     * ID
+     * ID приложения
      * @type {string}
      * @memberof AppVariableResponseDto
      */
     appId: string;
     /**
-     *
+     * Ключ переменной
      * @type {string}
      * @memberof AppVariableResponseDto
      */
     key: string;
     /**
-     *  (mixed type)
+     * Значение переменной (mixed type)
      * @type {{ [key: string]: any; }}
      * @memberof AppVariableResponseDto
      */
     value: { [key: string]: any; };
     /**
-     *
+     * Описание переменной
      * @type {string}
      * @memberof AppVariableResponseDto
      */
     description?: string;
     /**
-     *
+     * Дата и время создания переменной
      * @type {Date}
      * @memberof AppVariableResponseDto
      */
     createdAt: Date;
     /**
-     *
+     * Дата и время последнего обновления переменной
      * @type {Date}
      * @memberof AppVariableResponseDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,55 +14,55 @@
 
 import { mapValues } from '../runtime';
 /**
- * ChannelMigrationPayloadMigrationDto.
+ * Поле ChannelMigrationPayloadMigrationDto.
  * @export
  * @interface ChannelMigrationPayloadMigrationDto
  */
 export interface ChannelMigrationPayloadMigrationDto {
     /**
-     * ID
+     * ID старого канала
      * @type {string}
      * @memberof ChannelMigrationPayloadMigrationDto
      */
     oldChannelId: string;
     /**
-     * ID
+     * ID нового канала
      * @type {string}
      * @memberof ChannelMigrationPayloadMigrationDto
      */
     newChannelId: string;
     /**
-     * ID
+     * ID старого проекта
      * @type {string}
      * @memberof ChannelMigrationPayloadMigrationDto
      */
     oldProjectId: string;
     /**
-     * ID
+     * ID нового проекта
      * @type {string}
      * @memberof ChannelMigrationPayloadMigrationDto
      */
     newProjectId: string;
     /**
-     *
+     * Опция истории для миграции
      * @type {string}
      * @memberof ChannelMigrationPayloadMigrationDto
      */
     historyOption: ChannelMigrationPayloadMigrationDtoHistoryOptionEnum;
     /**
-     *
+     * Дата отсечения истории для миграции
      * @type {Date}
      * @memberof ChannelMigrationPayloadMigrationDto
      */
     historyCutoffDate?: Date | null;
     /**
-     * ID
+     * ID постоянной связи миграции
      * @type {string}
      * @memberof ChannelMigrationPayloadMigrationDto
      */
     migrationLinkId?: string;
     /**
-     *
+     * Когда пользователь запросил завершение переноса сейчас
      * @type {Date}
      * @memberof ChannelMigrationPayloadMigrationDto
      */

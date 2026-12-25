@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,37 +22,37 @@ import {
 } from './AppAgentEventTargetDto';
 
 /**
- * EmitAppAgentEventDto.
+ * Поле EmitAppAgentEventDto.
  * @export
  * @interface EmitAppAgentEventDto
  */
 export interface EmitAppAgentEventDto {
     /**
-     * . .
+     * Идентификатор события приложения. При повторе должен оставаться тем же.
      * @type {string}
      * @memberof EmitAppAgentEventDto
      */
     externalEventId: string;
     /**
-     *
+     * Системное имя объявленного события
      * @type {string}
      * @memberof EmitAppAgentEventDto
      */
     type: string;
     /**
-     *
+     * Время события в системе приложения
      * @type {Date}
      * @memberof EmitAppAgentEventDto
      */
     occurredAt?: Date;
     /**
-     * ,
+     * Точный диалог и агент, которые должны обработать событие
      * @type {AppAgentEventTargetDto}
      * @memberof EmitAppAgentEventDto
      */
     target: AppAgentEventTargetDto;
     /**
-     *
+     * Данные события согласно объявленной схеме
      * @type {object}
      * @memberof EmitAppAgentEventDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -13,37 +13,37 @@ import type { LandingChannelSelectionInputDto } from './LandingChannelSelectionI
 import type { LandingAppBindingDto } from './LandingAppBindingDto';
 import type { LandingContactCaptureDto } from './LandingContactCaptureDto';
 /**
- * LandingSubscribeActionInputDto.
+ * Поле LandingSubscribeActionInputDto.
  * @export
  * @interface LandingSubscribeActionInputDto
  */
 export interface LandingSubscribeActionInputDto {
     /**
-     *
+     * Плагин кнопки подписки и его публичные настройки
      * @type {LandingAppBindingDto}
      * @memberof LandingSubscribeActionInputDto
      */
     app?: LandingAppBindingDto;
     /**
-     *
+     * Подписать контакта в сегмент
      * @type {string}
      * @memberof LandingSubscribeActionInputDto
      */
     type: LandingSubscribeActionInputDtoTypeEnum;
     /**
-     * ,
+     * Сегмент, в который подписывает действие
      * @type {string}
      * @memberof LandingSubscribeActionInputDto
      */
     segmentId: string;
     /**
-     *
+     * Явные правила выбора каналов для этой кнопки
      * @type {LandingChannelSelectionInputDto}
      * @memberof LandingSubscribeActionInputDto
      */
     channelSelection: LandingChannelSelectionInputDto;
     /**
-     * ,
+     * Контакты, которые нужно запросить для этой кнопки подписки
      * @type {LandingContactCaptureDto}
      * @memberof LandingSubscribeActionInputDto
      */

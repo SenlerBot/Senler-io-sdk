@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -52,8 +53,8 @@ export interface UpdateVariablesRequest {
 export class AppVariablesApi extends runtime.BaseAPI {
 
     /**
-     * .
-     *
+     * Удаляет переменную приложения.
+     * Удалить переменную приложения
      */
     async deleteVariablesRaw(requestParameters: DeleteVariablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
         if (requestParameters['appId'] == null) {
@@ -78,11 +79,7 @@ export class AppVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_settings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_settings"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/variables/{key}`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"key"}}`, encodeURIComponent(String(requestParameters['key']))),
             method: 'DELETE',
@@ -94,16 +91,16 @@ export class AppVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Удаляет переменную приложения.
+     * Удалить переменную приложения
      */
     async deleteVariables(requestParameters: DeleteVariablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.deleteVariablesRaw(requestParameters, initOverrides);
     }
 
     /**
-     * .
-     *
+     * Возвращает переменные приложения.
+     * Получить переменные приложения
      */
     async getVariablesRaw(requestParameters: GetVariablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AppVariableResponseDto>>> {
         if (requestParameters['appId'] == null) {
@@ -121,11 +118,7 @@ export class AppVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",[]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/variables`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))),
             method: 'GET',
@@ -137,8 +130,8 @@ export class AppVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает переменные приложения.
+     * Получить переменные приложения
      */
     async getVariables(requestParameters: GetVariablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AppVariableResponseDto>> {
         const response = await this.getVariablesRaw(requestParameters, initOverrides);
@@ -146,8 +139,8 @@ export class AppVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Создаёт или обновляет переменную приложения.
+     * Создать или обновить переменную приложения
      */
     async updateVariablesRaw(requestParameters: UpdateVariablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppVariableResponseDto>> {
         if (requestParameters['appId'] == null) {
@@ -181,11 +174,7 @@ export class AppVariablesApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_app_settings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2-user",["can_manage_app_settings"]]]);
         const response = await this.request({
             path: `/api/apps/{appId}/variables/{key}`.replace(`{${"appId"}}`, encodeURIComponent(String(requestParameters['appId']))).replace(`{${"key"}}`, encodeURIComponent(String(requestParameters['key']))),
             method: 'PUT',
@@ -198,8 +187,8 @@ export class AppVariablesApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Создаёт или обновляет переменную приложения.
+     * Создать или обновить переменную приложения
      */
     async updateVariables(requestParameters: UpdateVariablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVariableResponseDto> {
         const response = await this.updateVariablesRaw(requestParameters, initOverrides);

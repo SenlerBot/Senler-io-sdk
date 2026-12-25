@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,115 +14,115 @@ import type { AppAutomationStepFieldDto } from './AppAutomationStepFieldDto';
 import type { AppToolDisplayDescriptionDto } from './AppToolDisplayDescriptionDto';
 import type { AppAutomationStepBranchDto } from './AppAutomationStepBranchDto';
 /**
- * AppAutomationStepResponseDto.
+ * Поле AppAutomationStepResponseDto.
  * @export
  * @interface AppAutomationStepResponseDto
  */
 export interface AppAutomationStepResponseDto {
     /**
-     * .
+     * Техническое имя шага.
      * @type {string}
      * @memberof AppAutomationStepResponseDto
      */
     name: string;
     /**
-     * .
+     * Название шага для пользователя.
      * @type {AppToolDisplayNameDto}
      * @memberof AppAutomationStepResponseDto
      */
     displayName: AppToolDisplayNameDto;
     /**
-     * .
+     * Краткое описание результата шага.
      * @type {AppToolDisplayDescriptionDto}
      * @memberof AppAutomationStepResponseDto
      */
     displayDescription: AppToolDisplayDescriptionDto;
     /**
-     * , .
+     * Адрес приложения, на который платформа отправляет запрос для выполнения шага.
      * @type {string}
      * @memberof AppAutomationStepResponseDto
      */
     endpointUrl: string;
     /**
-     * .
+     * Входные параметры шага.
      * @type {Array<AppAutomationStepFieldDto>}
      * @memberof AppAutomationStepResponseDto
      */
     parameters: Array<AppAutomationStepFieldDto>;
     /**
-     * , .
+     * Данные, которые приложение может вернуть после выполнения шага.
      * @type {Array<AppAutomationStepFieldDto>}
      * @memberof AppAutomationStepResponseDto
      */
     resultFields: Array<AppAutomationStepFieldDto>;
     /**
-     * , .
+     * Типы автоматизаций, в которых разрешено использовать шаг.
      * @type {Set<string>}
      * @memberof AppAutomationStepResponseDto
      */
     automationTypes: Set<AppAutomationStepResponseDtoAutomationTypesEnum>;
     /**
-     * .
+     * Как автоматизация продолжится после выполнения шага.
      * @type {string}
      * @memberof AppAutomationStepResponseDto
      */
     continuationMode: AppAutomationStepResponseDtoContinuationModeEnum;
     /**
-     * Runner .
+     * Когда Runner считает выполнение шага завершённым.
      * @type {string}
      * @memberof AppAutomationStepResponseDto
      */
     completionMode: AppAutomationStepResponseDtoCompletionModeEnum;
     /**
-     * . continuation_mode=fixed.
+     * Фиксированные ветки. Заполняются только для continuation_mode=fixed.
      * @type {Array<AppAutomationStepBranchDto>}
      * @memberof AppAutomationStepResponseDto
      */
     branches: Array<AppAutomationStepBranchDto>;
     /**
-     * .
+     * Нужно ли открыть встроенную страницу приложения для настройки шага.
      * @type {boolean}
      * @memberof AppAutomationStepResponseDto
      */
     configurable: boolean;
     /**
-     * .
+     * Где показывать встроенный конфигуратор шага.
      * @type {string}
      * @memberof AppAutomationStepResponseDto
      */
     configurationPresentation: AppAutomationStepResponseDtoConfigurationPresentationEnum;
     /**
-     * .
+     * Встроенная иконка шага.
      * @type {string}
      * @memberof AppAutomationStepResponseDto
      */
     iconPreset: AppAutomationStepResponseDtoIconPresetEnum;
     /**
-     * S3- . .
+     * S3-ключ загруженной иконки шага. Пользовательская иконка имеет приоритет.
      * @type {string}
      * @memberof AppAutomationStepResponseDto
      */
     iconAssetKey?: string | null;
     /**
-     * UUID .
+     * Стабильный UUID шага.
      * @type {string}
      * @memberof AppAutomationStepResponseDto
      */
     id: string;
     /**
-     * .
+     * Состояние шага.
      * @type {string}
      * @memberof AppAutomationStepResponseDto
      */
     status: AppAutomationStepResponseDtoStatusEnum;
     /**
-     * .
+     * Дата последней публикации.
      * @type {string}
      * @memberof AppAutomationStepResponseDto
      */
     publishedAt?: string | null;
     /**
-     * URL .
+     * Публичный URL загруженной иконки шага.
      * @type {string}
      * @memberof AppAutomationStepResponseDto
      */

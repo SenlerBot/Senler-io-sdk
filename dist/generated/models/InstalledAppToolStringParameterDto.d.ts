@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,31 +10,31 @@
  * Do not edit the class manually.
  */
 /**
- * InstalledAppToolStringParameterDto.
+ * Поле InstalledAppToolStringParameterDto.
  * @export
  * @interface InstalledAppToolStringParameterDto
  */
 export interface InstalledAppToolStringParameterDto {
     /**
-     * ,
+     * Имя параметра, объявленного разработчиком инструмента
      * @type {string}
      * @memberof InstalledAppToolStringParameterDto
      */
     name: string;
     /**
-     *
+     * Описание параметра для агента
      * @type {string}
      * @memberof InstalledAppToolStringParameterDto
      */
     description?: string;
     /**
-     *
+     * Обязателен ли параметр при вызове экземпляра
      * @type {boolean}
      * @memberof InstalledAppToolStringParameterDto
      */
     required: boolean;
     /**
-     * allowed values.
+     * Список значений поля allowed values.
      * @type {Array<string>}
      * @memberof InstalledAppToolStringParameterDto
      */

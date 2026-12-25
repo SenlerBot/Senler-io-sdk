@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,31 +11,31 @@
  */
 import type { DialogDtoDialogAgentsInnerAgentInfo } from './DialogDtoDialogAgentsInnerAgentInfo';
 /**
- * : , .
+ * Элемент массива: Агенты, назначенные на диалог.
  * @export
  * @interface DialogDtoDialogAgentsInner
  */
 export interface DialogDtoDialogAgentsInner {
     /**
-     * ID .
+     * ID агента.
      * @type {string}
      * @memberof DialogDtoDialogAgentsInner
      */
     agentId?: string;
     /**
-     * .
+     * Роль агента в диалоге.
      * @type {string}
      * @memberof DialogDtoDialogAgentsInner
      */
     role?: DialogDtoDialogAgentsInnerRoleEnum;
     /**
-     * .
+     * Дата назначения агента.
      * @type {Date}
      * @memberof DialogDtoDialogAgentsInner
      */
     assignedAt?: Date;
     /**
-     * .
+     * Способ назначения агента.
      * @type {string}
      * @memberof DialogDtoDialogAgentsInner
      */

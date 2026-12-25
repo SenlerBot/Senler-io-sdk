@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * AutomationRestoreReceiptDto.
+ * Поле AutomationRestoreReceiptDto.
  * @export
  * @interface AutomationRestoreReceiptDto
  */
 export interface AutomationRestoreReceiptDto {
     /**
-     * UUID .
+     * UUID сохранённой операции.
      * @type {string}
      * @memberof AutomationRestoreReceiptDto
      */
     operationId: string;
     /**
-     * , .
+     * Ревизия черновика сразу после этой операции, в том числе при повторе запроса.
      * @type {number}
      * @memberof AutomationRestoreReceiptDto
      */
     draftRevision: number;
     /**
-     * ID , .
+     * ID опубликованной версии, восстановленной в черновик.
      * @type {string}
      * @memberof AutomationRestoreReceiptDto
      */

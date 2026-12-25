@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,31 +14,31 @@
 
 import { mapValues } from '../runtime';
 /**
- * CreateDateVariableDto.
+ * Поле CreateDateVariableDto.
  * @export
  * @interface CreateDateVariableDto
  */
 export interface CreateDateVariableDto {
     /**
-     *
+     * Имя переменной
      * @type {string}
      * @memberof CreateDateVariableDto
      */
     name: string;
     /**
-     *
+     * Краткое описание
      * @type {string}
      * @memberof CreateDateVariableDto
      */
     description?: string;
     /**
-     * AI
+     * Детальная инструкция для AI агента
      * @type {string}
      * @memberof CreateDateVariableDto
      */
     agentInstruction?: string;
     /**
-     * ISO 8601. (mixed type)
+     * Календарная дата или дата со временем в формате ISO 8601. (mixed type)
      * @type {{ [key: string]: any; }}
      * @memberof CreateDateVariableDto
      */

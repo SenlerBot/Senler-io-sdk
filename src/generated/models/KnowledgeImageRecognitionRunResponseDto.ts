@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,73 +14,73 @@
 
 import { mapValues } from '../runtime';
 /**
- * KnowledgeImageRecognitionRunResponseDto.
+ * Поле KnowledgeImageRecognitionRunResponseDto.
  * @export
  * @interface KnowledgeImageRecognitionRunResponseDto
  */
 export interface KnowledgeImageRecognitionRunResponseDto {
     /**
-     * UUID
+     * UUID запуска распознавания
      * @type {string}
      * @memberof KnowledgeImageRecognitionRunResponseDto
      */
     id: string;
     /**
-     * : queued, processing, completed, completed_with_errors.
+     * Допустимые значения: queued, processing, completed, completed_with_errors.
      * @type {string}
      * @memberof KnowledgeImageRecognitionRunResponseDto
      */
     status: KnowledgeImageRecognitionRunResponseDtoStatusEnum;
     /**
-     * -
+     * Всего вариантов изображение-язык
      * @type {number}
      * @memberof KnowledgeImageRecognitionRunResponseDto
      */
     totalImages: number;
     /**
-     * AI
+     * Поставлено в очередь AI
      * @type {number}
      * @memberof KnowledgeImageRecognitionRunResponseDto
      */
     queuedImages: number;
     /**
-     *
+     * Переиспользовано готовых описаний
      * @type {number}
      * @memberof KnowledgeImageRecognitionRunResponseDto
      */
     reusedImages: number;
     /**
-     *
+     * Успешно распознано
      * @type {number}
      * @memberof KnowledgeImageRecognitionRunResponseDto
      */
     completedImages: number;
     /**
-     *
+     * Завершилось ошибкой
      * @type {number}
      * @memberof KnowledgeImageRecognitionRunResponseDto
      */
     failedImages: number;
     /**
-     * , ; 1 = 10000 ; : 12.5 = 125000
+     * Предварительная оценка стоимости, целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof KnowledgeImageRecognitionRunResponseDto
      */
     estimatedCredits: number;
     /**
-     * AI- , ; 1 = 10000 ; : 12.5 = 125000
+     * Фактически списано за AI-вызовы запуска, целое число в минимальных единицах кредита; 1 кредит = 10000 единиц; пример: 12.5 кредита = 125000
      * @type {number}
      * @memberof KnowledgeImageRecognitionRunResponseDto
      */
     actualCredits: number;
     /**
-     * AI-
+     * Количество учтённых физических AI-вызовов
      * @type {number}
      * @memberof KnowledgeImageRecognitionRunResponseDto
      */
     billedRequests: number;
     /**
-     *
+     * Предварительная оценка времени в секундах
      * @type {number}
      * @memberof KnowledgeImageRecognitionRunResponseDto
      */

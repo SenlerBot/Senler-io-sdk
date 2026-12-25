@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -232,8 +233,8 @@ export interface SpecialistPhotoUploadUrlRequest {
 export class BookingsApi extends runtime.BaseAPI {
 
     /**
-     * request_key. HTTP 404 , ; .
-     * -
+     * Возвращает сохраненный результат по request_key. HTTP 404 означает, что результат еще не сохранен; это не доказательство отказа операции.
+     * Получить сохранённый результат операции онлайн-записи по ключу запроса
      */
     async bookingsGetOperationsRaw(requestParameters: BookingsGetOperationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookingOperationDto>> {
         if (requestParameters['projectId'] == null) {
@@ -258,24 +259,7 @@ export class BookingsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/bookings/{projectId}/operations/{requestKey}`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))).replace(`{${"requestKey"}}`, encodeURIComponent(String(requestParameters['requestKey']))),
             method: 'GET',
@@ -287,8 +271,8 @@ export class BookingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * request_key. HTTP 404 , ; .
-     * -
+     * Возвращает сохраненный результат по request_key. HTTP 404 означает, что результат еще не сохранен; это не доказательство отказа операции.
+     * Получить сохранённый результат операции онлайн-записи по ключу запроса
      */
     async bookingsGetOperations(requestParameters: BookingsGetOperationsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingOperationDto> {
         const response = await this.bookingsGetOperationsRaw(requestParameters, initOverrides);
@@ -296,8 +280,8 @@ export class BookingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , , . action . request_key. pending operations .
-     * -
+     * Позволяет записать клиента на приём, перенести или отменить запись, создать услугу, добавить специалиста и изменить расписание. Укажите action и соответствующий объект. При повторе сохраняйте request_key. При pending проверьте результат через operations по тому же ключу.
+     * Изменить настройки онлайн-записи или запись на услугу
      */
     async commandsRaw(requestParameters: CommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookingOperationDto>> {
         if (requestParameters['projectId'] == null) {
@@ -324,24 +308,7 @@ export class BookingsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_bookings"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_bookings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_bookings"]],["oauth2-user",["can_manage_bookings"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/bookings/{projectId}/commands`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'POST',
@@ -354,8 +321,8 @@ export class BookingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , , , . action . request_key. pending operations .
-     * -
+     * Позволяет записать клиента на приём, перенести или отменить запись, создать услугу, добавить специалиста и изменить расписание. Укажите action и соответствующий объект. При повторе сохраняйте request_key. При pending проверьте результат через operations по тому же ключу.
+     * Изменить настройки онлайн-записи или запись на услугу
      */
     async commands(requestParameters: CommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingOperationDto> {
         const response = await this.commandsRaw(requestParameters, initOverrides);
@@ -363,8 +330,8 @@ export class BookingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * , ID
+     * Возвращает подходящие записи для выбора в проекте по текстовому запросу или идентификатору.
+     * Найти записи проекта по имени клиента, названию занятия или ID
      */
     async getAppointmentReferencesRaw(requestParameters: GetAppointmentReferencesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<ProjectReferenceDto>>> {
         if (requestParameters['projectId'] == null) {
@@ -390,24 +357,7 @@ export class BookingsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/bookings/{projectId}/appointment-references`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'GET',
@@ -419,8 +369,8 @@ export class BookingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * , ID
+     * Возвращает подходящие записи для выбора в проекте по текстовому запросу или идентификатору.
+     * Найти записи проекта по имени клиента, названию занятия или ID
      */
     async getAppointmentReferences(requestParameters: GetAppointmentReferencesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<ProjectReferenceDto>> {
         const response = await this.getAppointmentReferencesRaw(requestParameters, initOverrides);
@@ -428,8 +378,8 @@ export class BookingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . ID. next_before_id before_id.
-     * -
+     * Показывает записи клиентов за выбранный период или участников одного занятия. Строки идут по убыванию ID. Для следующей страницы передайте next_before_id в before_id.
+     * Получить журнал онлайн-записи или список участников занятия
      */
     async getAppointmentsRaw(requestParameters: GetAppointmentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookingAppointmentsDto>> {
         if (requestParameters['projectId'] == null) {
@@ -509,24 +459,7 @@ export class BookingsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/bookings/{projectId}/appointments`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'GET',
@@ -538,8 +471,8 @@ export class BookingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . ID. next_before_id before_id.
-     * -
+     * Показывает записи клиентов за выбранный период или участников одного занятия. Строки идут по убыванию ID. Для следующей страницы передайте next_before_id в before_id.
+     * Получить журнал онлайн-записи или список участников занятия
      */
     async getAppointments(requestParameters: GetAppointmentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingAppointmentsDto> {
         const response = await this.getAppointmentsRaw(requestParameters, initOverrides);
@@ -547,8 +480,8 @@ export class BookingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * service_id service_ids . specialist_id specialist_ids . any . ID. , . service_id appointment_id, visit_id . .
-     *
+     * Передайте service_id для одной услуги или service_ids в порядке визита. Для всего визита укажите одного specialist_id или передайте specialist_ids по порядку услуг. Значение any в этом списке подбирает свободного специалиста для конкретной услуги. При расчёте цены и сохранении передайте полученные ID. Поиск учитывает смены, перерывы и ресурсы. Для переноса одной записи укажите service_id и appointment_id, для всего визита укажите visit_id вместо услуг. При сохранении доступность проверяется повторно.
+     * Найти свободное время для одной или нескольких индивидуальных услуг
      */
     async getAvailabilityRaw(requestParameters: GetAvailabilityRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookingAvailabilityDto>> {
         if (requestParameters['projectId'] == null) {
@@ -620,24 +553,7 @@ export class BookingsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/bookings/{projectId}/availability`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'GET',
@@ -649,8 +565,8 @@ export class BookingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * service_id service_ids . specialist_id specialist_ids . any . ID. , . service_id appointment_id, visit_id . .
-     *
+     * Передайте service_id для одной услуги или service_ids в порядке визита. Для всего визита укажите одного specialist_id или передайте specialist_ids по порядку услуг. Значение any в этом списке подбирает свободного специалиста для конкретной услуги. При расчёте цены и сохранении передайте полученные ID. Поиск учитывает смены, перерывы и ресурсы. Для переноса одной записи укажите service_id и appointment_id, для всего визита укажите visit_id вместо услуг. При сохранении доступность проверяется повторно.
+     * Найти свободное время для одной или нескольких индивидуальных услуг
      */
     async getAvailability(requestParameters: GetAvailabilityRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingAvailabilityDto> {
         const response = await this.getAvailabilityRaw(requestParameters, initOverrides);
@@ -658,8 +574,8 @@ export class BookingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * 31 , 2000 . truncated .
-     *
+     * Возвращает занятия и исключения расписания за период до 31 дня, максимум 2000 занятий. При truncated следует сузить период или фильтры.
+     * Получить календарь занятий
      */
     async getCalendarRaw(requestParameters: GetCalendarRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookingCalendarDto>> {
         if (requestParameters['projectId'] == null) {
@@ -739,24 +655,7 @@ export class BookingsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/bookings/{projectId}/calendar`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'GET',
@@ -768,8 +667,8 @@ export class BookingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * 31 , 2000 . truncated .
-     *
+     * Возвращает занятия и исключения расписания за период до 31 дня, максимум 2000 занятий. При truncated следует сузить период или фильтры.
+     * Получить календарь занятий
      */
     async getCalendar(requestParameters: GetCalendarRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingCalendarDto> {
         const response = await this.getCalendarRaw(requestParameters, initOverrides);
@@ -777,8 +676,8 @@ export class BookingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * -, , , , .
-     * , -
+     * Возвращает справочники онлайн-записи, в том числе услуги, специалистов, ресурсы, недельное расписание и валюты проекта.
+     * Получить список услуг, специалистов и настройки онлайн-записи
      */
     async getCatalogRaw(requestParameters: GetCatalogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookingCatalogDto>> {
         if (requestParameters['projectId'] == null) {
@@ -796,24 +695,7 @@ export class BookingsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/bookings/{projectId}/catalog`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'GET',
@@ -825,8 +707,8 @@ export class BookingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * -, , , , .
-     * , -
+     * Возвращает справочники онлайн-записи, в том числе услуги, специалистов, ресурсы, недельное расписание и валюты проекта.
+     * Получить список услуг, специалистов и настройки онлайн-записи
      */
     async getCatalog(requestParameters: GetCatalogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingCatalogDto> {
         const response = await this.getCatalogRaw(requestParameters, initOverrides);
@@ -834,8 +716,8 @@ export class BookingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . . .
-     *
+     * Для записи включает ее события и события связанного занятия. История доставляется асинхронно. Оба поля курсора передаются вместе.
+     * Получить историю записи или занятия
      */
     async getHistoryRaw(requestParameters: GetHistoryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookingHistoryDto>> {
         if (requestParameters['projectId'] == null) {
@@ -872,24 +754,7 @@ export class BookingsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/bookings/{projectId}/history`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'GET',
@@ -901,8 +766,8 @@ export class BookingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . . .
-     *
+     * Для записи включает ее события и события связанного занятия. История доставляется асинхронно. Оба поля курсора передаются вместе.
+     * Получить историю записи или занятия
      */
     async getHistory(requestParameters: GetHistoryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingHistoryDto> {
         const response = await this.getHistoryRaw(requestParameters, initOverrides);
@@ -910,8 +775,8 @@ export class BookingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает условия, промокоды и приоритет правил для администратора проекта.
+     * Получить акции и правила гибких цен
      */
     async getPricingRaw(requestParameters: GetPricingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookingPricingDto>> {
         if (requestParameters['projectId'] == null) {
@@ -929,24 +794,7 @@ export class BookingsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_bookings"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_bookings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_bookings"]],["oauth2-user",["can_manage_bookings"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/bookings/{projectId}/pricing`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'GET',
@@ -958,8 +806,8 @@ export class BookingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает условия, промокоды и приоритет правил для администратора проекта.
+     * Получить акции и правила гибких цен
      */
     async getPricing(requestParameters: GetPricingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingPricingDto> {
         const response = await this.getPricingRaw(requestParameters, initOverrides);
@@ -967,8 +815,8 @@ export class BookingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * 31 , . . .
-     *
+     * До четырёх завершённых индивидуальных визитов за 31 календарный день в часовом поясе проекта, включая сегодня. Все услуги должны быть доступны. Время и стоимость новой записи проверяются отдельно.
+     * Получить недавние визиты контакта для повторной записи
      */
     async getRecentVisitsRaw(requestParameters: GetRecentVisitsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookingRecentVisitsDto>> {
         if (requestParameters['projectId'] == null) {
@@ -997,24 +845,7 @@ export class BookingsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/bookings/{projectId}/recent-visits`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'GET',
@@ -1026,8 +857,8 @@ export class BookingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * 31 , . . .
-     *
+     * До четырёх завершённых индивидуальных визитов за 31 календарный день в часовом поясе проекта, включая сегодня. Все услуги должны быть доступны. Время и стоимость новой записи проверяются отдельно.
+     * Получить недавние визиты контакта для повторной записи
      */
     async getRecentVisits(requestParameters: GetRecentVisitsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingRecentVisitsDto> {
         const response = await this.getRecentVisitsRaw(requestParameters, initOverrides);
@@ -1035,8 +866,8 @@ export class BookingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * sessionId. for_landing=true , . , 404.
-     *
+     * Возвращает занятие проекта по sessionId. При for_landing=true возвращает только занятие, доступное для настройки лендинга. Если занятие не найдено или недоступно в выбранном режиме, возвращает 404.
+     * Получить занятие независимо от даты и фильтров журнала
      */
     async getSessionsRaw(requestParameters: GetSessionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookingSessionDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1065,24 +896,7 @@ export class BookingsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/bookings/{projectId}/sessions/{sessionId}`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))).replace(`{${"sessionId"}}`, encodeURIComponent(String(requestParameters['sessionId']))),
             method: 'GET',
@@ -1094,8 +908,8 @@ export class BookingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * sessionId. for_landing=true , . , 404.
-     *
+     * Возвращает занятие проекта по sessionId. При for_landing=true возвращает только занятие, доступное для настройки лендинга. Если занятие не найдено или недоступно в выбранном режиме, возвращает 404.
+     * Получить занятие независимо от даты и фильтров журнала
      */
     async getSessions(requestParameters: GetSessionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingSessionDto> {
         const response = await this.getSessionsRaw(requestParameters, initOverrides);
@@ -1103,8 +917,8 @@ export class BookingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * 31 . .
-     *
+     * Считает текущее состояние записей и занятость за период до 31 дня. Стоимость завершенных услуг группируется по валюте и не означает фактически полученную оплату.
+     * Получить статистику записи за период
      */
     async getStatisticsRaw(requestParameters: GetStatisticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookingStatisticsDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1152,24 +966,7 @@ export class BookingsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/bookings/{projectId}/statistics`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'GET',
@@ -1181,8 +978,8 @@ export class BookingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * 31 . .
-     *
+     * Считает текущее состояние записей и занятость за период до 31 дня. Стоимость завершенных услуг группируется по валюте и не означает фактически полученную оплату.
+     * Получить статистику записи за период
      */
     async getStatistics(requestParameters: GetStatisticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingStatisticsDto> {
         const response = await this.getStatisticsRaw(requestParameters, initOverrides);
@@ -1190,8 +987,8 @@ export class BookingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает услуги по порядку, включая перенесённые и отменённые записи.
+     * Получить все записи визита
      */
     async getVisitsRaw(requestParameters: GetVisitsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookingAppointmentsDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1216,24 +1013,7 @@ export class BookingsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/bookings/{projectId}/visits/{visitId}`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))).replace(`{${"visitId"}}`, encodeURIComponent(String(requestParameters['visitId']))),
             method: 'GET',
@@ -1245,8 +1025,8 @@ export class BookingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Возвращает услуги по порядку, включая перенесённые и отменённые записи.
+     * Получить все записи визита
      */
     async getVisits(requestParameters: GetVisitsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingAppointmentsDto> {
         const response = await this.getVisitsRaw(requestParameters, initOverrides);
@@ -1254,8 +1034,8 @@ export class BookingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Расчёт для выбранных услуг, времени и клиента без создания записи и расходования лимитов.
+     * Рассчитать цену визита
      */
     async quoteRaw(requestParameters: QuoteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookingQuoteDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1282,24 +1062,7 @@ export class BookingsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_bookings"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_bookings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_bookings"]],["oauth2-user",["can_manage_bookings"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/bookings/{projectId}/quote`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'POST',
@@ -1312,8 +1075,8 @@ export class BookingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , .
-     *
+     * Расчёт для выбранных услуг, времени и клиента без создания записи и расходования лимитов.
+     * Рассчитать цену визита
      */
     async quote(requestParameters: QuoteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingQuoteDto> {
         const response = await this.quoteRaw(requestParameters, initOverrides);
@@ -1321,8 +1084,8 @@ export class BookingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * photo_url service.save.
-     *
+     * Возвращает photo_url для команды service.save.
+     * Подтвердить загрузку фото услуги
      */
     async servicePhotoConfirmRaw(requestParameters: ServicePhotoConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookingPhotoDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1349,24 +1112,7 @@ export class BookingsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_bookings"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_bookings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_bookings"]],["oauth2-user",["can_manage_bookings"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/bookings/{projectId}/service-photo/confirm`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'POST',
@@ -1379,8 +1125,8 @@ export class BookingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * photo_url service.save.
-     *
+     * Возвращает photo_url для команды service.save.
+     * Подтвердить загрузку фото услуги
      */
     async servicePhotoConfirm(requestParameters: ServicePhotoConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingPhotoDto> {
         const response = await this.servicePhotoConfirmRaw(requestParameters, initOverrides);
@@ -1388,8 +1134,8 @@ export class BookingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . service-photo/confirm photo_url service.save.
-     *
+     * Выдаёт временную ссылку и ключ для прямой загрузки изображения в хранилище проекта. После загрузки подтвердите файл через service-photo/confirm и передайте полученный photo_url в команду service.save.
+     * Получить ссылку для загрузки фото услуги
      */
     async servicePhotoUploadUrlRaw(requestParameters: ServicePhotoUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<S3UploadUrlResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1416,24 +1162,7 @@ export class BookingsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_bookings"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_bookings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_bookings"]],["oauth2-user",["can_manage_bookings"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/bookings/{projectId}/service-photo/upload-url`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'POST',
@@ -1446,8 +1175,8 @@ export class BookingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . service-photo/confirm photo_url service.save.
-     *
+     * Выдаёт временную ссылку и ключ для прямой загрузки изображения в хранилище проекта. После загрузки подтвердите файл через service-photo/confirm и передайте полученный photo_url в команду service.save.
+     * Получить ссылку для загрузки фото услуги
      */
     async servicePhotoUploadUrl(requestParameters: ServicePhotoUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<S3UploadUrlResponseDto> {
         const response = await this.servicePhotoUploadUrlRaw(requestParameters, initOverrides);
@@ -1455,8 +1184,8 @@ export class BookingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * photo_url specialist.save.
-     *
+     * Возвращает photo_url для команды specialist.save.
+     * Подтвердить загрузку фото специалиста
      */
     async specialistPhotoConfirmRaw(requestParameters: SpecialistPhotoConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BookingPhotoDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1483,24 +1212,7 @@ export class BookingsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_bookings"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_bookings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_bookings"]],["oauth2-user",["can_manage_bookings"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/bookings/{projectId}/specialist-photo/confirm`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'POST',
@@ -1513,8 +1225,8 @@ export class BookingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * photo_url specialist.save.
-     *
+     * Возвращает photo_url для команды specialist.save.
+     * Подтвердить загрузку фото специалиста
      */
     async specialistPhotoConfirm(requestParameters: SpecialistPhotoConfirmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BookingPhotoDto> {
         const response = await this.specialistPhotoConfirmRaw(requestParameters, initOverrides);
@@ -1522,8 +1234,8 @@ export class BookingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . specialist-photo/confirm photo_url specialist.save.
-     *
+     * Выдаёт временную ссылку и ключ для прямой загрузки изображения в хранилище проекта. После загрузки подтвердите файл через specialist-photo/confirm и передайте полученный photo_url в команду specialist.save.
+     * Получить ссылку для загрузки фото специалиста
      */
     async specialistPhotoUploadUrlRaw(requestParameters: SpecialistPhotoUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<S3UploadUrlResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -1550,24 +1262,7 @@ export class BookingsApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_bookings"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_bookings"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_bookings"]],["oauth2-user",["can_manage_bookings"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/bookings/{projectId}/specialist-photo/upload-url`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))),
             method: 'POST',
@@ -1580,8 +1275,8 @@ export class BookingsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . specialist-photo/confirm photo_url specialist.save.
-     *
+     * Выдаёт временную ссылку и ключ для прямой загрузки изображения в хранилище проекта. После загрузки подтвердите файл через specialist-photo/confirm и передайте полученный photo_url в команду specialist.save.
+     * Получить ссылку для загрузки фото специалиста
      */
     async specialistPhotoUploadUrl(requestParameters: SpecialistPhotoUploadUrlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<S3UploadUrlResponseDto> {
         const response = await this.specialistPhotoUploadUrlRaw(requestParameters, initOverrides);

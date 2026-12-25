@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -43,31 +43,31 @@ import {
 } from './EventStatusSendingDto';
 
 /**
- * EventStatusDto.
+ * Поле EventStatusDto.
  * @export
  * @interface EventStatusDto
  */
 export interface EventStatusDto {
     /**
-     *
+     * Статус доставки
      * @type {EventStatusDeliveryDto}
      * @memberof EventStatusDto
      */
     delivery?: EventStatusDeliveryDto;
     /**
-     *
+     * Статус прочтения
      * @type {EventStatusReadDto}
      * @memberof EventStatusDto
      */
     read?: EventStatusReadDto;
     /**
-     *
+     * Статус удаления
      * @type {EventStatusDeletionDto}
      * @memberof EventStatusDto
      */
     deletion?: EventStatusDeletionDto;
     /**
-     *
+     * Статус исходящей отправки
      * @type {EventStatusSendingDto}
      * @memberof EventStatusDto
      */

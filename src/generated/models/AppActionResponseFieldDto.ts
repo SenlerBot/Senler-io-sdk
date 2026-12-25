@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,73 +14,73 @@
 
 import { mapValues } from '../runtime';
 /**
- * AppActionResponseFieldDto.
+ * Поле AppActionResponseFieldDto.
  * @export
  * @interface AppActionResponseFieldDto
  */
 export interface AppActionResponseFieldDto {
     /**
-     * JSON-
+     * Путь поля в JSON-ответе
      * @type {string}
      * @memberof AppActionResponseFieldDto
      */
     path: string;
     /**
-     * JSON Schema
+     * Тип поля из JSON Schema
      * @type {string}
      * @memberof AppActionResponseFieldDto
      */
     type?: string;
     /**
-     *
+     * Поле обязательно в родительском объекте
      * @type {boolean}
      * @memberof AppActionResponseFieldDto
      */
     required?: boolean;
     /**
-     * null
+     * Поле допускает null
      * @type {boolean}
      * @memberof AppActionResponseFieldDto
      */
     nullable?: boolean;
     /**
-     * JSON-
+     * Допустимые JSON-значения
      * @type {Array<{ [key: string]: any; }>}
      * @memberof AppActionResponseFieldDto
      */
     _enum?: Array<{ [key: string]: any; }>;
     /**
-     * JSON- (mixed type)
+     * Фиксированное JSON-значение (mixed type)
      * @type {{ [key: string]: any; }}
      * @memberof AppActionResponseFieldDto
      */
     _const?: { [key: string]: any; } | null;
     /**
-     * JSON- (mixed type)
+     * JSON-значение по умолчанию (mixed type)
      * @type {{ [key: string]: any; }}
      * @memberof AppActionResponseFieldDto
      */
     _default?: { [key: string]: any; } | null;
     /**
-     *
+     * Формат поля
      * @type {string}
      * @memberof AppActionResponseFieldDto
      */
     format?: string;
     /**
-     *
+     * Описание поля
      * @type {string}
      * @memberof AppActionResponseFieldDto
      */
     description?: string;
     /**
-     *
+     * Поле устарело
      * @type {boolean}
      * @memberof AppActionResponseFieldDto
      */
     deprecated?: boolean;
     /**
-     * OpenAPI-
+     * Семантические OpenAPI-расширения
      * @type {object}
      * @memberof AppActionResponseFieldDto
      */

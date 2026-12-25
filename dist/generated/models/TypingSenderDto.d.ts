@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,43 +10,43 @@
  * Do not edit the class manually.
  */
 /**
- * TypingSenderDto.
+ * Поле TypingSenderDto.
  * @export
  * @interface TypingSenderDto
  */
 export interface TypingSenderDto {
     /**
-     * ID
+     * ID отправителя
      * @type {string}
      * @memberof TypingSenderDto
      */
     id: string;
     /**
-     *
+     * Тип отправителя
      * @type {string}
      * @memberof TypingSenderDto
      */
     type: TypingSenderDtoTypeEnum;
     /**
-     *
+     * Имя
      * @type {string}
      * @memberof TypingSenderDto
      */
     firstName?: string;
     /**
-     *
+     * Фамилия
      * @type {string}
      * @memberof TypingSenderDto
      */
     lastName?: string;
     /**
-     *
+     * Имя пользователя
      * @type {string}
      * @memberof TypingSenderDto
      */
     username?: string;
     /**
-     * URL
+     * URL аватара
      * @type {string}
      * @memberof TypingSenderDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -137,193 +137,193 @@ export interface VersionsStepsSubscriptionLinksRequest {
  */
 export declare class AppVersionStepsApi extends runtime.BaseAPI {
     /**
-     * .
-     *
+     * Удаляет шаг настройки черновой версии приложения.
+     * Удалить шаг черновой версии
      */
     deleteVersionsStepsRaw(requestParameters: DeleteVersionsStepsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SuccessResponseDto>>;
     /**
-     * .
-     *
+     * Удаляет шаг настройки черновой версии приложения.
+     * Удалить шаг черновой версии
      */
     deleteVersionsSteps(requestParameters: DeleteVersionsStepsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuccessResponseDto>;
     /**
-     * .
-     *
+     * Возвращает шаги настройки версии приложения.
+     * Получить шаги версии приложения
      */
     getVersionsStepsRaw(requestParameters: GetVersionsStepsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<AppVersionStepResponseDto>>>;
     /**
-     * .
-     *
+     * Возвращает шаги настройки версии приложения.
+     * Получить шаги версии приложения
      */
     getVersionsSteps(requestParameters: GetVersionsStepsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<AppVersionStepResponseDto>>;
     /**
-     * .
-     * assign_agent_to_dialog
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Изменить шаг assign_agent_to_dialog без смены типа
      */
     updateVersionsStepsAssignAgentToDialogRaw(requestParameters: UpdateVersionsStepsAssignAgentToDialogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppVersionStepResponseDto>>;
     /**
-     * .
-     * assign_agent_to_dialog
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Изменить шаг assign_agent_to_dialog без смены типа
      */
     updateVersionsStepsAssignAgentToDialog(requestParameters: UpdateVersionsStepsAssignAgentToDialogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVersionStepResponseDto>;
     /**
-     * configure_consents .
-     *
+     * Меняет сегмент и общие поля шага configure_consents в черновике версии.
+     * Изменить шаг настройки согласий
      */
     updateVersionsStepsConfigureConsentsRaw(requestParameters: UpdateVersionsStepsConfigureConsentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppVersionStepResponseDto>>;
     /**
-     * configure_consents .
-     *
+     * Меняет сегмент и общие поля шага configure_consents в черновике версии.
+     * Изменить шаг настройки согласий
      */
     updateVersionsStepsConfigureConsents(requestParameters: UpdateVersionsStepsConfigureConsentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVersionStepResponseDto>;
     /**
-     * .
-     *
+     * Обновляет снимок шаблона и поля шага в черновике версии.
+     * Изменить шаг создания из шаблона
      */
     updateVersionsStepsCreateFromTemplateRaw(requestParameters: UpdateVersionsStepsCreateFromTemplateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppVersionStepResponseDto>>;
     /**
-     * .
-     *
+     * Обновляет снимок шаблона и поля шага в черновике версии.
+     * Изменить шаг создания из шаблона
      */
     updateVersionsStepsCreateFromTemplate(requestParameters: UpdateVersionsStepsCreateFromTemplateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVersionStepResponseDto>;
     /**
-     * .
-     * custom_instruction
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Изменить шаг custom_instruction без смены типа
      */
     updateVersionsStepsCustomInstructionRaw(requestParameters: UpdateVersionsStepsCustomInstructionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppVersionStepResponseDto>>;
     /**
-     * .
-     * custom_instruction
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Изменить шаг custom_instruction без смены типа
      */
     updateVersionsStepsCustomInstruction(requestParameters: UpdateVersionsStepsCustomInstructionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVersionStepResponseDto>;
     /**
-     * .
-     * fill_variables
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Изменить шаг fill_variables без смены типа
      */
     updateVersionsStepsFillVariablesRaw(requestParameters: UpdateVersionsStepsFillVariablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppVersionStepResponseDto>>;
     /**
-     * .
-     * fill_variables
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Изменить шаг fill_variables без смены типа
      */
     updateVersionsStepsFillVariables(requestParameters: UpdateVersionsStepsFillVariablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVersionStepResponseDto>;
     /**
-     * .
-     *
+     * Атомарно меняет порядок всех шагов выбранного сценария настройки.
+     * Изменить порядок шагов черновой версии
      */
     updateVersionsStepsReorderRaw(requestParameters: UpdateVersionsStepsReorderRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SuccessResponseDto>>;
     /**
-     * .
-     *
+     * Атомарно меняет порядок всех шагов выбранного сценария настройки.
+     * Изменить порядок шагов черновой версии
      */
     updateVersionsStepsReorder(requestParameters: UpdateVersionsStepsReorderRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuccessResponseDto>;
     /**
-     * select_recipient .
-     *
+     * Меняет заголовок и переменную результата шага select_recipient в черновике версии.
+     * Изменить шаг выбора получателя
      */
     updateVersionsStepsSelectRecipientRaw(requestParameters: UpdateVersionsStepsSelectRecipientRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppVersionStepResponseDto>>;
     /**
-     * select_recipient .
-     *
+     * Меняет заголовок и переменную результата шага select_recipient в черновике версии.
+     * Изменить шаг выбора получателя
      */
     updateVersionsStepsSelectRecipient(requestParameters: UpdateVersionsStepsSelectRecipientRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVersionStepResponseDto>;
     /**
-     * .
-     * set_default_agent
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Изменить шаг set_default_agent без смены типа
      */
     updateVersionsStepsSetDefaultAgentRaw(requestParameters: UpdateVersionsStepsSetDefaultAgentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppVersionStepResponseDto>>;
     /**
-     * .
-     * set_default_agent
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Изменить шаг set_default_agent без смены типа
      */
     updateVersionsStepsSetDefaultAgent(requestParameters: UpdateVersionsStepsSetDefaultAgentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVersionStepResponseDto>;
     /**
-     * .
-     * subscription_links
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Изменить шаг subscription_links без смены типа
      */
     updateVersionsStepsSubscriptionLinksRaw(requestParameters: UpdateVersionsStepsSubscriptionLinksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppVersionStepResponseDto>>;
     /**
-     * .
-     * subscription_links
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Изменить шаг subscription_links без смены типа
      */
     updateVersionsStepsSubscriptionLinks(requestParameters: UpdateVersionsStepsSubscriptionLinksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVersionStepResponseDto>;
     /**
-     * .
-     * assign_agent_to_dialog
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать шаг assign_agent_to_dialog
      */
     versionsStepsAssignAgentToDialogRaw(requestParameters: VersionsStepsAssignAgentToDialogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppVersionStepResponseDto>>;
     /**
-     * .
-     * assign_agent_to_dialog
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать шаг assign_agent_to_dialog
      */
     versionsStepsAssignAgentToDialog(requestParameters: VersionsStepsAssignAgentToDialogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVersionStepResponseDto>;
     /**
-     * . .
-     *
+     * Автор выбирает сегмент из ресурсов версии. При установке пользователь выбирает документы своего проекта.
+     * Создать шаг настройки согласий
      */
     versionsStepsConfigureConsentsRaw(requestParameters: VersionsStepsConfigureConsentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppVersionStepResponseDto>>;
     /**
-     * . .
-     *
+     * Автор выбирает сегмент из ресурсов версии. При установке пользователь выбирает документы своего проекта.
+     * Создать шаг настройки согласий
      */
     versionsStepsConfigureConsents(requestParameters: VersionsStepsConfigureConsentsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVersionStepResponseDto>;
     /**
-     * .
-     *
+     * Сохраняет снимок выбранных ресурсов и их зависимостей без публичной ссылки.
+     * Создать шаг создания из шаблона
      */
     versionsStepsCreateFromTemplateRaw(requestParameters: VersionsStepsCreateFromTemplateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppVersionStepResponseDto>>;
     /**
-     * .
-     *
+     * Сохраняет снимок выбранных ресурсов и их зависимостей без публичной ссылки.
+     * Создать шаг создания из шаблона
      */
     versionsStepsCreateFromTemplate(requestParameters: VersionsStepsCreateFromTemplateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVersionStepResponseDto>;
     /**
-     * .
-     * custom_instruction
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать шаг custom_instruction
      */
     versionsStepsCustomInstructionRaw(requestParameters: VersionsStepsCustomInstructionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppVersionStepResponseDto>>;
     /**
-     * .
-     * custom_instruction
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать шаг custom_instruction
      */
     versionsStepsCustomInstruction(requestParameters: VersionsStepsCustomInstructionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVersionStepResponseDto>;
     /**
-     * , .
-     *
+     * Автор решения выбирает переменные, которые пользователь сможет заполнить при настройке установленного решения.
+     * Добавить в черновик версии решения шаг заполнения переменных
      */
     versionsStepsFillVariablesRaw(requestParameters: VersionsStepsFillVariablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppVersionStepResponseDto>>;
     /**
-     * , .
-     *
+     * Автор решения выбирает переменные, которые пользователь сможет заполнить при настройке установленного решения.
+     * Добавить в черновик версии решения шаг заполнения переменных
      */
     versionsStepsFillVariables(requestParameters: VersionsStepsFillVariablesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVersionStepResponseDto>;
     /**
-     * ID .
-     *
+     * Сохраняет ID выбранного диалога в строковую переменную проекта установки.
+     * Создать шаг выбора получателя
      */
     versionsStepsSelectRecipientRaw(requestParameters: VersionsStepsSelectRecipientRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppVersionStepResponseDto>>;
     /**
-     * ID .
-     *
+     * Сохраняет ID выбранного диалога в строковую переменную проекта установки.
+     * Создать шаг выбора получателя
      */
     versionsStepsSelectRecipient(requestParameters: VersionsStepsSelectRecipientRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVersionStepResponseDto>;
     /**
-     * .
-     * set_default_agent
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать шаг set_default_agent
      */
     versionsStepsSetDefaultAgentRaw(requestParameters: VersionsStepsSetDefaultAgentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppVersionStepResponseDto>>;
     /**
-     * .
-     * set_default_agent
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать шаг set_default_agent
      */
     versionsStepsSetDefaultAgent(requestParameters: VersionsStepsSetDefaultAgentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVersionStepResponseDto>;
     /**
-     * .
-     * subscription_links
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать шаг subscription_links
      */
     versionsStepsSubscriptionLinksRaw(requestParameters: VersionsStepsSubscriptionLinksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AppVersionStepResponseDto>>;
     /**
-     * .
-     * subscription_links
+     * Выполняет одну типизированную операцию без универсального тела запроса.
+     * Создать шаг subscription_links
      */
     versionsStepsSubscriptionLinks(requestParameters: VersionsStepsSubscriptionLinksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppVersionStepResponseDto>;
 }

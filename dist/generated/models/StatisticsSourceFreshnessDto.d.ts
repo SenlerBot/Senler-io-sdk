@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,25 +10,25 @@
  * Do not edit the class manually.
  */
 /**
- * StatisticsSourceFreshnessDto.
+ * Поле StatisticsSourceFreshnessDto.
  * @export
  * @interface StatisticsSourceFreshnessDto
  */
 export interface StatisticsSourceFreshnessDto {
     /**
-     *
+     * Источник показателей
      * @type {string}
      * @memberof StatisticsSourceFreshnessDto
      */
     source: StatisticsSourceFreshnessDtoSourceEnum;
     /**
-     * . null
+     * Подтверждённая граница обработки источника и публикации агрегатов. null — граница пока неизвестна
      * @type {Date}
      * @memberof StatisticsSourceFreshnessDto
      */
     processedThrough: Date | null;
     /**
-     * ;
+     * Источник отстаёт от конца запрошенного периода; накопленные значения остаются доступны
      * @type {boolean}
      * @memberof StatisticsSourceFreshnessDto
      */

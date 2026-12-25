@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,25 +14,25 @@
 
 import { mapValues } from '../runtime';
 /**
- * StartCustomMcpOAuthResponseDto.
+ * Поле StartCustomMcpOAuthResponseDto.
  * @export
  * @interface StartCustomMcpOAuthResponseDto
  */
 export interface StartCustomMcpOAuthResponseDto {
     /**
-     * URL OAuth-
+     * URL OAuth-авторизации для открытия во всплывающем окне
      * @type {string}
      * @memberof StartCustomMcpOAuthResponseDto
      */
     authorizationUrl: string;
     /**
-     * ID , OAuth
+     * ID запроса, который вернётся на странице результата OAuth
      * @type {string}
      * @memberof StartCustomMcpOAuthResponseDto
      */
     requestId: string;
     /**
-     * OAuth state
+     * Дата и время истечения OAuth state
      * @type {string}
      * @memberof StartCustomMcpOAuthResponseDto
      */

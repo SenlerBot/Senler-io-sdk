@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,43 +11,43 @@
  */
 import type { BackendSnippetDto } from './BackendSnippetDto';
 /**
- * WidgetCodeDataDto.
+ * Поле WidgetCodeDataDto.
  * @export
  * @interface WidgetCodeDataDto
  */
 export interface WidgetCodeDataDto {
     /**
-     * HTML
+     * HTML код виджета для встраивания на сайт
      * @type {string}
      * @memberof WidgetCodeDataDto
      */
     widgetCode: string;
     /**
-     * URL iframe
+     * URL для iframe виджета
      * @type {string}
      * @memberof WidgetCodeDataDto
      */
     iframeUrl: string;
     /**
-     * - user_hash ( identity_verification=true). YOUR_SECRET_KEY secret_key
+     * Примеры бэкенд-кода для генерации user_hash (только при identity_verification=true). Содержат плейсхолдер YOUR_SECRET_KEY — фронт заменяет на значение из secret_key
      * @type {Array<BackendSnippetDto>}
      * @memberof WidgetCodeDataDto
      */
     backendSnippets?: Array<BackendSnippetDto>;
     /**
-     * HMAC- ( identity_verification=true can_manage_channel). ; .
+     * Секретный ключ канала для HMAC-подписи (только при identity_verification=true и праве can_manage_channel). Используется только на бэкенде клиента; нельзя включать в публичный код виджета.
      * @type {string}
      * @memberof WidgetCodeDataDto
      */
     secretKey?: string;
     /**
-     * HMAC-
+     * Включена ли HMAC-верификация в сгенерированном коде
      * @type {boolean}
      * @memberof WidgetCodeDataDto
      */
     identityVerification: boolean;
     /**
-     * ,
+     * Режим отображения, под который сгенерирован код вставки
      * @type {string}
      * @memberof WidgetCodeDataDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,37 +22,37 @@ import {
 } from './SpacesTreeFlatNodeDto';
 
 /**
- * SpacesTreeNodesResponseDto.
+ * Поле SpacesTreeNodesResponseDto.
  * @export
  * @interface SpacesTreeNodesResponseDto
  */
 export interface SpacesTreeNodesResponseDto {
     /**
-     *
+     * Узлы выбранного уровня дерева
      * @type {Array<SpacesTreeFlatNodeDto>}
      * @memberof SpacesTreeNodesResponseDto
      */
     items: Array<SpacesTreeFlatNodeDto>;
     /**
-     * q
+     * Общее количество видимых узлов на текущем уровне дерева с учетом q и остальных фильтров
      * @type {number}
      * @memberof SpacesTreeNodesResponseDto
      */
     total: number;
     /**
-     *
+     * Лимит страницы
      * @type {number}
      * @memberof SpacesTreeNodesResponseDto
      */
     limit: number;
     /**
-     *
+     * Есть ли еще узлы на этом же уровне дерева
      * @type {boolean}
      * @memberof SpacesTreeNodesResponseDto
      */
     hasMore: boolean;
     /**
-     * Cursor
+     * Cursor для следующей страницы этого же уровня
      * @type {string}
      * @memberof SpacesTreeNodesResponseDto
      */

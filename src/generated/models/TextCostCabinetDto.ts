@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,73 +14,73 @@
 
 import { mapValues } from '../runtime';
 /**
- * TextCostCabinetDto.
+ * Поле TextCostCabinetDto.
  * @export
  * @interface TextCostCabinetDto
  */
 export interface TextCostCabinetDto {
     /**
-     *
+     * Модель
      * @type {string}
      * @memberof TextCostCabinetDto
      */
     model?: string;
     /**
-     * Prompt
+     * Prompt токены
      * @type {number}
      * @memberof TextCostCabinetDto
      */
     promptTokens?: number;
     /**
-     * Completion
+     * Completion токены
      * @type {number}
      * @memberof TextCostCabinetDto
      */
     completionTokens?: number;
     /**
-     *
+     * Всего токенов
      * @type {number}
      * @memberof TextCostCabinetDto
      */
     totalTokens?: number;
     /**
-     *
+     * Кешированные токены
      * @type {number}
      * @memberof TextCostCabinetDto
      */
     cachedTokens?: number;
     /**
-     *
+     * Некешированные токены
      * @type {number}
      * @memberof TextCostCabinetDto
      */
     uncachedTokens?: number;
     /**
-     *
+     * Аудио токены
      * @type {number}
      * @memberof TextCostCabinetDto
      */
     audioTokens?: number;
     /**
-     * Reasoning
+     * Reasoning токены
      * @type {number}
      * @memberof TextCostCabinetDto
      */
     reasoningTokens?: number;
     /**
-     * Completion audio
+     * Completion audio токены
      * @type {number}
      * @memberof TextCostCabinetDto
      */
     completionAudioTokens?: number;
     /**
-     * Accepted prediction
+     * Accepted prediction токены
      * @type {number}
      * @memberof TextCostCabinetDto
      */
     acceptedPredictionTokens?: number;
     /**
-     * Rejected prediction
+     * Rejected prediction токены
      * @type {number}
      * @memberof TextCostCabinetDto
      */

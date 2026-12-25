@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -10,19 +10,19 @@
  * Do not edit the class manually.
  */
 /**
- * BookingIntervalDto.
+ * Поле BookingIntervalDto.
  * @export
  * @interface BookingIntervalDto
  */
 export interface BookingIntervalDto {
     /**
-     * ,
+     * Начало рабочего интервала, минуты от полуночи
      * @type {number}
      * @memberof BookingIntervalDto
      */
     startMinute: number;
     /**
-     * , ; 1440
+     * Конец рабочего интервала, минуты от полуночи; 1440 означает конец дня
      * @type {number}
      * @memberof BookingIntervalDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,73 +12,73 @@
 import type { BookingManualDiscountDto } from './BookingManualDiscountDto';
 import type { BookingServiceDiscountDto } from './BookingServiceDiscountDto';
 /**
- * BookingQuoteInputDto.
+ * Поле BookingQuoteInputDto.
  * @export
  * @interface BookingQuoteInputDto
  */
 export interface BookingQuoteInputDto {
     /**
-     *
+     * Промокод клиента
      * @type {string}
      * @memberof BookingQuoteInputDto
      */
     promoCode?: string;
     /**
-     *
+     * Скидка администратора
      * @type {BookingManualDiscountDto}
      * @memberof BookingQuoteInputDto
      */
     manualDiscount?: BookingManualDiscountDto;
     /**
-     * . .
+     * Индивидуальные ручные скидки. Для каждой указанной услуги заменяют общую скидку.
      * @type {Array<BookingServiceDiscountDto>}
      * @memberof BookingQuoteInputDto
      */
     serviceDiscounts?: Array<BookingServiceDiscountDto>;
     /**
-     * ,
+     * Запись, цену которой пересчитывают при переносе
      * @type {string}
      * @memberof BookingQuoteInputDto
      */
     movingId?: string;
     /**
-     * ID
+     * ID существующего занятия
      * @type {string}
      * @memberof BookingQuoteInputDto
      */
     sessionId?: string;
     /**
-     *
+     * Индивидуальные услуги в порядке выполнения
      * @type {Array<string>}
      * @memberof BookingQuoteInputDto
      */
     serviceIds?: Array<string>;
     /**
-     * specialist_id . ID . .
+     * Вместо specialist_id для визита. По одному ID специалиста на каждую услугу в порядке визита. Один специалист может повторяться.
      * @type {Array<string>}
      * @memberof BookingQuoteInputDto
      */
     specialistIds?: Array<string>;
     /**
-     *
+     * Общий специалист визита
      * @type {string}
      * @memberof BookingQuoteInputDto
      */
     specialistId?: string;
     /**
-     *
+     * Момент начала визита
      * @type {Date}
      * @memberof BookingQuoteInputDto
      */
     startsAt?: Date;
     /**
-     *
+     * Разобрать причины пропуска одной акции
      * @type {string}
      * @memberof BookingQuoteInputDto
      */
     inspectId?: string;
     /**
-     * ID , 24 . channel_id, .
+     * ID контакта в проекте, 24 шестнадцатеричных символа. Канал указывается отдельно в channel_id, если метод поддерживает выбор канала. Контакт клиента
      * @type {string}
      * @memberof BookingQuoteInputDto
      */

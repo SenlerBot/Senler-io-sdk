@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -12,85 +12,85 @@
 import type { DealFieldDto } from './DealFieldDto';
 import type { DealStageDto } from './DealStageDto';
 /**
- * DealFunnelDto.
+ * Поле DealFunnelDto.
  * @export
  * @interface DealFunnelDto
  */
 export interface DealFunnelDto {
     /**
-     *
+     * Идентификатор записи
      * @type {string}
      * @memberof DealFunnelDto
      */
     id: string;
     /**
-     *
+     * Проект
      * @type {string}
      * @memberof DealFunnelDto
      */
     projectId: string;
     /**
-     *
+     * Название
      * @type {string}
      * @memberof DealFunnelDto
      */
     name: string;
     /**
-     *
+     * Текущая версия записи для проверки конкурентных изменений
      * @type {number}
      * @memberof DealFunnelDto
      */
     revision: number;
     /**
-     * ISO 4217
+     * Код валюты ISO 4217
      * @type {string}
      * @memberof DealFunnelDto
      */
     currency: string;
     /**
-     *
+     * Количество знаков после запятой
      * @type {number}
      * @memberof DealFunnelDto
      */
     minorUnit: number;
     /**
-     *
+     * Этапы в порядке отображения
      * @type {Array<DealStageDto>}
      * @memberof DealFunnelDto
      */
     stages: Array<DealStageDto>;
     /**
-     *
+     * Настраиваемые поля
      * @type {Array<DealFieldDto>}
      * @memberof DealFunnelDto
      */
     fields: Array<DealFieldDto>;
     /**
-     *
+     * Причины отказа
      * @type {Array<string>}
      * @memberof DealFunnelDto
      */
     lossReasons: Array<string>;
     /**
-     *
+     * Поля карточки на доске
      * @type {Array<string>}
      * @memberof DealFunnelDto
      */
     cardFields: Array<string>;
     /**
-     *
+     * Этап при полной оплате
      * @type {string}
      * @memberof DealFunnelDto
      */
     paidStageId?: string;
     /**
-     *
+     * Время создания
      * @type {Date}
      * @memberof DealFunnelDto
      */
     createdAt: Date;
     /**
-     *
+     * Время последнего изменения
      * @type {Date}
      * @memberof DealFunnelDto
      */

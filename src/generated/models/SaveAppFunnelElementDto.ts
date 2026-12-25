@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,43 +29,43 @@ import {
 } from './AppAgentEventLocalizedNameDto';
 
 /**
- * SaveAppFunnelElementDto.
+ * Поле SaveAppFunnelElementDto.
  * @export
  * @interface SaveAppFunnelElementDto
  */
 export interface SaveAppFunnelElementDto {
     /**
-     *
+     * Технический ключ элемента
      * @type {string}
      * @memberof SaveAppFunnelElementDto
      */
     key: string;
     /**
-     *
+     * Название элемента
      * @type {AppAgentEventLocalizedNameDto}
      * @memberof SaveAppFunnelElementDto
      */
     title: AppAgentEventLocalizedNameDto;
     /**
-     * Read-only funnel funnel_report
+     * Read-only метод приложения с контекстом funnel и результатом funnel_report
      * @type {string}
      * @memberof SaveAppFunnelElementDto
      */
     reportMethod: string;
     /**
-     *
+     * Открывать встроенную форму приложения при подключении
      * @type {boolean}
      * @memberof SaveAppFunnelElementDto
      */
     configurable: boolean;
     /**
-     *
+     * Разрешить несколько подключений в одной воронке
      * @type {boolean}
      * @memberof SaveAppFunnelElementDto
      */
     allowMultiple: boolean;
     /**
-     *
+     * Показатели элемента
      * @type {Array<AppFunnelMetricDto>}
      * @memberof SaveAppFunnelElementDto
      */

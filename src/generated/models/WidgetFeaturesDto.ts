@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,43 +14,43 @@
 
 import { mapValues } from '../runtime';
 /**
- * WidgetFeaturesDto.
+ * Поле WidgetFeaturesDto.
  * @export
  * @interface WidgetFeaturesDto
  */
 export interface WidgetFeaturesDto {
     /**
-     *
+     * Живое голосовое общение
      * @type {boolean}
      * @memberof WidgetFeaturesDto
      */
     liveVoice?: boolean;
     /**
-     *
+     * Разрешить загрузку файлов
      * @type {boolean}
      * @memberof WidgetFeaturesDto
      */
     fileUpload?: boolean;
     /**
-     *
+     * Разрешить голосовые сообщения
      * @type {boolean}
      * @memberof WidgetFeaturesDto
      */
     voiceMessages?: boolean;
     /**
-     *
+     * Разрешить эмодзи
      * @type {boolean}
      * @memberof WidgetFeaturesDto
      */
     emoji?: boolean;
     /**
-     *
+     * При достаточной ширине экрана показывать список диалогов и текущий диалог одновременно
      * @type {boolean}
      * @memberof WidgetFeaturesDto
      */
     splitView?: boolean;
     /**
-     *
+     * Разрешить пользователю выбрать элемент страницы и приложить его контекст к вопросу
      * @type {boolean}
      * @memberof WidgetFeaturesDto
      */

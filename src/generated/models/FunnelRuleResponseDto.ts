@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -29,61 +29,61 @@ import {
 } from './FunnelConditionInputDto';
 
 /**
- * FunnelRuleResponseDto.
+ * Поле FunnelRuleResponseDto.
  * @export
  * @interface FunnelRuleResponseDto
  */
 export interface FunnelRuleResponseDto {
     /**
-     * UUID
+     * Постоянный UUID правила
      * @type {string}
      * @memberof FunnelRuleResponseDto
      */
     id: string;
     /**
-     *
+     * Название правила
      * @type {string}
      * @memberof FunnelRuleResponseDto
      */
     name: string;
     /**
-     *
+     * Правило включено
      * @type {boolean}
      * @memberof FunnelRuleResponseDto
      */
     enabled: boolean;
     /**
-     *
+     * Все условия или любое
      * @type {string}
      * @memberof FunnelRuleResponseDto
      */
     match: FunnelRuleResponseDtoMatchEnum;
     /**
-     * ,
+     * Этап, в котором настроено условие
      * @type {string}
      * @memberof FunnelRuleResponseDto
      */
     toStageId: string;
     /**
-     *
+     * Любое из перечисленных событий запускает проверку параметров
      * @type {Set<string>}
      * @memberof FunnelRuleResponseDto
      */
     triggers: Set<FunnelRuleResponseDtoTriggersEnum>;
     /**
-     * .
+     * Выбор ресурса и нового статуса для событий. События без фильтра реагируют на любое изменение
      * @type {Array<FunnelTriggerFilterInputDto>}
      * @memberof FunnelRuleResponseDto
      */
     triggerFilters?: Array<FunnelTriggerFilterInputDto>;
     /**
-     *
+     * Условия перехода
      * @type {Array<FunnelConditionInputDto>}
      * @memberof FunnelRuleResponseDto
      */
     conditions: Array<FunnelConditionInputDto>;
     /**
-     * , .
+     * Предыдущие этапы, вычисленные по порядку столбцов. Вход извне воронки также разрешён
      * @type {Array<string>}
      * @memberof FunnelRuleResponseDto
      */

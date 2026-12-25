@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,49 +22,49 @@ import {
 } from './FunnelPreviewContactDetailsDto';
 
 /**
- * FunnelPreviewContactDto.
+ * Поле FunnelPreviewContactDto.
  * @export
  * @interface FunnelPreviewContactDto
  */
 export interface FunnelPreviewContactDto {
     /**
-     * ID
+     * ID контакта для перемещения в воронке
      * @type {string}
      * @memberof FunnelPreviewContactDto
      */
     contactId: string;
     /**
-     * , ; null,
+     * Этап, показанный при выборе контакта; null, если контакт вне воронки
      * @type {string}
      * @memberof FunnelPreviewContactDto
      */
     expectedStageId: string | null;
     /**
-     * ; null
+     * Последний переход при выборе; null для нового участия
      * @type {string}
      * @memberof FunnelPreviewContactDto
      */
     expectedTransitionId: string | null;
     /**
-     * .
+     * Версия состояния воронок контакта при выборе. Сохраняется после выхода и защищает от устаревшего переноса
      * @type {number}
      * @memberof FunnelPreviewContactDto
      */
     expectedRevision: number;
     /**
-     * preview-contacts; null, . expected_revision
+     * Версия участия в выбранной воронке из preview-contacts; null, если участия нет. Без этого поля проверяется общая expected_revision
      * @type {number}
      * @memberof FunnelPreviewContactDto
      */
     expectedParticipationRevision?: number | null;
     /**
-     *
+     * Маркеры участия на момент выбора
      * @type {Array<string>}
      * @memberof FunnelPreviewContactDto
      */
     markerIds?: Array<string>;
     /**
-     *
+     * Данные строки списка контактов
      * @type {FunnelPreviewContactDetailsDto}
      * @memberof FunnelPreviewContactDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,25 +11,25 @@
  */
 import type { WidgetThemeDto } from './WidgetThemeDto';
 /**
- * LandingWidgetAppearanceDto.
+ * Поле LandingWidgetAppearanceDto.
  * @export
  * @interface LandingWidgetAppearanceDto
  */
 export interface LandingWidgetAppearanceDto {
     /**
-     * : block , ; widget , .
+     * Источник локальных настроек виджета: block применяет оформление, функции и приветствие блока; widget наследует настройки канала, сохраняя собственные значения блока.
      * @type {string}
      * @memberof LandingWidgetAppearanceDto
      */
     source?: LandingWidgetAppearanceDtoSourceEnum;
     /**
-     * .
+     * Оформление виджета только для этого блока.
      * @type {WidgetThemeDto}
      * @memberof LandingWidgetAppearanceDto
      */
     theme: WidgetThemeDto;
     /**
-     * .
+     * Язык виджета.
      * @type {string}
      * @memberof LandingWidgetAppearanceDto
      */

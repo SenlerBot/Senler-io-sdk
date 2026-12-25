@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -43,110 +43,110 @@ import {
 } from './LandingContactDto';
 
 /**
- * LandingSubscriptionRequestDto.
+ * Поле LandingSubscriptionRequestDto.
  * @export
  * @interface LandingSubscriptionRequestDto
  */
 export interface LandingSubscriptionRequestDto {
     /**
-     * , .
+     * Контекст приложений из ссылки, передаваемый адресату после успешной подписки на сегмент.
      * @type {Array<LandingAppAttributionDto>}
      * @memberof LandingSubscriptionRequestDto
      */
     appContexts?: Array<LandingAppAttributionDto>;
     /**
-     *
+     * Источник подписки
      * @type {string}
      * @memberof LandingSubscriptionRequestDto
      */
     source: LandingSubscriptionRequestDtoSourceEnum;
     /**
-     * ID .
+     * Публичный ID канала в контексте приложения.
      * @type {string}
      * @memberof LandingSubscriptionRequestDto
      */
     channelPublicId: string;
     /**
-     * Telegram, MAX VK.
+     * Подписанные параметры запуска Telegram, MAX или VK.
      * @type {string}
      * @memberof LandingSubscriptionRequestDto
      */
     platformPayload: string;
     /**
-     * ID , .
+     * Короткий ID метки, полученный из помеченной ссылки.
      * @type {string}
      * @memberof LandingSubscriptionRequestDto
      */
     trafficMarkPublicId?: string;
     /**
-     * (utm_source).
+     * Динамический источник трафика (utm_source).
      * @type {string}
      * @memberof LandingSubscriptionRequestDto
      */
     utmSource?: string;
     /**
-     * (utm_medium).
+     * Динамический тип трафика (utm_medium).
      * @type {string}
      * @memberof LandingSubscriptionRequestDto
      */
     utmMedium?: string;
     /**
-     * (utm_campaign).
+     * Динамическая кампания (utm_campaign).
      * @type {string}
      * @memberof LandingSubscriptionRequestDto
      */
     utmCampaign?: string;
     /**
-     * (utm_content).
+     * Динамический вариант материала (utm_content).
      * @type {string}
      * @memberof LandingSubscriptionRequestDto
      */
     utmContent?: string;
     /**
-     * (utm_term).
+     * Динамический ключ или аудитория (utm_term).
      * @type {string}
      * @memberof LandingSubscriptionRequestDto
      */
     utmTerm?: string;
     /**
-     * ; observed_block_ids
+     * Совместимость с сохранёнными публичными клиентами; используются observed_block_ids
      * @type {Array<string>}
      * @memberof LandingSubscriptionRequestDto
      * @deprecated
      */
     observedExperimentIds?: Array<string>;
     /**
-     *
+     * Страница действительно появилась в видимой вкладке
      * @type {boolean}
      * @memberof LandingSubscriptionRequestDto
      */
     pageObserved?: boolean;
     /**
-     * , . .
+     * Блоки, появившиеся на экране. Проверяются по серверному снимку посещения.
      * @type {Array<string>}
      * @memberof LandingSubscriptionRequestDto
      */
     observedBlockIds?: Array<string>;
     /**
-     * resolve
+     * Токен учёта событий из resolve
      * @type {string}
      * @memberof LandingSubscriptionRequestDto
      */
     eventToken?: string;
     /**
-     * . AI.
+     * Снимок аналитики текущего визита. Не передаётся в инструкцию AI.
      * @type {Array<AnalyticsSnapshotDto>}
      * @memberof LandingSubscriptionRequestDto
      */
     analytics?: Array<AnalyticsSnapshotDto>;
     /**
-     * , .
+     * Согласия, принятые контактом перед подпиской.
      * @type {Array<AcceptedSegmentConsentDto>}
      * @memberof LandingSubscriptionRequestDto
      */
     acceptedConsents?: Array<AcceptedSegmentConsentDto>;
     /**
-     * , .
+     * Контактные данные контакта, запрошенные действием лендинга.
      * @type {LandingContactDto}
      * @memberof LandingSubscriptionRequestDto
      */

@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,25 +11,25 @@
  */
 import type { ApplyAutomationBatchDtoOperationsInner } from './ApplyAutomationBatchDtoOperationsInner';
 /**
- * ApplyAutomationBatchDto.
+ * Поле ApplyAutomationBatchDto.
  * @export
  * @interface ApplyAutomationBatchDto
  */
 export interface ApplyAutomationBatchDto {
     /**
-     * UUID batch. UUID side effects .
+     * Единый идемпотентный UUID всего batch. Повтор с тем же UUID не применяет side effects второй раз.
      * @type {string}
      * @memberof ApplyAutomationBatchDto
      */
     operationId: string;
     /**
-     * , batch.
+     * Ревизия черновика, на базе которой агент или редактор сформировал batch.
      * @type {number}
      * @memberof ApplyAutomationBatchDto
      */
     expectedDraftRevision: number;
     /**
-     * Mongo-.
+     * Операции в порядке применения внутри одной Mongo-транзакции.
      * @type {Array<ApplyAutomationBatchDtoOperationsInner>}
      * @memberof ApplyAutomationBatchDto
      */

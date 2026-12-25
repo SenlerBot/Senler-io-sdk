@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -22,7 +22,7 @@ import type { EventTelegramInvoiceDto } from './EventTelegramInvoiceDto';
 import type { EventPollSnapshotDto } from './EventPollSnapshotDto';
 import type { EventPlatformActionDto } from './EventPlatformActionDto';
 /**
- * EventMessageInteractionsDto.
+ * Поле EventMessageInteractionsDto.
  * @export
  * @interface EventMessageInteractionsDto
  */
@@ -34,73 +34,73 @@ export interface EventMessageInteractionsDto {
      */
     telegramInvoice?: EventTelegramInvoiceDto;
     /**
-     * Telegram
+     * Состояние интерактивного виджета Telegram в сообщении
      * @type {EventTelegramWidgetDto}
      * @memberof EventMessageInteractionsDto
      */
     telegramWidget?: EventTelegramWidgetDto;
     /**
-     *
+     * Активные реакции на сообщение
      * @type {Array<EventMessageReactionDto>}
      * @memberof EventMessageInteractionsDto
      */
     reactions?: Array<EventMessageReactionDto>;
     /**
-     * Snapshot
+     * Snapshot опроса на сообщении
      * @type {EventPollSnapshotDto}
      * @memberof EventMessageInteractionsDto
      */
     poll?: EventPollSnapshotDto;
     /**
-     * Snapshot Telegram checklist
+     * Snapshot Telegram checklist на сообщении
      * @type {EventChecklistSnapshotDto}
      * @memberof EventMessageInteractionsDto
      */
     checklist?: EventChecklistSnapshotDto;
     /**
-     *
+     * Данные о редактировании
      * @type {EventMessageEditingDto}
      * @memberof EventMessageInteractionsDto
      */
     editing?: EventMessageEditingDto;
     /**
-     * reply
+     * Данные о reply
      * @type {EventMessageRepliesDto}
      * @memberof EventMessageInteractionsDto
      */
     replies?: EventMessageRepliesDto;
     /**
-     *
+     * Данные о пересылке
      * @type {EventMessageForwardingDto}
      * @memberof EventMessageInteractionsDto
      */
     forwarding?: EventMessageForwardingDto;
     /**
-     *
+     * Данные о просмотрах
      * @type {EventMessageViewsDto}
      * @memberof EventMessageInteractionsDto
      */
     views?: EventMessageViewsDto;
     /**
-     *
+     * Данные о закреплении
      * @type {EventMessagePinningDto}
      * @memberof EventMessageInteractionsDto
      */
     pinning?: EventMessagePinningDto;
     /**
-     *
+     * Данные об упоминаниях
      * @type {EventMessageMentionsDto}
      * @memberof EventMessageInteractionsDto
      */
     mentions?: EventMessageMentionsDto;
     /**
-     * platform edit
+     * Статус platform edit
      * @type {EventPlatformActionDto}
      * @memberof EventMessageInteractionsDto
      */
     platformEdit?: EventPlatformActionDto;
     /**
-     * platform delete
+     * Статус platform delete
      * @type {EventPlatformActionDto}
      * @memberof EventMessageInteractionsDto
      */

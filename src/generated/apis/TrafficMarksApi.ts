@@ -1,8 +1,9 @@
+import { authorize } from '../../authorization';
 /* tslint:disable */
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -82,8 +83,8 @@ export interface TrafficMarksListRequest {
 export class TrafficMarksApi extends runtime.BaseAPI {
 
     /**
-     * parent_id utm_source. UTM-; .
-     * UTM
+     * Без parent_id возвращает utm_source. При раскрытии узла возвращает только следующий UTM-уровень; соседние узлы загружаются страницами.
+     * Получить страницу узлов дерева UTM
      */
     async getStatisticsTreeRaw(requestParameters: GetStatisticsTreeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TrafficMarkStatisticsTreeResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -143,24 +144,7 @@ export class TrafficMarksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/traffic-marks/statistics/tree`,
             method: 'GET',
@@ -172,8 +156,8 @@ export class TrafficMarksApi extends runtime.BaseAPI {
     }
 
     /**
-     * parent_id utm_source. UTM-; .
-     * UTM
+     * Без parent_id возвращает utm_source. При раскрытии узла возвращает только следующий UTM-уровень; соседние узлы загружаются страницами.
+     * Получить страницу узлов дерева UTM
      */
     async getStatisticsTree(requestParameters: GetStatisticsTreeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TrafficMarkStatisticsTreeResponseDto> {
         const response = await this.getStatisticsTreeRaw(requestParameters, initOverrides);
@@ -181,8 +165,8 @@ export class TrafficMarksApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает архивную метку в список активных меток проекта.
+     * Восстановить архивную метку трафика
      */
     async restoreRaw(requestParameters: RestoreRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TrafficMarkResponseDto>> {
         if (requestParameters['trafficMarkId'] == null) {
@@ -200,24 +184,7 @@ export class TrafficMarksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_traffic_marks"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_traffic_marks"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_traffic_marks"]],["oauth2-user",["can_manage_traffic_marks"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/traffic-marks/{trafficMarkId}/restore`.replace(`{${"trafficMarkId"}}`, encodeURIComponent(String(requestParameters['trafficMarkId']))),
             method: 'POST',
@@ -229,8 +196,8 @@ export class TrafficMarksApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     *
+     * Возвращает архивную метку в список активных меток проекта.
+     * Восстановить архивную метку трафика
      */
     async restore(requestParameters: RestoreRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TrafficMarkResponseDto> {
         const response = await this.restoreRaw(requestParameters, initOverrides);
@@ -238,8 +205,8 @@ export class TrafficMarksApi extends runtime.BaseAPI {
     }
 
     /**
-     * UTM-.
-     * UTM-
+     * Создаёт метку либо восстанавливает архивную метку с тем же названием и полностью совпадающими UTM-значениями.
+     * Создать переиспользуемую UTM-метку проекта
      */
     async trafficMarksCreateRaw(requestParameters: TrafficMarksCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TrafficMarkResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -270,24 +237,7 @@ export class TrafficMarksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_traffic_marks"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_traffic_marks"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_traffic_marks"]],["oauth2-user",["can_manage_traffic_marks"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/traffic-marks`,
             method: 'POST',
@@ -300,8 +250,8 @@ export class TrafficMarksApi extends runtime.BaseAPI {
     }
 
     /**
-     * UTM-.
-     * UTM-
+     * Создаёт метку либо восстанавливает архивную метку с тем же названием и полностью совпадающими UTM-значениями.
+     * Создать переиспользуемую UTM-метку проекта
      */
     async trafficMarksCreate(requestParameters: TrafficMarksCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TrafficMarkResponseDto> {
         const response = await this.trafficMarksCreateRaw(requestParameters, initOverrides);
@@ -309,8 +259,8 @@ export class TrafficMarksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . ID .
-     *
+     * Мягко архивирует метку. Ранее опубликованные ссылки с её публичным ID продолжают распознаваться.
+     * Архивировать метку трафика
      */
     async trafficMarksDeactivateRaw(requestParameters: TrafficMarksDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TrafficMarkResponseDto>> {
         if (requestParameters['trafficMarkId'] == null) {
@@ -328,24 +278,7 @@ export class TrafficMarksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_traffic_marks"]);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_traffic_marks"]);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",["can_manage_traffic_marks"]],["oauth2-user",["can_manage_traffic_marks"]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/traffic-marks/{trafficMarkId}`.replace(`{${"trafficMarkId"}}`, encodeURIComponent(String(requestParameters['trafficMarkId']))),
             method: 'DELETE',
@@ -357,8 +290,8 @@ export class TrafficMarksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . ID .
-     *
+     * Мягко архивирует метку. Ранее опубликованные ссылки с её публичным ID продолжают распознаваться.
+     * Архивировать метку трафика
      */
     async trafficMarksDeactivate(requestParameters: TrafficMarksDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TrafficMarkResponseDto> {
         const response = await this.trafficMarksDeactivateRaw(requestParameters, initOverrides);
@@ -366,8 +299,8 @@ export class TrafficMarksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , , , . , : . . ; UTM .
-     *
+     * Возвращает только успешные вступления через прямые ссылки и лендинги за период вступлений. Клики, посещения, ручные добавления, ключевые слова и автоматизации в эту статистику не входят. Это события вступления, а не уникальные браузеры: не приравнивайте результат к подпискам в статистике лендинга даже при одинаковых датах. Статистика лендинга использует период показов и семидневное окно атрибуции. Для сравнения явно укажите обе границы периода и единицу подсчёта; для разбивки по UTM используйте дерево статистики меток.
+     * Получить статистику вступлений по меткам трафика
      */
     async trafficMarksGetStatisticsRaw(requestParameters: TrafficMarksGetStatisticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TrafficMarkStatisticsResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -404,24 +337,7 @@ export class TrafficMarksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/traffic-marks/statistics`,
             method: 'GET',
@@ -433,8 +349,8 @@ export class TrafficMarksApi extends runtime.BaseAPI {
     }
 
     /**
-     * . , , , . , : . . ; UTM .
-     *
+     * Возвращает только успешные вступления через прямые ссылки и лендинги за период вступлений. Клики, посещения, ручные добавления, ключевые слова и автоматизации в эту статистику не входят. Это события вступления, а не уникальные браузеры: не приравнивайте результат к подпискам в статистике лендинга даже при одинаковых датах. Статистика лендинга использует период показов и семидневное окно атрибуции. Для сравнения явно укажите обе границы периода и единицу подсчёта; для разбивки по UTM используйте дерево статистики меток.
+     * Получить статистику вступлений по меткам трафика
      */
     async trafficMarksGetStatistics(requestParameters: TrafficMarksGetStatisticsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TrafficMarkStatisticsResponseDto> {
         const response = await this.trafficMarksGetStatisticsRaw(requestParameters, initOverrides);
@@ -442,8 +358,8 @@ export class TrafficMarksApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * UTM-
+     * Возвращает активные и архивные метки проекта для выбора и восстановления.
+     * Получить переиспользуемые UTM-метки проекта
      */
     async trafficMarksListRaw(requestParameters: TrafficMarksListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TrafficMarksListResponseDto>> {
         if (requestParameters['projectId'] == null) {
@@ -465,24 +381,7 @@ export class TrafficMarksApi extends runtime.BaseAPI {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }
 
-        if (this.configuration && this.configuration.accessToken) {
-            const token = this.configuration.accessToken;
-            const tokenString = await token("api-key", []);
-
-            if (tokenString) {
-                headerParameters["Authorization"] = `Bearer ${tokenString}`;
-            }
-        }
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
-        }
-
-        if (this.configuration && this.configuration.accessToken) {
-            // oauth required
-            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
-        }
-
+        await authorize(this.configuration, headerParameters, [["oauth2",[]],["oauth2-user",[]],["api-key",[]]]);
         const response = await this.request({
             path: `/api/traffic-marks`,
             method: 'GET',
@@ -494,8 +393,8 @@ export class TrafficMarksApi extends runtime.BaseAPI {
     }
 
     /**
-     * .
-     * UTM-
+     * Возвращает активные и архивные метки проекта для выбора и восстановления.
+     * Получить переиспользуемые UTM-метки проекта
      */
     async trafficMarksList(requestParameters: TrafficMarksListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TrafficMarksListResponseDto> {
         const response = await this.trafficMarksListRaw(requestParameters, initOverrides);

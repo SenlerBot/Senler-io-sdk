@@ -1,6 +1,6 @@
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -11,31 +11,31 @@
  */
 import type { ChannelDeliveryRecoveryItemDto } from './ChannelDeliveryRecoveryItemDto';
 /**
- * ChannelDeliveryRecoveryPageDto.
+ * Поле ChannelDeliveryRecoveryPageDto.
  * @export
  * @interface ChannelDeliveryRecoveryPageDto
  */
 export interface ChannelDeliveryRecoveryPageDto {
     /**
-     * , -
+     * Отправки автоматизаций, завершившиеся из-за недействительного подключения
      * @type {Array<ChannelDeliveryRecoveryItemDto>}
      * @memberof ChannelDeliveryRecoveryPageDto
      */
     items: Array<ChannelDeliveryRecoveryItemDto>;
     /**
-     * , null
+     * Курсор следующей страницы, null в конце списка
      * @type {string}
      * @memberof ChannelDeliveryRecoveryPageDto
      */
     nextCursor: string | null;
     /**
-     *
+     * У канала есть действующие реквизиты подключения
      * @type {boolean}
      * @memberof ChannelDeliveryRecoveryPageDto
      */
     connectionReady: boolean;
     /**
-     *
+     * Канал приостановлен пользователем
      * @type {boolean}
      * @memberof ChannelDeliveryRecoveryPageDto
      */

@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,19 +14,19 @@
 
 import { mapValues } from '../runtime';
 /**
- * LandingVkAppContextResponseDto.
+ * Поле LandingVkAppContextResponseDto.
  * @export
  * @interface LandingVkAppContextResponseDto
  */
 export interface LandingVkAppContextResponseDto {
     /**
-     * ID
+     * Короткий публичный ID проекта
      * @type {string}
      * @memberof LandingVkAppContextResponseDto
      */
     projectPublicId: string;
     /**
-     * ID VK-
+     * Короткий публичный ID VK-канала
      * @type {string}
      * @memberof LandingVkAppContextResponseDto
      */

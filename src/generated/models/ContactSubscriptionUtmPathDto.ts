@@ -2,7 +2,7 @@
 /* eslint-disable */
 /**
  * Ai Senler API
- * API . : API- senler_sk_... OAuth 2.0 Bearer-.
+ * Публичный API для внешних интеграций. Авторизация: API-ключ senler_sk_... или OAuth 2.0 Bearer-токен.
  *
  * The version of the OpenAPI document: 1.0
  *
@@ -14,43 +14,43 @@
 
 import { mapValues } from '../runtime';
 /**
- * ContactSubscriptionUtmPathDto.
+ * Поле ContactSubscriptionUtmPathDto.
  * @export
  * @interface ContactSubscriptionUtmPathDto
  */
 export interface ContactSubscriptionUtmPathDto {
     /**
-     * (utm_source)
+     * Источник (utm_source)
      * @type {string}
      * @memberof ContactSubscriptionUtmPathDto
      */
     utmSource: string | null;
     /**
-     * (utm_medium)
+     * Канал трафика (utm_medium)
      * @type {string}
      * @memberof ContactSubscriptionUtmPathDto
      */
     utmMedium: string | null;
     /**
-     * (utm_campaign)
+     * Кампания (utm_campaign)
      * @type {string}
      * @memberof ContactSubscriptionUtmPathDto
      */
     utmCampaign: string | null;
     /**
-     * (utm_content)
+     * Содержание (utm_content)
      * @type {string}
      * @memberof ContactSubscriptionUtmPathDto
      */
     utmContent: string | null;
     /**
-     * (utm_term)
+     * Ключевое слово (utm_term)
      * @type {string}
      * @memberof ContactSubscriptionUtmPathDto
      */
     utmTerm: string | null;
     /**
-     * UTM;
+     * Глубина выбранной ветки UTM; поля после этого уровня не участвуют в фильтре
      * @type {string}
      * @memberof ContactSubscriptionUtmPathDto
      */
