@@ -16,6 +16,12 @@
  */
 export interface GenerateOperatorReplyDraftDto {
     /**
+     *
+     * @type {string}
+     * @memberof GenerateOperatorReplyDraftDto
+     */
+    dealId?: string;
+    /**
      * ID , . Telegram-.
      * @type {string}
      * @memberof GenerateOperatorReplyDraftDto

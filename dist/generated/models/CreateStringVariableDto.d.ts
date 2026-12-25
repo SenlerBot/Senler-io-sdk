@@ -39,6 +39,18 @@ export interface CreateStringVariableDto {
      * @memberof CreateStringVariableDto
      */
     value: string;
+    /**
+     * .
+     * @type {boolean}
+     * @memberof CreateStringVariableDto
+     */
+    isSecret?: boolean;
+    /**
+     * HTTPS origin, .
+     * @type {string}
+     * @memberof CreateStringVariableDto
+     */
+    secretOrigin?: string;
 }
 /**
  * Check if a given object implements the CreateStringVariableDto interface.

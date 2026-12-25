@@ -53,8 +53,6 @@ function instanceOfProjectResponseDto(value) {
         return false;
     if (!('isActive' in value) || value['isActive'] === undefined)
         return false;
-    if (!('hermesEnabled' in value) || value['hermesEnabled'] === undefined)
-        return false;
     if (!('createdAt' in value) || value['createdAt'] === undefined)
         return false;
     if (!('updatedAt' in value) || value['updatedAt'] === undefined)
@@ -83,7 +81,6 @@ function ProjectResponseDtoFromJSONTyped(json, ignoreDiscriminator) {
         'attachmentUploadLimitMb': json['attachment_upload_limit_mb'],
         'attachmentUploadLimitsByChannelMb': json['attachment_upload_limits_by_channel_mb'] == null ? undefined : (0, ProjectAttachmentUploadLimitsByChannelDto_1.ProjectAttachmentUploadLimitsByChannelDtoFromJSON)(json['attachment_upload_limits_by_channel_mb']),
         'isActive': json['is_active'],
-        'hermesEnabled': json['hermes_enabled'],
         'meta': json['meta'] == null ? undefined : (0, ProjectMetaDto_1.ProjectMetaDtoFromJSON)(json['meta']),
         'createdAt': (new Date(json['created_at'])),
         'updatedAt': (new Date(json['updated_at'])),
@@ -111,7 +108,6 @@ function ProjectResponseDtoToJSONTyped(value, ignoreDiscriminator = false) {
         'attachment_upload_limit_mb': value['attachmentUploadLimitMb'],
         'attachment_upload_limits_by_channel_mb': (0, ProjectAttachmentUploadLimitsByChannelDto_1.ProjectAttachmentUploadLimitsByChannelDtoToJSON)(value['attachmentUploadLimitsByChannelMb']),
         'is_active': value['isActive'],
-        'hermes_enabled': value['hermesEnabled'],
         'meta': (0, ProjectMetaDto_1.ProjectMetaDtoToJSON)(value['meta']),
         'created_at': ((value['createdAt']).toISOString()),
         'updated_at': ((value['updatedAt']).toISOString()),

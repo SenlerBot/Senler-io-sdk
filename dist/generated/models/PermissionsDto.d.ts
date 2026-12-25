@@ -178,6 +178,36 @@ export interface PermissionsDto {
      */
     canViewBookings: boolean;
     /**
+     *
+     * @type {boolean}
+     * @memberof PermissionsDto
+     */
+    canViewDeals: boolean;
+    /**
+     *
+     * @type {boolean}
+     * @memberof PermissionsDto
+     */
+    canManageDeals: boolean;
+    /**
+     *
+     * @type {boolean}
+     * @memberof PermissionsDto
+     */
+    canManageDealFunnels: boolean;
+    /**
+     *
+     * @type {boolean}
+     * @memberof PermissionsDto
+     */
+    canViewDealAmounts: boolean;
+    /**
+     *
+     * @type {boolean}
+     * @memberof PermissionsDto
+     */
+    canManageDealPayments: boolean;
+    /**
      * -
      * @type {boolean}
      * @memberof PermissionsDto

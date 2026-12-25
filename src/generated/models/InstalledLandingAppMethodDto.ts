@@ -64,7 +64,13 @@ export interface InstalledLandingAppMethodDto {
      */
     appName: string;
     /**
-     *
+     * URL
+     * @type {string}
+     * @memberof InstalledLandingAppMethodDto
+     */
+    appIconUrl: string | null;
+    /**
+     * app.method_name
      * @type {string}
      * @memberof InstalledLandingAppMethodDto
      */
@@ -114,6 +120,7 @@ export function instanceOfInstalledLandingAppMethodDto(value: object): value is 
     if (!('buttonMode' in value) || value['buttonMode'] === undefined) return false;
     if (!('installationId' in value) || value['installationId'] === undefined) return false;
     if (!('appName' in value) || value['appName'] === undefined) return false;
+    if (!('appIconUrl' in value) || value['appIconUrl'] === undefined) return false;
     if (!('methodName' in value) || value['methodName'] === undefined) return false;
     if (!('landing' in value) || value['landing'] === undefined) return false;
     if (!('configurationSchema' in value) || value['configurationSchema'] === undefined) return false;
@@ -136,6 +143,7 @@ export function InstalledLandingAppMethodDtoFromJSONTyped(json: any, ignoreDiscr
         'buttonMode': json['button_mode'],
         'installationId': json['installation_id'],
         'appName': json['app_name'],
+        'appIconUrl': json['app_icon_url'],
         'methodName': json['method_name'],
         'landing': AppLandingActionMetadataDtoFromJSON(json['landing']),
         'configurationSchema': json['configuration_schema'],
@@ -159,6 +167,7 @@ export function InstalledLandingAppMethodDtoToJSONTyped(value?: InstalledLanding
         'button_mode': value['buttonMode'],
         'installation_id': value['installationId'],
         'app_name': value['appName'],
+        'app_icon_url': value['appIconUrl'],
         'method_name': value['methodName'],
         'landing': AppLandingActionMetadataDtoToJSON(value['landing']),
         'configuration_schema': value['configurationSchema'],

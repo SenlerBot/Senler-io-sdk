@@ -18,6 +18,18 @@ import type { KnowledgeTableRowsSortDto } from './KnowledgeTableRowsSortDto';
  */
 export interface QueryKnowledgeTableRowsDto {
     /**
+     * A1. . / .
+     * @type {string}
+     * @memberof QueryKnowledgeTableRowsDto
+     */
+    headerRange?: string;
+    /**
+     * A1 . .
+     * @type {string}
+     * @memberof QueryKnowledgeTableRowsDto
+     */
+    dataRange?: string;
+    /**
      * . . group_by.
      * @type {Array<string>}
      * @memberof QueryKnowledgeTableRowsDto
@@ -36,7 +48,7 @@ export interface QueryKnowledgeTableRowsDto {
      */
     sheetId?: string;
     /**
-     * . .
+     * .
      * @type {Array<KnowledgeTableRowsFilterDto>}
      * @memberof QueryKnowledgeTableRowsDto
      */

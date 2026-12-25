@@ -13,7 +13,7 @@
  * Do not edit the class manually.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.PublicModelResponseDtoBillingModeEnum = exports.PublicModelResponseDtoSupportedServerBindingModesEnum = exports.PublicModelResponseDtoImagePricingTypeEnum = exports.PublicModelResponseDtoAudioPricingTypeEnum = exports.PublicModelResponseDtoTypeEnum = exports.PublicModelResponseDtoQualityLevelEnum = void 0;
+exports.PublicModelResponseDtoBillingModeEnum = exports.PublicModelResponseDtoSupportedServerBindingModesEnum = exports.PublicModelResponseDtoImagePricingTypeEnum = exports.PublicModelResponseDtoAudioPricingTypeEnum = exports.PublicModelResponseDtoTypeEnum = exports.PublicModelResponseDtoQualityLevelEnum = exports.PublicModelResponseDtoDialogCategoryEnum = void 0;
 exports.instanceOfPublicModelResponseDto = instanceOfPublicModelResponseDto;
 exports.PublicModelResponseDtoFromJSON = PublicModelResponseDtoFromJSON;
 exports.PublicModelResponseDtoFromJSONTyped = PublicModelResponseDtoFromJSONTyped;
@@ -23,6 +23,14 @@ const AudioPricingGuideDto_1 = require("./AudioPricingGuideDto");
 const ModelRelativeRatingsDto_1 = require("./ModelRelativeRatingsDto");
 const ModelPricingDto_1 = require("./ModelPricingDto");
 const PublicImageGenerationPriceResponseDto_1 = require("./PublicImageGenerationPriceResponseDto");
+/**
+ * @export
+ */
+exports.PublicModelResponseDtoDialogCategoryEnum = {
+    General: 'general',
+    Advanced: 'advanced',
+    Other: 'other'
+};
 /**
  * @export
  */
@@ -156,6 +164,7 @@ function PublicModelResponseDtoFromJSONTyped(json, ignoreDiscriminator) {
         'id': json['id'],
         'slug': json['slug'],
         'displayName': json['display_name'],
+        'dialogCategory': json['dialog_category'] == null ? undefined : json['dialog_category'],
         'descriptionRu': json['description_ru'],
         'descriptionEn': json['description_en'],
         'reasoningLevel': json['reasoning_level'],
@@ -210,6 +219,7 @@ function PublicModelResponseDtoToJSONTyped(value, ignoreDiscriminator = false) {
         'id': value['id'],
         'slug': value['slug'],
         'display_name': value['displayName'],
+        'dialog_category': value['dialogCategory'],
         'description_ru': value['descriptionRu'],
         'description_en': value['descriptionEn'],
         'reasoning_level': value['reasoningLevel'],

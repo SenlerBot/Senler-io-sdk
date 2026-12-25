@@ -31,6 +31,12 @@ export interface AutomationOperatorOptionDto {
      * @memberof AutomationOperatorOptionDto
      */
     name: string;
+    /**
+     * .
+     * @type {string}
+     * @memberof AutomationOperatorOptionDto
+     */
+    avatarUrl?: string | null;
 }
 
 /**
@@ -54,6 +60,7 @@ export function AutomationOperatorOptionDtoFromJSONTyped(json: any, ignoreDiscri
 
         'userId': json['user_id'],
         'name': json['name'],
+        'avatarUrl': json['avatar_url'],
     };
 }
 
@@ -70,5 +77,6 @@ export function AutomationOperatorOptionDtoToJSONTyped(value?: AutomationOperato
 
         'user_id': value['userId'],
         'name': value['name'],
+        'avatar_url': value['avatarUrl'],
     };
 }

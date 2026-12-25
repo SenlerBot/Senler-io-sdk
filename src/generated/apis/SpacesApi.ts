@@ -460,7 +460,7 @@ export class SpacesApi extends runtime.BaseAPI {
     }
 
     /**
-     * . spaces_count . q . next_cursor cursor.
+     * . items[].spaces_count , q . next_cursor cursor.
      *
      */
     async getTreeRootRaw(requestParameters: GetTreeRootRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SpacesTreeRootResponseDto>> {
@@ -560,7 +560,7 @@ export class SpacesApi extends runtime.BaseAPI {
     }
 
     /**
-     * . spaces_count . q . next_cursor cursor.
+     * . items[].spaces_count , q . next_cursor cursor.
      *
      */
     async getTreeRoot(requestParameters: GetTreeRootRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SpacesTreeRootResponseDto> {

@@ -43,6 +43,18 @@ export interface CreateStringVariableDto {
      * @memberof CreateStringVariableDto
      */
     value: string;
+    /**
+     * .
+     * @type {boolean}
+     * @memberof CreateStringVariableDto
+     */
+    isSecret?: boolean;
+    /**
+     * HTTPS origin, .
+     * @type {string}
+     * @memberof CreateStringVariableDto
+     */
+    secretOrigin?: string;
 }
 
 /**
@@ -68,6 +80,8 @@ export function CreateStringVariableDtoFromJSONTyped(json: any, ignoreDiscrimina
         'description': json['description'] == null ? undefined : json['description'],
         'agentInstruction': json['agent_instruction'] == null ? undefined : json['agent_instruction'],
         'value': json['value'],
+        'isSecret': json['is_secret'] == null ? undefined : json['is_secret'],
+        'secretOrigin': json['secret_origin'] == null ? undefined : json['secret_origin'],
     };
 }
 
@@ -86,5 +100,7 @@ export function CreateStringVariableDtoToJSONTyped(value?: CreateStringVariableD
         'description': value['description'],
         'agent_instruction': value['agentInstruction'],
         'value': value['value'],
+        'is_secret': value['isSecret'],
+        'secret_origin': value['secretOrigin'],
     };
 }

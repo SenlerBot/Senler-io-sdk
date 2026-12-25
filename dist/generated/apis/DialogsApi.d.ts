@@ -63,11 +63,14 @@ export interface GetEventsRequest {
     after?: string;
     aroundEventId?: string;
     messagesOnly?: boolean;
+    compactHistory?: boolean;
+    activityIds?: string;
     hasAttachments?: boolean;
     attachmentTypes?: Array<GetEventsAttachmentTypesEnum>;
     sourceChatId?: string;
     sourceThreadId?: string;
     limit?: number;
+    xDialogHistoryVersions?: string;
     acceptLanguage?: GetEventsAcceptLanguageEnum;
 }
 export interface GetEventsNoteRequest {

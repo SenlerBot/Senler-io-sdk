@@ -893,7 +893,7 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . . . , apply_segment_actions=false. . POST /api/contacts/{contactId}/channels/{channelId}/actions/add-to-segment.
+     * . , . . , apply_segment_actions=false. channelId. , request_id action_result.
      *
      */
     async actionsAddToSegmentRaw(requestParameters: ActionsAddToSegmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AddContactToSegmentResultDto>> {
@@ -951,7 +951,7 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . . . , apply_segment_actions=false. . POST /api/contacts/{contactId}/channels/{channelId}/actions/add-to-segment.
+     * . , . . , apply_segment_actions=false. channelId. , request_id action_result.
      *
      */
     async actionsAddToSegment(requestParameters: ActionsAddToSegmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AddContactToSegmentResultDto> {
@@ -3088,7 +3088,7 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . . , apply_segment_actions=false.
+     * . contactId channelId . , . apply_segment_actions=false . contact_id channel_id, request_id action_result.
      *
      */
     async channelsActionsAddToSegmentRaw(requestParameters: ChannelsActionsAddToSegmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactSegmentReceiptDto>> {
@@ -3153,7 +3153,7 @@ export class ContactsApi extends runtime.BaseAPI {
     }
 
     /**
-     * . . , apply_segment_actions=false.
+     * . contactId channelId . , . apply_segment_actions=false . contact_id channel_id, request_id action_result.
      *
      */
     async channelsActionsAddToSegment(requestParameters: ChannelsActionsAddToSegmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactSegmentReceiptDto> {

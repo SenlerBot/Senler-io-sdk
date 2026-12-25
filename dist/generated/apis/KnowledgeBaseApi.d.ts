@@ -683,12 +683,12 @@ export declare class KnowledgeBaseApi extends runtime.BaseAPI {
      */
     tablesRowsMove(requestParameters: TablesRowsMoveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableMutationResponseDto>;
     /**
-     * , (equals) (contains). . , . total . group_by rows, groups total_groups.
+     * , (equals) (contains). . header_range data_range . , . total . group_by rows, groups total_groups.
      *
      */
     tablesRowsQueryRaw(requestParameters: TablesRowsQueryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KnowledgeTableRowsResponseDto>>;
     /**
-     * , (equals) (contains). . , . total . group_by rows, groups total_groups.
+     * , (equals) (contains). . header_range data_range . , . total . group_by rows, groups total_groups.
      *
      */
     tablesRowsQuery(requestParameters: TablesRowsQueryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KnowledgeTableRowsResponseDto>;

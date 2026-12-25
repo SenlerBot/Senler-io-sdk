@@ -42,6 +42,14 @@ import type { AutomationCallParameterDto } from './AutomationCallParameterDto';
  */
 export interface AutomationNodeConfigDto {
     /**
+     * condition.variable variable_*. equals not_equals , exists not_exists . . . (mixed type)
+     * @type {{ [key: string]: any; }}
+     * @memberof AutomationNodeConfigDto
+     */
+    contactCondition?: {
+        [key: string]: any;
+    };
+    /**
      * . ID . .
      * @type {string}
      * @memberof AutomationNodeConfigDto
@@ -324,13 +332,19 @@ export interface AutomationNodeConfigDto {
      */
     variableOperator?: AutomationNodeConfigDtoVariableOperatorEnum;
     /**
+     * , . .
+     * @type {boolean}
+     * @memberof AutomationNodeConfigDto
+     */
+    variableCaseSensitive?: boolean;
+    /**
      * , .
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     variableValueType?: AutomationNodeConfigDtoVariableValueTypeEnum;
     /**
-     * . matches_format number, phone, email, url, date time. convert , {{project.catalog}}. (mixed type)
+     * . matches_regex 512 . contains_phone string (, BY) any +. contains_email contains_phone_ru . matches_format number, phone, email, url, date time. convert , {{project.catalog}}. (mixed type)
      * @type {{ [key: string]: any; }}
      * @memberof AutomationNodeConfigDto
      */
@@ -349,6 +363,96 @@ export interface AutomationNodeConfigDto {
      * @memberof AutomationNodeConfigDto
      */
     variableDurationUnit?: AutomationNodeConfigDtoVariableDurationUnitEnum;
+    /**
+     * .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    historyKind?: AutomationNodeConfigDtoHistoryKindEnum;
+    /**
+     * ID .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    historyNodeId?: string;
+    /**
+     * ID .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    historyButtonId?: string;
+    /**
+     * ID .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    historyDeliveryId?: string;
+    /**
+     * ID .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    historyDeliveryRunId?: string;
+    /**
+     * .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    historyStatus?: AutomationNodeConfigDtoHistoryStatusEnum;
+    /**
+     * read VK.
+     * @type {boolean}
+     * @memberof AutomationNodeConfigDto
+     */
+    messageWaitForRead?: boolean;
+    /**
+     *
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    dealFunnelId?: string;
+    /**
+     *
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    dealStageId?: string;
+    /**
+     *
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    dealAssigneeId?: string;
+    /**
+     *
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    dealTitle?: string;
+    /**
+     *
+     * @type {number}
+     * @memberof AutomationNodeConfigDto
+     */
+    dealDelayHours?: number;
+    /**
+     *
+     * @type {number}
+     * @memberof AutomationNodeConfigDto
+     */
+    dealAmount?: number;
+    /**
+     *
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    dealPaymentStatus?: AutomationNodeConfigDtoDealPaymentStatusEnum;
+    /**
+     *
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    dealOperation?: AutomationNodeConfigDtoDealOperationEnum;
     /**
      * . true . .
      * @type {boolean}
@@ -1710,6 +1814,11 @@ export declare const AutomationNodeConfigDtoVariableOperatorEnum: {
     readonly Before: "before";
     readonly After: "after";
     readonly Contains: "contains";
+    readonly NotContains: "not_contains";
+    readonly MatchesRegex: "matches_regex";
+    readonly ContainsEmail: "contains_email";
+    readonly ContainsPhone: "contains_phone";
+    readonly ContainsPhoneRu: "contains_phone_ru";
     readonly MatchesFormat: "matches_format";
     readonly HasAttachments: "has_attachments";
     readonly NoAttachments: "no_attachments";
@@ -1740,6 +1849,50 @@ export declare const AutomationNodeConfigDtoVariableDurationUnitEnum: {
     readonly Day: "day";
 };
 export type AutomationNodeConfigDtoVariableDurationUnitEnum = typeof AutomationNodeConfigDtoVariableDurationUnitEnum[keyof typeof AutomationNodeConfigDtoVariableDurationUnitEnum];
+/**
+ * @export
+ */
+export declare const AutomationNodeConfigDtoHistoryKindEnum: {
+    readonly Step: "step";
+    readonly Button: "button";
+    readonly Delivery: "delivery";
+};
+export type AutomationNodeConfigDtoHistoryKindEnum = typeof AutomationNodeConfigDtoHistoryKindEnum[keyof typeof AutomationNodeConfigDtoHistoryKindEnum];
+/**
+ * @export
+ */
+export declare const AutomationNodeConfigDtoHistoryStatusEnum: {
+    readonly Sent: "sent";
+    readonly Failed: "failed";
+    readonly NotSent: "not_sent";
+    readonly Delivered: "delivered";
+    readonly PendingDelivery: "pending_delivery";
+    readonly Read: "read";
+    readonly Clicked: "clicked";
+    readonly Unsubscribed: "unsubscribed";
+    readonly ReadUnconfirmed: "read_unconfirmed";
+};
+export type AutomationNodeConfigDtoHistoryStatusEnum = typeof AutomationNodeConfigDtoHistoryStatusEnum[keyof typeof AutomationNodeConfigDtoHistoryStatusEnum];
+/**
+ * @export
+ */
+export declare const AutomationNodeConfigDtoDealPaymentStatusEnum: {
+    readonly Paid: "paid";
+    readonly Partial: "partial";
+    readonly Unpaid: "unpaid";
+};
+export type AutomationNodeConfigDtoDealPaymentStatusEnum = typeof AutomationNodeConfigDtoDealPaymentStatusEnum[keyof typeof AutomationNodeConfigDtoDealPaymentStatusEnum];
+/**
+ * @export
+ */
+export declare const AutomationNodeConfigDtoDealOperationEnum: {
+    readonly Create: "create";
+    readonly Edit: "edit";
+    readonly Move: "move";
+    readonly Assign: "assign";
+    readonly Task: "task";
+};
+export type AutomationNodeConfigDtoDealOperationEnum = typeof AutomationNodeConfigDtoDealOperationEnum[keyof typeof AutomationNodeConfigDtoDealOperationEnum];
 /**
  * @export
  */
@@ -1853,6 +2006,10 @@ export declare const AutomationNodeConfigDtoEventTypeEnum: {
     readonly SegmentSubscribed: "segment_subscribed";
     readonly AppEventReceived: "app_event_received";
     readonly BookingChanged: "booking_changed";
+    readonly DealCreated: "deal_created";
+    readonly DealStageChanged: "deal_stage_changed";
+    readonly DealPaymentReceived: "deal_payment_received";
+    readonly DealClosed: "deal_closed";
     readonly PaymentReceived: "payment_received";
     readonly TelegramPostStars: "telegram_post_stars";
 };

@@ -46,7 +46,7 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.UpdateListsRestoreAcceptLanguageEnum = exports.UpdateListsAcceptLanguageEnum = exports.ProjectCredentialValidateAcceptLanguageEnum = exports.ProjectCredentialOauthStartAcceptLanguageEnum = exports.ProjectCredentialManualAcceptLanguageEnum = exports.McpServersUpdateAcceptLanguageEnum = exports.McpServersListAcceptLanguageEnum = exports.McpServersGetByIdAcceptLanguageEnum = exports.McpServersDeactivateAcceptLanguageEnum = exports.McpServersCreateAcceptLanguageEnum = exports.ListsServersAcceptLanguageEnum = exports.ListsAcceptLanguageEnum = exports.GetProjectCredentialStatusAcceptLanguageEnum = exports.GetLists2AcceptLanguageEnum = exports.GetListsAcceptLanguageEnum = exports.GetKnowledgeBaseSearchAcceptLanguageEnum = exports.GetExportAcceptLanguageEnum = exports.GetCustomOauthStatusAcceptLanguageEnum = exports.GetCustomOauthCallbackAcceptLanguageEnum = exports.DeleteProjectCredentialAcceptLanguageEnum = exports.DeleteListsServersAcceptLanguageEnum = exports.DeleteListsAcceptLanguageEnum = exports.CustomOauthStartAcceptLanguageEnum = exports.ImportAcceptLanguageEnum = exports.MCPServersApi = void 0;
+exports.UpdateListsRestoreAcceptLanguageEnum = exports.UpdateListsAcceptLanguageEnum = exports.ProjectCredentialValidateAcceptLanguageEnum = exports.ProjectCredentialOauthStartAcceptLanguageEnum = exports.ProjectCredentialManualAcceptLanguageEnum = exports.McpServersUpdateAcceptLanguageEnum = exports.McpServersListAcceptLanguageEnum = exports.McpServersGetByIdAcceptLanguageEnum = exports.McpServersDeactivateAcceptLanguageEnum = exports.McpServersCreateAcceptLanguageEnum = exports.ListsServersAcceptLanguageEnum = exports.ListsAcceptLanguageEnum = exports.GetProjectCredentialStatusAcceptLanguageEnum = exports.GetLists2AcceptLanguageEnum = exports.GetListsAcceptLanguageEnum = exports.GetKnowledgeBaseSearchAcceptLanguageEnum = exports.GetExportAcceptLanguageEnum = exports.GetCustomOauthStatusAcceptLanguageEnum = exports.GetCustomOauthCallbackAcceptLanguageEnum = exports.DeleteProjectCredentialAcceptLanguageEnum = exports.DeleteListsServersAcceptLanguageEnum = exports.DeleteListsAcceptLanguageEnum = exports.CustomOauthStartAcceptLanguageEnum = exports.CheckConnectionAcceptLanguageEnum = exports.ImportAcceptLanguageEnum = exports.MCPServersApi = void 0;
 const runtime = __importStar(require("../runtime"));
 const index_1 = require("../models/index");
 /**
@@ -97,6 +97,53 @@ class MCPServersApi extends runtime.BaseAPI {
      */
     async _import(requestParameters, initOverrides) {
         const response = await this._importRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+    /**
+     * . . .
+     * MCP-
+     */
+    async checkConnectionRaw(requestParameters, initOverrides) {
+        if (requestParameters['projectId'] == null) {
+            throw new runtime.RequiredError('projectId', 'Required parameter "projectId" was null or undefined when calling checkConnection().');
+        }
+        if (requestParameters['serverId'] == null) {
+            throw new runtime.RequiredError('serverId', 'Required parameter "serverId" was null or undefined when calling checkConnection().');
+        }
+        const queryParameters = {};
+        const headerParameters = {};
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_mcp_servers"]);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_mcp_servers"]);
+        }
+        const response = await this.request({
+            path: `/api/projects/{projectId}/mcp-servers/{serverId}/check-connection`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))).replace(`{${"serverId"}}`, encodeURIComponent(String(requestParameters['serverId']))),
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.McpConnectionCheckDtoFromJSON)(jsonValue));
+    }
+    /**
+     * . . .
+     * MCP-
+     */
+    async checkConnection(requestParameters, initOverrides) {
+        const response = await this.checkConnectionRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
@@ -1287,6 +1334,13 @@ exports.MCPServersApi = MCPServersApi;
  * @export
  */
 exports.ImportAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+};
+/**
+ * @export
+ */
+exports.CheckConnectionAcceptLanguageEnum = {
     Ru: 'ru',
     En: 'en'
 };

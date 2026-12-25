@@ -69,6 +69,15 @@ exports.CabinetEventDetailDtoPlatformTypeEnum = {
  * @export
  */
 exports.CabinetEventDetailDtoActionTypeEnum = {
+    DealCreated: 'deal_created',
+    DealUpdated: 'deal_updated',
+    DealStageChanged: 'deal_stage_changed',
+    DealPaymentReceived: 'deal_payment_received',
+    DealPaymentAdjusted: 'deal_payment_adjusted',
+    DealClosed: 'deal_closed',
+    DealTaskChanged: 'deal_task_changed',
+    DealNoteAdded: 'deal_note_added',
+    DealMessageLinked: 'deal_message_linked',
     FunnelMarkersChanged: 'funnel_markers_changed',
     FunnelEntered: 'funnel_entered',
     FunnelStageChanged: 'funnel_stage_changed',
@@ -99,6 +108,7 @@ exports.CabinetEventDetailDtoActionTypeEnum = {
     ContactMerged: 'contact_merged',
     ContactSubscribed: 'contact_subscribed',
     ContactUnsubscribed: 'contact_unsubscribed',
+    DeliveryUnsubscribed: 'delivery_unsubscribed',
     SegmentSubscribed: 'segment_subscribed',
     ContactBlocked: 'contact_blocked',
     ContactUnblocked: 'contact_unblocked',
@@ -144,6 +154,7 @@ exports.CabinetEventDetailDtoActionTypeEnum = {
  * @export
  */
 exports.CabinetEventDetailDtoTargetTypeEnum = {
+    Deal: 'deal',
     Message: 'message',
     Interaction: 'interaction',
     Contact: 'contact',

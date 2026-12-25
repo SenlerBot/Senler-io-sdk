@@ -46,7 +46,7 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.UpdateScheduleAcceptLanguageEnum = exports.TestRecipientVkConfirmAcceptLanguageEnum = exports.TestRecipientLinkAcceptLanguageEnum = exports.TestAcceptLanguageEnum = exports.StartPrepareAcceptLanguageEnum = exports.StartPreparationAcceptLanguageEnum = exports.StartAcceptLanguageEnum = exports.GetTestRecipientsAcceptLanguageEnum = exports.GetStartPreviewAcceptLanguageEnum = exports.GetAudiencePreviewAcceptLanguageEnum = exports.GetAudiencePreviewFilterSourceEnum = exports.GetAudiencePreviewChannelTypeEnum = exports.DeliveriesUpdateAcceptLanguageEnum = exports.DeliveriesListAcceptLanguageEnum = exports.DeliveriesListTabEnum = exports.DeliveriesGetByIdAcceptLanguageEnum = exports.DeliveriesDeactivateAcceptLanguageEnum = exports.DeliveriesCreateAcceptLanguageEnum = exports.DeliveriesAttachmentsUploadUrlAcceptLanguageEnum = exports.DeliveriesAttachmentsFromUrlAcceptLanguageEnum = exports.DeliveriesAttachmentsConfirmAcceptLanguageEnum = exports.DeleteScheduleAcceptLanguageEnum = exports.CopyAcceptLanguageEnum = exports.CancelAcceptLanguageEnum = exports.DeliveriesApi = void 0;
+exports.UpdateScheduleAcceptLanguageEnum = exports.TestRecipientVkConfirmAcceptLanguageEnum = exports.TestRecipientLinkAcceptLanguageEnum = exports.TestAcceptLanguageEnum = exports.StartPrepareAcceptLanguageEnum = exports.StartPreparationAcceptLanguageEnum = exports.StartAcceptLanguageEnum = exports.GetTestRecipientsAcceptLanguageEnum = exports.GetStartPreviewAcceptLanguageEnum = exports.GetAudiencePreviewAcceptLanguageEnum = exports.GetAudiencePreviewFilterSourceEnum = exports.GetAudiencePreviewChannelTypeEnum = exports.DeliveriesUpdateAcceptLanguageEnum = exports.DeliveriesListAcceptLanguageEnum = exports.DeliveriesListTabEnum = exports.DeliveriesGetRunsAcceptLanguageEnum = exports.DeliveriesGetByIdAcceptLanguageEnum = exports.DeliveriesDeactivateAcceptLanguageEnum = exports.DeliveriesCreateAcceptLanguageEnum = exports.DeliveriesAttachmentsUploadUrlAcceptLanguageEnum = exports.DeliveriesAttachmentsFromUrlAcceptLanguageEnum = exports.DeliveriesAttachmentsConfirmAcceptLanguageEnum = exports.DeleteScheduleAcceptLanguageEnum = exports.CopyAcceptLanguageEnum = exports.CancelAcceptLanguageEnum = exports.DeliveriesApi = void 0;
 const runtime = __importStar(require("../runtime"));
 const index_1 = require("../models/index");
 /**
@@ -149,7 +149,7 @@ class DeliveriesApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * . scheduled_at ready.
+     * . ready scheduled_at=null. .
      *
      */
     async deleteScheduleRaw(requestParameters, initOverrides) {
@@ -185,7 +185,7 @@ class DeliveriesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.DeliveryResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * . scheduled_at ready.
+     * . ready scheduled_at=null. .
      *
      */
     async deleteSchedule(requestParameters, initOverrides) {
@@ -445,7 +445,7 @@ class DeliveriesApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * , , .
+     * ID , , , . , filters, exclude_segment_ids.
      *
      */
     async deliveriesGetByIdRaw(requestParameters, initOverrides) {
@@ -481,11 +481,61 @@ class DeliveriesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.DeliveryResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * , , .
+     * ID , , , . , filters, exclude_segment_ids.
      *
      */
     async deliveriesGetById(requestParameters, initOverrides) {
         const response = await this.deliveriesGetByIdRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+    /**
+     * 100 . ID cursor. run_id .
+     *
+     */
+    async deliveriesGetRunsRaw(requestParameters, initOverrides) {
+        if (requestParameters['id'] == null) {
+            throw new runtime.RequiredError('id', 'Required parameter "id" was null or undefined when calling deliveriesGetRuns().');
+        }
+        const queryParameters = {};
+        if (requestParameters['cursor'] != null) {
+            queryParameters['cursor'] = requestParameters['cursor'];
+        }
+        if (requestParameters['runId'] != null) {
+            queryParameters['run_id'] = requestParameters['runId'];
+        }
+        const headerParameters = {};
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
+        }
+        const response = await this.request({
+            path: `/api/deliveries/{id}/runs`.replace(`{${"id"}}`, encodeURIComponent(String(requestParameters['id']))),
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => jsonValue.map(index_1.DeliveryHistoryRunDtoFromJSON));
+    }
+    /**
+     * 100 . ID cursor. run_id .
+     *
+     */
+    async deliveriesGetRuns(requestParameters, initOverrides) {
+        const response = await this.deliveriesGetRunsRaw(requestParameters, initOverrides);
         return await response.value();
     }
     /**
@@ -548,7 +598,7 @@ class DeliveriesApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * filters. pending_segment_id segment_id segment_is_member. . , ID filters.exclude_segment_ids ( 20). . segment_is_member=false: . . , . filters id. . , .
+     * , , , (disable_link_preview=true) (track_link_clicks=false). . attachments ID. . filters. , . , 20 ID filters.exclude_segment_ids. . , . segment_is_member=false . pending_segment_id segment_id segment_is_member. . filters , . .
      *
      */
     async deliveriesUpdateRaw(requestParameters, initOverrides) {
@@ -589,7 +639,7 @@ class DeliveriesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.DeliveryResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * filters. pending_segment_id segment_id segment_is_member. . , ID filters.exclude_segment_ids ( 20). . segment_is_member=false: . . , . filters id. . , .
+     * , , , (disable_link_preview=true) (track_link_clicks=false). . attachments ID. . filters. , . , 20 ID filters.exclude_segment_ids. . , . segment_is_member=false . pending_segment_id segment_id segment_is_member. . filters , . .
      *
      */
     async deliveriesUpdate(requestParameters, initOverrides) {
@@ -597,7 +647,7 @@ class DeliveriesApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * , . . , . filter_source=saved. delivery_id saved_filters, exclude_segment_ids. saved_filters , , . query . . total_unique_recipients=0 . , API .
+     * . , . . . , , filter_source=saved. delivery_id saved_filters, saved_filters.exclude_segment_ids. filter_source=query . saved_filters . total_unique_recipients=0, . .
      *
      */
     async getAudiencePreviewRaw(requestParameters, initOverrides) {
@@ -669,7 +719,7 @@ class DeliveriesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.DeliveryAudiencePreviewResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * , . . , . filter_source=saved. delivery_id saved_filters, exclude_segment_ids. saved_filters , , . query . . total_unique_recipients=0 . , API .
+     * . , . . . , , filter_source=saved. delivery_id saved_filters, saved_filters.exclude_segment_ids. filter_source=query . saved_filters . total_unique_recipients=0, . .
      *
      */
     async getAudiencePreview(requestParameters, initOverrides) {
@@ -721,7 +771,7 @@ class DeliveriesApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * , .
+     * , . .
      *
      */
     async getTestRecipientsRaw(requestParameters, initOverrides) {
@@ -763,7 +813,7 @@ class DeliveriesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.DeliveryTestRecipientsResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * , .
+     * , . .
      *
      */
     async getTestRecipients(requestParameters, initOverrides) {
@@ -1175,6 +1225,13 @@ exports.DeliveriesDeactivateAcceptLanguageEnum = {
  * @export
  */
 exports.DeliveriesGetByIdAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+};
+/**
+ * @export
+ */
+exports.DeliveriesGetRunsAcceptLanguageEnum = {
     Ru: 'ru',
     En: 'en'
 };

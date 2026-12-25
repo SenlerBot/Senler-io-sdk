@@ -27,6 +27,7 @@ const KnowledgeBaseSourceBindingDto_1 = require("./KnowledgeBaseSourceBindingDto
 const AgentAutomationCallDto_1 = require("./AgentAutomationCallDto");
 const AgentAssignmentPolicyDto_1 = require("./AgentAssignmentPolicyDto");
 const AgentAutomationEventPolicyDto_1 = require("./AgentAutomationEventPolicyDto");
+const AgentDealAccessPolicyDto_1 = require("./AgentDealAccessPolicyDto");
 /**
  * @export
  */
@@ -138,6 +139,7 @@ exports.AgentDraftSettingsResponseDtoConflictFieldsEnum = {
     VariablesAccessMode: 'variables_access_mode',
     SegmentAccessPolicy: 'segment_access_policy',
     FunnelAccessPolicy: 'funnel_access_policy',
+    DealAccessPolicy: 'deal_access_policy',
     BookingPolicy: 'booking_policy',
     RecipientMessagingPolicy: 'recipient_messaging_policy',
     AgentAssignmentPolicy: 'agent_assignment_policy',
@@ -408,6 +410,8 @@ function instanceOfAgentDraftSettingsResponseDto(value) {
         return false;
     if (!('funnelAccessPolicy' in value) || value['funnelAccessPolicy'] === undefined)
         return false;
+    if (!('dealAccessPolicy' in value) || value['dealAccessPolicy'] === undefined)
+        return false;
     if (!('bookingPolicy' in value) || value['bookingPolicy'] === undefined)
         return false;
     if (!('recipientMessagingPolicy' in value) || value['recipientMessagingPolicy'] === undefined)
@@ -522,6 +526,7 @@ function AgentDraftSettingsResponseDtoFromJSONTyped(json, ignoreDiscriminator) {
         'variablesAccessMode': json['variables_access_mode'],
         'segmentAccessPolicy': json['segment_access_policy'],
         'funnelAccessPolicy': json['funnel_access_policy'],
+        'dealAccessPolicy': (0, AgentDealAccessPolicyDto_1.AgentDealAccessPolicyDtoFromJSON)(json['deal_access_policy']),
         'bookingPolicy': (0, AgentBookingPolicyDto_1.AgentBookingPolicyDtoFromJSON)(json['booking_policy']),
         'recipientMessagingPolicy': json['recipient_messaging_policy'],
         'agentAssignmentPolicy': (0, AgentAssignmentPolicyDto_1.AgentAssignmentPolicyDtoFromJSON)(json['agent_assignment_policy']),
@@ -630,6 +635,7 @@ function AgentDraftSettingsResponseDtoToJSONTyped(value, ignoreDiscriminator = f
         'variables_access_mode': value['variablesAccessMode'],
         'segment_access_policy': value['segmentAccessPolicy'],
         'funnel_access_policy': value['funnelAccessPolicy'],
+        'deal_access_policy': (0, AgentDealAccessPolicyDto_1.AgentDealAccessPolicyDtoToJSON)(value['dealAccessPolicy']),
         'booking_policy': (0, AgentBookingPolicyDto_1.AgentBookingPolicyDtoToJSON)(value['bookingPolicy']),
         'recipient_messaging_policy': value['recipientMessagingPolicy'],
         'agent_assignment_policy': (0, AgentAssignmentPolicyDto_1.AgentAssignmentPolicyDtoToJSON)(value['agentAssignmentPolicy']),

@@ -20,6 +20,12 @@ import { mapValues } from '../runtime';
  */
 export interface GenerateOperatorReplyDraftDto {
     /**
+     *
+     * @type {string}
+     * @memberof GenerateOperatorReplyDraftDto
+     */
+    dealId?: string;
+    /**
      * ID , . Telegram-.
      * @type {string}
      * @memberof GenerateOperatorReplyDraftDto
@@ -69,6 +75,7 @@ export function GenerateOperatorReplyDraftDtoFromJSONTyped(json: any, ignoreDisc
     }
     return {
 
+        'dealId': json['deal_id'] == null ? undefined : json['deal_id'],
         'sourceEventId': json['source_event_id'] == null ? undefined : json['source_event_id'],
         'action': json['action'] == null ? undefined : json['action'],
         'draftText': json['draft_text'] == null ? undefined : json['draft_text'],
@@ -86,6 +93,7 @@ export function GenerateOperatorReplyDraftDtoToJSONTyped(value?: GenerateOperato
 
     return {
 
+        'deal_id': value['dealId'],
         'source_event_id': value['sourceEventId'],
         'action': value['action'],
         'draft_text': value['draftText'],

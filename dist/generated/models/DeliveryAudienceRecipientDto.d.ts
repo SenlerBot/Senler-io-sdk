@@ -17,7 +17,7 @@ import type { DeliveryAudienceRouteDto } from './DeliveryAudienceRouteDto';
  */
 export interface DeliveryAudienceRecipientDto {
     /**
-     * ,
+     * . , .
      * @type {string}
      * @memberof DeliveryAudienceRecipientDto
      */
@@ -29,7 +29,7 @@ export interface DeliveryAudienceRecipientDto {
      */
     displayName: string;
     /**
-     * Username @,
+     * @,
      * @type {string}
      * @memberof DeliveryAudienceRecipientDto
      */
@@ -41,13 +41,13 @@ export interface DeliveryAudienceRecipientDto {
      */
     avatarUrl?: string | null;
     /**
-     * Route,
+     * . contact_id , channel_id .
      * @type {DeliveryAudienceRouteDto}
      * @memberof DeliveryAudienceRecipientDto
      */
     selectedRoute: DeliveryAudienceRouteDto;
     /**
-     * route-
+     * . contact_id channel_id. .
      * @type {Array<DeliveryAudienceRouteDto>}
      * @memberof DeliveryAudienceRecipientDto
      */

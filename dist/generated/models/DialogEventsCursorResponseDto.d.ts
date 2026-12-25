@@ -9,6 +9,7 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import type { DialogActivityGroupDto } from './DialogActivityGroupDto';
 import type { DialogChatEventDto } from './DialogChatEventDto';
 import type { DialogChannelInfoDto } from './DialogChannelInfoDto';
 /**
@@ -23,6 +24,12 @@ export interface DialogEventsCursorResponseDto {
      * @memberof DialogEventsCursorResponseDto
      */
     items: Array<DialogChatEventDto>;
+    /**
+     * compact_history. event_ids activity_ids 20.
+     * @type {Array<DialogActivityGroupDto>}
+     * @memberof DialogEventsCursorResponseDto
+     */
+    activityGroups?: Array<DialogActivityGroupDto>;
     /**
      * (null ). sender.type=channel
      * @type {DialogChannelInfoDto}

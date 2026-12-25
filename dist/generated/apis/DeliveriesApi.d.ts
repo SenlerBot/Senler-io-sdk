@@ -10,7 +10,7 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import type { ConfirmBulkOperationDto, ConfirmUploadDto, ConfirmUploadResponseDto, CopyDeliveryDto, CreateDeliveryDto, CreateDeliveryTestRecipientLinkDto, DeliveryAudiencePreviewResponseDto, DeliveryResponseDto, DeliveryStartPreviewResponseDto, DeliveryTestRecipientDto, DeliveryTestRecipientLinkResponseDto, DeliveryTestRecipientsResponseDto, GetUploadUrlDto, GetUploadUrlResponseDto, ImportAttachmentDto, ListDeliveriesResponseDto, PrepareDeliveryStartDto, PreparedDeliveryStartDto, ScheduleDeliveryDto, StartDeliveryResponseDto, SuccessMessageDto, TestDeliveryDto, TestDeliveryResponseDto, UpdateDeliveryDto } from '../models/index';
+import type { ConfirmBulkOperationDto, ConfirmUploadDto, ConfirmUploadResponseDto, CopyDeliveryDto, CreateDeliveryDto, CreateDeliveryTestRecipientLinkDto, DeliveryAudiencePreviewResponseDto, DeliveryHistoryRunDto, DeliveryResponseDto, DeliveryStartPreviewResponseDto, DeliveryTestRecipientDto, DeliveryTestRecipientLinkResponseDto, DeliveryTestRecipientsResponseDto, GetUploadUrlDto, GetUploadUrlResponseDto, ImportAttachmentDto, ListDeliveriesResponseDto, PrepareDeliveryStartDto, PreparedDeliveryStartDto, ScheduleDeliveryDto, StartDeliveryResponseDto, SuccessMessageDto, TestDeliveryDto, TestDeliveryResponseDto, UpdateDeliveryDto } from '../models/index';
 export interface CancelRequest {
     id: string;
     acceptLanguage?: CancelAcceptLanguageEnum;
@@ -51,6 +51,12 @@ export interface DeliveriesDeactivateRequest {
 export interface DeliveriesGetByIdRequest {
     id: string;
     acceptLanguage?: DeliveriesGetByIdAcceptLanguageEnum;
+}
+export interface DeliveriesGetRunsRequest {
+    id: string;
+    cursor?: string;
+    runId?: string;
+    acceptLanguage?: DeliveriesGetRunsAcceptLanguageEnum;
 }
 export interface DeliveriesListRequest {
     projectId: string;
@@ -152,12 +158,12 @@ export declare class DeliveriesApi extends runtime.BaseAPI {
      */
     copy(requestParameters: CopyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeliveryResponseDto>;
     /**
-     * . scheduled_at ready.
+     * . ready scheduled_at=null. .
      *
      */
     deleteScheduleRaw(requestParameters: DeleteScheduleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeliveryResponseDto>>;
     /**
-     * . scheduled_at ready.
+     * . ready scheduled_at=null. .
      *
      */
     deleteSchedule(requestParameters: DeleteScheduleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeliveryResponseDto>;
@@ -212,15 +218,25 @@ export declare class DeliveriesApi extends runtime.BaseAPI {
      */
     deliveriesDeactivate(requestParameters: DeliveriesDeactivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SuccessMessageDto>;
     /**
-     * , , .
+     * ID , , , . , filters, exclude_segment_ids.
      *
      */
     deliveriesGetByIdRaw(requestParameters: DeliveriesGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeliveryResponseDto>>;
     /**
-     * , , .
+     * ID , , , . , filters, exclude_segment_ids.
      *
      */
     deliveriesGetById(requestParameters: DeliveriesGetByIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeliveryResponseDto>;
+    /**
+     * 100 . ID cursor. run_id .
+     *
+     */
+    deliveriesGetRunsRaw(requestParameters: DeliveriesGetRunsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Array<DeliveryHistoryRunDto>>>;
+    /**
+     * 100 . ID cursor. run_id .
+     *
+     */
+    deliveriesGetRuns(requestParameters: DeliveriesGetRunsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Array<DeliveryHistoryRunDto>>;
     /**
      * : , , .
      *
@@ -232,22 +248,22 @@ export declare class DeliveriesApi extends runtime.BaseAPI {
      */
     deliveriesList(requestParameters: DeliveriesListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ListDeliveriesResponseDto>;
     /**
-     * filters. pending_segment_id segment_id segment_is_member. . , ID filters.exclude_segment_ids ( 20). . segment_is_member=false: . . , . filters id. . , .
+     * , , , (disable_link_preview=true) (track_link_clicks=false). . attachments ID. . filters. , . , 20 ID filters.exclude_segment_ids. . , . segment_is_member=false . pending_segment_id segment_id segment_is_member. . filters , . .
      *
      */
     deliveriesUpdateRaw(requestParameters: DeliveriesUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeliveryResponseDto>>;
     /**
-     * filters. pending_segment_id segment_id segment_is_member. . , ID filters.exclude_segment_ids ( 20). . segment_is_member=false: . . , . filters id. . , .
+     * , , , (disable_link_preview=true) (track_link_clicks=false). . attachments ID. . filters. , . , 20 ID filters.exclude_segment_ids. . , . segment_is_member=false . pending_segment_id segment_id segment_is_member. . filters , . .
      *
      */
     deliveriesUpdate(requestParameters: DeliveriesUpdateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeliveryResponseDto>;
     /**
-     * , . . , . filter_source=saved. delivery_id saved_filters, exclude_segment_ids. saved_filters , , . query . . total_unique_recipients=0 . , API .
+     * . , . . . , , filter_source=saved. delivery_id saved_filters, saved_filters.exclude_segment_ids. filter_source=query . saved_filters . total_unique_recipients=0, . .
      *
      */
     getAudiencePreviewRaw(requestParameters: GetAudiencePreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeliveryAudiencePreviewResponseDto>>;
     /**
-     * , . . , . filter_source=saved. delivery_id saved_filters, exclude_segment_ids. saved_filters , , . query . . total_unique_recipients=0 . , API .
+     * . , . . . , , filter_source=saved. delivery_id saved_filters, saved_filters.exclude_segment_ids. filter_source=query . saved_filters . total_unique_recipients=0, . .
      *
      */
     getAudiencePreview(requestParameters: GetAudiencePreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeliveryAudiencePreviewResponseDto>;
@@ -262,12 +278,12 @@ export declare class DeliveriesApi extends runtime.BaseAPI {
      */
     getStartPreview(requestParameters: GetStartPreviewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeliveryStartPreviewResponseDto>;
     /**
-     * , .
+     * , . .
      *
      */
     getTestRecipientsRaw(requestParameters: GetTestRecipientsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DeliveryTestRecipientsResponseDto>>;
     /**
-     * , .
+     * , . .
      *
      */
     getTestRecipients(requestParameters: GetTestRecipientsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeliveryTestRecipientsResponseDto>;
@@ -414,6 +430,14 @@ export declare const DeliveriesGetByIdAcceptLanguageEnum: {
     readonly En: "en";
 };
 export type DeliveriesGetByIdAcceptLanguageEnum = typeof DeliveriesGetByIdAcceptLanguageEnum[keyof typeof DeliveriesGetByIdAcceptLanguageEnum];
+/**
+ * @export
+ */
+export declare const DeliveriesGetRunsAcceptLanguageEnum: {
+    readonly Ru: "ru";
+    readonly En: "en";
+};
+export type DeliveriesGetRunsAcceptLanguageEnum = typeof DeliveriesGetRunsAcceptLanguageEnum[keyof typeof DeliveriesGetRunsAcceptLanguageEnum];
 /**
  * @export
  */

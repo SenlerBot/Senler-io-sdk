@@ -356,6 +356,7 @@ export type DialogChatSearchEventDtoPlatformTypeEnum = typeof DialogChatSearchEv
  * @export
  */
 export declare const DialogChatSearchEventDtoTargetTypeEnum: {
+    readonly Deal: "deal";
     readonly Message: "message";
     readonly Interaction: "interaction";
     readonly Contact: "contact";

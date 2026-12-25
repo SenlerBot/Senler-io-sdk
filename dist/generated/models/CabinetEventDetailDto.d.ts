@@ -361,6 +361,15 @@ export type CabinetEventDetailDtoPlatformTypeEnum = typeof CabinetEventDetailDto
  * @export
  */
 export declare const CabinetEventDetailDtoActionTypeEnum: {
+    readonly DealCreated: "deal_created";
+    readonly DealUpdated: "deal_updated";
+    readonly DealStageChanged: "deal_stage_changed";
+    readonly DealPaymentReceived: "deal_payment_received";
+    readonly DealPaymentAdjusted: "deal_payment_adjusted";
+    readonly DealClosed: "deal_closed";
+    readonly DealTaskChanged: "deal_task_changed";
+    readonly DealNoteAdded: "deal_note_added";
+    readonly DealMessageLinked: "deal_message_linked";
     readonly FunnelMarkersChanged: "funnel_markers_changed";
     readonly FunnelEntered: "funnel_entered";
     readonly FunnelStageChanged: "funnel_stage_changed";
@@ -391,6 +400,7 @@ export declare const CabinetEventDetailDtoActionTypeEnum: {
     readonly ContactMerged: "contact_merged";
     readonly ContactSubscribed: "contact_subscribed";
     readonly ContactUnsubscribed: "contact_unsubscribed";
+    readonly DeliveryUnsubscribed: "delivery_unsubscribed";
     readonly SegmentSubscribed: "segment_subscribed";
     readonly ContactBlocked: "contact_blocked";
     readonly ContactUnblocked: "contact_unblocked";
@@ -437,6 +447,7 @@ export type CabinetEventDetailDtoActionTypeEnum = typeof CabinetEventDetailDtoAc
  * @export
  */
 export declare const CabinetEventDetailDtoTargetTypeEnum: {
+    readonly Deal: "deal";
     readonly Message: "message";
     readonly Interaction: "interaction";
     readonly Contact: "contact";

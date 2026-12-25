@@ -34,6 +34,7 @@ import type {
   ErrorResponse,
   NumberVariableValueDto,
   ObjectVariableValueDto,
+  ProjectStringVariableValueDto,
   ProjectVariableListResponseDto,
   ProjectVariableResponseDto,
   ProjectVariablesDeactivate200Response,
@@ -43,9 +44,9 @@ import type {
   ReplaceDateVariableDto,
   ReplaceNumberVariableDto,
   ReplaceObjectVariableDto,
+  ReplaceProjectStringVariableDto,
   ReplaceReactionVariableDto,
   ReplaceStringVariableDto,
-  StringVariableValueDto,
   UpdateVariableMetadataDto,
   VariableSchemaValueDto,
 } from '../models/index';
@@ -88,6 +89,8 @@ import {
     NumberVariableValueDtoToJSON,
     ObjectVariableValueDtoFromJSON,
     ObjectVariableValueDtoToJSON,
+    ProjectStringVariableValueDtoFromJSON,
+    ProjectStringVariableValueDtoToJSON,
     ProjectVariableListResponseDtoFromJSON,
     ProjectVariableListResponseDtoToJSON,
     ProjectVariableResponseDtoFromJSON,
@@ -106,12 +109,12 @@ import {
     ReplaceNumberVariableDtoToJSON,
     ReplaceObjectVariableDtoFromJSON,
     ReplaceObjectVariableDtoToJSON,
+    ReplaceProjectStringVariableDtoFromJSON,
+    ReplaceProjectStringVariableDtoToJSON,
     ReplaceReactionVariableDtoFromJSON,
     ReplaceReactionVariableDtoToJSON,
     ReplaceStringVariableDtoFromJSON,
     ReplaceStringVariableDtoToJSON,
-    StringVariableValueDtoFromJSON,
-    StringVariableValueDtoToJSON,
     UpdateVariableMetadataDtoFromJSON,
     UpdateVariableMetadataDtoToJSON,
     VariableSchemaValueDtoFromJSON,
@@ -201,11 +204,14 @@ export interface ProjectVariablesGetByIdRequest {
     projectId: string;
     name: string;
     appId?: string;
+    includeSecrets?: boolean;
     acceptLanguage?: ProjectVariablesGetByIdAcceptLanguageEnum;
 }
 
 export interface ProjectVariablesListRequest {
     projectId: string;
+    includeSecrets?: boolean;
+    isSecret?: boolean;
     page?: number;
     limit?: number;
     search?: string;
@@ -332,7 +338,7 @@ export interface UpdateTypeReactionRequest {
 export interface UpdateTypeStringRequest {
     projectId: string;
     name: string;
-    replaceStringVariableDto: ReplaceStringVariableDto;
+    replaceProjectStringVariableDto: ReplaceProjectStringVariableDto;
     acceptLanguage?: UpdateTypeStringAcceptLanguageEnum;
 }
 
@@ -387,7 +393,7 @@ export interface UpdateValueReactionRequest {
 export interface UpdateValueStringRequest {
     projectId: string;
     name: string;
-    stringVariableValueDto: StringVariableValueDto;
+    projectStringVariableValueDto: ProjectStringVariableValueDto;
     acceptLanguage?: UpdateValueStringAcceptLanguageEnum;
 }
 
@@ -1350,6 +1356,10 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             queryParameters['app_id'] = requestParameters['appId'];
         }
 
+        if (requestParameters['includeSecrets'] != null) {
+            queryParameters['include_secrets'] = requestParameters['includeSecrets'];
+        }
+
         const headerParameters: runtime.HTTPHeaders = {};
 
         if (requestParameters['acceptLanguage'] != null) {
@@ -1409,6 +1419,14 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
 
         if (requestParameters['projectId'] != null) {
             queryParameters['project_id'] = requestParameters['projectId'];
+        }
+
+        if (requestParameters['includeSecrets'] != null) {
+            queryParameters['include_secrets'] = requestParameters['includeSecrets'];
+        }
+
+        if (requestParameters['isSecret'] != null) {
+            queryParameters['is_secret'] = requestParameters['isSecret'];
         }
 
         if (requestParameters['page'] != null) {
@@ -2790,10 +2808,10 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             );
         }
 
-        if (requestParameters['replaceStringVariableDto'] == null) {
+        if (requestParameters['replaceProjectStringVariableDto'] == null) {
             throw new runtime.RequiredError(
-                'replaceStringVariableDto',
-                'Required parameter "replaceStringVariableDto" was null or undefined when calling updateTypeString().'
+                'replaceProjectStringVariableDto',
+                'Required parameter "replaceProjectStringVariableDto" was null or undefined when calling updateTypeString().'
             );
         }
 
@@ -2834,7 +2852,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             method: 'PUT',
             headers: headerParameters,
             query: queryParameters,
-            body: ReplaceStringVariableDtoToJSON(requestParameters['replaceStringVariableDto']),
+            body: ReplaceProjectStringVariableDtoToJSON(requestParameters['replaceProjectStringVariableDto']),
         }, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => ProjectVariableResponseDtoFromJSON(jsonValue));
@@ -3404,10 +3422,10 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             );
         }
 
-        if (requestParameters['stringVariableValueDto'] == null) {
+        if (requestParameters['projectStringVariableValueDto'] == null) {
             throw new runtime.RequiredError(
-                'stringVariableValueDto',
-                'Required parameter "stringVariableValueDto" was null or undefined when calling updateValueString().'
+                'projectStringVariableValueDto',
+                'Required parameter "projectStringVariableValueDto" was null or undefined when calling updateValueString().'
             );
         }
 
@@ -3448,7 +3466,7 @@ export class ProjectVariablesApi extends runtime.BaseAPI {
             method: 'PUT',
             headers: headerParameters,
             query: queryParameters,
-            body: StringVariableValueDtoToJSON(requestParameters['stringVariableValueDto']),
+            body: ProjectStringVariableValueDtoToJSON(requestParameters['projectStringVariableValueDto']),
         }, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => ProjectVariableResponseDtoFromJSON(jsonValue));

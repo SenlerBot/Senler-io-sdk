@@ -3091,7 +3091,7 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * MCP catalog_ids . next_cursor cursor. catalog_ids , config_schema default_config. catalog_ids, . default_config config_schema . MCP- React Flow.
+     * . catalog_ids=[\"action.table_write\"]. config_schema , default_config . catalog_ids MCP . next_cursor cursor.
      *
      */
     async getNodeTypesRaw(requestParameters: GetNodeTypesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetNodeTypes200Response>> {
@@ -3163,7 +3163,7 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * MCP catalog_ids . next_cursor cursor. catalog_ids , config_schema default_config. catalog_ids, . default_config config_schema . MCP- React Flow.
+     * . catalog_ids=[\"action.table_write\"]. config_schema , default_config . catalog_ids MCP . next_cursor cursor.
      *
      */
     async getNodeTypes(requestParameters: GetNodeTypesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetNodeTypes200Response> {
@@ -3324,7 +3324,7 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * MCP. ; ID, , , . node_ids UUID . getAutomationNodes node_ids expected_revision . getGraph.
+     * (search) (types). types=[\"action.table_write\"]. ID, , , . node_ids UUID. getAutomationNodes node_ids expected_revision . getGraph.
      * ID, ,
      */
     async getNodesSearchRaw(requestParameters: GetNodesSearchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationNodeSearchResponseDto>> {
@@ -3404,7 +3404,7 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * MCP. ; ID, , , . node_ids UUID . getAutomationNodes node_ids expected_revision . getGraph.
+     * (search) (types). types=[\"action.table_write\"]. ID, , , . node_ids UUID. getAutomationNodes node_ids expected_revision . getGraph.
      * ID, ,
      */
     async getNodesSearch(requestParameters: GetNodesSearchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationNodeSearchResponseDto> {
@@ -5301,7 +5301,7 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . . expected_instance_id instance_id operation_id. expected_content_revision config . . action.message fileId config.message_attachments, [{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440021\"}]. attachment_id. applyAutomationBatch. position expected_position_revision. layoutAutomation.
+     * , . , , . . expected_instance_id instance_id operation_id. expected_content_revision config . . action.message fileId config.message_attachments, [{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440021\"}]. attachment_id. applyAutomationBatch. position expected_position_revision. layoutAutomation.
      *
      */
     async updateNodesRaw(requestParameters: UpdateNodesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationNodeResponseDto>> {
@@ -5370,7 +5370,7 @@ export class AutomationsApi extends runtime.BaseAPI {
     }
 
     /**
-     * , . . expected_instance_id instance_id operation_id. expected_content_revision config . . action.message fileId config.message_attachments, [{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440021\"}]. attachment_id. applyAutomationBatch. position expected_position_revision. layoutAutomation.
+     * , . , , . . expected_instance_id instance_id operation_id. expected_content_revision config . . action.message fileId config.message_attachments, [{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440021\"}]. attachment_id. applyAutomationBatch. position expected_position_revision. layoutAutomation.
      *
      */
     async updateNodes(requestParameters: UpdateNodesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationNodeResponseDto> {
@@ -6141,6 +6141,9 @@ export const GetNodesSearchTypesEnum = {
     TriggerContactEvent: 'trigger.contact_event',
     TriggerAppEvent: 'trigger.app_event',
     TriggerLandingForm: 'trigger.landing_form',
+    TriggerDeal: 'trigger.deal',
+    ConditionDeal: 'condition.deal',
+    ActionDeal: 'action.deal',
     TriggerBooking: 'trigger.booking',
     TriggerPaymentReceived: 'trigger.payment_received',
     TriggerTelegramPostStars: 'trigger.telegram_post_stars',
@@ -6150,6 +6153,7 @@ export const GetNodesSearchTypesEnum = {
     ConditionDateTime: 'condition.date_time',
     ConditionSegment: 'condition.segment',
     ConditionFunnelStage: 'condition.funnel_stage',
+    ConditionHistory: 'condition.history',
     ConditionAutomation: 'condition.automation',
     ConditionAgent: 'condition.agent',
     ConditionOperatorAssignment: 'condition.operator_assignment',

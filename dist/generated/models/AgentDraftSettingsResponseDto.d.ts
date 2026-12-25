@@ -17,6 +17,7 @@ import type { KnowledgeBaseSourceBindingDto } from './KnowledgeBaseSourceBinding
 import type { AgentAutomationCallDto } from './AgentAutomationCallDto';
 import type { AgentAssignmentPolicyDto } from './AgentAssignmentPolicyDto';
 import type { AgentAutomationEventPolicyDto } from './AgentAutomationEventPolicyDto';
+import type { AgentDealAccessPolicyDto } from './AgentDealAccessPolicyDto';
 /**
  * AgentDraftSettingsResponseDto.
  * @export
@@ -584,6 +585,12 @@ export interface AgentDraftSettingsResponseDto {
         [key: string]: any;
     };
     /**
+     *
+     * @type {AgentDealAccessPolicyDto}
+     * @memberof AgentDraftSettingsResponseDto
+     */
+    dealAccessPolicy: AgentDealAccessPolicyDto;
+    /**
      * -
      * @type {AgentBookingPolicyDto}
      * @memberof AgentDraftSettingsResponseDto
@@ -735,6 +742,7 @@ export declare const AgentDraftSettingsResponseDtoConflictFieldsEnum: {
     readonly VariablesAccessMode: "variables_access_mode";
     readonly SegmentAccessPolicy: "segment_access_policy";
     readonly FunnelAccessPolicy: "funnel_access_policy";
+    readonly DealAccessPolicy: "deal_access_policy";
     readonly BookingPolicy: "booking_policy";
     readonly RecipientMessagingPolicy: "recipient_messaging_policy";
     readonly AgentAssignmentPolicy: "agent_assignment_policy";

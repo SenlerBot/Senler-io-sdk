@@ -68,6 +68,16 @@ function instanceOfRolePermissionsDto(value) {
         return false;
     if (!('canViewBookings' in value) || value['canViewBookings'] === undefined)
         return false;
+    if (!('canViewDeals' in value) || value['canViewDeals'] === undefined)
+        return false;
+    if (!('canManageDeals' in value) || value['canManageDeals'] === undefined)
+        return false;
+    if (!('canManageDealFunnels' in value) || value['canManageDealFunnels'] === undefined)
+        return false;
+    if (!('canViewDealAmounts' in value) || value['canViewDealAmounts'] === undefined)
+        return false;
+    if (!('canManageDealPayments' in value) || value['canManageDealPayments'] === undefined)
+        return false;
     if (!('canManageBookings' in value) || value['canManageBookings'] === undefined)
         return false;
     if (!('canViewTrafficMarks' in value) || value['canViewTrafficMarks'] === undefined)
@@ -171,6 +181,11 @@ function RolePermissionsDtoFromJSONTyped(json, ignoreDiscriminator) {
         'canViewLandings': json['can_view_landings'],
         'canManageLandings': json['can_manage_landings'],
         'canViewBookings': json['can_view_bookings'],
+        'canViewDeals': json['can_view_deals'],
+        'canManageDeals': json['can_manage_deals'],
+        'canManageDealFunnels': json['can_manage_deal_funnels'],
+        'canViewDealAmounts': json['can_view_deal_amounts'],
+        'canManageDealPayments': json['can_manage_deal_payments'],
         'canManageBookings': json['can_manage_bookings'],
         'canViewTrafficMarks': json['can_view_traffic_marks'],
         'canManageTrafficMarks': json['can_manage_traffic_marks'],
@@ -239,6 +254,11 @@ function RolePermissionsDtoToJSONTyped(value, ignoreDiscriminator = false) {
         'can_view_landings': value['canViewLandings'],
         'can_manage_landings': value['canManageLandings'],
         'can_view_bookings': value['canViewBookings'],
+        'can_view_deals': value['canViewDeals'],
+        'can_manage_deals': value['canManageDeals'],
+        'can_manage_deal_funnels': value['canManageDealFunnels'],
+        'can_view_deal_amounts': value['canViewDealAmounts'],
+        'can_manage_deal_payments': value['canManageDealPayments'],
         'can_manage_bookings': value['canManageBookings'],
         'can_view_traffic_marks': value['canViewTrafficMarks'],
         'can_manage_traffic_marks': value['canManageTrafficMarks'],

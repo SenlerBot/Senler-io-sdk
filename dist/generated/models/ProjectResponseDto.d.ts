@@ -102,12 +102,6 @@ export interface ProjectResponseDto {
      */
     isActive: boolean;
     /**
-     * Hermes
-     * @type {boolean}
-     * @memberof ProjectResponseDto
-     */
-    hermesEnabled: boolean;
-    /**
      *
      * @type {ProjectMetaDto}
      * @memberof ProjectResponseDto

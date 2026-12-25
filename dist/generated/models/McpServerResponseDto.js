@@ -20,6 +20,7 @@ exports.McpServerResponseDtoFromJSONTyped = McpServerResponseDtoFromJSONTyped;
 exports.McpServerResponseDtoToJSON = McpServerResponseDtoToJSON;
 exports.McpServerResponseDtoToJSONTyped = McpServerResponseDtoToJSONTyped;
 const McpServerResponseDtoMeta_1 = require("./McpServerResponseDtoMeta");
+const McpConnectionCheckDto_1 = require("./McpConnectionCheckDto");
 const McpCredentialConnectedIdentityDto_1 = require("./McpCredentialConnectedIdentityDto");
 const McpServerTemplateManualAuthHeaderDto_1 = require("./McpServerTemplateManualAuthHeaderDto");
 /**
@@ -93,6 +94,7 @@ function McpServerResponseDtoFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
+        'connectionCheck': json['connection_check'] == null ? undefined : (0, McpConnectionCheckDto_1.McpConnectionCheckDtoFromJSON)(json['connection_check']),
         'senlerDynamicToolLoadingEnabled': json['senler_dynamic_tool_loading_enabled'] == null ? undefined : json['senler_dynamic_tool_loading_enabled'],
         'senlerToolSearchLanguage': json['senler_tool_search_language'],
         'contactAuthHeaderName': json['contact_auth_header_name'] == null ? undefined : json['contact_auth_header_name'],

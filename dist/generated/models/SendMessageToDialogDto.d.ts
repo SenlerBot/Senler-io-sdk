@@ -25,6 +25,12 @@ export interface SendMessageToDialogDto {
      */
     contentFormat?: SendMessageToDialogDtoContentFormatEnum;
     /**
+     *
+     * @type {string}
+     * @memberof SendMessageToDialogDto
+     */
+    dealId?: string;
+    /**
      * WhatsApp. ; .
      * @type {WhatsAppTemplateInputDto}
      * @memberof SendMessageToDialogDto

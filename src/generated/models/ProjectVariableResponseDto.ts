@@ -58,11 +58,23 @@ export interface ProjectVariableResponseDto {
      */
     type: ProjectVariableResponseDtoTypeEnum;
     /**
-     *  (mixed type)
+     * . null. (mixed type)
      * @type {{ [key: string]: any; }}
      * @memberof ProjectVariableResponseDto
      */
     value: { [key: string]: any; } | null;
+    /**
+     * .
+     * @type {boolean}
+     * @memberof ProjectVariableResponseDto
+     */
+    isSecret?: boolean;
+    /**
+     * HTTPS origin, .
+     * @type {string}
+     * @memberof ProjectVariableResponseDto
+     */
+    secretOrigin?: string;
     /**
      *
      * @type {string}
@@ -143,6 +155,8 @@ export function ProjectVariableResponseDtoFromJSONTyped(json: any, ignoreDiscrim
         'name': json['name'],
         'type': json['type'],
         'value': json['value'],
+        'isSecret': json['is_secret'] == null ? undefined : json['is_secret'],
+        'secretOrigin': json['secret_origin'] == null ? undefined : json['secret_origin'],
         'description': json['description'] == null ? undefined : json['description'],
         'agentInstruction': json['agent_instruction'] == null ? undefined : json['agent_instruction'],
         'schema': json['schema'] == null ? undefined : VariableSchemaDtoFromJSON(json['schema']),
@@ -168,6 +182,8 @@ export function ProjectVariableResponseDtoToJSONTyped(value?: ProjectVariableRes
         'name': value['name'],
         'type': value['type'],
         'value': value['value'],
+        'is_secret': value['isSecret'],
+        'secret_origin': value['secretOrigin'],
         'description': value['description'],
         'agent_instruction': value['agentInstruction'],
         'schema': VariableSchemaDtoToJSON(value['schema']),

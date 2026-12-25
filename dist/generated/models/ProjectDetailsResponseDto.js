@@ -18,9 +18,9 @@ exports.ProjectDetailsResponseDtoFromJSON = ProjectDetailsResponseDtoFromJSON;
 exports.ProjectDetailsResponseDtoFromJSONTyped = ProjectDetailsResponseDtoFromJSONTyped;
 exports.ProjectDetailsResponseDtoToJSON = ProjectDetailsResponseDtoToJSON;
 exports.ProjectDetailsResponseDtoToJSONTyped = ProjectDetailsResponseDtoToJSONTyped;
+const ProjectCardDto_1 = require("./ProjectCardDto");
 const ProjectAccessDto_1 = require("./ProjectAccessDto");
 const ProjectBalanceInfoDto_1 = require("./ProjectBalanceInfoDto");
-const ProjectResponseDto_1 = require("./ProjectResponseDto");
 /**
  * Check if a given object implements the ProjectDetailsResponseDto interface.
  */
@@ -43,7 +43,7 @@ function ProjectDetailsResponseDtoFromJSONTyped(json, ignoreDiscriminator) {
         return json;
     }
     return {
-        'project': (0, ProjectResponseDto_1.ProjectResponseDtoFromJSON)(json['project']),
+        'project': (0, ProjectCardDto_1.ProjectCardDtoFromJSON)(json['project']),
         'showRussianPlatformNotice': json['show_russian_platform_notice'],
         'access': (0, ProjectAccessDto_1.ProjectAccessDtoFromJSON)(json['access']),
         'balance': (0, ProjectBalanceInfoDto_1.ProjectBalanceInfoDtoFromJSON)(json['balance']),
@@ -57,7 +57,7 @@ function ProjectDetailsResponseDtoToJSONTyped(value, ignoreDiscriminator = false
         return value;
     }
     return {
-        'project': (0, ProjectResponseDto_1.ProjectResponseDtoToJSON)(value['project']),
+        'project': (0, ProjectCardDto_1.ProjectCardDtoToJSON)(value['project']),
         'show_russian_platform_notice': value['showRussianPlatformNotice'],
         'access': (0, ProjectAccessDto_1.ProjectAccessDtoToJSON)(value['access']),
         'balance': (0, ProjectBalanceInfoDto_1.ProjectBalanceInfoDtoToJSON)(value['balance']),

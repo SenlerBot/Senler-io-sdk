@@ -670,8 +670,8 @@ export class ProjectAppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * OpenAPI .
-     * iframe-
+     * . landing.frame_url, button_supported=true. installation_id method_name configuration configuration_schema.
+     *
      */
     async getLandingActionsRaw(requestParameters: GetLandingActionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingAppCatalogDto>> {
         if (requestParameters['projectId'] == null) {
@@ -722,8 +722,8 @@ export class ProjectAppsApi extends runtime.BaseAPI {
     }
 
     /**
-     * OpenAPI .
-     * iframe-
+     * . landing.frame_url, button_supported=true. installation_id method_name configuration configuration_schema.
+     *
      */
     async getLandingActions(requestParameters: GetLandingActionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingAppCatalogDto> {
         const response = await this.getLandingActionsRaw(requestParameters, initOverrides);

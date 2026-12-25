@@ -55,6 +55,7 @@ function SendMessageToDialogDtoFromJSONTyped(json, ignoreDiscriminator) {
     }
     return {
         'contentFormat': json['content_format'] == null ? undefined : json['content_format'],
+        'dealId': json['deal_id'] == null ? undefined : json['deal_id'],
         'whatsappTemplate': json['whatsapp_template'] == null ? undefined : (0, WhatsAppTemplateInputDto_1.WhatsAppTemplateInputDtoFromJSON)(json['whatsapp_template']),
         'content': json['content'],
         'disableLinkPreview': json['disable_link_preview'] == null ? undefined : json['disable_link_preview'],
@@ -74,6 +75,7 @@ function SendMessageToDialogDtoToJSONTyped(value, ignoreDiscriminator = false) {
     }
     return {
         'content_format': value['contentFormat'],
+        'deal_id': value['dealId'],
         'whatsapp_template': (0, WhatsAppTemplateInputDto_1.WhatsAppTemplateInputDtoToJSON)(value['whatsappTemplate']),
         'content': value['content'],
         'disable_link_preview': value['disableLinkPreview'],

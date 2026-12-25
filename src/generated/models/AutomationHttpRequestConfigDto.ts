@@ -20,6 +20,13 @@ import {
     AutomationHttpFieldDtoToJSON,
     AutomationHttpFieldDtoToJSONTyped,
 } from './AutomationHttpFieldDto';
+import type { AutomationHttpAuthenticationDto } from './AutomationHttpAuthenticationDto';
+import {
+    AutomationHttpAuthenticationDtoFromJSON,
+    AutomationHttpAuthenticationDtoFromJSONTyped,
+    AutomationHttpAuthenticationDtoToJSON,
+    AutomationHttpAuthenticationDtoToJSONTyped,
+} from './AutomationHttpAuthenticationDto';
 
 /**
  * AutomationHttpRequestConfigDto.
@@ -81,6 +88,12 @@ export interface AutomationHttpRequestConfigDto {
      * @memberof AutomationHttpRequestConfigDto
      */
     maxAttempts: number;
+    /**
+     *
+     * @type {AutomationHttpAuthenticationDto}
+     * @memberof AutomationHttpRequestConfigDto
+     */
+    authentication?: AutomationHttpAuthenticationDto;
 }
 
 
@@ -145,6 +158,7 @@ export function AutomationHttpRequestConfigDtoFromJSONTyped(json: any, ignoreDis
         'form': ((json['form'] as Array<any>).map(AutomationHttpFieldDtoFromJSON)),
         'timeoutSeconds': json['timeout_seconds'],
         'maxAttempts': json['max_attempts'],
+        'authentication': json['authentication'] == null ? undefined : AutomationHttpAuthenticationDtoFromJSON(json['authentication']),
     };
 }
 
@@ -168,5 +182,6 @@ export function AutomationHttpRequestConfigDtoToJSONTyped(value?: AutomationHttp
         'form': ((value['form'] as Array<any>).map(AutomationHttpFieldDtoToJSON)),
         'timeout_seconds': value['timeoutSeconds'],
         'max_attempts': value['maxAttempts'],
+        'authentication': AutomationHttpAuthenticationDtoToJSON(value['authentication']),
     };
 }

@@ -119,12 +119,6 @@ export interface ProjectResponseDto {
      */
     isActive: boolean;
     /**
-     * Hermes
-     * @type {boolean}
-     * @memberof ProjectResponseDto
-     */
-    hermesEnabled: boolean;
-    /**
      *
      * @type {ProjectMetaDto}
      * @memberof ProjectResponseDto
@@ -175,7 +169,6 @@ export function instanceOfProjectResponseDto(value: object): value is ProjectRes
     if (!('timezone' in value) || value['timezone'] === undefined) return false;
     if (!('attachmentUploadLimitMb' in value) || value['attachmentUploadLimitMb'] === undefined) return false;
     if (!('isActive' in value) || value['isActive'] === undefined) return false;
-    if (!('hermesEnabled' in value) || value['hermesEnabled'] === undefined) return false;
     if (!('createdAt' in value) || value['createdAt'] === undefined) return false;
     if (!('updatedAt' in value) || value['updatedAt'] === undefined) return false;
     return true;
@@ -205,7 +198,6 @@ export function ProjectResponseDtoFromJSONTyped(json: any, ignoreDiscriminator: 
         'attachmentUploadLimitMb': json['attachment_upload_limit_mb'],
         'attachmentUploadLimitsByChannelMb': json['attachment_upload_limits_by_channel_mb'] == null ? undefined : ProjectAttachmentUploadLimitsByChannelDtoFromJSON(json['attachment_upload_limits_by_channel_mb']),
         'isActive': json['is_active'],
-        'hermesEnabled': json['hermes_enabled'],
         'meta': json['meta'] == null ? undefined : ProjectMetaDtoFromJSON(json['meta']),
         'createdAt': (new Date(json['created_at'])),
         'updatedAt': (new Date(json['updated_at'])),
@@ -237,7 +229,6 @@ export function ProjectResponseDtoToJSONTyped(value?: ProjectResponseDto | null,
         'attachment_upload_limit_mb': value['attachmentUploadLimitMb'],
         'attachment_upload_limits_by_channel_mb': ProjectAttachmentUploadLimitsByChannelDtoToJSON(value['attachmentUploadLimitsByChannelMb']),
         'is_active': value['isActive'],
-        'hermes_enabled': value['hermesEnabled'],
         'meta': ProjectMetaDtoToJSON(value['meta']),
         'created_at': ((value['createdAt']).toISOString()),
         'updated_at': ((value['updatedAt']).toISOString()),

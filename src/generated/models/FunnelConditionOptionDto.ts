@@ -32,6 +32,12 @@ export interface FunnelConditionOptionDto {
      */
     name: string;
     /**
+     *
+     * @type {string}
+     * @memberof FunnelConditionOptionDto
+     */
+    avatarUrl?: string | null;
+    /**
      * ID
      * @type {string}
      * @memberof FunnelConditionOptionDto
@@ -85,6 +91,7 @@ export function FunnelConditionOptionDtoFromJSONTyped(json: any, ignoreDiscrimin
 
         'id': json['id'],
         'name': json['name'],
+        'avatarUrl': json['avatar_url'],
         'resourceId': json['resource_id'] == null ? undefined : json['resource_id'],
         'key': json['key'] == null ? undefined : json['key'],
         'valueType': json['value_type'] == null ? undefined : json['value_type'],
@@ -104,6 +111,7 @@ export function FunnelConditionOptionDtoToJSONTyped(value?: FunnelConditionOptio
 
         'id': value['id'],
         'name': value['name'],
+        'avatar_url': value['avatarUrl'],
         'resource_id': value['resourceId'],
         'key': value['key'],
         'value_type': value['valueType'],

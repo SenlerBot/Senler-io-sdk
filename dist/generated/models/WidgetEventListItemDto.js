@@ -44,6 +44,7 @@ exports.WidgetEventListItemDtoActionTypeEnum = {
  * @export
  */
 exports.WidgetEventListItemDtoTargetTypeEnum = {
+    Deal: 'deal',
     Message: 'message',
     Interaction: 'interaction',
     Contact: 'contact',

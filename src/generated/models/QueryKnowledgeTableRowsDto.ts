@@ -35,6 +35,18 @@ import {
  */
 export interface QueryKnowledgeTableRowsDto {
     /**
+     * A1. . / .
+     * @type {string}
+     * @memberof QueryKnowledgeTableRowsDto
+     */
+    headerRange?: string;
+    /**
+     * A1 . .
+     * @type {string}
+     * @memberof QueryKnowledgeTableRowsDto
+     */
+    dataRange?: string;
+    /**
      * . . group_by.
      * @type {Array<string>}
      * @memberof QueryKnowledgeTableRowsDto
@@ -53,7 +65,7 @@ export interface QueryKnowledgeTableRowsDto {
      */
     sheetId?: string;
     /**
-     * . .
+     * .
      * @type {Array<KnowledgeTableRowsFilterDto>}
      * @memberof QueryKnowledgeTableRowsDto
      */
@@ -95,6 +107,8 @@ export function QueryKnowledgeTableRowsDtoFromJSONTyped(json: any, ignoreDiscrim
     }
     return {
 
+        'headerRange': json['header_range'] == null ? undefined : json['header_range'],
+        'dataRange': json['data_range'] == null ? undefined : json['data_range'],
         'columns': json['columns'] == null ? undefined : json['columns'],
         'groupBy': json['group_by'] == null ? undefined : json['group_by'],
         'sheetId': json['sheet_id'] == null ? undefined : json['sheet_id'],
@@ -116,6 +130,8 @@ export function QueryKnowledgeTableRowsDtoToJSONTyped(value?: QueryKnowledgeTabl
 
     return {
 
+        'header_range': value['headerRange'],
+        'data_range': value['dataRange'],
         'columns': value['columns'],
         'group_by': value['groupBy'],
         'sheet_id': value['sheetId'],

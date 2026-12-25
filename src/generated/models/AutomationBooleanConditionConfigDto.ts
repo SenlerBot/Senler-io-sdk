@@ -42,6 +42,12 @@ import {
  */
 export interface AutomationBooleanConditionConfigDto {
     /**
+     * condition.variable variable_*. equals not_equals , exists not_exists . . . (mixed type)
+     * @type {{ [key: string]: any; }}
+     * @memberof AutomationBooleanConditionConfigDto
+     */
+    contactCondition?: { [key: string]: any; };
+    /**
      * . ID . .
      * @type {string}
      * @memberof AutomationBooleanConditionConfigDto
@@ -324,13 +330,19 @@ export interface AutomationBooleanConditionConfigDto {
      */
     variableOperator?: AutomationBooleanConditionConfigDtoVariableOperatorEnum;
     /**
+     * , . .
+     * @type {boolean}
+     * @memberof AutomationBooleanConditionConfigDto
+     */
+    variableCaseSensitive?: boolean;
+    /**
      * , .
      * @type {string}
      * @memberof AutomationBooleanConditionConfigDto
      */
     variableValueType?: AutomationBooleanConditionConfigDtoVariableValueTypeEnum;
     /**
-     * . matches_format number, phone, email, url, date time. convert , {{project.catalog}}. (mixed type)
+     * . matches_regex 512 . contains_phone string (, BY) any +. contains_email contains_phone_ru . matches_format number, phone, email, url, date time. convert , {{project.catalog}}. (mixed type)
      * @type {{ [key: string]: any; }}
      * @memberof AutomationBooleanConditionConfigDto
      */
@@ -575,6 +587,11 @@ export const AutomationBooleanConditionConfigDtoVariableOperatorEnum = {
     Before: 'before',
     After: 'after',
     Contains: 'contains',
+    NotContains: 'not_contains',
+    MatchesRegex: 'matches_regex',
+    ContainsEmail: 'contains_email',
+    ContainsPhone: 'contains_phone',
+    ContainsPhoneRu: 'contains_phone_ru',
     MatchesFormat: 'matches_format',
     HasAttachments: 'has_attachments',
     NoAttachments: 'no_attachments',
@@ -626,6 +643,7 @@ export function AutomationBooleanConditionConfigDtoFromJSONTyped(json: any, igno
     }
     return {
 
+        'contactCondition': json['contact_condition'] == null ? undefined : json['contact_condition'],
         'targetContactId': json['target_contact_id'] == null ? undefined : json['target_contact_id'],
         'targetContactVariableScope': json['target_contact_variable_scope'] == null ? undefined : json['target_contact_variable_scope'],
         'targetContactVariableName': json['target_contact_variable_name'] == null ? undefined : json['target_contact_variable_name'],
@@ -673,6 +691,7 @@ export function AutomationBooleanConditionConfigDtoFromJSONTyped(json: any, igno
         'variableType': json['variable_type'] == null ? undefined : json['variable_type'],
         'variableOperation': json['variable_operation'] == null ? undefined : json['variable_operation'],
         'variableOperator': json['variable_operator'] == null ? undefined : json['variable_operator'],
+        'variableCaseSensitive': json['variable_case_sensitive'] == null ? undefined : json['variable_case_sensitive'],
         'variableValueType': json['variable_value_type'] == null ? undefined : json['variable_value_type'],
         'variableValue': json['variable_value'],
         'variableItemLabelPath': json['variable_item_label_path'] == null ? undefined : json['variable_item_label_path'],
@@ -691,6 +710,7 @@ export function AutomationBooleanConditionConfigDtoToJSONTyped(value?: Automatio
 
     return {
 
+        'contact_condition': value['contactCondition'],
         'target_contact_id': value['targetContactId'],
         'target_contact_variable_scope': value['targetContactVariableScope'],
         'target_contact_variable_name': value['targetContactVariableName'],
@@ -738,6 +758,7 @@ export function AutomationBooleanConditionConfigDtoToJSONTyped(value?: Automatio
         'variable_type': value['variableType'],
         'variable_operation': value['variableOperation'],
         'variable_operator': value['variableOperator'],
+        'variable_case_sensitive': value['variableCaseSensitive'],
         'variable_value_type': value['variableValueType'],
         'variable_value': value['variableValue'],
         'variable_item_label_path': value['variableItemLabelPath'],

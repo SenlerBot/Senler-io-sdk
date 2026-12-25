@@ -121,12 +121,12 @@ export declare class SpacesApi extends runtime.BaseAPI {
      */
     getTreeNodes(requestParameters: GetTreeNodesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SpacesTreeNodesResponseDto>;
     /**
-     * . spaces_count . q . next_cursor cursor.
+     * . items[].spaces_count , q . next_cursor cursor.
      *
      */
     getTreeRootRaw(requestParameters: GetTreeRootRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SpacesTreeRootResponseDto>>;
     /**
-     * . spaces_count . q . next_cursor cursor.
+     * . items[].spaces_count , q . next_cursor cursor.
      *
      */
     getTreeRoot(requestParameters: GetTreeRootRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SpacesTreeRootResponseDto>;

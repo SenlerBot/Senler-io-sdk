@@ -24,6 +24,7 @@ import type {
   GetServerResponseDto,
   ImportServersResponseDto,
   ImportServersUserDto,
+  McpConnectionCheckDto,
   McpServerListResponseDto,
   McpServerListsResponseDto,
   McpServerProjectCredentialStatusResponseDto,
@@ -55,6 +56,8 @@ import {
     ImportServersResponseDtoToJSON,
     ImportServersUserDtoFromJSON,
     ImportServersUserDtoToJSON,
+    McpConnectionCheckDtoFromJSON,
+    McpConnectionCheckDtoToJSON,
     McpServerListResponseDtoFromJSON,
     McpServerListResponseDtoToJSON,
     McpServerListsResponseDtoFromJSON,
@@ -82,6 +85,12 @@ import {
 export interface ImportRequest {
     importServersUserDto: ImportServersUserDto;
     acceptLanguage?: ImportAcceptLanguageEnum;
+}
+
+export interface CheckConnectionRequest {
+    projectId: string;
+    serverId: string;
+    acceptLanguage?: CheckConnectionAcceptLanguageEnum;
 }
 
 export interface CustomOauthStartRequest {
@@ -297,6 +306,70 @@ export class MCPServersApi extends runtime.BaseAPI {
      */
     async _import(requestParameters: ImportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ImportServersResponseDto> {
         const response = await this._importRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * . . .
+     * MCP-
+     */
+    async checkConnectionRaw(requestParameters: CheckConnectionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<McpConnectionCheckDto>> {
+        if (requestParameters['projectId'] == null) {
+            throw new runtime.RequiredError(
+                'projectId',
+                'Required parameter "projectId" was null or undefined when calling checkConnection().'
+            );
+        }
+
+        if (requestParameters['serverId'] == null) {
+            throw new runtime.RequiredError(
+                'serverId',
+                'Required parameter "serverId" was null or undefined when calling checkConnection().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", ["can_manage_mcp_servers"]);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", ["can_manage_mcp_servers"]);
+        }
+
+        const response = await this.request({
+            path: `/api/projects/{projectId}/mcp-servers/{serverId}/check-connection`.replace(`{${"projectId"}}`, encodeURIComponent(String(requestParameters['projectId']))).replace(`{${"serverId"}}`, encodeURIComponent(String(requestParameters['serverId']))),
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => McpConnectionCheckDtoFromJSON(jsonValue));
+    }
+
+    /**
+     * . . .
+     * MCP-
+     */
+    async checkConnection(requestParameters: CheckConnectionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<McpConnectionCheckDto> {
+        const response = await this.checkConnectionRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -1916,6 +1989,14 @@ export const ImportAcceptLanguageEnum = {
     En: 'en'
 } as const;
 export type ImportAcceptLanguageEnum = typeof ImportAcceptLanguageEnum[keyof typeof ImportAcceptLanguageEnum];
+/**
+ * @export
+ */
+export const CheckConnectionAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+} as const;
+export type CheckConnectionAcceptLanguageEnum = typeof CheckConnectionAcceptLanguageEnum[keyof typeof CheckConnectionAcceptLanguageEnum];
 /**
  * @export
  */

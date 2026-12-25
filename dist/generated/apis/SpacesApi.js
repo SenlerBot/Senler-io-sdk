@@ -298,7 +298,7 @@ class SpacesApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * . spaces_count . q . next_cursor cursor.
+     * . items[].spaces_count , q . next_cursor cursor.
      *
      */
     async getTreeRootRaw(requestParameters, initOverrides) {
@@ -373,7 +373,7 @@ class SpacesApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.SpacesTreeRootResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * . spaces_count . q . next_cursor cursor.
+     * . items[].spaces_count , q . next_cursor cursor.
      *
      */
     async getTreeRoot(requestParameters, initOverrides) {

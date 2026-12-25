@@ -176,6 +176,12 @@ export interface ContactSearchFiltersDto {
      */
     isBlacklisted?: boolean;
     /**
+     *
+     * @type {boolean}
+     * @memberof ContactSearchFiltersDto
+     */
+    isDeliveryUnsubscribed?: boolean;
+    /**
      * . false.
      * @type {boolean}
      * @memberof ContactSearchFiltersDto

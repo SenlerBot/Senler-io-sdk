@@ -783,12 +783,12 @@ export declare class AutomationsApi extends runtime.BaseAPI {
      */
     getIncidentResolutions(requestParameters: GetIncidentResolutionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationIncidentResolutionDto>;
     /**
-     * MCP catalog_ids . next_cursor cursor. catalog_ids , config_schema default_config. catalog_ids, . default_config config_schema . MCP- React Flow.
+     * . catalog_ids=[\"action.table_write\"]. config_schema , default_config . catalog_ids MCP . next_cursor cursor.
      *
      */
     getNodeTypesRaw(requestParameters: GetNodeTypesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GetNodeTypes200Response>>;
     /**
-     * MCP catalog_ids . next_cursor cursor. catalog_ids , config_schema default_config. catalog_ids, . default_config config_schema . MCP- React Flow.
+     * . catalog_ids=[\"action.table_write\"]. config_schema , default_config . catalog_ids MCP . next_cursor cursor.
      *
      */
     getNodeTypes(requestParameters: GetNodeTypesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GetNodeTypes200Response>;
@@ -813,12 +813,12 @@ export declare class AutomationsApi extends runtime.BaseAPI {
      */
     getNodesHttpResponseSample(requestParameters: GetNodesHttpResponseSampleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationHttpResponseSampleDto>;
     /**
-     * MCP. ; ID, , , . node_ids UUID . getAutomationNodes node_ids expected_revision . getGraph.
+     * (search) (types). types=[\"action.table_write\"]. ID, , , . node_ids UUID. getAutomationNodes node_ids expected_revision . getGraph.
      * ID, ,
      */
     getNodesSearchRaw(requestParameters: GetNodesSearchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationNodeSearchResponseDto>>;
     /**
-     * MCP. ; ID, , , . node_ids UUID . getAutomationNodes node_ids expected_revision . getGraph.
+     * (search) (types). types=[\"action.table_write\"]. ID, , , . node_ids UUID. getAutomationNodes node_ids expected_revision . getGraph.
      * ID, ,
      */
     getNodesSearch(requestParameters: GetNodesSearchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationNodeSearchResponseDto>;
@@ -1093,12 +1093,12 @@ export declare class AutomationsApi extends runtime.BaseAPI {
      */
     testTriggerSessionsEvents(requestParameters: TestTriggerSessionsEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationTriggerTestSessionResponseDto>;
     /**
-     * , . . expected_instance_id instance_id operation_id. expected_content_revision config . . action.message fileId config.message_attachments, [{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440021\"}]. attachment_id. applyAutomationBatch. position expected_position_revision. layoutAutomation.
+     * , . , , . . expected_instance_id instance_id operation_id. expected_content_revision config . . action.message fileId config.message_attachments, [{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440021\"}]. attachment_id. applyAutomationBatch. position expected_position_revision. layoutAutomation.
      *
      */
     updateNodesRaw(requestParameters: UpdateNodesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AutomationNodeResponseDto>>;
     /**
-     * , . . expected_instance_id instance_id operation_id. expected_content_revision config . . action.message fileId config.message_attachments, [{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440021\"}]. attachment_id. applyAutomationBatch. position expected_position_revision. layoutAutomation.
+     * , . , , . . expected_instance_id instance_id operation_id. expected_content_revision config . . action.message fileId config.message_attachments, [{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440021\"}]. attachment_id. applyAutomationBatch. position expected_position_revision. layoutAutomation.
      *
      */
     updateNodes(requestParameters: UpdateNodesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AutomationNodeResponseDto>;
@@ -1559,6 +1559,9 @@ export declare const GetNodesSearchTypesEnum: {
     readonly TriggerContactEvent: "trigger.contact_event";
     readonly TriggerAppEvent: "trigger.app_event";
     readonly TriggerLandingForm: "trigger.landing_form";
+    readonly TriggerDeal: "trigger.deal";
+    readonly ConditionDeal: "condition.deal";
+    readonly ActionDeal: "action.deal";
     readonly TriggerBooking: "trigger.booking";
     readonly TriggerPaymentReceived: "trigger.payment_received";
     readonly TriggerTelegramPostStars: "trigger.telegram_post_stars";
@@ -1568,6 +1571,7 @@ export declare const GetNodesSearchTypesEnum: {
     readonly ConditionDateTime: "condition.date_time";
     readonly ConditionSegment: "condition.segment";
     readonly ConditionFunnelStage: "condition.funnel_stage";
+    readonly ConditionHistory: "condition.history";
     readonly ConditionAutomation: "condition.automation";
     readonly ConditionAgent: "condition.agent";
     readonly ConditionOperatorAssignment: "condition.operator_assignment";

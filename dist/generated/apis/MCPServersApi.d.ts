@@ -10,10 +10,15 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import type { CreateMcpServerListUserDto, CreateServerBodyDto, CreateServerResponseDto, CustomMcpOAuthStatusResponseDto, ExportServersResponseDto, GetServerResponseDto, ImportServersResponseDto, ImportServersUserDto, McpServerListResponseDto, McpServerListsResponseDto, McpServerProjectCredentialStatusResponseDto, PaginatedKnowledgeBaseSearchResponseDto, PaginatedServersResponseDto, StartCustomMcpOAuthDto, StartCustomMcpOAuthResponseDto, UpdateMcpServerListDto, UpdateServerBodyDto, UpdateServerResponseDto, UpsertProjectCredentialDto } from '../models/index';
+import type { CreateMcpServerListUserDto, CreateServerBodyDto, CreateServerResponseDto, CustomMcpOAuthStatusResponseDto, ExportServersResponseDto, GetServerResponseDto, ImportServersResponseDto, ImportServersUserDto, McpConnectionCheckDto, McpServerListResponseDto, McpServerListsResponseDto, McpServerProjectCredentialStatusResponseDto, PaginatedKnowledgeBaseSearchResponseDto, PaginatedServersResponseDto, StartCustomMcpOAuthDto, StartCustomMcpOAuthResponseDto, UpdateMcpServerListDto, UpdateServerBodyDto, UpdateServerResponseDto, UpsertProjectCredentialDto } from '../models/index';
 export interface ImportRequest {
     importServersUserDto: ImportServersUserDto;
     acceptLanguage?: ImportAcceptLanguageEnum;
+}
+export interface CheckConnectionRequest {
+    projectId: string;
+    serverId: string;
+    acceptLanguage?: CheckConnectionAcceptLanguageEnum;
 }
 export interface CustomOauthStartRequest {
     projectId: string;
@@ -157,6 +162,16 @@ export declare class MCPServersApi extends runtime.BaseAPI {
      * MCP
      */
     _import(requestParameters: ImportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ImportServersResponseDto>;
+    /**
+     * . . .
+     * MCP-
+     */
+    checkConnectionRaw(requestParameters: CheckConnectionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<McpConnectionCheckDto>>;
+    /**
+     * . . .
+     * MCP-
+     */
+    checkConnection(requestParameters: CheckConnectionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<McpConnectionCheckDto>;
     /**
      * OAuth- MCP URL .
      * OAuth MCP
@@ -396,6 +411,14 @@ export declare const ImportAcceptLanguageEnum: {
     readonly En: "en";
 };
 export type ImportAcceptLanguageEnum = typeof ImportAcceptLanguageEnum[keyof typeof ImportAcceptLanguageEnum];
+/**
+ * @export
+ */
+export declare const CheckConnectionAcceptLanguageEnum: {
+    readonly Ru: "ru";
+    readonly En: "en";
+};
+export type CheckConnectionAcceptLanguageEnum = typeof CheckConnectionAcceptLanguageEnum[keyof typeof CheckConnectionAcceptLanguageEnum];
 /**
  * @export
  */

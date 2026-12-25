@@ -53,7 +53,7 @@ export interface CreateAppLandingBlockDto {
      */
     beforeBlockId?: string;
     /**
-     * iframe .
+     * .
      * @type {LandingAppBlockPayloadDto}
      * @memberof CreateAppLandingBlockDto
      */

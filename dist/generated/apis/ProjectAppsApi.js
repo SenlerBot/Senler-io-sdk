@@ -436,8 +436,8 @@ class ProjectAppsApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * OpenAPI .
-     * iframe-
+     * . landing.frame_url, button_supported=true. installation_id method_name configuration configuration_schema.
+     *
      */
     async getLandingActionsRaw(requestParameters, initOverrides) {
         if (requestParameters['projectId'] == null) {
@@ -475,8 +475,8 @@ class ProjectAppsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.LandingAppCatalogDtoFromJSON)(jsonValue));
     }
     /**
-     * OpenAPI .
-     * iframe-
+     * . landing.frame_url, button_supported=true. installation_id method_name configuration configuration_schema.
+     *
      */
     async getLandingActions(requestParameters, initOverrides) {
         const response = await this.getLandingActionsRaw(requestParameters, initOverrides);

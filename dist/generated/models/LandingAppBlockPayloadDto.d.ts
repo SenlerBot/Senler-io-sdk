@@ -17,7 +17,7 @@ import type { LandingAppBindingDto } from './LandingAppBindingDto';
  */
 export interface LandingAppBlockPayloadDto {
     /**
-     * iframe-; null
+     * . null .
      * @type {LandingAppBindingDto}
      * @memberof LandingAppBlockPayloadDto
      */

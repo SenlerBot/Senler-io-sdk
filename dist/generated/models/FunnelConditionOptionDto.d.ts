@@ -28,6 +28,12 @@ export interface FunnelConditionOptionDto {
      */
     name: string;
     /**
+     *
+     * @type {string}
+     * @memberof FunnelConditionOptionDto
+     */
+    avatarUrl?: string | null;
+    /**
      * ID
      * @type {string}
      * @memberof FunnelConditionOptionDto

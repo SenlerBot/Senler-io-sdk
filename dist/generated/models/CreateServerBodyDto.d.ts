@@ -60,7 +60,7 @@ export interface CreateServerBodyDto {
      */
     name?: string;
     /**
-     * URL MCP
+     * HTTPS- MCP-
      * @type {string}
      * @memberof CreateServerBodyDto
      */

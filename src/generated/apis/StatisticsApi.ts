@@ -23,6 +23,7 @@ import type {
   CabinetStatisticsOverviewResponseDto,
   ErrorResponse,
   LiveVoiceStatisticsDto,
+  MessageStatisticsResponseDto,
 } from '../models/index';
 import {
     CabinetStatisticsAiResponseToolsResponseDtoFromJSON,
@@ -41,6 +42,8 @@ import {
     ErrorResponseToJSON,
     LiveVoiceStatisticsDtoFromJSON,
     LiveVoiceStatisticsDtoToJSON,
+    MessageStatisticsResponseDtoFromJSON,
+    MessageStatisticsResponseDtoToJSON,
 } from '../models/index';
 
 export interface GetCommunicationsRequest {
@@ -81,6 +84,16 @@ export interface GetCostsAiResponseToolsRequest {
     limit?: number;
     offset?: number;
     acceptLanguage?: GetCostsAiResponseToolsAcceptLanguageEnum;
+}
+
+export interface GetMessagesRequest {
+    period: GetMessagesPeriodEnum;
+    projectId: string;
+    channelId?: string;
+    timezone?: string;
+    source?: GetMessagesSourceEnum;
+    sourceId?: string;
+    acceptLanguage?: GetMessagesAcceptLanguageEnum;
 }
 
 export interface GetOverviewRequest {
@@ -469,6 +482,92 @@ export class StatisticsApi extends runtime.BaseAPI {
     }
 
     /**
+     *
+     */
+    async getMessagesRaw(requestParameters: GetMessagesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MessageStatisticsResponseDto>> {
+        if (requestParameters['period'] == null) {
+            throw new runtime.RequiredError(
+                'period',
+                'Required parameter "period" was null or undefined when calling getMessages().'
+            );
+        }
+
+        if (requestParameters['projectId'] == null) {
+            throw new runtime.RequiredError(
+                'projectId',
+                'Required parameter "projectId" was null or undefined when calling getMessages().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['period'] != null) {
+            queryParameters['period'] = requestParameters['period'];
+        }
+
+        if (requestParameters['projectId'] != null) {
+            queryParameters['project_id'] = requestParameters['projectId'];
+        }
+
+        if (requestParameters['channelId'] != null) {
+            queryParameters['channel_id'] = requestParameters['channelId'];
+        }
+
+        if (requestParameters['timezone'] != null) {
+            queryParameters['timezone'] = requestParameters['timezone'];
+        }
+
+        if (requestParameters['source'] != null) {
+            queryParameters['source'] = requestParameters['source'];
+        }
+
+        if (requestParameters['sourceId'] != null) {
+            queryParameters['source_id'] = requestParameters['sourceId'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['acceptLanguage'] != null) {
+            headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("api-key", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2-user", []);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            // oauth required
+            headerParameters["Authorization"] = await this.configuration.accessToken("oauth2", []);
+        }
+
+        const response = await this.request({
+            path: `/api/analytics/messages`,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => MessageStatisticsResponseDtoFromJSON(jsonValue));
+    }
+
+    /**
+     *
+     */
+    async getMessages(requestParameters: GetMessagesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MessageStatisticsResponseDto> {
+        const response = await this.getMessagesRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * , . AI- summary.ai_response_costs.average_direct_credits_per_response.
      *
      */
@@ -798,6 +897,36 @@ export const GetCostsAiResponseToolsAcceptLanguageEnum = {
     En: 'en'
 } as const;
 export type GetCostsAiResponseToolsAcceptLanguageEnum = typeof GetCostsAiResponseToolsAcceptLanguageEnum[keyof typeof GetCostsAiResponseToolsAcceptLanguageEnum];
+/**
+ * @export
+ */
+export const GetMessagesPeriodEnum = {
+    _24h: '24h',
+    _7d: '7d',
+    _30d: '30d',
+    _90d: '90d'
+} as const;
+export type GetMessagesPeriodEnum = typeof GetMessagesPeriodEnum[keyof typeof GetMessagesPeriodEnum];
+/**
+ * @export
+ */
+export const GetMessagesSourceEnum = {
+    Delivery: 'delivery',
+    Agent: 'agent',
+    Automation: 'automation',
+    Operator: 'operator',
+    Api: 'api',
+    Other: 'other'
+} as const;
+export type GetMessagesSourceEnum = typeof GetMessagesSourceEnum[keyof typeof GetMessagesSourceEnum];
+/**
+ * @export
+ */
+export const GetMessagesAcceptLanguageEnum = {
+    Ru: 'ru',
+    En: 'en'
+} as const;
+export type GetMessagesAcceptLanguageEnum = typeof GetMessagesAcceptLanguageEnum[keyof typeof GetMessagesAcceptLanguageEnum];
 /**
  * @export
  */

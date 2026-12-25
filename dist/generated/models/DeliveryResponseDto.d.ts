@@ -62,6 +62,12 @@ export interface DeliveryResponseDto {
     disableLinkPreview: boolean;
     /**
      *
+     * @type {boolean}
+     * @memberof DeliveryResponseDto
+     */
+    trackLinkClicks: boolean;
+    /**
+     *
      * @type {Array<DeliveryAttachmentResponseDto>}
      * @memberof DeliveryResponseDto
      */

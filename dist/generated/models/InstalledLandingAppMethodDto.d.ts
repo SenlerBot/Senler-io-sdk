@@ -53,7 +53,13 @@ export interface InstalledLandingAppMethodDto {
      */
     appName: string;
     /**
-     *
+     * URL
+     * @type {string}
+     * @memberof InstalledLandingAppMethodDto
+     */
+    appIconUrl: string | null;
+    /**
+     * app.method_name
      * @type {string}
      * @memberof InstalledLandingAppMethodDto
      */

@@ -42,6 +42,10 @@ exports.SimulateAutomationTriggerTestEventDtoEventTypeEnum = {
     SegmentSubscribed: 'segment_subscribed',
     AppEventReceived: 'app_event_received',
     BookingChanged: 'booking_changed',
+    DealCreated: 'deal_created',
+    DealStageChanged: 'deal_stage_changed',
+    DealPaymentReceived: 'deal_payment_received',
+    DealClosed: 'deal_closed',
     PaymentReceived: 'payment_received',
     TelegramPostStars: 'telegram_post_stars'
 };

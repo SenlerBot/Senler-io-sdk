@@ -19,6 +19,14 @@ import type { AutomationTableResultFieldDto } from './AutomationTableResultField
  */
 export interface AutomationBooleanConditionConfigDto {
     /**
+     * condition.variable variable_*. equals not_equals , exists not_exists . . . (mixed type)
+     * @type {{ [key: string]: any; }}
+     * @memberof AutomationBooleanConditionConfigDto
+     */
+    contactCondition?: {
+        [key: string]: any;
+    };
+    /**
      * . ID . .
      * @type {string}
      * @memberof AutomationBooleanConditionConfigDto
@@ -301,13 +309,19 @@ export interface AutomationBooleanConditionConfigDto {
      */
     variableOperator?: AutomationBooleanConditionConfigDtoVariableOperatorEnum;
     /**
+     * , . .
+     * @type {boolean}
+     * @memberof AutomationBooleanConditionConfigDto
+     */
+    variableCaseSensitive?: boolean;
+    /**
      * , .
      * @type {string}
      * @memberof AutomationBooleanConditionConfigDto
      */
     variableValueType?: AutomationBooleanConditionConfigDtoVariableValueTypeEnum;
     /**
-     * . matches_format number, phone, email, url, date time. convert , {{project.catalog}}. (mixed type)
+     * . matches_regex 512 . contains_phone string (, BY) any +. contains_email contains_phone_ru . matches_format number, phone, email, url, date time. convert , {{project.catalog}}. (mixed type)
      * @type {{ [key: string]: any; }}
      * @memberof AutomationBooleanConditionConfigDto
      */
@@ -535,6 +549,11 @@ export declare const AutomationBooleanConditionConfigDtoVariableOperatorEnum: {
     readonly Before: "before";
     readonly After: "after";
     readonly Contains: "contains";
+    readonly NotContains: "not_contains";
+    readonly MatchesRegex: "matches_regex";
+    readonly ContainsEmail: "contains_email";
+    readonly ContainsPhone: "contains_phone";
+    readonly ContainsPhoneRu: "contains_phone_ru";
     readonly MatchesFormat: "matches_format";
     readonly HasAttachments: "has_attachments";
     readonly NoAttachments: "no_attachments";

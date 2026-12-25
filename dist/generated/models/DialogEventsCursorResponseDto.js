@@ -19,6 +19,7 @@ exports.DialogEventsCursorResponseDtoFromJSON = DialogEventsCursorResponseDtoFro
 exports.DialogEventsCursorResponseDtoFromJSONTyped = DialogEventsCursorResponseDtoFromJSONTyped;
 exports.DialogEventsCursorResponseDtoToJSON = DialogEventsCursorResponseDtoToJSON;
 exports.DialogEventsCursorResponseDtoToJSONTyped = DialogEventsCursorResponseDtoToJSONTyped;
+const DialogActivityGroupDto_1 = require("./DialogActivityGroupDto");
 const DialogChatEventDto_1 = require("./DialogChatEventDto");
 const DialogChannelInfoDto_1 = require("./DialogChannelInfoDto");
 /**
@@ -52,6 +53,7 @@ function DialogEventsCursorResponseDtoFromJSONTyped(json, ignoreDiscriminator) {
     }
     return {
         'items': (json['items'].map(DialogChatEventDto_1.DialogChatEventDtoFromJSON)),
+        'activityGroups': json['activity_groups'] == null ? undefined : (json['activity_groups'].map(DialogActivityGroupDto_1.DialogActivityGroupDtoFromJSON)),
         'channel': (0, DialogChannelInfoDto_1.DialogChannelInfoDtoFromJSON)(json['channel']),
         'paginationType': json['pagination_type'],
         'hasMore': json['has_more'],
@@ -73,6 +75,7 @@ function DialogEventsCursorResponseDtoToJSONTyped(value, ignoreDiscriminator = f
     }
     return {
         'items': (value['items'].map(DialogChatEventDto_1.DialogChatEventDtoToJSON)),
+        'activity_groups': value['activityGroups'] == null ? undefined : (value['activityGroups'].map(DialogActivityGroupDto_1.DialogActivityGroupDtoToJSON)),
         'channel': (0, DialogChannelInfoDto_1.DialogChannelInfoDtoToJSON)(value['channel']),
         'pagination_type': value['paginationType'],
         'has_more': value['hasMore'],

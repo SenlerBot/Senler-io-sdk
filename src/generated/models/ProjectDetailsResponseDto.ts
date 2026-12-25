@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { ProjectCardDto } from './ProjectCardDto';
+import {
+    ProjectCardDtoFromJSON,
+    ProjectCardDtoFromJSONTyped,
+    ProjectCardDtoToJSON,
+    ProjectCardDtoToJSONTyped,
+} from './ProjectCardDto';
 import type { ProjectAccessDto } from './ProjectAccessDto';
 import {
     ProjectAccessDtoFromJSON,
@@ -27,13 +34,6 @@ import {
     ProjectBalanceInfoDtoToJSON,
     ProjectBalanceInfoDtoToJSONTyped,
 } from './ProjectBalanceInfoDto';
-import type { ProjectResponseDto } from './ProjectResponseDto';
-import {
-    ProjectResponseDtoFromJSON,
-    ProjectResponseDtoFromJSONTyped,
-    ProjectResponseDtoToJSON,
-    ProjectResponseDtoToJSONTyped,
-} from './ProjectResponseDto';
 
 /**
  * ProjectDetailsResponseDto.
@@ -43,10 +43,10 @@ import {
 export interface ProjectDetailsResponseDto {
     /**
      *
-     * @type {ProjectResponseDto}
+     * @type {ProjectCardDto}
      * @memberof ProjectDetailsResponseDto
      */
-    project: ProjectResponseDto;
+    project: ProjectCardDto;
     /**
      * : , RU . ; .
      * @type {boolean}
@@ -88,7 +88,7 @@ export function ProjectDetailsResponseDtoFromJSONTyped(json: any, ignoreDiscrimi
     }
     return {
 
-        'project': ProjectResponseDtoFromJSON(json['project']),
+        'project': ProjectCardDtoFromJSON(json['project']),
         'showRussianPlatformNotice': json['show_russian_platform_notice'],
         'access': ProjectAccessDtoFromJSON(json['access']),
         'balance': ProjectBalanceInfoDtoFromJSON(json['balance']),
@@ -106,7 +106,7 @@ export function ProjectDetailsResponseDtoToJSONTyped(value?: ProjectDetailsRespo
 
     return {
 
-        'project': ProjectResponseDtoToJSON(value['project']),
+        'project': ProjectCardDtoToJSON(value['project']),
         'show_russian_platform_notice': value['showRussianPlatformNotice'],
         'access': ProjectAccessDtoToJSON(value['access']),
         'balance': ProjectBalanceInfoDtoToJSON(value['balance']),

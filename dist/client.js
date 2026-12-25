@@ -54,6 +54,7 @@ const ContactVariableDefinitionsApi_1 = require("./generated/apis/ContactVariabl
 const ContactVariablesApi_1 = require("./generated/apis/ContactVariablesApi");
 const CountriesApi_1 = require("./generated/apis/CountriesApi");
 const DataSourcesApi_1 = require("./generated/apis/DataSourcesApi");
+const DealsApi_1 = require("./generated/apis/DealsApi");
 const DeliveriesApi_1 = require("./generated/apis/DeliveriesApi");
 const DialogsApi_1 = require("./generated/apis/DialogsApi");
 const DialogsManagementApi_1 = require("./generated/apis/DialogsManagementApi");
@@ -175,6 +176,7 @@ class AiSenlerClient {
         this.contactVariables = new ContactVariablesApi_1.ContactVariablesApi(configuration);
         this.countries = new CountriesApi_1.CountriesApi(configuration);
         this.dataSources = new DataSourcesApi_1.DataSourcesApi(configuration);
+        this.deals = new DealsApi_1.DealsApi(configuration);
         this.deliveries = new DeliveriesApi_1.DeliveriesApi(configuration);
         this.dialogs = new DialogsApi_1.DialogsApi(configuration);
         this.dialogsManagement = new DialogsManagementApi_1.DialogsManagementApi(configuration);

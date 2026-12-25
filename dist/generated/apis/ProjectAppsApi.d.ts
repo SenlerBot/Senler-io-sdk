@@ -190,13 +190,13 @@ export declare class ProjectAppsApi extends runtime.BaseAPI {
      */
     getInstalledVersion(requestParameters: GetInstalledVersionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AppInstallationVersionInfoResponseDto>;
     /**
-     * OpenAPI .
-     * iframe-
+     * . landing.frame_url, button_supported=true. installation_id method_name configuration configuration_schema.
+     *
      */
     getLandingActionsRaw(requestParameters: GetLandingActionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LandingAppCatalogDto>>;
     /**
-     * OpenAPI .
-     * iframe-
+     * . landing.frame_url, button_supported=true. installation_id method_name configuration configuration_schema.
+     *
      */
     getLandingActions(requestParameters: GetLandingActionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LandingAppCatalogDto>;
     /**

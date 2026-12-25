@@ -176,6 +176,12 @@ export interface ContactAutomationAudienceFiltersDto {
      */
     isBlacklisted?: boolean;
     /**
+     *
+     * @type {boolean}
+     * @memberof ContactAutomationAudienceFiltersDto
+     */
+    isDeliveryUnsubscribed?: boolean;
+    /**
      * . false.
      * @type {boolean}
      * @memberof ContactAutomationAudienceFiltersDto

@@ -11,6 +11,7 @@
  */
 import type { AutomationHttpFieldDto } from './AutomationHttpFieldDto';
 import type { AutomationHttpResponseMappingDto } from './AutomationHttpResponseMappingDto';
+import type { AutomationHttpAuthenticationDto } from './AutomationHttpAuthenticationDto';
 /**
  * AutomationHttpConfigDto.
  * @export
@@ -71,6 +72,12 @@ export interface AutomationHttpConfigDto {
      * @memberof AutomationHttpConfigDto
      */
     maxAttempts: number;
+    /**
+     *
+     * @type {AutomationHttpAuthenticationDto}
+     * @memberof AutomationHttpConfigDto
+     */
+    authentication?: AutomationHttpAuthenticationDto;
     /**
      * , .
      * @type {string}

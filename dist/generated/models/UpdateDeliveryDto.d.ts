@@ -30,7 +30,7 @@ export interface UpdateDeliveryDto {
      */
     filters?: DeliveryAudienceFilterDto;
     /**
-     * . . {{contact_data.first_name}}. , {{#if contact_data.first_name}}, {{contact_data.first_name}}!{{else}}!{{/if}}. , {first_name}, : , . https://senler.io/help/ru/deliveries/message; .
+     * . . {{delivery.unsubscribe}}. {{contact_data.first_name}}. , {{#if contact_data.first_name}}, {{contact_data.first_name}}!{{else}}!{{/if}}. , {first_name}, : , . https://senler.io/help/ru/deliveries/message; .
      * @type {string}
      * @memberof UpdateDeliveryDto
      */
@@ -41,6 +41,12 @@ export interface UpdateDeliveryDto {
      * @memberof UpdateDeliveryDto
      */
     disableLinkPreview?: boolean;
+    /**
+     * . . false . {{delivery.unsubscribe}} . disable_link_preview.
+     * @type {boolean}
+     * @memberof UpdateDeliveryDto
+     */
+    trackLinkClicks?: boolean;
     /**
      * ID
      * @type {Array<MessageAttachmentReferenceDto>}

@@ -155,6 +155,7 @@ export interface DeleteOperatorAssignmentRequest {
 export interface EventsAiResponseRecoveryRetryRequest {
     dialogId: string;
     eventId: string;
+    ifMatch?: string;
     acceptLanguage?: EventsAiResponseRecoveryRetryAcceptLanguageEnum;
 }
 
@@ -780,6 +781,10 @@ export class DialogsManagementApi extends runtime.BaseAPI {
         const queryParameters: any = {};
 
         const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['ifMatch'] != null) {
+            headerParameters['If-Match'] = String(requestParameters['ifMatch']);
+        }
 
         if (requestParameters['acceptLanguage'] != null) {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);

@@ -42,7 +42,7 @@ export interface DeliveryAudiencePreviewResponseDto {
      */
     filterSource: DeliveryAudiencePreviewResponseDtoFilterSourceEnum;
     /**
-     * all_project ; all_selected_channels /; filtered . .
+     * all_project . all_selected_channels . filtered , , , UTM-. .
      * @type {string}
      * @memberof DeliveryAudiencePreviewResponseDto
      */
@@ -60,7 +60,7 @@ export interface DeliveryAudiencePreviewResponseDto {
      */
     items: Array<DeliveryAudienceRecipientDto>;
     /**
-     * . Null, .
+     * cursor . null , .
      * @type {string}
      * @memberof DeliveryAudiencePreviewResponseDto
      */

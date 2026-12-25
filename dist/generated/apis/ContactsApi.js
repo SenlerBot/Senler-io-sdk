@@ -102,7 +102,7 @@ class ContactsApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * . . . , apply_segment_actions=false. . POST /api/contacts/{contactId}/channels/{channelId}/actions/add-to-segment.
+     * . , . . , apply_segment_actions=false. channelId. , request_id action_result.
      *
      */
     async actionsAddToSegmentRaw(requestParameters, initOverrides) {
@@ -143,7 +143,7 @@ class ContactsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AddContactToSegmentResultDtoFromJSON)(jsonValue));
     }
     /**
-     * . . . , apply_segment_actions=false. . POST /api/contacts/{contactId}/channels/{channelId}/actions/add-to-segment.
+     * . , . . , apply_segment_actions=false. channelId. , request_id action_result.
      *
      */
     async actionsAddToSegment(requestParameters, initOverrides) {
@@ -1773,7 +1773,7 @@ class ContactsApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * . . , apply_segment_actions=false.
+     * . contactId channelId . , . apply_segment_actions=false . contact_id channel_id, request_id action_result.
      *
      */
     async channelsActionsAddToSegmentRaw(requestParameters, initOverrides) {
@@ -1817,7 +1817,7 @@ class ContactsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ContactSegmentReceiptDtoFromJSON)(jsonValue));
     }
     /**
-     * . . , apply_segment_actions=false.
+     * . contactId channelId . , . apply_segment_actions=false . contact_id channel_id, request_id action_result.
      *
      */
     async channelsActionsAddToSegment(requestParameters, initOverrides) {

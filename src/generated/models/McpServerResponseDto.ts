@@ -20,6 +20,13 @@ import {
     McpServerResponseDtoMetaToJSON,
     McpServerResponseDtoMetaToJSONTyped,
 } from './McpServerResponseDtoMeta';
+import type { McpConnectionCheckDto } from './McpConnectionCheckDto';
+import {
+    McpConnectionCheckDtoFromJSON,
+    McpConnectionCheckDtoFromJSONTyped,
+    McpConnectionCheckDtoToJSON,
+    McpConnectionCheckDtoToJSONTyped,
+} from './McpConnectionCheckDto';
 import type { McpCredentialConnectedIdentityDto } from './McpCredentialConnectedIdentityDto';
 import {
     McpCredentialConnectedIdentityDtoFromJSON,
@@ -41,6 +48,12 @@ import {
  * @interface McpServerResponseDto
  */
 export interface McpServerResponseDto {
+    /**
+     * MCP-
+     * @type {McpConnectionCheckDto}
+     * @memberof McpServerResponseDto
+     */
+    readonly connectionCheck?: McpConnectionCheckDto;
     /**
      * . API false.
      * @type {boolean}
@@ -338,6 +351,7 @@ export function McpServerResponseDtoFromJSONTyped(json: any, ignoreDiscriminator
     }
     return {
 
+        'connectionCheck': json['connection_check'] == null ? undefined : McpConnectionCheckDtoFromJSON(json['connection_check']),
         'senlerDynamicToolLoadingEnabled': json['senler_dynamic_tool_loading_enabled'] == null ? undefined : json['senler_dynamic_tool_loading_enabled'],
         'senlerToolSearchLanguage': json['senler_tool_search_language'],
         'contactAuthHeaderName': json['contact_auth_header_name'] == null ? undefined : json['contact_auth_header_name'],
@@ -381,7 +395,7 @@ export function McpServerResponseDtoToJSON(json: any): McpServerResponseDto {
     return McpServerResponseDtoToJSONTyped(json, false);
 }
 
-export function McpServerResponseDtoToJSONTyped(value?: Omit<McpServerResponseDto, 'senler_dynamic_tool_loading_enabled'|'senler_tool_search_language'> | null, ignoreDiscriminator: boolean = false): any {
+export function McpServerResponseDtoToJSONTyped(value?: Omit<McpServerResponseDto, 'connection_check'|'senler_dynamic_tool_loading_enabled'|'senler_tool_search_language'> | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

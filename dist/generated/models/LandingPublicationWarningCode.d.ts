@@ -14,6 +14,7 @@
  * @export
  */
 export declare const LandingPublicationWarningCode: {
+    readonly AppNotConfigured: "app_not_configured";
     readonly ButtonNotConfigured: "button_not_configured";
     readonly TextEmpty: "text_empty";
     readonly ImageEmpty: "image_empty";

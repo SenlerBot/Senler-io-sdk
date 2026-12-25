@@ -51,6 +51,7 @@ export { ContactVariableDefinitionsApi } from './ContactVariableDefinitionsApi';
 export { ContactVariablesApi } from './ContactVariablesApi';
 export { CountriesApi } from './CountriesApi';
 export { DataSourcesApi } from './DataSourcesApi';
+export { DealsApi } from './DealsApi';
 export { DeliveriesApi } from './DeliveriesApi';
 export { DialogsApi } from './DialogsApi';
 export { DialogsManagementApi } from './DialogsManagementApi';

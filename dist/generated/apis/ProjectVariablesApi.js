@@ -749,6 +749,9 @@ class ProjectVariablesApi extends runtime.BaseAPI {
         if (requestParameters['appId'] != null) {
             queryParameters['app_id'] = requestParameters['appId'];
         }
+        if (requestParameters['includeSecrets'] != null) {
+            queryParameters['include_secrets'] = requestParameters['includeSecrets'];
+        }
         const headerParameters = {};
         if (requestParameters['acceptLanguage'] != null) {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
@@ -795,6 +798,12 @@ class ProjectVariablesApi extends runtime.BaseAPI {
         const queryParameters = {};
         if (requestParameters['projectId'] != null) {
             queryParameters['project_id'] = requestParameters['projectId'];
+        }
+        if (requestParameters['includeSecrets'] != null) {
+            queryParameters['include_secrets'] = requestParameters['includeSecrets'];
+        }
+        if (requestParameters['isSecret'] != null) {
+            queryParameters['is_secret'] = requestParameters['isSecret'];
         }
         if (requestParameters['page'] != null) {
             queryParameters['page'] = requestParameters['page'];
@@ -1777,8 +1786,8 @@ class ProjectVariablesApi extends runtime.BaseAPI {
         if (requestParameters['name'] == null) {
             throw new runtime.RequiredError('name', 'Required parameter "name" was null or undefined when calling updateTypeString().');
         }
-        if (requestParameters['replaceStringVariableDto'] == null) {
-            throw new runtime.RequiredError('replaceStringVariableDto', 'Required parameter "replaceStringVariableDto" was null or undefined when calling updateTypeString().');
+        if (requestParameters['replaceProjectStringVariableDto'] == null) {
+            throw new runtime.RequiredError('replaceProjectStringVariableDto', 'Required parameter "replaceProjectStringVariableDto" was null or undefined when calling updateTypeString().');
         }
         const queryParameters = {};
         if (requestParameters['projectId'] != null) {
@@ -1809,7 +1818,7 @@ class ProjectVariablesApi extends runtime.BaseAPI {
             method: 'PUT',
             headers: headerParameters,
             query: queryParameters,
-            body: (0, index_1.ReplaceStringVariableDtoToJSON)(requestParameters['replaceStringVariableDto']),
+            body: (0, index_1.ReplaceProjectStringVariableDtoToJSON)(requestParameters['replaceProjectStringVariableDto']),
         }, initOverrides);
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ProjectVariableResponseDtoFromJSON)(jsonValue));
     }
@@ -2212,8 +2221,8 @@ class ProjectVariablesApi extends runtime.BaseAPI {
         if (requestParameters['name'] == null) {
             throw new runtime.RequiredError('name', 'Required parameter "name" was null or undefined when calling updateValueString().');
         }
-        if (requestParameters['stringVariableValueDto'] == null) {
-            throw new runtime.RequiredError('stringVariableValueDto', 'Required parameter "stringVariableValueDto" was null or undefined when calling updateValueString().');
+        if (requestParameters['projectStringVariableValueDto'] == null) {
+            throw new runtime.RequiredError('projectStringVariableValueDto', 'Required parameter "projectStringVariableValueDto" was null or undefined when calling updateValueString().');
         }
         const queryParameters = {};
         if (requestParameters['projectId'] != null) {
@@ -2244,7 +2253,7 @@ class ProjectVariablesApi extends runtime.BaseAPI {
             method: 'PUT',
             headers: headerParameters,
             query: queryParameters,
-            body: (0, index_1.StringVariableValueDtoToJSON)(requestParameters['stringVariableValueDto']),
+            body: (0, index_1.ProjectStringVariableValueDtoToJSON)(requestParameters['projectStringVariableValueDto']),
         }, initOverrides);
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.ProjectVariableResponseDtoFromJSON)(jsonValue));
     }

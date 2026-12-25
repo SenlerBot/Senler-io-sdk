@@ -47,13 +47,25 @@ export interface ProjectVariableResponseDto {
      */
     type: ProjectVariableResponseDtoTypeEnum;
     /**
-     *  (mixed type)
+     * . null. (mixed type)
      * @type {{ [key: string]: any; }}
      * @memberof ProjectVariableResponseDto
      */
     value: {
         [key: string]: any;
     } | null;
+    /**
+     * .
+     * @type {boolean}
+     * @memberof ProjectVariableResponseDto
+     */
+    isSecret?: boolean;
+    /**
+     * HTTPS origin, .
+     * @type {string}
+     * @memberof ProjectVariableResponseDto
+     */
+    secretOrigin?: string;
     /**
      *
      * @type {string}

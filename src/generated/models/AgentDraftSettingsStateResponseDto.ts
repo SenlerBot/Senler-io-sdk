@@ -69,6 +69,13 @@ import {
     AgentAutomationEventPolicyDtoToJSON,
     AgentAutomationEventPolicyDtoToJSONTyped,
 } from './AgentAutomationEventPolicyDto';
+import type { AgentDealAccessPolicyDto } from './AgentDealAccessPolicyDto';
+import {
+    AgentDealAccessPolicyDtoFromJSON,
+    AgentDealAccessPolicyDtoFromJSONTyped,
+    AgentDealAccessPolicyDtoToJSON,
+    AgentDealAccessPolicyDtoToJSONTyped,
+} from './AgentDealAccessPolicyDto';
 
 /**
  * AgentDraftSettingsStateResponseDto.
@@ -629,6 +636,12 @@ export interface AgentDraftSettingsStateResponseDto {
      */
     funnelAccessPolicy: { [key: string]: any; };
     /**
+     *
+     * @type {AgentDealAccessPolicyDto}
+     * @memberof AgentDraftSettingsStateResponseDto
+     */
+    dealAccessPolicy: AgentDealAccessPolicyDto;
+    /**
      * -
      * @type {AgentBookingPolicyDto}
      * @memberof AgentDraftSettingsStateResponseDto
@@ -788,6 +801,7 @@ export const AgentDraftSettingsStateResponseDtoConflictFieldsEnum = {
     VariablesAccessMode: 'variables_access_mode',
     SegmentAccessPolicy: 'segment_access_policy',
     FunnelAccessPolicy: 'funnel_access_policy',
+    DealAccessPolicy: 'deal_access_policy',
     BookingPolicy: 'booking_policy',
     RecipientMessagingPolicy: 'recipient_messaging_policy',
     AgentAssignmentPolicy: 'agent_assignment_policy',
@@ -1019,6 +1033,7 @@ export function instanceOfAgentDraftSettingsStateResponseDto(value: object): val
     if (!('variablesAccessMode' in value) || value['variablesAccessMode'] === undefined) return false;
     if (!('segmentAccessPolicy' in value) || value['segmentAccessPolicy'] === undefined) return false;
     if (!('funnelAccessPolicy' in value) || value['funnelAccessPolicy'] === undefined) return false;
+    if (!('dealAccessPolicy' in value) || value['dealAccessPolicy'] === undefined) return false;
     if (!('bookingPolicy' in value) || value['bookingPolicy'] === undefined) return false;
     if (!('recipientMessagingPolicy' in value) || value['recipientMessagingPolicy'] === undefined) return false;
     if (!('agentAssignmentPolicy' in value) || value['agentAssignmentPolicy'] === undefined) return false;
@@ -1131,6 +1146,7 @@ export function AgentDraftSettingsStateResponseDtoFromJSONTyped(json: any, ignor
         'variablesAccessMode': json['variables_access_mode'],
         'segmentAccessPolicy': json['segment_access_policy'],
         'funnelAccessPolicy': json['funnel_access_policy'],
+        'dealAccessPolicy': AgentDealAccessPolicyDtoFromJSON(json['deal_access_policy']),
         'bookingPolicy': AgentBookingPolicyDtoFromJSON(json['booking_policy']),
         'recipientMessagingPolicy': json['recipient_messaging_policy'],
         'agentAssignmentPolicy': AgentAssignmentPolicyDtoFromJSON(json['agent_assignment_policy']),
@@ -1244,6 +1260,7 @@ export function AgentDraftSettingsStateResponseDtoToJSONTyped(value?: AgentDraft
         'variables_access_mode': value['variablesAccessMode'],
         'segment_access_policy': value['segmentAccessPolicy'],
         'funnel_access_policy': value['funnelAccessPolicy'],
+        'deal_access_policy': AgentDealAccessPolicyDtoToJSON(value['dealAccessPolicy']),
         'booking_policy': AgentBookingPolicyDtoToJSON(value['bookingPolicy']),
         'recipient_messaging_policy': value['recipientMessagingPolicy'],
         'agent_assignment_policy': AgentAssignmentPolicyDtoToJSON(value['agentAssignmentPolicy']),

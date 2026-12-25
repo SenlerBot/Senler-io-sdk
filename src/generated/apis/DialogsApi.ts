@@ -158,11 +158,14 @@ export interface GetEventsRequest {
     after?: string;
     aroundEventId?: string;
     messagesOnly?: boolean;
+    compactHistory?: boolean;
+    activityIds?: string;
     hasAttachments?: boolean;
     attachmentTypes?: Array<GetEventsAttachmentTypesEnum>;
     sourceChatId?: string;
     sourceThreadId?: string;
     limit?: number;
+    xDialogHistoryVersions?: string;
     acceptLanguage?: GetEventsAcceptLanguageEnum;
 }
 
@@ -826,6 +829,14 @@ export class DialogsApi extends runtime.BaseAPI {
             queryParameters['messages_only'] = requestParameters['messagesOnly'];
         }
 
+        if (requestParameters['compactHistory'] != null) {
+            queryParameters['compact_history'] = requestParameters['compactHistory'];
+        }
+
+        if (requestParameters['activityIds'] != null) {
+            queryParameters['activity_ids'] = requestParameters['activityIds'];
+        }
+
         if (requestParameters['hasAttachments'] != null) {
             queryParameters['has_attachments'] = requestParameters['hasAttachments'];
         }
@@ -847,6 +858,10 @@ export class DialogsApi extends runtime.BaseAPI {
         }
 
         const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['xDialogHistoryVersions'] != null) {
+            headerParameters['X-Dialog-History-Versions'] = String(requestParameters['xDialogHistoryVersions']);
+        }
 
         if (requestParameters['acceptLanguage'] != null) {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);

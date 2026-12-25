@@ -38,6 +38,7 @@ function UpdateDeliveryDtoFromJSONTyped(json, ignoreDiscriminator) {
         'filters': json['filters'] == null ? undefined : (0, DeliveryAudienceFilterDto_1.DeliveryAudienceFilterDtoFromJSON)(json['filters']),
         'messageText': json['message_text'] == null ? undefined : json['message_text'],
         'disableLinkPreview': json['disable_link_preview'] == null ? undefined : json['disable_link_preview'],
+        'trackLinkClicks': json['track_link_clicks'] == null ? undefined : json['track_link_clicks'],
         'attachments': json['attachments'] == null ? undefined : (json['attachments'].map(MessageAttachmentReferenceDto_1.MessageAttachmentReferenceDtoFromJSON)),
     };
 }
@@ -53,6 +54,7 @@ function UpdateDeliveryDtoToJSONTyped(value, ignoreDiscriminator = false) {
         'filters': (0, DeliveryAudienceFilterDto_1.DeliveryAudienceFilterDtoToJSON)(value['filters']),
         'message_text': value['messageText'],
         'disable_link_preview': value['disableLinkPreview'],
+        'track_link_clicks': value['trackLinkClicks'],
         'attachments': value['attachments'] == null ? undefined : (value['attachments'].map(MessageAttachmentReferenceDto_1.MessageAttachmentReferenceDtoToJSON)),
     };
 }

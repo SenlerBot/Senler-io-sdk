@@ -510,12 +510,12 @@ export declare class ContactsApi extends runtime.BaseAPI {
      */
     _export(requestParameters: ExportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProcessResponseDto>;
     /**
-     * . . . , apply_segment_actions=false. . POST /api/contacts/{contactId}/channels/{channelId}/actions/add-to-segment.
+     * . , . . , apply_segment_actions=false. channelId. , request_id action_result.
      *
      */
     actionsAddToSegmentRaw(requestParameters: ActionsAddToSegmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AddContactToSegmentResultDto>>;
     /**
-     * . . . , apply_segment_actions=false. . POST /api/contacts/{contactId}/channels/{channelId}/actions/add-to-segment.
+     * . , . . , apply_segment_actions=false. channelId. , request_id action_result.
      *
      */
     actionsAddToSegment(requestParameters: ActionsAddToSegmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AddContactToSegmentResultDto>;
@@ -870,12 +870,12 @@ export declare class ContactsApi extends runtime.BaseAPI {
      */
     byVariableSelectionSearch(requestParameters: ByVariableSelectionSearchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SearchContactsByVariableResponseDto>;
     /**
-     * . . , apply_segment_actions=false.
+     * . contactId channelId . , . apply_segment_actions=false . contact_id channel_id, request_id action_result.
      *
      */
     channelsActionsAddToSegmentRaw(requestParameters: ChannelsActionsAddToSegmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContactSegmentReceiptDto>>;
     /**
-     * . . , apply_segment_actions=false.
+     * . contactId channelId . , . apply_segment_actions=false . contact_id channel_id, request_id action_result.
      *
      */
     channelsActionsAddToSegment(requestParameters: ChannelsActionsAddToSegmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContactSegmentReceiptDto>;

@@ -10,7 +10,7 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import type { CabinetStatisticsAiResponseToolsResponseDto, CabinetStatisticsCommunicationsResponseDto, CabinetStatisticsContactSubscriptionEventsResponseDto, CabinetStatisticsContactsResponseDto, CabinetStatisticsCostsResponseDto, CabinetStatisticsOverviewResponseDto, LiveVoiceStatisticsDto } from '../models/index';
+import type { CabinetStatisticsAiResponseToolsResponseDto, CabinetStatisticsCommunicationsResponseDto, CabinetStatisticsContactSubscriptionEventsResponseDto, CabinetStatisticsContactsResponseDto, CabinetStatisticsCostsResponseDto, CabinetStatisticsOverviewResponseDto, LiveVoiceStatisticsDto, MessageStatisticsResponseDto } from '../models/index';
 export interface GetCommunicationsRequest {
     period: GetCommunicationsPeriodEnum;
     projectId: string;
@@ -46,6 +46,15 @@ export interface GetCostsAiResponseToolsRequest {
     limit?: number;
     offset?: number;
     acceptLanguage?: GetCostsAiResponseToolsAcceptLanguageEnum;
+}
+export interface GetMessagesRequest {
+    period: GetMessagesPeriodEnum;
+    projectId: string;
+    channelId?: string;
+    timezone?: string;
+    source?: GetMessagesSourceEnum;
+    sourceId?: string;
+    acceptLanguage?: GetMessagesAcceptLanguageEnum;
 }
 export interface GetOverviewRequest {
     period: GetOverviewPeriodEnum;
@@ -116,6 +125,14 @@ export declare class StatisticsApi extends runtime.BaseAPI {
      * AI-
      */
     getCostsAiResponseTools(requestParameters: GetCostsAiResponseToolsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CabinetStatisticsAiResponseToolsResponseDto>;
+    /**
+     *
+     */
+    getMessagesRaw(requestParameters: GetMessagesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MessageStatisticsResponseDto>>;
+    /**
+     *
+     */
+    getMessages(requestParameters: GetMessagesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MessageStatisticsResponseDto>;
     /**
      * , . AI- summary.ai_response_costs.average_direct_credits_per_response.
      *
@@ -219,6 +236,36 @@ export declare const GetCostsAiResponseToolsAcceptLanguageEnum: {
     readonly En: "en";
 };
 export type GetCostsAiResponseToolsAcceptLanguageEnum = typeof GetCostsAiResponseToolsAcceptLanguageEnum[keyof typeof GetCostsAiResponseToolsAcceptLanguageEnum];
+/**
+ * @export
+ */
+export declare const GetMessagesPeriodEnum: {
+    readonly _24h: "24h";
+    readonly _7d: "7d";
+    readonly _30d: "30d";
+    readonly _90d: "90d";
+};
+export type GetMessagesPeriodEnum = typeof GetMessagesPeriodEnum[keyof typeof GetMessagesPeriodEnum];
+/**
+ * @export
+ */
+export declare const GetMessagesSourceEnum: {
+    readonly Delivery: "delivery";
+    readonly Agent: "agent";
+    readonly Automation: "automation";
+    readonly Operator: "operator";
+    readonly Api: "api";
+    readonly Other: "other";
+};
+export type GetMessagesSourceEnum = typeof GetMessagesSourceEnum[keyof typeof GetMessagesSourceEnum];
+/**
+ * @export
+ */
+export declare const GetMessagesAcceptLanguageEnum: {
+    readonly Ru: "ru";
+    readonly En: "en";
+};
+export type GetMessagesAcceptLanguageEnum = typeof GetMessagesAcceptLanguageEnum[keyof typeof GetMessagesAcceptLanguageEnum];
 /**
  * @export
  */

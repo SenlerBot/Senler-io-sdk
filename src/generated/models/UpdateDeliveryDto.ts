@@ -47,7 +47,7 @@ export interface UpdateDeliveryDto {
      */
     filters?: DeliveryAudienceFilterDto;
     /**
-     * . . {{contact_data.first_name}}. , {{#if contact_data.first_name}}, {{contact_data.first_name}}!{{else}}!{{/if}}. , {first_name}, : , . https://senler.io/help/ru/deliveries/message; .
+     * . . {{delivery.unsubscribe}}. {{contact_data.first_name}}. , {{#if contact_data.first_name}}, {{contact_data.first_name}}!{{else}}!{{/if}}. , {first_name}, : , . https://senler.io/help/ru/deliveries/message; .
      * @type {string}
      * @memberof UpdateDeliveryDto
      */
@@ -58,6 +58,12 @@ export interface UpdateDeliveryDto {
      * @memberof UpdateDeliveryDto
      */
     disableLinkPreview?: boolean;
+    /**
+     * . . false . {{delivery.unsubscribe}} . disable_link_preview.
+     * @type {boolean}
+     * @memberof UpdateDeliveryDto
+     */
+    trackLinkClicks?: boolean;
     /**
      * ID
      * @type {Array<MessageAttachmentReferenceDto>}
@@ -87,6 +93,7 @@ export function UpdateDeliveryDtoFromJSONTyped(json: any, ignoreDiscriminator: b
         'filters': json['filters'] == null ? undefined : DeliveryAudienceFilterDtoFromJSON(json['filters']),
         'messageText': json['message_text'] == null ? undefined : json['message_text'],
         'disableLinkPreview': json['disable_link_preview'] == null ? undefined : json['disable_link_preview'],
+        'trackLinkClicks': json['track_link_clicks'] == null ? undefined : json['track_link_clicks'],
         'attachments': json['attachments'] == null ? undefined : ((json['attachments'] as Array<any>).map(MessageAttachmentReferenceDtoFromJSON)),
     };
 }
@@ -106,6 +113,7 @@ export function UpdateDeliveryDtoToJSONTyped(value?: UpdateDeliveryDto | null, i
         'filters': DeliveryAudienceFilterDtoToJSON(value['filters']),
         'message_text': value['messageText'],
         'disable_link_preview': value['disableLinkPreview'],
+        'track_link_clicks': value['trackLinkClicks'],
         'attachments': value['attachments'] == null ? undefined : ((value['attachments'] as Array<any>).map(MessageAttachmentReferenceDtoToJSON)),
     };
 }

@@ -76,6 +76,7 @@ function ContactPersonDtoFromJSONTyped(json, ignoreDiscriminator) {
         'blacklistedAt': json['blacklisted_at'] == null ? json['blacklisted_at'] : (new Date(json['blacklisted_at'])),
         'blacklistReason': json['blacklist_reason'],
         'languageCode': json['language_code'],
+        'deliveryUnsubscribedAt': json['delivery_unsubscribed_at'] == null ? json['delivery_unsubscribed_at'] : (new Date(json['delivery_unsubscribed_at'])),
     };
 }
 function ContactPersonDtoToJSON(json) {
@@ -100,5 +101,6 @@ function ContactPersonDtoToJSONTyped(value, ignoreDiscriminator = false) {
         'blacklisted_at': value['blacklistedAt'] == null ? value['blacklistedAt'] : (value['blacklistedAt'].toISOString()),
         'blacklist_reason': value['blacklistReason'],
         'language_code': value['languageCode'],
+        'delivery_unsubscribed_at': value['deliveryUnsubscribedAt'] == null ? value['deliveryUnsubscribedAt'] : (value['deliveryUnsubscribedAt'].toISOString()),
     };
 }

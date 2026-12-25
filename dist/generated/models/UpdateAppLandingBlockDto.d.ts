@@ -29,7 +29,7 @@ export interface UpdateAppLandingBlockDto {
      */
     isVisible: boolean;
     /**
-     * iframe .
+     * .
      * @type {LandingAppBlockPayloadDto}
      * @memberof UpdateAppLandingBlockDto
      */

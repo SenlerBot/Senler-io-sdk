@@ -14,6 +14,7 @@ import type { AgentSelectedModelSummaryDto } from './AgentSelectedModelSummaryDt
 import type { KnowledgeBaseSourceBindingDto } from './KnowledgeBaseSourceBindingDto';
 import type { McpServerResponseDto } from './McpServerResponseDto';
 import type { AgentAssignmentPolicyDto } from './AgentAssignmentPolicyDto';
+import type { AgentDealAccessPolicyDto } from './AgentDealAccessPolicyDto';
 import type { AgentAppOriginDto } from './AgentAppOriginDto';
 import type { WizardStep } from './WizardStep';
 import type { AgentBookingPolicyDto } from './AgentBookingPolicyDto';
@@ -618,6 +619,12 @@ export interface AgentSettingsResponseDto {
     funnelAccessPolicy: {
         [key: string]: any;
     };
+    /**
+     *
+     * @type {AgentDealAccessPolicyDto}
+     * @memberof AgentSettingsResponseDto
+     */
+    dealAccessPolicy: AgentDealAccessPolicyDto;
     /**
      * -
      * @type {AgentBookingPolicyDto}

@@ -101,6 +101,12 @@ export interface ContactPersonDto {
      * @memberof ContactPersonDto
      */
     languageCode?: string | null;
+    /**
+     *
+     * @type {Date}
+     * @memberof ContactPersonDto
+     */
+    deliveryUnsubscribedAt?: Date | null;
 }
 /**
  * @export

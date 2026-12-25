@@ -45,6 +45,9 @@ export declare const ValidateAutomationNodeConfigDtoTypeEnum: {
     readonly TriggerContactEvent: "trigger.contact_event";
     readonly TriggerAppEvent: "trigger.app_event";
     readonly TriggerLandingForm: "trigger.landing_form";
+    readonly TriggerDeal: "trigger.deal";
+    readonly ConditionDeal: "condition.deal";
+    readonly ActionDeal: "action.deal";
     readonly TriggerBooking: "trigger.booking";
     readonly TriggerPaymentReceived: "trigger.payment_received";
     readonly TriggerTelegramPostStars: "trigger.telegram_post_stars";
@@ -54,6 +57,7 @@ export declare const ValidateAutomationNodeConfigDtoTypeEnum: {
     readonly ConditionDateTime: "condition.date_time";
     readonly ConditionSegment: "condition.segment";
     readonly ConditionFunnelStage: "condition.funnel_stage";
+    readonly ConditionHistory: "condition.history";
     readonly ConditionAutomation: "condition.automation";
     readonly ConditionAgent: "condition.agent";
     readonly ConditionOperatorAssignment: "condition.operator_assignment";

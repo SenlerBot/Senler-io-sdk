@@ -532,6 +532,7 @@ export type DialogChatSearchEventDtoPlatformTypeEnum = typeof DialogChatSearchEv
  * @export
  */
 export const DialogChatSearchEventDtoTargetTypeEnum = {
+    Deal: 'deal',
     Message: 'message',
     Interaction: 'interaction',
     Contact: 'contact',

@@ -86,6 +86,11 @@ export declare const UserAppOAuthAccessPolicyDtoAllowedPermissionsEnum: {
     readonly CanViewLandings: "can_view_landings";
     readonly CanManageLandings: "can_manage_landings";
     readonly CanViewBookings: "can_view_bookings";
+    readonly CanViewDeals: "can_view_deals";
+    readonly CanManageDeals: "can_manage_deals";
+    readonly CanManageDealFunnels: "can_manage_deal_funnels";
+    readonly CanViewDealAmounts: "can_view_deal_amounts";
+    readonly CanManageDealPayments: "can_manage_deal_payments";
     readonly CanManageBookings: "can_manage_bookings";
     readonly CanViewTrafficMarks: "can_view_traffic_marks";
     readonly CanManageTrafficMarks: "can_manage_traffic_marks";

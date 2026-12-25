@@ -20,6 +20,7 @@ exports.AutomationHttpRequestConfigDtoFromJSONTyped = AutomationHttpRequestConfi
 exports.AutomationHttpRequestConfigDtoToJSON = AutomationHttpRequestConfigDtoToJSON;
 exports.AutomationHttpRequestConfigDtoToJSONTyped = AutomationHttpRequestConfigDtoToJSONTyped;
 const AutomationHttpFieldDto_1 = require("./AutomationHttpFieldDto");
+const AutomationHttpAuthenticationDto_1 = require("./AutomationHttpAuthenticationDto");
 /**
  * @export
  */
@@ -82,6 +83,7 @@ function AutomationHttpRequestConfigDtoFromJSONTyped(json, ignoreDiscriminator) 
         'form': (json['form'].map(AutomationHttpFieldDto_1.AutomationHttpFieldDtoFromJSON)),
         'timeoutSeconds': json['timeout_seconds'],
         'maxAttempts': json['max_attempts'],
+        'authentication': json['authentication'] == null ? undefined : (0, AutomationHttpAuthenticationDto_1.AutomationHttpAuthenticationDtoFromJSON)(json['authentication']),
     };
 }
 function AutomationHttpRequestConfigDtoToJSON(json) {
@@ -101,5 +103,6 @@ function AutomationHttpRequestConfigDtoToJSONTyped(value, ignoreDiscriminator = 
         'form': (value['form'].map(AutomationHttpFieldDto_1.AutomationHttpFieldDtoToJSON)),
         'timeout_seconds': value['timeoutSeconds'],
         'max_attempts': value['maxAttempts'],
+        'authentication': (0, AutomationHttpAuthenticationDto_1.AutomationHttpAuthenticationDtoToJSON)(value['authentication']),
     };
 }

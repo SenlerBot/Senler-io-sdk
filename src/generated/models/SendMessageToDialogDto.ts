@@ -48,6 +48,12 @@ export interface SendMessageToDialogDto {
      */
     contentFormat?: SendMessageToDialogDtoContentFormatEnum;
     /**
+     *
+     * @type {string}
+     * @memberof SendMessageToDialogDto
+     */
+    dealId?: string;
+    /**
      * WhatsApp. ; .
      * @type {WhatsAppTemplateInputDto}
      * @memberof SendMessageToDialogDto
@@ -138,6 +144,7 @@ export function SendMessageToDialogDtoFromJSONTyped(json: any, ignoreDiscriminat
     return {
 
         'contentFormat': json['content_format'] == null ? undefined : json['content_format'],
+        'dealId': json['deal_id'] == null ? undefined : json['deal_id'],
         'whatsappTemplate': json['whatsapp_template'] == null ? undefined : WhatsAppTemplateInputDtoFromJSON(json['whatsapp_template']),
         'content': json['content'],
         'disableLinkPreview': json['disable_link_preview'] == null ? undefined : json['disable_link_preview'],
@@ -161,6 +168,7 @@ export function SendMessageToDialogDtoToJSONTyped(value?: SendMessageToDialogDto
     return {
 
         'content_format': value['contentFormat'],
+        'deal_id': value['dealId'],
         'whatsapp_template': WhatsAppTemplateInputDtoToJSON(value['whatsappTemplate']),
         'content': value['content'],
         'disable_link_preview': value['disableLinkPreview'],

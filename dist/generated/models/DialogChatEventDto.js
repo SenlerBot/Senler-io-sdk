@@ -69,6 +69,7 @@ exports.DialogChatEventDtoPlatformTypeEnum = {
  * @export
  */
 exports.DialogChatEventDtoTargetTypeEnum = {
+    Deal: 'deal',
     Message: 'message',
     Interaction: 'interaction',
     Contact: 'contact',

@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { DialogActivityGroupDto } from './DialogActivityGroupDto';
+import {
+    DialogActivityGroupDtoFromJSON,
+    DialogActivityGroupDtoFromJSONTyped,
+    DialogActivityGroupDtoToJSON,
+    DialogActivityGroupDtoToJSONTyped,
+} from './DialogActivityGroupDto';
 import type { ContactConversationSourceDto } from './ContactConversationSourceDto';
 import {
     ContactConversationSourceDtoFromJSON,
@@ -47,6 +54,12 @@ export interface ContactConversationEventsDto {
      * @memberof ContactConversationEventsDto
      */
     items: Array<DialogChatEventDto>;
+    /**
+     * compact_history. event_ids activity_ids 20.
+     * @type {Array<DialogActivityGroupDto>}
+     * @memberof ContactConversationEventsDto
+     */
+    activityGroups?: Array<DialogActivityGroupDto>;
     /**
      * (null ). sender.type=channel
      * @type {DialogChannelInfoDto}
@@ -149,6 +162,7 @@ export function ContactConversationEventsDtoFromJSONTyped(json: any, ignoreDiscr
     return {
 
         'items': ((json['items'] as Array<any>).map(DialogChatEventDtoFromJSON)),
+        'activityGroups': json['activity_groups'] == null ? undefined : ((json['activity_groups'] as Array<any>).map(DialogActivityGroupDtoFromJSON)),
         'channel': DialogChannelInfoDtoFromJSON(json['channel']),
         'paginationType': json['pagination_type'],
         'hasMore': json['has_more'],
@@ -175,6 +189,7 @@ export function ContactConversationEventsDtoToJSONTyped(value?: ContactConversat
     return {
 
         'items': ((value['items'] as Array<any>).map(DialogChatEventDtoToJSON)),
+        'activity_groups': value['activityGroups'] == null ? undefined : ((value['activityGroups'] as Array<any>).map(DialogActivityGroupDtoToJSON)),
         'channel': DialogChannelInfoDtoToJSON(value['channel']),
         'pagination_type': value['paginationType'],
         'has_more': value['hasMore'],

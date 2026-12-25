@@ -18,6 +18,7 @@
  * @export
  */
 export const LandingPublicationWarningCode = {
+    AppNotConfigured: 'app_not_configured',
     ButtonNotConfigured: 'button_not_configured',
     TextEmpty: 'text_empty',
     ImageEmpty: 'image_empty',

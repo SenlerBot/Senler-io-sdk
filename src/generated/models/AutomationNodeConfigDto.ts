@@ -203,6 +203,12 @@ import {
  */
 export interface AutomationNodeConfigDto {
     /**
+     * condition.variable variable_*. equals not_equals , exists not_exists . . . (mixed type)
+     * @type {{ [key: string]: any; }}
+     * @memberof AutomationNodeConfigDto
+     */
+    contactCondition?: { [key: string]: any; };
+    /**
      * . ID . .
      * @type {string}
      * @memberof AutomationNodeConfigDto
@@ -485,13 +491,19 @@ export interface AutomationNodeConfigDto {
      */
     variableOperator?: AutomationNodeConfigDtoVariableOperatorEnum;
     /**
+     * , . .
+     * @type {boolean}
+     * @memberof AutomationNodeConfigDto
+     */
+    variableCaseSensitive?: boolean;
+    /**
      * , .
      * @type {string}
      * @memberof AutomationNodeConfigDto
      */
     variableValueType?: AutomationNodeConfigDtoVariableValueTypeEnum;
     /**
-     * . matches_format number, phone, email, url, date time. convert , {{project.catalog}}. (mixed type)
+     * . matches_regex 512 . contains_phone string (, BY) any +. contains_email contains_phone_ru . matches_format number, phone, email, url, date time. convert , {{project.catalog}}. (mixed type)
      * @type {{ [key: string]: any; }}
      * @memberof AutomationNodeConfigDto
      */
@@ -508,6 +520,96 @@ export interface AutomationNodeConfigDto {
      * @memberof AutomationNodeConfigDto
      */
     variableDurationUnit?: AutomationNodeConfigDtoVariableDurationUnitEnum;
+    /**
+     * .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    historyKind?: AutomationNodeConfigDtoHistoryKindEnum;
+    /**
+     * ID .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    historyNodeId?: string;
+    /**
+     * ID .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    historyButtonId?: string;
+    /**
+     * ID .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    historyDeliveryId?: string;
+    /**
+     * ID .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    historyDeliveryRunId?: string;
+    /**
+     * .
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    historyStatus?: AutomationNodeConfigDtoHistoryStatusEnum;
+    /**
+     * read VK.
+     * @type {boolean}
+     * @memberof AutomationNodeConfigDto
+     */
+    messageWaitForRead?: boolean;
+    /**
+     *
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    dealFunnelId?: string;
+    /**
+     *
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    dealStageId?: string;
+    /**
+     *
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    dealAssigneeId?: string;
+    /**
+     *
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    dealTitle?: string;
+    /**
+     *
+     * @type {number}
+     * @memberof AutomationNodeConfigDto
+     */
+    dealDelayHours?: number;
+    /**
+     *
+     * @type {number}
+     * @memberof AutomationNodeConfigDto
+     */
+    dealAmount?: number;
+    /**
+     *
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    dealPaymentStatus?: AutomationNodeConfigDtoDealPaymentStatusEnum;
+    /**
+     *
+     * @type {string}
+     * @memberof AutomationNodeConfigDto
+     */
+    dealOperation?: AutomationNodeConfigDtoDealOperationEnum;
     /**
      * . true . .
      * @type {boolean}
@@ -1882,6 +1984,11 @@ export const AutomationNodeConfigDtoVariableOperatorEnum = {
     Before: 'before',
     After: 'after',
     Contains: 'contains',
+    NotContains: 'not_contains',
+    MatchesRegex: 'matches_regex',
+    ContainsEmail: 'contains_email',
+    ContainsPhone: 'contains_phone',
+    ContainsPhoneRu: 'contains_phone_ru',
     MatchesFormat: 'matches_format',
     HasAttachments: 'has_attachments',
     NoAttachments: 'no_attachments',
@@ -1914,6 +2021,54 @@ export const AutomationNodeConfigDtoVariableDurationUnitEnum = {
     Day: 'day'
 } as const;
 export type AutomationNodeConfigDtoVariableDurationUnitEnum = typeof AutomationNodeConfigDtoVariableDurationUnitEnum[keyof typeof AutomationNodeConfigDtoVariableDurationUnitEnum];
+
+/**
+ * @export
+ */
+export const AutomationNodeConfigDtoHistoryKindEnum = {
+    Step: 'step',
+    Button: 'button',
+    Delivery: 'delivery'
+} as const;
+export type AutomationNodeConfigDtoHistoryKindEnum = typeof AutomationNodeConfigDtoHistoryKindEnum[keyof typeof AutomationNodeConfigDtoHistoryKindEnum];
+
+/**
+ * @export
+ */
+export const AutomationNodeConfigDtoHistoryStatusEnum = {
+    Sent: 'sent',
+    Failed: 'failed',
+    NotSent: 'not_sent',
+    Delivered: 'delivered',
+    PendingDelivery: 'pending_delivery',
+    Read: 'read',
+    Clicked: 'clicked',
+    Unsubscribed: 'unsubscribed',
+    ReadUnconfirmed: 'read_unconfirmed'
+} as const;
+export type AutomationNodeConfigDtoHistoryStatusEnum = typeof AutomationNodeConfigDtoHistoryStatusEnum[keyof typeof AutomationNodeConfigDtoHistoryStatusEnum];
+
+/**
+ * @export
+ */
+export const AutomationNodeConfigDtoDealPaymentStatusEnum = {
+    Paid: 'paid',
+    Partial: 'partial',
+    Unpaid: 'unpaid'
+} as const;
+export type AutomationNodeConfigDtoDealPaymentStatusEnum = typeof AutomationNodeConfigDtoDealPaymentStatusEnum[keyof typeof AutomationNodeConfigDtoDealPaymentStatusEnum];
+
+/**
+ * @export
+ */
+export const AutomationNodeConfigDtoDealOperationEnum = {
+    Create: 'create',
+    Edit: 'edit',
+    Move: 'move',
+    Assign: 'assign',
+    Task: 'task'
+} as const;
+export type AutomationNodeConfigDtoDealOperationEnum = typeof AutomationNodeConfigDtoDealOperationEnum[keyof typeof AutomationNodeConfigDtoDealOperationEnum];
 
 /**
  * @export
@@ -2037,6 +2192,10 @@ export const AutomationNodeConfigDtoEventTypeEnum = {
     SegmentSubscribed: 'segment_subscribed',
     AppEventReceived: 'app_event_received',
     BookingChanged: 'booking_changed',
+    DealCreated: 'deal_created',
+    DealStageChanged: 'deal_stage_changed',
+    DealPaymentReceived: 'deal_payment_received',
+    DealClosed: 'deal_closed',
     PaymentReceived: 'payment_received',
     TelegramPostStars: 'telegram_post_stars'
 } as const;
@@ -2450,6 +2609,7 @@ export function AutomationNodeConfigDtoFromJSONTyped(json: any, ignoreDiscrimina
     }
     return {
 
+        'contactCondition': json['contact_condition'] == null ? undefined : json['contact_condition'],
         'targetContactId': json['target_contact_id'] == null ? undefined : json['target_contact_id'],
         'targetContactVariableScope': json['target_contact_variable_scope'] == null ? undefined : json['target_contact_variable_scope'],
         'targetContactVariableName': json['target_contact_variable_name'] == null ? undefined : json['target_contact_variable_name'],
@@ -2497,10 +2657,26 @@ export function AutomationNodeConfigDtoFromJSONTyped(json: any, ignoreDiscrimina
         'variableType': json['variable_type'] == null ? undefined : json['variable_type'],
         'variableOperation': json['variable_operation'] == null ? undefined : json['variable_operation'],
         'variableOperator': json['variable_operator'] == null ? undefined : json['variable_operator'],
+        'variableCaseSensitive': json['variable_case_sensitive'] == null ? undefined : json['variable_case_sensitive'],
         'variableValueType': json['variable_value_type'] == null ? undefined : json['variable_value_type'],
         'variableValue': json['variable_value'],
         'variableItemLabelPath': json['variable_item_label_path'] == null ? undefined : json['variable_item_label_path'],
         'variableDurationUnit': json['variable_duration_unit'] == null ? undefined : json['variable_duration_unit'],
+        'historyKind': json['history_kind'] == null ? undefined : json['history_kind'],
+        'historyNodeId': json['history_node_id'] == null ? undefined : json['history_node_id'],
+        'historyButtonId': json['history_button_id'] == null ? undefined : json['history_button_id'],
+        'historyDeliveryId': json['history_delivery_id'] == null ? undefined : json['history_delivery_id'],
+        'historyDeliveryRunId': json['history_delivery_run_id'] == null ? undefined : json['history_delivery_run_id'],
+        'historyStatus': json['history_status'] == null ? undefined : json['history_status'],
+        'messageWaitForRead': json['message_wait_for_read'] == null ? undefined : json['message_wait_for_read'],
+        'dealFunnelId': json['deal_funnel_id'] == null ? undefined : json['deal_funnel_id'],
+        'dealStageId': json['deal_stage_id'] == null ? undefined : json['deal_stage_id'],
+        'dealAssigneeId': json['deal_assignee_id'] == null ? undefined : json['deal_assignee_id'],
+        'dealTitle': json['deal_title'] == null ? undefined : json['deal_title'],
+        'dealDelayHours': json['deal_delay_hours'] == null ? undefined : json['deal_delay_hours'],
+        'dealAmount': json['deal_amount'] == null ? undefined : json['deal_amount'],
+        'dealPaymentStatus': json['deal_payment_status'] == null ? undefined : json['deal_payment_status'],
+        'dealOperation': json['deal_operation'] == null ? undefined : json['deal_operation'],
         'targetCurrentContact': json['target_current_contact'] == null ? undefined : json['target_current_contact'],
         'contactCurrentChannel': json['contact_current_channel'] == null ? undefined : json['contact_current_channel'],
         'replyTimeoutSeconds': json['reply_timeout_seconds'] == null ? undefined : json['reply_timeout_seconds'],
@@ -2706,6 +2882,7 @@ export function AutomationNodeConfigDtoToJSONTyped(value?: AutomationNodeConfigD
 
     return {
 
+        'contact_condition': value['contactCondition'],
         'target_contact_id': value['targetContactId'],
         'target_contact_variable_scope': value['targetContactVariableScope'],
         'target_contact_variable_name': value['targetContactVariableName'],
@@ -2753,10 +2930,26 @@ export function AutomationNodeConfigDtoToJSONTyped(value?: AutomationNodeConfigD
         'variable_type': value['variableType'],
         'variable_operation': value['variableOperation'],
         'variable_operator': value['variableOperator'],
+        'variable_case_sensitive': value['variableCaseSensitive'],
         'variable_value_type': value['variableValueType'],
         'variable_value': value['variableValue'],
         'variable_item_label_path': value['variableItemLabelPath'],
         'variable_duration_unit': value['variableDurationUnit'],
+        'history_kind': value['historyKind'],
+        'history_node_id': value['historyNodeId'],
+        'history_button_id': value['historyButtonId'],
+        'history_delivery_id': value['historyDeliveryId'],
+        'history_delivery_run_id': value['historyDeliveryRunId'],
+        'history_status': value['historyStatus'],
+        'message_wait_for_read': value['messageWaitForRead'],
+        'deal_funnel_id': value['dealFunnelId'],
+        'deal_stage_id': value['dealStageId'],
+        'deal_assignee_id': value['dealAssigneeId'],
+        'deal_title': value['dealTitle'],
+        'deal_delay_hours': value['dealDelayHours'],
+        'deal_amount': value['dealAmount'],
+        'deal_payment_status': value['dealPaymentStatus'],
+        'deal_operation': value['dealOperation'],
         'target_current_contact': value['targetCurrentContact'],
         'contact_current_channel': value['contactCurrentChannel'],
         'reply_timeout_seconds': value['replyTimeoutSeconds'],

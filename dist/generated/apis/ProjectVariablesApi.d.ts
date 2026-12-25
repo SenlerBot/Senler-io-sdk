@@ -10,7 +10,7 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime';
-import type { ArrayVariableValueDto, BooleanVariableValueDto, CreateArrayVariableDto, CreateBooleanVariableDto, CreateDateVariableDto, CreateJsonArrayVariableDto, CreateJsonBooleanVariableDto, CreateJsonNullVariableDto, CreateJsonNumberVariableDto, CreateJsonObjectVariableDto, CreateJsonStringVariableDto, CreateNumberVariableDto, CreateObjectVariableDto, CreateReactionVariableDto, CreateStringVariableDto, DateVariableValueDto, NumberVariableValueDto, ObjectVariableValueDto, ProjectVariableListResponseDto, ProjectVariableResponseDto, ProjectVariablesDeactivate200Response, ReactionVariableValueDto, ReplaceArrayVariableDto, ReplaceBooleanVariableDto, ReplaceDateVariableDto, ReplaceNumberVariableDto, ReplaceObjectVariableDto, ReplaceReactionVariableDto, ReplaceStringVariableDto, StringVariableValueDto, UpdateVariableMetadataDto, VariableSchemaValueDto } from '../models/index';
+import type { ArrayVariableValueDto, BooleanVariableValueDto, CreateArrayVariableDto, CreateBooleanVariableDto, CreateDateVariableDto, CreateJsonArrayVariableDto, CreateJsonBooleanVariableDto, CreateJsonNullVariableDto, CreateJsonNumberVariableDto, CreateJsonObjectVariableDto, CreateJsonStringVariableDto, CreateNumberVariableDto, CreateObjectVariableDto, CreateReactionVariableDto, CreateStringVariableDto, DateVariableValueDto, NumberVariableValueDto, ObjectVariableValueDto, ProjectStringVariableValueDto, ProjectVariableListResponseDto, ProjectVariableResponseDto, ProjectVariablesDeactivate200Response, ReactionVariableValueDto, ReplaceArrayVariableDto, ReplaceBooleanVariableDto, ReplaceDateVariableDto, ReplaceNumberVariableDto, ReplaceObjectVariableDto, ReplaceProjectStringVariableDto, ReplaceReactionVariableDto, ReplaceStringVariableDto, UpdateVariableMetadataDto, VariableSchemaValueDto } from '../models/index';
 export interface BooleanRequest {
     projectId: string;
     createBooleanVariableDto: CreateBooleanVariableDto;
@@ -81,10 +81,13 @@ export interface ProjectVariablesGetByIdRequest {
     projectId: string;
     name: string;
     appId?: string;
+    includeSecrets?: boolean;
     acceptLanguage?: ProjectVariablesGetByIdAcceptLanguageEnum;
 }
 export interface ProjectVariablesListRequest {
     projectId: string;
+    includeSecrets?: boolean;
+    isSecret?: boolean;
     page?: number;
     limit?: number;
     search?: string;
@@ -193,7 +196,7 @@ export interface UpdateTypeReactionRequest {
 export interface UpdateTypeStringRequest {
     projectId: string;
     name: string;
-    replaceStringVariableDto: ReplaceStringVariableDto;
+    replaceProjectStringVariableDto: ReplaceProjectStringVariableDto;
     acceptLanguage?: UpdateTypeStringAcceptLanguageEnum;
 }
 export interface UpdateValueArrayRequest {
@@ -240,7 +243,7 @@ export interface UpdateValueReactionRequest {
 export interface UpdateValueStringRequest {
     projectId: string;
     name: string;
-    stringVariableValueDto: StringVariableValueDto;
+    projectStringVariableValueDto: ProjectStringVariableValueDto;
     acceptLanguage?: UpdateValueStringAcceptLanguageEnum;
 }
 /**

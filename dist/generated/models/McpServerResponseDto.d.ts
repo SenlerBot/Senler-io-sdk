@@ -10,6 +10,7 @@
  * Do not edit the class manually.
  */
 import type { McpServerResponseDtoMeta } from './McpServerResponseDtoMeta';
+import type { McpConnectionCheckDto } from './McpConnectionCheckDto';
 import type { McpCredentialConnectedIdentityDto } from './McpCredentialConnectedIdentityDto';
 import type { McpServerTemplateManualAuthHeaderDto } from './McpServerTemplateManualAuthHeaderDto';
 /**
@@ -18,6 +19,12 @@ import type { McpServerTemplateManualAuthHeaderDto } from './McpServerTemplateMa
  * @interface McpServerResponseDto
  */
 export interface McpServerResponseDto {
+    /**
+     * MCP-
+     * @type {McpConnectionCheckDto}
+     * @memberof McpServerResponseDto
+     */
+    readonly connectionCheck?: McpConnectionCheckDto;
     /**
      * . API false.
      * @type {boolean}
@@ -288,4 +295,4 @@ export declare function instanceOfMcpServerResponseDto(value: object): value is 
 export declare function McpServerResponseDtoFromJSON(json: any): McpServerResponseDto;
 export declare function McpServerResponseDtoFromJSONTyped(json: any, ignoreDiscriminator: boolean): McpServerResponseDto;
 export declare function McpServerResponseDtoToJSON(json: any): McpServerResponseDto;
-export declare function McpServerResponseDtoToJSONTyped(value?: Omit<McpServerResponseDto, 'senler_dynamic_tool_loading_enabled' | 'senler_tool_search_language'> | null, ignoreDiscriminator?: boolean): any;
+export declare function McpServerResponseDtoToJSONTyped(value?: Omit<McpServerResponseDto, 'connection_check' | 'senler_dynamic_tool_loading_enabled' | 'senler_tool_search_language'> | null, ignoreDiscriminator?: boolean): any;

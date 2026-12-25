@@ -55,6 +55,8 @@ function instanceOfDeliveryResponseDto(value) {
         return false;
     if (!('disableLinkPreview' in value) || value['disableLinkPreview'] === undefined)
         return false;
+    if (!('trackLinkClicks' in value) || value['trackLinkClicks'] === undefined)
+        return false;
     if (!('attachments' in value) || value['attachments'] === undefined)
         return false;
     if (!('scheduledAt' in value) || value['scheduledAt'] === undefined)
@@ -86,6 +88,7 @@ function DeliveryResponseDtoFromJSONTyped(json, ignoreDiscriminator) {
         'filters': (0, DeliveryAudienceFilterDto_1.DeliveryAudienceFilterDtoFromJSON)(json['filters']),
         'messageText': json['message_text'],
         'disableLinkPreview': json['disable_link_preview'],
+        'trackLinkClicks': json['track_link_clicks'],
         'attachments': (json['attachments'].map(DeliveryAttachmentResponseDto_1.DeliveryAttachmentResponseDtoFromJSON)),
         'scheduledAt': (json['scheduled_at'] == null ? null : new Date(json['scheduled_at'])),
         'recipientCount': json['recipient_count'],
@@ -111,6 +114,7 @@ function DeliveryResponseDtoToJSONTyped(value, ignoreDiscriminator = false) {
         'filters': (0, DeliveryAudienceFilterDto_1.DeliveryAudienceFilterDtoToJSON)(value['filters']),
         'message_text': value['messageText'],
         'disable_link_preview': value['disableLinkPreview'],
+        'track_link_clicks': value['trackLinkClicks'],
         'attachments': (value['attachments'].map(DeliveryAttachmentResponseDto_1.DeliveryAttachmentResponseDtoToJSON)),
         'scheduled_at': (value['scheduledAt'] == null ? null : value['scheduledAt'].toISOString()),
         'recipient_count': value['recipientCount'],

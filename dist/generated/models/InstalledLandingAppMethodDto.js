@@ -51,6 +51,8 @@ function instanceOfInstalledLandingAppMethodDto(value) {
         return false;
     if (!('appName' in value) || value['appName'] === undefined)
         return false;
+    if (!('appIconUrl' in value) || value['appIconUrl'] === undefined)
+        return false;
     if (!('methodName' in value) || value['methodName'] === undefined)
         return false;
     if (!('landing' in value) || value['landing'] === undefined)
@@ -73,6 +75,7 @@ function InstalledLandingAppMethodDtoFromJSONTyped(json, ignoreDiscriminator) {
         'buttonMode': json['button_mode'],
         'installationId': json['installation_id'],
         'appName': json['app_name'],
+        'appIconUrl': json['app_icon_url'],
         'methodName': json['method_name'],
         'landing': (0, AppLandingActionMetadataDto_1.AppLandingActionMetadataDtoFromJSON)(json['landing']),
         'configurationSchema': json['configuration_schema'],
@@ -92,6 +95,7 @@ function InstalledLandingAppMethodDtoToJSONTyped(value, ignoreDiscriminator = fa
         'button_mode': value['buttonMode'],
         'installation_id': value['installationId'],
         'app_name': value['appName'],
+        'app_icon_url': value['appIconUrl'],
         'method_name': value['methodName'],
         'landing': (0, AppLandingActionMetadataDto_1.AppLandingActionMetadataDtoToJSON)(value['landing']),
         'configuration_schema': value['configurationSchema'],

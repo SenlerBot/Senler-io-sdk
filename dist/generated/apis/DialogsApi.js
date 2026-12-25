@@ -495,6 +495,12 @@ class DialogsApi extends runtime.BaseAPI {
         if (requestParameters['messagesOnly'] != null) {
             queryParameters['messages_only'] = requestParameters['messagesOnly'];
         }
+        if (requestParameters['compactHistory'] != null) {
+            queryParameters['compact_history'] = requestParameters['compactHistory'];
+        }
+        if (requestParameters['activityIds'] != null) {
+            queryParameters['activity_ids'] = requestParameters['activityIds'];
+        }
         if (requestParameters['hasAttachments'] != null) {
             queryParameters['has_attachments'] = requestParameters['hasAttachments'];
         }
@@ -511,6 +517,9 @@ class DialogsApi extends runtime.BaseAPI {
             queryParameters['limit'] = requestParameters['limit'];
         }
         const headerParameters = {};
+        if (requestParameters['xDialogHistoryVersions'] != null) {
+            headerParameters['X-Dialog-History-Versions'] = String(requestParameters['xDialogHistoryVersions']);
+        }
         if (requestParameters['acceptLanguage'] != null) {
             headerParameters['Accept-Language'] = String(requestParameters['acceptLanguage']);
         }

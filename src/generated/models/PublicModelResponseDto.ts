@@ -77,6 +77,12 @@ export interface PublicModelResponseDto {
      * @type {string}
      * @memberof PublicModelResponseDto
      */
+    dialogCategory?: PublicModelResponseDtoDialogCategoryEnum;
+    /**
+     *
+     * @type {string}
+     * @memberof PublicModelResponseDto
+     */
     descriptionRu: string | null;
     /**
      *
@@ -318,6 +324,16 @@ export interface PublicModelResponseDto {
 /**
  * @export
  */
+export const PublicModelResponseDtoDialogCategoryEnum = {
+    General: 'general',
+    Advanced: 'advanced',
+    Other: 'other'
+} as const;
+export type PublicModelResponseDtoDialogCategoryEnum = typeof PublicModelResponseDtoDialogCategoryEnum[keyof typeof PublicModelResponseDtoDialogCategoryEnum];
+
+/**
+ * @export
+ */
 export const PublicModelResponseDtoQualityLevelEnum = {
     NUMBER_1: 1,
     NUMBER_2: 2,
@@ -434,6 +450,7 @@ export function PublicModelResponseDtoFromJSONTyped(json: any, ignoreDiscriminat
         'id': json['id'],
         'slug': json['slug'],
         'displayName': json['display_name'],
+        'dialogCategory': json['dialog_category'] == null ? undefined : json['dialog_category'],
         'descriptionRu': json['description_ru'],
         'descriptionEn': json['description_en'],
         'reasoningLevel': json['reasoning_level'],
@@ -492,6 +509,7 @@ export function PublicModelResponseDtoToJSONTyped(value?: PublicModelResponseDto
         'id': value['id'],
         'slug': value['slug'],
         'display_name': value['displayName'],
+        'dialog_category': value['dialogCategory'],
         'description_ru': value['descriptionRu'],
         'description_en': value['descriptionEn'],
         'reasoning_level': value['reasoningLevel'],

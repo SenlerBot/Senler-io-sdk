@@ -38,7 +38,7 @@ export interface DeliveryTestRecipientDto {
      */
     displayName: string;
     /**
-     * Username @,
+     * @,
      * @type {string}
      * @memberof DeliveryTestRecipientDto
      */

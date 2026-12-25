@@ -51,6 +51,7 @@ import { ContactVariableDefinitionsApi } from './generated/apis/ContactVariableD
 import { ContactVariablesApi } from './generated/apis/ContactVariablesApi';
 import { CountriesApi } from './generated/apis/CountriesApi';
 import { DataSourcesApi } from './generated/apis/DataSourcesApi';
+import { DealsApi } from './generated/apis/DealsApi';
 import { DeliveriesApi } from './generated/apis/DeliveriesApi';
 import { DialogsApi } from './generated/apis/DialogsApi';
 import { DialogsManagementApi } from './generated/apis/DialogsManagementApi';
@@ -152,6 +153,7 @@ export declare class AiSenlerClient {
     readonly contactVariables: ContactVariablesApi;
     readonly countries: CountriesApi;
     readonly dataSources: DataSourcesApi;
+    readonly deals: DealsApi;
     readonly deliveries: DeliveriesApi;
     readonly dialogs: DialogsApi;
     readonly dialogsManagement: DialogsManagementApi;

@@ -9,9 +9,9 @@
  * https://openapi-generator.tech
  * Do not edit the class manually.
  */
+import type { ProjectCardDto } from './ProjectCardDto';
 import type { ProjectAccessDto } from './ProjectAccessDto';
 import type { ProjectBalanceInfoDto } from './ProjectBalanceInfoDto';
-import type { ProjectResponseDto } from './ProjectResponseDto';
 /**
  * ProjectDetailsResponseDto.
  * @export
@@ -20,10 +20,10 @@ import type { ProjectResponseDto } from './ProjectResponseDto';
 export interface ProjectDetailsResponseDto {
     /**
      *
-     * @type {ProjectResponseDto}
+     * @type {ProjectCardDto}
      * @memberof ProjectDetailsResponseDto
      */
-    project: ProjectResponseDto;
+    project: ProjectCardDto;
     /**
      * : , RU . ; .
      * @type {boolean}

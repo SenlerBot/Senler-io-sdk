@@ -1769,7 +1769,7 @@ class AutomationsApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * MCP catalog_ids . next_cursor cursor. catalog_ids , config_schema default_config. catalog_ids, . default_config config_schema . MCP- React Flow.
+     * . catalog_ids=[\"action.table_write\"]. config_schema , default_config . catalog_ids MCP . next_cursor cursor.
      *
      */
     async getNodeTypesRaw(requestParameters, initOverrides) {
@@ -1823,7 +1823,7 @@ class AutomationsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.GetNodeTypes200ResponseFromJSON)(jsonValue));
     }
     /**
-     * MCP catalog_ids . next_cursor cursor. catalog_ids , config_schema default_config. catalog_ids, . default_config config_schema . MCP- React Flow.
+     * . catalog_ids=[\"action.table_write\"]. config_schema , default_config . catalog_ids MCP . next_cursor cursor.
      *
      */
     async getNodeTypes(requestParameters, initOverrides) {
@@ -1943,7 +1943,7 @@ class AutomationsApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * MCP. ; ID, , , . node_ids UUID . getAutomationNodes node_ids expected_revision . getGraph.
+     * (search) (types). types=[\"action.table_write\"]. ID, , , . node_ids UUID. getAutomationNodes node_ids expected_revision . getGraph.
      * ID, ,
      */
     async getNodesSearchRaw(requestParameters, initOverrides) {
@@ -2003,7 +2003,7 @@ class AutomationsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AutomationNodeSearchResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * MCP. ; ID, , , . node_ids UUID . getAutomationNodes node_ids expected_revision . getGraph.
+     * (search) (types). types=[\"action.table_write\"]. ID, , , . node_ids UUID. getAutomationNodes node_ids expected_revision . getGraph.
      * ID, ,
      */
     async getNodesSearch(requestParameters, initOverrides) {
@@ -3399,7 +3399,7 @@ class AutomationsApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * , . . expected_instance_id instance_id operation_id. expected_content_revision config . . action.message fileId config.message_attachments, [{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440021\"}]. attachment_id. applyAutomationBatch. position expected_position_revision. layoutAutomation.
+     * , . , , . . expected_instance_id instance_id operation_id. expected_content_revision config . . action.message fileId config.message_attachments, [{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440021\"}]. attachment_id. applyAutomationBatch. position expected_position_revision. layoutAutomation.
      *
      */
     async updateNodesRaw(requestParameters, initOverrides) {
@@ -3446,7 +3446,7 @@ class AutomationsApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => (0, index_1.AutomationNodeResponseDtoFromJSON)(jsonValue));
     }
     /**
-     * , . . expected_instance_id instance_id operation_id. expected_content_revision config . . action.message fileId config.message_attachments, [{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440021\"}]. attachment_id. applyAutomationBatch. position expected_position_revision. layoutAutomation.
+     * , . , , . . expected_instance_id instance_id operation_id. expected_content_revision config . . action.message fileId config.message_attachments, [{\"attachment_id\":\"550e8400-e29b-41d4-a716-446655440021\"}]. attachment_id. applyAutomationBatch. position expected_position_revision. layoutAutomation.
      *
      */
     async updateNodes(requestParameters, initOverrides) {
@@ -4072,6 +4072,9 @@ exports.GetNodesSearchTypesEnum = {
     TriggerContactEvent: 'trigger.contact_event',
     TriggerAppEvent: 'trigger.app_event',
     TriggerLandingForm: 'trigger.landing_form',
+    TriggerDeal: 'trigger.deal',
+    ConditionDeal: 'condition.deal',
+    ActionDeal: 'action.deal',
     TriggerBooking: 'trigger.booking',
     TriggerPaymentReceived: 'trigger.payment_received',
     TriggerTelegramPostStars: 'trigger.telegram_post_stars',
@@ -4081,6 +4084,7 @@ exports.GetNodesSearchTypesEnum = {
     ConditionDateTime: 'condition.date_time',
     ConditionSegment: 'condition.segment',
     ConditionFunnelStage: 'condition.funnel_stage',
+    ConditionHistory: 'condition.history',
     ConditionAutomation: 'condition.automation',
     ConditionAgent: 'condition.agent',
     ConditionOperatorAssignment: 'condition.operator_assignment',

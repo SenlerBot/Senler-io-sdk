@@ -38,6 +38,7 @@ function AutomationOperatorOptionDtoFromJSONTyped(json, ignoreDiscriminator) {
     return {
         'userId': json['user_id'],
         'name': json['name'],
+        'avatarUrl': json['avatar_url'],
     };
 }
 function AutomationOperatorOptionDtoToJSON(json) {
@@ -50,5 +51,6 @@ function AutomationOperatorOptionDtoToJSONTyped(value, ignoreDiscriminator = fal
     return {
         'user_id': value['userId'],
         'name': value['name'],
+        'avatar_url': value['avatarUrl'],
     };
 }

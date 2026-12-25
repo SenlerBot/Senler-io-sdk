@@ -10,6 +10,7 @@
  * Do not edit the class manually.
  */
 import type { AutomationHttpFieldDto } from './AutomationHttpFieldDto';
+import type { AutomationHttpAuthenticationDto } from './AutomationHttpAuthenticationDto';
 /**
  * AutomationHttpRequestConfigDto.
  * @export
@@ -70,6 +71,12 @@ export interface AutomationHttpRequestConfigDto {
      * @memberof AutomationHttpRequestConfigDto
      */
     maxAttempts: number;
+    /**
+     *
+     * @type {AutomationHttpAuthenticationDto}
+     * @memberof AutomationHttpRequestConfigDto
+     */
+    authentication?: AutomationHttpAuthenticationDto;
 }
 /**
  * @export

@@ -47,7 +47,7 @@ export interface AutomationTriggerTestSessionResponseDto {
      */
     dialogId: string;
     /**
-     * : bot_started, chat_member_added, chat_member_removed, message_created, reaction_added, reaction_removed, like_added, like_removed, contact_blacklisted, vk_message_allow, landing_form_submitted, dialog_closed, dialog_operator_assigned, dialog_operator_unassigned, dialog_snoozed, segment_subscribed, app_event_received, booking_changed, payment_received, telegram_post_stars.
+     * : bot_started, chat_member_added, chat_member_removed, message_created, reaction_added, reaction_removed, like_added, like_removed, contact_blacklisted, vk_message_allow, landing_form_submitted, dialog_closed, dialog_operator_assigned, dialog_operator_unassigned, dialog_snoozed, segment_subscribed, app_event_received, booking_changed, deal_created, deal_stage_changed, deal_payment_received, deal_closed, payment_received, telegram_post_stars.
      * @type {string}
      * @memberof AutomationTriggerTestSessionResponseDto
      */
@@ -117,6 +117,10 @@ export declare const AutomationTriggerTestSessionResponseDtoEventTypeEnum: {
     readonly SegmentSubscribed: "segment_subscribed";
     readonly AppEventReceived: "app_event_received";
     readonly BookingChanged: "booking_changed";
+    readonly DealCreated: "deal_created";
+    readonly DealStageChanged: "deal_stage_changed";
+    readonly DealPaymentReceived: "deal_payment_received";
+    readonly DealClosed: "deal_closed";
     readonly PaymentReceived: "payment_received";
     readonly TelegramPostStars: "telegram_post_stars";
 };

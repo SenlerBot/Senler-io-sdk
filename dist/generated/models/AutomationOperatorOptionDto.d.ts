@@ -27,6 +27,12 @@ export interface AutomationOperatorOptionDto {
      * @memberof AutomationOperatorOptionDto
      */
     name: string;
+    /**
+     * .
+     * @type {string}
+     * @memberof AutomationOperatorOptionDto
+     */
+    avatarUrl?: string | null;
 }
 /**
  * Check if a given object implements the AutomationOperatorOptionDto interface.

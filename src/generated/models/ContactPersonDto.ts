@@ -118,6 +118,12 @@ export interface ContactPersonDto {
      * @memberof ContactPersonDto
      */
     languageCode?: string | null;
+    /**
+     *
+     * @type {Date}
+     * @memberof ContactPersonDto
+     */
+    deliveryUnsubscribedAt?: Date | null;
 }
 
 
@@ -178,6 +184,7 @@ export function ContactPersonDtoFromJSONTyped(json: any, ignoreDiscriminator: bo
         'blacklistedAt': json['blacklisted_at'] == null ? json['blacklisted_at'] : (new Date(json['blacklisted_at'])),
         'blacklistReason': json['blacklist_reason'],
         'languageCode': json['language_code'],
+        'deliveryUnsubscribedAt': json['delivery_unsubscribed_at'] == null ? json['delivery_unsubscribed_at'] : (new Date(json['delivery_unsubscribed_at'])),
     };
 }
 
@@ -206,5 +213,6 @@ export function ContactPersonDtoToJSONTyped(value?: ContactPersonDto | null, ign
         'blacklisted_at': value['blacklistedAt'] == null ? value['blacklistedAt'] : ((value['blacklistedAt'] as any).toISOString()),
         'blacklist_reason': value['blacklistReason'],
         'language_code': value['languageCode'],
+        'delivery_unsubscribed_at': value['deliveryUnsubscribedAt'] == null ? value['deliveryUnsubscribedAt'] : ((value['deliveryUnsubscribedAt'] as any).toISOString()),
     };
 }

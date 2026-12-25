@@ -44,6 +44,7 @@ export interface DeleteOperatorAssignmentRequest {
 export interface EventsAiResponseRecoveryRetryRequest {
     dialogId: string;
     eventId: string;
+    ifMatch?: string;
     acceptLanguage?: EventsAiResponseRecoveryRetryAcceptLanguageEnum;
 }
 export interface EventsBillingRecoveryRetryRequest {

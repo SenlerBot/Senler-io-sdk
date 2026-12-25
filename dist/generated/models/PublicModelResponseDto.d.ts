@@ -48,6 +48,12 @@ export interface PublicModelResponseDto {
      * @type {string}
      * @memberof PublicModelResponseDto
      */
+    dialogCategory?: PublicModelResponseDtoDialogCategoryEnum;
+    /**
+     *
+     * @type {string}
+     * @memberof PublicModelResponseDto
+     */
     descriptionRu: string | null;
     /**
      *
@@ -284,6 +290,15 @@ export interface PublicModelResponseDto {
      */
     pricing: ModelPricingDto;
 }
+/**
+ * @export
+ */
+export declare const PublicModelResponseDtoDialogCategoryEnum: {
+    readonly General: "general";
+    readonly Advanced: "advanced";
+    readonly Other: "other";
+};
+export type PublicModelResponseDtoDialogCategoryEnum = typeof PublicModelResponseDtoDialogCategoryEnum[keyof typeof PublicModelResponseDtoDialogCategoryEnum];
 /**
  * @export
  */

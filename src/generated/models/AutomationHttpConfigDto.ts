@@ -27,6 +27,13 @@ import {
     AutomationHttpResponseMappingDtoToJSON,
     AutomationHttpResponseMappingDtoToJSONTyped,
 } from './AutomationHttpResponseMappingDto';
+import type { AutomationHttpAuthenticationDto } from './AutomationHttpAuthenticationDto';
+import {
+    AutomationHttpAuthenticationDtoFromJSON,
+    AutomationHttpAuthenticationDtoFromJSONTyped,
+    AutomationHttpAuthenticationDtoToJSON,
+    AutomationHttpAuthenticationDtoToJSONTyped,
+} from './AutomationHttpAuthenticationDto';
 
 /**
  * AutomationHttpConfigDto.
@@ -88,6 +95,12 @@ export interface AutomationHttpConfigDto {
      * @memberof AutomationHttpConfigDto
      */
     maxAttempts: number;
+    /**
+     *
+     * @type {AutomationHttpAuthenticationDto}
+     * @memberof AutomationHttpConfigDto
+     */
+    authentication?: AutomationHttpAuthenticationDto;
     /**
      * , .
      * @type {string}
@@ -175,6 +188,7 @@ export function AutomationHttpConfigDtoFromJSONTyped(json: any, ignoreDiscrimina
         'form': ((json['form'] as Array<any>).map(AutomationHttpFieldDtoFromJSON)),
         'timeoutSeconds': json['timeout_seconds'],
         'maxAttempts': json['max_attempts'],
+        'authentication': json['authentication'] == null ? undefined : AutomationHttpAuthenticationDtoFromJSON(json['authentication']),
         'onError': json['on_error'],
         'responseMappings': ((json['response_mappings'] as Array<any>).map(AutomationHttpResponseMappingDtoFromJSON)),
     };
@@ -200,6 +214,7 @@ export function AutomationHttpConfigDtoToJSONTyped(value?: AutomationHttpConfigD
         'form': ((value['form'] as Array<any>).map(AutomationHttpFieldDtoToJSON)),
         'timeout_seconds': value['timeoutSeconds'],
         'max_attempts': value['maxAttempts'],
+        'authentication': AutomationHttpAuthenticationDtoToJSON(value['authentication']),
         'on_error': value['onError'],
         'response_mappings': ((value['responseMappings'] as Array<any>).map(AutomationHttpResponseMappingDtoToJSON)),
     };

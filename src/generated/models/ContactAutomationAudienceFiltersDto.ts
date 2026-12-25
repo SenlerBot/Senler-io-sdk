@@ -205,6 +205,12 @@ export interface ContactAutomationAudienceFiltersDto {
      */
     isBlacklisted?: boolean;
     /**
+     *
+     * @type {boolean}
+     * @memberof ContactAutomationAudienceFiltersDto
+     */
+    isDeliveryUnsubscribed?: boolean;
+    /**
      * . false.
      * @type {boolean}
      * @memberof ContactAutomationAudienceFiltersDto
@@ -406,6 +412,7 @@ export function ContactAutomationAudienceFiltersDtoFromJSONTyped(json: any, igno
         'channelType': json['channel_type'] == null ? undefined : json['channel_type'],
         'isSubscribed': json['is_subscribed'] == null ? undefined : json['is_subscribed'],
         'isBlacklisted': json['is_blacklisted'] == null ? undefined : json['is_blacklisted'],
+        'isDeliveryUnsubscribed': json['is_delivery_unsubscribed'] == null ? undefined : json['is_delivery_unsubscribed'],
         'isBlocked': json['is_blocked'] == null ? undefined : json['is_blocked'],
         'contactSource': json['contact_source'] == null ? undefined : json['contact_source'],
         'createdAtFrom': json['created_at_from'] == null ? undefined : (new Date(json['created_at_from'])),
@@ -462,6 +469,7 @@ export function ContactAutomationAudienceFiltersDtoToJSONTyped(value?: ContactAu
         'channel_type': value['channelType'],
         'is_subscribed': value['isSubscribed'],
         'is_blacklisted': value['isBlacklisted'],
+        'is_delivery_unsubscribed': value['isDeliveryUnsubscribed'],
         'is_blocked': value['isBlocked'],
         'contact_source': value['contactSource'],
         'created_at_from': value['createdAtFrom'] == null ? undefined : ((value['createdAtFrom']).toISOString()),
